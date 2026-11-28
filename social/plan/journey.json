@@ -841,6 +841,32 @@
     ]
    ],
    "note": "Nigeria Oct 2026 14.06%, food 19.13% (NBS via Nairametrics, Economic Confidential); euro area Oct 4.0% flash (Eurostat via Trading Economics, investingLive). US 10-year cash line dropped (not re-verified). Runway credits empty: stills with slow zoom."
+  },
+  {
+   "date": "week-2026-11-27",
+   "stage": "2 · Proof",
+   "format": "Weekly recap (newsroom, real figures)",
+   "title": "This week on FTM",
+   "open": "Seven days, Saturday to Friday. Here is the week, day by day.",
+   "hook": "Our week, in numbers.",
+   "scenes": [
+    [
+     "week",
+     "Here is this week on FTM, day by day. Real numbers from the account."
+    ],
+    [
+     "best",
+     "The best day was Wednesday, plus 2.61 percent, and the lowest was Thursday, minus 2.60 percent."
+    ],
+    [
+     "total",
+     "The week in total: minus 3.40 percent, from 59 closed trades, and November so far: plus 7.59 percent."
+    ],
+    [
+     "cta",
+     "Every trade is on our website. Tap the link in our bio to create your account, and follow for the last 24 hours on FTM at 6 p.m."
+    ]
+   ]
   }
  ],
  "2026-11-24-1800": {
