@@ -1,0 +1,27 @@
+[
+ {
+  "id": "hook",
+  "vo": "Seven days, Saturday to Friday. Here is the week, day by day.",
+  "see": ""
+ },
+ {
+  "id": "week",
+  "vo": "Here is this week on FTM, day by day. Real numbers from the account.",
+  "see": ""
+ },
+ {
+  "id": "best",
+  "vo": "The best day was Wednesday, plus 2.61 percent, and the lowest was Thursday, minus 2.60 percent.",
+  "see": ""
+ },
+ {
+  "id": "total",
+  "vo": "The week in total: minus 3.40 percent, from 59 closed trades, and November so far: plus 7.59 percent.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Every trade is on our website. Tap the link in our bio to create your account, and follow for the last 24 hours on FTM at 6 p.m.",
+  "see": ""
+ }
+]
