@@ -197,37 +197,6 @@
    }
   },
   {
-   "date": "2026-11-29",
-   "stage": "Pillar · Emotion",
-   "format": "Pillar Emotion: short story with characters (rig), one clear scenario",
-   "title": "After a win",
-   "open": "The most dangerous moment in trading? Right after a big win.",
-   "hook": "The most dangerous moment in trading? Right after a big win.",
-   "scenes": [
-    [
-     "win",
-     "A big win. You feel unstoppable."
-    ],
-    [
-     "over",
-     "So you double the size on the next trade, without a real setup."
-    ],
-    [
-     "give",
-     "And you give the whole win back in one go."
-    ],
-    [
-     "machine",
-     "FTM MACHINE keeps the same risk after a win as after a loss. Calm, every time."
-    ],
-    [
-     "cta",
-     "Stay calm with FTM. Start free at ftm wealth nation dot com."
-    ]
-   ],
-   "note": "Owner 22 Nov: 09:30 education built on FTM's three reasons (time, emotion, system). Real figures only."
-  },
-  {
    "date": "2026-11-30",
    "stage": "Pillar · System",
    "format": "Pillar System: short story with characters (rig), one clear scenario",
@@ -867,6 +836,100 @@
      "Every trade is on our website. Tap the link in our bio to create your account, and follow for the last 24 hours on FTM at 6 p.m."
     ]
    ]
+  },
+  {
+   "date": "2026-11-29",
+   "slot": "09:30",
+   "stage": "Education · system",
+   "format": "Year-by-year time-lapse of the backtest (animated bars over calm stills)",
+   "audience": "everyone, a calm Sunday watch",
+   "sound": "cinema",
+   "voice": "ElevenLabs mixed: Lee (Malaysian Chinese), Mwika (African), Jon (American)",
+   "title": "7 years. 7 profitable years.",
+   "vote": {
+    "q": "Which year would you start?",
+    "a": "2020",
+    "b": "Today"
+   },
+   "open": "Lee: Seven years, seven profitable years.",
+   "scenes": [
+    [
+     "y2020",
+     "Mwika: Twenty twenty, a pandemic, and still over one hundred percent."
+    ],
+    [
+     "y2022",
+     "Jon: Twenty twenty-two, markets fell all year, plus two hundred and eighty percent."
+    ],
+    [
+     "y2025",
+     "Lee: Twenty twenty-five, the best year, plus three hundred and seventeen percent."
+    ],
+    [
+     "bars",
+     "Mwika: Every year from 2020 to 2026 ended in profit, in our backtest."
+    ],
+    [
+     "dip",
+     "Jon: The deepest fall along the way, minus thirty-seven percent, and we show that too."
+    ],
+    [
+     "trades",
+     "Lee: Six thousand two hundred and nine trades, every one on our trust engine."
+    ],
+    [
+     "cta",
+     "Mwika: Which year would you have started, 2020 or today? Vote below, then tap the link in our bio."
+    ]
+   ],
+   "note": "Backtest Portfolio Growth by year from the homepage data (PR in index.html): 2020 +103.84, 2021 +56.35, 2022 +280.94, 2023 +210.65, 2024 +98.74, 2025 +317.94, 2026 +215.21 (so far); max drawdown -36.91%; 6,209 trades. Runway credits empty (2): stills with slow zoom."
+  },
+  {
+   "date": "2026-11-29-1300",
+   "slot": "13:00",
+   "stage": "Today's reality · website feature",
+   "format": "Texting story between two friends (affiliate programme)",
+   "audience": "young people with a following, side income",
+   "sound": "lofi",
+   "voice": "ElevenLabs mixed: Ify (Nigerian), Jessa (American), Ran (Filipino)",
+   "title": "She earns when her friends subscribe",
+   "vote": {
+    "q": "Your first referral?",
+    "a": "A friend",
+    "b": "Family"
+   },
+   "open": "Jessa: Wait, seriously, you get paid every time I subscribe?",
+   "scenes": [
+    [
+     "ten",
+     "Ify: Yep, ten percent of every single subscription payment you make."
+    ],
+    [
+     "renew",
+     "Jessa: And when I renew?"
+    ],
+    [
+     "renew2",
+     "Ify: Every renewal too, for as long as you stay."
+    ],
+    [
+     "master",
+     "Ify: At ten paying customers I become a Master affiliate, so twenty percent."
+    ],
+    [
+     "usdt",
+     "Ify: Paid every month in USDT, or I put it straight into FTM."
+    ],
+    [
+     "code",
+     "Ify: And you get five percent off your first payment with my code."
+    ],
+    [
+     "cta",
+     "Ran: Your first referral, a friend or family? Vote below, then tap the link in our bio to apply."
+    ]
+   ],
+   "note": "Affiliate terms as on the site: 10% of every subscription payment, Master affiliates 20% (automatic at 10 paying customers), paid monthly in USDT or invested in FTM, 5% off the first payment with the code. Runway credits empty: stills with slow zoom."
   }
  ],
  "2026-11-24-1800": {

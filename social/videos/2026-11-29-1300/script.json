@@ -1,0 +1,42 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jessa: Wait, seriously, you get paid every time I subscribe?",
+  "see": ""
+ },
+ {
+  "id": "ten",
+  "vo": "Ify: Yep, ten percent of every single subscription payment you make.",
+  "see": ""
+ },
+ {
+  "id": "renew",
+  "vo": "Jessa: And when I renew?",
+  "see": ""
+ },
+ {
+  "id": "renew2",
+  "vo": "Ify: Every renewal too, for as long as you stay.",
+  "see": ""
+ },
+ {
+  "id": "master",
+  "vo": "Ify: At ten paying customers I become a Master affiliate, so twenty percent.",
+  "see": ""
+ },
+ {
+  "id": "usdt",
+  "vo": "Ify: Paid every month in USDT, or I put it straight into FTM.",
+  "see": ""
+ },
+ {
+  "id": "code",
+  "vo": "Ify: And you get five percent off your first payment with my code.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Ran: Your first referral, a friend or family? Vote below, then tap the link in our bio to apply.",
+  "see": ""
+ }
+]
