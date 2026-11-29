@@ -25,3 +25,7 @@ vid-2026-11-27-1300 and stories story-2026-11-27-0800/1200/1530 at the next free
 All nine jobs moved to session_016Q1GV74x4N2sCFVBuzgZUh (repo path /workspace/ftm-website, branch claude/intelligent-keller-d2tw5q); old triggers deleted.
 New ids: stories trig_01BRJFEXyinwVc8JkgbndgqP · 13:00 trig_01ByBvCPLWje9n7PA3WCyVwZ · review trig_013eeikJsTD18mKN6xxk5JAN · 6 p.m. trig_01UkZaVW3RKxaSBi1hTUVdJd · briefs trig_01FwLSKkJP3YwPbxh5R9C2hG · evening batch trig_01YLQT4hvpbkvDaMHRWqQWmP · midnight trig_01GEoBZApgz91vebdLRFxBqY · weekly trig_014JT1hmyTx438Zx1Btdawbf · Telegram 27 Nov trig_01VWJie5TfzMJfGczPwCXVxV.
 27 Nov 13:00 video scheduled (IG with collaborators, FB, TikTok, YouTube, LinkedIn); stories 0800/1200/1530 at 12:30/13:30/14:00. Metricool posted without approval prompts.
+
+
+## 29 Nov 2026: posting moved to FTM-WEB.COM
+Owner said yes: every daily job now fires into the FTM-WEB.COM session (session_015ASeiR4KkcEsuYPMxYb7QY), whose Metricool calls work. The FTM POSTING jobs are paused (not deleted; their prompts are read with get_trigger). New jobs: stories 07:22, 13:00 11:31, midnight 00:00, evening batch 21:37, 6 p.m. results 18:01 (off 30 Nov and 1 Dec), briefs 18:41, weekly Sat 17:38, review 13:47, November month summary 1 Dec 17:31.
