@@ -74,21 +74,9 @@
     {
       "path": "/api/v1/renew-cron",
       "schedule": "19 10 * * *"
-    },
-    {
-      "path": "/api/v1/investor?cron=weekly",
-      "schedule": "10 6 * * 6"
     }
   ],
   "rewrites": [
-    {
-      "source": "/investors",
-      "destination": "/investors.html"
-    },
-    {
-      "source": "/dataroom",
-      "destination": "/dataroom.html"
-    },
     {
       "source": "/api/v1/customer/:first(chat|investment|investments|leaderboard|market|kyc-profile)/:rest*",
       "destination": "/api/v1/customer/proxy?__p=:first/:rest*"
@@ -111,36 +99,6 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
-    },
-    {
-      "source": "/dataroom(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        }
-      ]
-    },
-    {
-      "source": "/investors(.*)",
-      "headers": [
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        }
-      ]
     }
   ],
   "functions": {
@@ -154,9 +112,6 @@
       "maxDuration": 60
     },
     "api/v1/news-cron.js": {
-      "maxDuration": 60
-    },
-    "api/v1/investor.js": {
       "maxDuration": 60
     }
   }

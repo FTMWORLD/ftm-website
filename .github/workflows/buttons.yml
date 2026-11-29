@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '20'
       - name: Install browser
-        run: npm i --no-save playwright@1.56.1 @simplewebauthn/server@13.3.3 web-push@3.6.7 pdf-lib@1.17.1 qrcode@1.5.4 && (for i in 1 2; do npx playwright install --with-deps chromium && exit 0; echo "browser install with system packages failed, retrying in 30s"; sleep 30; done; echo "Ubuntu package servers unreachable, installing the browser alone"; npx playwright install chromium)
+        run: npm i --no-save playwright@1.56.1 @simplewebauthn/server@13.3.3 web-push@3.6.7 && (for i in 1 2; do npx playwright install --with-deps chromium && exit 0; echo "browser install with system packages failed, retrying in 30s"; sleep 30; done; echo "Ubuntu package servers unreachable, installing the browser alone"; npx playwright install chromium)
       - name: Click every client-area button
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
@@ -38,7 +38,6 @@ jobs:
           node .github/tests/positions-live.js http://localhost:8765
           node .github/tests/affiliate-apply-path.js http://localhost:8765
           node .github/tests/staff-dot.js http://localhost:8765
-          node .github/tests/investor-room.js http://localhost:8765
           node .github/tests/withdraw-checks.js http://localhost:8765
           node .github/tests/market-links.js http://localhost:8765
           node .github/tests/community-api.js

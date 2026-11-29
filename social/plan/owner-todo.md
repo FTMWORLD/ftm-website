@@ -2,7 +2,6 @@
 Tick an item only when the owner says it is done.
 
 ## Done
-- [x] Invented sample quotes removed from the homepage under the investor brief's "no placeholder claims" (29 Nov; the Trustpilot button stays)
 - [x] Metricool connector set to Always allow: posting needs no Allow taps (owner confirmed, 29 Nov)
 - [x] Posting moved to this session (owner said yes, 29 Nov)
 - [x] Monthly plan 99 EUR (+1 month free) link and ID sent; live in the plan chooser (owner, 27 Nov)
@@ -19,13 +18,6 @@ Tick an item only when the owner says it is done.
 - [x] Trustpilot page claimed — 24 Nov ("Rate us on Trustpilot" button on the homepage)
 
 ## Open (most important first; order agreed with the owner 25 Nov)
-I1. [ ] Investor page /investors is built (preview, hidden from Google). Have the legal adviser approve its wording in writing, then say "launch investor page"
-I2. [ ] Decide: the homepage still offers "Investment: deposit into the FTM account and share in the profit". The brief says managed investment must stay a future product until legal approval, and the investor page says so. Say "hide Investment" (recommended) or keep it
-I3. [ ] Log in once at ftmwealthnation.com/dataroom with ftmwebnation@gmail.com and set up the authenticator app (needed for the control centre)
-I4. [ ] Upload to the data room (Documents tab): one-page teaser, full proposal, CAC documents, cap table and shareholder register, legal advice, product demo video, full MT5 backtest reports, broker statements from 4 Nov 2026
-I5. [ ] Add the live accounts in the data room (Live evidence tab): broker, server, account number and the FTM login email of each; the site then prepares a snapshot every Saturday for you to reconcile
-I6. [ ] Send: founder photograph; the two developers' names (if they agree to be shown); live accounts, paying customers and active test users as exact numbers; who approves weekly figures; legal adviser's name and date of the current advice
-I7. [ ] Confirm "Registered and trading since 2021" on the homepage matches the CAC certificate date
 00b. [ ] Ask FTM MACHINE: is the master account's history and positions feed to the website current? (site showed 7 open trades and no trade closed on 29 Nov)
 00a. [ ] URGENT (28 Nov): this session (FTM POSTING) now stops at an Allow prompt on every Metricool post, so 28 Nov 09:30, 13:00 and the 5 stories were NOT posted (videos and stories are built and live on the site). Either tap Allow when the prompt appears, or set this session's permission mode so Metricool posts run without asking
 A2. [ ] Decide: accept USDT for subscriptions (fast for Nigeria; can be added in a day) and/or open Paystack or Flutterwave (needs company documents) for naira cards, transfer and USSD
@@ -37,6 +29,7 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 01b. [ ] Runway developer credits: 23 left (not enough for one moving clip). Top up (e.g. USD 20 = 2,000 credits) before the next videos
 02. [ ] FTM staff → Finance: add the amounts and renewal dates you know (Contabo, Vercel, Supabase, domain, Claude, Metricool, Runway, ChatGPT) and the payment you made 2 days ago
 0. [ ] Reconnect LinkedIn in Metricool (Settings → Brand → LinkedIn → reconnect): the 25 Nov 13:25 post failed "401 Could not authenticate"; still failing 27 Nov 09:30 ("authentication failure")
+1. [ ] Say "remove them" for the invented sample quotes under "What our customers say" (free Trustpilot plan cannot show live reviews; keep the "Rate us on Trustpilot" button)
 2. [ ] Trustpilot: send members https://www.trustpilot.com/evaluate/ftmwealthnation.com (no TrustBox code needed: review-display widgets are paid; decide on a paid plan at about 20 reviews)
 3. [ ] Every day: answer comments and messages a few minutes after each post
 4. [ ] Ad test: Meta Ads Manager + payment card, then say "ads ready" (EUR 10 a day for 7 days)

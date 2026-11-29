@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /dataroom
 Sitemap: https://www.ftmwealthnation.com/sitemap.xml
