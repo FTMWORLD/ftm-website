@@ -2,6 +2,8 @@
 Tick an item only when the owner says it is done.
 
 ## Done
+- [x] Metricool connector set to Always allow: posting needs no Allow taps (owner confirmed, 29 Nov)
+- [x] Posting moved to this session (owner said yes, 29 Nov)
 - [x] Monthly plan 99 EUR (+1 month free) link and ID sent; live in the plan chooser (owner, 27 Nov)
 - [x] Allow rule for the Metricool connector added to .claude/settings.json (owner, 27 Nov)
 - [x] New session FTM POSTING started; it takes over the scheduled jobs (owner, 27 Nov)
@@ -16,7 +18,6 @@ Tick an item only when the owner says it is done.
 - [x] Trustpilot page claimed — 24 Nov ("Rate us on Trustpilot" button on the homepage)
 
 ## Open (most important first; order agreed with the owner 25 Nov)
-00a. [ ] Stop the Allow buttons for good: claude.ai/customize/connectors > Metricool > set createScheduledPost and updateScheduledPost to Always allow (29 Nov)
 00b. [ ] Ask FTM MACHINE: is the master account's history and positions feed to the website current? (site showed 7 open trades and no trade closed on 29 Nov)
 00c. [ ] Delete the old Nigeria ad reel that went out on Facebook on 28 Nov (Facebook Page > Reels > that reel > Delete)
 00a. [ ] URGENT (28 Nov): this session (FTM POSTING) now stops at an Allow prompt on every Metricool post, so 28 Nov 09:30, 13:00 and the 5 stories were NOT posted (videos and stories are built and live on the site). Either tap Allow when the prompt appears, or set this session's permission mode so Metricool posts run without asking
