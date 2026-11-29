@@ -19,11 +19,10 @@ Tick an item only when the owner says it is done.
 
 ## Open (most important first; order agreed with the owner 25 Nov)
 00b. [ ] Ask FTM MACHINE: is the master account's history and positions feed to the website current? (site showed 7 open trades and no trade closed on 29 Nov)
-00c. [ ] Delete the old Nigeria ad reel that went out on Facebook on 28 Nov (Facebook Page > Reels > that reel > Delete)
 00a. [ ] URGENT (28 Nov): this session (FTM POSTING) now stops at an Allow prompt on every Metricool post, so 28 Nov 09:30, 13:00 and the 5 stories were NOT posted (videos and stories are built and live on the site). Either tap Allow when the prompt appears, or set this session's permission mode so Metricool posts run without asking
 A2. [ ] Decide: accept USDT for subscriptions (fast for Nigeria; can be added in a day) and/or open Paystack or Flutterwave (needs company documents) for naira cards, transfer and USSD
 A3. [ ] Say "remove them" for "10M+ customers", "$1T+ monthly volume" and the off-topic reviews; give the company address/number and a WhatsApp number for the site (scam-wary visitors leave on these)
-A4. [ ] Boost the Nigeria ad (Sat 28 Nov, after 10:45): Instagram > the reel "Stuck in Lagos traffic?" > Boost reel > Goal: More website visits, link https://www.ftmwealthnation.com/?start=adng, button Learn more > Audience: Create your own, location Nigeria only, age 21–55 > €10 a day, 7 days > if asked, category Financial products and services > add card > Boost. (Reel + Facebook Reel are already scheduled; sign-ups show as source "adng".)
+A4. [ ] Boost the new Nigeria ad (vid-ad-ng-3, posted Mon 30 Nov 11:00): Instagram > the reel "Up at five" > Boost reel > Goal: More website visits, link https://www.ftmwealthnation.com/?start=adng, button Learn more > Audience: Create your own, location Nigeria only, age 21–55 > €10 a day, 7 days > if asked, category Financial products and services > add card > Boost.
 A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promoting unregistered online trading schemes an offence; consider a lawyer/SEC check before scaling ads there. India needs SEBI registration for Meta investment ads, so India is excluded
 00. [ ] When a Metricool "Allow" appears in the Claude session, tap it: mostly at about 21:40 (tomorrow's posts, one sitting) and about 18:05 (the 6 p.m. result)
 01. [ ] ElevenLabs: make sure the Creator plan is active (key saved 25 Nov, works)
