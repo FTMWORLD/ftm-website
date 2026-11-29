@@ -1,0 +1,32 @@
+[
+ {
+  "id": "hook",
+  "vo": "Monika: Have you actually opened your pension letter?",
+  "see": ""
+ },
+ {
+  "id": "quiet",
+  "vo": "George: That number at the bottom. Most people go quiet.",
+  "see": ""
+ },
+ {
+  "id": "stat",
+  "vo": "Wanjiku: Only thirty-five percent of working adults think their retirement is on track.",
+  "see": ""
+ },
+ {
+  "id": "kids",
+  "vo": "George: The kids keep growing. Time keeps moving.",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Ranbir: FTM Machine trades by fixed rules, on your own account, day and night. Pause it any time.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Monika: How old will you be in twenty forty? Vote below, and tap the link in our bio.",
+  "see": ""
+ }
+]

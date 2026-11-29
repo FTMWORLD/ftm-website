@@ -1,0 +1,32 @@
+[
+ {
+  "id": "hook",
+  "vo": "Sarah: It's Cyber Monday. Everyone is buying something today.",
+  "see": ""
+ },
+ {
+  "id": "gadget",
+  "vo": "Ayinde: A new phone. New shoes. Forgotten by January.",
+  "see": ""
+ },
+ {
+  "id": "time",
+  "vo": "Charlotte: What if this year, you bought back your time?",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Ayinde: FTM Machine trades five markets around the clock, while you get on with your day.",
+  "see": ""
+ },
+ {
+  "id": "sale",
+  "vo": "Sarah: And right now, every plan is up to fifty percent off.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Charlotte: Another gadget, or your time back? Vote below, and tap the link in our bio.",
+  "see": ""
+ }
+]
