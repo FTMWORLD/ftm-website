@@ -930,6 +930,17 @@
     ]
    ],
    "note": "Affiliate terms as on the site: 10% of every subscription payment, Master affiliates 20% (automatic at 10 paying customers), paid monthly in USDT or invested in FTM, 5% off the first payment with the code. Runway credits empty: stills with slow zoom."
+  },
+  {
+   "date": "2026-11-29-1800",
+   "slot": "18:00",
+   "format": "Last 24 hours (small profit day)",
+   "pct": 0.36,
+   "vote": {
+    "q": "What builds wealth?",
+    "a": "Small wins that add up",
+    "b": "One big bet"
+   }
   }
  ],
  "2026-11-24-1800": {
