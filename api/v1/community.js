@@ -109,6 +109,8 @@ async function resolveFromBoard(admin, S, idx, n) {
 }
 
 let dayMemo = {};
+// A result post held back by the owner (results/run hold): not in any feed, count or share link until its time (true = never).
+function held(x) { return !!(x && x.hold && (x.hold === true || Date.now() < Date.parse(x.hold))); }
 module.exports = async function handler(req, res) {
   if (req.method === 'GET' && req.query && req.query.avatar) {
     // profile pictures: /api/v1/community?avatar=<mid>&v=<version> (only members' opaque ids; images are small JPEGs)
@@ -183,7 +185,7 @@ module.exports = async function handler(req, res) {
     let x = null, nick = '';
     try {
       const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY), S = store(admin);
-      const P = await S.read('posts.json', { posts: [] }); x = P.posts.filter(p => p.id === id)[0] || null;
+      const P = await S.read('posts.json', { posts: [] }); x = P.posts.filter(p => p.id === id && !held(p))[0] || null;
       if (x && !x.ftm) { const idx = await S.read('index.json', { members: {} }); const m = idx.members[x.a]; if (!m) x = null; else nick = m.nickname; }
     } catch (e) { x = null; }
     const SITE = String(process.env.SITE_URL || 'https://www.ftmwealthnation.com').replace(/\/$/, '');
@@ -242,7 +244,7 @@ module.exports = async function handler(req, res) {
       if (mine && !!mine.sub !== paid) { mine.sub = paid; dirty = true; }
       if (dirty) await S.write('index.json', idx);
       const nb = await S.read('notif/' + me + '.json', { items: [], read: '' });
-      const ftmNew = (await S.read('posts.json', { posts: [] })).posts.filter(x => x.ftm && x.a !== me && x.t > (nb.read || '') && x.t > (mine && mine.since || '')).length;
+      const ftmNew = (await S.read('posts.json', { posts: [] })).posts.filter(x => x.ftm && !held(x) && x.a !== me && x.t > (nb.read || '') && x.t > (mine && mine.since || '')).length;
       return res.status(200).json({ ok: true, mid: me, paid, staff: ['owner', 'staff'].indexOf(await StaffLib.role(admin, user)) !== -1, notif_unread: nb.items.filter(x => x.t > (nb.read || '')).length + ftmNew,
         profile: mine ? { nickname: mine.nickname, bio: mine.bio || '', country: mine.country || '', visible: !!mine.visible, since: mine.since, av: mine.av || null } : { nickname: '', bio: '', country: '', visible: false, since: null, av: null },
         followers: followers(me), following: follows.length, blocked: blocks.filter(m => idx.members[m]).map(m => ({ mid: m, nickname: idx.members[m].nickname })) });
@@ -449,7 +451,7 @@ module.exports = async function handler(req, res) {
       const find = id => P.posts.filter(x => x.id === String(id || ''))[0];
       if (action === 'feed') {
         const sc = String(body.scope || 'all'), fol = new Set(follows);
-        let L = P.posts.filter(x => !hidden.has(x.a) && (x.ftm || idx.members[x.a]));
+        let L = P.posts.filter(x => !hidden.has(x.a) && !held(x) && (x.ftm || idx.members[x.a]));
         if (sc === 'following') L = L.filter(x => x.ftm || x.a === me || fol.has(x.a));
         else if (sc === 'ftm') L = L.filter(x => x.ftm);
         else if (sc === 'saved') L = L.filter(x => saves.indexOf(x.id) !== -1);
@@ -461,7 +463,7 @@ module.exports = async function handler(req, res) {
       }
       if (action === 'trending') {
         const since = new Date(Date.now() - 14 * 864e5).toISOString(), cnt = {};
-        P.posts.filter(x => x.t > since && !hidden.has(x.a)).forEach(x => tagsOf(x.x).forEach(t => { cnt[t] = (cnt[t] || 0) + 1 + (x.lk || []).length * 0.2; }));
+        P.posts.filter(x => x.t > since && !hidden.has(x.a) && !held(x)).forEach(x => tagsOf(x.x).forEach(t => { cnt[t] = (cnt[t] || 0) + 1 + (x.lk || []).length * 0.2; }));
         return res.status(200).json({ ok: true, tags: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 8) });
       }
       if (action === 'bookmark') {
@@ -471,7 +473,7 @@ module.exports = async function handler(req, res) {
       }
       if (action === 'notifs') {
         const nb = await S.read('notif/' + me + '.json', { items: [], read: '' }), prev = nb.read || '';
-        const ftmItems = P.posts.filter(x => x.ftm && x.a !== me && x.t > (mine && mine.since || '')).slice(-30).map(x => ({ k: 'ftm', by: x.a, post: x.id, x: Array.from(x.x || '').slice(0, 90).join(''), t: x.t }));
+        const ftmItems = P.posts.filter(x => x.ftm && !held(x) && x.a !== me && x.t > (mine && mine.since || '')).slice(-30).map(x => ({ k: 'ftm', by: x.a, post: x.id, x: Array.from(x.x || '').slice(0, 90).join(''), t: x.t }));
         const items = nb.items.concat(ftmItems).filter(n => !hidden.has(n.by) && (n.k === 'ftm' || n.f || idx.members[n.by])).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 60)
           .map(n => ({ kind: n.k, by: (n.k === 'ftm' || n.f) ? { mid: n.by, nickname: 'FTM', ftm: true } : who(n.by), post: n.post || null, text: n.x || '', t: n.t, unread: n.t > prev }));
         if (body.read) { nb.read = new Date().toISOString(); await S.write('notif/' + me + '.json', nb); }

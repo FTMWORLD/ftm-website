@@ -13,6 +13,8 @@ module.exports = async function handler(req, res) {
     const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
     if (req.query && req.query.welcome === 'sample') { const sm = await Journey.samples(admin, { lang: String(req.query.lang || 'en').slice(0, 6) }); return res.status(200).json({ ok: true, log: sm.log }); }
     const r = await Auto.run(admin, { deadline: Date.now() + 30000 });
+    // Posted FTM news results re-checked against the engine every morning too (api/_lib/results.js recheck)
+    if (!req.query.hop) { try { const rc = await require('../_lib/results').recheck(admin, {}); r.log = (r.log || []).concat(rc.log); } catch (e) { console.error('results recheck', e.message); } }
     // Welcome emails (free and paid series, replacing the Brevo automations), once a day after the Letter's work.
     try { const j = await Journey.run(admin, { deadline: Date.now() + 14000 }); r.log = (r.log || []).concat(j.log); if (j.more) r.more = true; } catch (e) { console.error('welcome emails', e.message); }
     if (r.more) {

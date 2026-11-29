@@ -49,6 +49,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
   const fs=require('fs'), mails=[]; global.fetch=async u=>{ const m=/\/i18n\/([\w-]+)\.json$/.exec(String(u)); if(m) return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(__dirname,'../../i18n/'+m[1]+'.json'),'utf8'))}; return {ok:false,json:async()=>({})}; };
   const Mail=require(path.join(__dirname,'../../api/_lib/mail.js')); Mail.sendMail=async m=>{ mails.push(m); return 'test'; };
   const R=require(path.join(__dirname,'../../api/_lib/results.js')), Calc=require(path.join(__dirname,'../../ftm-calc.js')), admin=fake.createClient();
+  const HOLD0=R.HOLD.splice(0); // the owner's hold (results.js HOLD) is tested on its own below
   const posts=()=>JSON.parse(files['posts.json']||'{"posts":[]}').posts;
   let r=await R.run(admin,{now:Date.UTC(2026,10,17,16,0)}); ok(!posts().length&&/not 18:00/.test(r.log[0]),'17:00 Berlin: nothing yet');
   r=await R.run(admin,{now:Date.UTC(2026,10,17,17,5)}); let P=posts(), c=(P[0]||{}).card||{};
@@ -58,6 +59,21 @@ const BASE=process.argv[2]||'http://localhost:8765';
   { const before=100000+1000+400; let f=1, b=before; [533.03,1586.38,-492.12].forEach(v=>{ f*=1+v/b; b+=v; }); ok(Math.abs(c.pct-(f-1)*100)<0.0001,'day % is time-weighted like the Calendar ('+c.pct.toFixed(4)+'%)'); }
   ok(/Tuesday, 17 November 2026: 3 trades closed, net \+\$1,627\.29/.test(P[0].x),'a short text for share links: '+P[0].x);
   r=await R.run(admin,{now:Date.UTC(2026,10,17,17,40)}); ok(posts().length===1,'never posted twice');
+  { // a trade the engine only delivered after the 18:00 post (29 Nov: a Sunday Bitcoin loss) -> the posted card is corrected, never left wrong
+    const keep=files['posts.json']; deals.push([U(10,17,13,22),-606.39,'BTCUSD','SELL']);
+    let rc=await R.recheck(admin,{now:Date.UTC(2026,10,17,17,50)}); let c2=posts()[0].card;
+    ok(c2.n===4&&Math.abs(c2.net-(533.03+1586.38-492.12-606.39))<0.005&&c2.fixed&&c2.was.n===3&&/corrected/.test(rc.log.join()),'a posted result that misses a late trade is corrected from the engine ('+rc.log.join()+')');
+    ok(/4 trades closed/.test(posts()[0].x),'the post text is corrected too');
+    rc=await R.recheck(admin,{now:Date.UTC(2026,10,17,17,55)}); ok(/matches/.test(rc.log.join()),'a second check finds nothing to change');
+    deals.pop(); rc=await R.recheck(admin,{now:Date.UTC(2026,10,17,18,0)}); ok(posts()[0].card.n===4&&/fewer trades/.test(rc.log.join()),'a re-read with fewer trades than posted is never applied');
+    files['posts.json']=keep; }
+  { // owner 30 Nov: "don't post any results again till Dec. 1" -> the card is stored hidden (customers' own emails still go out)
+    const keepP=files['posts.json'], keepD=files['results/posted.json']; R.HOLD.push({until:'2026-11-19',showMonthAt:'2026-11-20T17:00:00Z'});
+    const rh=await R.run(admin,{now:Date.UTC(2026,10,18,17,5)}), ph=posts().find(x=>x.res==='day-2026-11-18');
+    ok(ph&&ph.hold===true&&/held day-2026-11-18/.test(rh.log.join()),'a held day result is stored but hidden ('+rh.log.join()+')');
+    const C=require(path.join(__dirname,'../../api/v1/community.js')); void C;
+    ok(HOLD0.length===1&&HOLD0[0].until==='2026-12-01','the owner\'s hold runs until 1 December');
+    R.HOLD.splice(0); files['posts.json']=keepP; files['results/posted.json']=keepD; }
   { const fr=JSON.parse(fs.readFileSync(path.join(__dirname,'../../i18n/fr.json'),'utf8'));
     let mm=await R.mail(admin,{deadline:Date.now()+30000}), calls=1; while(mm.more&&calls<6){ mm=await R.mail(admin,{deadline:Date.now()+30000,chain:true}); calls++; }
     const mem=()=>mails.filter(m=>!/^Copy of /.test(m.subject)), to=x=>mem().filter(m=>m.to===x), one=x=>to(x)[0]||{}, copies=mails.filter(m=>/^Copy of /.test(m.subject));

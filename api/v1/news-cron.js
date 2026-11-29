@@ -12,7 +12,8 @@ module.exports = async function handler(req, res) {
     if (req.query && req.query.sample) { const admin0 = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY), r0 = await R.samples(admin0, String(req.query.sample)); console.log('news-cron samples', JSON.stringify(r0.log)); return res.status(200).json({ ok: true, log: r0.log }); }
     const t0 = Date.now(), hop0 = +req.query.hop || 0;
     const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
-    const r = await R.run(admin, {}), m = await R.mail(admin, { deadline: t0 + 30000, chain: hop0 > 0 }), log = r.log.concat(m.log);
+    let rc = { log: [] }; if (!hop0) { try { rc = await R.recheck(admin, {}); } catch (e) { rc = { log: ['recheck failed: ' + e.message] }; } }
+    const r = await R.run(admin, {}), m = await R.mail(admin, { deadline: t0 + 30000, chain: hop0 > 0 }), log = rc.log.concat(r.log, m.log);
     if (m.more) {
       const hop = hop0 + 1;
       if (hop <= 300) { const base = (process.env.SITE_URL || 'https://www.ftmwealthnation.com').replace(/\/$/, '');

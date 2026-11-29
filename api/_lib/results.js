@@ -122,6 +122,9 @@ function mailAccounts(A, isOwner) {
 }
 
 /* One run. Posts what is due at this local time; o.force posts today's day result now (staff/test). */
+/* Result posts the owner holds back (owner 30 Nov 2026: "don't post any results again till Dec. 1"). Cards dated before `until` are stored
+   hidden: day cards for good, the month card until showMonthAt (1 Dec 18:00 Berlin). Customers' own result emails are not affected. */
+const HOLD = [{ until: '2026-12-01', showMonthAt: '2026-12-01T17:00:00Z' }];
 async function run(admin, o) {
   o = o || {}; const now = o.now || Date.now(), lp = parts(now, TZ), log = [];
   if (!o.force && !(lp.h >= 18 || lp.h < 3)) return { log: ['not 18:00 in ' + TZ + ' (' + lp.h + ':' + String(lp.min).padStart(2, '0') + ')'] };
@@ -134,15 +137,44 @@ async function run(admin, o) {
   if (!todo.length) return { log: ['already posted ' + want.map(w => w.key).join(', ')] };
   const { m: acct, h, reader } = await master(admin), cur = acct.currency || 'USD';
   const Pst = await P.read(admin, 'posts.json', { posts: [] }); let t0 = Date.now();
+  const H0 = HOLD[0];
   for (const w of todo) {
     const card = cardFor(w.key, h, cur);
     const x = card.x; delete card.x;
-    Pst.posts.push({ id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'), a: P.midOf(reader.id), x, t: new Date(t0++).toISOString(), lk: [], c: [], ftm: true, card, res: w.key });
+    const post = { id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'), a: P.midOf(reader.id), x, t: new Date(t0++).toISOString(), lk: [], c: [], ftm: true, card, res: w.key };
+    // owner 30 Nov: no result posts until 1 December; the card is still stored (customers' own result emails go out) but not shown
+    if (H0 && w.key.replace(/^[a-z]+-/, '') < H0.until) { post.hold = /^month-/.test(w.key) ? H0.showMonthAt : true; log.push('held ' + w.key + (/^month-/.test(w.key) ? ' until ' + H0.showMonthAt : '')); }
+    Pst.posts.push(post);
     done.keys.push(w.key); log.push('posted ' + w.key);
   }
   done.keys = done.keys.slice(-400);
   await P.write(admin, 'posts.json', Pst); await P.write(admin, 'results/posted.json', done);
   return { log };
+}
+
+/* Posted results are re-checked against the engine's full history (29 Nov 2026: the 18:00 card for Sunday 29 Nov was posted before the
+   engine's statement reader caught up, so a Bitcoin loss was missing). A posted day, week or month card from the last few days that no
+   longer matches is corrected in place (card.fixed, card.was keep the record). A re-read with FEWER trades than were posted is never applied. */
+async function recheck(admin, o) {
+  o = o || {}; const now = o.now || Date.now(), log = [];
+  const P0 = await P.read(admin, 'posts.json', { posts: [] });
+  const cands = P0.posts.filter(p => p.ftm && p.card && p.res && /^(day|week|month)-/.test(p.res) && Date.parse(p.t) > now - 5 * 864e5);
+  if (!cands.length) return { log: ['recheck: nothing posted in the last 5 days'] };
+  const { m: acct, h } = o.master || await master(admin), cur = acct.currency || 'USD', fixes = {};
+  for (const p of cands) {
+    const nc = cardFor(p.res, h, cur); const x = nc.x; delete nc.x;
+    const same = nc.n === p.card.n && Math.abs((+nc.net || 0) - (+p.card.net || 0)) < 0.005;
+    if (same) continue;
+    if (nc.n < p.card.n) { log.push('recheck ' + p.res + ': engine now shows fewer trades (' + nc.n + ' < ' + p.card.n + '), left as posted'); continue; }
+    nc.fixed = new Date(now).toISOString(); nc.was = { n: p.card.n, net: p.card.net, pct: p.card.pct };
+    fixes[p.id] = { card: nc, x }; log.push('recheck ' + p.res + ': corrected ' + p.card.n + ' trades ' + p.card.net + ' -> ' + nc.n + ' trades ' + nc.net);
+  }
+  if (Object.keys(fixes).length) {
+    const P1 = await P.read(admin, 'posts.json', { posts: [] });
+    P1.posts.forEach(p => { if (fixes[p.id]) { p.card = fixes[p.id].card; if (fixes[p.id].x) p.x = fixes[p.id].x; } });
+    await P.write(admin, 'posts.json', P1);
+  }
+  return { log: log.length ? log : ['recheck: every posted result matches the engine'] };
 }
 
 /* The same result as an email, in the member's language (labels from the site's i18n files), times in FTM time (Berlin). */
@@ -336,4 +368,4 @@ async function samples(admin, which, so) {
   return { log };
 }
 
-module.exports = { master, run, mail, samples, emailFor, whyNone, vsMaster, cardFor, statementFor, ownAccounts, mailAccounts, parts, midnight, dayCard, periodCard, TZ };
+module.exports = { HOLD, master, run, recheck, mail, samples, emailFor, whyNone, vsMaster, cardFor, statementFor, ownAccounts, mailAccounts, parts, midnight, dayCard, periodCard, TZ };
