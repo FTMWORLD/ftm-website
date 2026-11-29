@@ -18,6 +18,11 @@ Tick an item only when the owner says it is done.
 - [x] Trustpilot page claimed — 24 Nov ("Rate us on Trustpilot" button on the homepage)
 
 ## Open (most important first; order agreed with the owner 25 Nov)
+I1. [ ] Investor page file (v2, 29 Nov): get the founder, the legal adviser and the developer to sign off in writing before sending it to any investor
+I2. [ ] Investor evidence to collect: live-account register from 4 Nov 2026 (ID, FTM or customer, broker, server, type, currency, start date); original MT5 and broker files for the first and latest period; one-page reconciliation signed and dated by the reporting owner
+I3. [ ] Investor company file: CAC certificate and filings, constitution, shareholder register and dated cap table, Class B term sheet, IP assignments, current written legal advice (Nigeria; Germany/EU separately)
+I4. [ ] Investor product and traction file: 2-3 minute demo, exact live-account, paying-customer and test-user counts on one date, 24-month financial model, founder photo and team bios
+I5. [ ] Decide where the private data room lives (not on our website): its own separate address, or a paid data-room service
 00b. [ ] Ask FTM MACHINE: is the master account's history and positions feed to the website current? (site showed 7 open trades and no trade closed on 29 Nov)
 00a. [ ] URGENT (28 Nov): this session (FTM POSTING) now stops at an Allow prompt on every Metricool post, so 28 Nov 09:30, 13:00 and the 5 stories were NOT posted (videos and stories are built and live on the site). Either tap Allow when the prompt appears, or set this session's permission mode so Metricool posts run without asking
 A2. [ ] Decide: accept USDT for subscriptions (fast for Nigeria; can be added in a day) and/or open Paystack or Flutterwave (needs company documents) for naira cards, transfer and USSD
