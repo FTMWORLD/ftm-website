@@ -197,37 +197,6 @@
    }
   },
   {
-   "date": "2026-11-30",
-   "stage": "Pillar · System",
-   "format": "Pillar System: short story with characters (rig), one clear scenario",
-   "title": "What tested rules mean",
-   "open": "Six years. Six thousand trades. One set of rules.",
-   "hook": "Six years. Six thousand trades. One set of rules.",
-   "scenes": [
-    [
-     "years",
-     "FTM MACHINE's rules were tested on six years of market data, from 2020 to 2026."
-    ],
-    [
-     "trades",
-     "Over six thousand trades across five markets, every one shown on the trust engine."
-    ],
-    [
-     "same",
-     "The same rules decide every trade: when to enter, how much to risk, when to exit."
-    ],
-    [
-     "machine",
-     "No mood, no guessing. Just a system that does the same thing every time."
-    ],
-    [
-     "cta",
-     "See every trade yourself. Start free at ftm wealth nation dot com."
-    ]
-   ],
-   "note": "Owner 22 Nov: 09:30 education built on FTM's three reasons (time, emotion, system). Real figures only."
-  },
-  {
    "date": "week-2026-11-20",
    "stage": "2 · Proof",
    "format": "Weekly recap (newsroom, real figures)",
@@ -941,6 +910,84 @@
     "a": "Small wins that add up",
     "b": "One big bet"
    }
+  },
+  {
+   "date": "2026-11-30",
+   "slot": "09:30",
+   "stage": "Pillar · Time",
+   "format": "Did you catch this? Pension letter eye-opener (one family, emotional)",
+   "audience": "30–55, working people with a pension",
+   "sound": "house",
+   "voice": "ElevenLabs mixed: Monika (Indian), George (British), Wanjiku (Kenyan), Ranbir (Indian); natural pace 1.05, energetic",
+   "title": "Have you opened your pension letter?",
+   "vote": {
+    "q": "In 2040 you'll be…",
+    "a": "Under 50",
+    "b": "Over 50"
+   },
+   "open": "Monika: Have you actually opened your pension letter?",
+   "scenes": [
+    [
+     "quiet",
+     "George: That number at the bottom. Most people go quiet."
+    ],
+    [
+     "stat",
+     "Wanjiku: Only thirty-five percent of working adults think their retirement is on track."
+    ],
+    [
+     "kids",
+     "George: The kids keep growing. Time keeps moving."
+    ],
+    [
+     "machine",
+     "Ranbir: FTM Machine trades by fixed rules, on your own account, day and night. Pause it any time."
+    ],
+    [
+     "cta",
+     "Monika: How old will you be in twenty forty? Vote below, and tap the link in our bio."
+    ]
+   ],
+   "source": "US Federal Reserve, SHED 2025 (35% of non-retired adults think their retirement savings are on track)"
+  },
+  {
+   "date": "2026-11-30-1300",
+   "slot": "13:00",
+   "stage": "Today's reality · Cyber Monday",
+   "format": "Cyber Monday contrast: things you buy vs time you buy back (own animation over two images)",
+   "audience": "working people shopping today",
+   "sound": "bright",
+   "voice": "ElevenLabs mixed: Sarah (American), Ayinde (British Nigerian), Charlotte (South African); natural pace, energetic",
+   "title": "This Cyber Monday, buy back your time",
+   "vote": {
+    "q": "Your Cyber Monday buy?",
+    "a": "Another gadget",
+    "b": "My time back"
+   },
+   "open": "Sarah: It's Cyber Monday. Everyone is buying something today.",
+   "scenes": [
+    [
+     "gadget",
+     "Ayinde: A new phone. New shoes. Forgotten by January."
+    ],
+    [
+     "time",
+     "Charlotte: What if this year, you bought back your time?"
+    ],
+    [
+     "machine",
+     "Ayinde: FTM Machine trades five markets around the clock, while you get on with your day."
+    ],
+    [
+     "sale",
+     "Sarah: And right now, every plan is up to fifty percent off."
+    ],
+    [
+     "cta",
+     "Charlotte: Another gadget, or your time back? Vote below, and tap the link in our bio."
+    ]
+   ],
+   "note": "Owner 29 Nov: no results posts until the 1 Dec month summary, so the brief's November recap is replaced by Cyber Monday. Sale = site banner: up to 50% off every plan until 1 January 2028."
   }
  ],
  "2026-11-24-1800": {
