@@ -10,8 +10,16 @@ tmp = tempfile.mkdtemp()
 parts = []
 for i, s in enumerate(slides):
     p = os.path.join(tmp, 'p%d.mp4' % i)
-    vf = ("scale=1080:-1,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x0b1640,"
-          "zoompan=z='min(zoom+0.0007,1.04)':d=%d:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,format=yuv420p" % int(per * 30))
+    # owner 29 Nov ("ours is so messy, the others are clean"): TikTok/Reels lay their own tabs (top), buttons (right edge)
+    # and caption (bottom ~25%) over the video. SAFE=1 (default) keeps every slide inside the visible safe zone:
+    # x 40..880, y 330..1480, slightly left of centre, the badge just above it, so nothing important sits under the app.
+    if os.environ.get('SAFE', '1') == '1':
+        bx, by, bw, bh = 40, 330, 840, 1150
+        vf = ("scale=w=%d:h=%d:force_original_aspect_ratio=decrease,pad=1080:1920:%d+(%d-iw)/2:%d+(%d-ih)/2:color=0x0b1640,"
+              "zoompan=z='min(zoom+0.0005,1.03)':d=%d:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,format=yuv420p" % (bw, bh, bx, bw, by, bh, int(per * 30)))
+    else:
+      vf = ("scale=1080:-1,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x0b1640,"
+            "zoompan=z='min(zoom+0.0007,1.04)':d=%d:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,format=yuv420p" % int(per * 30))
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-loop', '1', '-i', s, '-vf', vf, '-t', str(per), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', p], check=True)
     parts.append(p)
 if len(parts) == 1:
@@ -46,7 +54,7 @@ if os.environ.get('TAP', '1') != '0':
     d.text((86 * S2, H // 2), txt, font=fnt, fill='white', anchor='lm')
     im = im.resize((W // S2, H // S2), Image.LANCZOS); tapf = os.path.join(tmp, 'tap.png'); im.save(tapf)
     v2 = os.path.join(tmp, 'vt.mp4')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-loop', '1', '-i', tapf, '-filter_complex', "[1]format=rgba,fade=in:st=0.3:d=0.4:alpha=1[t];[0][t]overlay=(W-w)/2:150:shortest=1,format=yuv420p", '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', v2], check=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-loop', '1', '-i', tapf, '-filter_complex', "[1]format=rgba,fade=in:st=0.3:d=0.4:alpha=1[t];[0][t]overlay=%s:shortest=1,format=yuv420p" % ('460-w/2:244' if os.environ.get('SAFE', '1') == '1' else '(W-w)/2:150'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', v2], check=True)
     vid = v2
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', wav, '-filter_complex', '[1]loudnorm=I=-14:TP=-1.5:LRA=7[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', out], check=True)
 print('ok', out, round(tot, 1))
