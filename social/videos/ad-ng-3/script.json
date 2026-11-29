@@ -1,0 +1,32 @@
+[
+ {
+  "id": "hook",
+  "vo": "Ifeoma: Up at five.",
+  "see": ""
+ },
+ {
+  "id": "fuel",
+  "vo": "Ifeoma: Hours in fuel queues.",
+  "see": ""
+ },
+ {
+  "id": "shop",
+  "vo": "Ifeoma: On your feet till night.",
+  "see": ""
+ },
+ {
+  "id": "missed",
+  "vo": "Ifeoma: And the market moves without you.",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Ifeoma: Now FTM Machine works for you.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Tolu: More time for family. Start today.",
+  "see": ""
+ }
+]

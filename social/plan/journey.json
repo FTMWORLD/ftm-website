@@ -988,6 +988,41 @@
     ]
    ],
    "note": "Owner 29 Nov: no results posts until the 1 Dec month summary, so the brief's November recap is replaced by Cyber Monday. Sale = site banner: up to 50% off every plan until 1 January 2028."
+  },
+  {
+   "date": "ad-ng-3",
+   "slot": "paid ad",
+   "stage": "Paid ad · Nigeria",
+   "format": "14 s emotional arc: the daily grind (traffic, fuel queue, shop till night) → the market moves without you → relief: FTM MACHINE works for you → more time for family",
+   "audience": "working people in Nigeria",
+   "sound": "cinema",
+   "voice": "ElevenLabs: Ifeoma (bright Nigerian, ads) + Tolu (energetic Nigerian); natural pace 1.0, style 0.75",
+   "title": "More time for family",
+   "vote": null,
+   "open": "Ifeoma: Up at five.",
+   "scenes": [
+    [
+     "fuel",
+     "Ifeoma: Hours in fuel queues."
+    ],
+    [
+     "shop",
+     "Ifeoma: On your feet till night."
+    ],
+    [
+     "missed",
+     "Ifeoma: And the market moves without you."
+    ],
+    [
+     "machine",
+     "Ifeoma: Now FTM Machine works for you."
+    ],
+    [
+     "cta",
+     "Tolu: More time for family. Start today."
+    ]
+   ],
+   "note": "Owner 28-29 Nov: the old ad was too fast, had no emotion, the voices sounded low and tired, and said 'gold moves'. This one: slower natural pace, brighter voices, an emotional arc (grind → missing out → relief → family), 'the market moves', sharper picture, still about 14 s. Paid-ad risk line on the end card."
   }
  ],
  "2026-11-24-1800": {

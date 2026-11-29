@@ -25,7 +25,7 @@ const SHADE=(a,b)=>`<div class="shade" style="background:linear-gradient(180deg,
 const LOGO=(s)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}"><rect width="120" height="120" rx="35" fill="#1F3A93"/><path d="M30 85 L55 57 L72 73 L96 41" stroke="#D4AF37" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 /*__SCENES__*/
 let S=[],T=[],TOTAL=0;
-window.setup=function(scenes,durs,amp){if(amp)window.AMP=amp;S=scenes;let a=0.3;T=[];S.forEach((s,i)=>{T.push(a);a+=durs[i]+0.6});TOTAL=a+0.9;window.TOTAL=TOTAL;return {TOTAL,T}};
+window.setup=function(scenes,durs,amp){if(amp)window.AMP=amp;S=scenes;let a=0.3;T=[];S.forEach((s,i)=>{T.push(a);a+=durs[i]+(window.GAP||0.6)});TOTAL=a+0.9;window.TOTAL=TOTAL;return {TOTAL,T}};
 window.render=function(t){
  document.getElementById('bar').style.width=(t/TOTAL*100)+'%';
  let i=0;for(let k=0;k<S.length;k++)if(t>=T[k]-0.3)i=k;
