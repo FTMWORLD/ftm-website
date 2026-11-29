@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTM Data Room</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B1440">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#0B1440;--navy2:#152a7a;--blue:#1F3A93;--gold:#D4AF37;--gold2:#E3B62F;--red:#E5323E;--ink:#0b1440;--text:#3b4363;--mute:#6b7391;--line:#e3e7f1;--soft:#f5f7fc;--ok:#166534;--okbg:#E9F8EF;--warn:#8a6d12;--warnbg:#FFF6DC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--soft);font-size:15px;line-height:1.55;overflow-x:hidden}
+[hidden]{display:none!important}
+a{color:var(--blue)}
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.who{margin-inline-start:auto;display:flex;align-items:center;gap:12px;font-size:13.5px;color:#c9d1ef;min-width:0}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;font-size:14.5px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-red{background:var(--red);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(227,182,47,.6);padding:8px 14px;font-size:13.5px}
+.btn-sm{padding:7px 13px;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+h1{font-size:28px;color:var(--ink);margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;color:var(--ink);margin:0 0 12px}
+h3{font-size:16px;color:var(--ink);margin:0 0 8px}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.login{max-width:440px;margin:56px auto}
+.login .card{padding:34px;box-shadow:0 30px 60px -40px rgba(11,20,64,.4)}
+.lock{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#0B1440,#1F3A93);color:var(--gold2);margin-bottom:18px}
+.lock svg{width:26px;height:26px}
+.fld{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.fld label{font-size:13px;font-weight:700;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,58,147,.12)}
+input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--red)}
+.code{font-size:26px;letter-spacing:.4em;text-align:center;font-weight:800}
+.msg{min-height:1.2em;color:var(--red);font-size:14px;margin:10px 0 0}
+.msg.ok{color:var(--ok)}
+.full{width:100%}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--warnbg);border:1px solid #f1df9c;color:#5b4a10;border-radius:14px;padding:14px 16px;font-size:14px;margin:0 0 20px}
+.notice svg{width:20px;height:20px;flex:none;margin-top:1px}
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-bottom:18px}
+.hello .meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EEF1F8;color:var(--navy2)}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.red{background:#FDECEE;color:#b4232e}
+.folders{display:grid;gap:12px}
+.folder{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.folder summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
+.folder summary::-webkit-details-marker{display:none}
+.folder .num{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(160deg,#0B1440,#1F3A93);color:var(--gold2);font-weight:800;font-size:14px;flex:none}
+.folder.locked .num{background:#EEF1F8;color:#9aa3c7}
+.folder .t{flex:1;min-width:0}
+.folder .t b{display:block;color:var(--ink);font-size:15.5px}
+.folder .t small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder .cnt{font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.folder .chev{width:18px;height:18px;color:var(--mute);transition:transform .2s;flex:none}
+.folder[open] .chev{transform:rotate(180deg)}
+.files{border-top:1px solid var(--line)}
+.file{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #f0f2f8}
+.file:last-child{border-bottom:0}
+.file .ic{width:34px;height:34px;border-radius:9px;background:#FDECEE;color:#b4232e;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
+.file .nm{flex:1;min-width:0}
+.file .nm b{display:block;color:var(--ink);font-size:14.5px;overflow-wrap:anywhere}
+.file .nm small{color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+.file .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.empty{padding:16px 18px;color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button{font:inherit;font-weight:700;font-size:14px;color:var(--mute);background:transparent;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;position:relative}
+.tabs button.on{background:var(--navy);color:#fff}
+.tabs button i{position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tile b{display:block;font-size:26px;color:var(--ink);margin-top:4px}
+.chk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chk .card{padding:16px}
+.chk ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.chk li{display:flex;gap:8px;align-items:flex-start}
+.chk li::before{content:"";width:14px;height:14px;flex:none;margin-top:3px;border-radius:50%;border:2px solid #cfd5e6}
+.chk li.done::before{border-color:#2fae74;background:#2fae74}
+.chk li.done{color:var(--ok)}
+.list{display:grid;gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.item .hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}
+.item .hd b{color:var(--ink);font-size:15.5px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:14px}
+.kv span{color:var(--mute)}
+.kv div{color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.inline{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.inline .fld{margin:0;min-width:140px;flex:1}
+.fchecks{display:flex;flex-wrap:wrap;gap:6px}
+.fchecks label{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);background:#F3F5FA;border-radius:999px;padding:5px 10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #eef0f6;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.qr .q{width:180px;height:180px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.qr .q svg{width:100%;height:100%}
+.sec-k{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#F3F5FA;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);z-index:50;max-width:calc(100% - 32px)}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:40px}
+.foot b{color:#a9861d}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.chk{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){.main{padding:20px 14px 48px}.top .in{padding:0 14px}.brand small{display:none}.who span{max-width:130px}.file{flex-wrap:wrap}.file .act{width:100%;justify-content:flex-start;padding-left:46px}.kv{grid-template-columns:1fr}.kv span{margin-top:6px}.login{margin:28px auto}.login .card{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/investors"><img src="/email-logo.png" alt="" width="32" height="32">FTM<small>Data room</small></a>
+  <div class="who" id="who" hidden><span id="whoMail"></span><button class="btn btn-ghost" id="logout" type="button">Log out</button></div>
+</div></header>
+
+<main class="main">
+  <section class="login" id="vLogin">
+    <div class="card">
+      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h1>FTM data room</h1>
+      <p class="mute" id="lHint">For approved investors and advisers. Enter your email and we send you a one-time code.</p>
+      <form id="fStart" novalidate>
+        <div class="fld"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" required></div>
+        <button class="btn btn-red full" type="submit">Send my code</button>
+      </form>
+      <form id="fCode" hidden novalidate>
+        <div class="fld"><label for="lCode">6-digit code from your email</label><input id="lCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+        <div class="fld" id="totpF" hidden><label for="lTotp">Code from your authenticator app</label><input id="lTotp" class="code" inputmode="numeric" maxlength="6"></div>
+        <button class="btn btn-red full" type="submit">Log in</button>
+        <p class="small" style="margin:12px 0 0"><a href="#" id="lBack">Use another email or send a new code</a></p>
+      </form>
+      <p class="msg" id="lMsg" role="alert"></p>
+    </div>
+    <p class="foot">No access yet? <a href="/investors#request">Request a private investor review</a>.</p>
+  </section>
+
+  <section id="vMfa" hidden>
+    <div class="card" style="max-width:640px;margin:20px auto">
+      <h1>Protect your access</h1>
+      <p class="mute" id="mfaWhy">Add an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…). From then on you log in with the email code and the app code.</p>
+      <div class="qr"><div class="q" id="mfaQr"></div><div style="flex:1;min-width:220px"><p class="small mute" style="margin:0 0 6px">Scan the code, or enter this key in the app:</p><div class="sec-k" id="mfaKey"></div><p class="small" style="margin:10px 0 0"><a href="#" id="mfaLink">Open in an authenticator app on this phone</a></p></div></div>
+      <form id="fMfa" class="inline" novalidate><div class="fld"><label for="mfaCode">Code from the app</label><input id="mfaCode" class="code" inputmode="numeric" maxlength="6"></div><button class="btn btn-red" type="submit">Turn on</button></form>
+      <p class="msg" id="mfaMsg"></p>
+      <p class="small" id="mfaSkip" hidden style="margin:12px 0 0"><a href="#">Not now</a></p>
+    </div>
+  </section>
+
+  <section id="vRoom" hidden>
+    <div class="hello"><div><h1 id="rHello">Welcome</h1><p class="mute" style="margin:0" id="rSub">Your personal access to FTM's evidence.</p></div><div class="meta" id="rMeta"></div></div>
+    <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Confidential.</b> These documents are shared with you personally for your review of FTM. Each PDF carries your name, email and the date. Every view and download is recorded. Please do not forward them.</div></div>
+    <div class="folders" id="rFolders"></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><h2>Ask a question</h2><p class="small mute" style="margin:0 0 10px">Your question goes to the founder. Answers come by email or in your next meeting.</p><textarea id="qText" rows="4" maxlength="1500"></textarea><button class="btn btn-navy" id="qSend" type="button" style="margin-top:10px">Send question</button><p class="msg" id="qMsg"></p></div>
+      <div class="card"><h2>Your access</h2><div class="kv" id="rAccess"></div><p class="small" style="margin:14px 0 0" id="rMfaL"></p></div>
+    </div>
+  </section>
+
+  <section id="vAdmin" hidden>
+    <div class="hello"><div><h1>Data room control centre</h1><p class="mute" style="margin:0">Requests, investors, documents, live evidence and every access, in one place.</p></div><div class="meta"><a class="btn btn-line btn-sm" href="/investors" target="_blank" rel="noopener">Investor page</a><button class="btn btn-line btn-sm" id="aRefresh" type="button">Refresh</button></div></div>
+    <nav class="tabs" id="aTabs">
+      <button data-t="overview" class="on">Overview</button><button data-t="requests">Requests</button><button data-t="investors">Investors</button><button data-t="documents">Documents</button><button data-t="evidence">Live evidence</button><button data-t="followups">Follow-ups</button><button data-t="activity">Activity</button>
+    </nav>
+    <div id="aBody"></div>
+  </section>
+  <p class="foot" id="foot" hidden><b>Invest today, secure tomorrow.</b><br>Follow The Market Ltd. · Confidential</p>
+</main>
+
+<script>
+(function(){
+  var API='/api/v1/investor', T=null, ME=null, OV=null, tab='overview', pendingEmail='';
+  try{ T=sessionStorage.getItem('ftmDR')||null; }catch(e){}
+  var $=function(id){ return document.getElementById(id); };
+  var E=function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  function toast(t){ var d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },3200); }
+  function call(body,raw){
+    return fetch(API,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},T?{Authorization:'Bearer '+T}:{}),body:JSON.stringify(body)}).then(function(r){
+      if(raw) return r;
+      return r.json().catch(function(){ return {ok:false}; }).then(function(j){ if(r.status===401&&j.error==='LOGIN'&&T){ out(); } j._s=r.status; return j; });
+    });
+  }
+  function show(v){ ['vLogin','vMfa','vRoom','vAdmin'].forEach(function(x){ $(x).hidden=x!==v; }); $('who').hidden=v==='vLogin'; $('foot').hidden=v==='vLogin'; window.scrollTo(0,0); }
+  function setT(t){ T=t; try{ if(t) sessionStorage.setItem('ftmDR',t); else sessionStorage.removeItem('ftmDR'); }catch(e){} }
+  function out(){ if(T) call({action:'logout'}).catch(function(){}); setT(null); ME=null; OV=null; show('vLogin'); $('fCode').hidden=true; $('fStart').hidden=false; }
+  $('logout').onclick=out;
+  $('fStart').onsubmit=function(e){ e.preventDefault(); var em=$('lEmail').value.trim().toLowerCase(); $('lMsg').className='msg'; $('lMsg').textContent='';
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){ $('lMsg').textContent='Please enter a valid email.'; return; }
+    var b=e.target.querySelector('button'); b.disabled=true;
+    call({action:'login_start',email:em}).then(function(j){ b.disabled=false;
+      if(j.ok){ pendingEmail=em; $('fStart').hidden=true; $('fCode').hidden=false; $('lMsg').className='msg ok'; $('lMsg').textContent='If this email has access, a code is on its way. It expires in 10 minutes.'; $('lCode').focus(); }
+      else $('lMsg').textContent=j.error==='LOCKED'?'Too many attempts. Try again in '+(j.minutes||15)+' minutes.':j.error==='LIMIT'?'Too many codes requested. Try again in an hour.':'Something went wrong. Please try again.';
+    }).catch(function(){ b.disabled=false; $('lMsg').textContent='No connection. Please try again.'; });
+  };
+  $('lBack').onclick=function(e){ e.preventDefault(); $('fCode').hidden=true; $('fStart').hidden=false; $('totpF').hidden=true; $('lMsg').textContent=''; };
+  $('fCode').onsubmit=function(e){ e.preventDefault(); var c=$('lCode').value.replace(/\D/g,''), t=$('lTotp').value.replace(/\D/g,''); $('lMsg').className='msg'; $('lMsg').textContent='';
+    if(c.length!==6){ $('lMsg').textContent='Enter the 6-digit code from your email.'; return; }
+    var b=e.target.querySelector('button[type=submit]'); b.disabled=true;
+    call({action:'login_verify',email:pendingEmail,code:c,totp:t||undefined}).then(function(j){ b.disabled=false;
+      if(j.ok&&j.need_totp){ $('totpF').hidden=false; $('lTotp').focus(); $('lMsg').className='msg ok'; $('lMsg').textContent='Now enter the code from your authenticator app.'; return; }
+      if(j.ok&&j.token){ setT(j.token); $('lCode').value=''; $('lTotp').value=''; load(j.needs_mfa_setup); return; }
+      $('lMsg').textContent=j.error==='LOCKED'?'Too many attempts. Your login is locked for 15 minutes.':'That code is not right or has expired.';
+    }).catch(function(){ b.disabled=false; $('lMsg').textContent='No connection. Please try again.'; });
+  };
+  var mfaUri='';
+  function mfa(forced){
+    show('vMfa'); $('mfaSkip').hidden=!!forced; $('mfaWhy').textContent=forced?'Administrators need an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…). Set it up once; from then on you log in with the email code and the app code.':'Add an authenticator app for extra protection. From then on you log in with the email code and the app code.';
+    $('mfaQr').innerHTML=''; $('mfaKey').textContent='…';
+    call({action:'mfa_enroll'}).then(function(j){ if(!j.ok){ $('mfaMsg').textContent=j.error==='ALREADY'?'Already on.':'Could not start. Please refresh.'; return; } $('mfaQr').innerHTML=j.svg||''; $('mfaKey').textContent=j.secret.replace(/(.{4})/g,'$1 ').trim(); mfaUri=j.uri; });
+  }
+  $('mfaLink').onclick=function(e){ e.preventDefault(); if(mfaUri) location.href=mfaUri; };
+  $('mfaSkip').onclick=function(e){ e.preventDefault(); load(); };
+  $('fMfa').onsubmit=function(e){ e.preventDefault(); var c=$('mfaCode').value.replace(/\D/g,''); if(c.length!==6){ $('mfaMsg').textContent='Enter the 6-digit code from the app.'; return; }
+    call({action:'mfa_confirm',code:c}).then(function(j){ if(j.ok){ setT(j.token); toast('Authenticator app is on.'); load(); } else $('mfaMsg').textContent='That code is not right. Check the time on your phone and try again.'; });
+  };
+  function load(forceMfa){
+    call({action:'me'}).then(function(j){
+      if(!j.ok){ out(); return; }
+      ME=j; $('whoMail').textContent=j.email;
+      if(j.role==='admin'&&!j.mfa){ mfa(true); return; }
+      if(forceMfa){ mfa(true); return; }
+      if(j.role==='admin'){ show('vAdmin'); admin(); } else { show('vRoom'); room(); }
+    });
+  }
+  function ext(n){ return (String(n||'').match(/\.([a-z0-9]+)$/i)||['',''])[1].toUpperCase().slice(0,4)||'FILE'; }
+  function size(b){ return b==null?'':b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'; }
+  function openFile(id,v,dl){
+    var w=dl?null:window.open('','_blank');
+    if(w) try{ w.document.write('<p style="font:15px Inter,Arial;padding:24px;color:#0b1440">Opening the document…</p>'); }catch(e){}
+    call({action:'file',id:id,v:v,download:!!dl},true).then(function(r){
+      var ct=r.headers.get('content-type')||'';
+      if(/pdf/.test(ct)) return r.blob().then(function(b){ var u=URL.createObjectURL(b), cd=r.headers.get('content-disposition')||'', nm=(cd.match(/filename="([^"]+)"/)||[])[1]||'document.pdf';
+        if(dl){ var a=document.createElement('a'); a.href=u; a.download=nm; document.body.appendChild(a); a.click(); a.remove(); } else if(w) w.location.href=u; else location.href=u; setTimeout(function(){ URL.revokeObjectURL(u); },120000); });
+      return r.json().then(function(j){ if(j.ok&&j.url){ if(w) w.location.href=j.url; else location.href=j.url; } else { if(w) w.close(); toast(j.error==='DENIED'?'This document is not part of your access.':'The document could not be opened.'); if(r.status===401) out(); } });
+    }).catch(function(){ if(w) w.close(); toast('No connection.'); });
+  }
+  function fileRow(f,admin){
+    var vs=f.versions||[], older=admin&&vs.length>1?'<details style="margin-top:4px"><summary class="small" style="cursor:pointer;color:var(--blue)">'+(vs.length-1)+' earlier version'+(vs.length>2?'s':'')+'</summary>'+vs.slice(0,-1).reverse().map(function(x){ return '<div class="small">v'+x.v+' · '+E(x.name)+' · '+E((x.at||'').slice(0,10))+' '+(x.by?'· '+E(x.by):'')+' <a href="#" data-open="'+E(f.id)+'" data-v="'+x.v+'">open</a></div>'; }).join('')+'</details>':'';
+    var tags=(admin&&f.status==='draft'?'<span class="pill red">Draft</span> ':'')+(admin&&f.sensitive?'<span class="pill warn">Sensitive</span> ':'')+(admin&&f.req?'<span class="pill">'+E(f.req)+'</span> ':'');
+    return '<div class="file"><div class="ic">'+E(ext(f.name))+'</div><div class="nm"><b>'+E(f.title)+'</b><small>'+E(f.name)+' · '+E(f.date||'')+(f.size?' · '+size(f.size):'')+'</small>'+(tags?'<div style="margin-top:4px">'+tags+'</div>':'')+older+'</div><div class="act"><button class="btn btn-line btn-sm" data-open="'+E(f.id)+'">Open</button><button class="btn btn-line btn-sm" data-dl="'+E(f.id)+'">Download</button>'+(admin?'<button class="btn btn-line btn-sm" data-newv="'+E(f.id)+'" data-folder="'+E(f.folder)+'">New version</button><button class="btn btn-line btn-sm" data-hide="'+E(f.id)+'">Hide</button>':'')+'</div></div>';
+  }
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]'); if(o){ e.preventDefault(); openFile(o.getAttribute('data-open'),o.getAttribute('data-v')?+o.getAttribute('data-v'):undefined,false); return; }
+    var d=e.target.closest('[data-dl]'); if(d){ e.preventDefault(); openFile(d.getAttribute('data-dl'),undefined,true); return; }
+  });
+  function room(){
+    var j=ME; $('rHello').textContent='Welcome'+(j.name?', '+j.name.split(' ')[0]:'');
+    $('rMeta').innerHTML='<span class="pill ok">Access until '+E(j.expires)+'</span>'+(j.updated?'<span class="pill">Last updated '+E(j.updated.slice(0,10))+'</span>':'');
+    var byF={}; (j.files||[]).forEach(function(f){ (byF[f.folder]=byF[f.folder]||[]).push(f); });
+    $('rFolders').innerHTML=j.folders.map(function(f){
+      var fs=byF[f.id]||[];
+      if(!f.open) return '<div class="folder locked"><summary style="cursor:default"><div class="num">'+f.id+'</div><div class="t"><b>'+E(f.name)+'</b><small>Opens as the review progresses.</small></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg></summary></div>';
+      return '<details class="folder"'+(fs.length?' open':'')+'><summary><div class="num">'+f.id+'</div><div class="t"><b>'+E(f.name)+'</b><small>'+E(f.about)+'</small></div><span class="cnt">'+fs.length+' file'+(fs.length===1?'':'s')+'</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></summary><div class="files">'+(fs.length?fs.map(function(x){ return fileRow(x,false); }).join(''):'<div class="empty">Documents for this folder are being prepared.</div>')+'</div></details>';
+    }).join('');
+    var st={request:'Request',intro_call:'Introduction',demo:'Product demonstration',diligence:'Due diligence',decision:'Decision',closed:'Closed'};
+    $('rAccess').innerHTML='<span>Email</span><div>'+E(j.email)+'</div><span>Stage</span><div>'+E(st[j.stage]||j.stage||'')+'</div><span>Access until</span><div>'+E(j.expires)+'</div><span>Folders</span><div>'+j.folders.filter(function(f){ return f.open; }).map(function(f){ return f.id; }).join(', ')+'</div>';
+    $('rMfaL').innerHTML=j.mfa?'<span class="pill ok">Authenticator app on</span>':'<a href="#" id="addMfa">Add an authenticator app</a> for extra protection.';
+    var am=$('addMfa'); if(am) am.onclick=function(e){ e.preventDefault(); mfa(false); };
+  }
+  $('qSend').onclick=function(){ var q=$('qText').value.trim(); if(q.length<3){ $('qMsg').textContent='Please write your question.'; return; } $('qSend').disabled=true;
+    call({action:'ask',question:q}).then(function(j){ $('qSend').disabled=false; if(j.ok){ $('qText').value=''; $('qMsg').className='msg ok'; $('qMsg').textContent='Sent. The founder has your question.'; } else { $('qMsg').className='msg'; $('qMsg').textContent='Could not send. Please try again.'; } }); };
+
+  var FN={}, ST=['request','intro_call','demo','diligence','decision','closed'], STL={request:'Request',intro_call:'Introduction call',demo:'Product demonstration',diligence:'Due diligence',decision:'Decision',closed:'Closed'};
+  function admin(){ $('aBody').innerHTML='<p class="mute">Loading…</p>'; call({action:'overview'}).then(function(j){ if(!j.ok){ $('aBody').innerHTML='<p class="msg">'+(j.error==='MFA_REQUIRED'?'Authenticator app required.':'Could not load.')+'</p>'; return; } OV=j; j.folders.forEach(function(f){ FN[f.id]=f.name; }); dots(); render(); }); }
+  function dots(){ var nr=(OV.requests||[]).filter(function(r){ return r.status==='new'; }).length, nf=(OV.followups||[]).filter(function(f){ return f.status==='open'; }).length, ns=(OV.snapshots||[]).filter(function(s){ return s.status==='draft'; }).length;
+    document.querySelectorAll('#aTabs button').forEach(function(b){ var t=b.getAttribute('data-t'), on=(t==='requests'&&nr)||(t==='followups'&&nf)||(t==='evidence'&&ns); var i=b.querySelector('i'); if(on&&!i) b.insertAdjacentHTML('beforeend','<i></i>'); if(!on&&i) i.remove(); }); }
+  $('aTabs').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; tab=b.getAttribute('data-t'); history.replaceState(null,'','#'+tab); document.querySelectorAll('#aTabs button').forEach(function(x){ x.classList.toggle('on',x===b); }); render(); };
+  $('aRefresh').onclick=admin;
+  function fchecks(sel,name){ return '<div class="fchecks">'+OV.folders.map(function(f){ return '<label title="'+E(f.name)+'"><input type="checkbox" name="'+name+'" value="'+f.id+'"'+((sel||[]).indexOf(f.id)!==-1?' checked':'')+'>'+f.id+'</label>'; }).join('')+'</div>'; }
+  function stSel(v,id){ return '<select id="'+id+'">'+ST.map(function(s){ return '<option value="'+s+'"'+(s===v?' selected':'')+'>'+STL[s]+'</option>'; }).join('')+'</select>'; }
+  function d30(){ return new Date(Date.now()+30*864e5).toISOString().slice(0,10); }
+  function picked(root,name){ return [].slice.call(root.querySelectorAll('input[name="'+name+'"]:checked')).map(function(x){ return x.value; }); }
+  function render(){
+    var h='', j=OV;
+    if(tab==='overview'){
+      var a=j.analytics;
+      h+='<div class="tiles"><div class="tile"><small>Page visits, 7 days</small><b>'+a.visits_7d+'</b></div><div class="tile"><small>Page visits, 30 days</small><b>'+a.visits_30d+'</b></div><div class="tile"><small>Access requests</small><b>'+a.requests+'</b></div><div class="tile"><small>Approved investors</small><b>'+a.approved+'</b></div><div class="tile"><small>Active access now</small><b>'+a.active+'</b></div><div class="tile"><small>In meetings or later</small><b>'+a.meetings+'</b></div><div class="tile"><small>In due diligence</small><b>'+a.diligence+'</b></div><div class="tile"><small>Document opens, 30 days</small><b>'+a.downloads_30d+'</b></div></div>';
+      var srcs=Object.keys(a.sources||{}); if(srcs.length) h+='<p class="small mute">Visits by link: '+srcs.map(function(s){ return E(s)+' '+a.sources[s]; }).join(' · ')+'</p>';
+      h+='<h2 style="margin-top:8px">What each folder still needs</h2><p class="small mute" style="margin:-6px 0 12px">From the investor brief. Tick happens when you upload a file and choose the item it covers. Investors never see this list.</p><div class="chk">'+j.folders.map(function(f){ var c=j.checklist[f.id]||[], d=c.filter(function(x){ return x.done; }).length; return '<div class="card"><h3>'+f.id+' · '+E(f.name)+' <span class="pill '+(d===c.length?'ok':'warn')+'">'+d+'/'+c.length+'</span></h3><ul>'+c.map(function(x){ return '<li class="'+(x.done?'done':'')+'">'+E(x.item)+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
+    }
+    if(tab==='requests'){
+      var rq=j.requests||[]; if(!rq.length) h='<div class="card"><p class="mute" style="margin:0">No requests yet. They arrive from the investor page.</p></div>';
+      else h='<div class="list">'+rq.map(function(r){ var pill=r.status==='new'?'<span class="pill red">New</span>':r.status==='approved'?'<span class="pill ok">Approved</span>':'<span class="pill">Declined</span>';
+        return '<div class="item" data-req="'+E(r.id)+'"><div class="hd"><b>'+E(r.name)+'</b><span class="mute">'+E(r.org)+'</span>'+pill+'<span class="small mute">'+E((r.at||'').slice(0,16).replace('T',' '))+' · '+E(r.id)+'</span></div><div class="kv"><span>Work email</span><div>'+E(r.email)+'</div><span>Website / LinkedIn</span><div>'+(r.web?'<a href="'+E(r.web)+'" target="_blank" rel="noopener noreferrer">'+E(r.web)+'</a>':'-')+'</div><span>Role</span><div>'+E(r.role)+'</div><span>Focus</span><div>'+E(r.focus)+'</div><span>Typical ticket</span><div>'+E(r.ticket)+'</div><span>Geography</span><div>'+E(r.geo)+'</div><span>Wants</span><div>'+(r.next==='call'?'20-minute introduction':'Private investor review')+'</div><span>Reason</span><div>'+E(r.reason)+'</div>'+(r.decided_by?'<span>Decision</span><div>'+E(r.status)+' by '+E(r.decided_by)+' on '+E((r.decided_at||'').slice(0,10))+(r.note?' · '+E(r.note):'')+'</div>':'')+'</div>'
+          +(r.status==='new'?'<div class="inline"><div class="fld"><label>Folders to open</label>'+fchecks(['00'],'rf-'+E(r.id))+'</div><div class="fld"><label>Access until</label><input type="date" class="rq-exp" value="'+d30()+'"></div><div class="fld"><label>Stage</label>'+stSel('intro_call','rs-'+E(r.id))+'</div><div class="fld"><label>Note (internal)</label><input class="rq-note" maxlength="500" placeholder="How you verified them"></div></div><div class="inline"><button class="btn btn-red btn-sm" data-dec="approve">Approve and send login</button><button class="btn btn-line btn-sm" data-dec="decline">Decline</button><button class="btn btn-line btn-sm" data-dec="delete">Delete personal data</button></div>':(r.status==='declined'?'<div class="inline"><button class="btn btn-line btn-sm" data-dec="delete">Delete personal data</button></div>':''))+'</div>'; }).join('')+'</div>';
+    }
+    if(tab==='investors'){
+      h='<div class="card" style="margin-bottom:14px"><h2>Give access directly</h2><p class="small mute" style="margin:-4px 0 10px">For an investor or adviser you already verified outside the form.</p><div class="inline" id="gNew"><div class="fld"><label>Email</label><input id="gE" type="email"></div><div class="fld"><label>Name</label><input id="gN"></div><div class="fld"><label>Organisation</label><input id="gO"></div><div class="fld"><label>Access until</label><input id="gX" type="date" value="'+d30()+'"></div></div><div class="inline"><div class="fld"><label>Folders</label>'+fchecks(['00'],'gF')+'</div><div class="fld"><label>Stage</label>'+stSel('intro_call','gS')+'</div><button class="btn btn-red btn-sm" id="gAdd">Give access and send login</button></div></div>';
+      h+='<div class="list">'+(j.grants||[]).map(function(g){ var live=g.status==='active'&&(!g.expires||g.expires>=new Date().toISOString().slice(0,10)); var vw=(j.viewed||{})[g.email]||{}, vk=Object.keys(vw);
+        return '<div class="item" data-grant="'+E(g.email)+'"><div class="hd"><b>'+E(g.name||g.email)+'</b><span class="mute">'+E(g.org||'')+'</span><span class="pill '+(live?'ok':'red')+'">'+(g.status==='revoked'?'Revoked':live?'Active':'Expired')+'</span><span class="small mute">'+E(g.email)+'</span></div>'
+          +'<div class="inline"><div class="fld"><label>Folders</label>'+fchecks(g.folders,'gf')+'</div><div class="fld"><label>Access until</label><input type="date" class="g-exp" value="'+E(g.expires||'')+'"></div><div class="fld"><label>Stage</label>'+stSel(g.stage,'gs-'+E(g.email))+'</div><label class="small" style="display:flex;gap:6px;align-items:center;font-weight:700;color:var(--ink)"><input type="checkbox" class="g-sens"'+(g.sensitive?' checked':'')+'>May see sensitive files</label></div>'
+          +'<div class="inline"><button class="btn btn-navy btn-sm" data-gsave>Save</button>'+(g.status==='revoked'?'<button class="btn btn-line btn-sm" data-grestore>Restore access</button>':'<button class="btn btn-line btn-sm" data-grevoke>Revoke access now</button>')+'</div>'
+          +'<details style="margin-top:12px"><summary class="small" style="cursor:pointer;color:var(--blue);font-weight:700">Documents viewed ('+vk.length+')</summary>'+(vk.length?'<table style="margin-top:6px"><tr><th>Document</th><th>Opens</th><th>Last</th></tr>'+vk.map(function(k){ return '<tr><td>'+E(vw[k].title||k)+'</td><td>'+vw[k].n+'</td><td>'+E((vw[k].at||'').slice(0,16).replace('T',' '))+'</td></tr>'; }).join('')+'</table>':'<p class="small mute">Nothing opened yet.</p>')+'</details></div>'; }).join('')+'</div>';
+    }
+    if(tab==='documents'){
+      h='<div class="card" style="margin-bottom:14px"><h2>Upload a document</h2><p class="small mute" style="margin:-4px 0 10px">The file is named YYYY-MM-DD_Document_Name_vN automatically. Nothing is ever overwritten: a new upload of the same document becomes the next version and the original stays.</p><div class="inline"><div class="fld"><label>Folder</label><select id="uF">'+j.folders.map(function(f){ return '<option value="'+f.id+'">'+f.id+' · '+E(f.name)+'</option>'; }).join('')+'</select></div><div class="fld"><label>Covers checklist item</label><select id="uR"></select></div></div><div class="inline"><div class="fld"><label>Title investors see</label><input id="uT" maxlength="140" placeholder="e.g. CAC certificate of incorporation"></div><div class="fld"><label>Document date</label><input id="uD" type="date" value="'+new Date().toISOString().slice(0,10)+'"></div></div><div class="inline"><div class="fld"><label>File</label><input id="uFile" type="file"></div><label class="small" style="display:flex;gap:6px;align-items:center;font-weight:700;color:var(--ink)"><input type="checkbox" id="uS">Sensitive (only investors you mark)</label><button class="btn btn-red btn-sm" id="uGo">Upload</button></div><p class="msg" id="uMsg"></p><input type="file" id="uNewV" hidden></div>';
+      var byF={}; (j.files||[]).forEach(function(f){ (byF[f.folder]=byF[f.folder]||[]).push(f); });
+      h+='<div class="folders">'+j.folders.map(function(f){ var fs=byF[f.id]||[]; return '<details class="folder"'+(fs.length?' open':'')+'><summary><div class="num">'+f.id+'</div><div class="t"><b>'+E(f.name)+'</b><small>'+E(f.about)+'</small></div><span class="cnt">'+fs.length+'</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></summary><div class="files">'+(fs.length?fs.map(function(x){ return fileRow(x,true); }).join(''):'<div class="empty">Empty.</div>')+'</div></details>'; }).join('')+'</div>';
+      if((j.hidden||[]).length) h+='<h2 style="margin-top:20px">Hidden documents</h2><div class="list">'+j.hidden.map(function(f){ return '<div class="item"><div class="hd"><b>'+E(f.title)+'</b><span class="pill">'+f.folder+'</span><button class="btn btn-line btn-sm" data-unhide="'+E(f.id)+'">Show again</button></div></div>'; }).join('')+'</div>';
+    }
+    if(tab==='evidence'){
+      h='<div class="card" style="margin-bottom:14px"><h2>Live-account register</h2><p class="small mute" style="margin:-4px 0 10px">Every Saturday the site reads each account below from the FTM engine and prepares a draft snapshot. Investors see it only after you reconcile it with the broker statement.</p>'
+        +'<div class="tw"><table><tr><th>ID</th><th>Owner type</th><th>Broker / server</th><th>Type</th><th>Currency</th><th>Live start</th><th>Engine login</th><th>Account</th><th>Permission</th><th></th></tr>'+(j.register||[]).map(function(x){ return '<tr><td>'+E(x.id)+'</td><td>'+E(x.owner_type)+'</td><td>'+E(x.broker)+'<br><span class="mute">'+E(x.server)+'</span></td><td>'+E(x.account_type)+'</td><td>'+E(x.currency)+'</td><td>'+E(x.live_start)+'</td><td>'+E(x.login_email)+'</td><td>'+E(x.account_number)+'</td><td>'+E(x.permission)+'</td><td><button class="btn btn-line btn-sm" data-regrm="'+E(x.id)+'">Remove</button></td></tr>'; }).join('')+'</table></div>'
+        +'<div class="inline"><div class="fld"><label>ID</label><input id="rI" placeholder="LA-01"></div><div class="fld"><label>Owner type</label><select id="rO"><option>FTM company account</option><option>Founder account</option><option>Customer account (written permission)</option><option>Customer account (anonymised)</option></select></div><div class="fld"><label>Broker</label><input id="rB"></div><div class="fld"><label>Server</label><input id="rSv"></div></div><div class="inline"><div class="fld"><label>Account type</label><select id="rT"><option>Real</option><option>Demo</option></select></div><div class="fld"><label>Currency</label><input id="rC" placeholder="USD"></div><div class="fld"><label>Live start date</label><input id="rL" type="date" value="2026-11-04"></div><div class="fld"><label>FTM login email of the account</label><input id="rE" type="email"></div><div class="fld"><label>MT5 account number</label><input id="rN"></div></div><div class="inline"><div class="fld"><label>Permission</label><input id="rP" placeholder="Company account / written permission dated … / anonymise"></div><button class="btn btn-navy btn-sm" id="rAdd">Add to register</button></div></div>';
+      var finals=(j.files||[]).filter(function(f){ return f.folder==='03'&&f.status!=='draft'; });
+      h+='<div class="card"><h2>Weekly snapshots</h2><div class="inline" style="margin:0 0 12px"><button class="btn btn-line btn-sm" id="snRun">Prepare this week\'s drafts now</button></div>'+((j.snapshots||[]).length?'<div class="list">'+j.snapshots.map(function(s){ var f=s.figures||{}, pc=function(x){ return x==null?'-':(x>=0?'+':'')+Number(x).toFixed(2)+'%'; }, n=function(x){ return x==null?'-':Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+        return '<div class="item" data-snap="'+E(s.key)+'"><div class="hd"><b>'+E(s.account)+' · week ending '+E(s.week_ending)+'</b>'+(s.status==='approved'?'<span class="pill ok">Reconciled by '+E(s.reviewed.by)+' on '+E(s.reviewed.date)+'</span>':'<span class="pill red">Draft, investors cannot see it</span>')+'<button class="btn btn-line btn-sm" data-open="'+E(s.file)+'">Open PDF</button></div>'
+          +'<div class="kv"><span>Ending balance</span><div>'+n(f.ending_balance)+' '+E(f.currency||'')+'</div><span>Realised P/L</span><div>'+n(f.realised_pl)+'</div><span>Net return (time-weighted)</span><div>'+pc(f.net_return_pct)+'</div><span>Since live start</span><div>'+pc(f.since_live_pct)+'</div><span>Max drawdown</span><div>'+(f.max_drawdown_pct==null?'-':f.max_drawdown_pct.toFixed(2)+'%')+'</div><span>Trades</span><div>'+E(f.trades)+' ('+E(f.wins)+' in profit)</div><span>Deposits / withdrawals</span><div>'+n(f.deposits)+' / '+n(f.withdrawals)+'</div></div>'
+          +(s.status!=='approved'?'<div class="inline"><div class="fld"><label>Broker statement it matches (folder 03)</label><select class="sn-src"><option value="">Choose the uploaded statement</option>'+finals.map(function(x){ return '<option value="'+E(x.id)+'">'+E(x.title)+' · '+E(x.name)+'</option>'; }).join('')+'</select></div><div class="fld"><label>Reconciled by (name)</label><input class="sn-by"></div><div class="fld"><label>Date</label><input type="date" class="sn-d" value="'+new Date().toISOString().slice(0,10)+'"></div><button class="btn btn-red btn-sm" data-snok>Record reconciliation</button></div>':'')+'</div>'; }).join('')+'</div>':'<p class="mute" style="margin:0">No snapshots yet. Add an account to the register first.</p>')+'</div>';
+    }
+    if(tab==='followups'){
+      h='<div class="card" style="margin-bottom:14px"><h2>Record a follow-up</h2><div class="inline"><div class="fld"><label>Investor email</label><input id="fI" type="email"></div><div class="fld"><label>Question or request</label><input id="fQ"></div></div><div class="inline"><div class="fld"><label>Owner</label><input id="fO"></div><div class="fld"><label>Requested file</label><input id="fFi"></div><div class="fld"><label>Delivery date</label><input id="fD" type="date"></div><div class="fld"><label>Next decision date</label><input id="fN" type="date"></div><button class="btn btn-navy btn-sm" id="fAdd">Add</button></div></div>';
+      h+='<div class="list">'+(j.followups||[]).map(function(q){ return '<div class="item" data-fu="'+E(q.id)+'"><div class="hd"><b>'+E(q.investor)+'</b><span class="pill '+(q.status==='open'?'red':'ok')+'">'+(q.status==='open'?'Open':'Done')+'</span><span class="small mute">'+E((q.at||'').slice(0,16).replace('T',' '))+'</span></div><p style="margin:0 0 8px;white-space:pre-wrap;color:var(--ink)">'+E(q.question)+'</p><div class="inline"><div class="fld"><label>Owner</label><input class="fu-o" value="'+E(q.owner)+'"></div><div class="fld"><label>Requested file</label><input class="fu-f" value="'+E(q.file)+'"></div><div class="fld"><label>Delivery date</label><input type="date" class="fu-d" value="'+E(q.due)+'"></div><div class="fld"><label>Next decision</label><input type="date" class="fu-n" value="'+E(q.next_decision)+'"></div></div><div class="inline"><div class="fld"><label>Answer / outcome</label><input class="fu-a" value="'+E(q.answer||'')+'"></div><button class="btn btn-navy btn-sm" data-fusave>Save</button>'+(q.status==='open'?'<button class="btn btn-line btn-sm" data-fudone>Mark done</button>':'')+'</div></div>'; }).join('')+'</div>';
+    }
+    if(tab==='activity'){
+      var lab={login:'Logged in',login_fail:'Failed login',login_denied:'Login without access',view:'Viewed',download:'Downloaded',upload:'Uploaded',request:'Access request',grant_created:'Access given',grant_changed:'Access changed',access_revoked:'Access revoked',request_approved:'Request approved',request_declined:'Request declined',request_deleted:'Request deleted',room_opened:'Opened the data room',denied:'Refused',question:'Asked a question',followup:'Follow-up saved',file_changed:'Document changed',register_changed:'Register changed',snapshot_run:'Snapshots prepared',snapshot_reconciled:'Snapshot reconciled',mfa_on:'Authenticator on',logout:'Logged out'};
+      h='<div class="tw"><table><tr><th>When (UTC)</th><th>Who</th><th>What</th><th>Details</th></tr>'+(j.log||[]).map(function(e){ var d=e.title||e.investor||e.file||e.id||e.why||''; return '<tr><td>'+E((e.at||'').slice(0,16).replace('T',' '))+'</td><td>'+E(e.who||'')+'</td><td>'+E(lab[e.ev]||e.ev)+'</td><td>'+E(d)+(e.v?' v'+e.v:'')+'</td></tr>'; }).join('')+'</table></div>';
+    }
+    $('aBody').innerHTML=h; wire();
+  }
+  function reqItems(){ var f=$('uF'), r=$('uR'); if(!f||!r) return; var c=(OV.checklist[f.value]||[]); r.innerHTML='<option value="">Other document</option>'+c.map(function(x){ return '<option'+(x.done?'':' style="font-weight:700"')+'>'+E(x.item)+'</option>'; }).join(''); }
+  function upload(file,meta,done){
+    call(Object.assign({action:'upload_url',filename:file.name,type:file.type,size:file.size},meta)).then(function(j){
+      if(!j.ok){ done('Could not prepare the upload ('+(j.error||'error')+').'); return; }
+      return fetch(j.url,{method:'PUT',headers:{'content-type':file.type||'application/octet-stream'},body:file}).then(function(r){
+        if(!r.ok){ done('The upload was refused ('+r.status+').'); return; }
+        return call({action:'upload_done',path:j.path}).then(function(k){ done(k.ok?null:'Upload saved but not registered ('+(k.error||'')+').',j.name); });
+      });
+    }).catch(function(){ done('No connection.'); });
+  }
+  var newVFor=null;
+  function wire(){
+    var root=$('aBody');
+    root.querySelectorAll('[data-req]').forEach(function(it){ it.querySelectorAll('[data-dec]').forEach(function(b){ b.onclick=function(){ var dec=b.getAttribute('data-dec'), id=it.getAttribute('data-req');
+      if(dec==='delete'&&!confirm('Delete this request and its personal data? This cannot be undone.')) return;
+      var body={action:'decide',id:id,decision:dec,note:(it.querySelector('.rq-note')||{}).value||''};
+      if(dec==='approve'){ body.folders=picked(it,'rf-'+id); body.expires=it.querySelector('.rq-exp').value; body.stage=$('rs-'+id).value; if(!body.folders.length){ toast('Choose at least one folder.'); return; } }
+      b.disabled=true; call(body).then(function(j){ toast(j.ok?(dec==='approve'?'Approved. Login email sent.':dec==='decline'?'Declined.':'Deleted.'):'Could not save.'); admin(); }); }; }); });
+    var ga=$('gAdd'); if(ga) ga.onclick=function(){ var em=$('gE').value.trim(); if(!em){ toast('Enter an email.'); return; } var fs=picked($('aBody'),'gF'); if(!fs.length){ toast('Choose at least one folder.'); return; }
+      ga.disabled=true; call({action:'grant',email:em,name:$('gN').value,org:$('gO').value,folders:fs,expires:$('gX').value,stage:$('gS').value}).then(function(j){ toast(j.ok?'Access given. Login email sent.':'Could not save.'); admin(); }); };
+    root.querySelectorAll('[data-grant]').forEach(function(it){ var em=it.getAttribute('data-grant'), g=(OV.grants||[]).find(function(x){ return x.email===em; });
+      var save=function(status){ return call({action:'grant',email:em,name:g.name,org:g.org,folders:picked(it,'gf'),expires:it.querySelector('.g-exp').value,stage:$('gs-'+em).value,sensitive:it.querySelector('.g-sens').checked,status:status||'active'}).then(function(j){ toast(j.ok?(status==='revoked'?'Access revoked. It stops now.':'Saved.'):'Could not save.'); admin(); }); };
+      it.querySelector('[data-gsave]').onclick=function(){ save(g.status==='revoked'?'revoked':'active'); };
+      var rv=it.querySelector('[data-grevoke]'); if(rv) rv.onclick=function(){ if(confirm('Revoke access for '+em+' now?')) save('revoked'); };
+      var rs=it.querySelector('[data-grestore]'); if(rs) rs.onclick=function(){ save('active'); }; });
+    var uf=$('uF'); if(uf){ uf.onchange=function(){ reqItems(); $('uS').checked=['01','05','07'].indexOf(uf.value)!==-1; }; reqItems(); }
+    var ug=$('uGo'); if(ug) ug.onclick=function(){ var f=$('uFile').files[0]; if(!f){ $('uMsg').textContent='Choose a file.'; return; } var t=$('uT').value.trim()||$('uR').value; if(!t){ $('uMsg').textContent='Give the document a title.'; return; }
+      ug.disabled=true; $('uMsg').className='msg ok'; $('uMsg').textContent='Uploading…';
+      upload(f,{folder:$('uF').value,title:t,docname:t,req:$('uR').value,date:$('uD').value,sensitive:$('uS').checked},function(err,name){ ug.disabled=false; if(err){ $('uMsg').className='msg'; $('uMsg').textContent=err; return; } toast('Uploaded as '+name); admin(); }); };
+    root.querySelectorAll('[data-newv]').forEach(function(b){ b.onclick=function(){ newVFor={id:b.getAttribute('data-newv'),folder:b.getAttribute('data-folder')}; $('uNewV').value=''; $('uNewV').click(); }; });
+    var nv=$('uNewV'); if(nv) nv.onchange=function(){ var f=nv.files[0]; if(!f||!newVFor) return; toast('Uploading new version…');
+      upload(f,{folder:newVFor.folder,id:newVFor.id,date:new Date().toISOString().slice(0,10)},function(err,name){ toast(err||('New version saved: '+name)); if(!err) admin(); }); };
+    root.querySelectorAll('[data-hide]').forEach(function(b){ b.onclick=function(){ if(!confirm('Hide this document from everyone? It is kept and can be shown again.')) return; call({action:'file_set',id:b.getAttribute('data-hide'),hidden:true}).then(function(){ admin(); }); }; });
+    root.querySelectorAll('[data-unhide]').forEach(function(b){ b.onclick=function(){ call({action:'file_set',id:b.getAttribute('data-unhide'),hidden:false}).then(function(){ admin(); }); }; });
+    var ra=$('rAdd'); if(ra) ra.onclick=function(){ var b={action:'register',id:$('rI').value.trim(),owner_type:$('rO').value,broker:$('rB').value,server:$('rSv').value,account_type:$('rT').value,currency:$('rC').value,live_start:$('rL').value,login_email:$('rE').value,account_number:$('rN').value,permission:$('rP').value||$('rO').value};
+      if(!b.login_email||!b.account_number){ toast('The FTM login email and account number are needed.'); return; } call(b).then(function(j){ toast(j.ok?'Added to the register.':'Could not save.'); admin(); }); };
+    root.querySelectorAll('[data-regrm]').forEach(function(b){ b.onclick=function(){ if(confirm('Remove this account from the register? Snapshots already made stay.')) call({action:'register',remove:b.getAttribute('data-regrm')}).then(function(){ admin(); }); }; });
+    var sr=$('snRun'); if(sr) sr.onclick=function(){ sr.disabled=true; sr.textContent='Reading the engine…'; call({action:'snapshot_run'}).then(function(j){ var bad=(j.results||[]).filter(function(x){ return !x.ok; }); toast(!j.ok?'Could not run.':bad.length?bad.map(function(x){ return x.account+': '+x.error; }).join(' · '):'Drafts prepared.'); admin(); }); };
+    root.querySelectorAll('[data-snap]').forEach(function(it){ var b=it.querySelector('[data-snok]'); if(!b) return; b.onclick=function(){ var src=it.querySelector('.sn-src').value, by=it.querySelector('.sn-by').value.trim();
+      if(!src){ toast('Upload the broker statement to folder 03 first, then choose it.'); return; } if(by.length<3){ toast('Enter the name of the person who reconciled it.'); return; }
+      b.disabled=true; call({action:'snapshot_review',key:it.getAttribute('data-snap'),source:src,reviewer:by,date:it.querySelector('.sn-d').value}).then(function(j){ toast(j.ok?'Reconciled. Investors with folder 03 can now see it.':'Could not save.'); admin(); }); }; });
+    var fa=$('fAdd'); if(fa) fa.onclick=function(){ if(!$('fQ').value.trim()){ toast('Write the question or request.'); return; } call({action:'followup',investor:$('fI').value,question:$('fQ').value,owner:$('fO').value,file:$('fFi').value,due:$('fD').value,next_decision:$('fN').value}).then(function(){ admin(); }); };
+    root.querySelectorAll('[data-fu]').forEach(function(it){ var id=it.getAttribute('data-fu'), g=function(c){ return it.querySelector(c).value; };
+      var sv=function(st){ call({action:'followup',id:id,owner:g('.fu-o'),file:g('.fu-f'),due:g('.fu-d'),next_decision:g('.fu-n'),answer:g('.fu-a'),status:st}).then(function(){ toast('Saved.'); admin(); }); };
+      it.querySelector('[data-fusave]').onclick=function(){ sv(undefined); }; var dn=it.querySelector('[data-fudone]'); if(dn) dn.onclick=function(){ sv('done'); }; });
+  }
+  var h0=(location.hash||'').slice(1); if(['overview','requests','investors','documents','evidence','followups','activity'].indexOf(h0)!==-1){ tab=h0; document.querySelectorAll('#aTabs button').forEach(function(x){ x.classList.toggle('on',x.getAttribute('data-t')===tab); }); }
+  if(T) load(); else show('vLogin');
+})();
+</script>
+</body>
+</html>

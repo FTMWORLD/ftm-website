@@ -8,6 +8,8 @@
     "@anthropic-ai/sdk": "^0.133.0",
     "@simplewebauthn/server": "^13.2.2",
     "nodemailer": "6.10.1",
-    "web-push": "3.6.7"
+    "web-push": "3.6.7",
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4"
   }
 }

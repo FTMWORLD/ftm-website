@@ -194,3 +194,7 @@ FTM MACHINE answers all three: it is in the market around the clock, has no emot
 ## Reminders for the owner
 - The owner's open to-do list lives in social/plan/owner-todo.md.
 - Every step we ask the owner to do, and every idea that needs him, goes on that list at once (owner 25 Nov: "always add them to my list so I don't forget"). Show it (✅ done, ⬜ open) at the end of every round of work with the owner, and tick an item only when he says it is done (owner 24 Nov: "I always want to see them").
+
+## Investors and data room (owner brief, 29 November 2026)
+- /investors (investors.html) shows only facts approved in the brief; no return, profit or drawdown figures, no licence claims, no placeholder figures. It stays noindex and unlinked until the legal adviser approves it in writing.
+- The data room (/dataroom, api/v1/investor.js) never sends confidential files by email; access is per person, per folder, with expiry, and everything is logged. Investor-facing figures come only from the engine and are shown to investors only after someone reconciles them to the broker statement. Details in HANDOFF.md.
