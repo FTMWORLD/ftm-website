@@ -4,6 +4,12 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-11-29 — SENDER 1.13 ON BOTH MASTER TERMINALS (no engine change; standby 19:34, master 19:43 Berlin, each with the owner's "Install now" in chat; not committed yet)
+
+- One line changed: the Sender's deposit / withdrawal sum (balance_ops_total in every heartbeat and event) read the history up to TimeCurrent() + 1 day, the last-quote clock that stands still when nothing ticks (the same flaw as the statement script fixed earlier today); it now reads every deal the terminal holds. Version strings 1.13. Nothing else changed; no chart input touched.
+- Installed with ops/update-ftm-ea.ps1 under the file name the charts know (FTM_Master_Sender_v1_5.ex5, sha256 77dcbcf7...1623), standby first, master after: EA_UPDATE_OK on both (one Sender load on XAUUSD, authorized, 7 positions / 8 orders unchanged at the broker, backups FTM_EA_BACKUP-...-192919 and -193843). The relay role moved to the other terminal during each stop by the watchdog's failover, heartbeats every minute throughout; after both installs the standby relays again. The master's five FTM MACHINE 4.1 charts restarted with it; the 4.1 restart rule re-places its waiting orders at the next ticks (market closed on Sunday evening).
+- Known cosmetic leftover: the heartbeat's sender label still reads "FTM_Master_Sender v1.12" (one constant missed); the running build is 1.13 (log prefix). Corrected with the next Sender build, no install for it alone.
+
 ## 2026-11-29 — THE WEBSITE STATEMENT NEVER LAGS THE ACCOUNT AGAIN (live 19:04 Berlin with the owner's "Yes, deploy now" in chat: snapshot script 1.1 in the statistics sync template, alerts 0.10.1, the master row re-read at 19:05 with 320 deals; not committed yet)
 
 WEBSITE: no route or shape changes. GET /customer/accounts/:id/history and /stats of a view-only master row (and of every account whose statement comes from the read-only statistics sync) hold every deal the account holds, weekends included (since 19:05 Berlin: the master's Sunday 29 Nov Bitcoin deals, open 08:22 UTC and close 13:22 UTC -606.39 USD, are in account 260's statement, filled from the account itself); GET /customer/master/performance (from the relayed master events) already shows them.
