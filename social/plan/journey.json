@@ -1023,6 +1023,92 @@
     ]
    ],
    "note": "Owner 28-29 Nov: the old ad was too fast, had no emotion, the voices sounded low and tired, and said 'gold moves'. This one: slower natural pace, brighter voices, an emotional arc (grind → missing out → relief → family), 'the market moves', sharper picture, still about 14 s. Paid-ad risk line on the end card."
+  },
+  {
+   "date": "2026-12-01",
+   "slot": "09:30",
+   "stage": "Pillar · Time",
+   "format": "Countdown: 744 hours in December",
+   "audience": "people with a full-time job",
+   "sound": "drive",
+   "voice": "ElevenLabs mixed: Jon (American), Lia (Japanese)",
+   "title": "744 hours",
+   "vote": {
+    "q": "Where do your hours go?",
+    "a": "Work",
+    "b": "Family"
+   },
+   "open": "Jon: December has seven hundred and forty-four hours.",
+   "scenes": [
+    [
+     "work",
+     "Lia: You work about a hundred and seventy of them."
+    ],
+    [
+     "sleep",
+     "Jon: You sleep around two hundred and thirty."
+    ],
+    [
+     "rest",
+     "Lia: The markets keep moving through most of the rest."
+    ],
+    [
+     "who",
+     "Jon: So who is watching for you?"
+    ],
+    [
+     "machine",
+     "Lia: FTM Machine. Fixed rules, day and night, on your own account."
+    ],
+    [
+     "cta",
+     "Jon: Where do your hours go? Vote below, and tap the link in our bio."
+    ]
+   ],
+   "note": "December plan; no ChatGPT images in by the evening, so earlier FTM pictures are used (plan rule)."
+  },
+  {
+   "date": "2026-12-01-1300",
+   "slot": "13:00",
+   "stage": "Today's reality · Giving Tuesday",
+   "format": "Text-on-screen story: a mother's evenings, the gift of time",
+   "audience": "parents",
+   "sound": "lofi",
+   "voice": "ElevenLabs mixed: Wanjiku (Kenyan), George (British)",
+   "title": "The gift of time",
+   "vote": {
+    "q": "Best gift this year?",
+    "a": "Time together",
+    "b": "Something new"
+   },
+   "open": "Wanjiku: Today is Giving Tuesday.",
+   "scenes": [
+    [
+     "overtime",
+     "Wanjiku: Every evening, Mum gives her time to overtime."
+    ],
+    [
+     "asleep",
+     "Wanjiku: The kids want to play. She is already asleep."
+    ],
+    [
+     "night",
+     "George: What if the market worked the night shift instead?"
+    ],
+    [
+     "machine",
+     "George: FTM Machine trades on her own account. She can pause it any time."
+    ],
+    [
+     "gift",
+     "George: The best gift this year? Time back."
+    ],
+    [
+     "cta",
+     "George: Time together, or something new? Vote below, and tap the link in our bio."
+    ]
+   ],
+   "note": "Giving Tuesday = 1 Dec 2026 (Tuesday after US Thanksgiving, 26 Nov). Earlier FTM pictures used (no ChatGPT images in)."
   }
  ],
  "2026-11-24-1800": {
