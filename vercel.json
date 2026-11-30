@@ -112,7 +112,8 @@
       "maxDuration": 60
     },
     "api/v1/news-cron.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "{api/_fonts/**,node_modules/@sparticuz/chromium/bin/**}"
     }
   }
 }

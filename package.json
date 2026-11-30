@@ -8,6 +8,8 @@
     "@anthropic-ai/sdk": "^0.133.0",
     "@simplewebauthn/server": "^13.2.2",
     "nodemailer": "6.10.1",
-    "web-push": "3.6.7"
+    "web-push": "3.6.7",
+    "@sparticuz/chromium": "131.0.1",
+    "puppeteer-core": "23.11.1"
   }
 }

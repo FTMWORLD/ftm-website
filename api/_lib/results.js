@@ -15,6 +15,7 @@ const StaffLib = require('./staff');
 const H = require('./accountHistory');
 const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
+const SP = require('./statementPdf');
 
 const TZ = process.env.FTM_TZ || 'Europe/Berlin';
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -256,6 +257,7 @@ async function emailFor(card, lang, acct, who) {
     + '<p style="margin:0 0 4px;font-size:20px;font-weight:bold;color:#0b1640;">' + e(head) + '</p>' + (sub ? '<p style="margin:0 0 8px;font-size:14px;color:#6b7194;">' + e(sub) + '</p>' : '') + table
     + '<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#0b1640" style="' + Tpl.NAVY + 'border-radius:14px;margin:16px 0 6px;"><tr><td style="padding:16px 18px;color:#E3B62F;font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;">' + Tpl.keep(e(await t('Net P&L'))) + '</td>'
     + '<td align="right" style="padding:16px 18px;"><p style="margin:0;font-size:26px;font-weight:bold;color:' + netCol(card.net) + ';font-family:Arial,Helvetica,sans-serif;">' + Tpl.keep(e(M(card.net))) + '</p><p style="margin:2px 0 0;font-size:14px;font-weight:bold;color:' + netCol(card.pct) + ';">' + Tpl.keep(e(PC(card.pct))) + '</p></td></tr></table>'
+    + (card.att ? '<p style="margin:18px 0 0;font-size:14px;line-height:1.5;color:#0b1640;">&#128206; ' + e(await t('Your full statement with every trade is attached to this email as a PDF.')) + '</p>' : '')
     + '<table cellpadding="0" cellspacing="0" style="margin:20px 0 22px;"><tr><td bgcolor="#E5323E" style="border-radius:999px;"><a href="https://www.ftmwealthnation.com/?open=' + (card.st && acct ? 'statement&from=' + card.st.from + '&to=' + card.st.to : (acct ? 'calendar' : 'community')) + '" style="display:inline-block;padding:14px 28px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:999px;">' + e(await t(card.st && acct ? 'Download your statement (PDF)' : (acct ? 'Calendar' : 'FTM news'))) + ' &rarr;</a></td></tr></table></div>';
   // owner 24 Nov: subject = "Last 24 hours: …" for the day; the preview line under it says something new (the window, trades, markets), never the subject again
   const subjKind = card.k === 'day' ? await t('Last 24 hours') : await t(kind);
@@ -272,6 +274,18 @@ async function emailFor(card, lang, acct, who) {
    Four members at a time; stops taking new members at the deadline; progress is saved as it goes so nobody gets an email
    twice; a member whose engine read fails is retried on the next calls and skipped after 3 tries. */
 function within(ms, p) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT')), ms))]); }
+/* owner 1 Dec 2026: the monthly statement email carries the statement PDF (every trade of the month), the same statement as
+   "Download statement (PDF)" in the client area, for the same window as the email (month-YYYY-MM, FTM time). Never blocks the
+   email: if the PDF cannot be made, the email goes out without it (and without the "attached" line). */
+async function statementAttachment(rnd, u, h, acct, cur, key, lang, cid) {
+  try {
+    const q = key.split('-'), y = +q[1], m = +q[2], nm = m === 12 ? [y + 1, 1, 1] : [y, m + 1, 1];
+    const st = await SP.build(h, { lang, t: x => P.tr(lang, x), a: edge(y, m, 1), b: edge(nm[0], nm[1], nm[2]), from: ymd(y, m, 1), to: ymd(...addDays(nm[0], nm[1], nm[2], -1)), tz: TZ, cur, acct, name: nameOf(u) || u.email, cid });
+    const content = await within(25000, rnd.pdf(st.html));
+    return content && content.length > 1000 ? { filename: st.file, content, contentType: 'application/pdf' } : null;
+  } catch (e) { console.error('statement pdf', String(e && e.message || e).slice(0, 160)); return null; }
+}
+async function clientIdOf(u) { try { const me = await H.eng(u, '/api/v1/customer/me', 8000); return me && typeof me.client_id === 'string' && /^FTM-[0-9A-Z-]{6,20}$/.test(me.client_id) ? me.client_id : ''; } catch (e) { return ''; } }
 /* Own-account emails started on 17 Nov 2026; earlier posts were emailed (with the master's figures) and are not sent again. */
 const OWN_SINCE = Date.parse('2026-11-17T12:00:00Z');
 async function mail(admin, o) {
@@ -294,7 +308,7 @@ async function mail(admin, o) {
   let users = []; for (let page = 1; page <= 50; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); users.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; }
   users = users.filter(u => u.email && u.email_confirmed_at);
   const queue = users.filter(u => due.some(w => !w.have.has(u.id)));
-  let chain = Promise.resolve(); const mcache = new Map();
+  let chain = Promise.resolve(); const mcache = new Map(); let RND = null; const rnd = () => RND || (RND = SP.Renderer());
   const save = () => { chain = chain.then(() => Promise.all(due.map(w => P.write(admin, 'results/own-' + w.key + '.json', w.S)))).catch(() => {}); return chain; };
   const finish = (w, u) => { if (w.have.has(u.id)) return; w.S.done.push(u.id); w.have.add(u.id); delete w.S.tries[u.id]; };
   async function one(u) {
@@ -304,7 +318,7 @@ async function mail(admin, o) {
       out = await within(20000, (async () => {
         const own = mailAccounts((await H.accounts(u)).mapped, StaffLib.owners().indexOf(String(u.email || '').toLowerCase()) !== -1);
         if (!own.length) return null;
-        const lang = Letter.langOf(u, await P.getBox(admin, P.midOf(u.id)).catch(() => null)), list = [];
+        const lang = Letter.langOf(u, await P.getBox(admin, P.midOf(u.id)).catch(() => null)), list = []; let cid = null;
         for (const acct of own) {
           const mk = (acct.isMaster || acct.isPreview) ? 'm:' + acct.accountId : null;
           const h = mk ? (mcache.get(mk) || await (async () => { const x = await H.load(u, acct); mcache.set(mk, x); return x; })()) : await H.load(u, acct), cur = acct.currency || 'USD';
@@ -313,7 +327,9 @@ async function mail(admin, o) {
             const moved = card.st && (card.st.dep || card.st.wd || card.st.close || card.st.open);
             if (card.k === 'day' && !card.n && !mst) card.why = whyNone(w.mn, acct);
             if (!mst) card.vs = vsMaster(card, acct, w.mp);
-            if (mst || card.n || acct.active || moved) list.push({ w, m: await emailFor(card, lang, mst ? null : acct, nameOf(u)) }); }
+            if (!(mst || card.n || acct.active || moved)) continue;
+            let att = null; if (card.st && !mst) { if (cid == null) cid = await clientIdOf(u); att = await statementAttachment(rnd(), u, h, acct, cur, w.key, lang, cid); if (att) card.att = true; }
+            list.push({ w, att, m: await emailFor(card, lang, mst ? null : acct, nameOf(u)) }); }
         }
         return list;
       })());
@@ -325,12 +341,12 @@ async function mail(admin, o) {
     if (!out) { pend.forEach(w => { w.S.none++; finish(w, u); }); return; }
     pend.forEach(w => finish(w, u)); await save();
     for (const x of out) {
-      try { const via = await Mail.sendMail({ to: u.email, subject: x.m.subject, html: x.m.html }); if (via) x.w.S.sent++; else x.w.S.failed++; } catch (e2) { x.w.S.failed++; }
+      try { const via = await Mail.sendMail({ to: u.email, subject: x.m.subject, html: x.m.html, attachments: x.att ? [x.att] : undefined }); if (via) x.w.S.sent++; else x.w.S.failed++; } catch (e2) { x.w.S.failed++; }
     }
   }
   let i = 0;
   async function worker() { while (i < queue.length) { if (Date.now() > deadline) return; await one(queue[i++]); } }
-  await Promise.all([0, 1, 2, 3].map(worker));
+  try { await Promise.all([0, 1, 2, 3].map(worker)); } finally { if (RND) await RND.close(); }
   for (const w of due) {
     if (users.every(u => w.have.has(u.id))) w.S.finished = new Date().toISOString(); else more = true;
     log.push('emailed ' + w.key + ': ' + w.S.sent + ' sent, ' + w.S.none + ' with no account of their own, ' + w.S.failed + ' failed' + (w.S.finished ? '' : ' so far'));
@@ -348,7 +364,7 @@ async function samples(admin, which, so) {
   const lock = await P.read(admin, 'results/sample-lock.json', null);
   if (lock && Date.now() - Date.parse(lock.at) < 10 * 60e3) return { log: ['samples were sent less than 10 minutes ago'] };
   await P.write(admin, 'results/sample-lock.json', { at: new Date().toISOString() });
-  const owners = StaffLib.owners(), log = [], Letter = require('./letter'), mpc = {};
+  const owners = StaffLib.owners(), log = [], Letter = require('./letter'), mpc = {}; let RND = null; const rnd = () => RND || (RND = SP.Renderer());
   const users = []; for (let page = 1; page <= 50; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); users.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; }
   const now = Date.now(), lp = parts(now, TZ); let fri = [lp.y, lp.m, lp.d]; for (let i = 0; i < 7 && new Date(Date.UTC(fri[0], fri[1] - 1, fri[2])).getUTCDay() !== 5; i++) fri = addDays(fri[0], fri[1], fri[2], -1);
   const wk = 'week-' + ymd(fri[0], fri[1], fri[2]), mo = 'month-' + lp.y + '-' + String(lp.m).padStart(2, '0');
@@ -360,11 +376,13 @@ async function samples(admin, which, so) {
         const card = cardFor(key, h, cur); if (/^month-/.test(key)) card.st = statementFor(h, lp.y, lp.m);
         if (mst) mpc[key] = card.pct; else if (card.k === 'day' && !card.n) card.why = whyNone(mpc[key] ? 1 : 0, acct);
         if (!mst) card.vs = vsMaster(card, acct, mpc[key]) || (so.vs && mpc[key] != null && mpc[key] > card.pct ? { mp: mpc[key], bal: +acct.balance || 0 } : null);
+        let att = null; if (card.st && !mst) { att = await statementAttachment(rnd(), u, h, acct, cur, key, lang, await clientIdOf(u)); if (att) card.att = true; }
         const m = await emailFor(card, lang, mst ? null : acct, nameOf(u));
-        await Mail.sendMail({ to: u.email, subject: 'SAMPLE · ' + m.subject, html: m.html }); log.push('sample ' + key + ' ' + (mst ? 'master' : acct.number || acct.accountId) + ' -> ' + u.email);
+        await Mail.sendMail({ to: u.email, subject: 'SAMPLE · ' + m.subject, html: m.html, attachments: att ? [att] : undefined }); log.push('sample ' + key + ' ' + (mst ? 'master' : acct.number || acct.accountId) + ' -> ' + u.email);
       }
     }
   }
+  if (RND) await RND.close();
   return { log };
 }
 

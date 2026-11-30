@@ -410,5 +410,9 @@
   {
     "date": "2026-11-30",
     "text": "On smaller phones the homepage now shows what FTM MACHINE does and the Get started button straight away, without scrolling."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Your monthly statement email now has the full statement attached as a PDF, with every trade of the month, so you can open and save it straight from the email."
   }
 ]

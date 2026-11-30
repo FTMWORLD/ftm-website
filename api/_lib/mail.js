@@ -3,7 +3,8 @@
    2. SMTP mailbox (SMTP_USER + SMTP_PASS; Gmail / Google Workspace by default, SMTP_HOST/SMTP_PORT for others),
       from SMTP_FROM, or the mailbox itself
    3. Brevo (BREVO_API_KEY), legacy
-   sendMail({ to, subject, html, fromName, replyTo }) resolves to the provider used, or throws with every reason. */
+   sendMail({ to, subject, html, fromName, replyTo, attachments }) resolves to the provider used, or throws with every reason.
+   attachments: [{ filename, content: Buffer, contentType }] (e.g. the monthly statement PDF), sent by every provider. */
 let transporter = null;
 function smtpOn() { return !!(process.env.SMTP_USER && process.env.SMTP_PASS); }
 function from() { return process.env.SMTP_FROM || process.env.SMTP_USER || 'ftm@ftmwealthnation.com'; }
@@ -27,24 +28,28 @@ function textOf(html) {
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
+const att = o => (o.attachments || []).filter(a => a && a.filename && a.content);
 async function viaResend(o, to, fromName, replyTo) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: fromName + ' <' + (process.env.MAIL_FROM || 'ftm@ftmwealthnation.com') + '>', to, reply_to: replyTo, subject: o.subject, html: o.html, text: o.text || textOf(o.html) }),
-    signal: AbortSignal.timeout(8000)
+    body: JSON.stringify({ from: fromName + ' <' + (process.env.MAIL_FROM || 'ftm@ftmwealthnation.com') + '>', to, reply_to: replyTo, subject: o.subject, html: o.html, text: o.text || textOf(o.html),
+      attachments: att(o).length ? att(o).map(a => ({ filename: a.filename, content: Buffer.from(a.content).toString('base64') })) : undefined }),
+    signal: AbortSignal.timeout(att(o).length ? 20000 : 8000)
   });
   if (!r.ok) throw new Error('Resend ' + r.status + ' ' + (await r.text()).slice(0, 200));
 }
 async function viaSmtp(o, to, fromName, replyTo) {
-  await getTransport().sendMail({ from: { name: fromName, address: from() }, to, replyTo, subject: o.subject, html: o.html, text: o.text || textOf(o.html) });
+  await getTransport().sendMail({ from: { name: fromName, address: from() }, to, replyTo, subject: o.subject, html: o.html, text: o.text || textOf(o.html),
+    attachments: att(o).map(a => ({ filename: a.filename, content: a.content, contentType: a.contentType || 'application/pdf' })) });
 }
 async function viaBrevo(o, to, fromName, replyTo) {
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ sender: { email: 'ftm@ftmwealthnation.com', name: fromName }, replyTo: { email: replyTo }, to: to.map(email => ({ email })), subject: o.subject, htmlContent: o.html, textContent: o.text || textOf(o.html) }),
-    signal: AbortSignal.timeout(8000)
+    body: JSON.stringify({ sender: { email: 'ftm@ftmwealthnation.com', name: fromName }, replyTo: { email: replyTo }, to: to.map(email => ({ email })), subject: o.subject, htmlContent: o.html, textContent: o.text || textOf(o.html),
+      attachment: att(o).length ? att(o).map(a => ({ name: a.filename, content: Buffer.from(a.content).toString('base64') })) : undefined }),
+    signal: AbortSignal.timeout(att(o).length ? 20000 : 8000)
   });
   if (!r.ok) throw new Error('Brevo ' + r.status + ' ' + (await r.text()).slice(0, 200));
 }
