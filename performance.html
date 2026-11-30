@@ -480,7 +480,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Invest in Gold</a></div>
   </section>
 
@@ -556,7 +556,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare-b">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-b">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare-b"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Invest in Bitcoin</a></div>
   </section>
 
@@ -626,7 +626,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare-j">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-j">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare-j"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Invest in USD/JPY</a></div>
   </section>
 
@@ -696,7 +696,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare-u">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-u">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare-u"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Invest in US Tech 100</a></div>
   </section>
 
@@ -766,7 +766,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare-x">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-x">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare-x"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Invest in Boom 1000</a></div>
   </section>
 
@@ -836,7 +836,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare-h">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-h">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare-h"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Invest in HK50</a></div>
   </section>
 
@@ -907,7 +907,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   <section id="compare-a">
     <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-a">Higher risk earned more, of course</h2></div>
     <div class="panel scroll"><table id="t-compare-a"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.</p>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
     <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Start auto trading</a></div>
   </section>
 
@@ -1057,7 +1057,7 @@ function marketText(){const M=MKT[mkt];
   $('t-method').textContent=$('t-method').textContent.replace(/XAUUSD \(gold\)|BTCUSD \(Bitcoin\)|USDJPY \(US dollar \/ Japanese yen\)|NDX100 \(US Tech 100 stock index\)|BOOM1000 \(Boom 1000 synthetic index\)/,`${M.sym} (${M.word})`);
   $('t-method').textContent=$('t-method').textContent.replace(/Starting balance \$[\d,]+/,'Starting balance '+usd(S0(P[cur])));
   const cn=document.querySelector(`.mblock[data-mk="${mkt}"] #compare${SUF} .note`);
-  if(cn)cn.textContent='All three profiles take the same trades. Conservative uses positions half the size of Balanced, and Growth twice the size.';
+  if(cn)cn.textContent='All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.';
   if(mkt==='gold'){const n=document.getElementById('n-size');if(n)n.hidden=SIZE!=='1000'&&SIZE!=='500';
     document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===SIZE?'true':'false'));
     document.querySelectorAll('[data-jz]').forEach(a=>a.setAttribute('aria-current',a.dataset.jz===SIZE?'true':'false'));}
