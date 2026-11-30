@@ -17,6 +17,8 @@ let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); i
       ok(tr.n === 3 && /own broker account/.test(tr.txt[0]) && /Pause or stop/.test(tr.txt[1]) && /0% of your profit/.test(tr.txt[2]) && tr.inBox && tr.below, n + ': the chooser answers the three doubts under Continue (' + tr.txt.join(' / ') + ')');
       ok(tr.goVisible, n + ': Continue stays on screen with the three lines added'); }
     await p.evaluate(() => document.getElementById('planPick').click()); await p.waitForTimeout(200);
+    if (n === 'laptop') { const pr = await p.evaluate(() => { const o = [...document.querySelectorAll('#ppPlan option')].map(x => (x.textContent.split('·')[1] || '').trim()); const q = [...document.querySelectorAll('.faq-q')].find(d => /What does FTM Auto Trading cost/.test(d.querySelector('summary').textContent)); return { o, a: q ? q.querySelector('p').textContent : '' }; });
+      ok(pr.o.length >= 4 && pr.o.every(x => pr.a.indexOf(x) !== -1), 'the FAQ price answer names every price sold in the chooser (' + pr.o.join(', ') + ')'); }
     ok(await p.evaluate(() => document.getElementById('planPick').hidden), n + ': tapping outside closes the chooser');
     await c.close();
   }
