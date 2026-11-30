@@ -1655,6 +1655,9 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .pp-card p{margin:0;font-size:15px;line-height:1.5;color:#3a4266}
   .pp-card .pp-sub{font-size:13px;color:var(--muted)}
   .pp-go{display:block;text-align:center;font-size:18px;padding:16px}
+  .pp-trust{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+  .pp-trust li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.35;color:var(--ink)}
+  .pp-trust svg{flex:none;width:16px;height:16px;margin-top:1px;padding:2px;border-radius:50%;background:#E9F8EF;color:#166534}
   .pp-safe{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0}
   .pricing{background:radial-gradient(900px 420px at 50% 0,rgba(212,175,55,.16),transparent 70%),var(--ink);color:#fff}
   .pricing .section-title,.pricing .perf-sub{color:#fff}
@@ -3723,6 +3726,7 @@ body.op-lock{overflow:hidden}
     <label class="pp-sel"><select id="ppPlan"></select></label>
     <div class="pp-card"><div class="pp-price"><s class="old" id="ppOld" data-no-i18n></s><b id="ppNow" data-no-i18n></b><span id="ppPer"></span></div><div class="plan-bonus" id="ppBonus"></div><p id="ppText"></p><p class="pp-sub" id="ppSub"></p></div>
     <a class="btn btn-red pp-go" id="ppGo" href="#">Continue</a>
+    <ul class="pp-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Your money stays in your own broker account</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Pause or stop any time</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>FTM takes 0% of your profit</span></li></ul>
     <p class="pp-safe">Secure payment by Stripe</p>
   </div>
 </div>

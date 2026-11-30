@@ -13,6 +13,9 @@ let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); i
     const opts = await p.$$eval('#ppPlan option', o => o.map(x => x.value));
     ok(opts.includes('monthly') && opts.includes('annual') && opts.includes('5y') && opts.includes('life'), n + ': chooser lists Monthly, Annual, 5 Years, Lifetime (' + opts.join(',') + ')');
     for (const v of opts) { await p.selectOption('#ppPlan', v); const h = await p.getAttribute('#ppGo', 'href'); const t = await p.textContent('#ppText'); ok(/^https:\/\/buy\.stripe\.com\//.test(h) && t.trim().length > 10, n + ': ' + v + ' has its own Stripe link and write-up'); }
+    { const tr = await p.evaluate(() => { const box = document.querySelector('#planPick .pp-box').getBoundingClientRect(), go = document.getElementById('ppGo').getBoundingClientRect(), li = [...document.querySelectorAll('#planPick .pp-trust li')]; return { n: li.length, txt: li.map(x => x.textContent.trim()), inBox: li.every(x => { const r = x.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1 && r.height > 0; }), below: li.length && li[0].getBoundingClientRect().top >= go.bottom - 1, goVisible: go.bottom <= innerHeight && go.top >= 0 }; });
+      ok(tr.n === 3 && /own broker account/.test(tr.txt[0]) && /Pause or stop/.test(tr.txt[1]) && /0% of your profit/.test(tr.txt[2]) && tr.inBox && tr.below, n + ': the chooser answers the three doubts under Continue (' + tr.txt.join(' / ') + ')');
+      ok(tr.goVisible, n + ': Continue stays on screen with the three lines added'); }
     await p.evaluate(() => document.getElementById('planPick').click()); await p.waitForTimeout(200);
     ok(await p.evaluate(() => document.getElementById('planPick').hidden), n + ': tapping outside closes the chooser');
     await c.close();

@@ -398,5 +398,9 @@
   {
     "date": "2026-11-30",
     "text": "The risk profiles are now explained more simply: Conservative trades smaller, Balanced is the default and Growth trades the largest positions."
+  },
+  {
+    "date": "2026-11-30",
+    "text": "When you choose a plan, the window now reminds you of three things: your money stays in your own broker account, you can pause or stop any time, and FTM takes 0% of your profit."
   }
 ]

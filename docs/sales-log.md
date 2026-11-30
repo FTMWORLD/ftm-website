@@ -7,13 +7,14 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Remove "10M+ customers", "$1T+ monthly volume" and the invented review quotes: scam-wary visitors leave on numbers they cannot check (owner list A3).
 
 ## Open ideas (biggest expected effect first)
-- Plan chooser: under "Secure payment by Stripe" add three facts from the FAQ at the moment of paying: money stays in your own broker account; pause or stop any time; FTM takes 0% of your profit (needs 3 new strings in 49 languages).
+- Health note 30 Nov: Vercel's firewall shows a "Security Checkpoint" challenge to scripted requests from cloud networks (curl from this session got 403 on about half the requests); real browsers and GitHub's live check pass. Check with a browser or the Live site check, not curl.
 - Speed: split the 415 KB client-area script and its CSS out of index.html into cached files, so first-time visitors download ~40% less before the page shows.
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
 - Trust above the fold: a live "today on FTM" strip (last trade, month so far) near the hero, from the live engine data.
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
 ## Done
+- 30 Nov 2026 · Plan chooser: right under Continue, three facts from the FAQ answer the last doubts at the moment of paying: your money stays in your own broker account; pause or stop any time; FTM takes 0% of your profit (all 49 languages), above "Secure payment by Stripe". Measure: Continue clicks per chooser opening and Stripe checkouts this week vs last. Test: plan-chooser.js.
 - 30 Nov 2026 · Wording (owner rule "never 2x / two times"): the risk-profile FAQ, the Connect-account info note, the trust engine notes (8 places) and the Ask here assistant no longer describe Growth as "twice the size"; it is now "the largest positions", in all 49 languages. The profile-names test now also blocks "twice" next to Growth.
 - 30 Nov 2026 · Phones: a sticky "Activate FTM MACHINE" button appears after the first screen and opens the plan chooser in one tap; it steps aside at the plans and the footer, never covers the chat button, never shows on laptops or in the client area. Why: on a phone the plans were only reachable by scrolling back or through the menu. Measure: plan-chooser opens and Stripe checkouts from phones (staff console sources) this week vs last week. Test: .github/tests/sticky-cta.js.
 - 29 Nov 2026 · Speed: the FTM MACHINE video (472 KB) and its poster no longer load on arrival; they load when the visitor scrolls near the section. Before: on a mid-range phone over slow 4G the homepage downloaded 985 KB at arrival, LCP 5.1 s, FCP 2.7 s (Playwright, Moto G4, 1.6 Mbps, 150 ms, CPU ×4).
