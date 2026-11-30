@@ -390,5 +390,9 @@
   {
     "date": "2026-11-30",
     "text": "FTM news results now re-check themselves against the full trade history, so a trade the broker reports late is always included."
+  },
+  {
+    "date": "2026-11-30",
+    "text": "On phones, an \"Activate FTM MACHINE\" button now stays at hand while you read, so the plans are always one tap away."
   }
 ]

@@ -1,0 +1,33 @@
+// Phones: a sticky "Activate FTM MACHINE" button appears after the first screen, opens the plan chooser, steps aside at the
+// plans and the footer, never covers the chat button and never shows on laptops or in the client area.
+// Run: node .github/tests/sticky-cta.js http://localhost:8765
+const { chromium } = require('playwright'); let fails = 0; const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fails++; };
+const BASE = process.argv[2] || 'http://localhost:8765';
+(async () => {
+  const b = await chromium.launch();
+  for (const vp of [{ w: 390, h: 844, n: 'phone' }, { w: 320, h: 640, n: 'small phone' }]) {
+    const p = await b.newPage({ viewport: { width: vp.w, height: vp.h } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '/index.html'); await p.waitForTimeout(800);
+    const on = () => p.evaluate(() => { const e = document.getElementById('mCta'); const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return e.classList.contains('on') && cs.opacity === '1' && r.width > 0; });
+    ok(!(await on()), vp.n + ': hidden on the first screen');
+    await p.evaluate(() => window.scrollTo({top:innerHeight * 1.6,behavior:'instant'})); await p.waitForTimeout(500);
+    ok(await on(), vp.n + ': appears after the first screen');
+    const g = await p.evaluate(() => { const r = document.getElementById('mCta').getBoundingClientRect(), f = document.querySelector('.fs-btn'), fr = f ? f.getBoundingClientRect() : null; const t = document.getElementById('mCta'); return { l: r.left, r: r.right, b: r.bottom, vw: innerWidth, vh: innerHeight, over: fr ? !(r.right <= fr.left || r.bottom <= fr.top || r.top >= fr.bottom) : false, fits: t.scrollWidth <= t.clientWidth + 1 }; });
+    ok(g.l >= 15 && g.r <= g.vw - 70 && g.b <= g.vh && !g.over, vp.n + ': inside the screen and clear of the chat button ' + JSON.stringify(g));
+    ok(g.fits, vp.n + ': the label fits on one line');
+    await p.click('#mCta'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => document.documentElement.classList.contains('pp-open')), vp.n + ': opens the plan chooser');
+    ok(!(await on()) || await p.evaluate(() => getComputedStyle(document.getElementById('mCta')).display === 'none'), vp.n + ': hidden while the plan chooser is open');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await p.evaluate(() => document.getElementById('pricing').scrollIntoView({behavior:'instant'})); await p.waitForTimeout(600);
+    ok(!(await on()), vp.n + ': steps aside at the plans');
+    await p.evaluate(() => window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})); await p.waitForTimeout(600);
+    ok(!(await on()), vp.n + ': steps aside at the footer');
+    ok(!errs.length, vp.n + ': no script errors ' + errs.join(' | '));
+    if (process.env.SHOT_DIR) { await p.evaluate(() => window.scrollTo({top:innerHeight * 1.6,behavior:'instant'})); await p.waitForTimeout(500); await p.screenshot({ path: process.env.SHOT_DIR + '/mcta-' + vp.n.replace(' ', '_') + '.png' }); }
+    await p.close();
+  }
+  const l = await b.newPage({ viewport: { width: 1366, height: 860 } }); await l.goto(BASE + '/index.html'); await l.evaluate(() => window.scrollTo(0, 2000)); await l.waitForTimeout(400);
+  ok(await l.evaluate(() => getComputedStyle(document.getElementById('mCta')).display === 'none'), 'laptop: never shown');
+  await b.close(); console.log(fails ? fails + ' BROKEN' : 'ALL OK'); process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

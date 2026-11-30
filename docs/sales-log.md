@@ -8,10 +8,10 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 
 ## Open ideas (biggest expected effect first)
 - Speed: split the 415 KB client-area script and its CSS out of index.html into cached files, so first-time visitors download ~40% less before the page shows.
-- Speed: load the login library (supabase, 220 KB) only when someone opens Log in / Create account or is already signed in.
+- Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
 - Trust above the fold: a live "today on FTM" strip (last trade, month so far) near the hero, from the live engine data.
-- Phone: sticky "Activate FTM MACHINE" button that appears after the first scroll, opening the plan chooser.
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
 ## Done
+- 30 Nov 2026 · Phones: a sticky "Activate FTM MACHINE" button appears after the first screen and opens the plan chooser in one tap; it steps aside at the plans and the footer, never covers the chat button, never shows on laptops or in the client area. Why: on a phone the plans were only reachable by scrolling back or through the menu. Measure: plan-chooser opens and Stripe checkouts from phones (staff console sources) this week vs last week. Test: .github/tests/sticky-cta.js.
 - 29 Nov 2026 · Speed: the FTM MACHINE video (472 KB) and its poster no longer load on arrival; they load when the visitor scrolls near the section. Before: on a mid-range phone over slow 4G the homepage downloaded 985 KB at arrival, LCP 5.1 s, FCP 2.7 s (Playwright, Moto G4, 1.6 Mbps, 150 ms, CPU ×4).
