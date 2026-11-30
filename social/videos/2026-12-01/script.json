@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: December has seven hundred and forty-four hours.",
+  "see": ""
+ },
+ {
+  "id": "work",
+  "vo": "Lia: You work about a hundred and seventy of them.",
+  "see": ""
+ },
+ {
+  "id": "sleep",
+  "vo": "Jon: You sleep around two hundred and thirty.",
+  "see": ""
+ },
+ {
+  "id": "rest",
+  "vo": "Lia: The markets keep moving through most of the rest.",
+  "see": ""
+ },
+ {
+  "id": "who",
+  "vo": "Jon: So who is watching for you?",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Lia: FTM Machine. Fixed rules, day and night, on your own account.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Where do your hours go? Vote below, and tap the link in our bio.",
+  "see": ""
+ }
+]

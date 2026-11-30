@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Wanjiku: Today is Giving Tuesday.",
+  "see": ""
+ },
+ {
+  "id": "overtime",
+  "vo": "Wanjiku: Every evening, Mum gives her time to overtime.",
+  "see": ""
+ },
+ {
+  "id": "asleep",
+  "vo": "Wanjiku: The kids want to play. She is already asleep.",
+  "see": ""
+ },
+ {
+  "id": "night",
+  "vo": "George: What if the market worked the night shift instead?",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "George: FTM Machine trades on her own account. She can pause it any time.",
+  "see": ""
+ },
+ {
+  "id": "gift",
+  "vo": "George: The best gift this year? Time back.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "George: Time together, or something new? Vote below, and tap the link in our bio.",
+  "see": ""
+ }
+]
