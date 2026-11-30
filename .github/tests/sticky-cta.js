@@ -27,6 +27,12 @@ const BASE = process.argv[2] || 'http://localhost:8765';
     if (process.env.SHOT_DIR) { await p.evaluate(() => window.scrollTo({top:innerHeight * 1.6,behavior:'instant'})); await p.waitForTimeout(500); await p.screenshot({ path: process.env.SHOT_DIR + '/mcta-' + vp.n.replace(' ', '_') + '.png' }); }
     await p.close();
   }
+  for (const vp of [{ w: 360, h: 640, n: 'short phone (Moto G4)' }, { w: 375, h: 667, n: 'short phone (iPhone SE)' }]) {
+    const p = await b.newPage({ viewport: { width: vp.w, height: vp.h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await p.goto(BASE + '/index.html'); await p.waitForTimeout(800);
+    const r = await p.evaluate(() => { const c = document.querySelector('.hero .js-start').getBoundingClientRect(), s = document.querySelector('.hero .sub').getBoundingClientRect(), ph = document.querySelector('.hero-photo').getBoundingClientRect(), im = document.querySelector('.hero-photo img').getBoundingClientRect(); return { cta: c.bottom, sub: s.top, vh: innerHeight, cover: im.left <= ph.left + 1 && im.right >= ph.right - 1 }; });
+    ok(r.cta <= r.vh + 1 && r.sub < r.vh, vp.n + ': what FTM MACHINE does and Get started are on the first screen ' + JSON.stringify(r));
+    ok(r.cover, vp.n + ': the hero photo covers its box (no empty edge)'); await p.close();
+  }
   const l = await b.newPage({ viewport: { width: 1366, height: 860 } }); await l.goto(BASE + '/index.html'); await l.evaluate(() => window.scrollTo(0, 2000)); await l.waitForTimeout(400);
   ok(await l.evaluate(() => getComputedStyle(document.getElementById('mCta')).display === 'none'), 'laptop: never shown');
   await b.close(); console.log(fails ? fails + ' BROKEN' : 'ALL OK'); process.exit(fails ? 1 : 0);

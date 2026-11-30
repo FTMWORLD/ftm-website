@@ -3,6 +3,7 @@
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
 ## Proposals that need the owner (never done without him)
+- The "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the hero uses Trustpilot-style green stars for a score FTM gives itself; scam-wary visitors may read it as a fake review score. Proposal: remove it, or replace it with the real Trustpilot rating once there are reviews (owner list A6).
 - Accept USDT and/or a Nigerian payment provider (Paystack/Flutterwave) next to Stripe: many visitors from Nigeria cannot pay by card in EUR (owner list A2).
 - Remove "10M+ customers", "$1T+ monthly volume" and the invented review quotes: scam-wary visitors leave on numbers they cannot check (owner list A3).
 
@@ -14,6 +15,7 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
 ## Done
+- 30 Nov 2026 · Short phones (screen 760 px tall or less, e.g. Moto G4, iPhone SE): the hero photo is shorter there, so the sentence explaining FTM MACHINE and the Get started button are on the first screen; before, a first-time visitor saw only the slogan and the photo. Taller phones and laptops unchanged. Test: sticky-cta.js (short phones).
 - 30 Nov 2026 · FAQ "What does FTM Auto Trading cost?" now also names the monthly plan ("You can also start with one month for 99€.", all 49 languages); it listed only the yearly, 5-year and lifetime prices, so visitors who cannot pay 499€ at once never learned there is a 99€ start. Test: plan-chooser.js checks the FAQ names every price the chooser sells. Checked and dropped: smaller hero photos (the photo box is tall; 1920 px is already needed for sharp phones and laptops).
 - 30 Nov 2026 · Plan chooser: right under Continue, three facts from the FAQ answer the last doubts at the moment of paying: your money stays in your own broker account; pause or stop any time; FTM takes 0% of your profit (all 49 languages), above "Secure payment by Stripe". Measure: Continue clicks per chooser opening and Stripe checkouts this week vs last. Test: plan-chooser.js.
 - 30 Nov 2026 · Wording (owner rule "never 2x / two times"): the risk-profile FAQ, the Connect-account info note, the trust engine notes (8 places) and the Ask here assistant no longer describe Growth as "twice the size"; it is now "the largest positions", in all 49 languages. The profile-names test now also blocks "twice" next to Growth.

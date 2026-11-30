@@ -406,5 +406,9 @@
   {
     "date": "2026-11-30",
     "text": "The price question in the FAQ now also mentions that you can start with one month for 99€."
+  },
+  {
+    "date": "2026-11-30",
+    "text": "On smaller phones the homepage now shows what FTM MACHINE does and the Get started button straight away, without scrolling."
   }
 ]
