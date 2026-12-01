@@ -27,8 +27,9 @@ const kick = (t, txt, top) => { const a = ease(t / .25); return `<div style="pos
 const cnt = (t, to, dur, dp, d) => (to * ease((t - (d || 0)) / dur)).toFixed(dp);
 const SCN = {
   hook(t, d) {
-    const tp = 3.4;  // "PROFIT" lands when the voice says it (3.2 s into the line), not at the start (owner 1 Dec)
-    return BG(t) + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + (t > tp ? CONF(t - tp) + big(t, 'PROFIT.', '#5fe39b', 820, 230, tp) + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', tp + .3) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0, 1 - (t - tp) / .3) * .45}"></div>` : '');
+    const flash = Math.max(0, 1 - t / .35);
+    return BG(t) + CONF(Math.max(0, t - .05)) + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + big(t, 'PROFIT.', '#5fe39b', 820, 230, .35)
+      + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', .7) + `<div style="position:absolute;inset:0;background:#fff;opacity:${flash * .5}"></div>`;
   },
   result(t, d) {
     const p = cnt(t, 5.36, 1.7, 2, .3);  // lands with "five point three six"; confetti + applause at 2.0 s (owner 1 Dec)

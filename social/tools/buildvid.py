@@ -36,6 +36,8 @@ if os.environ.get('VO_AD', '1') == '1':
     mix = mix.replace("loudnorm=I=-14:TP=-1.5:LRA=9", "loudnorm=I=-11:TP=-1:LRA=8").replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,0.65)")
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
+# owner 1 Dec 2026: every video ends with our signature: "FTM Wealth Nation. Invest today, secure tomorrow." (graphic = base.html SCN.sig; NOSIG=1 skips)
+if not os.environ.get('NOSIG') and not any(a == 'sig' for a, b in lines): lines.append(['sig', 'Jon: FTM Wealth Nation. Invest today, secure tomorrow.'])
 # VO_KEEP=1: a line whose text is unchanged since the last build keeps its recorded voice (owner 1 Dec: change one line, keep the others exactly as heard)
 try: OLDVO = {x['id']: x['vo'] for x in json.load(open(os.path.join(D, 'script.json')))} if os.environ.get('VO_KEEP') else {}
 except Exception: OLDVO = {}

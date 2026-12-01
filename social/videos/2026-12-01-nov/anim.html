@@ -52,8 +52,9 @@ const kick = (t, txt, top) => { const a = ease(t / .25); return `<div style="pos
 const cnt = (t, to, dur, dp, d) => (to * ease((t - (d || 0)) / dur)).toFixed(dp);
 const SCN = {
   hook(t, d) {
-    const tp = 3.4;  // "PROFIT" lands when the voice says it (3.2 s into the line), not at the start (owner 1 Dec)
-    return BG(t) + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + (t > tp ? CONF(t - tp) + big(t, 'PROFIT.', '#5fe39b', 820, 230, tp) + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', tp + .3) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0, 1 - (t - tp) / .3) * .45}"></div>` : '');
+    const flash = Math.max(0, 1 - t / .35);
+    return BG(t) + CONF(Math.max(0, t - .05)) + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + big(t, 'PROFIT.', '#5fe39b', 820, 230, .35)
+      + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', .7) + `<div style="position:absolute;inset:0;background:#fff;opacity:${flash * .5}"></div>`;
   },
   result(t, d) {
     const p = cnt(t, 5.36, 1.7, 2, .3);  // lands with "five point three six"; confetti + applause at 2.0 s (owner 1 Dec)
@@ -91,6 +92,13 @@ const SCN = {
   }
 };
 
+if(typeof SCN!=='undefined'&&!SCN.sig)SCN.sig=function(t,d){const a=ease(t/.35),g=ease((t-.45)/.35),p=ease((t-.9)/.35);
+ return `<div style="position:absolute;inset:0;background:radial-gradient(80% 55% at 50% 46%,#1d3590 0%,#122a7a 35%,#0b1640 70%,#050a24 100%)"></div>
+ <div style="position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,rgba(227,182,47,${.28*a}),rgba(227,182,47,0))"></div>
+ <div style="position:absolute;left:0;right:0;top:640px;text-align:center;opacity:${a};transform:scale(${.8+.2*back(t/.45)})">${LOGO(220)}</div>
+ <div style="position:absolute;left:0;right:0;top:900px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;opacity:${g};transform:translateY(${(1-g)*30}px)">FTM Wealth Nation</div>
+ <div style="position:absolute;left:0;right:0;top:1030px;text-align:center;font-size:58px;font-weight:800;color:#E3B62F;white-space:nowrap;opacity:${p};transform:translateY(${(1-p)*30}px)">Invest today, secure tomorrow.</div>
+ <div style="position:absolute;left:50%;top:1130px;height:5px;width:${520*p}px;margin-left:${-260*p}px;background:#E3B62F;border-radius:3px"></div>`;};
 let S=[],T=[],TOTAL=0;
 window.setup=function(scenes,durs,amp){if(amp)window.AMP=amp;S=scenes;let a=0.3;T=[];S.forEach((s,i)=>{T.push(a);a+=durs[i]+(window.GAP||0.6)});TOTAL=a+0.9;window.TOTAL=TOTAL;return {TOTAL,T}};
 window.render=function(t){
