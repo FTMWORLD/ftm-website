@@ -91,10 +91,10 @@ function trades(w, h, part, parts) {
     ${part === parts - 1 && D.balance != null ? `<div style="margin-top:34px;border:1.5px solid rgba(212,175,55,.5);border-radius:24px;padding:24px 28px;background:rgba(11,22,64,.55);display:flex;justify-content:space-between;align-items:center"><span style="font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:#D4AF37;font-weight:700">${D.when === 'last24' ? 'Last 24 hours' : 'Day result'}</span><span style="font-size:52px;font-weight:800;letter-spacing:-.02em">${pc(D.pct)}</span></div>
     <div style="margin-top:18px;font-size:30px;color:#dfe4ff;font-weight:600">The same trades are taken in members' accounts of any size.</div>` : ''}</div>${FOOT}`;
 }
-/* owner 24 Nov: on a loss day, one slide of context (third box = the Portfolio Growth average yearly profit, +176%, as on the trust engine and index.html "54–176%" = Conservative to Growth): loss days are part of the plan, seen before in the backtest, and the years still ended in profit. Short, catchy, real figures only. */
+/* owner 24 Nov: on a loss day, one slide of context (third box = the Portfolio Growth average yearly profit, +183%, as on the trust engine and index.html "95–183%" (FTM MACHINE 5.0, $10k) = Conservative to Growth): loss days are part of the plan, seen before in the backtest, and the years still ended in profit. Short, catchy, real figures only. */
 function lossContext(w, h) {
   // owner 24 Nov: same idea every loss day (overall profitable, losses seen before, the long term counts), but the figures rotate: many real statistics, never the same three every time
-  const dir = __dirname + '/../../data/trades/all/100000/g2', T = [];
+  const dir5 = __dirname + '/../../data/trades/all5/10000/g2', dir = fs.existsSync(dir5) ? dir5 : __dirname + '/../../data/trades/all/100000/g2', T = [];  // 5.0 per-trade files when FTM MACHINE sends them
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) T.push(...JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')));
   T.sort((a, b) => a[1] - b[1]); const day = {}, yr = {}, mo = {}, wk = {};
   T.forEach(t => { const dt = new Date(t[1] * 1000), k = dt.toISOString().slice(0, 10), f = 1 + t[7] / 100;
@@ -109,7 +109,7 @@ function lossContext(w, h) {
     [share(mo) + '%', 'of backtest months<br>ended in profit', '#5fe39b'],
     [share(wk) + '%', 'of backtest weeks<br>ended in profit', '#5fe39b'],
     [streak + ' days', 'longest loss run,<br>still a profit year'],
-    ['+176%', 'average yearly<br>profit', '#5fe39b'],
+    ['+183%', 'average yearly<br>profit', '#5fe39b'],
     [worse.toLocaleString('en-US'), 'backtest days<br>worse than today'],
     [T.length.toLocaleString('en-US'), 'backtest trades,<br>every one public'],
     [(avg(up) / -avg(dn)).toFixed(1) + '×', 'average profit day<br>vs average loss day', '#5fe39b'],

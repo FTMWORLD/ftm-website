@@ -1,6 +1,6 @@
 // Trust engine month pop-up on phones (owner 23 Nov 2026: it could be pushed sideways, the page behind moved, words overlapped)
 // and the homepage FTM MACHINE card (numbers bunched up while changing, "++" sign).
-// Run: node .github/tests/month-popup-card.js http://localhost:8765
+// The month pop-up is opened on Gold (#heat): the All in one trade lists wait for the 5.0 per-trade files from FTM MACHINE. Run: node .github/tests/month-popup-card.js http://localhost:8765
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');} const {chromium,devices}=pw; const BASE=process.argv[2]||'http://localhost:8765';
 let bad=0; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) bad++;};
 (async()=>{
@@ -10,8 +10,8 @@ for(const [nm,dev] of [['iPhone SE',devices['iPhone SE']],['iPhone 13',devices['
   const c=await b.newContext(dev),p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.route(/(binance|coinbase|gold-api|fonts\.g)/,r=>r.abort());
   await p.goto(BASE+'/performance.html',{waitUntil:'load'}); await p.waitForTimeout(800);
-  const y=await p.evaluate(()=>{const e=document.querySelector('.heat [data-m="2025-03"]');scrollTo(0,e.getBoundingClientRect().top+scrollY-300);return scrollY});
-  await p.evaluate(()=>document.querySelector('.heat [data-m="2025-03"]').click()); await p.waitForSelector('#mback .wkweek',{timeout:15000}).catch(()=>{}); await p.waitForTimeout(400);
+  const y=await p.evaluate(()=>{const e=document.querySelector('#heat [data-m="2025-03"]');scrollTo(0,e.getBoundingClientRect().top+scrollY-300);return scrollY});
+  await p.evaluate(()=>document.querySelector('#heat [data-m="2025-03"]').click()); await p.waitForSelector('#mback .wkweek',{timeout:15000}).catch(()=>{}); await p.waitForTimeout(400);
   const r=await p.evaluate(()=>{const m=document.getElementById('mback');return {open:!m.hidden,sw:m.scrollWidth,cw:m.clientWidth,fixed:document.body.style.position,weeks:m.querySelectorAll('.wkweek').length,links:m.querySelectorAll('.wkg [data-w]').length}});
   ok(r.open,nm+': clicking a month opens the pop-up');
   ok(r.sw<=r.cw+1,nm+': the pop-up cannot be pushed sideways ('+r.sw+' <= '+r.cw+')');
@@ -29,17 +29,17 @@ for(const [nm,dev] of [['iPhone SE',devices['iPhone SE']],['iPhone 13',devices['
   const h=await p.evaluate(()=>{const g=id=>document.getElementById(id).getAttribute('aria-label');const W=innerWidth;let over=0;document.querySelectorAll('#lcx *').forEach(e=>{const R=e.getBoundingClientRect();if(R.width&&R.right>W+0.5)over++});
     const cols=[...document.querySelectorAll('#lcRet .od')].map(e=>Math.round(e.getBoundingClientRect().width));
     return {ret:g('lcRet'),dd:g('lcDD'),tr:g('lcTr'),over,cols,txt:document.getElementById('lcx').innerText}});
-  ok(h.ret==='+98,644%'&&h.dd==='-36.91%'&&h.tr==='6,209',nm+': card leads with Growth (+98,644%, -36.91%, 6,209 trades)');
+  ok(h.ret==='+132,410%'&&h.dd==='-32.73%'&&h.tr==='8,572',nm+': card leads with Growth (+132,410%, -32.73%, 8,572 trades)');
   ok(!/\+\+/.test(h.txt)&&!/\+\+/.test(h.ret),nm+': no double plus sign');
   ok(h.over===0,nm+': nothing in the card is wider than the screen');
   ok(new Set(h.cols).size===1,nm+': every digit has the same width, so changing numbers never shift');
   await p.evaluate(()=>document.querySelector('.lcx-seg [data-p="1"]').click()); await p.waitForTimeout(1500);
   const bal=await p.evaluate(()=>document.getElementById('lcRet').getAttribute('aria-label'));
-  ok(bal==='+12,137%',nm+': Balanced shows +12,137%');
+  ok(bal==='+94,909%',nm+': Balanced shows +94,909%');
   ok(await p.evaluate(()=>document.querySelectorAll('#lcxBars .lcx-b').length)===7,nm+': one bar per year, 2020 to 2026');
   await p.evaluate(()=>document.querySelector('.lcx-seg [data-p="2"]').click()); await p.waitForTimeout(1500);
   const con=await p.evaluate(()=>[document.getElementById('lcRet').getAttribute('aria-label'),document.getElementById('lcDD').getAttribute('aria-label'),document.getElementById('lcBY').getAttribute('aria-label')].join(' '));
-  ok(con==='+1,772% -13.15% +87.34%',nm+': Conservative shows +1,772%, -13.15%, best year +87.34% ('+con+')');
+  ok(con==='+9,846% -11.71% +160.00%',nm+': Conservative shows +9,846%, -11.71%, best year +160.00% ('+con+')');
   const cr=await p.evaluate(()=>{const r=document.getElementById('lcxChart').getBoundingClientRect();return [r.left+r.width*.5,r.top+r.height*.5]});
   await p.mouse.move(cr[0],cr[1]); await p.mouse.down(); await p.waitForTimeout(150);
   const tip=await p.evaluate(()=>{const t=document.getElementById('lcxTip');return t.hidden?'':t.textContent}); await p.mouse.up();

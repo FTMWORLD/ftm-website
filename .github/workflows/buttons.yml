@@ -35,6 +35,7 @@ jobs:
           node .github/tests/view-speed.js http://localhost:8765
           node .github/tests/layout.js http://localhost:8765
           node .github/tests/month-popup-card.js http://localhost:8765
+          node .github/tests/headline-figures.js
           node .github/tests/positions-live.js http://localhost:8765
           node .github/tests/affiliate-apply-path.js http://localhost:8765
           node .github/tests/staff-dot.js http://localhost:8765
@@ -42,6 +43,7 @@ jobs:
           node .github/tests/withdraw-checks.js http://localhost:8765
           node .github/tests/market-links.js http://localhost:8765
           node .github/tests/community-api.js
+          node .github/tests/day-cache.js
           node .github/tests/leaderboard-community.js
           node .github/tests/staff-area.js http://localhost:8765
           node .github/tests/comment-emoji.js http://localhost:8765
