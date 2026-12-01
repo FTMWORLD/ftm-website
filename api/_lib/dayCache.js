@@ -3,12 +3,17 @@
    from every serverless instance every 10 minutes (158 engine calls in one night); each load logs a throw-away
    terminal into the master account, and the broker then refused the master's logins. Now the day results of the
    last 45 days are built from ONE master load and kept in the community bucket (cache/dayresults.json); every
-   instance reads that file, so the master's statistics are loaded at most once an hour (preview reads for the
-   6 p.m. post: at most once every 3 minutes, because trades close up to the last minute). A short lock keeps
+   instance reads that file, so the master's statistics are loaded at most once an hour, plus one refresh in the hour
+   after 18:00 Berlin for the 6 p.m. post (see previewRefresh). A short lock keeps
    several instances from rebuilding at the same moment: they serve the previous result instead. */
 const R = require('./results');
 const FILE = 'cache/dayresults.json', LOCKF = 'cache/dayresults-lock.json';
-const TTL = 3600e3, TTL_PREVIEW = 180e3, LOCK = 180e3, WINDOW_DAYS = 45;
+const TTL = 3600e3, LOCK = 180e3, WINDOW_DAYS = 45;
+/* preview=1 (the 6 p.m. post and the owner's preview) reads the cache as it is, except once: the first preview read in the
+   hour after 18:00 Berlin rebuilds when the cache was built before 18:00, because trades close up to the last minute
+   (owner 23 Nov) and that post is the one thing that needs the numbers of the last hour (FTM MACHINE, 1 Dec). */
+function sixPm(now) { const [y, m, d] = new Date(now).toLocaleDateString('en-CA', { timeZone: R.TZ }).split('-').map(Number); return R.midnight(y, m, d, R.TZ) + 18 * 3600e3; }
+function previewRefresh(W, now) { const six = sixPm(now); return now >= six && now < six + 3600e3 && (!W || !W.at || W.at < six); }
 
 function dayData(h, day, now) {
   const [y, m, d] = day.split('-').map(Number), nx = new Date(Date.UTC(y, m - 1, d + 1));
@@ -32,12 +37,12 @@ function build(h, day, now) {
   return { at: now, today, days };
 }
 /* S = store(admin) (read/write JSON in the bucket), master = () => Promise<{ h, reader }> (ONE engine load), day = 'YYYY-MM-DD'.
-   Resolves { data, from: 'cache' | 'stale' | 'fresh', h?, reader? }; data is null only when nothing can be served. */
+   o.preview: see previewRefresh. Resolves { data, from: 'cache' | 'stale' | 'fresh', h?, reader? }; data is null only when nothing can be served. */
 async function get(S, master, day, o) {
-  const now = (o && o.now) || Date.now(), ttl = o && o.preview ? TTL_PREVIEW : TTL;
+  const now = (o && o.now) || Date.now();
   let W = null; try { W = await S.read(FILE, null); } catch (e) { W = null; }
   const has = W && W.days && W.days[day];
-  if (has && now - W.at < ttl) return { data: W.days[day], from: 'cache' };
+  if (has && now - W.at < TTL && !(o && o.preview && previewRefresh(W, now))) return { data: W.days[day], from: 'cache' };
   let lock = null; try { lock = await S.read(LOCKF, null); } catch (e) { lock = null; }
   if (has && lock && now - lock.at < LOCK) return { data: W.days[day], from: 'stale' };
   try { await S.write(LOCKF, { at: now }); } catch (e) { /* no lock: still only this instance's one load */ }
@@ -46,4 +51,4 @@ async function get(S, master, day, o) {
   try { await S.write(FILE, N); } catch (e) { /* the result is still served */ }
   return { data: N.days[day] || null, from: 'fresh', h: mm.h, reader: mm.reader };
 }
-module.exports = { get, build, dayData, TTL, TTL_PREVIEW, LOCK, FILE, LOCKF, WINDOW_DAYS };
+module.exports = { get, build, dayData, TTL, LOCK, FILE, LOCKF, WINDOW_DAYS, previewRefresh };

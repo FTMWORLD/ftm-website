@@ -22,10 +22,14 @@ const master=async()=>{ loads++; return { h, reader:{id:'r'} }; };
   const r3=await DC.get(S,master,day,{now:T0+3601e3}); ok(r3.from==='fresh'&&loads===2,'after an hour the next read loads once more ('+loads+')');
   // a rebuild in progress elsewhere: serve the previous result instead of loading again
   await S.write(DC.LOCKF,{at:T0+7300e3}); const r4=await DC.get(S,master,day,{now:T0+7301e3}); ok(r4.from==='stale'&&loads===2,'while another instance rebuilds, the previous result is served ('+r4.from+')');
-  // preview (the 6 p.m. post needs the last minutes): fresh at most every 3 minutes
-  await S.write(DC.LOCKF,{at:0}); const base=T0+7400e3; let before=loads; await DC.get(S,master,day,{now:base,preview:true}); await DC.get(S,master,day,{now:base+60e3,preview:true}); await DC.get(S,master,day,{now:base+120e3,preview:true});
-  ok(loads===before+1,'three preview reads within 3 minutes: one load ('+(loads-before)+')');
-  await DC.get(S,master,day,{now:base+200e3,preview:true}); ok(loads===before+2,'a preview read after 3 minutes loads again ('+(loads-before)+')');
+  // preview reads use the cache like everyone else...
+  await S.write(DC.LOCKF,{at:0}); let before=loads; const base=T0+7400e3; await DC.get(S,master,day,{now:base,preview:true}); await DC.get(S,master,day,{now:base+60e3,preview:true});
+  ok(loads===before+1,'preview reads outside the 6 p.m. hour load like normal reads: once an hour ('+(loads-before)+')');
+  // ...except once right after 18:00 Berlin (17:00 UTC on 1 Dec): the cache built before 18:00 is refreshed for the 6 p.m. post
+  const six=Date.UTC(2026,11,1,17,0,0); await DC.get(S,master,day,{now:six-1500e3}); before=loads;
+  const r5=await DC.get(S,master,day,{now:six+150e3,preview:true}); ok(r5.from==='fresh'&&loads===before+1,'the first preview read after 18:00 Berlin refreshes once ('+r5.from+')');
+  const r6=await DC.get(S,master,day,{now:six+400e3,preview:true}); ok(r6.from==='cache'&&loads===before+1,'the next preview read in that hour is served from the cache ('+r6.from+')');
+  const r7=await DC.get(S,master,day,{now:six+2000e3}); ok(r7.from==='cache'&&loads===before+1,'a normal read after it is served from the cache ('+r7.from+')');
   // the engine down and nothing cached: the error reaches the caller (the API answers UNAVAILABLE), no loop
   const S2={ async read(){ return null; }, async write(){} }; let threw=false; try{ await DC.get(S2,async()=>{ throw new Error('ENGINE_DOWN'); },day,{now:T0}); }catch(e){ threw=true; } ok(threw,'engine down with an empty cache: the error is reported, nothing invented');
   // the file holds the window: 45 days plus the requested day
