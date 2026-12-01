@@ -110,6 +110,23 @@ async function resolveFromBoard(admin, S, idx, n) {
 
 let dayMemo = {};
 // A result post held back by the owner (results/run hold): not in any feed, count or share link until its time (true = never).
+/* owner 1 Dec 2026: every video posted on our socials also goes on the FTM Community feed. The posting jobs add it to
+   data/community-schedule.json ({ id, at, text, video, poster, poll? }); the first feed read after `at` publishes it once as an
+   FTM post dated `at` (no login or secret needed, nothing posts early). */
+let SCHED = []; try { SCHED = require('../../data/community-schedule.json'); } catch (e) { SCHED = []; }
+function scheduled(P, now) {
+  now = now || Date.now(); let added = false;
+  for (const s of (Array.isArray(SCHED) ? SCHED : [])) {
+    if (!s || !s.id || !s.at || Date.parse(s.at) > now || Date.parse(s.at) < now - 7 * 864e5) continue;
+    if (P.posts.some(x => x.sched === s.id)) continue;
+    const ok = u => typeof u === 'string' && /^\/social\/posts\/[\w\/.-]+\.(mp4|jpg|png)(\?v=\d+)?$/.test(u);
+    const x = { id: 's' + Date.parse(s.at).toString(36) + crypto.createHash('sha1').update(s.id).digest('hex').slice(0, 6), a: 'ftm', x: String(s.text || '').slice(0, 2000), t: new Date(Date.parse(s.at)).toISOString(), lk: [], c: [], ftm: true, sched: s.id };
+    if (ok(s.video)) x.vid = { src: s.video, poster: ok(s.poster) ? s.poster : null };
+    if (Array.isArray(s.poll) && s.poll.length >= 2) x.poll = { o: s.poll.slice(0, 4).map(t => ({ t: String(t).slice(0, 80), v: [] })) };
+    P.posts.push(x); added = true;
+  }
+  return added;
+}
 function held(x) { return !!(x && x.hold && (x.hold === true || Date.now() < Date.parse(x.hold))); }
 module.exports = async function handler(req, res) {
   if (req.method === 'GET' && req.query && req.query.avatar) {
@@ -442,9 +459,10 @@ module.exports = async function handler(req, res) {
       const role = await StaffLib.role(admin, user), staff = ['owner', 'staff'].indexOf(role) !== -1, owner = role === 'owner';
       const asFtm = staff && (!owner || body.as === 'ftm');
       const P = await S.read('posts.json', { posts: [] });
+      if (scheduled(P)) await S.write('posts.json', P);
       const who = m => { const x = idx.members[m] || {}; return { mid: m, nickname: x.nickname || '', av: x.av || null, country: x.country || '', sub: !!x.sub }; };
       const saves = (soc.saves && soc.saves[me]) || [];
-      const outPost = x => ({ id: x.id, author: x.ftm ? { mid: x.a, nickname: 'FTM', ftm: true } : who(x.a), text: x.x, imgs: postImgs(x), img: postImgs(x)[0] || null, t: x.t, edited: !!x.ed, saved: saves.indexOf(x.id) !== -1, tags: tagsOf(x.x),
+      const outPost = x => ({ id: x.id, author: x.ftm ? { mid: x.a, nickname: 'FTM', ftm: true } : who(x.a), text: x.x, imgs: postImgs(x), img: postImgs(x)[0] || null, video: x.vid || null, t: x.t, edited: !!x.ed, saved: saves.indexOf(x.id) !== -1, tags: tagsOf(x.x),
         poll: x.poll ? { options: x.poll.o.map(o => ({ text: o.t, votes: o.v.length })), total: x.poll.o.reduce((n, o) => n + o.v.length, 0), mine: x.poll.o.findIndex(o => o.v.indexOf(me) !== -1) } : null,
         card: x.card || null, likes: (x.lk || []).filter(m => !hidden.has(m)).length, liked: (x.lk || []).indexOf(me) !== -1, pinned: !!x.pin, mine: x.a === me, can_delete: x.a === me || staff,
         comments: (x.c || []).filter(c => !hidden.has(c.a)).map(c => ({ id: c.id, author: c.ftm ? { mid: c.a, nickname: 'FTM', ftm: true } : who(c.a), text: c.x, t: c.t, mine: c.a === me, likes: (c.lk || []).length, liked: (c.lk || []).indexOf(me) !== -1, can_delete: c.a === me || x.a === me || staff })) });
@@ -561,3 +579,4 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'COMMUNITY_FAILED', detail: String((e && e.message) || '').replace(/[^\w :.-]/g, '').slice(0, 80) });
   }
 };
+module.exports._scheduled = scheduled; module.exports._sched = () => SCHED;

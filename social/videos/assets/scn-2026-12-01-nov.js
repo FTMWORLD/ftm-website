@@ -20,7 +20,12 @@ const cnt = (t, to, dur, dp, d) => (to * ease((t - (d || 0)) / dur)).toFixed(dp)
 const SCN = {
   hook(t, d) {
     const flash = Math.max(0, 1 - t / .35);
-    return BG(t) + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + big(t, 'PROFIT.', '#5fe39b', 820, 230, .35)
+    const COL = ['#E3B62F', '#5fe39b', '#E5323E', '#ffffff', '#4f7dff', '#f6d77a'];
+    let cf = ''; for (let i = 0; i < 90; i++) { const r = (k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+      const x0 = 540 + (r(1) - .5) * 300, vx = (r(2) - .5) * 1500, vy = -900 - r(3) * 900, tt = Math.max(0, t - .05), g = 1500;
+      const x = x0 + vx * tt * (1 - Math.min(.6, tt * .25)), y = 980 + vy * tt + g * tt * tt * .5, rot = r(4) * 720 * tt + r(5) * 180, w = 14 + r(6) * 14, h = 8 + r(7) * 18;
+      if (y < 2100) cf += `<i style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background:${COL[i % 6]};border-radius:${i % 3 ? 3 : 50}px;transform:rotate(${rot.toFixed(0)}deg) scaleX(${Math.cos(tt * 9 + i).toFixed(2)});opacity:.95"></i>`; }
+    return BG(t) + `<div style="position:absolute;inset:0">${cf}</div>` + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + big(t, 'PROFIT.', '#5fe39b', 820, 230, .35)
       + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', .7) + `<div style="position:absolute;inset:0;background:#fff;opacity:${flash * .5}"></div>`;
   },
   result(t, d) {
@@ -52,12 +57,9 @@ const SCN = {
       + `<div style="position:absolute;left:0;right:0;top:900px;text-align:center;opacity:${ease((t - .8) / .3)}"><div style="display:inline-block;padding:34px 50px;border-radius:36px;background:rgba(11,22,64,.75);border:3px solid rgba(227,182,47,.6)"><div style="font-size:150px;font-weight:900;color:#E3B62F;line-height:1">7 / 7</div><div style="font-size:46px;font-weight:800;margin-top:10px">profitable years · backtest 2020–2026</div></div></div>`;
   },
   cta(t, d) {
-    const opt = (k, x, i) => { const a = ease((t - .5 - i * .25) / .3); return `<div style="display:flex;align-items:center;gap:22px;width:760px;margin:0 auto 18px;padding:20px 28px;border-radius:28px;background:rgba(5,10,34,.72);border:2px solid ${k === 'B' ? 'rgba(212,175,55,.85)' : 'rgba(255,255,255,.3)'};opacity:${a};transform:translateX(${(1 - a) * (k === 'B' ? 40 : -40)}px)"><b style="flex:none;width:80px;height:80px;border-radius:22px;display:grid;place-items:center;font-size:48px;background:${k === 'A' ? '#152a7a' : '#D4AF37'};color:${k === 'B' ? '#0b1640' : '#fff'}">${k}</b><span style="font-size:52px;font-weight:800;white-space:nowrap">${x}</span></div>`; };
-    return BG(t) + line(t, 'Everyone who waited', 470, 76, '#fff', 0) + line(t, 'missed November.', 560, 76, '#fff', .15) + line(t, "Don't miss December.", 660, 92, '#E3B62F', .5)
-      + `<div style="position:absolute;left:0;right:0;top:820px;text-align:center">
-        <div style="font-size:34px;font-weight:800;letter-spacing:.14em;color:#dfe4ff;margin-bottom:18px;opacity:${ease((t - .3) / .3)}">YOUR DECEMBER? · VOTE IN THE COMMENTS</div>
-        ${opt('A', 'Keep watching', 0)}${opt('B', 'Start with FTM today', 1)}
-        <div style="display:inline-block;margin-top:24px;padding:26px 56px;border-radius:70px;background:#E5323E;font-weight:900;font-size:50px;opacity:${ease((t - 1.1) / .3)};transform:scale(${1 + .04 * sin(t * 6)})">Tap the link in our bio</div>
-        <div style="margin-top:22px;font-weight:700;font-size:34px;color:#dfe4ff;opacity:${ease((t - 1.5) / .3)}">Create your account · watch every trade</div></div>`;
+    const opt = (k, x, i) => { const a = ease((t - .5 - i * .25) / .3); return `<div style="display:flex;align-items:center;gap:22px;width:760px;margin:0 auto 20px;padding:22px 30px;border-radius:28px;background:rgba(5,10,34,.72);border:2px solid ${k === 'B' ? 'rgba(212,175,55,.9)' : 'rgba(255,255,255,.3)'};opacity:${a};transform:translateX(${(1 - a) * (k === 'B' ? 40 : -40)}px)"><b style="flex:none;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-size:50px;background:${k === 'A' ? '#152a7a' : '#D4AF37'};color:${k === 'B' ? '#0b1640' : '#fff'}">${k}</b><span style="font-size:56px;font-weight:800;white-space:nowrap">${x}</span></div>`; };
+    return BG(t) + line(t, "Don't miss December.", 600, 100, '#E3B62F', 0)
+      + `<div style="position:absolute;left:0;right:0;top:800px;text-align:center">${opt('A', 'Keep watching', 0)}${opt('B', 'Start with FTM today', 1)}
+        <div style="display:inline-block;margin-top:30px;padding:28px 60px;border-radius:70px;background:#E5323E;font-weight:900;font-size:52px;opacity:${ease((t - 1.1) / .3)};transform:scale(${1 + .04 * sin(t * 6)})">Tap the link in our bio</div></div>`;
   }
 };

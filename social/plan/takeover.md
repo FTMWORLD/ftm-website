@@ -29,3 +29,7 @@ New ids: stories trig_01BRJFEXyinwVc8JkgbndgqP · 13:00 trig_01ByBvCPLWje9n7PA3W
 
 ## 29 Nov 2026: posting moved to FTM-WEB.COM
 Owner said yes: every daily job now fires into the FTM-WEB.COM session (session_015ASeiR4KkcEsuYPMxYb7QY), whose Metricool calls work. The FTM POSTING jobs are paused (not deleted; their prompts are read with get_trigger). New jobs: stories 07:22, 13:00 11:31, midnight 00:00, evening batch 21:37, 6 p.m. results 18:01 (off 30 Nov and 1 Dec), briefs 18:41, weekly Sat 17:38, review 13:47, November month summary 1 Dec 17:31.
+
+
+## Community feed (owner 1 Dec 2026)
+Every feed video also goes on the FTM Community feed: add {id, at (UTC), text, video, poster, poll} to data/community-schedule.json and push with the video; it appears at `at` (see CLAUDE.md).
