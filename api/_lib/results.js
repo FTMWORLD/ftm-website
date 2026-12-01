@@ -40,10 +40,14 @@ function addDays(y, m, d, n) { const t = new Date(Date.UTC(y, m - 1, d + n)); re
 function money(v, cur) { const s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); const sym = { USD: '$', EUR: '€', GBP: '£' }[cur] || ''; return (v > 0 ? '+' : v < 0 ? '-' : '') + (sym ? sym + s : s + ' ' + (cur || '')); }
 function pct(v) { return (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(2) + '%'; }
 
-async function master(admin) {
+async function readerOf(admin) {
   const users = []; for (let page = 1; page <= 50; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); users.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; }
   const owners = StaffLib.owners(), reader = users.find(u => owners.indexOf(String(u.email || '').toLowerCase()) !== -1 && u.email_confirmed_at) || users.find(u => u.email_confirmed_at);
   if (!reader) throw new Error('NO_READER');
+  return reader;
+}
+async function master(admin) {
+  const reader = await readerOf(admin);
   const A = (await H.accounts(reader)).mapped, m = A.find(a => a.isMaster) || A.find(a => a.isPreview);
   if (!m || !m.accountId) throw new Error('NO_MASTER_ACCOUNT');
   const h = await H.load(reader, m);
@@ -386,4 +390,4 @@ async function samples(admin, which, so) {
   return { log };
 }
 
-module.exports = { HOLD, master, run, recheck, mail, samples, emailFor, whyNone, vsMaster, cardFor, statementFor, ownAccounts, mailAccounts, parts, midnight, dayCard, periodCard, TZ };
+module.exports = { HOLD, master, reader: readerOf, ymd, run, recheck, mail, samples, emailFor, whyNone, vsMaster, cardFor, statementFor, ownAccounts, mailAccounts, parts, midnight, dayCard, periodCard, TZ };
