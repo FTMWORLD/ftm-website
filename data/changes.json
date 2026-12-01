@@ -478,5 +478,9 @@
   {
     "date": "2026-12-01",
     "text": "Homepage: the FTM Investment and Made for busy people pictures are now short videos (the FTM chart rising on the tablet, an FTM notification on her phone)."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Website on slow or data-saver connections: the music and the homepage videos no longer load by themselves, to save your mobile data; the speaker button still plays the music."
   }
 ]

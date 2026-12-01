@@ -35,4 +35,13 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     const rq=await q.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), f=document.querySelector('.fs-help'); const h=f&&f.getBoundingClientRect(); return h?!(a.right<=h.left||h.right<=a.left||a.bottom<=h.top||h.bottom<=a.top):false; }); ok(!rq, n+': on the performance page the speaker button is clear of the chat button');
     s=await q.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='calm', n+': the performance page plays the calm track ('+JSON.stringify(s)+')');
     ok(!errs.length, n+': no script errors '+(errs[0]||'')); await c.close(); }
+  // a visitor on Data Saver or a 2G/3G network: no music and no videos load by themselves (owner rule: cheap phones, slow networks); the speaker button still plays it
+  { const c=await b.newContext({viewport:{width:390,height:844}}); await c.addInitScript(()=>{ Object.defineProperty(navigator,'connection',{get:()=>({saveData:true,effectiveType:'3g'})}); });
+    const p=await c.newPage(); await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); let mp3=0; p.on('request',r=>{ if(/\/sound\/.*\.mp3|\.(mp4|webm)(\?|$)/.test(r.url())&&!/machine/.test(r.url())) mp3++; });
+    await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(600); await p.mouse.click(195,200); await p.waitForTimeout(800);
+    await p.evaluate(()=>document.querySelector('.busy-vid').scrollIntoView({block:'center'})); await p.waitForTimeout(1200); await p.evaluate(()=>document.getElementById('invest').scrollIntoView()); await p.waitForTimeout(1200);
+    const r=await p.evaluate(()=>({on:FTMSound.state().on, v1:document.querySelector('.busy-vid').getAttribute('src'), v2:document.querySelector('.inv-banner-img .inv-vid').getAttribute('src')}));
+    ok(!r.on && !r.v1 && !r.v2 && mp3===0, 'data saver: no music and no video download by themselves ('+JSON.stringify(r)+', files '+mp3+')');
+    await p.click('.snd-btn'); await p.waitForTimeout(1200); ok(await p.evaluate(()=>FTMSound.state().on), 'data saver: the speaker button still turns the music on');
+    await c.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'SITE SOUND OK'); process.exit(fails?1:0); })();
