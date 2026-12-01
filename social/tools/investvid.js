@@ -1,6 +1,6 @@
 // Homepage "FTM Investment" banner as a living photo (owner 1 Dec 2026: "make it a video"): a slow push-in toward the tablet and,
 // on its screen, the FTM equity curve drawing itself upward. 16 s seamless loop, no audio (the site's own music plays with it).
-// node social/tools/investvid.js  -> invest-consult.mp4 + invest-consult-poster.jpg in the site root
+// node social/tools/investvid.js  -> invest-consult.mp4, .webm (browsers without H.264) + invest-consult-poster.jpg in the site root
 const {chromium}=require('playwright'), fs=require('fs'), path=require('path'), {execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'../..'), TMP=fs.mkdtempSync('/tmp/claude-0/invv-'), FPS=30, T=16, W=1200, H=997;
 const html=`<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="${W}" height="${H}"></canvas><script>
@@ -37,5 +37,6 @@ window.draw=function(t){
   await p.evaluate(()=>draw(6)); await (await p.$('#c')).screenshot({path:path.join(TMP,'poster.png')}); await b.close();
   execFileSync('ffmpeg',['-loglevel','error','-y','-framerate',String(FPS),'-i',path.join(TMP,'f%04d.png'),'-vf','scale=960:-2,format=yuv420p','-c:v','libx264','-preset','slow','-crf','27','-movflags','+faststart','-an',path.join(ROOT,'invest-consult.mp4')]);
   execFileSync('ffmpeg',['-loglevel','error','-y','-i',path.join(TMP,'poster.png'),'-vf','scale=960:-2','-q:v','4',path.join(ROOT,'invest-consult-poster.jpg')]);
+  execFileSync('ffmpeg',['-loglevel','error','-y','-i',path.join(ROOT,'invest-consult.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','40','-row-mt','1','-cpu-used','2','-an',path.join(ROOT,'invest-consult.webm')]);
   fs.rmSync(TMP,{recursive:true,force:true}); console.log('ok invest-consult.mp4', fs.statSync(path.join(ROOT,'invest-consult.mp4')).size);
 })();

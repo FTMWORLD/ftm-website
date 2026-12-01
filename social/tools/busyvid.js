@@ -1,6 +1,6 @@
 // Homepage "Made for busy people" photo as a living video (owner 1 Dec 2026): a slow push-in, the green light on her phone
 // pulses and a small wordless FTM notification (logo, green arrow, rising gold line) rises from the phone every 4 s.
-// 12 s seamless loop, no audio (the site music plays). node social/tools/busyvid.js -> busy-people.mp4 + busy-people-poster.jpg
+// 12 s seamless loop, no audio (the site music plays). node social/tools/busyvid.js -> busy-people.mp4, .webm (browsers without H.264) + busy-people-poster.jpg
 const {chromium}=require('playwright'), fs=require('fs'), path=require('path'), {execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'../..'), TMP=fs.mkdtempSync('/tmp/claude-0/busyv-'), FPS=30, T=12, W=1600, H=885;
 const img=fs.readFileSync(path.join(ROOT,'busy-people.jpg')).toString('base64');
@@ -29,5 +29,6 @@ window.draw=function(t){
   await p.evaluate(()=>draw(2)); await (await p.$('#c')).screenshot({path:path.join(TMP,'poster.png')}); await b.close();
   execFileSync('ffmpeg',['-loglevel','error','-y','-framerate',String(FPS),'-i',path.join(TMP,'f%04d.png'),'-vf','scale=1200:-2,format=yuv420p','-c:v','libx264','-preset','slow','-crf','27','-movflags','+faststart','-an',path.join(ROOT,'busy-people.mp4')]);
   execFileSync('ffmpeg',['-loglevel','error','-y','-i',path.join(TMP,'poster.png'),'-vf','scale=1200:-2','-q:v','4',path.join(ROOT,'busy-people-poster.jpg')]);
+  execFileSync('ffmpeg',['-loglevel','error','-y','-i',path.join(ROOT,'busy-people.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','40','-row-mt','1','-cpu-used','2','-an',path.join(ROOT,'busy-people.webm')]);
   fs.rmSync(TMP,{recursive:true,force:true}); console.log('ok busy-people.mp4', fs.statSync(path.join(ROOT,'busy-people.mp4')).size);
 })();
