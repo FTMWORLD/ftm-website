@@ -422,5 +422,9 @@
   {
     "date": "2026-12-01",
     "text": "In your dashboard, Win rate, By market, Trade count and Best win streak now have a period choice: all time, today, this week, last week, this month, last month, this year or last year."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "On the trust engine, the All in one portfolio (all five markets on one account) now comes first, before gold, Bitcoin and the other markets."
   }
 ]

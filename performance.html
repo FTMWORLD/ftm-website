@@ -91,6 +91,7 @@ header{display:grid;gap:18px;background:var(--navy);color:#fff;border-radius:24p
 .switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mblock{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
 .mhead{display:grid;gap:12px;background:var(--navy);color:#fff;border-radius:24px;padding:24px clamp(20px,4vw,40px);scroll-margin-top:80px}
+.mh-best{position:relative;overflow:hidden;box-shadow:0 0 0 2px #D4AF37,0 24px 60px rgba(212,175,55,.22)}.mh-best::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(227,182,47,.16) 50%,transparent 62%);transform:translateX(-100%);animation:mhShine 7s ease-in-out infinite;pointer-events:none}@keyframes mhShine{55%,100%{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.mh-best::after{animation:none;display:none}}.aio-flag{display:inline-flex;width:max-content;max-width:100%;align-self:flex-start;justify-self:start;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#f6d77a,#D4AF37);color:#0b1640;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;box-shadow:0 6px 18px rgba(212,175,55,.35)}
 .mhead h2{color:#fff;font-size:clamp(28px,4vw,40px)}
 @media (max-width:600px){#mk-gold .switch{grid-template-columns:repeat(3,1fr)}#mk-gold .switch button{padding:12px 4px}}
 .mhead-gold{grid-template-columns:minmax(0,1fr) minmax(280px,420px);align-items:center;column-gap:28px}
@@ -132,7 +133,7 @@ header{display:grid;gap:18px;background:var(--navy);color:#fff;border-radius:24p
 .jump .sz{display:flex;gap:6px;align-items:center;margin-left:8px}
 .jump .sz a{padding:7px 14px;font-size:13px;background:transparent!important;border-color:rgba(255,255,255,.25)!important}
 .jump .sz a[aria-current="true"]{background:rgba(255,255,255,.18)!important;border-color:#fff!important}
-.mblock[data-mk="btc"],.mblock[data-mk="jpy"],.mblock[data-mk="ndx"],.mblock[data-mk="boom"],.mblock[data-mk="hk"],.mblock[data-mk="all"]{border-top:1px solid var(--line);padding-top:56px}
+.mblock+.mblock{border-top:1px solid var(--line);padding-top:56px}
 .jump{display:grid;gap:12px}
 .jrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .jump .lbl{min-width:118px}
@@ -229,7 +230,7 @@ tr.pick:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .mtable tr.cur td{color:var(--ink);font-weight:700}
 .mnote{font-size:12.5px;color:var(--muted)}
 .mkpis.m5{grid-template-columns:repeat(5,1fr)}
-@media (max-width:760px){.mkpis,.mkpis.m5{grid-template-columns:1fr 1fr}.mgrid{grid-template-columns:1fr}}
+@media (max-width:760px){.mkpis,.mkpis.m5{grid-template-columns:repeat(2,minmax(0,1fr))}.mgrid{grid-template-columns:1fr}}.mkpis>*{min-width:0}.mkpis .v{overflow-wrap:anywhere}@media (max-width:380px){.mkpis .v{font-size:clamp(15px,5.2vw,20px)}}
 .wkg{display:grid;grid-template-columns:64px repeat(5,minmax(64px,1fr)) 104px;gap:6px;min-width:560px;font-variant-numeric:tabular-nums}
 .wkg .h{font-size:12px;color:var(--muted);text-align:center;padding-bottom:2px}
 .wkg .wl{font-size:12.5px;font-weight:700;color:var(--ink);display:flex;align-items:center}
@@ -405,23 +406,23 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
 <nav class="mkbar" aria-label="Markets in the trust engine"><div class="mkbar-in">
   <a class="mk-logo" href="/" aria-label="FTM home"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"><path d="M4 18 10 11l4 4 6-8"/></svg>FTM Trust engine</a>
   <div class="mk-tabs">
+    <a href="#mk-all" data-k="all"><small>Portfolio</small><b>All in one</b></a>
     <a href="#mk-gold" data-k="gold"><small>Commodities</small><b>Gold</b></a>
     <a href="#mk-btc" data-k="btc"><small>Crypto</small><b>Bitcoin</b></a>
     <a href="#mk-jpy" data-k="jpy"><small>Forex</small><b>USD/JPY</b></a>
     <a href="#mk-ndx" data-k="ndx"><small>Stocks</small><b>US Tech 100</b></a>
     <a href="#mk-hk" data-k="hk"><small>Stocks</small><b>HK50</b></a>
     <a href="#mk-boom" data-k="boom"><small>Indices</small><b>Boom 1000</b></a>
-    <a href="#mk-all" data-k="all"><small>Portfolio</small><b>All in one</b></a>
   </div>
   <div class="mk-dd"><button type="button" id="mkBtn" aria-expanded="false" aria-controls="mkMenu">All markets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="mk-menu" id="mkMenu" hidden>
+      <div class="mk-cat">Portfolio</div><a href="#mk-all"><i style="background:linear-gradient(135deg,#E5323E,#E3B62F)">ALL</i><span><b>All in one</b><small>All five markets on one account</small></span></a>
       <div class="mk-cat">Commodities</div><a href="#mk-gold"><i style="background:linear-gradient(135deg,#9a7412,#E3B62F)">XAU</i><span><b>Gold</b><small>XAUUSD · since 2020</small></span></a>
       <div class="mk-cat">Crypto</div><a href="#mk-btc"><i style="background:linear-gradient(135deg,#c2410c,#f7931a)">BTC</i><span><b>Bitcoin</b><small>BTCUSD · since 2020</small></span></a>
       <div class="mk-cat">Forex</div><a href="#mk-jpy"><i style="background:linear-gradient(135deg,#1F3A93,#3b82f6)">FX</i><span><b>USD/JPY</b><small>US dollar / Japanese yen · since 2020</small></span></a>
       <div class="mk-cat">Stocks</div><a href="#mk-ndx"><i style="background:linear-gradient(135deg,#0f766e,#14b8a6)">NDX</i><span><b>US Tech 100</b><small>Stock index · since Nov 2022</small></span></a>
       <a href="#mk-hk"><i style="background:linear-gradient(135deg,#9f1239,#E5323E)">HK</i><span><b>HK50</b><small>Hang Seng index · since Aug 2022</small></span></a>
       <div class="mk-cat">Indices</div><a href="#mk-boom"><i style="background:linear-gradient(135deg,#6d28d9,#c084fc)">B1K</i><span><b>Boom 1000</b><small>Synthetic index · since 2020</small></span></a>
-      <div class="mk-cat">Portfolio</div><a href="#mk-all"><i style="background:linear-gradient(135deg,#E5323E,#E3B62F)">ALL</i><span><b>All in one</b><small>All five markets on one account</small></span></a>
     </div>
   </div>
 </div></nav>
@@ -433,7 +434,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     <div class="tk" aria-label="FTM MACHINE results, Growth"><span class="tk-live"><i></i>Growth results</span><div class="tk-chan"><div class="track"><span class="tk-i"><em>All in one</em><b>+98,644%</b></span><span class="tk-i"><em>Gold</em><b>+3,658%</b></span><span class="tk-i"><em>Bitcoin</em><b>+570%</b></span><span class="tk-i"><em>US Tech 100</em><b>+232%</b></span><span class="tk-i"><em>HK50</em><b>+1,638%</b></span><span class="tk-i"><em>Boom 1000</em><b>+153%</b></span><span class="tk-i"><em>USD/JPY</em><b>+124%</b></span><span class="tk-i"><em>Profitable years, All in one</em><b>7 of 7</b></span><span class="tk-i"><em>Best year, All in one</em><b>+317.9%</b></span><span class="tk-i"><em>All in one</em><b>+98,644%</b></span><span class="tk-i"><em>Gold</em><b>+3,658%</b></span><span class="tk-i"><em>Bitcoin</em><b>+570%</b></span><span class="tk-i"><em>US Tech 100</em><b>+232%</b></span><span class="tk-i"><em>HK50</em><b>+1,638%</b></span><span class="tk-i"><em>Boom 1000</em><b>+153%</b></span><span class="tk-i"><em>USD/JPY</em><b>+124%</b></span><span class="tk-i"><em>Profitable years, All in one</em><b>7 of 7</b></span><span class="tk-i"><em>Best year, All in one</em><b>+317.9%</b></span></div></div></div>
     <div class="hbox">
       <div class="hb hb-pick">
-    <nav class="jump" aria-label="Markets"><p class="pick-hint">Tap a market and an account size to see its results.</p><div class="jrow"><span class="lbl">Markets</span><a href="#mk-gold">Gold</a><a href="#mk-btc">Bitcoin</a><a href="#mk-jpy">USD/JPY</a><a href="#mk-ndx">US Tech 100</a><a href="#mk-boom">Boom 1000</a><a href="#mk-hk">HK50</a><a href="#mk-all" class="j-best">All in one<sup>Best</sup></a></div><div class="jrow"><span class="lbl">Account size</span><span class="sz" aria-label="Gold account size"><a href="#mk-gold" data-jz="1000000">$1M</a><a href="#mk-gold" data-jz="100000">$100k</a><a href="#mk-gold" data-jz="10000">$10k</a><a href="#mk-gold" data-jz="1000">$1k</a><a href="#mk-gold" data-jz="500">$500</a></span></div></nav>
+    <nav class="jump" aria-label="Markets"><p class="pick-hint">Tap a market and an account size to see its results.</p><div class="jrow"><span class="lbl">Markets</span><a href="#mk-all" class="j-best">All in one<sup>Best</sup></a><a href="#mk-gold">Gold</a><a href="#mk-btc">Bitcoin</a><a href="#mk-jpy">USD/JPY</a><a href="#mk-ndx">US Tech 100</a><a href="#mk-boom">Boom 1000</a><a href="#mk-hk">HK50</a></div><div class="jrow"><span class="lbl">Account size</span><span class="sz" aria-label="Gold account size"><a href="#mk-gold" data-jz="1000000">$1M</a><a href="#mk-gold" data-jz="100000">$100k</a><a href="#mk-gold" data-jz="10000">$10k</a><a href="#mk-gold" data-jz="1000">$1k</a><a href="#mk-gold" data-jz="500">$500</a></span></div></nav>
       </div>
       <div class="hb hb-info">
     <p class="lead" id="hero-lead">Every year, month and week of FTM MACHINE on six markets since 2020, losing periods included, after trading costs. Same strategy in every risk profile; only the trade size changes.</p>
@@ -451,7 +452,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
         <div class="calc-amt" id="calcAmtV">$10,000</div>
         <input type="range" id="calcAmt" min="0" max="1000" step="1" value="394" aria-label="Starting amount, $500 to $1,000,000">
         <label>Market</label>
-        <div class="calc-mk" id="calcMk"><button data-m="gold">Gold</button><button data-m="btc">Bitcoin</button><button data-m="jpy">USD/JPY</button><button data-m="ndx">US Tech 100</button><button data-m="boom">Boom 1000</button><button data-m="hk">HK50</button><button data-m="all" aria-pressed="true">All in one</button></div>
+        <div class="calc-mk" id="calcMk"><button data-m="all" aria-pressed="true">All in one</button><button data-m="gold">Gold</button><button data-m="btc">Bitcoin</button><button data-m="jpy">USD/JPY</button><button data-m="ndx">US Tech 100</button><button data-m="boom">Boom 1000</button><button data-m="hk">HK50</button></div>
       </div>
       <div class="calc-out">
         <small id="calcLbl">All in one · Growth · Jan 2020 to Oct 2026</small>
@@ -463,6 +464,77 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     <p class="calc-note">Based on the historical test of FTM MACHINE on the Growth profile, after trading costs.</p>
   </section>
 <div id="pg-auto">
+  <div class="mblock" data-mk="all">
+  <div class="mhead mhead-gold mh-best" id="mk-all"><div class="mh-left"><div class="aio-flag"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z" fill="currentColor"/></svg>Portfolio</div><div class="eyebrow">All five markets on one account · 1 Jan 2020 to 16 Oct 2026</div><h2>All in one</h2>
+    <p class="aio-sub" id="aio-mix"></p>
+    <div class="switch" role="group" aria-label="Account size"><span class="lbl">Account size</span><button data-msz="1000000">$1M</button><button data-msz="100000">$100k</button><button data-msz="10000">$10k</button><button data-msz="1000">$1k</button><button data-msz="500">$500</button></div>
+    <div class="switch" role="group" aria-label="Risk profile"><span class="lbl">Risk profile</span><button id="p-conservative-a" data-p="conservative">Conservative</button><button id="p-balanced-a" data-p="balanced">Balanced</button><button id="p-g2-a" data-p="g2">Growth</button></div>
+    <p class="pick-hint">Choose an account size and a risk profile: every figure below updates.</p>
+</div>
+  <div class="promo" data-promo="all" aria-hidden="true"></div>
+  </div>
+  <section id="compare-a">
+    <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-a">Higher risk earned more, of course</h2></div>
+    <div class="panel scroll"><table id="t-compare-a"></table></div>
+    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
+    <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Start auto trading</a></div>
+  </section>
+
+  <div class="kpis" id="kpis-a"></div>
+
+  <section id="growth-a">
+    <div class="sec-head"><div class="eyebrow">1 · Account growth</div><h2 id="h-growth-a"></h2></div>
+    <div class="panel"><div class="legend"><span><i style="background:var(--gold)"></i>Account balance (log scale)</span><span><i style="background:var(--down-soft);border:1px solid var(--down)"></i>Distance below the previous high</span></div><div class="chart" id="c-equity-a"></div></div>
+    <p class="note">A log scale shows growth fairly: the same height means the same percentage gain in 2020 and in 2026. The lower panel shows how far the balance sat below its previous high each week.</p>
+  </section>
+
+  <section id="years-a">
+    <div class="sec-head"><div class="eyebrow">2 · Year by year</div><h2 id="h-years-a"></h2></div>
+    <div class="panel"><div class="chart" id="c-years-a"></div></div>
+    <div class="panel scroll"><table id="t-years-a"></table></div>
+  </section>
+
+  <section id="months-a">
+    <div class="sec-head"><div class="eyebrow">3 · Month by month</div><h2 id="h-months-a"></h2></div>
+    <div class="panel scroll"><div class="heat" id="heat-a"></div></div>
+    <p class="note">Each cell is the month's return on the balance at the start of the month; darker green is a bigger gain, darker red a bigger loss. October 2026 covers 1 to 16 October.</p>
+  </section>
+
+  <section id="weeks-a">
+    <div class="sec-head"><div class="eyebrow">4 · Week by week</div><h2 id="h-weeks-a"></h2></div>
+    <div class="panel"><div class="chart" id="c-weeks-a"></div></div>
+    <div class="two">
+      <div class="panel"><h3>Winning weeks vs losing weeks</h3><div class="chart" id="c-whist-a"></div></div>
+      <div class="panel"><h3>Weekly figures</h3><div class="facts facts1" id="f-weeks-a"></div></div>
+    </div>
+  </section>
+
+  <section id="trades-a">
+    <div class="sec-head"><div class="eyebrow">5 · Trades</div><h2 id="h-trades-a"></h2></div>
+    <div class="panel"><div class="facts facts4" id="f-trades-a"></div></div>
+    <div class="two">
+      <div class="panel"><h3>Result of each trade, % of the balance</h3><div class="chart" id="c-dist-a"></div></div>
+      <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-a"></div></div>
+    </div>
+    <p class="note" id="n-trades-a">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+  </section>
+
+  <section id="risk-a">
+    <div class="sec-head"><div class="eyebrow">6 · Risk</div><h2 id="h-risk-a"></h2></div>
+    <div class="panel scroll"><table id="t-dd-a"></table></div>
+    <div class="two">
+      <div class="panel"><h3>Worst periods</h3><div class="facts facts1" id="f-worst-a"></div></div>
+      <div class="panel"><h3>Best periods</h3><div class="facts facts1" id="f-best-a"></div></div>
+    </div>
+    <p class="note" id="n-risk-a"></p>
+  </section>
+
+  <section class="disclaimer" id="method-a" hidden>
+    <h3>How this was tested</h3>
+    <p id="t-method-a">Historical test in MetaTrader 5 on BOOM1000 (Boom 1000 synthetic index), 1 January 2020 to 16 October 2026, using one-minute price data. Starting balance $100,000, all profits reinvested.</p>
+    <a class="invest-btn imp-btn" href="/#pricing">Start auto trading</a>
+  </section>
+  </div>
   <div class="mblock" data-mk="gold">
   <div class="mhead mhead-gold" id="mk-gold"><div class="mh-left"><div class="eyebrow">XAUUSD · 1 Jan 2020 to 8 Oct 2026</div><h2>Gold</h2>
     <div class="switch" role="group" aria-label="Account size"><span class="lbl">Account size</span><button data-z="1000000">$1M</button><button data-z="100000">$100k</button><button data-z="10000">$10k</button><button data-z="1000">$1k</button><button data-z="500">$500</button></div>
@@ -893,77 +965,6 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     <h3>How this was tested</h3>
     <p id="t-method-h">Historical test in MetaTrader 5 on HK50 (Hang Seng stock index), 1 August 2022 to 16 October 2026.</p>
     <a class="invest-btn imp-btn" href="/#pricing">Invest in HK50</a>
-  </section>
-  </div>
-  <div class="mblock" data-mk="all">
-  <div class="mhead mhead-gold" id="mk-all"><div class="mh-left"><div class="eyebrow">All five markets on one account · 1 Jan 2020 to 16 Oct 2026</div><h2>All in one</h2>
-    <p class="aio-sub" id="aio-mix"></p>
-    <div class="switch" role="group" aria-label="Account size"><span class="lbl">Account size</span><button data-msz="1000000">$1M</button><button data-msz="100000">$100k</button><button data-msz="10000">$10k</button><button data-msz="1000">$1k</button><button data-msz="500">$500</button></div>
-    <div class="switch" role="group" aria-label="Risk profile"><span class="lbl">Risk profile</span><button id="p-conservative-a" data-p="conservative">Conservative</button><button id="p-balanced-a" data-p="balanced">Balanced</button><button id="p-g2-a" data-p="g2">Growth</button></div>
-    <p class="pick-hint">Choose an account size and a risk profile: every figure below updates.</p>
-</div>
-  <div class="promo" data-promo="all" aria-hidden="true"></div>
-  </div>
-  <section id="compare-a">
-    <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-compare-a">Higher risk earned more, of course</h2></div>
-    <div class="panel scroll"><table id="t-compare-a"></table></div>
-    <p class="note">All three profiles take the same trades. Conservative uses the smallest positions, Balanced the standard size and Growth the largest.</p>
-    <div class="hint-row"><p class="hint">Click any row in the table, or choose a risk profile above, to see its full results.</p><a class="invest-btn" href="/#pricing">Start auto trading</a></div>
-  </section>
-
-  <div class="kpis" id="kpis-a"></div>
-
-  <section id="growth-a">
-    <div class="sec-head"><div class="eyebrow">1 · Account growth</div><h2 id="h-growth-a"></h2></div>
-    <div class="panel"><div class="legend"><span><i style="background:var(--gold)"></i>Account balance (log scale)</span><span><i style="background:var(--down-soft);border:1px solid var(--down)"></i>Distance below the previous high</span></div><div class="chart" id="c-equity-a"></div></div>
-    <p class="note">A log scale shows growth fairly: the same height means the same percentage gain in 2020 and in 2026. The lower panel shows how far the balance sat below its previous high each week.</p>
-  </section>
-
-  <section id="years-a">
-    <div class="sec-head"><div class="eyebrow">2 · Year by year</div><h2 id="h-years-a"></h2></div>
-    <div class="panel"><div class="chart" id="c-years-a"></div></div>
-    <div class="panel scroll"><table id="t-years-a"></table></div>
-  </section>
-
-  <section id="months-a">
-    <div class="sec-head"><div class="eyebrow">3 · Month by month</div><h2 id="h-months-a"></h2></div>
-    <div class="panel scroll"><div class="heat" id="heat-a"></div></div>
-    <p class="note">Each cell is the month's return on the balance at the start of the month; darker green is a bigger gain, darker red a bigger loss. October 2026 covers 1 to 16 October.</p>
-  </section>
-
-  <section id="weeks-a">
-    <div class="sec-head"><div class="eyebrow">4 · Week by week</div><h2 id="h-weeks-a"></h2></div>
-    <div class="panel"><div class="chart" id="c-weeks-a"></div></div>
-    <div class="two">
-      <div class="panel"><h3>Winning weeks vs losing weeks</h3><div class="chart" id="c-whist-a"></div></div>
-      <div class="panel"><h3>Weekly figures</h3><div class="facts facts1" id="f-weeks-a"></div></div>
-    </div>
-  </section>
-
-  <section id="trades-a">
-    <div class="sec-head"><div class="eyebrow">5 · Trades</div><h2 id="h-trades-a"></h2></div>
-    <div class="panel"><div class="facts facts4" id="f-trades-a"></div></div>
-    <div class="two">
-      <div class="panel"><h3>Result of each trade, % of the balance</h3><div class="chart" id="c-dist-a"></div></div>
-      <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-a"></div></div>
-    </div>
-    <p class="note" id="n-trades-a">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
-  </section>
-
-  <section id="risk-a">
-    <div class="sec-head"><div class="eyebrow">6 · Risk</div><h2 id="h-risk-a"></h2></div>
-    <div class="panel scroll"><table id="t-dd-a"></table></div>
-    <div class="two">
-      <div class="panel"><h3>Worst periods</h3><div class="facts facts1" id="f-worst-a"></div></div>
-      <div class="panel"><h3>Best periods</h3><div class="facts facts1" id="f-best-a"></div></div>
-    </div>
-    <p class="note" id="n-risk-a"></p>
-  </section>
-
-  <section class="disclaimer" id="method-a" hidden>
-    <h3>How this was tested</h3>
-    <p id="t-method-a">Historical test in MetaTrader 5 on BOOM1000 (Boom 1000 synthetic index), 1 January 2020 to 16 October 2026, using one-minute price data. Starting balance $100,000, all profits reinvested.</p>
-    <a class="invest-btn imp-btn" href="/#pricing">Start auto trading</a>
   </section>
   </div>
 </div>
