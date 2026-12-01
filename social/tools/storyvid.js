@@ -29,7 +29,7 @@ background:radial-gradient(90% 60% at 50% 42%,#1d3590 0%,#122a7a 34%,#0b1640 70%
 #kick i{width:14px;height:14px;border-radius:50%;background:#5fe39b;box-shadow:0 0 0 0 rgba(95,227,155,.6)}
 #hook{font-size:92px;font-weight:900;letter-spacing:-.045em;line-height:1.02;margin-top:40px;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.45)}
 #hook b,#title b{color:#E3B62F}
-#big{font-size:210px;font-weight:900;letter-spacing:-.055em;line-height:1;margin-top:34px;color:${tone};text-shadow:0 0 80px ${tone}55,0 20px 60px rgba(0,0,0,.45)}
+#big{font-size:${Math.min(210, Math.floor(1380 / Math.max(1, String(D.big || '').length)))}px;font-weight:900;letter-spacing:-.055em;line-height:1;margin-top:34px;color:${tone};text-shadow:0 0 80px ${tone}55,0 20px 60px rgba(0,0,0,.45)}
 #bl{font-size:36px;font-weight:700;color:#dfe4ff;margin-top:10px}
 #title{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:30px;color:#eef1ff;text-wrap:balance}
 #title b{display:block;white-space:nowrap}

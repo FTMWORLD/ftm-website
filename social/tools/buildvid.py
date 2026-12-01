@@ -155,7 +155,15 @@ for sid, vo in lines:
             wav = os.path.join(D, 'vo', sid + '.wav')
             # owner 25 Nov: every voice equally loud (one quiet voice in the sample): each line is loudness-normalised the same way
             # 26 Nov: normalise BEFORE trimming silence, or a quiet voice loses its first and last words to the -38 dB trim
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp3, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.05,afade=t=in:d=0.015,areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.08,afade=t=in:d=0.015,areverse,loudnorm=I=-16:TP=-1.5:LRA=7', '-ac', '1', '-ar', '24000', wav], check=True)
+            # 1 Dec 2026: ffmpeg 6.1 hung for good on the two-pass silenceremove/areverse trim of some recordings (the 2 Dec
+            # signature line), freezing the whole build. Loudness stays in ffmpeg (with a time limit); the silence trim is done here.
+            _raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp3, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7', '-ac', '1', '-ar', '24000', '-f', 'f32le', '-'], capture_output=True, check=True, timeout=120).stdout
+            _a = np.frombuffer(_raw, np.float32).astype(np.float64); _on = np.where(np.abs(_a) > 10 ** (-38 / 20))[0]
+            if len(_on): _a = _a[max(0, _on[0] - int(.05 * 24000)):min(len(_a), _on[-1] + int(.08 * 24000))].copy()
+            _f = min(int(.015 * 24000), len(_a) // 4)
+            if _f: _a[:_f] *= np.linspace(0, 1, _f); _a[-_f:] *= np.linspace(1, 0, _f)
+            sf.write(wav + '.tmp.wav', _a, 24000)
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav + '.tmp.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7', '-ac', '1', '-ar', '24000', wav], check=True, timeout=120, stdin=subprocess.DEVNULL); os.remove(wav + '.tmp.wav')
             _ok, _why, _sc = heard(wav, said)
             print('voice', sid, 'take', _take + 1, 'clear' if _ok else 'UNCLEAR: ' + _why)
             if _best is None or _sc > _best[0]: _best = (_sc, open(wav, 'rb').read(), _ok, _why)

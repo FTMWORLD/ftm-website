@@ -105,11 +105,23 @@ def day_set(d):
         s11 = {'kicker': yd + ' on FTM', 'hook': yd + ', while you worked:', 'big': pc(y['pct']), 'bigTone': 'up',
                'bigLabel': '%d trades on the live account' % y['trades']}
     else:  # owner 18 Oct: lead with the best results -> the month's best real day
-        bd = max(y.get('cal') or [{'date': y['date'], 'pct': y['pct']}], key=lambda c: c.get('pct', 0)); bdt = datetime.date.fromisoformat(bd['date'])
-        s11 = {'kicker': 'Best day in ' + mon, 'hook': 'One day. <b>One account.</b>', 'big': pc(bd['pct']), 'bigTone': 'up',
-               'bigLabel': '%s %d %s on the live account' % (WD[bdt.weekday()], bdt.day, mon[:3])}
-    s11.update({'title': ('%s so far: <b>%s</b>' % (mon, pc(y['mtd']))) if y.get('mtd') is not None else 'Every trade shown.',
-           'chips': ['6 p.m. today: the last 24 hours' if EVE else 'Tonight 11 p.m.: today\'s result'], 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1})
+        bd = max(y.get('cal') or [{'date': y['date'], 'pct': y['pct']}], key=lambda c: c.get('pct', 0)); tmon, tmtd = mon, y.get('mtd')
+        if bd.get('pct', 0) <= 0:
+            # 1 Dec 2026: on 2 Dec the month's only day was a loss day and the story read "Best day in December: -0.61%".
+            # A month with no profit day yet proves nothing: show last month's best day and last month's result instead.
+            try:
+                pl = (dt.replace(day=1) - datetime.timedelta(days=1)); py = fetch(pl.isoformat())
+                pb = max(py.get('cal') or [], key=lambda c: c.get('pct', 0))
+                if pb and pb.get('pct', 0) > 0: bd, tmon, tmtd = pb, MON[pl.month - 1], py.get('mtd')
+            except Exception:
+                pass
+        bdt = datetime.date.fromisoformat(bd['date'])
+        s11 = {'kicker': 'Best day in ' + tmon, 'hook': 'One day. <b>One account.</b>', 'big': pc(bd['pct']), 'bigTone': 'up' if bd['pct'] > 0 else 'down',
+               'bigLabel': '%s %d %s on the live account' % (WD[bdt.weekday()], bdt.day, tmon[:3])}
+        if tmon != mon: s11['title'] = ('%s on FTM: <b>%s</b>' % (tmon, pc(tmtd))) if tmtd is not None and tmtd > 0 else 'Every trade shown.'
+    s11.setdefault('title', ('%s so far: <b>%s</b>' % (mon, pc(y['mtd']))) if y.get('mtd') is not None and (up or y['mtd'] > 0) else 'Every trade shown.')
+    s11.update({
+           'chips': ['All trades taken in our customers\' accounts automatically, while they live their life.'], 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1})  # owner 1 Dec: every result says it was automatic
     m = y.get('mtd')
     s17 = {'kicker': 'Live account · ' + mon, 'hook': 'While you were busy,', 'big': pc(m) if m is not None else '%d trades' % f['trades'],
            'bigTone': 'up' if (m or 0) >= 0 else 'down', 'bigLabel': mon + ' so far on FTM',

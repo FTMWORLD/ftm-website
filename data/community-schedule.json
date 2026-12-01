@@ -1,24 +1,46 @@
 [
-  {
-    "id": "vid-2026-12-01-nov",
-    "at": "2026-12-01T08:30:00Z",
-    "text": "November closed in profit: +5.36% in one month on the FTM master account. 🟢\nBest day +10.16%. Profit factor 1.18. Every trade is on our website.\nEveryone who waited missed November. Don't miss December.\nYour December?",
-    "video": "/social/posts/v2/vid-2026-12-01-nov-nc.mp4?v=7",
-    "poster": "/social/posts/v2/vid-2026-12-01-nov-cover.jpg?v=7",
-    "poll": [
-      "Keep watching",
-      "Start with FTM today"
-    ]
-  },
-  {
-    "id": "vid-2026-12-01-1300",
-    "at": "2026-12-01T12:00:00Z",
-    "text": "Today is Giving Tuesday. 🎁\nEvery evening, Mum gives her time to overtime. The kids want to play.\nWhat if the market worked the night shift instead? FTM MACHINE trades on her own account, and she can pause it any time.",
-    "video": "/social/posts/v2/vid-2026-12-01-1300-nc.mp4",
-    "poster": "/social/posts/v2/vid-2026-12-01-1300-cover.jpg",
-    "poll": [
-      "Time together",
-      "Something new"
-    ]
-  }
+ {
+  "id": "vid-2026-12-01-nov",
+  "at": "2026-12-01T08:30:00Z",
+  "text": "November closed in profit: +5.36% in one month on the FTM master account. 🟢\nBest day +10.16%. Profit factor 1.18. Every trade is on our website.\nEveryone who waited missed November. Don't miss December.\nYour December?",
+  "video": "/social/posts/v2/vid-2026-12-01-nov-nc.mp4?v=7",
+  "poster": "/social/posts/v2/vid-2026-12-01-nov-cover.jpg?v=7",
+  "poll": [
+   "Keep watching",
+   "Start with FTM today"
+  ]
+ },
+ {
+  "id": "vid-2026-12-01-1300",
+  "at": "2026-12-01T12:00:00Z",
+  "text": "Today is Giving Tuesday. 🎁\nEvery evening, Mum gives her time to overtime. The kids want to play.\nWhat if the market worked the night shift instead? FTM MACHINE trades on her own account, and she can pause it any time.",
+  "video": "/social/posts/v2/vid-2026-12-01-1300-nc.mp4",
+  "poster": "/social/posts/v2/vid-2026-12-01-1300-cover.jpg",
+  "poll": [
+   "Time together",
+   "Something new"
+  ]
+ },
+ {
+  "id": "vid-2026-12-02",
+  "at": "2026-12-02T08:30:00Z",
+  "text": "Detty December is here. 🇳🇬 Owambe Saturday, beach Sunday, repeat.\nThen January walks in. This year, let something work while you enjoy: FTM MACHINE trades on your own account by fixed rules, day and night.",
+  "video": "/social/posts/v2/vid-2026-12-02-nc.mp4",
+  "poster": "/social/posts/v2/vid-2026-12-02-cover.jpg",
+  "poll": [
+   "Enjoy it all",
+   "Enjoy + build"
+  ]
+ },
+ {
+  "id": "vid-2026-12-02-1300",
+  "at": "2026-12-02T12:00:00Z",
+  "text": "Don't believe us. Compare us.\nYour FTM account has a compare chart: FTM next to Nvidia, Apple, Bitcoin and gold, same period, same scale. And every trade behind it is public.",
+  "video": "/social/posts/v2/vid-2026-12-02-1300-nc.mp4",
+  "poster": "/social/posts/v2/vid-2026-12-02-1300-cover.jpg",
+  "poll": [
+   "Stocks",
+   "Bitcoin"
+  ]
+ }
 ]
