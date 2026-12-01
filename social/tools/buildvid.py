@@ -71,6 +71,31 @@ except Exception:
     _tk = None  # without the phonemizer every trap word stops the build unless PRON_OK=1
 _bad = []
 TRAPS = {'lives': 'laɪvz', 'close': 'kloʊs', 'closes': 'kloʊsɪz', 'lead': 'lɛd', 'wind': 'waɪnd', 'tear': 'tɛɹ', 'minute': 'maɪnuːt', 'wound': 'waʊnd', 'refuse': 'ɹɛfjuːs', 'object': 'ɑbdʒɛkt', 'present': 'pɹɛzənt', 'record': 'ɹɛkɚd', 'content': 'kɑntɛnt', 'live': 'laɪv', 'read': 'ɹiːd', 'row': 'ɹaʊ', 'bow': 'baʊ', 'use': 'juːs'}
+_wm = None
+def heard(wav, said):
+    """Speech-to-text listen check of one voice line: (clear?, reason, score). Clear = every word heard, each with confidence
+    >= 0.25 (whisper scores a clean first word low, so confidence only catches mumbling), and no more than 4.2 words a second
+    (faster than that, short words run together: "Up at five" in 0.48 s was heard as "Opatfa")."""
+    global _wm
+    try:
+        from faster_whisper import WhisperModel
+        if _wm is None: _wm = WhisperModel('base.en', compute_type='int8')
+    except Exception as e:
+        return True, 'no speech check available (%s)' % e, 0
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+    seg, _ = _wm.transcribe(x, word_timestamps=True, language='en')
+    W = [w for s in seg for w in s.words]
+    norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower().replace('-', ' ')).split()
+    want = norm(re.sub(r'\[[a-z ]+\]', '', said).replace('FTM', 'F T M')); got = norm(' '.join(w.word for w in W))
+    num = {'five': '5', 'ten': '10', 'two': '2', 'one': '1', 'three': '3', 'four': '4', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9'}
+    cmp = lambda a: [num.get(t, t) for t in ' '.join(a).replace('f t m', 'ftm').split()]
+    miss = [t for t in cmp(want) if t not in cmp(got)]
+    lo = min([w.probability for w in W] or [0]); dur = len(x) / 16000; wps = len(want) / max(dur, .1)
+    why = []
+    if miss: why.append('not heard: ' + ' '.join(miss))
+    if lo < .25: why.append('unclear word (%.2f)' % lo)
+    if wps > 4.2: why.append('rushed (%.1f words/s)' % wps)
+    return not why, '; '.join(why), (0 if miss else 1) + lo - max(0, wps - 4.2) * .2
 OWN = os.environ.get('OWN_VO')  # owner 22 Nov: folder of the owner's own recordings, one <scene id>.wav each
 for sid, vo in lines:
     txt = re.sub(r'\b([Ll])ive (your|the|life|well|it|a|more)\b', r'\1iv \2', vo)  # owner 22 Nov: verb 'live' = /lɪv/, not 'lyve'
@@ -117,13 +142,23 @@ for sid, vo in lines:
         _vs = {'stability': float(os.environ.get('VOICE_STAB', '0.32')), 'similarity_boost': 0.8, 'style': float(os.environ.get('VOICE_STYLE', '0.6')), 'use_speaker_boost': True}
         if _vm != 'eleven_v3': _vs['speed'] = float(os.environ.get('VOICE_SPEED', '1.15'))
         else: said = said if os.environ.get('VOICE_TAGS', '1') == '1' else re.sub(r'\[[a-z ]+\]\s*', '', said)
-        body = json.dumps({'text': said, 'model_id': _vm, 'voice_settings': _vs})
-        code = subprocess.run(['curl', '-s', '-m', '90', '-X', 'POST', 'https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128' % vid, '-H', 'content-type: application/json', '-d', body, '-o', mp3, '-w', '%{http_code}'], capture_output=True, text=True).stdout
-        if code != '200': raise SystemExit('ElevenLabs voice failed for %s (HTTP %s): %s' % (sid, code, open(mp3, errors='ignore').read()[:200]))
-        wav = os.path.join(D, 'vo', sid + '.wav')
-        # owner 25 Nov: every voice equally loud (one quiet voice in the sample): each line is loudness-normalised the same way
-        # 26 Nov: normalise BEFORE trimming silence, or a quiet voice loses its first and last words to the -38 dB trim
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp3, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.05,afade=t=in:d=0.015,areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.08,afade=t=in:d=0.015,areverse,loudnorm=I=-16:TP=-1.5:LRA=7', '-ac', '1', '-ar', '24000', wav], check=True)
+        # owner 1 Dec 2026 (Lagos ad: "Up at five" came out as "Opatfa"): every recorded line is heard back by speech-to-text;
+        # a line that is rushed (over 4.2 words a second), misheard or unclear is recorded again (up to 4 takes, the clearest is kept).
+        _best = None
+        for _take in range(4):
+            body = json.dumps({'text': said, 'model_id': _vm, 'voice_settings': _vs})
+            code = subprocess.run(['curl', '-s', '-m', '90', '-X', 'POST', 'https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128' % vid, '-H', 'content-type: application/json', '-d', body, '-o', mp3, '-w', '%{http_code}'], capture_output=True, text=True).stdout
+            if code != '200': raise SystemExit('ElevenLabs voice failed for %s (HTTP %s): %s' % (sid, code, open(mp3, errors='ignore').read()[:200]))
+            wav = os.path.join(D, 'vo', sid + '.wav')
+            # owner 25 Nov: every voice equally loud (one quiet voice in the sample): each line is loudness-normalised the same way
+            # 26 Nov: normalise BEFORE trimming silence, or a quiet voice loses its first and last words to the -38 dB trim
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp3, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=7,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.05,afade=t=in:d=0.015,areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.08,afade=t=in:d=0.015,areverse,loudnorm=I=-16:TP=-1.5:LRA=7', '-ac', '1', '-ar', '24000', wav], check=True)
+            _ok, _why, _sc = heard(wav, said)
+            print('voice', sid, 'take', _take + 1, 'clear' if _ok else 'UNCLEAR: ' + _why)
+            if _best is None or _sc > _best[0]: _best = (_sc, open(wav, 'rb').read(), _ok, _why)
+            if _ok: break
+        open(wav, 'wb').write(_best[1])
+        if not _best[2] and not os.environ.get('VOICE_OK'): raise SystemExit('STOP: line %s is still unclear after 4 takes (%s). Reword it: a few more words, no run-together sounds (VOICE_OK=1 only after listening).' % (sid, _best[3]))
         a, sr = sf.read(wav); durs.append(round(len(a) / sr, 2))
         hop = sr // 25; env = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
         m = max(env) or 1; amp[sid] = [round(min(1, (e / m) * 1.4), 2) for e in env]; continue
@@ -142,6 +177,8 @@ if os.environ.get('TEST'):
 subprocess.run(['node', 'frames.js', 'full'], cwd=D, env=dict(env, OUT='video.mp4'), check=True, capture_output=True)
 out = os.path.join(root, 'posts', 'v2', 'vid-%s.mp4' % date)
 subprocess.run(['python3', 'mix.py', 'video.mp4', out], cwd=D, check=True)
+if os.environ.get('VO_AD', '1') == '1':  # owner 1 Dec: advert loudness; the mix's single-pass loudnorm landed at -13.5 LUFS
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import master; print('LOUDNESS: %.1f LUFS' % master.loud(out))
 for f in ('_v.wav', '_m.wav', '_mix.wav'):
     try: os.remove(os.path.join(D, f))
     except OSError: pass
