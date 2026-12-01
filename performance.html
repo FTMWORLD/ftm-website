@@ -1490,7 +1490,7 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
 <script>
 
 (function(){function f(){var p=(SA[MSZ.all]||SA['10000'])[CUR.all]||SA['10000'].g2,m={},el=document.getElementById('aio-mix');if(!el)return;Object.keys(p.markets||{}).forEach(function(k){if(p.markets[k]>0)m[k]=p.markets[k]});
-el.innerHTML='One account trading <b>'+Object.keys(m).length+' markets</b> at once: '+Object.keys(m).map(function(k){return k==='USDJPY'?'USD/JPY':k}).join(' · ')+'.'+(Object.keys(m).length<5?' US Tech 100 and HK50 join from $10k, because of their minimum trade size.':'')+(MSZ.all==='1000000'?' Very large orders are split.':'')}
+el.innerHTML='One account trading <b>'+Object.keys(m).length+' markets</b> at once: '+Object.keys(m).map(function(k){return k==='USDJPY'?'USD/JPY':k}).join(' · ')+'.'+((MSZ.all==='500'||MSZ.all==='1000')?' While the account is small, a trade is skipped when the broker\'s minimum lot would make it much bigger than its planned risk, so small accounts take fewer gold and US Tech trades at first and more as they grow.':'')+((MSZ.all==='100000'||MSZ.all==='1000000')?' Every order is limited to the broker\'s maximum order size, as the live copy engine does today.':'')}
 f();document.querySelectorAll('.mblock[data-mk="all"] .switch button').forEach(function(b){b.addEventListener('click',function(){setTimeout(f,0)})});})();
 </script>
 <script>
