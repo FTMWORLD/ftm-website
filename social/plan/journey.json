@@ -1121,8 +1121,8 @@
    "title": "November: closed in profit",
    "vote": {
     "q": "Your December?",
-    "a": "Watch from the side",
-    "b": "Start with FTM"
+    "a": "Keep watching",
+    "b": "Start with FTM today"
    },
    "open": "Jon: November is done... and FTM Machine closed it in PROFIT!",
    "scenes": [
@@ -1148,7 +1148,7 @@
     ],
     [
      "cta",
-     "Jon: December starts NOW! Watch from the side, or start with FTM? Vote below, and tap the link in our bio!"
+     "Jon: Everyone who waited missed November. Don't miss December! Keep watching from the side, or start with FTM today? Tap the link in our bio, now!"
     ]
    ],
    "source": "Live: /api/v1/community?dayresult=2026-11-30&preview=1 (mtd +5.36%, cal best day 12 Nov +10.16%); profit factor 1.18 and avg win/avg loss 1.17 from November's closed trades (calendar month, Berlin); backtest 7 of 7 years (Portfolio 2020-2026)."

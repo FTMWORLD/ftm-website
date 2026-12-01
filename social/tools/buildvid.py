@@ -36,6 +36,9 @@ if os.environ.get('VO_AD', '1') == '1':
     mix = mix.replace("loudnorm=I=-14:TP=-1.5:LRA=9", "loudnorm=I=-11:TP=-1:LRA=8").replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,0.65)")
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
+# VO_KEEP=1: a line whose text is unchanged since the last build keeps its recorded voice (owner 1 Dec: change one line, keep the others exactly as heard)
+try: OLDVO = {x['id']: x['vo'] for x in json.load(open(os.path.join(D, 'script.json')))} if os.environ.get('VO_KEEP') else {}
+except Exception: OLDVO = {}
 json.dump([{'id': a, 'vo': b, 'see': ''} for a, b in lines], open(os.path.join(D, 'script.json'), 'w'), indent=1)
 T = os.environ.get('TTS_DIR', '/tmp/claude-0/-home-user-ftm-website/bf2cab86-488a-5b85-ae97-884fa7cab310/scratchpad/tts')
 import soundfile as sf
@@ -76,6 +79,10 @@ for sid, vo in lines:
         a, sr = sf.read(os.path.join(OWN, sid + '.wav')); a = a if a.ndim == 1 else a.mean(1)
         a = clean_own(a, sr)  # owner 22 Nov: no background noise, no clicks, no long pauses ("hiccups") between the lines
         sf.write(os.path.join(D, 'vo', sid + '.wav'), a, sr); durs.append(round(max(.3, len(a) / sr - .2), 2))  # 0.6 s scene pad - 0.2 = a natural 0.4 s turn
+        hop = sr // 25; env = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
+        m = max(env) or 1; amp[sid] = [round(min(1, (e / m) * 1.4), 2) for e in env]; continue
+    if OLDVO.get(sid) == vo and os.path.exists(os.path.join(D, 'vo', sid + '.wav')) and os.path.getsize(os.path.join(D, 'vo', sid + '.wav')) > 1000:
+        a, sr = sf.read(os.path.join(D, 'vo', sid + '.wav')); durs.append(round(len(a) / sr, 2)); print('kept voice', sid)
         hop = sr // 25; env = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
         m = max(env) or 1; amp[sid] = [round(min(1, (e / m) * 1.4), 2) for e in env]; continue
     for w in re.findall(r"[A-Za-z']+", txt):
