@@ -29,7 +29,7 @@ const SCN = {
       + line(t, 'FTM master account', 1000, 62, '#dfe4ff', .5) + line(t, 'In one single month.', 1090, 76, '#E3B62F', .8);
   },
   best(t, d) {
-    let g = ''; CAL.forEach((v, i) => { const a = ease((t - i * .04) / .2), on = i === 11, col = v > 0 ? 'rgba(95,227,155,.85)' : v < 0 ? 'rgba(255,107,116,.55)' : 'rgba(255,255,255,.12)';
+    let g = ''; CAL.forEach((v, i) => { const a = ease((t - i * .04) / .2), on = i === 11, col = v > 0 ? 'rgba(95,227,155,.85)' : v < 0 ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.12)';
       g += `<div style="width:118px;height:96px;border-radius:18px;background:${on ? '#E3B62F' : col};display:grid;place-items:center;font-weight:900;font-size:${on ? 30 : 28}px;color:${on ? '#0b1640' : '#fff'};opacity:${a};transform:scale(${on ? 1 + .12 * pop(t, 1.4) : .7 + .3 * a})${on ? ';box-shadow:0 0 60px #E3B62F' : ''}">${i + 1}</div>`; });
     return BG(t) + kick(t, 'BEST DAY · 12 NOVEMBER', 430) + `<div style="position:absolute;left:105px;top:560px;width:870px;display:grid;grid-template-columns:repeat(7,118px);gap:8px">${g}</div>`
       + big(t, '+10.16%', '#E3B62F', 1060, 190, 1.3) + line(t, 'In one day.', 1260, 76, '#fff', 1.7);
