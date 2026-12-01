@@ -34,9 +34,9 @@ def duck(vo, sr, depth):  # owner 22 Nov: music dips smoothly under the voice an
     g = np.zeros(len(held)); x = 0.
     for i, v in enumerate(held): x += (v - x) * (.25 if v > x else .03); g[i] = x   # ~40 ms down, ~330 ms back up
     return 1 - depth * np.interp(np.arange(len(vo)) / h, np.arange(len(g)), g)
-mus*=duck(vo,sr,0.5)
+mus*=duck(vo,sr,0.65)
 for name,arr in [('_v.wav',vo),('_m.wav',mus)]:
     o=wave.open(name,'w');o.setnchannels(1);o.setsampwidth(2);o.setframerate(sr);o.writeframes((np.clip(arr,-1,1)*32767).astype(np.int16).tobytes());o.close()
-subprocess.run(['ffmpeg','-loglevel','error','-y','-i','_v.wav','-i','_m.wav','-filter_complex','[0]highpass=f=80,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.4[v];[v][1]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-ac','2','_mix.wav'],check=True)
+subprocess.run(['ffmpeg','-loglevel','error','-y','-i','_v.wav','-i','_m.wav','-filter_complex','[0]highpass=f=90,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=9000:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=4:attack=3:release=80:makeup=2,volume=1.6[v];[v][1]amix=inputs=2:normalize=0,loudnorm=I=-11:TP=-1:LRA=8','-ar','48000','-ac','2','_mix.wav'],check=True)
 subprocess.run(['ffmpeg','-loglevel','error','-y','-i',vid,'-i','_mix.wav','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)
 print('ok',out,tot)
