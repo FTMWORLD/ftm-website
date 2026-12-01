@@ -89,7 +89,10 @@ def heard(wav, said):
     want = norm(re.sub(r'\[[a-z ]+\]', '', said).replace('FTM', 'F T M')); got = norm(' '.join(w.word for w in W))
     num = {'five': '5', 'ten': '10', 'two': '2', 'one': '1', 'three': '3', 'four': '4', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9'}
     cmp = lambda a: [num.get(t, t) for t in ' '.join(a).replace('f t m', 'ftm').split()]
-    miss = [t for t in cmp(want) if t not in cmp(got)]
+    import difflib
+    G = cmp(got)
+    # names and slang the recogniser does not know (Detty, Owambe) count as heard when a close spelling was heard
+    miss = [t for t in cmp(want) if t not in G and not (len(t) > 3 and difflib.get_close_matches(t, G, n=1, cutoff=0.6))]
     lo = min([w.probability for w in W] or [0]); dur = len(x) / 16000; wps = len(want) / max(dur, .1)
     why = []
     if miss: why.append('not heard: ' + ' '.join(miss))

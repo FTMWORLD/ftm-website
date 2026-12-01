@@ -1157,6 +1157,88 @@
    ],
    "source": "Live: /api/v1/community?dayresult=2026-11-30&preview=1 (mtd +5.36%, cal best day 12 Nov +10.16%); profit factor 1.18 and avg win/avg loss 1.17 from November's closed trades (calendar month, Berlin); backtest 7 of 7 years (Portfolio 2020-2026).",
    "note_auto": "Owner 1 Dec 07:40: every video says that every trade and profit was made automatically: \"All trades taken in our customers' accounts automatically, while they live their life\" (right after the result)."
+  },
+  {
+   "date": "2026-12-02",
+   "slot": "09:30",
+   "stage": "Pillar · Emotion",
+   "format": "POV: Detty December, then January",
+   "audience": "young Nigerians in Lagos",
+   "sound": "bright",
+   "voice": "Jon only",
+   "title": "Detty December",
+   "vote": {
+    "q": "Your December plan?",
+    "a": "Enjoy it all",
+    "b": "Enjoy + build"
+   },
+   "open": "POV: it's Detty December!",
+   "scenes": [
+    [
+     "party",
+     "Owambe on Saturday. Beach on Sunday. Repeat!"
+    ],
+    [
+     "january",
+     "Then January walks in."
+    ],
+    [
+     "bills",
+     "Rent. School fees. And the account says hello."
+    ],
+    [
+     "work",
+     "This year, let something work while you enjoy!"
+    ],
+    [
+     "machine",
+     "FTM Machine. Your own account, fixed rules, twenty-four seven."
+    ],
+    [
+     "cta",
+     "Your December plan? Vote below, and tap the link in our bio."
+    ]
+   ],
+   "note": "December plan; no ChatGPT images in by the evening, so earlier FTM pictures are used (plan rule). Jon only (owner 1 Dec)."
+  },
+  {
+   "date": "2026-12-02-1300",
+   "slot": "13:00",
+   "stage": "Website feature · Compare chart",
+   "format": "Proof: don't believe us, compare us",
+   "audience": "sceptics who want proof",
+   "sound": "news",
+   "voice": "Jon only",
+   "title": "Compare us",
+   "vote": {
+    "q": "What do you compare?",
+    "a": "Stocks",
+    "b": "Bitcoin"
+   },
+   "open": "Don't believe us. Compare us!",
+   "scenes": [
+    [
+     "chart",
+     "Inside your FTM account there's a compare chart."
+    ],
+    [
+     "names",
+     "FTM next to Nvidia, Apple, Bitcoin and gold."
+    ],
+    [
+     "scale",
+     "Same period. Same scale. You decide."
+    ],
+    [
+     "public",
+     "And every trade behind it is public."
+    ],
+    [
+     "cta",
+     "What would you compare? Vote below, and tap the link in our bio."
+    ]
+   ],
+   "note": "Shows the compare tool only (market names, no figures or lines that cannot be checked). Earlier FTM pictures (plan rule). Jon only."
   }
  ],
  "2026-11-24-1800": {
