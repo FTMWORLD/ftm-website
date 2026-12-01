@@ -1,5 +1,5 @@
 {
- "note": "Owner 25 Nov 2026: every video uses ElevenLabs voices (api.elevenlabs.io, key in the environment's network secrets), always mixed: several characters per video with different accents (Nigerian, Indian, Asian, other African, American, British...), never the same cast twice in a row. Model eleven_multilingual_v2. Library voices are used by voice_id directly.",
+ "note": "Owner 1 Dec 2026: ONE voice for every video: Jon (American), read naturally with eleven_v3 and no emotion tags, ad mix (buildvid.py VO_AD=1), until a better voice is found. The other cast members are kept here only in case the owner asks for them. (Earlier, 25 Nov: mixed ElevenLabs cast.)",
  "cast": [
   {
    "id": "zwbf3iHXH6YGoTCPStfx",
@@ -97,7 +97,8 @@
    "name": "Jon",
    "gender": "male",
    "age": "middle",
-   "accent": "American"
+   "accent": "American",
+   "note": "THE voice (owner 1 Dec 2026): every line of every video"
   },
   {
    "id": "yj30vwTGJxSHezdAGsv9",

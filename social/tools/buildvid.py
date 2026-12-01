@@ -28,6 +28,12 @@ mix = re.sub(r'bpm=\d+;beat=60/bpm;ch=\[\[.*?\]\]', 'bpm=%d;beat=60/bpm;ch=%s' %
 STYLE = os.environ.get('STYLE', '')  # owner 23 Nov 2026: a different sound each video -> drive, lofi, news, cinema, bright (finbed.py)
 if STYLE:
     mix = mix.replace("mus/=np.abs(mus).max()+1e-9;", "import sys as _s;_s.path.insert(0,%r);from finbed import finance_bed as _fb;_L,_R=_fb(tot,seed=%d,bpm=%d,style=%r);mus=((_L+_R)/2)[:n] if len(_L)>=n else np.pad((_L+_R)/2,(0,n-len(_L)));mus/=np.abs(mus).max()+1e-9;" % (os.path.dirname(os.path.abspath(__file__)), sum(map(ord, date)) % 97, bpm, STYLE), 1)
+# owner 1 Dec 2026 ("make that voice a little bit amplified and more advertising"): VO_AD=1 (default) = ad voice: presence and air,
+# tighter compression, music further under the voice, mastered loud like ads (-11 LUFS)
+if os.environ.get('VO_AD', '1') == '1':
+    mix = mix.replace("highpass=f=80,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.4",
+                      "highpass=f=90,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=9000:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=4:attack=3:release=80:makeup=2,volume=1.6")
+    mix = mix.replace("loudnorm=I=-14:TP=-1.5:LRA=9", "loudnorm=I=-11:TP=-1:LRA=8").replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,0.65)")
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
 json.dump([{'id': a, 'vo': b, 'see': ''} for a, b in lines], open(os.path.join(D, 'script.json'), 'w'), indent=1)
