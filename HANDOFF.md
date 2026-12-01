@@ -162,6 +162,9 @@ this section wins.
 - Why $100k and $1M look lower than $10k: every copied order is limited to the broker's maximum order size (the engine's real behaviour); FTM MACHINE sends new files when order-splitting lifts that.
 - The All in one per-trade files are `data/trades/all5/<size>/<profile>/<YYYY-MM>.json` (FTM MACHINE 5.0, received 1 Dec 11:30, 1,246 files; the final balance of all 15 size/profile pairs matches the profiles to the dollar; close prices are derived from profit and can be a few points off where swap or commission applies). The month popup reads them; `render.js lossContext` uses `all5/10000/g2`. `data/trades/all/` is the previous run, kept for the other tools until they are moved.
 
+## 00c. Master statistics are loaded at most once an hour (1 December 2026)
+- `api/_lib/dayCache.js`: `/api/v1/community?dayresult=` serves the master's day results from one shared file (`community` bucket, `cache/dayresults.json`, last 45 days, 1-hour TTL, plus one refresh in the hour after 18:00 Berlin for `preview=1`, the 6 p.m. post; a 3-minute lock against stampedes). Before, every serverless instance loaded the master's `/stats` every 10 minutes, which logged throw-away terminals into the master account and got its broker logins refused (FTM MACHINE, 1 Dec). Scheduled Community video posts also publish on these public reads. Test: `.github/tests/day-cache.js`.
+
 ## 0. Current state and launch checklist (updated 5 October 2026)
 
 **Read this section first; sections 2, 3 and 6 below were corrected, the rest is the
