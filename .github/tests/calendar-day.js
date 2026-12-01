@@ -29,6 +29,8 @@ await p.goto('http://localhost:8765/');await p.waitForTimeout(800);
 await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()});F.session={email:'a@ftm.com',products:['auto'],name:'A'};});
 await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(3000);
 await p.evaluate(()=>FTM.showView('calendar')); await p.waitForTimeout(1200);
+// the fixture trades are in November 2026: step back to that month when the test runs later (it broke on 1 Dec when the calendar opened on December)
+for(let k=0;k<36&&!(await p.evaluate(()=>document.querySelectorAll('#calGrid .day-click').length));k++){ await p.click('#calPrev'); await p.waitForTimeout(150); }
 const nov=await p.evaluate(()=>{ const c=[...document.querySelectorAll('#calGrid .day-click')]; return c.map(x=>x.dataset.day); });
 const dayKey=nov.find(k=>k)||''; await p.evaluate(k=>{ const c=document.querySelector('#calGrid .day-click[data-day="'+k+'"]'); c.scrollIntoView(); c.click(); },dayKey); await p.waitForTimeout(500);
 const v=await p.evaluate(()=>{ const m=document.getElementById('dayTradesModal'), box=m.querySelector('.mdl-box').getBoundingClientRect(), W=document.documentElement.clientWidth;
