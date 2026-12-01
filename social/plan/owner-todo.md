@@ -25,6 +25,7 @@ I4. [ ] Investor product and traction file: 2-3 minute demo, exact live-account,
 I5. [ ] Decide where the private data room lives (not on our website): its own separate address, or a paid data-room service
 00b. [ ] Ask FTM MACHINE: is the master account's history and positions feed to the website current? (site showed 7 open trades and no trade closed on 29 Nov)
 00a. [ ] URGENT (28 Nov): this session (FTM POSTING) now stops at an Allow prompt on every Metricool post, so 28 Nov 09:30, 13:00 and the 5 stories were NOT posted (videos and stories are built and live on the site). Either tap Allow when the prompt appears, or set this session's permission mode so Metricool posts run without asking
+T5. [ ] Trust engine FTM MACHINE 5.0 (1 Dec): send me the three files from FTM MACHINE (allinone-profiles.json, allinone-month-detail.json, allinone-extra.json) and say when 5.0 is live on the master; then I update the trust page ("Jan 2020 - Nov 2026, real ticks, FTM MACHINE 5.0")
 A6. [ ] Decide: remove the "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the homepage hero (Trustpilot-style stars for a score we give ourselves can look fake), or keep it
 A2. [ ] Decide: accept USDT for subscriptions (fast for Nigeria; can be added in a day) and/or open Paystack or Flutterwave (needs company documents) for naira cards, transfer and USSD
 A3. [ ] Say "remove them" for "10M+ customers", "$1T+ monthly volume" and the off-topic reviews; give the company address/number and a WhatsApp number for the site (scam-wary visitors leave on these)
