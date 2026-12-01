@@ -15,12 +15,14 @@ Every customer-facing text must be live in all 50 languages at the same moment i
 
 ## Before pushing
 - Check every inline script in `index.html` and `performance.html` still parses.
+- No red CI, no "Run failed" emails to the owner (owner 1 Dec 2026): before pushing site code run `bash .github/tests/run-ci.sh` (the exact CI test list) and push only when it prints 0 failed. The pre-push hook in `.githooks` runs it automatically after `git config core.hooksPath .githooks`; pushes touching only social/, docs/, CLAUDE.md or HANDOFF.md skip it, as CI does.
 - Keep customer replies short: the key facts only.
 
 ## Emails (owner instruction, 15 October 2026)
 - Every FTM email ends with the full-width dark-blue footer (#0b1640): "Invest today, secure tomorrow." in gold, then the FTM logo (blue square with the gold chart line, https://www.ftmwealthnation.com/email-logo.png, plus the white word FTM), then the risk note and unsubscribe link.
 
 ## Advertising figures (owner instruction, 18 October 2026)
+- Never show FTM MACHINE's version number ("5.0", "v5"…) to the public (owner 1 Dec 2026): website, client area, Ask here, emails, letters, posts, videos. It is internal only; say "FTM MACHINE". Only when the owner orders a post about a version. Test: .github/tests/headline-figures.js.
 - Lead with the best results: Growth (the most aggressive profile a market has) is the default and headline figure everywhere, on every market and in every design.
 - Profile names (owner instruction, 27 November 2026, repeated): only "Growth", "Balanced" and "Conservative". Never "Growth 2×", "2x", "×2" or "two times" anywhere: website, client area, emails, Ask here, letters, videos, posts, ads, all languages.
 - Since 1 December 2026 the best result is All in one (five markets on one account), FTM MACHINE 5.0 on real ticks, Jan 2020 to Nov 2026, default view the $10,000 account (FTM MACHINE's decision, 1 Dec): Growth +132,410%, 95–183% a year, every year and every 12-month window in profit; all five sizes ($500 to $1M) are on the trust engine. Use All in one, not gold, for headline advertising figures. Outside the trust engine it is called "Portfolio".

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Before a push to main: run the CI test list locally when the push changes files CI watches (see run-ci.sh).
+# Pushes that only touch social/, docs/, CLAUDE.md or HANDOFF.md skip it, as CI does. SKIP_CI_LOCAL=1 skips it (never for site code).
+[ -n "$SKIP_CI_LOCAL" ] && exit 0
+z=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+  [ "$lsha" = "$z" ] && continue
+  base=$rsha; [ "$rsha" = "$z" ] && base=$(git merge-base "$lsha" origin/main 2>/dev/null)
+  files=$(git diff --name-only "$base" "$lsha" 2>/dev/null | grep -vE '^(social/|docs/|CLAUDE\.md$|HANDOFF\.md$)')
+  [ -n "$files" ] && need=1
+done
+[ -z "$need" ] && exit 0
+echo "pre-push: running the CI tests locally (site files changed)"; bash .github/tests/run-ci.sh

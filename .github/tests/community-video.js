@@ -13,7 +13,7 @@ if (S.length) { const s = S[0], t = Date.parse(s.at), P = { posts: [] };
   ok(!C._scheduled(P, t + 3600e3) && P.posts.length === 1, 'a second feed read does not publish it again'); }
 const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8'), m = /function vidHTML\(p\)\{[\s\S]*?\n/.exec(html);
 ok(!!m, 'the feed card has a video player (vidHTML)');
-if (m) { const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); const vidHTML = eval('(' + m[0].replace(/^function vidHTML/, 'function') + ')');
+if (m) { const tr2 = x => x, esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); const vidHTML = eval('(' + m[0].replace(/^function vidHTML/, 'function') + ')');
   ok(/<video src="\/social\/posts\/v2\/a\.mp4" poster="\/social\/posts\/v2\/a\.jpg" controls playsinline preload="none">/.test(vidHTML({ video: { src: '/social/posts/v2/a.mp4', poster: '/social/posts/v2/a.jpg' } })), 'our own video plays in the card, with its cover, and loads only when tapped');
   ok(vidHTML({ video: { src: 'https://evil.example/x.mp4' } }) === '' && vidHTML({ video: { src: '/social/posts/x.mp4" onerror="alert(1)' } }) === '', 'any other video address is refused'); }
 console.log(fails ? fails + ' BROKEN' : 'ALL OK'); process.exit(fails ? 1 : 0);

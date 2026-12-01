@@ -165,6 +165,8 @@ this section wins.
 ## 00c. Master statistics are loaded at most once an hour (1 December 2026)
 - `api/_lib/dayCache.js`: `/api/v1/community?dayresult=` serves the master's day results from one shared file (`community` bucket, `cache/dayresults.json`, last 45 days, 1-hour TTL, plus one refresh in the hour after 18:00 Berlin for `preview=1`, the 6 p.m. post; a 3-minute lock against stampedes). Before, every serverless instance loaded the master's `/stats` every 10 minutes, which logged throw-away terminals into the master account and got its broker logins refused (FTM MACHINE, 1 Dec). Scheduled Community video posts also publish on these public reads. Test: `.github/tests/day-cache.js`.
 
+- 1 Dec afternoon (owner batch A + B): Community likes keep your place (renderFeed per-post diff, test feed-like.js); save-to-phone arrow on feed videos/photos (.fd-dl); F.foldList "See more" on By market and long lists; homepage busy-section Get started; "Users worldwide". Lagos ad first line re-recorded clean; buildvid.py now hears every voice line back (faster-whisper) and re-records rushed/unclear lines; social/tools/master.py masters videos to -11 LUFS (two-pass). Trust engine: menu marks the market in view (old scroll-spy measured hidden blocks), month chart amounts + hover, year axis nice steps, "to Nov" for All in one, no FTM MACHINE version anywhere public (test in headline-figures.js). GitHub "Run failed" emails came from our own red pushes: .github/tests/run-ci.sh runs the exact CI list in parallel; .githooks/pre-push runs it for site pushes (git config core.hooksPath .githooks).
+
 ## 0. Current state and launch checklist (updated 5 October 2026)
 
 **Read this section first; sections 2, 3 and 6 below were corrected, the rest is the

@@ -43,6 +43,7 @@ jobs:
           node .github/tests/withdraw-checks.js http://localhost:8765
           node .github/tests/market-links.js http://localhost:8765
           node .github/tests/community-api.js
+          node .github/tests/feed-like.js http://localhost:8765
           node .github/tests/day-cache.js
           node .github/tests/leaderboard-community.js
           node .github/tests/staff-area.js http://localhost:8765

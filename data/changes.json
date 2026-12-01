@@ -433,7 +433,7 @@
   },
   {
     "date": "2026-12-01",
-    "text": "Trust engine: the All in one results now come from FTM MACHINE 5.0 on real tick data, January 2020 to November 2026, for five account sizes ($500 to $1M) and three profiles, sized exactly as the live copy engine. New block: every 12-month window, months in profit, best and worst day, and where the profit came from by market and by strategy."
+    "text": "Trust engine: the All in one results now come from FTM MACHINE on real tick data, January 2020 to November 2026, for five account sizes ($500 to $1M) and three profiles, sized exactly as the live copy engine. New block: every 12-month window, months in profit, best and worst day, and where the profit came from by market and by strategy."
   },
   {
     "date": "2026-12-01",
@@ -442,5 +442,25 @@
   {
     "date": "2026-12-01",
     "text": "Dashboard: a new card shows what moved your result for any period: the result, the market that added and the one that took away the most, your profit days and loss days, and your largest closed trade."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Community: liking, commenting or voting on a post no longer jumps the feed back to the top, and a playing video keeps playing."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Community: every FTM video and photo has a save button (arrow) that saves it straight to your phone's Photos."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Dashboard: long lists such as By market show the first two lines, with See more to open the rest."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Homepage: a Get started button in the Made for busy people section, and the counter now says Users worldwide."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Trust engine: the top menu now marks All in one when you open it, the month window's balance chart shows the balance at every point (hover for the amount and the month's %), and the year chart's scale is easier to read and runs to November 2026."
   }
 ]

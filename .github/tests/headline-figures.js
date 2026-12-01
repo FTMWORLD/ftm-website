@@ -24,4 +24,6 @@ const old=['98,644','54–176','36.91','6,209','317.94','98.7M'];
 for(const f of ['index.html','performance.html','api/v1/chat.js','CLAUDE.md','social/tools/render.js','social/tools/stories.py']) { const t=fs.readFileSync(path.join(R,f),'utf8'); const left=old.filter(o=>t.includes(o)); ok(!left.length, f+': no figure from the previous backtest ('+left.join(', ')+')'); }
 let miss=0; for(const f of fs.readdirSync(path.join(R,'i18n')).filter(x=>/^[a-z-]+\.json$/i.test(x)&&!x.startsWith('_'))) { const t=fs.readFileSync(path.join(R,'i18n',f),'utf8'); if(t.includes('98,644')||t.includes('54–176')||t.includes('%%')) miss++; }
 ok(!miss, 'every language file carries the current figures (files with old ones: '+miss+')');
+// owner 1 Dec 2026: FTM MACHINE's version number is internal only, never shown to the public
+for(const f of ['index.html','performance.html','terms.html','privacy.html','api/v1/chat.js','data/changes.json']) { const t=fs.readFileSync(path.join(R,f),'utf8'); ok(!/MACHINE\s*(v\s*)?\d+(\.\d+)?\b/i.test(t), f+': no FTM MACHINE version number shown'); }
 console.log(fails?'FAILED: '+fails:'HEADLINE FIGURES OK'); process.exit(fails?1:0);
