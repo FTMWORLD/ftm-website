@@ -3237,7 +3237,7 @@ body.op-lock{overflow:hidden}
 .hx-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.45);pointer-events:none}.hx-vl[hidden],.hx-hd[hidden]{display:none}
 .hx-hd{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
 
-.rg-mid{pointer-events:none}.rg-donut circle[data-tip],#calGauge path[data-tip],#mSpark rect[data-tip]{cursor:help}
+.pd-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.pd-row .app-label{margin:0;white-space:nowrap}.pd-sel{flex:0 1 auto;max-width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid #dfe3ef;background:#f6f7fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7393' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center;border-radius:999px;padding:4px 24px 4px 10px;font:600 11.5px/1.3 inherit;color:#152a7a;cursor:pointer;text-overflow:ellipsis}.pd-sel:focus-visible{outline:2px solid #D4AF37;outline-offset:1px}.pd-sel.pd-on{background-color:#fbf3d9;border-color:#D4AF37}.rg-mid{pointer-events:none}.rg-donut circle[data-tip],#calGauge path[data-tip],#mSpark rect[data-tip]{cursor:help}
 
 .pt-name{color:#E3B62F}
 
@@ -4253,23 +4253,23 @@ body.op-lock{overflow:hidden}
 
     <div class="rg-grid">
       <div class="app-card rg" data-tip="Share of closed trades that ended in profit.">
-        <span class="app-label">Win rate</span>
+        <div class="pd-row"><span class="app-label">Win rate</span><select class="pd-sel" data-pd="win" aria-label="Period"></select></div>
         <div class="rg-body"><svg class="rg-donut" id="rgWin" viewBox="0 0 120 120" aria-hidden="true"></svg><b class="rg-mid" id="rgWinV">&mdash;</b></div>
         <div class="rg-leg"><span><i class="dot up"></i><em id="rgWinW">&mdash;</em></span><span><i class="dot dn"></i><em id="rgWinL">&mdash;</em></span></div>
       </div>
       <div class="app-card rg" data-tip="How the closed trades are spread across markets.">
-        <span class="app-label">By market</span>
+        <div class="pd-row"><span class="app-label">By market</span><select class="pd-sel" data-pd="mkt" aria-label="Period"></select></div>
         <div class="rg-body"><svg class="rg-donut" id="rgMkt" viewBox="0 0 120 120" aria-hidden="true"></svg><b class="rg-mid rg-mid-sm" id="rgMktV">&mdash;</b></div>
         <div class="rg-leg rg-leg-mkt" id="rgMktLeg"></div>
       </div>
       <div class="app-card rg" data-tip="Number of closed trades. Profit factor is money won divided by money lost.">
-        <span class="app-label">Trade count</span>
+        <div class="pd-row"><span class="app-label">Trade count</span><select class="pd-sel" data-pd="cnt" aria-label="Period"></select></div>
         <b class="app-big rg-big" id="mCount">&mdash;</b>
         <svg class="app-spark rg-spark" id="mSpark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="rg-foot"><span>Profit factor</span><b id="rgPF">&mdash;</b></div>
       </div>
       <div class="app-card rg" data-tip="The most winning trades and winning days in a row. A day counts when it closed in profit.">
-        <span class="app-label">Best win streak</span>
+        <div class="pd-row"><span class="app-label">Best win streak</span><select class="pd-sel" data-pd="stk" aria-label="Period"></select></div>
         <div class="rg-circles"><div class="rg-circ"><b id="mStreakDays">&mdash;</b><small>Days</small></div><div class="rg-circ rg-circ-gold"><b id="mStreakTrades">&mdash;</b><small>Trades</small></div></div>
         <div class="rg-foot"><span>Current streak</span><b><span id="mStreakNowT">&mdash;</span> &middot; <span id="mStreakNowD">&mdash;</span></b></div>
       </div>
@@ -11145,21 +11145,40 @@ tick();setInterval(tick,5000);})();
   }
   var PAL=['#152a7a','#D4AF37','#3b5bdb','#16a34a','#9aa3c7'];
   function t2mk(k){ return k; }
+  var PD=[['all','All time'],['today','Today'],['week','This week'],['lweek','Last week'],['month','This month'],['lmonth','Last month'],['year','This year'],['lyear','Last year']];
+  F.pdRange=function(k){ var n=new Date(), y=n.getFullYear(), mo=n.getMonth(), d0=new Date(y,mo,n.getDate()), wd=(d0.getDay()+6)%7, ws=new Date(y,mo,n.getDate()-wd), T=function(x){ return x.getTime(); };
+    if(k==='today') return [T(d0),null]; if(k==='week') return [T(ws),null]; if(k==='lweek') return [T(ws)-7*864e5,T(ws)];
+    if(k==='month') return [T(new Date(y,mo,1)),null]; if(k==='lmonth') return [T(new Date(y,mo-1,1)),T(new Date(y,mo,1))];
+    if(k==='year') return [T(new Date(y,0,1)),null]; if(k==='lyear') return [T(new Date(y-1,0,1)),T(new Date(y,0,1))]; return null; };
+  F.pdGet=function(box,def){ var v=null; try{ v=localStorage.getItem('ftm-pd-'+box); }catch(e){} return PD.some(function(o){ return o[0]===v; })?v:(def||'all'); };
+  F.pdFill=function(root){ (root||document).querySelectorAll('select.pd-sel').forEach(function(sel){ var box=sel.getAttribute('data-pd'), cur=F.pdGet(box,sel.getAttribute('data-def'));
+      sel.innerHTML=PD.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+tr(o[1])+'</option>'; }).join(''); sel.classList.toggle('pd-on',cur!=='all');
+      if(!sel._pd){ sel._pd=1; sel.setAttribute('aria-label',tr('Period')); sel.addEventListener('change',function(){ try{ localStorage.setItem('ftm-pd-'+box,sel.value); }catch(e){} sel.classList.toggle('pd-on',sel.value!=='all'); if(F.pdChanged) F.pdChanged(box); }); } }); };
+  function spark(R,a,b){ var svg=$('mSpark'); if(!svg) return; var W=300,H=54,bars=40, P=R.trades; if(!P.length){ svg.innerHTML=''; return; }
+    var first=a!=null?a:+new Date(P[0].closeTime), last=b!=null?Math.min(b,Date.now()):Math.max(Date.now(),+new Date(P[P.length-1].closeTime)), span=(last-first)||1, bk=new Array(bars).fill(0);
+    P.forEach(function(t){ var i=Math.min(bars-1,Math.floor((+new Date(t.closeTime)-first)/span*bars)); if(i>=0) bk[i]++; });
+    var mx=Math.max.apply(null,bk)||1, bw=W/bars, sF=function(t){ return new Date(t).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short',year:'numeric'}); };
+    svg.innerHTML=bk.map(function(c,i){ var h=Math.max(2,(c/mx)*(H-4)), a0=first+span*i/bars, a1=first+span*(i+1)/bars; return '<rect data-tip="'+sF(a0)+' – '+sF(a1)+': '+c+' '+tr(c===1?'trade':'trades')+'" x="'+(i*bw+1).toFixed(2)+'" y="0" width="'+(bw-2).toFixed(2)+'" height="'+H+'" fill="transparent"/><rect pointer-events="none" x="'+(i*bw+1).toFixed(2)+'" y="'+(H-h).toFixed(2)+'" width="'+(bw-2).toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1" fill="#1F3A93" opacity=".55"/>'; }).join(''); }
+  F.pdChanged=function(){ try{ draw(); }catch(e){} };
   function draw(){
+    F.pdFill(document.querySelector('.rg-grid'));
+    var M0=F.metrics?F.metrics():null, RG=function(box){ var k=F.pdGet(box), r=F.pdRange(k); return (r&&M0&&M0.range)?{R:M0.range(r[0],r[1]),a:r[0],b:r[1]}:null; };
     var d=F.data||{}, closed=(d.closed||[]).filter(function(t){return t.pl!=null;});
     var w=closed.filter(function(t){return t.pl>0;}).length, l=closed.filter(function(t){return t.pl<0;}).length;
     var ES=F.es&&F.es(); if(ES && ES.wins!=null && ES.losses!=null){ w=ES.wins; l=ES.losses; }
+    var pW=RG('win'); if(pW){ w=pW.R.wins; l=pW.R.losses; ES=null; }
     donut($('rgWin'), [{v:w,c:'#16a34a',tip:tr('{} winning').replace('{}',w)},{v:l,c:'#E5323E',tip:tr('{} losing').replace('{}',l)}]);
     if($('rgWinV')) $('rgWinV').textContent=(ES&&ES.winRatePct!=null)?ES.winRatePct.toFixed(2)+'%':((w+l)?(w/(w+l)*100).toFixed(2)+'%':'—');
     if($('rgWinW')) $('rgWinW').textContent=tr('{} winning').replace('{}',w);
     if($('rgWinL')) $('rgWinL').textContent=tr('{} losing').replace('{}',l);
-    var by={}; closed.forEach(function(t){ var k=t.symbol||'—'; by[k]=(by[k]||0)+1; });
+    var pM=RG('mkt'), mClosed=pM?pM.R.trades:closed;
+    var by={}; mClosed.forEach(function(t){ var k=t.symbol||'—'; by[k]=(by[k]||0)+1; });
     var arr=Object.keys(by).map(function(k){return {k:k,v:by[k]};}).sort(function(a,b){return b.v-a.v;});
     var top=arr.slice(0,4), rest=arr.slice(4).reduce(function(a,p){return a+p.v;},0);
-    var mkPl={}; closed.forEach(function(t){ var k=t.symbol||'—'; mkPl[k]=(mkPl[k]||0)+t.pl; });
+    var mkPl={}; mClosed.forEach(function(t){ var k=t.symbol||'—'; mkPl[k]=(mkPl[k]||0)+t.pl; });
     var parts=top.map(function(p,i){return {v:p.v,c:PAL[i],tip:(t2mk(p.k))+': '+p.v+' '+tr(p.v===1?'trade':'trades')+' · '+(mkPl[p.k]>=0?'+':'-')+F.moneyIn(Math.abs(mkPl[p.k]),2,(F.data.account||{}).currency)};}); if(rest) parts.push({v:rest,c:PAL[4],tip:tr('Other')+': '+rest+' '+tr(rest===1?'trade':'trades')});
     donut($('rgMkt'), parts);
-    var n=closed.length;
+    var n=mClosed.length;
     if($('rgMktV')) $('rgMktV').textContent=top.length?top[0].k:'—';
     if($('rgMktLeg')){ var L=top.map(function(p,i){ return {k:p.k,v:p.v,c:PAL[i]}; }); if(rest) L.push({k:tr('Other'),v:rest,c:PAL[4]});
       var raw=L.map(function(x){ return n?x.v/n*100:0; }), fl=raw.map(Math.floor), left=100-fl.reduce(function(a,x){return a+x;},0);
@@ -11167,7 +11186,11 @@ tick();setInterval(tick,5000);})();
       var esc2=function(x){ return String(x).replace(/[<&"]/g,function(c){return {'<':'&lt;','&':'&amp;','"':'&quot;'}[c];}); };
       $('rgMktLeg').innerHTML=L.map(function(x,i){ return '<span title="'+esc2(x.k)+' '+fl[i]+'%"><i class="dot" style="background:'+x.c+'"></i><em>'+esc2(x.k)+'</em><b>'+fl[i]+'%</b></span>'; }).join(''); }
     var m=F.metrics?F.metrics():null;
-    if(m){ if($('rgPF')) $('rgPF').textContent=m.profitFactor?m.profitFactor.toFixed(2):'—'; if($('kpHigh')) $('kpHigh').textContent=$('mHigh')?$('mHigh').textContent+($('mHighD')&&$('mHighD').textContent?' \u00B7 '+$('mHighD').textContent:''):'—'; }
+    var pC=RG('cnt'); if(pC){ if($('mCount')) $('mCount').textContent=String(pC.R.count); spark(pC.R,pC.a,pC.b); if($('rgPF')) $('rgPF').textContent=pC.R.profitFactor?pC.R.profitFactor.toFixed(2):'—'; }
+    var pS=RG('stk'); if(pS){ var sR=pS.R; if($('mStreakDays')) $('mStreakDays').textContent=String(sR.bestDays); if($('mStreakTrades')) $('mStreakTrades').textContent=String(sR.bestTrades);
+      if($('mStreakNowT')) $('mStreakNowT').textContent=sR.streakTrades+(sR.streakTrades===1?' trade':' trades'); if($('mStreakNowD')) $('mStreakNowD').textContent=sR.streakDays+(sR.streakDays===1?' day':' days'); }
+    if(m && !pC){ if($('rgPF')) $('rgPF').textContent=m.profitFactor?m.profitFactor.toFixed(2):'—'; }
+    if(m){ if($('kpHigh')) $('kpHigh').textContent=$('mHigh')?$('mHigh').textContent+($('mHighD')&&$('mHighD').textContent?' \u00B7 '+$('mHighD').textContent:''):'—'; }
     var app=$('appView'); if(app){ var A=(d.accounts||[]).filter(function(a){return !a.isMaster;}); app.classList.toggle('has-acct', A.length>0);
       var own=A.filter(function(a){ return !a.isPreview; }), ob=!!(F._acctsKnown && !own.length && !app.classList.contains('free') && !app.classList.contains('lapsed') && F.session && (F.session.products||[]).indexOf('auto')>-1); app.classList.toggle('onboard',ob); var oc=$('obCard'); if(oc) oc.hidden=!ob;
       var v=F.viewedAccount&&F.viewedAccount(), mn=$('masterNote'); if(mn) mn.hidden=true; }

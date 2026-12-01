@@ -57,6 +57,8 @@ jobs:
           node .github/tests/letter-auto.js
           node .github/tests/news-results.js http://localhost:8765
           node .github/tests/community-video.js
+          node .github/tests/period-range.js
+          node .github/tests/period-boxes.js http://localhost:8765
           node .github/tests/why-no-trade.js http://localhost:8765
           node .github/tests/welcome-emails.js
           node .github/tests/start-link.js http://localhost:8765

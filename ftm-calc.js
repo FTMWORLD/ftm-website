@@ -232,6 +232,23 @@
       avgDurMs: n?durMs/n:0, curve:curve, byDay:byDay, dayOrder:order,
       streakDays:streakDays, streakTrades:streakTrades, bestDays:bestDays, bestTrades:bestTrades, plEvents:sEv,
       yearPL:yearPL, yearPct:yearPct, open:openT, seg:seg, balAt:balAtT, gap:gap,
+      /* owner 1 Dec 2026: every box can show any period. range(a,b) = the same trade statistics for the closed trades in [a,b) (ms, null = open end),
+         from the same history; % and money through seg(a,b); drawdown = the deepest fall of the closed balance inside the period (deposits and withdrawals do not count). */
+      range:function(a,b){ var lo=a==null?-Infinity:a, hi=b==null?Infinity:b, ct=function(t){ return +new Date(t.closeTime); };
+        var P=covered.filter(function(t){ var c=ct(t); return c>=lo&&c<hi; }).sort(function(x,y){ return ct(x)-ct(y); }), gp=0, gl=0, w=0, l=0, du=0, mk={}, bw=null, ww=null, rw=0, rl=0, mw=0, ml=0, L=0, Lw=0, S=0, Sw=0;
+        P.forEach(function(t){ var v=t.pl; if(v>0){ gp+=v; w++; } else if(v<0){ gl-=v; l++; } du+=(t.closeTime-t.openTime)||0; var k=t.symbol||'\u2014', x=mk[k]||(mk[k]={n:0,w:0,pl:0}); x.n++; x.pl+=v; if(v>0.004) x.w++;
+          if(bw===null||v>bw) bw=v; if(ww===null||v<ww) ww=v; if(v>0.004){ rw++; rl=0; if(rw>mw) mw=rw; } else if(v<-0.004){ rl++; rw=0; if(rl>ml) ml=rl; }
+          var dd=String(t.dir||'').toUpperCase(); if(dd==='BUY'){ L++; if(v>0.004) Lw++; } else if(dd==='SELL'){ S++; if(v>0.004) Sw++; } });
+        var nowT=0; for(var i=P.length-1;i>=0;i--){ if(P[i].pl===0) continue; if(P[i].pl>0) nowT++; else break; }
+        var dy={}, ord=[]; P.forEach(function(t){ var q=new Date(ct(t)), k=q.getFullYear()+'-'+(q.getMonth()+1)+'-'+q.getDate(); if(dy[k]===undefined){ dy[k]=0; ord.push(k); } dy[k]+=t.pl; });
+        var bD=0, rD=0, nD=0, pd=0, ld=0; ord.forEach(function(k){ if(dy[k]>0){ pd++; rD++; if(rD>bD) bD=rD; } else if(dy[k]<0){ ld++; rD=0; } });
+        for(var j=ord.length-1;j>=0;j--){ if(dy[ord[j]]===0) continue; if(dy[ord[j]]>0) nD++; else break; }
+        var pk=null, run=null, ddA=0, ddP=0; for(var ci=0; ci<curve.length; ci++){ var cp=curve[ci]; if(cp.t>=hi) break; if(cp.t<lo){ run=cp.v; pk=cp.v; continue; } if(run===null){ run=cp.v; pk=cp.v; continue; }
+          if(cp.flow && !(cp.adj && !cp.cr)){ pk+=cp.flow; run=cp.v; continue; } run=cp.v; if(run>pk) pk=run; var dr=pk-run; if(dr>ddA){ ddA=dr; ddP=pk>0?dr/pk*100:0; } }
+        var n2=P.length, sg=seg(a,b);
+        return {count:n2, wins:w, losses:l, winRate:(w+l)?w/(w+l)*100:null, profitFactor:gl>0?gp/gl:null, grossProfit:gp, grossLoss:gl, avgWin:w?gp/w:0, avgLoss:l?gl/l:0,
+          avgDurMs:n2?du/n2:0, expectancy:n2?P.reduce(function(s2,t){ return s2+t.pl; },0)/n2:0, best:bw, worst:ww, winRun:mw, lossRun:ml, longs:L, longWon:Lw, shorts:S, shortWon:Sw,
+          bestTrades:mw, bestDays:bD, streakTrades:nowT, streakDays:nD, profitDays:pd, lossDays:ld, markets:mk, pl:sg.pl, pct:sg.pct, dd:{abs:ddA, pct:ddP}, trades:P}; },
       groups:function(a,b,keyOf){ var g={}, lo=a==null?-Infinity:a, hi=b==null?Infinity:b, pk={}, add=function(k,d,bb){ if(!k) return null; var x=g[k]||(g[k]={pl:0,fac:1,n:0,w:0}); x.pl+=d; if(bb>0) x.fac*=1+d/bb; return x; };
         if(useDeals){ closed.forEach(function(t){ if(t.positionRef!=null) pk[String(t.positionRef)]=keyOf(t); });
           for(var gi=1; gi<curve.length; gi++){ var gp=curve[gi], gq=curve[gi-1]; if(gp.flow||!(gp.t>=lo&&gp.t<hi)) continue; add(gp.pos!=null?pk[String(gp.pos)]:null, gp.v-gq.v, gq.v); }
