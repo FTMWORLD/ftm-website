@@ -74,7 +74,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
     const keepP=files['posts.json'], keepD=files['results/posted.json']; R.HOLD.push({until:'2026-11-19',showMonthAt:'2026-11-20T17:00:00Z'});
     const rh=await R.run(admin,{now:Date.UTC(2026,10,18,17,5)}), ph=posts().find(x=>x.res==='day-2026-11-18');
     ok(ph&&ph.hold===true&&/held day-2026-11-18/.test(rh.log.join()),'a held day result is stored but hidden ('+rh.log.join()+')');
-    const C=require(path.join(__dirname,'../../api/v1/community.js')); void C;
+    const C=require(path.join(__dirname,'../../api/v1/community.js')); if(C._sched) C._sched().length=0; // the real video schedule must not publish extra FTM posts into this test's feed
     ok(HOLD0.length===1&&HOLD0[0].until==='2026-12-01','the owner\'s hold runs until 1 December');
     R.HOLD.splice(0); files['posts.json']=keepP; files['results/posted.json']=keepD; }
   { const fr=JSON.parse(fs.readFileSync(path.join(__dirname,'../../i18n/fr.json'),'utf8'));
@@ -142,7 +142,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
     sm=await R.samples(admin); ok(mails.length===n0+4&&/less than 10 minutes/.test(sm.log.join()),'samples are sent at most once per 10 minutes'); }
   r=await R.run(admin,{now:Date.UTC(2027,6,2,16,5)}); ok(posts().some(x=>x.res==='day-2027-07-02')&&posts().some(x=>x.res==='week-2027-07-02'),'summer time: posted at 16:05 UTC = 18:05 Berlin');
   // Community: the result posts show in For you, Following and FTM news, with the card
-  const CH=require(path.join(__dirname,'../../api/v1/community.js'));
+  const CH=require(path.join(__dirname,'../../api/v1/community.js')); if(CH._sched) CH._sched().length=0;
   const call=(tok,body)=>new Promise(res=>{ const r={s:0,setHeader(){},status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,null]);}}; CH({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });
   await call('tokC',{action:'me'}).catch(()=>{});
   for(const sc of ['all','following','ftm']){ const f=await call('tokC',{action:'feed',scope:sc}); const L=(f[1]&&f[1].posts)||[]; ok(f[0]===200&&L.filter(x=>x.card&&x.author&&x.author.ftm).length===Math.min(30,posts().length),'feed "'+sc+'": every result post is there with its card ('+L.length+')'); }
