@@ -8,6 +8,7 @@ const fake={createClient:()=>({auth:{getUser:async t=>({data:{user:users[t]||nul
 Module._load=function(r,...a){ if(r==='@supabase/supabase-js') return fake; return orig.call(this,r,...a); };
 process.env.SUPABASE_SERVICE_ROLE_KEY='x';
 const h=require(require('path').join(__dirname,'../../api/v1/community.js'));
+if(h._sched) h._sched().length=0; // the real video schedule (data/community-schedule.json) must not publish FTM posts into this test's feed once its times have passed
 const call=(tok,body)=>new Promise(res=>{ const r={s:0,status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,null]);}}; h({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails++; };
 (async()=>{

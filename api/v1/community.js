@@ -158,6 +158,8 @@ module.exports = async function handler(req, res) {
     try {
       const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY), S = store(admin);
       const Pp = await S.read('posts.json', { posts: [] }), month = day.slice(0, 7);
+      // a scheduled FTM video post (data/community-schedule.json) also publishes on these public reads, which every homepage visit makes, so it never waits for a member to open the feed
+      try { if (scheduled(Pp)) await S.write('posts.json', Pp); } catch (e) { /* the day result is still served */ }
       const days = Pp.posts.filter(p => p.ftm && p.card && p.card.k === 'day' && String(p.card.date || '').slice(0, 7) === month && p.card.date <= day)
         .reduce((o, p) => { o[p.card.date] = p.card; return o; }, {});
       let c = days[day];
