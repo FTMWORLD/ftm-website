@@ -38,6 +38,17 @@ const all=await read();
 const pick=async v=>{ for(const k of boxes){ await p.selectOption('select.pd-sel[data-pd="'+k+'"]',v); } await p.waitForTimeout(300); return read(); };
 const lm=await pick('lmonth'); ok(lm.cnt===String(tr.length)&&lm.win===(wins/tr.length*100).toFixed(2)+'%'&&lm.mkt===all.mkt&&lm.pf===all.pf,'['+label+'] Last month (the fixture month) = the all-time figures: '+JSON.stringify(lm));
 const tm=await pick('month'); ok(tm.cnt==='0'&&tm.win==='—'&&tm.pf==='—','['+label+'] This month (no trades yet) shows no figures instead of old ones: '+JSON.stringify(tm));
+const kt=await p.evaluate(()=>({g:document.querySelector('select[data-pd="kgain"]').value,d:document.querySelector('select[data-pd="kdd"]').value}));
+ok(kt.g==='year'&&kt.d==='all','['+label+'] the Profit tile starts on this year, Max drawdown on all time '+JSON.stringify(kt));
+await p.selectOption('select[data-pd="kgain"]','month'); await p.selectOption('select[data-pd="kdd"]','month'); await p.waitForTimeout(300);
+const km=await p.evaluate(()=>({y:document.getElementById('mYear').textContent,dd:document.getElementById('mDDtile').textContent}));
+ok(km.y==='0.00%'&&km.dd==='0.00%','['+label+'] Profit and Max drawdown for this month (no trades yet) '+JSON.stringify(km));
+await p.selectOption('select[data-pd="kgain"]','lmonth'); await p.selectOption('select[data-pd="kdd"]','lmonth'); await p.waitForTimeout(300);
+const kl=await p.evaluate(()=>({y:document.getElementById('mYear').textContent,dd:document.getElementById('mDDtile').textContent}));
+ok(kl.y===(pl/1000>=0?'+':'-')+Math.abs(pl/1000).toFixed(2)+'%'&&kl.dd==='-'+maxdd.toFixed(2)+'%','['+label+'] Profit and Max drawdown for last month (the fixture month) = the fixture figures '+JSON.stringify(kl)+' expected '+(pl/1000).toFixed(2)+'% / -'+maxdd.toFixed(2)+'%');
+await p.selectOption('select[data-pd="kgain"]','year'); await p.selectOption('select[data-pd="kdd"]','all');
+if(process.env.SHOT_DIR) await p.locator('.kp-grid').screenshot({path:process.env.SHOT_DIR+'/kp-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
+ok(await p.evaluate(()=>[...document.querySelectorAll('.kp-grid .app-tile')].every(t=>t.scrollWidth<=t.clientWidth+1)),'['+label+'] the tiles keep their shape with the drop-down');
 const ly=await pick('year'); ok(ly.cnt===String(tr.length),'['+label+'] This year holds the fixture trades');
 await p.reload(); await p.waitForTimeout(800);
 await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()});F.session={email:'a@ftm.com',products:['auto'],name:'A'};});
@@ -51,7 +62,7 @@ ok(await p.evaluate(b=>b.every(k=>{const s=document.querySelector('select.pd-sel
 const readP=()=>p.evaluate(()=>({sym:document.querySelectorAll('#perfSymbols tbody tr').length,sym0:(document.querySelector('#perfSymbols tbody td:nth-child(2)')||{}).textContent,dist:[...document.querySelectorAll('#pxDist b')].reduce((a,b)=>a+(+b.textContent||0),0),hold:[...document.querySelectorAll('#pxHold b')].reduce((a,b)=>a+(+b.textContent||0),0),tot:((document.querySelector('#pxTrades dd')||{}).textContent||'').trim(),best:((document.querySelector('#pxBest dd')||{}).textContent||'').trim()}));
 const pa=await readP(); const pickP=async v=>{ for(const k of pboxes) await p.selectOption('select.pd-sel[data-pd="'+k+'"]',v); await p.waitForTimeout(400); return readP(); };
 const pm=await pickP('month'); ok(pm.dist===0&&pm.hold===0&&pm.tot==='0'&&pm.best==='—'&&pm.sym0==='0','['+label+'] This month (no trades): trade results, time in trade, trade statistics, best periods and By market show nothing '+JSON.stringify(pm));
-const pl=await pickP('lmonth'); ok(pl.dist===tr.length&&pl.hold===tr.length&&pl.tot===String(tr.length)&&pl.best===pa.best&&pl.sym===pa.sym,'['+label+'] Last month (the fixture month) = all time '+JSON.stringify(pl));
+const plm=await pickP('lmonth'); ok(plm.dist===tr.length&&plm.hold===tr.length&&plm.tot===String(tr.length)&&plm.best===pa.best&&plm.sym===pa.sym,'['+label+'] Last month (the fixture month) = all time '+JSON.stringify(plm));
 const pfit=await p.evaluate(()=>[...document.querySelectorAll('.app-view[data-view="perf"] .pd-row')].every(r=>r.scrollWidth<=r.clientWidth+1&&r.getBoundingClientRect().right<=document.documentElement.clientWidth+1));
 ok(pfit,'['+label+'] the Performance drop-downs fit');
 if(process.env.SHOT_DIR){ await p.evaluate(()=>document.querySelector('.ts-card').scrollIntoView({block:'start'})); await p.waitForTimeout(300); await p.screenshot({path:process.env.SHOT_DIR+'/pdts-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); }

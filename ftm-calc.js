@@ -153,7 +153,7 @@
     ev.forEach(function(e){
       if(e.flow && e.adj && !e.cr){ run+=e.flow; ddRun+=e.flow; curve.push({t:e.t, v:run, flow:e.flow, adj:true}); if(ddRun>ddPeak) ddPeak=ddRun; var da=ddPeak-ddRun; if(da>ddMaxAbs){ ddMaxAbs=da; ddMaxPct=ddPeak>0?da/ddPeak*100:0; } return; }
       if(e.flow){ run+=e.flow; ddRun+=e.flow; ddPeak+=e.flow; curve.push(e.adj?{t:e.t, v:run, flow:e.flow, adj:true, cr:true}:{t:e.t, v:run, flow:e.flow}); return; }
-      run+=e.pl; ddRun+=e.pl; curve.push(e.pos?{t:e.t, v:run, pos:e.pos}:{t:e.t, v:run});
+      run+=e.pl; ddRun+=e.pl; var cpt=e.pos?{t:e.t, v:run, pos:e.pos}:{t:e.t, v:run}; if(e.open) cpt.op=1; curve.push(cpt);
       if(ddRun>ddPeak) ddPeak=ddRun; var dr=ddPeak-ddRun; if(dr>ddMaxAbs){ ddMaxAbs=dr; ddMaxPct=ddPeak>0?dr/ddPeak*100:0; }
     });
     var curveIncomplete = covered.length < closed.length;
@@ -244,7 +244,7 @@
         var bD=0, rD=0, nD=0, pd=0, ld=0; ord.forEach(function(k){ if(dy[k]>0){ pd++; rD++; if(rD>bD) bD=rD; } else if(dy[k]<0){ ld++; rD=0; } });
         for(var j=ord.length-1;j>=0;j--){ if(dy[ord[j]]===0) continue; if(dy[ord[j]]>0) nD++; else break; }
         var pk=null, run=null, ddA=0, ddP=0; for(var ci=0; ci<curve.length; ci++){ var cp=curve[ci]; if(cp.t>=hi) break; if(cp.t<lo){ run=cp.v; pk=cp.v; continue; } if(run===null){ run=cp.v; pk=cp.v; continue; }
-          if(cp.flow && !(cp.adj && !cp.cr)){ pk+=cp.flow; run=cp.v; continue; } run=cp.v; if(run>pk) pk=run; var dr=pk-run; if(dr>ddA){ ddA=dr; ddP=pk>0?dr/pk*100:0; } }
+          if(cp.flow && !(cp.adj && !cp.cr)){ pk+=cp.flow; run=cp.v; continue; } run=cp.v; if(cp.op) continue; if(run>pk) pk=run; var dr=pk-run; if(dr>ddA){ ddA=dr; ddP=pk>0?dr/pk*100:0; } }
         var n2=P.length, sg=seg(a,b);
         return {count:n2, wins:w, losses:l, winRate:(w+l)?w/(w+l)*100:null, profitFactor:gl>0?gp/gl:null, grossProfit:gp, grossLoss:gl, avgWin:w?gp/w:0, avgLoss:l?gl/l:0,
           avgDurMs:n2?du/n2:0, expectancy:n2?P.reduce(function(s2,t){ return s2+t.pl; },0)/n2:0, best:bw, worst:ww, winRun:mw, lossRun:ml, longs:L, longWon:Lw, shorts:S, shortWon:Sw,
