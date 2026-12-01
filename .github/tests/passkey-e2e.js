@@ -26,7 +26,7 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',{vi
   await p.evaluate(()=>{ const A=FTM.auth; A.ready=()=>true; A.getAccessToken=()=>Promise.resolve('tok'); A.verifyTokenHash=th=>th==='th123'?Promise.resolve({email:'pk@ftm.com',products:['auto'],name:'PK'}):Promise.reject(new Error('bad'));
     window.__f=0; const of=window.fetch; window.fetch=function(){ window.__f++; return of.apply(this,arguments); };
     window.__calls=[]; const cc=navigator.credentials.create.bind(navigator.credentials), cg=navigator.credentials.get.bind(navigator.credentials);
-    window.__tap=false; document.addEventListener('click',()=>{ window.__tap=true; setTimeout(()=>{ window.__tap=false; },0); },true); navigator.credentials.create=o=>{ window.__calls.push(['create',window.__tap?0:1]); return cc(o); }; navigator.credentials.get=o=>{ if(o&&o.mediation==='conditional'){ window.__quiet=(window.__quiet||0)+1; if(window.__quietPick) return cg(o); return new Promise((res,rej)=>{ if(o.signal) o.signal.addEventListener('abort',()=>rej(new DOMException('aborted','AbortError'))); }); } window.__calls.push(['get',window.__tap?0:1,(o.publicKey.allowCredentials||[]).length,((o.publicKey.allowCredentials||[])[0]||{}).transports]); return cg(o); };
+    window.__tap=false; document.addEventListener('click',()=>{ window.__tap=true; setTimeout(()=>{ window.__tap=false; },0); },true); navigator.credentials.create=o=>{ window.__calls.push(['create',window.__tap?0:1]); return cc(o); }; navigator.credentials.get=o=>{ if(o&&o.mediation==='conditional'){ window.__quiet=(window.__quiet||0)+1; if(window.__quietPick) return cg(o); return new Promise((res,rej)=>{ if(o.signal) o.signal.addEventListener('abort',()=>rej(new DOMException('aborted','AbortError'))); }); } window.__calls.push(['get',window.__tap?0:1,(o.publicKey.allowCredentials||[]).length,((o.publicKey.allowCredentials||[])[0]||{}).transports]); if(window.__cancelModal) return Promise.reject(new DOMException('cancelled','NotAllowedError')); return cg(o); };
     const t=document.createElement('button'); t.id='__reg'; t.textContent='turn on'; t.style.cssText='position:fixed;top:0;left:0;z-index:99999'; t.onclick=()=>{ window.__f=0; FTM.pk.register().then(()=>window.__regR='ok',e=>window.__regR='err '+(e.code||e.name||e.message)); }; document.body.appendChild(t); });
   // before Face ID is on, the login window must not offer it (it would only show a QR code)
   await p.evaluate(()=>{ try{ localStorage.removeItem('ftm_pk_on'); }catch(e){} FTM.session=null; document.querySelector('.js-login').click(); }); await p.waitForTimeout(900);
@@ -43,23 +43,25 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',{vi
   ok(r.reg==='ok' && (U.app_metadata.passkeys||[]).length===1, n+': turning on Face ID stores a passkey for this person ('+r.reg+')');
   ok(r.calls[0] && r.calls[0][0]==='create' && r.calls[0][1]===0, n+': tapping Turn on starts Face ID within the tap itself (what Safari requires)');
   // log in with Face ID from the login window
-  await p.evaluate(()=>{ FTM.session=null; document.getElementById('appView').hidden=true; const a=document.querySelector('.js-login'); a.click(); }); await p.waitForTimeout(1200);
-  ok(await p.isVisible('#authPk'), n+': the login window offers "Log in with Face ID or fingerprint"');
-  await p.evaluate(()=>{ window.__f=0; window.__calls=[]; }); await p.click('#authPk');
+  // owner 1 Dec 2026: no Face ID button in the login window; opening it on a device with Face ID on starts Face ID at once
+  // (the page prepares the login data on load for such a device, as warm() does)
+  await p.evaluate(()=>{ FTM.session=null; document.getElementById('appView').hidden=true; return FTM.pk.prepLogin(); });
+  await p.evaluate(()=>{ window.__f=0; window.__calls=[]; document.querySelector('.js-login').click(); }); await p.waitForTimeout(300);
+  ok(!(await p.isVisible('#authPk')) && !(await p.isVisible('.auth-or')), n+': the login window shows no Face ID button and no "or" line');
   await p.waitForFunction(()=>window.FTM.session&&FTM.session.email==='pk@ftm.com',null,{timeout:10000}).catch(()=>{});
   r=await p.evaluate(()=>({calls:window.__calls.slice(),email:FTM.session&&FTM.session.email,err:(document.getElementById('authError')||{}).textContent}));
   ok(r.email==='pk@ftm.com', n+': Face ID logs the person in ('+(r.email||r.err)+')');
-  ok(r.calls[0] && r.calls[0][0]==='get' && r.calls[0][1]===0, n+': tapping Face ID starts it within the tap itself (what Safari requires)');
+  ok(r.calls[0] && r.calls[0][0]==='get' && r.calls[0][1]===0, n+': opening the login window starts Face ID within that tap (what Safari requires)');
   ok(r.calls[0] && r.calls[0][2]===1 && JSON.stringify(r.calls[0][3])==='["internal"]', n+': the tap names this device\'s own passkey, so the phone goes straight to Face ID or fingerprint with no "Continue" sheet ('+JSON.stringify(r.calls[0])+')');
-  ok(await p.evaluate(()=>(window.__quiet||0)>0 && /webauthn/.test(document.getElementById('authEmail').getAttribute('autocomplete'))), n+': the login window also offers the passkey in the keyboard (one tap on iPhone)');
-  // one tap on the passkey offered in the keyboard logs the person in too
-  await p.evaluate(()=>{ window.__quietPick=1; FTM.session=null; document.getElementById('appView').hidden=true; const a=document.querySelector('.js-login'); a.click(); });
+  // the person cancels Face ID: the email login stays, the keyboard still offers the passkey, and one tap on it logs in
+  await p.evaluate(()=>{ window.__quiet=0; window.__cancelModal=1; window.__quietPick=1; FTM.session=null; document.getElementById('appView').hidden=true; const a=document.querySelector('.js-login'); a.click(); });
   await p.waitForFunction(()=>window.FTM.session&&FTM.session.email==='pk@ftm.com',null,{timeout:10000}).catch(()=>{});
+  ok(await p.evaluate(()=>(window.__quiet||0)>0 && /webauthn/.test(document.getElementById('authEmail').getAttribute('autocomplete'))), n+': after a cancelled Face ID the login window still offers the passkey in the keyboard (one tap on iPhone)');
   ok(await p.evaluate(()=>!!(FTM.session&&FTM.session.email==='pk@ftm.com')), n+': choosing the passkey in the keyboard logs the person in with one tap');
-  await p.evaluate(()=>{ window.__quietPick=0; });
+  await p.evaluate(()=>{ window.__quietPick=0; window.__cancelModal=0; });
   // a device without an FTM passkey gets a clear message
-  U.app_metadata={passkeys:[]}; await p.evaluate(()=>{ FTM.session=null; document.getElementById('appView').hidden=true; const a=document.querySelector('.js-login'); a.click(); }); await p.waitForTimeout(1200);
-  await p.click('#authPk'); await p.waitForTimeout(1500);
+  U.app_metadata={passkeys:[]}; await p.evaluate(()=>{ document.getElementById('authOverlay').hidden=true; FTM.session=null; document.getElementById('appView').hidden=true; return FTM.pk.prepLogin(); });
+  await p.evaluate(()=>{ document.querySelector('.js-login').click(); }); await p.waitForTimeout(2500);
   const msg=await p.evaluate(()=>{ const e=document.getElementById('authError'); return e&&!e.hidden?e.textContent:''; });
   ok(/no FTM Face ID yet/.test(msg), n+': a device without Face ID set up gets a clear message ('+msg+')');
   ok(!errs.length, n+': no script errors '+(errs[0]||''));

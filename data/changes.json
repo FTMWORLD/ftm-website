@@ -462,5 +462,21 @@
   {
     "date": "2026-12-01",
     "text": "Trust engine: the top menu now marks All in one when you open it, the month window's balance chart shows the balance at every point (hover for the amount and the month's %), and the year chart's scale is easier to read and runs to November 2026."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Log in: on a device with Face ID or fingerprint turned on, tapping Log in now starts it at once; the extra button is gone."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Homepage on phones: the photos at the top are centred on the people."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Homepage and performance page now have their own calm music, which starts at your first tap; the speaker button at the bottom right, above the chat button, turns it off."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Homepage: the FTM Investment picture is now a short video, with the FTM chart rising on the tablet."
   }
 ]

@@ -1,0 +1,35 @@
+// Site sound (owner 1 Dec 2026): our own music starts softly at the visitor's first tap (browsers allow no sound before it),
+// follows the section in view (homepage: slideshow, FTM MACHINE, FTM Investment; performance page: calm), the speaker button
+// turns it off and the choice is remembered; nothing plays in the client area. The investment banner is a video.
+// Run: node .github/tests/site-sound.js [baseUrl]
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
+const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
+const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+(async()=>{ const b=await pw.chromium.launch({args:['--autoplay-policy=user-gesture-required']});
+  for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}]]){
+    const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(800);
+    ok(await p.evaluate(()=>!!document.querySelector('.snd-btn') && !FTMSound.state().on), n+': the speaker button is there and nothing plays before the first tap');
+    await p.mouse.click(vp.width/2, 200); await p.waitForTimeout(1500);
+    let s=await p.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='home', n+': the first tap starts the homepage music ('+JSON.stringify(s)+')');
+    await p.evaluate(()=>document.getElementById('pricing').scrollIntoView()); await p.waitForTimeout(2200);
+    s=await p.evaluate(()=>FTMSound.state()); ok(s.track==='machine', n+': the FTM MACHINE section has its own sound ('+s.track+')');
+    await p.evaluate(()=>document.getElementById('invest').scrollIntoView()); await p.waitForTimeout(2200);
+    s=await p.evaluate(()=>FTMSound.state()); ok(s.track==='invest', n+': the FTM Investment section has its own sound ('+s.track+')');
+    const v=await p.evaluate(()=>{ const x=document.querySelector('.inv-vid'); return x?{src:x.getAttribute('src'),paused:x.paused,ready:x.readyState}:null; });
+    ok(v && /invest-consult\.mp4/.test(v.src||'') && !v.paused, n+': the investment banner plays its video ('+JSON.stringify(v)+')');
+    const r=await p.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), f=document.querySelector('.float-support .fs-btn,.float-support button'); const q=f?f.getBoundingClientRect():null; return {a:[a.left,a.top,a.right,a.bottom], f:q&&[q.left,q.top,q.right,q.bottom], vw:innerWidth, vh:innerHeight}; });
+    const over=r.f && !(r.a[2]<=r.f[0]||r.f[2]<=r.a[0]||r.a[3]<=r.f[1]||r.f[3]<=r.a[1]);
+    ok(r.a[2]<=r.vw-8 && r.a[3]<=r.vh && !over, n+': the speaker button sits inside the screen above the chat button, clear of it ('+JSON.stringify(r)+')');
+    await p.click('.snd-btn'); await p.waitForTimeout(400);
+    s=await p.evaluate(()=>({st:FTMSound.state(), ls:localStorage.getItem('ftm_snd'), label:document.querySelector('.snd-btn').getAttribute('aria-label')}));
+    ok(!s.st.on && s.ls==='off' && s.label==='Turn sound on', n+': the button turns the sound off and remembers it ('+JSON.stringify(s)+')');
+    await p.reload({waitUntil:'load'}); await p.waitForTimeout(600); await p.mouse.click(vp.width/2,200); await p.waitForTimeout(800);
+    ok(await p.evaluate(()=>!FTMSound.state().on), n+': after a reload a visitor who turned it off hears nothing');
+    await p.evaluate(()=>localStorage.removeItem('ftm_snd'));
+    const q=await c.newPage(); await q.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); await q.goto(BASE+'/performance.html',{waitUntil:'load'}); await q.waitForTimeout(600); await q.mouse.click(vp.width/2,300); await q.waitForTimeout(1500);
+    const rq=await q.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), f=document.querySelector('.fs-help'); const h=f&&f.getBoundingClientRect(); return h?!(a.right<=h.left||h.right<=a.left||a.bottom<=h.top||h.bottom<=a.top):false; }); ok(!rq, n+': on the performance page the speaker button is clear of the chat button');
+    s=await q.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='calm', n+': the performance page plays the calm track ('+JSON.stringify(s)+')');
+    ok(!errs.length, n+': no script errors '+(errs[0]||'')); await c.close(); }
+  await b.close(); console.log(fails?'FAILED: '+fails:'SITE SOUND OK'); process.exit(fails?1:0); })();

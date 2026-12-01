@@ -3,7 +3,7 @@
 # so a change that would turn CI red (and send the owner a "Run failed" email) is caught before it is pushed.
 # Owner 1 Dec 2026: "I don't want to be receiving that emails." Run: bash .github/tests/run-ci.sh  (JOBS=6 tests at a time)
 cd "$(git rev-parse --show-toplevel)" || exit 1
-PORT=8765; JOBS=${JOBS:-6}
+PORT=8765; JOBS=${JOBS:-4}
 if ! curl -s -o /dev/null "http://localhost:$PORT/index.html"; then python3 -m http.server $PORT --bind 127.0.0.1 >/dev/null 2>&1 & SRV=$!; sleep 2; fi
 LOG=$(mktemp -d)
 awk '/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f&&/^ *node \.github\/tests\//{sub(/^ +/,"");print}' .github/workflows/buttons.yml > "$LOG/cmds"
