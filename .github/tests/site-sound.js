@@ -5,9 +5,12 @@
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+// headless Chromium lets audio play without a tap, so this makes it behave like a real phone browser: sound only after the first tap
+const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false; ['pointerdown','mousedown','click','keydown','touchend'].forEach(k=>addEventListener(k,e=>{ if(e.isTrusted) act=true; },true));
+  window.AudioContext=class extends AC{ constructor(...a){ super(...a); if(!act) super.suspend(); } get state(){ return act?super.state:'suspended'; } resume(){ return act?super.resume():Promise.reject(new Error('blocked')); } }; })();`;
 (async()=>{ const b=await pw.chromium.launch({args:['--autoplay-policy=user-gesture-required']});
   for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}]]){
-    const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    const c=await b.newContext({viewport:vp}); await c.addInitScript(BLOCK); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(800);
     ok(await p.evaluate(()=>!!document.querySelector('.snd-btn') && !FTMSound.state().on), n+': the speaker button is there and nothing plays before the first tap');
@@ -35,6 +38,10 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     const rq=await q.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), f=document.querySelector('.fs-help'); const h=f&&f.getBoundingClientRect(); return h?!(a.right<=h.left||h.right<=a.left||a.bottom<=h.top||h.bottom<=a.top):false; }); ok(!rq, n+': on the performance page the speaker button is clear of the chat button');
     s=await q.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='site', n+': the performance page plays the same one song ('+JSON.stringify(s)+')');
     ok(!errs.length, n+': no script errors '+(errs[0]||'')); await c.close(); }
+  // on by default (owner 1 Dec, late): where the browser allows sound without a tap, the song starts by itself, no tap needed
+  { const b2=await pw.chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}); const c=await b2.newContext({viewport:{width:390,height:844}}); const p=await c.newPage();
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(2500);
+    const s=await p.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='site','on by default: where the browser allows it the song plays without any tap ('+JSON.stringify(s)+')'); await b2.close(); }
   // a visitor on Data Saver or a 2G/3G network: no music and no videos load by themselves (owner rule: cheap phones, slow networks); the speaker button still plays it
   { const c=await b.newContext({viewport:{width:390,height:844}}); await c.addInitScript(()=>{ Object.defineProperty(navigator,'connection',{get:()=>({saveData:true,effectiveType:'3g'})}); });
     const p=await c.newPage(); await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); let mp3=0; p.on('request',r=>{ if(/\/sound\/.*\.mp3|\.(mp4|webm)(\?|$)/.test(r.url())&&!/machine/.test(r.url())) mp3++; });

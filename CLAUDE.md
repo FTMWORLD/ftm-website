@@ -198,12 +198,16 @@ FTM MACHINE answers all three: it is in the market around the clock, has no emot
 - Most people visit on their phone. Every change is checked on phone (390 px and a small 360 px phone) as carefully as on laptop before it is pushed; a layout that only works on laptop is not done.
 
 ## Sound and video (owner instruction, 1 December 2026)
-- The site has ONE song (owner 1 Dec 2026, evening: "one unique song throughout the website ... very mild, calm, not loud"): sound/site.mp3, made with social/tools/calmbed.py (own synthesis, copyright-free), quiet (-24 LUFS file, played at half volume) on every page and section. sound.js starts it softly at the visitor's first tap (browsers allow no sound before that), the speaker button (bottom right, above the chat button) turns it off and remembers it, the client area stays quiet, and slow or data-saver connections get no autoplay. Test: .github/tests/site-sound.js.
+- The site has ONE song (owner 1 Dec 2026, evening: "one unique song throughout the website ... very mild, calm, not loud"): sound/site.mp3, made with social/tools/calmbed.py (own synthesis, copyright-free), quiet (-24 LUFS file, played at half volume) on every page and section. it is ON by default (owner 1 Dec, late: "default when you come to the website"): sound.js starts it at once where the browser allows sound, otherwise softly at the visitor's first tap or click anywhere (most browsers allow no sound before that), the speaker button (bottom right, above the chat button) turns it off and remembers it, the client area stays quiet, and slow or data-saver connections get no autoplay. Test: .github/tests/site-sound.js.
 - Pictures may become living videos (the investment banner: social/tools/investvid.js). Keep them short seamless loops, muted (the site music plays), lazy-loaded, with a poster.
 
 ## Design first, figures fit (owner instruction, 10 November 2026)
 - Long figures (big balances, many digits) must never stretch or break a box or the layout. They shrink to fit; when shrunk, tapping them opens the full figure large in a small pop-up (class fz-on, #fzModal). Apply this everywhere.
 - After every change, check laptop and phone (and small phones) before publishing.
+
+## Money or % everywhere (owner instruction, 1 December 2026)
+- Every client-area figure in money can also be shown in %, as the person chooses: one shared switch (localStorage ftm_unit, F.setUnit) shown in each money card's header next to the period choice (F.unitMount ids) and in the dashboard hero. A new card with money figures gets the switch and a check in .github/tests/unit-switch.js.
+- A trade's % is its result on the balance just before it closed (F.tradePct, the same base as seg); groups chain those. Never a second formula.
 
 ## Charts explain themselves (owner instruction, 10 November 2026)
 - Every chart, bar, pie or drawing in the client area shows its details on hover (tap on phones): date, money, %, trades. New charts must do the same (data-tip on each part, or a crosshair), and get a check in .github/tests/charts-hover.js.

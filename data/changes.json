@@ -490,5 +490,21 @@
   {
     "date": "2026-12-01",
     "text": "Client area: the Calendar's Daily win rate, Avg day win / loss and Net daily P&L, and the Statistics and Trade stats cards, now have a period choice (today to last year, or all time)."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Homepage: the Made for busy people picture moves gently without the notification pop-up on the phone."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Client area: every card with money figures (Yearly performance, By market, Year by year, Statistics, Trade stats, the Calendar side cards, Session performance) now has a money / % switch; one tap changes them all."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Client area: new Largest profits card under Largest drawdowns: the five best days or the five best trades, for any period, in money or %."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Website music is on by default: it starts by itself where the browser allows it, otherwise at the first tap; the speaker button turns it off."
   }
 ]

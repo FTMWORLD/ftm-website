@@ -48,11 +48,15 @@
   }
   function stop(){ on=false; b.classList.remove('playing'); b.classList.add('muted'); label(); if(cur&&ctx){ var c=cur; cur=null; try{ c.g.gain.setTargetAtTime(0,ctx.currentTime,.25); setTimeout(function(){ try{ c.src.stop(); }catch(e){} },1500); }catch(e){} } }
   b.addEventListener('click',function(e){ e.stopPropagation(); if(on){ want=false; try{ localStorage.setItem('ftm_snd','off'); }catch(x){} stop(); } else { want=true; try{ localStorage.removeItem('ftm_snd'); }catch(x){} start(); } });
-  function first(e){ if(e && e.target && e.target.closest && e.target.closest('.snd-btn')) return; ['pointerdown','keydown','touchend'].forEach(function(k){ document.removeEventListener(k,first,true); }); if(want && !started && !inApp() && !slow()) start(); }
-  ['pointerdown','keydown','touchend'].forEach(function(k){ document.addEventListener(k,first,true); });
+  function first(e){ if(e && e.target && e.target.closest && e.target.closest('.snd-btn')) return; ['pointerdown','mousedown','click','keydown','touchend'].forEach(function(k){ document.removeEventListener(k,first,true); }); if(want && !started && !inApp() && !slow()) start(); }
+  ['pointerdown','mousedown','click','keydown','touchend'].forEach(function(k){ document.addEventListener(k,first,true); });
   addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon); document.addEventListener('visibilitychange',function(){ if(!on) return; if(document.hidden){ master.gain.setTargetAtTime(0,ctx.currentTime,.2); } else { if(ctx.state==='suspended'&&ctx.resume) ctx.resume(); soon(); } });
   setInterval(function(){ if(on) tick(); else place(); },1500);
-  function mount(){ label(); document.body.appendChild(b); place(); }
+  function auto(){ if(!want || started || inApp() || slow()) return; var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    try{ if(!ctx){ ctx=new AC(); master=ctx.createGain(); master.gain.value=1; master.connect(ctx.destination); } }catch(e){ return; }
+    var go=function(){ if(ctx.state==='running' && !started && want && !inApp()) start(); };
+    go(); if(!started && ctx.resume){ try{ ctx.resume().then(go).catch(function(){}); }catch(e){} } }
+  function mount(){ label(); document.body.appendChild(b); place(); auto(); }
   if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
   window.FTMSound={start:start, stop:stop, state:function(){ return {on:on, want:want, track:cur&&cur.name, page:PAGE}; }};
 })();

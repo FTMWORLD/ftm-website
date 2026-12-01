@@ -51,3 +51,4 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 8. [ ] Lawyer review of the Terms and Privacy pages before scaling ads
 9. [ ] OpenAI API key, so Claude makes the ChatGPT images itself
 10. [ ] X: Metricool add-on (EUR 10/month) or own connection (EUR 1–3/month)
+11. [ ] Forward to FTM MACHINE (1 Dec): leaderboard MONTH board lists only 2 accounts; master history lags (last deal 01:15 UTC 1 Dec); sync closed deals within a minute + last_synced_at

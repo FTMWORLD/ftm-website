@@ -1,5 +1,5 @@
-// Homepage "Made for busy people" photo as a living video (owner 1 Dec 2026): a slow push-in, the green light on her phone
-// pulses and a small wordless FTM notification (logo, green arrow, rising gold line) rises from the phone every 4 s.
+// Homepage "Made for busy people" photo as a living video (owner 1 Dec 2026): a slow push-in only. The pop-up on her phone
+// (FTM notification card and green pulse) was removed the same evening at the owner's request: nothing is drawn on her phone.
 // 12 s seamless loop, no audio (the site music plays). node social/tools/busyvid.js -> busy-people.mp4, .webm (browsers without H.264) + busy-people-poster.jpg
 const {chromium}=require('playwright'), fs=require('fs'), path=require('path'), {execFileSync}=require('child_process');
 const ROOT=path.join(__dirname,'../..'), TMP=fs.mkdtempSync('/tmp/claude-0/busyv-'), FPS=30, T=12, W=1600, H=885;
@@ -18,9 +18,6 @@ function card(cx,cy,a,sc){ if(a<=0) return; g.save(); g.globalAlpha=a; g.transla
 window.draw=function(t){
   const s=1+.04*(.5-.5*Math.cos(2*Math.PI*t/${T})), cx=1010, cy=400;
   g.setTransform(1,0,0,1,0,0); g.fillStyle='#000'; g.fillRect(0,0,${W},${H}); g.setTransform(s,0,0,s,cx*(1-s),cy*(1-s)); g.drawImage(im,0,0,${W},${H});
-  const pu=.5-.5*Math.cos(2*Math.PI*t/1.5); g.fillStyle='rgba(46,204,113,'+(.45*(1-pu))+')'; g.beginPath(); g.arc(1042,437,5+11*pu,0,7); g.fill();
-  const k=t%4, e=k<1.1?1-Math.pow(1-k/1.1,3):1, a=k<.3?k/.3:k<2.9?1:Math.max(0,1-(k-2.9)/.8);
-  card(1000,300-48*e,a,.85+.15*e);
 };
 </script></body></html>`;
 (async()=>{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:W,height:H}});

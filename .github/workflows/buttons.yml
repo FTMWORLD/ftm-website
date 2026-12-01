@@ -65,6 +65,7 @@ jobs:
           node .github/tests/community-video.js
           node .github/tests/period-range.js
           node .github/tests/period-boxes.js http://localhost:8765
+          node .github/tests/unit-switch.js http://localhost:8765
           node .github/tests/why-card.js http://localhost:8765
           node .github/tests/why-no-trade.js http://localhost:8765
           node .github/tests/welcome-emails.js
