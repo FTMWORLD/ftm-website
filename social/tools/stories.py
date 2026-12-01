@@ -40,6 +40,8 @@ def latest_before(d):
 def render(cfg, out):
     env = dict(os.environ, NODE_PATH=os.environ.get('NODE_PATH', '/opt/node-tools/node_modules'))
     subprocess.run(['node', os.path.join(HERE, 'storyvid.js'), json.dumps(cfg), out], check=True, env=env)
+    if os.environ.get('NOSIG') != '1':  # owner 1 Dec 2026: every story ends with the FTM signature
+        sys.path.insert(0, HERE); import signature; signature.add(out)
 
 
 def month_facts(j):

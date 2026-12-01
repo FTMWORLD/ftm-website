@@ -3,7 +3,7 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:#05091f}
 body{font-family:'Inter Display','Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;position:relative}
 #stage{position:absolute;inset:0;overflow:hidden}
-#stage>:not(.ph):not(.shade):not([style*="inset:0"]){scale:var(--safe-scale,.85);translate:var(--safe-x,-58px) var(--safe-y,-36px)}
+#stage>:not(.ph):not(.shade):not([style*="inset:0"]){scale:var(--safe-scale,.85);translate:var(--safe-x,0px) var(--safe-y,0px)}
 .ph{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;will-change:transform}
 .shade{position:absolute;inset:0}
 .brand{position:absolute;left:0;right:0;top:240px;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:800;font-size:42px;letter-spacing:-.04em;z-index:5;text-shadow:0 4px 20px rgba(0,0,0,.5)}
@@ -52,6 +52,13 @@ const SCN = {
   }
 };
 
+if(typeof SCN!=='undefined'&&!SCN.sig)SCN.sig=function(t,d){const a=ease(t/.35),g=ease((t-.45)/.35),p=ease((t-.9)/.35);
+ return `<div style="position:absolute;inset:0;background:radial-gradient(80% 55% at 50% 46%,#1d3590 0%,#122a7a 35%,#0b1640 70%,#050a24 100%)"></div>
+ <div style="position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,rgba(227,182,47,${.28*a}),rgba(227,182,47,0))"></div>
+ <div style="position:absolute;left:0;right:0;top:640px;text-align:center;opacity:${a};transform:scale(${.8+.2*back(t/.45)})">${LOGO(220)}</div>
+ <div style="position:absolute;left:0;right:0;top:900px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;opacity:${g};transform:translateY(${(1-g)*30}px)">FTM Wealth Nation</div>
+ <div style="position:absolute;left:0;right:0;top:1030px;text-align:center;font-size:58px;font-weight:800;color:#E3B62F;white-space:nowrap;opacity:${p};transform:translateY(${(1-p)*30}px)">Invest today, secure tomorrow.</div>
+ <div style="position:absolute;left:50%;top:1130px;height:5px;width:${520*p}px;margin-left:${-260*p}px;background:#E3B62F;border-radius:3px"></div>`;};
 let S=[],T=[],TOTAL=0;
 window.setup=function(scenes,durs,amp){if(amp)window.AMP=amp;S=scenes;let a=0.3;T=[];S.forEach((s,i)=>{T.push(a);a+=durs[i]+(window.GAP||0.6)});TOTAL=a+0.9;window.TOTAL=TOTAL;return {TOTAL,T}};
 window.render=function(t){

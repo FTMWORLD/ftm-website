@@ -4,7 +4,9 @@ Finds what people hear as hiccups or glitches in a finished video:
   clicks    - single-sample jumps far above the surrounding sound
   pauses    - dead air longer than MAXPAUSE s between spoken lines (voice band 300-3400 Hz well below speech)
   jumps     - the background level jumps by more than 12 dB from one 50 ms step to the next while nobody speaks
-python3 social/tools/audiocheck.py video.mp4 [MAXPAUSE=0.9]   -> prints findings, exit 1 if any"""
+python3 social/tools/audiocheck.py video.mp4 [MAXPAUSE=0.9]   -> prints findings, exit 1 if any
+For a video without a voice (stories, the 6 p.m. slides), check it before social/tools/signature.py appends the signature:
+Jon's line raises the voice threshold, so a music-only part before it can be reported as a "pause" that nobody hears."""
 import sys, subprocess, numpy as np
 
 def load(path, sr=48000):

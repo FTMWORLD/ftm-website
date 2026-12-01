@@ -57,4 +57,6 @@ if os.environ.get('TAP', '1') != '0':
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-loop', '1', '-i', tapf, '-filter_complex', "[1]format=rgba,fade=in:st=0.3:d=0.4:alpha=1[t];[0][t]overlay=%s:shortest=1,format=yuv420p" % ('460-w/2:244' if os.environ.get('SAFE', '1') == '1' else '(W-w)/2:150'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', v2], check=True)
     vid = v2
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', wav, '-filter_complex', '[1]loudnorm=I=-14:TP=-1.5:LRA=7[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', out], check=True)
+if os.environ.get('NOSIG') != '1':  # owner 1 Dec 2026: every video ends with the FTM signature (social/tools/signature.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import signature; signature.add(out)
 print('ok', out, round(tot, 1))

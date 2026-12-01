@@ -15,4 +15,6 @@ subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '
 tot = per * len(sc); L, R = finance_bed(tot, cuts=tuple(per * i for i in range(1, len(sc))), seed=len(out) * 7 % 97, style=style)
 x = np.stack([L, R], 1); w = wave.open(os.path.join(tmp, 'm.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(48000); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(tmp, 'v.mp4'), '-i', os.path.join(tmp, 'm.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+if os.environ.get('NOSIG') != '1':  # owner 1 Dec 2026: every video ends with the FTM signature (social/tools/signature.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import signature; signature.add(out)
 print(out)

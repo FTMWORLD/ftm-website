@@ -45,6 +45,7 @@ json.dump([{'id': a, 'vo': b, 'see': ''} for a, b in lines], open(os.path.join(D
 T = os.environ.get('TTS_DIR', '/tmp/claude-0/-home-user-ftm-website/bf2cab86-488a-5b85-ae97-884fa7cab310/scratchpad/tts')
 import soundfile as sf
 k = None
+if os.environ.get('ALLOW_CAST') != '1': os.environ['VOICE_ENGINE'] = 'eleven'  # owner 1 Dec: Jon (ElevenLabs) only, never the old Kokoro voices
 if os.environ.get('VOICE_ENGINE', 'eleven') != 'eleven':  # 27 Nov: Kokoro is only needed for the old voices; ElevenLabs runs without it
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(T, 'kokoro-v1.0.onnx'), os.path.join(T, 'voices-v1.0.bin'))
@@ -92,8 +93,8 @@ for sid, vo in lines:
             ph = _tk.phonemize(txt, 'en-us') if _tk else '(no phonemizer: listen to this line)'
             print('PRONUNCIATION CHECK:', sid, '|', w, '|', ph)
             if w.lower() in ('lives', 'close') and (not _tk or TRAPS[w.lower()] in ph.replace('ˈ', '').replace('ˌ', '')): _bad.append((sid, w, txt))
-    # owner 25 Nov 2026: ElevenLabs voices, always mixed (social/plan/voices.json). A line "Ify: ..." is spoken by that cast member;
-    # NARRATOR=<cast name> for lines without a name; HER:/HIM: map to CAST_HER / CAST_HIM. VOICE_ENGINE=kokoro keeps the old voices.
+    # ElevenLabs voices (social/plan/voices.json). Owner 1 Dec 2026: Jon reads every line (see below); the cast names in a script
+    # ("Ify: ...", HER:/HIM:) are kept only so older scripts still parse. VOICE_ENGINE=kokoro is not used any more.
     if os.environ.get('VOICE_ENGINE', 'eleven') == 'eleven':
         CAST = {c['name'].lower(): c['id'] for c in json.load(open(os.path.join(root, 'plan', 'voices.json')))['cast']}
         # owner 25 Nov: ElevenLabs reads "FTM Machine" smoothly; the spaced Kokoro spelling (F T M) left a gap
@@ -104,7 +105,11 @@ for sid, vo in lines:
             who, said = mm.group(1), mm.group(2)
         if who == 'HER': who = os.environ.get('CAST_HER', 'Ify')
         if who == 'HIM': who = os.environ.get('CAST_HIM', 'Ranbir')
+        # owner 1 Dec 2026 (repeated): ONE voice, Jon, for every line of every video until the owner picks a second voice.
+        # A speaker name in the script no longer changes the voice; ALLOW_CAST=1 is only for a video the owner asks to be cast.
+        if os.environ.get('ALLOW_CAST') != '1': who = None
         vid = CAST.get((who or os.environ.get('NARRATOR', 'Jon')).lower()) or CAST['jon']
+        if os.environ.get('ALLOW_CAST') != '1': vid = CAST['jon']
         mp3 = os.path.join(D, 'vo', sid + '.mp3')
         # owner 27 Nov: voices were slow and flat ("how do you make sales with this tempo?"): faster (speed 1.15), more expressive (style 0.6)
         # owner 28 Nov ("too fast", "no emotion", "the voice sounds tired"): VOICE_MODEL=eleven_v3 reads [excited]/[warmly] tags; VOICE_STYLE / VOICE_STAB tune energy
