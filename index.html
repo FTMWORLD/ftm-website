@@ -2676,7 +2676,7 @@ h3.has-tip{cursor:help}
 .kp-sub{display:flex!important;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:12.5px!important;color:#5b6378;font-weight:600;border-top:1px solid #eef0f5;padding-top:10px;margin-top:6px;min-height:20px}
 .kp-sub em{font-style:normal;color:#5b6378}
 .kp-sub b{font-size:12.5px!important;font-weight:800;color:#0b1440}
-.rg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.rg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}.why-card{margin-top:16px}.why-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}.why-it{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px 14px;border-radius:14px;background:rgba(21,42,122,.05);border:1px solid rgba(21,42,122,.08)}.why-it small{font-size:12px;color:#5b6488;line-height:1.25}.why-it b{font-size:16px;font-weight:800;color:#0b1440;line-height:1.25;overflow-wrap:anywhere}.why-it b.up{color:#16a34a}.why-it b.dn{color:#E5323E}.why-it em{font-style:normal;font-size:12px;color:#5b6488;overflow-wrap:anywhere}.why-none{grid-column:1/-1;margin:0;color:#5b6488;font-size:14px}@media (max-width:1100px){.why-list{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:700px){.why-list{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.rg-grid>.app-card>.app-label{display:flex;align-items:flex-start;min-height:2.7em;text-wrap:balance}}
 .rg{display:flex;flex-direction:column;gap:12px;min-height:236px}
 .rg-body{position:relative;width:132px;height:132px;margin:2px auto 0}
@@ -4279,6 +4279,11 @@ body.op-lock{overflow:hidden}
         <div class="rg-circles"><div class="rg-circ"><b id="mStreakDays">&mdash;</b><small>Days</small></div><div class="rg-circ rg-circ-gold"><b id="mStreakTrades">&mdash;</b><small>Trades</small></div></div>
         <div class="rg-foot"><span>Current streak</span><b><span id="mStreakNowT">&mdash;</span> &middot; <span id="mStreakNowD">&mdash;</span></b></div>
       </div>
+    </div>
+
+    <div class="app-card why-card" id="whyCard" hidden data-tip="Taken straight from your own closed trades for the period you choose: the result, the markets that added and took away the most, your profit days and loss days, and your largest closed trade.">
+      <div class="pd-row"><span class="app-label">What moved your result</span><select class="pd-sel" data-pd="why" data-def="month" aria-label="Period"></select></div>
+      <div class="why-list" id="whyList"></div>
     </div>
 
     <div class="app-card rk-card" id="rkCard" hidden data-tip="Your largest drop from a high, from closed trades only, compared with the normal range for your risk profile: Conservative 10–20%, Balanced 20–40%, Growth 40% and more.">
@@ -11183,12 +11188,24 @@ tick();setInterval(tick,5000);})();
     svg.innerHTML=bk.map(function(c,i){ var h=Math.max(2,(c/mx)*(H-4)), a0=first+span*i/bars, a1=first+span*(i+1)/bars; return '<rect data-tip="'+sF(a0)+' – '+sF(a1)+': '+c+' '+tr(c===1?'trade':'trades')+'" x="'+(i*bw+1).toFixed(2)+'" y="0" width="'+(bw-2).toFixed(2)+'" height="'+H+'" fill="transparent"/><rect pointer-events="none" x="'+(i*bw+1).toFixed(2)+'" y="'+(H-h).toFixed(2)+'" width="'+(bw-2).toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1" fill="#1F3A93" opacity=".55"/>'; }).join(''); }
   F.pdChanged=function(){ [draw,F.renderPerfX,F.riskCard,F.renderCalendar,F.renderSessionPerf].forEach(function(fn){ try{ if(fn) fn(); }catch(e){} }); };
   function draw(){
-    F.pdFill(document.querySelector('.rg-grid')); F.pdFill(document.querySelector('.kp-grid'));
+    F.pdFill(document.querySelector('.rg-grid')); F.pdFill(document.querySelector('.kp-grid')); F.pdFill(document.getElementById('whyCard'));
     var M0=F.metrics?F.metrics():null, RG=function(box){ var se=document.querySelector('select.pd-sel[data-pd="'+box+'"]'), k=F.pdGet(box,se&&se.getAttribute('data-def')), r=F.pdRange(k); return (r&&M0&&M0.range)?{R:M0.range(r[0],r[1]),a:r[0],b:r[1]}:null; };
     var d=F.data||{}, closed=(d.closed||[]).filter(function(t){return t.pl!=null;});
     var w=closed.filter(function(t){return t.pl>0;}).length, l=closed.filter(function(t){return t.pl<0;}).length;
     var ES=F.es&&F.es(); if(ES && ES.wins!=null && ES.losses!=null){ w=ES.wins; l=ES.losses; }
     var pW=RG('win'); if(pW){ w=pW.R.wins; l=pW.R.losses; ES=null; }
+    try{ var wc=$('whyCard'), wl=$('whyList'), pY=RG('why'); if(wc&&wl&&M0&&M0.groups){ wc.hidden=false; var cur=(F.data.account||{}).currency, mny=function(v){ return (v>=0?'+':'-')+F.moneyIn(Math.abs(v),2,cur); }, pc=function(v){ return (v>=0?'+':'')+v.toFixed(2)+'%'; }, e2=function(x){ return String(x).replace(/[<&"]/g,function(c){return {'<':'&lt;','&':'&amp;','"':'&quot;'}[c];}); };
+      var R=pY?pY.R:M0.range(null,null), a0=pY?pY.a:null, b0=pY?pY.b:null;
+      if(!R.count){ wl.innerHTML='<p class="why-none">'+tr('No closed trades in this period.')+'</p>'; }
+      else { var G=M0.groups(a0,b0,function(t){ return t.symbol||'\u2014'; }), ks=Object.keys(G).sort(function(x,y){ return G[y].pct-G[x].pct; }), up=ks.filter(function(k){ return G[k].pct>0; }), dn=ks.filter(function(k){ return G[k].pct<0; }).reverse();
+        var bt=null; R.trades.forEach(function(t){ if(bt===null||t.pl>bt.pl) bt=t; });
+        var it=function(lbl,val,cls,sub){ return '<div class="why-it"><small>'+tr(lbl)+'</small><b class="'+(cls||'')+'" data-no-i18n>'+val+'</b>'+(sub?'<em data-no-i18n>'+sub+'</em>':'')+'</div>'; };
+        var h=it('Result',pc(R.pct||0),(R.pct||0)>=0?'up':'dn',mny(R.pl||0));
+        h+=up.length?it('Added the most',e2(up[0]),'up',pc(G[up[0]].pct)+' \u00b7 '+mny(G[up[0]].pl)):it('Added the most','\u2014','');
+        h+=dn.length?it('Took away the most',e2(dn[0]),'dn',pc(G[dn[0]].pct)+' \u00b7 '+mny(G[dn[0]].pl)):it('Took away the most','\u2014','');
+        h+=it('Profit days / loss days',R.profitDays+' / '+R.lossDays,'');
+        h+=bt&&bt.pl>0?it('Largest closed trade',mny(bt.pl),'up',e2(bt.symbol||'')+' \u00b7 '+new Date(bt.closeTime).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short'})):it('Largest closed trade','\u2014','');
+        wl.innerHTML=h; } } }catch(eW){}
     donut($('rgWin'), [{v:w,c:'#16a34a',tip:tr('{} winning').replace('{}',w)},{v:l,c:'#E5323E',tip:tr('{} losing').replace('{}',l)}]);
     if($('rgWinV')) $('rgWinV').textContent=(ES&&ES.winRatePct!=null)?ES.winRatePct.toFixed(2)+'%':((w+l)?(w/(w+l)*100).toFixed(2)+'%':'—');
     if($('rgWinW')) $('rgWinW').textContent=tr('{} winning').replace('{}',w);

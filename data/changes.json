@@ -438,5 +438,9 @@
   {
     "date": "2026-12-01",
     "text": "Homepage and trust engine now say it under every result: all trades are taken in our customers' accounts automatically, while they live their life."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Dashboard: a new card shows what moved your result for any period: the result, the market that added and the one that took away the most, your profit days and loss days, and your largest closed trade."
   }
 ]
