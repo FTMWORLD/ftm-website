@@ -1,5 +1,5 @@
 {
- "note": "Owner 22 Nov 2026: collaborators only on the 13:00 post. Instagram allows at most 3 collaborators per post through the API, so 3 per day in this order, continuing where the last day stopped (next = index of the first one for the next 13:00 post). Owner 23 Nov: isaactol swapped in for marvkal on 23 Nov; marvkal moved into the next round. Owner 1 Dec: kalpenge, unfiltered__wonderz and tanz_247 added (first on the 1 Dec 09:30 post at his request).",
+ "note": "Owner 22 Nov 2026: collaborators only on the 13:00 post. Instagram allows at most 3 collaborators per post through the API, so 3 per day in this order, continuing where the last day stopped (next = index of the first one for the next 13:00 post). Owner 23 Nov: isaactol swapped in for marvkal on 23 Nov; marvkal moved into the next round. Owner 1 Dec: kalpenge, unfiltered__wonderz and tanz_247 added (first on the 1 Dec 09:30 post at his request). Instagram refused collaborator invites for marvkal (1 Dec 13:00) and for isaactol and presh_kalz (30 Nov 13:00): the post still publishes, without them. Usually the account is private, has collaboration invites switched off or has not accepted earlier invites; the owner asks them (owner list).",
  "accounts": [
   "danny_banksway",
   "favourtravells",
@@ -70,5 +70,10 @@
     "tanz_247"
    ]
   }
+ },
+ "refused": {
+  "marvkal": "2026-12-01 13:00 (also swapped out on 23 Nov)",
+  "isaactol": "2026-11-30 13:00",
+  "presh_kalz": "2026-11-30 13:00"
  }
 }
