@@ -44,7 +44,7 @@
 - **Format:** Countdown
 - **Audience:** people with a full-time job
 - **Pillar:** time
-- **Cast (ElevenLabs, voices.json):** Jon (American), Lia (Japanese)
+- **Voice:** Jon only
 - **Sound:** drive
 - **Visual:** ChatGPT photos + our clock animation
 
@@ -52,13 +52,13 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | December has **744 hours.** | Jon: December has seven hundred and forty-four hours. |
-| 2 | You work **~170** of them. | Lia: You work about a hundred and seventy of them. |
-| 3 | You sleep **~230.** | Jon: You sleep around two hundred and thirty. |
-| 4 | The market is open for **most of the rest.** | Lia: The markets keep moving through most of the rest. |
-| 5 | Who is watching **for you?** | Jon: So who is watching for you? |
-| 6 | **FTM MACHINE.** Fixed rules. Day and night. | Lia: FTM Machine. Fixed rules, day and night. |
-| 7 | Create your account · **link in bio** | Jon: Create your account. Link in bio. |
+| 1 | December has **744 hours.** | December has seven hundred and forty-four hours. |
+| 2 | You work **~170** of them. | You work about a hundred and seventy of them. |
+| 3 | You sleep **~230.** | You sleep around two hundred and thirty. |
+| 4 | The market is open for **most of the rest.** | The markets keep moving through most of the rest. |
+| 5 | Who is watching **for you?** | So who is watching for you? |
+| 6 | **FTM MACHINE.** Fixed rules. Day and night. | FTM Machine. Fixed rules, day and night. |
+| 7 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "December has 744 hours. You work about 170 and sleep about 230. The markets keep moving through most of the rest. FTM MACHINE trades by fixed rules on your own account, day and night, and every trade is on our website. Create your account: link in bio."
 
@@ -73,7 +73,7 @@
 - **Format:** Text-on-screen story
 - **Audience:** parents
 - **Pillar:** time
-- **Cast (ElevenLabs, voices.json):** Wanjiku (Kenyan), George (British)
+- **Voice:** Jon only
 - **Sound:** lofi
 - **Visual:** ChatGPT photos
 
@@ -81,13 +81,13 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | Today is **Giving Tuesday.** | Wanjiku: Today is Giving Tuesday. |
-| 2 | Mum gives her evenings to **overtime.** | Wanjiku: Every evening, Mum gives her time to overtime. |
-| 3 | Her son gives her **a drawing.** She's asleep. | George: Her son brings her a drawing. She's already asleep. |
-| 4 | What if the market worked **the night shift?** | George: What if the market worked the night shift instead? |
-| 5 | **FTM MACHINE** trades for her. She pauses any time. | Wanjiku: FTM Machine trades on her own account. She can pause it any time. |
-| 6 | The best gift: **time back.** | Wanjiku: The best gift this year? Time back. |
-| 7 | Create your account · **link in bio** | George: Create your account. Link in bio. |
+| 1 | Today is **Giving Tuesday.** | Today is Giving Tuesday. |
+| 2 | Mum gives her evenings to **overtime.** | Every evening, Mum gives her time to overtime. |
+| 3 | Her son gives her **a drawing.** She's asleep. | Her son brings her a drawing. She's already asleep. |
+| 4 | What if the market worked **the night shift?** | What if the market worked the night shift instead? |
+| 5 | **FTM MACHINE** trades for her. She pauses any time. | FTM Machine trades on her own account. She can pause it any time. |
+| 6 | The best gift: **time back.** | The best gift this year? Time back. |
+| 7 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "Today is Giving Tuesday. The best gift for the people you love is your time. FTM MACHINE trades on your own account by fixed rules, day and night, and you can pause it any time. Every trade is on our website. Create your account: link in bio."
 
@@ -105,7 +105,7 @@
 - **Format:** POV
 - **Audience:** young Nigerians in Lagos
 - **Pillar:** emotion
-- **Cast (ElevenLabs, voices.json):** Dayo (Nigerian), Ify (Nigerian)
+- **Voice:** Jon only
 - **Sound:** bright
 - **Visual:** ChatGPT photos + quick cuts
 
@@ -113,13 +113,13 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | POV: it's **Detty December.** | Dayo: POV: it's Detty December. |
-| 2 | Owambe Saturday. Beach Sunday. **Repeat.** | Ify: Owambe on Saturday, beach on Sunday, repeat. |
-| 3 | Then **January** walks in. | Dayo: Then January walks in. |
-| 4 | Rent. School fees. **Empty account.** | Ify: Rent. School fees. And the account says hello. |
-| 5 | This year: let something **work while you enjoy.** | Dayo: This year, let something work while you enjoy. |
-| 6 | **FTM MACHINE.** Your account. Fixed rules. 24/7. | Ify: FTM Machine. Your own account, fixed rules, twenty-four seven. |
-| 7 | Create your account · **link in bio** | Dayo: Create your account. Link in bio. |
+| 1 | POV: it's **Detty December.** | POV: it's Detty December. |
+| 2 | Owambe Saturday. Beach Sunday. **Repeat.** | Owambe on Saturday, beach on Sunday, repeat. |
+| 3 | Then **January** walks in. | Then January walks in. |
+| 4 | Rent. School fees. **Empty account.** | Rent. School fees. And the account says hello. |
+| 5 | This year: let something **work while you enjoy.** | This year, let something work while you enjoy. |
+| 6 | **FTM MACHINE.** Your account. Fixed rules. 24/7. | FTM Machine. Your own account, fixed rules, twenty-four seven. |
+| 7 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "Detty December is here. Owambe Saturday, beach Sunday, repeat. Then January walks in. This year, let something work while you enjoy: FTM MACHINE trades on your own account by fixed rules, day and night. Send this to your December squad. Create your account: link in bio. #Naija #DettyDecember"
 
@@ -134,7 +134,7 @@
 - **Format:** Website feature
 - **Audience:** sceptics who want proof
 - **Pillar:** system
-- **Cast (ElevenLabs, voices.json):** George (British), Monika (Indian)
+- **Voice:** Jon only
 - **Sound:** news
 - **Visual:** Our screen recording of the compare chart + 1 ChatGPT photo
 
@@ -142,12 +142,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | Don't believe us. **Compare us.** | George: Don't believe us. Compare us. |
-| 2 | In your FTM account: **the compare chart.** | Monika: In your FTM account there's a compare chart. |
-| 3 | FTM next to **Nvidia, Apple, Bitcoin, gold.** | George: FTM next to Nvidia, Apple, Bitcoin and gold. |
-| 4 | Same period. **Same scale.** Your choice. | Monika: Same period, same scale. You decide. |
-| 5 | And **every trade** behind it is public. | George: And every trade behind it is public. |
-| 6 | See it yourself · **link in bio** | Monika: See it yourself. Create your account, link in bio. |
+| 1 | Don't believe us. **Compare us.** | Don't believe us. Compare us. |
+| 2 | In your FTM account: **the compare chart.** | In your FTM account there's a compare chart. |
+| 3 | FTM next to **Nvidia, Apple, Bitcoin, gold.** | FTM next to Nvidia, Apple, Bitcoin and gold. |
+| 4 | Same period. **Same scale.** Your choice. | Same period, same scale. You decide. |
+| 5 | And **every trade** behind it is public. | And every trade behind it is public. |
+| 6 | See it yourself · **link in bio** | See it yourself. Create your account, link in bio. |
 
 **Caption:** "Don't believe us. Compare us. Your FTM account has a compare chart: FTM next to Nvidia, Apple, Bitcoin, gold and more, same period, same scale. Every trade behind it is on our website. Create your account: link in bio."
 
@@ -165,7 +165,7 @@
 - **Format:** Day in the life of the machine
 - **Audience:** people in different time zones
 - **Pillar:** time
-- **Cast (ElevenLabs, voices.json):** Tolu (Nigerian), Ranbir (Indian), George (British)
+- **Voice:** Jon only
 - **Sound:** news
 - **Visual:** Our clock animation + ChatGPT photos
 
@@ -173,12 +173,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | 02:00 in Lagos. **You're asleep.** | Tolu: Two a.m. in Lagos. You're asleep. |
-| 2 | 06:30 in Mumbai. **Markets are moving.** | Ranbir: Six thirty in Mumbai. Markets are already moving. |
-| 3 | 09:00 in London. **Gold wakes up.** | George: Nine a.m. in London. Gold wakes up. |
-| 4 | **FTM MACHINE** follows all of it. | Tolu: FTM Machine follows all of it. |
-| 5 | Fixed rules. **No sleep needed.** | Ranbir: Fixed rules. No sleep needed. |
-| 6 | Create your account · **link in bio** | George: Create your account. Link in bio. |
+| 1 | 02:00 in Lagos. **You're asleep.** | Two a.m. in Lagos. You're asleep. |
+| 2 | 06:30 in Mumbai. **Markets are moving.** | Six thirty in Mumbai. Markets are already moving. |
+| 3 | 09:00 in London. **Gold wakes up.** | Nine a.m. in London. Gold wakes up. |
+| 4 | **FTM MACHINE** follows all of it. | FTM Machine follows all of it. |
+| 5 | Fixed rules. **No sleep needed.** | Fixed rules. No sleep needed. |
+| 6 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "02:00 in Lagos, 06:30 in Mumbai, 09:00 in London: the markets never close at the same time you do. FTM MACHINE follows them by fixed rules on your own account, around the clock. Every trade is on our website. Create your account: link in bio."
 
@@ -193,7 +193,7 @@
 - **Format:** Text-on-screen story
 - **Audience:** mothers
 - **Pillar:** time
-- **Cast (ElevenLabs, voices.json):** Ngozi (Nigerian), Charlotte (South African)
+- **Voice:** Jon only
 - **Sound:** cinema
 - **Visual:** ChatGPT photos
 
@@ -201,13 +201,13 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | Every January, **the same list.** | Ngozi: Every January, the same list. |
-| 2 | School fees. Uniforms. **Books.** | Charlotte: School fees, uniforms, books. |
-| 3 | She works two jobs. **No time for charts.** | Ngozi: She works two jobs. No time for charts. |
-| 4 | So she let **FTM MACHINE** do the watching. | Charlotte: So she let FTM Machine do the watching. |
-| 5 | Her account. Her name. **Pause any time.** | Ngozi: Her own account, in her name. She can pause any time. |
-| 6 | Plan for January **in December.** | Charlotte: Plan for January in December. |
-| 7 | Create your account · **link in bio** | Ngozi: Create your account. Link in bio. |
+| 1 | Every January, **the same list.** | Every January, the same list. |
+| 2 | School fees. Uniforms. **Books.** | School fees, uniforms, books. |
+| 3 | She works two jobs. **No time for charts.** | She works two jobs. No time for charts. |
+| 4 | So she let **FTM MACHINE** do the watching. | So she let FTM Machine do the watching. |
+| 5 | Her account. Her name. **Pause any time.** | Her own account, in her name. She can pause any time. |
+| 6 | Plan for January **in December.** | Plan for January in December. |
+| 7 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "Every January, the same list: school fees, uniforms, books. She works two jobs and has no time for charts, so FTM MACHINE does the watching, on her own account, in her name, and she can pause it any time. Plan for January in December. Send this to a mum who does it all. Create your account: link in bio."
 
@@ -225,7 +225,7 @@
 - **Format:** Explain like I'm 12
 - **Audience:** students and beginners
 - **Pillar:** system
-- **Cast (ElevenLabs, voices.json):** Ran (Filipino), Jessa (American)
+- **Voice:** Jon only
 - **Sound:** bright
 - **Visual:** Our animation + 2 ChatGPT photos
 
@@ -233,12 +233,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | A stop loss is **a seatbelt.** | Ran: A stop loss is a seatbelt. |
-| 2 | You hope you never need it. **You wear it anyway.** | Jessa: You hope you never need it. You wear it anyway. |
-| 3 | Many people **take it off** mid-trade. | Ran: Many people take it off in the middle of a trade. |
-| 4 | **FTM MACHINE never does.** | Jessa: FTM Machine never does. |
-| 5 | Every trade has one. **Every single time.** | Ran: Every trade has one. Every single time. |
-| 6 | Create your account · **link in bio** | Jessa: Create your account. Link in bio. |
+| 1 | A stop loss is **a seatbelt.** | A stop loss is a seatbelt. |
+| 2 | You hope you never need it. **You wear it anyway.** | You hope you never need it. You wear it anyway. |
+| 3 | Many people **take it off** mid-trade. | Many people take it off in the middle of a trade. |
+| 4 | **FTM MACHINE never does.** | FTM Machine never does. |
+| 5 | Every trade has one. **Every single time.** | Every trade has one. Every single time. |
+| 6 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "A stop loss is a seatbelt: you hope you never need it, you wear it anyway. Many people remove it in the middle of a trade. FTM MACHINE never does; every trade follows the same fixed rules. Follow for more money basics. Create your account: link in bio."
 
@@ -253,7 +253,7 @@
 - **Format:** POV
 - **Audience:** workers on night shifts
 - **Pillar:** time
-- **Cast (ElevenLabs, voices.json):** Sarah (American), Andy Lin (Chinese)
+- **Voice:** Jon only
 - **Sound:** cinema
 - **Visual:** ChatGPT photos
 
@@ -261,12 +261,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | POV: **12-hour night shift.** | Sarah: POV: twelve-hour night shift. |
-| 2 | 03:00. Your phone is **in the locker.** | Andy: Three a.m. Your phone is in the locker. |
-| 3 | Bitcoin moves. **You never see it.** | Sarah: Bitcoin moves. You never see it. |
-| 4 | **FTM MACHINE** did. By fixed rules. | Andy: FTM Machine did, by fixed rules. |
-| 5 | You finish your shift. **It's on our website.** | Sarah: You finish your shift. Every trade is on our website. |
-| 6 | Create your account · **link in bio** | Andy: Create your account. Link in bio. |
+| 1 | POV: **12-hour night shift.** | POV: twelve-hour night shift. |
+| 2 | 03:00. Your phone is **in the locker.** | Three a.m. Your phone is in the locker. |
+| 3 | Bitcoin moves. **You never see it.** | Bitcoin moves. You never see it. |
+| 4 | **FTM MACHINE** did. By fixed rules. | FTM Machine did, by fixed rules. |
+| 5 | You finish your shift. **It's on our website.** | You finish your shift. Every trade is on our website. |
+| 6 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "POV: 12-hour night shift. At 03:00 your phone is in the locker and the market moves without you. FTM MACHINE follows it by fixed rules on your own account, and every trade is on our website. Tag someone on nights this week. Create your account: link in bio."
 
@@ -284,7 +284,7 @@
 - **Format:** Unpopular opinion
 - **Audience:** people who trade on emotion
 - **Pillar:** emotion
-- **Cast (ElevenLabs, voices.json):** Ayinde (British Nigerian), Lee (Malaysian Chinese)
+- **Voice:** Jon only
 - **Sound:** drive
 - **Visual:** ChatGPT photos + split screen
 
@@ -292,12 +292,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | Unpopular opinion: **your feelings are a bad broker.** | Ayinde: Unpopular opinion: your feelings are a bad broker. |
-| 2 | Fear sells **too early.** | Lee: Fear sells too early. |
-| 3 | Greed holds **too long.** | Ayinde: Greed holds too long. |
-| 4 | Revenge trades **at 2 a.m.** | Lee: And revenge trades at two a.m. |
-| 5 | **FTM MACHINE** has no feelings. Just fixed rules. | Ayinde: FTM Machine has no feelings. Just fixed rules. |
-| 6 | Agree? **Tell us below.** | Lee: Agree? Tell us below. Create your account, link in bio. |
+| 1 | Unpopular opinion: **your feelings are a bad broker.** | Unpopular opinion: your feelings are a bad broker. |
+| 2 | Fear sells **too early.** | Fear sells too early. |
+| 3 | Greed holds **too long.** | Greed holds too long. |
+| 4 | Revenge trades **at 2 a.m.** | And revenge trades at two a.m. |
+| 5 | **FTM MACHINE** has no feelings. Just fixed rules. | FTM Machine has no feelings. Just fixed rules. |
+| 6 | Agree? **Tell us below.** | Agree? Tell us below. Create your account, link in bio. |
 
 **Caption:** "Unpopular opinion: your feelings are a bad broker. Fear sells too early, greed holds too long, and revenge trades at 2 a.m. FTM MACHINE has no feelings, just fixed rules, on your own account. Create your account: link in bio."
 
@@ -312,7 +312,7 @@
 - **Format:** Website feature
 - **Audience:** sceptics
 - **Pillar:** system
-- **Cast (ElevenLabs, voices.json):** Monika (Indian), Jon (American)
+- **Voice:** Jon only
 - **Sound:** news
 - **Visual:** Screen recording of the trust engine + 1 ChatGPT photo
 
@@ -320,12 +320,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | We don't ask you **to trust us.** | Monika: We don't ask you to trust us. |
-| 2 | We show **every backtest trade since 2020.** | Jon: We show every backtest trade since twenty twenty. |
-| 3 | Backtest 2020–2026: **7 of 7 years profitable.** | Monika: Backtest twenty twenty to twenty twenty-six: seven of seven years profitable. |
-| 4 | And the **live account,** trade by trade. | Jon: And the live account, trade by trade. |
-| 5 | Open it. **Check it.** Then decide. | Monika: Open it, check it, then decide. |
-| 6 | Create your account · **link in bio** | Jon: Create your account. Link in bio. |
+| 1 | We don't ask you **to trust us.** | We don't ask you to trust us. |
+| 2 | We show **every backtest trade since 2020.** | We show every backtest trade since twenty twenty. |
+| 3 | Backtest 2020–2026: **7 of 7 years profitable.** | Backtest twenty twenty to twenty twenty-six: seven of seven years profitable. |
+| 4 | And the **live account,** trade by trade. | And the live account, trade by trade. |
+| 5 | Open it. **Check it.** Then decide. | Open it, check it, then decide. |
+| 6 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "We don't ask you to trust us. Our trust engine shows every backtest trade since 2020 (backtest 2020–2026: 7 of 7 years profitable) and the live account trade by trade. Open it, check it, then decide. Create your account: link in bio."
 
@@ -343,7 +343,7 @@
 - **Format:** Explain like I'm 12 (dialogue)
 - **Audience:** older people and their families
 - **Pillar:** system
-- **Cast (ElevenLabs, voices.json):** George (British), Ify (Nigerian)
+- **Voice:** Jon only
 - **Sound:** lofi
 - **Visual:** ChatGPT photos
 
@@ -351,13 +351,13 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | Grandpa: **"What is this robot trader?"** | George: So what is this robot trader of yours? |
-| 2 | "It follows **fixed rules.** Like your recipes." | Ify: It follows fixed rules, Grandpa. Like your recipes. |
-| 3 | "And **who holds the money?**" | George: And who holds the money? |
-| 4 | "**You do.** Your own broker account." | Ify: You do. It's your own broker account. |
-| 5 | "And if I want to **stop?**" | George: And if I want to stop? |
-| 6 | "**One tap.**" | Ify: One tap. |
-| 7 | Create your account · **link in bio** | Ify: Create your account. Link in bio. |
+| 1 | Grandpa: **"What is this robot trader?"** | So what is this robot trader of yours? |
+| 2 | "It follows **fixed rules.** Like your recipes." | It follows fixed rules, Grandpa. Like your recipes. |
+| 3 | "And **who holds the money?**" | And who holds the money? |
+| 4 | "**You do.** Your own broker account." | You do. It's your own broker account. |
+| 5 | "And if I want to **stop?**" | And if I want to stop? |
+| 6 | "**One tap.**" | One tap. |
+| 7 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "Grandpa asked what FTM MACHINE is. It follows fixed rules, like his recipes. The money stays in his own broker account, and he can stop with one tap. Every trade is on our website. Send this to someone who asks you about money. Create your account: link in bio."
 
@@ -372,7 +372,7 @@
 - **Format:** Mini-series (then vs now)
 - **Audience:** investors
 - **Pillar:** system
-- **Cast (ElevenLabs, voices.json):** Lee (Malaysian Chinese), Dayo (Nigerian)
+- **Voice:** Jon only
 - **Sound:** cinema
 - **Visual:** Our backtest line animation + 1 ChatGPT photo
 
@@ -380,12 +380,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | 2022. **A hard year for markets.** | Lee: Twenty twenty-two. A hard year for markets. |
-| 2 | Stocks fell. **Crypto fell harder.** | Dayo: Stocks fell. Crypto fell harder. |
-| 3 | Backtest, Growth profile: **+280.94%** in 2022. | Lee: Our backtest, Growth profile: plus two hundred eighty point nine four percent that year. |
-| 4 | Same rules. **Every year.** 7 of 7 profitable. | Dayo: Same rules every year. Seven of seven years profitable. |
-| 5 | Backtest 2020–2026 · **every trade public** | Lee: Backtest twenty twenty to twenty twenty-six. Every trade is public. |
-| 6 | Create your account · **link in bio** | Dayo: Create your account. Link in bio. |
+| 1 | 2022. **A hard year for markets.** | Twenty twenty-two. A hard year for markets. |
+| 2 | Stocks fell. **Crypto fell harder.** | Stocks fell. Crypto fell harder. |
+| 3 | Backtest, Growth profile: **+280.94%** in 2022. | Our backtest, Growth profile: plus two hundred eighty point nine four percent that year. |
+| 4 | Same rules. **Every year.** 7 of 7 profitable. | Same rules every year. Seven of seven years profitable. |
+| 5 | Backtest 2020–2026 · **every trade public** | Backtest twenty twenty to twenty twenty-six. Every trade is public. |
+| 6 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "2022 was a hard year for markets. In our backtest, the Growth profile made +280.94% that year, with the same fixed rules as every other year: 7 of 7 years profitable (backtest 2020–2026). Every trade is on our website. Create your account: link in bio."
 
@@ -403,7 +403,7 @@
 - **Format:** Quiz
 - **Audience:** curious beginners
 - **Pillar:** time
-- **Cast (ElevenLabs, voices.json):** Jessa (American), Tolu (Nigerian)
+- **Voice:** Jon only
 - **Sound:** bright
 - **Visual:** Our animation + 1 ChatGPT photo
 
@@ -411,12 +411,12 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | Quiz: how many hours a week is **forex** open? | Jessa: Quiz. How many hours a week is the forex market open? |
-| 2 | A: 40 · B: 80 · **C: about 120** | Tolu: A, forty. B, eighty. C, about one hundred and twenty. |
-| 3 | **C.** About 120 hours, Monday to Friday. | Jessa: C. About a hundred and twenty hours, Monday to Friday. |
-| 4 | And **Bitcoin? 168.** It never closes. | Tolu: And Bitcoin? A hundred and sixty-eight. It never closes. |
-| 5 | **FTM MACHINE** is there for all of them. | Jessa: FTM Machine is there for all of them. |
-| 6 | Create your account · **link in bio** | Tolu: Create your account. Link in bio. |
+| 1 | Quiz: how many hours a week is **forex** open? | Quiz. How many hours a week is the forex market open? |
+| 2 | A: 40 · B: 80 · **C: about 120** | A, forty. B, eighty. C, about one hundred and twenty. |
+| 3 | **C.** About 120 hours, Monday to Friday. | C. About a hundred and twenty hours, Monday to Friday. |
+| 4 | And **Bitcoin? 168.** It never closes. | And Bitcoin? A hundred and sixty-eight. It never closes. |
+| 5 | **FTM MACHINE** is there for all of them. | FTM Machine is there for all of them. |
+| 6 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** "Quiz: how many hours a week is the forex market open? About 120, Monday to Friday. Bitcoin never closes: 168. FTM MACHINE follows them by fixed rules on your own account. Did you get it right? Create your account: link in bio."
 
@@ -431,7 +431,7 @@
 - **Format:** Texting / chat
 - **Audience:** families
 - **Pillar:** emotion
-- **Cast (ElevenLabs, voices.json):** Ifeoma (Nigerian), Ngozi (Nigerian)
+- **Voice:** Jon only
 - **Sound:** lofi
 - **Visual:** Chat animation + ChatGPT photos
 
@@ -439,13 +439,13 @@
 
 | # | On screen | Voice |
 |---|---|---|
-| 1 | **Ada:** "Did you see gold today??" | Ifeoma: Did you see gold today? |
-| 2 | **Chi:** "I was in meetings all day 😩" | Ngozi: I was in meetings all day. |
-| 3 | **Ada:** "Me too. FTM MACHINE wasn't." | Ifeoma: Me too. FTM Machine wasn't. |
-| 4 | **Chi:** "Wait… it trades for you?" | Ngozi: Wait, it trades for you? |
-| 5 | **Ada:** "My account, fixed rules, I can pause." | Ifeoma: My own account. Fixed rules. I can pause it any time. |
-| 6 | **Chi:** "Send me the link." | Ngozi: Send me the link. |
-| 7 | Create your account · **link in bio** | Ifeoma: Create your account. Link in bio. |
+| 1 | **Ada:** "Did you see gold today??" | Did you see gold today? |
+| 2 | **Chi:** "I was in meetings all day 😩" | I was in meetings all day. |
+| 3 | **Ada:** "Me too. FTM MACHINE wasn't." | Me too. FTM Machine wasn't. |
+| 4 | **Chi:** "Wait… it trades for you?" | Wait, it trades for you? |
+| 5 | **Ada:** "My account, fixed rules, I can pause." | My own account. Fixed rules. I can pause it any time. |
+| 6 | **Chi:** "Send me the link." | Send me the link. |
+| 7 | Create your account · **link in bio** | Create your account. Link in bio. |
 
 **Caption:** ""Did you see gold today?" "I was in meetings all day." "Me too. FTM MACHINE wasn't." It trades on your own account by fixed rules, and you can pause it any time. Send this to your sister. Create your account: link in bio."
 
