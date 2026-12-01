@@ -12,6 +12,14 @@ const BG = (t, hue) => {
     <div style="position:absolute;inset:-80px;opacity:.08;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:80px 80px;transform:translateY(${sh}px)"></div>
     <svg style="position:absolute;left:0;top:0" width="1080" height="1920"><polyline points="${pts.join(' ')}" fill="none" stroke="#D4AF37" stroke-width="5" opacity=".35"/></svg>${dots}`;
 };
+const CONF = (tt) => {  // confetti burst from the centre, tt = seconds since the burst
+  const COL = ['#E3B62F', '#5fe39b', '#E5323E', '#ffffff', '#4f7dff', '#f6d77a']; let cf = '';
+  for (let i = 0; i < 90; i++) { const r = (k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+    const x0 = 540 + (r(1) - .5) * 300, vx = (r(2) - .5) * 1500, vy = -900 - r(3) * 900, g = 1500;
+    const x = x0 + vx * tt * (1 - Math.min(.6, tt * .25)), y = 980 + vy * tt + g * tt * tt * .5, rot = r(4) * 720 * tt + r(5) * 180, w = 14 + r(6) * 14, h = 8 + r(7) * 18;
+    if (y < 2100) cf += `<i style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background:${COL[i % 6]};border-radius:${i % 3 ? 3 : 50}px;transform:rotate(${rot.toFixed(0)}deg) scaleX(${Math.cos(tt * 9 + i).toFixed(2)});opacity:.95"></i>`; }
+  return `<div style="position:absolute;inset:0">${cf}</div>`;
+};
 const pop = (t, d) => back((t - (d || 0)) / .35);
 const big = (t, txt, col, top, size, d) => { const a = pop(t, d); return `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center;font-size:${size}px;font-weight:900;letter-spacing:-.05em;line-height:1;color:${col};text-shadow:0 0 90px ${col}66,0 18px 60px rgba(0,0,0,.5);opacity:${cl(a)};transform:scale(${.6 + .4 * a})">${txt}</div>`; };
 const line = (t, txt, top, size, col, d) => { const a = ease((t - (d || 0)) / .25); return `<div style="position:absolute;left:30px;right:30px;top:${top}px;text-align:center;font-size:${size}px;font-weight:900;letter-spacing:-.03em;line-height:1.08;white-space:nowrap;color:${col || '#fff'};opacity:${a};transform:translateY(${(1 - a) * 40}px);text-shadow:0 8px 30px rgba(0,0,0,.6)">${txt}</div>`; };
@@ -19,18 +27,12 @@ const kick = (t, txt, top) => { const a = ease(t / .25); return `<div style="pos
 const cnt = (t, to, dur, dp, d) => (to * ease((t - (d || 0)) / dur)).toFixed(dp);
 const SCN = {
   hook(t, d) {
-    const flash = Math.max(0, 1 - t / .35);
-    const COL = ['#E3B62F', '#5fe39b', '#E5323E', '#ffffff', '#4f7dff', '#f6d77a'];
-    let cf = ''; for (let i = 0; i < 90; i++) { const r = (k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
-      const x0 = 540 + (r(1) - .5) * 300, vx = (r(2) - .5) * 1500, vy = -900 - r(3) * 900, tt = Math.max(0, t - .05), g = 1500;
-      const x = x0 + vx * tt * (1 - Math.min(.6, tt * .25)), y = 980 + vy * tt + g * tt * tt * .5, rot = r(4) * 720 * tt + r(5) * 180, w = 14 + r(6) * 14, h = 8 + r(7) * 18;
-      if (y < 2100) cf += `<i style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background:${COL[i % 6]};border-radius:${i % 3 ? 3 : 50}px;transform:rotate(${rot.toFixed(0)}deg) scaleX(${Math.cos(tt * 9 + i).toFixed(2)});opacity:.95"></i>`; }
-    return BG(t) + `<div style="position:absolute;inset:0">${cf}</div>` + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + big(t, 'PROFIT.', '#5fe39b', 820, 230, .35)
-      + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', .7) + `<div style="position:absolute;inset:0;background:#fff;opacity:${flash * .5}"></div>`;
+    const tp = 3.4;  // "PROFIT" lands when the voice says it (3.2 s into the line), not at the start (owner 1 Dec)
+    return BG(t) + kick(t, 'NOVEMBER · RESULTS', 520) + line(t, 'November is done.', 680, 92, '#fff', .1) + (t > tp ? CONF(t - tp) + big(t, 'PROFIT.', '#5fe39b', 820, 230, tp) + line(t, 'FTM MACHINE closed it up.', 1110, 70, '#E3B62F', tp + .3) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0, 1 - (t - tp) / .3) * .45}"></div>` : '');
   },
   result(t, d) {
-    const p = cnt(t, 5.36, 1.1, 2, .15);
-    return BG(t, '#1a4d6b') + kick(t, 'ONE MONTH', 520) + big(t, '+' + p + '%', '#5fe39b', 700, 250, 0)
+    const p = cnt(t, 5.36, 1.7, 2, .3);  // lands with "five point three six"; confetti + applause at 2.0 s (owner 1 Dec)
+    return BG(t, '#1a4d6b') + (t > 2.0 ? CONF(t - 2.0) : '') + kick(t, 'ONE MONTH', 520) + big(t, '+' + p + '%', '#5fe39b', 700, 250, 0)
       + line(t, 'FTM master account', 1000, 62, '#dfe4ff', .5) + line(t, 'In one single month.', 1090, 76, '#E3B62F', .8);
   },
   best(t, d) {
