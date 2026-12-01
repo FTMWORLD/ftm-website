@@ -1109,6 +1109,49 @@
     ]
    ],
    "note": "Giving Tuesday = 1 Dec 2026 (Tuesday after US Thanksgiving, 26 Nov). Earlier FTM pictures used (no ChatGPT images in)."
+  },
+  {
+   "date": "2026-12-01-nov",
+   "slot": "09:30",
+   "stage": "Monthly results · November",
+   "format": "Month in numbers: own animation, counters, calendar, profit factor (owner 1 Dec: every month the 9:30 post on the 1st is last month's results)",
+   "audience": "everyone: sceptics who want proof first",
+   "sound": "drive",
+   "voice": "ElevenLabs v3 with emotion tags, loud ad style: Tolu (Nigerian, energetic), Ifeoma (Nigerian, ad voice), Jon (American)",
+   "title": "November: closed in profit",
+   "vote": {
+    "q": "Your December?",
+    "a": "Watch from the side",
+    "b": "Start with FTM"
+   },
+   "open": "Tolu: [excited] November is done... and FTM Machine closed it in PROFIT!",
+   "scenes": [
+    [
+     "result",
+     "Ifeoma: [excited] Plus five point three six percent. In ONE month!"
+    ],
+    [
+     "best",
+     "Jon: [excited] The best day? Plus ten point one six percent. In a single day!"
+    ],
+    [
+     "pf",
+     "Tolu: [confident] Profit factor: one point one eight. The wins were bigger than the losses!"
+    ],
+    [
+     "gold",
+     "Ifeoma: [excited] Gold, Bitcoin, Hang Seng, all in profit. No fear. No greed. Fixed rules, around the clock!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website. And the backtest? Seven out of seven years in profit!"
+    ],
+    [
+     "cta",
+     "Tolu: [excited] December starts NOW! Watch from the side, or start with FTM? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "Live: /api/v1/community?dayresult=2026-11-30&preview=1 (mtd +5.36%, cal best day 12 Nov +10.16%); profit factor 1.18 and avg win/avg loss 1.17 from November's closed trades (calendar month, Berlin); backtest 7 of 7 years (Portfolio 2020-2026)."
   }
  ],
  "2026-11-24-1800": {
