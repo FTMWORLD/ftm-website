@@ -17,6 +17,8 @@ PROOF: scripts/verify-sync-cap.js 22/0 (rolled back), verify-account-stats 66/0 
 
 ALSO: ops/update-ftm-ea.ps1 -SyncWaitSec (longer wait for a slow broker login before the proof judges); ops/terminal-relogin.ps1 skip list (ops\relogin-skip\<terminal>); scripts/verify-rebase.js R17 reads a fresh clock (test only). The master's own Sender is off its chart until the next master restart (it fails to start without an account; Sender 1.14 fixes that) - the standby relays, as since 8 Nov.
 
+ALSO 14:04: FTM MACHINE 5.0 on the PROP terminal too (owner "Yes, prop now"): login 14:01:54, EA waited and started 14:02:04 on all four charts, prop mode ON (challenge, start balance 100,000, daily 5 % / max 10 %), its two waiting gold orders re-placed once each, the two open prop positions untouched, EA_UPDATE_OK 14:03:55 (backup FTM_EA_BACKUP-20261201-135839). Undo: update-ftm-ea.ps1 -Terminal MT5_Prop with the 3.9 hash.
+
 UNDO: EA: update-ftm-ea.ps1 -Terminal MT5_Master with the 4.1 hash (backup FTM_EA_BACKUP-20261201-100545). Engine: copy _backups/sync-account-stats.js.before-synccap-20261201 back; live at the job's next run. Applies to all accounts, past and future: yes.
 
 ## 2026-12-01 — ENGINE PACKAGE FOR FTM MACHINE 5.0: A PARTIAL CLOSE NEVER CUTS A COPY BELOW THE BROKER MINIMUM; STRATEGY 34698 "GOLD TREND" REGISTERED (live 02:02 Berlin with the owner's "Yes, step 1" in chat and his UAC click for the API restart; the EA itself is NOT installed yet: master and prop follow with the owner's own yes per terminal)
