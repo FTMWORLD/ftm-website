@@ -434,5 +434,9 @@
   {
     "date": "2026-12-01",
     "text": "Trust engine: the All in one results now come from FTM MACHINE 5.0 on real tick data, January 2020 to November 2026, for five account sizes ($500 to $1M) and three profiles, sized exactly as the live copy engine. New block: every 12-month window, months in profit, best and worst day, and where the profit came from by market and by strategy."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Homepage and trust engine now say it under every result: all trades are taken in our customers' accounts automatically, while they live their life."
   }
 ]
