@@ -61,6 +61,11 @@ const SCN = {
     return BG(t, '#1a4d6b') + (t > 2.0 ? CONF(t - 2.0) : '') + kick(t, 'ONE MONTH', 520) + big(t, '+' + p + '%', '#5fe39b', 700, 250, 0)
       + line(t, 'FTM master account', 1000, 62, '#dfe4ff', .5) + line(t, 'In one single month.', 1090, 76, '#E3B62F', .8);
   },
+  auto(t, d) {
+    return BG(t, '#1d3590') + kick(t, 'FTM MACHINE', 470) + line(t, 'All trades taken', 600, 92, '#fff', .15)
+      + big(t, 'AUTOMATICALLY', '#E3B62F', 720, 118, .7) + line(t, "in our customers' accounts,", 900, 64, '#dfe4ff', 1.9)
+      + line(t, 'while they live their life.', 990, 70, '#5fe39b', 2.9);
+  },
   best(t, d) {
     let g = ''; CAL.forEach((v, i) => { const a = ease((t - i * .04) / .2), on = i === 11, col = v > 0 ? 'rgba(95,227,155,.85)' : v < 0 ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.12)';
       g += `<div style="width:118px;height:96px;border-radius:18px;background:${on ? '#E3B62F' : col};display:grid;place-items:center;font-weight:900;font-size:${on ? 30 : 28}px;color:${on ? '#0b1640' : '#fff'};opacity:${a};transform:scale(${on ? 1 + .12 * pop(t, 1.4) : .7 + .3 * a})${on ? ';box-shadow:0 0 60px #E3B62F' : ''}">${i + 1}</div>`; });

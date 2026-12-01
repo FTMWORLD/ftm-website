@@ -1,10 +1,13 @@
 [
- {
-  "id": "vid-2026-12-01-nov",
-  "at": "2026-12-01T08:30:00Z",
-  "text": "November closed in profit: +5.36% in one month on the FTM master account. 🟢\nBest day +10.16%. Profit factor 1.18. Every trade is on our website.\nEveryone who waited missed November. Don't miss December.\nYour December?",
-  "video": "/social/posts/v2/vid-2026-12-01-nov-nc.mp4?v=6",
-  "poster": "/social/posts/v2/vid-2026-12-01-nov-cover.jpg?v=6",
-  "poll": ["Keep watching", "Start with FTM today"]
- }
+  {
+    "id": "vid-2026-12-01-nov",
+    "at": "2026-12-01T08:30:00Z",
+    "text": "November closed in profit: +5.36% in one month on the FTM master account. 🟢\nBest day +10.16%. Profit factor 1.18. Every trade is on our website.\nEveryone who waited missed November. Don't miss December.\nYour December?",
+    "video": "/social/posts/v2/vid-2026-12-01-nov-nc.mp4?v=7",
+    "poster": "/social/posts/v2/vid-2026-12-01-nov-cover.jpg?v=7",
+    "poll": [
+      "Keep watching",
+      "Start with FTM today"
+    ]
+  }
 ]
