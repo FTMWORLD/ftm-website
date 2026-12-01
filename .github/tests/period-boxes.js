@@ -68,6 +68,25 @@ await p.selectOption('select[data-pd="hours"]','lmonth'); await p.waitForTimeout
 ok(hm===0&&hl>0,'['+label+'] Trade distribution by hour follows its period (this month: no hours, last month: '+hl+' hours)');
 if(process.env.SHOT_DIR) await p.locator('.cal-dist').screenshot({path:process.env.SHOT_DIR+'/hours-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
 await p.selectOption('select[data-pd="hours"]','all');
+// owner 1 Dec 2026 (evening): the Calendar's Daily win rate, Avg day win / loss and Net daily P&L cards have their own period too
+for(const k of ['cwr','cavg','cnet']) ok(await p.evaluate(k=>{const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]');return !!s&&s.options.length===8&&s.offsetParent!==null;},k),'['+label+'] Calendar card "'+k+'" has a visible period drop-down');
+const cr=()=>p.evaluate(()=>({wr:document.getElementById('calWR').textContent,net:document.getElementById('dailyNet').textContent,bars:document.querySelectorAll('#dailyChart rect[fill]').length,ratio:document.getElementById('calRatio').textContent}));
+for(const k of ['cwr','cavg','cnet']) await p.selectOption('select.pd-sel[data-pd="'+k+'"]','month'); await p.waitForTimeout(400); const cm=await cr();
+for(const k of ['cwr','cavg','cnet']) await p.selectOption('select.pd-sel[data-pd="'+k+'"]','lmonth'); await p.waitForTimeout(400); const cl=await cr();
+ok(cm.wr==='0.00%'&&cm.bars===0&&cl.wr!=='0.00%'&&cl.bars>0&&cl.ratio!=='-','['+label+'] Calendar cards follow their period (this month '+JSON.stringify(cm)+', last month '+JSON.stringify(cl)+')');
+for(const k of ['cwr','cavg','cnet']) await p.selectOption('select.pd-sel[data-pd="'+k+'"]','all');
+if(process.env.SHOT_DIR) await p.locator('.cal-side').screenshot({path:process.env.SHOT_DIR+'/calside-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
+await p.evaluate(()=>FTM.showView('metrics')); await p.waitForTimeout(700);
+const ms=()=>p.evaluate(()=>({win:document.getElementById('mWin').textContent,exp:document.getElementById('mExp').textContent,pf:document.getElementById('mPF').textContent,runs:document.getElementById('mRuns').textContent}));
+await p.evaluate(()=>{ const b=document.querySelector('#appView .metrics'); if(b) b.classList.add('mt-open'); }); await p.waitForTimeout(300);
+for(const id of ['mExp','mWin']){ await p.evaluate(id=>document.getElementById(id).closest('.app-card').scrollIntoView({block:'center'}),id); await p.waitForTimeout(400); }
+await p.evaluate(()=>document.getElementById('mExp').closest('.app-card').scrollIntoView({block:'start'})); await p.waitForTimeout(400);
+for(const k of ['mstat','mtrade']) ok(await p.evaluate(k=>{const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]'); s.closest('.app-card').scrollIntoView({block:'center'}); return !!s&&s.options.length===8;},k)&&await p.locator('select.pd-sel[data-pd="'+k+'"]').isVisible(),'['+label+'] Metrics card "'+k+'" has a visible period drop-down');
+const mAll=await ms();
+for(const k of ['mstat','mtrade']){ await p.locator('select.pd-sel[data-pd="'+k+'"]').scrollIntoViewIfNeeded(); await p.selectOption('select.pd-sel[data-pd="'+k+'"]','month'); } await p.waitForTimeout(500); const mM=await ms();
+for(const k of ['mstat','mtrade']){ await p.locator('select.pd-sel[data-pd="'+k+'"]').scrollIntoViewIfNeeded(); await p.selectOption('select.pd-sel[data-pd="'+k+'"]','lmonth'); } await p.waitForTimeout(500); const mL=await ms();
+ok(mM.win==='—'&&mM.exp==='—'&&mL.win===mAll.win&&mL.pf===mAll.pf&&/%$/.test(mL.win),'['+label+'] Statistics and Trade stats follow their period (all '+JSON.stringify(mAll)+', this month '+JSON.stringify(mM)+', last month '+JSON.stringify(mL)+')');
+for(const k of ['mstat','mtrade']){ await p.locator('select.pd-sel[data-pd="'+k+'"]').scrollIntoViewIfNeeded(); await p.selectOption('select.pd-sel[data-pd="'+k+'"]','all'); } await p.waitForTimeout(300);
 await p.evaluate(()=>FTM.showView('sessions')); await p.waitForTimeout(900);
 const sc=()=>p.evaluate(()=>[...document.querySelectorAll('#sessTable tbody tr')].reduce((a,r)=>a+(+((r.children[3]||{}).textContent||0)||0),0));
 if(process.env.SHOT_DIR){ const h=await p.evaluate(()=>{ const a=document.getElementById('sessClock').closest('.app-card').getBoundingClientRect(), b=document.getElementById('sessBars').closest('.app-card').getBoundingClientRect(); return [Math.round(a.height),Math.round(b.height),Math.round(a.top),Math.round(b.top)]; }); console.log('SESS-H',label,JSON.stringify(h)); await p.locator('#sessBars').evaluate(e=>e.closest('.app-card').scrollIntoView({block:'center'})); await p.screenshot({path:process.env.SHOT_DIR+'/sess-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); }

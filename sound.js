@@ -1,6 +1,6 @@
 (function(){
-  var S=document.currentScript, PAGE=(S&&S.getAttribute('data-page'))||'home', V='?v=2';
-  var VOL={home:.32,machine:.30,invest:.32,calm:.28}, ctx=null, master=null, buf={}, cur=null, on=false, want=true, started=false, timer=0;
+  var S=document.currentScript, PAGE=(S&&S.getAttribute('data-page'))||'home', V='?v=3';
+  var VOL={site:.5}, ctx=null, master=null, buf={}, cur=null, on=false, want=true, started=false, timer=0;
   try{ want=localStorage.getItem('ftm_snd')!=='off'; }catch(e){}
   function slow(){ var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; return !!(c && (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType||''))); }
   function t(x){ try{ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }catch(e){ return x; } }
@@ -31,11 +31,8 @@
     load(name).then(function(x){ if(cur!==me) return; var src=ctx.createBufferSource(), g=ctx.createGain(); src.buffer=x.ab; src.loop=true; src.loopStart=x.a; src.loopEnd=x.z;
       g.gain.value=0; src.connect(g); g.connect(master); src.start(0,x.a); g.gain.setTargetAtTime(VOL[name]||.3,ctx.currentTime,.7); me.src=src; me.g=g; }).catch(function(){});
   }
-  function zone(){
-    if(PAGE!=='home') return PAGE; var best=PAGE, area=0, H=innerHeight;
-    [].forEach.call(document.querySelectorAll('[data-snd]'),function(el){ var r=el.getBoundingClientRect(), v=Math.max(0,Math.min(H,r.bottom)-Math.max(0,r.top)); if(v>H*.45&&v>area){ area=v; best=el.getAttribute('data-snd'); } });
-    return best;
-  }
+  function zone(){ return 'site'; }
+
   var lastB='', lastH=null;
   function place(){ var bar=document.getElementById('mCtaBar'), mm=document.querySelector('.mobile-menu.open'), hide=inApp()||!!mm||document.body.classList.contains('ftm-app');
     if(hide!==lastH){ lastH=hide; b.classList.toggle('snd-hide',hide); } if(hide) return;

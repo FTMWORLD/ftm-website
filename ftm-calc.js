@@ -234,6 +234,15 @@
       yearPL:yearPL, yearPct:yearPct, open:openT, seg:seg, balAt:balAtT, gap:gap,
       /* owner 1 Dec 2026: every box can show any period. range(a,b) = the same trade statistics for the closed trades in [a,b) (ms, null = open end),
          from the same history; % and money through seg(a,b); drawdown = the deepest fall of the closed balance inside the period (deposits and withdrawals do not count). */
+      stats:function(a,b){ var lo=a==null?-Infinity:a, hi=b==null?Infinity:b, P=covered.filter(function(t){ var c=+new Date(t.closeTime); return c>=lo&&c<hi; }), n=P.length,
+          mu=n?P.reduce(function(s2,t){ return s2+t.pl; },0)/n:0, v=0; P.forEach(function(t){ v+=Math.pow(t.pl-mu,2); });
+        var o={sd:n>1?Math.sqrt(v/(n-1)):0, sharpe:null, sortino:null, annual:null};
+        if(curve.length>1){ var s0=new Date(Math.max(curve[1].t, lo)); s0.setHours(0,0,0,0); var end=Math.min(Date.now(), hi), nD=Math.floor((end-s0.getTime())/864e5);
+          if(nD>=30){ var dr=[], f0=atT(s0.getTime())[0]; for(var di=1; di<=nD; di++){ var de=new Date(s0); de.setDate(de.getDate()+di); var f1=atT(Math.min(de.getTime(),end))[0]; dr.push(f1/f0-1); f0=f1; }
+            var dm=dr.reduce(function(x,y){ return x+y; },0)/dr.length, dv=dr.reduce(function(x,y){ return x+(y-dm)*(y-dm); },0)/(dr.length-1); o.sharpe=dv>0?dm/Math.sqrt(dv)*Math.sqrt(365):null;
+            var d2=dr.reduce(function(x,y){ return x+(y<0?y*y:0); },0)/dr.length; o.sortino=d2>0?dm/Math.sqrt(d2)*Math.sqrt(365):null; }
+          if(nD>=90){ var gp2=seg(s0.getTime(), b).pct; o.annual=(Math.pow(1+gp2/100,365/nD)-1)*100; } }
+        return o; },
       range:function(a,b){ var lo=a==null?-Infinity:a, hi=b==null?Infinity:b, ct=function(t){ return +new Date(t.closeTime); };
         var P=covered.filter(function(t){ var c=ct(t); return c>=lo&&c<hi; }).sort(function(x,y){ return ct(x)-ct(y); }), gp=0, gl=0, w=0, l=0, du=0, mk={}, bw=null, ww=null, rw=0, rl=0, mw=0, ml=0, L=0, Lw=0, S=0, Sw=0;
         P.forEach(function(t){ var v=t.pl; if(v>0){ gp+=v; w++; } else if(v<0){ gl-=v; l++; } du+=(t.closeTime-t.openTime)||0; var k=t.symbol||'\u2014', x=mk[k]||(mk[k]={n:0,w:0,pl:0}); x.n++; x.pl+=v; if(v>0.004) x.w++;

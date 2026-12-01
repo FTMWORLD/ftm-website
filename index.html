@@ -3709,7 +3709,7 @@ body.op-lock{overflow:hidden}
 </section>
 
 
-<section class="pricing mx" id="pricing" data-snd="machine">
+<section class="pricing mx" id="pricing">
   <div class="mx-media" aria-hidden="true" style="--mxp:100% 50%"><video class="mx-vid" muted playsinline preload="none" data-src="/machine-wide.mp4" data-poster="/machine-wide.jpg"></video><div class="mx-alerts" data-no-i18n></div></div>
   <div class="container mx-txt">
     <p class="eyebrow" style="color:var(--gold);margin-bottom:12px">FTM Auto Trading subscription</p>
@@ -3822,7 +3822,7 @@ body.op-lock{overflow:hidden}
   </div>
 </section>
 
-<section class="invest" id="invest" data-snd="invest">
+<section class="invest" id="invest">
   <div class="container">
     <p class="inv-eyebrow inv-eyebrow-m">FTM Investment</p>
     <div class="inv-banner">
@@ -4427,7 +4427,7 @@ body.op-lock{overflow:hidden}
         </dl>
       </div>
       <div class="app-card">
-        <h4 class="mg-title">Statistics</h4>
+        <div class="pd-row mg-pd"><h4 class="mg-title">Statistics</h4><select class="pd-sel" data-pd="mstat" aria-label="Period"></select></div>
         <dl class="mg">
           <div><dt>Expectancy</dt><dd id="mExp">&mdash;</dd></div>
           <div><dt>Standard deviation</dt><dd id="mSD">&mdash;</dd></div>
@@ -4439,7 +4439,7 @@ body.op-lock{overflow:hidden}
         </dl>
       </div>
       <div class="app-card">
-        <h4 class="mg-title">Trade stats</h4>
+        <div class="pd-row mg-pd"><h4 class="mg-title">Trade stats</h4><select class="pd-sel" data-pd="mtrade" aria-label="Period"></select></div>
         <dl class="mg">
           <div><dt>Win rate</dt><dd id="mWin">&mdash;</dd></div>
           <div><dt>Avg trade duration</dt><dd id="mDur">&mdash;</dd></div>
@@ -4476,20 +4476,20 @@ body.op-lock{overflow:hidden}
             <div class="cal-side">
               <div class="cal-two">
                 <div class="app-card">
-                  <span class="app-label">Daily win rate</span>
+                  <div class="pd-row"><span class="app-label">Daily win rate</span><select class="pd-sel" data-pd="cwr" aria-label="Period"></select></div>
                   <b class="app-big" id="calWR">&mdash;</b>
                   <svg class="gauge" id="calGauge" viewBox="0 0 200 124" aria-hidden="true"></svg>
                   <div class="gauge-leg" id="calGaugeLeg"></div>
                 </div>
                 <div class="app-card">
-                  <span class="app-label">Avg day win / avg day loss</span>
+                  <div class="pd-row"><span class="app-label">Avg day win / avg day loss</span><select class="pd-sel" data-pd="cavg" aria-label="Period"></select></div>
                   <b class="app-big" id="calRatio">&mdash;</b>
                   <div class="ratio-bar"><i id="ratioWin"></i><i id="ratioLoss"></i></div>
                   <div class="ratio-legend"><span id="ratioWinV">&mdash;</span><span id="ratioLossV">&mdash;</span></div>
                 </div>
               </div>
               <div class="app-card">
-                <span class="app-label">Net daily P&amp;L</span>
+                <div class="pd-row"><span class="app-label">Net daily P&amp;L</span><select class="pd-sel" data-pd="cnet" aria-label="Period"></select></div>
                 <b class="app-big" id="dailyNet">&mdash;</b>
                 <svg class="daily-chart" id="dailyChart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
                 <div class="app-legend"><span id="dailyFrom">&mdash;</span><span id="dailyTo">&mdash;</span></div>
@@ -6864,8 +6864,26 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       set('mAvg', cur(m.avgWin)+' / '+cur(m.avgLoss));
       var mins=Math.round(m.avgDurMs/60000);
       set('mDur', Math.floor(mins/60)+'h '+(mins%60)+'m');
+      F.renderStatCards();
 
       drawCurve(m); drawSpark(m); drawOpen(m); drawClosed();
+    };
+    F.renderStatCards=function(){
+      var M0=F.metrics?F.metrics():null, c1=document.getElementById('mExp'), c2=document.getElementById('mWin'); if(!M0||!M0.range||!F.pdRange||!c1||!c2) return;
+      F.pdFill(c1.closest('.app-card')); F.pdFill(c2.closest('.app-card'));
+      var sg=function(v){ return (v>=0?'+':'')+cur(v); };
+      var rs=F.pdRange(F.pdGet('mstat'));
+      if(rs){ var R=M0.range(rs[0],rs[1]), X=M0.stats?M0.stats(rs[0],rs[1]):{};
+        set('mExp', R.count?sg(R.expectancy):'\u2014', R.count?tone(R.expectancy):null); set('mSD', R.count>1?cur(X.sd||0):'\u2014');
+        set('mSharpe', X.sharpe==null?'\u2014':X.sharpe.toFixed(2), X.sharpe==null?null:tone(X.sharpe)); set('mSortino', X.sortino==null?'\u2014':X.sortino.toFixed(2), X.sortino==null?null:tone(X.sortino));
+        set('mAnnual', X.annual==null?'\u2014':(X.annual>0?'+':'')+X.annual.toFixed(2)+'%', X.annual==null?null:tone(X.annual));
+        set('mPF', R.profitFactor==null?'\u2014':R.profitFactor.toFixed(2), R.profitFactor==null?null:(R.profitFactor>=1?'up':'down')); set('mAvg', R.count?cur(R.avgWin)+' / '+cur(R.avgLoss):'\u2014'); }
+      var rt=F.pdRange(F.pdGet('mtrade'));
+      if(rt){ var T=M0.range(rt[0],rt[1]), mn=Math.round((T.avgDurMs||0)/6e4);
+        set('mWin', T.winRate==null?'\u2014':T.winRate.toFixed(2)+'%'); set('mDur', T.count?Math.floor(mn/60)+'h '+(mn%60)+'m':'\u2014');
+        set('mBestT', T.best==null?'\u2014':sg(T.best), T.best==null?null:tone(T.best)); set('mWorstT', T.worst==null?'\u2014':sg(T.worst), T.worst==null?null:tone(T.worst));
+        set('mRuns', (T.winRun||0)+' / '+(T.lossRun||0)); set('mLS', (T.longs||0)+' / '+(T.shorts||0));
+        set('mLSw', (T.longs?(T.longWon/T.longs*100).toFixed(2)+'%':'\u2014')+' / '+(T.shorts?(T.shortWon/T.shorts*100).toFixed(2)+'%':'\u2014')); }
     };
 
     window.FTM.remote = (function(){
@@ -7508,9 +7526,13 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
     }
 
     function renderDayStats(D){
-      var winDays=0, lossDays=0, winSum=0, lossSum=0, net=0;
-      D.order.forEach(function(k){ var e=D.map[k]; if(e.pl===null)return; net+=e.pl;
-        if(e.pl>0){winDays++;winSum+=e.pl;} else if(e.pl<0){lossDays++;lossSum+=Math.abs(e.pl);} });
+      if(F.pdFill) F.pdFill(el('calWR').closest('.cal-side'));
+      var KS=function(box){ var r=(F.pdRange&&F.pdGet)?F.pdRange(F.pdGet(box)):null; if(!r) return D.order;
+        return D.order.filter(function(k){ var q=k.split('-').map(Number), t=new Date(q[0],q[1]-1,q[2]).getTime(); return t>=r[0]&&(r[1]==null||t<r[1]); }); };
+      var ST=function(keys){ var o={w:0,l:0,ws:0,ls:0,net:0}; keys.forEach(function(k){ var e=D.map[k]; if(!e||e.pl===null)return; o.net+=e.pl;
+        if(e.pl>0){o.w++;o.ws+=e.pl;} else if(e.pl<0){o.l++;o.ls+=Math.abs(e.pl);} }); return o; };
+      var sW=ST(KS('cwr')), sA=ST(KS('cavg')), nKeys=KS('cnet'), sN=ST(nKeys);
+      var winDays=sW.w, lossDays=sW.l, net=sN.net;
       var total=winDays+lossDays, wr=total?winDays/total*100:0;
       el('calWR').textContent=wr.toFixed(2)+'%';
 
@@ -7546,7 +7568,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       var leg=el('calGaugeLeg');
       if(leg) leg.innerHTML='<span><i class="gw"></i>'+winDays+' winning</span><span><i class="gl"></i>'+lossDays+' losing</span>';
 
-      var avgW=winDays?winSum/winDays:0, avgL=lossDays?lossSum/lossDays:0;
+      var avgW=sA.w?sA.ws/sA.w:0, avgL=sA.l?sA.ls/sA.l:0;
       el('calRatio').textContent=avgL?(avgW/avgL).toFixed(2):'-';
       var tot=avgW+avgL||1;
       el('ratioWin').style.width=(avgW/tot*100)+'%'; el('ratioWin').setAttribute('data-tip',money(avgW,2)+' avg win day'); el('ratioLoss').setAttribute('data-tip',(avgL>0?'-':'')+money(avgL,2)+' avg loss day');
@@ -7557,7 +7579,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       el('dailyNet').textContent=signed(net,2);
       el('dailyNet').className='app-big '+(net>=0?'val-up':'val-down');
 
-      var svg=el('dailyChart'), W=600,H=150, list=D.order.slice(-120);
+      var svg=el('dailyChart'), W=600,H=150, list=nKeys.slice(-120);
       var max=1; list.forEach(function(k){ if(D.map[k].pl!==null) max=Math.max(max,Math.abs(D.map[k].pl)); });
       var bw=W/Math.max(list.length,1), mid=H/2;
 
@@ -7567,7 +7589,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       if(list.length){
         var yr=list[0].slice(0,4)!==list[list.length-1].slice(0,4), fmt=function(k){ var q=k.split('-').map(Number); return new Date(q[0],q[1]-1,q[2]).toLocaleDateString((window.FTM_LOCALE||'en-GB'),yr?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}); };
         el('dailyFrom').textContent=fmt(list[0]); el('dailyTo').textContent=fmt(list[list.length-1]);
-      }
+      } else { el('dailyFrom').textContent='—'; el('dailyTo').textContent=''; }
       svg._d={list:list,D:D,bw:bw};
       if(!svg._hb){ svg._hb=1; var card=svg.closest('.app-card'); card.classList.add('dly-card');
         var tip=document.createElement('div'); tip.className='dly-tip'; tip.hidden=true; card.appendChild(tip);
@@ -11219,7 +11241,7 @@ tick();setInterval(tick,5000);})();
     P.forEach(function(t){ var i=Math.min(bars-1,Math.floor((+new Date(t.closeTime)-first)/span*bars)); if(i>=0) bk[i]++; });
     var mx=Math.max.apply(null,bk)||1, bw=W/bars, sF=function(t){ return new Date(t).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short',year:'numeric'}); };
     svg.innerHTML=bk.map(function(c,i){ var h=Math.max(2,(c/mx)*(H-4)), a0=first+span*i/bars, a1=first+span*(i+1)/bars; return '<rect data-tip="'+sF(a0)+' – '+sF(a1)+': '+c+' '+tr(c===1?'trade':'trades')+'" x="'+(i*bw+1).toFixed(2)+'" y="0" width="'+(bw-2).toFixed(2)+'" height="'+H+'" fill="transparent"/><rect pointer-events="none" x="'+(i*bw+1).toFixed(2)+'" y="'+(H-h).toFixed(2)+'" width="'+(bw-2).toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1" fill="#1F3A93" opacity=".55"/>'; }).join(''); }
-  F.pdChanged=function(){ [draw,F.renderPerfX,F.riskCard,F.renderCalendar,F.renderSessionPerf].forEach(function(fn){ try{ if(fn) fn(); }catch(e){} }); };
+  F.pdChanged=function(b){ if(b==='mstat'||b==='mtrade'){ if(F.render) F.render(); return; } [draw,F.renderPerfX,F.riskCard,F.renderCalendar,F.renderSessionPerf].forEach(function(fn){ try{ if(fn) fn(); }catch(e){} }); };
   function draw(){
     F.pdFill(document.querySelector('.rg-grid')); F.pdFill(document.querySelector('.kp-grid')); F.pdFill(document.getElementById('whyCard'));
     var M0=F.metrics?F.metrics():null, RG=function(box){ var se=document.querySelector('select.pd-sel[data-pd="'+box+'"]'), k=F.pdGet(box,se&&se.getAttribute('data-def')), r=F.pdRange(k); return (r&&M0&&M0.range)?{R:M0.range(r[0],r[1]),a:r[0],b:r[1]}:null; };
@@ -12455,6 +12477,6 @@ tick();setInterval(tick,5000);})();
   [].forEach.call(document.querySelectorAll('.inv-vid'),function(v){ v.addEventListener('playing',function(){ v.classList.add('on'); }); io.observe(v); });
 })();
 </script>
-<script src="/sound.js?v=3" defer data-page="home"></script>
+<script src="/sound.js?v=4" defer data-page="home"></script>
 </body>
 </html>

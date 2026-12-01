@@ -482,5 +482,13 @@
   {
     "date": "2026-12-01",
     "text": "Website on slow or data-saver connections: the music and the homepage videos no longer load by themselves, to save your mobile data; the speaker button still plays the music."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Website music: one calm, quiet song now plays across the whole site (instead of a different track per section)."
+  },
+  {
+    "date": "2026-12-01",
+    "text": "Client area: the Calendar's Daily win rate, Avg day win / loss and Net daily P&L, and the Statistics and Trade stats cards, now have a period choice (today to last year, or all time)."
   }
 ]
