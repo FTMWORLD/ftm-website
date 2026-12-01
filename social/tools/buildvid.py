@@ -147,4 +147,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audiocheck  # owner 22 Nov: listen before posting - dropouts, clicks, long pauses, noise jumps
 bad = audiocheck.check(out)
 print('SOUND CHECK:', '; '.join(bad) if bad else 'clean')
+import covercheck  # owner 1 Dec: the Lagos ad opened on a dark, blurry fade-in frame; frame 1 and the cover must be sharp and designed
+cb = covercheck.check(out, cov if os.path.exists(cov) else None)
+print('COVER CHECK:', '; '.join(cb) if cb else 'ok', '' if os.path.exists(cov) else '(no cover yet: make one with render.js cover, then run social/tools/covercheck.py)')
 print('ok', out)
