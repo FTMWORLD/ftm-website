@@ -56,6 +56,18 @@ await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.wait
 ok(await p.evaluate(()=>document.querySelector('select.pd-sel[data-pd="win"]').value==='year'),'['+label+'] the chosen period is remembered on this device');
 const fit=await p.evaluate(()=>[...document.querySelectorAll('.rg-grid .pd-row')].every(r=>{const a=r.getBoundingClientRect(),s=r.querySelector('select').getBoundingClientRect();return s.right<=a.right+1&&s.left>=a.left-1&&r.scrollWidth<=r.clientWidth+1;}));
 ok(fit,'['+label+'] the drop-down fits inside its box'+(fit?'':' '+JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.rg-grid .pd-row')].map(r=>{const a=r.getBoundingClientRect(),s=r.querySelector('select').getBoundingClientRect();return [Math.round(a.left),Math.round(a.right),Math.round(s.left),Math.round(s.right),r.scrollWidth,r.clientWidth];})))));
+const rk0=await p.evaluate(()=>document.getElementById('rkScore').textContent);
+await p.selectOption('select[data-pd="risk"]','month'); await p.waitForTimeout(400); const rkm=await p.evaluate(()=>document.getElementById('rkScore').textContent);
+await p.selectOption('select[data-pd="risk"]','lmonth'); await p.waitForTimeout(400); const rkl=await p.evaluate(()=>document.getElementById('rkScore').textContent);
+ok(rkm==='0.00%'&&rkl===maxdd.toFixed(2)+'%','['+label+'] Risk level: this month 0.00%, last month the fixture drawdown '+JSON.stringify([rk0,rkm,rkl]));
+if(process.env.SHOT_DIR) await p.locator('#rkCard').screenshot({path:process.env.SHOT_DIR+'/rk-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
+await p.selectOption('select[data-pd="risk"]','all');
+await p.evaluate(()=>FTM.showView('calendar')); await p.waitForTimeout(900);
+await p.selectOption('select[data-pd="hours"]','month'); await p.waitForTimeout(400); const hm=await p.evaluate(()=>[...document.querySelectorAll('#distHours span.on')].length);
+await p.selectOption('select[data-pd="hours"]','lmonth'); await p.waitForTimeout(400); const hl=await p.evaluate(()=>[...document.querySelectorAll('#distHours span.on')].length);
+ok(hm===0&&hl>0,'['+label+'] Trade distribution by hour follows its period (this month: no hours, last month: '+hl+' hours)');
+if(process.env.SHOT_DIR) await p.locator('.cal-dist').screenshot({path:process.env.SHOT_DIR+'/hours-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
+await p.selectOption('select[data-pd="hours"]','all');
 await p.evaluate(()=>FTM.showView('perf')); await p.waitForTimeout(1200);
 const pboxes=['psym','pwh','pwk','pdist','phold','pworst','pbest','pts'];
 ok(await p.evaluate(b=>b.every(k=>{const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]');return s&&s.options.length===8;}),pboxes),'['+label+'] the Performance boxes (By market, weeks, trade results, time in trade, best and worst periods, trade statistics) have the drop-down');
