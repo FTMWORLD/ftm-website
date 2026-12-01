@@ -3237,7 +3237,7 @@ body.op-lock{overflow:hidden}
 .hx-vl{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.45);pointer-events:none}.hx-vl[hidden],.hx-hd[hidden]{display:none}
 .hx-hd{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
 
-.pd-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.pd-row .app-label{margin:0;white-space:nowrap}.pd-sel{flex:0 1 auto;max-width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid #dfe3ef;background:#f6f7fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7393' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center;border-radius:999px;padding:4px 24px 4px 10px;font:600 11.5px/1.3 inherit;color:#152a7a;cursor:pointer;text-overflow:ellipsis}.pd-sel:focus-visible{outline:2px solid #D4AF37;outline-offset:1px}.pd-sel.pd-on{background-color:#fbf3d9;border-color:#D4AF37}.rg-mid{pointer-events:none}.rg-donut circle[data-tip],#calGauge path[data-tip],#mSpark rect[data-tip]{cursor:help}
+.pd-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.pd-row .app-label{margin:0;max-width:100%;overflow-wrap:anywhere}.pd-sel{flex:0 1 auto;max-width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid #dfe3ef;background:#f6f7fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7393' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 8px center;border-radius:999px;padding:4px 24px 4px 10px;font:600 11.5px/1.3 inherit;color:#152a7a;cursor:pointer;text-overflow:ellipsis}.pd-sel:focus-visible{outline:2px solid #D4AF37;outline-offset:1px}.pd-sel.pd-on{background-color:#fbf3d9;border-color:#D4AF37}.rg-mid{pointer-events:none}.rg-donut circle[data-tip],#calGauge path[data-tip],#mSpark rect[data-tip]{cursor:help}
 
 .pt-name{color:#E3B62F}
 
@@ -4504,7 +4504,7 @@ body.op-lock{overflow:hidden}
             <div class="app-scroll"><div id="perfYears"></div></div>
           </div>
           <div class="app-card">
-            <h3>By market</h3>
+            <div class="pd-row"><h3>By market</h3><select class="pd-sel" data-pd="psym" aria-label="Period"></select></div>
             <p class="hint">Which instruments FTM MACHINE made and lost money on.</p>
             <div class="app-scroll"><table class="app-trades" id="perfSymbols"></table></div>
           </div>
@@ -4519,12 +4519,12 @@ body.op-lock{overflow:hidden}
             <div class="app-scroll"><div id="pxHeat"></div></div>
           </div>
           <div class="px-two">
-            <div class="app-card"><h3>Winning weeks vs losing weeks</h3><p class="hint">How many weeks ended in each range of return.</p><div id="pxWhist"></div></div>
-            <div class="app-card"><h3>Weekly figures</h3><dl class="mg" id="pxWeeks"></dl></div>
+            <div class="app-card"><div class="pd-row"><h3>Winning weeks vs losing weeks</h3><select class="pd-sel" data-pd="pwh" aria-label="Period"></select></div><p class="hint">How many weeks ended in each range of return.</p><div id="pxWhist"></div></div>
+            <div class="app-card"><div class="pd-row"><h3>Weekly figures</h3><select class="pd-sel" data-pd="pwk" aria-label="Period"></select></div><dl class="mg" id="pxWeeks"></dl></div>
           </div>
           <div class="px-two">
-            <div class="app-card"><h3>Result of each trade, % of the balance</h3><p class="hint">How many trades ended in each range.</p><div id="pxDist"></div></div>
-            <div class="app-card"><h3>How long trades stay open</h3><p class="hint">Number of trades by time from open to close.</p><div id="pxHold"></div></div>
+            <div class="app-card"><div class="pd-row"><h3>Result of each trade, % of the balance</h3><select class="pd-sel" data-pd="pdist" aria-label="Period"></select></div><p class="hint">How many trades ended in each range.</p><div id="pxDist"></div></div>
+            <div class="app-card"><div class="pd-row"><h3>How long trades stay open</h3><select class="pd-sel" data-pd="phold" aria-label="Period"></select></div><p class="hint">Number of trades by time from open to close.</p><div id="pxHold"></div></div>
           </div>
           <div class="app-card">
             <h3>Largest drawdowns</h3>
@@ -4532,11 +4532,11 @@ body.op-lock{overflow:hidden}
             <div class="app-scroll"><table class="app-trades" id="pxDD"></table></div>
           </div>
           <div class="px-two">
-            <div class="app-card"><h3>Worst periods</h3><dl class="mg" id="pxWorst"></dl></div>
-            <div class="app-card"><h3>Best periods</h3><dl class="mg" id="pxBest"></dl></div>
+            <div class="app-card"><div class="pd-row"><h3>Worst periods</h3><select class="pd-sel" data-pd="pworst" aria-label="Period"></select></div><dl class="mg" id="pxWorst"></dl></div>
+            <div class="app-card"><div class="pd-row"><h3>Best periods</h3><select class="pd-sel" data-pd="pbest" aria-label="Period"></select></div><dl class="mg" id="pxBest"></dl></div>
           </div>
           <div class="app-card ts-card">
-            <h3>Trade statistics</h3>
+            <div class="pd-row"><h3>Trade statistics</h3><select class="pd-sel" data-pd="pts" aria-label="Period"></select></div>
             <p class="hint">Every closed trade of this account, counted the way MT5 counts them.</p>
             <div class="ts-grid"><div><h4>Trades</h4><dl class="mg" id="pxTrades"></dl></div><div><h4>Activity</h4><dl class="mg" id="pxAct"></dl></div><div><h4>How often</h4><dl class="mg" id="pxFreq"></dl></div><div><h4>Streaks and timing</h4><dl class="mg" id="pxHabit"></dl></div></div>
           </div>
@@ -7709,6 +7709,13 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
         ['d','w','m','y'].forEach(function(k){ if(!G[k][K[k]]){ G[k][K[k]]={n:0}; ord[k].push(K[k]); } G[k][K[k]].n++; }); });
       function ret(k){ return ord[k].map(function(key){ var b=bounds(k,key), a=b[0].getTime(), z=b[1].getTime(), sg=m.seg(a,z); return {k:key,r:sg.pct,pl:sg.pl,s:m.balAt(a),e:m.balAt(z),n:G[k][key].n}; }); }
       var Y=ret('y'), M=ret('m'), W=ret('w'), D=ret('d');
+      if(F.pdFill) F.pdFill(el('pxDist').closest('.app-view')||document);
+      var PR=function(box){ return (F.pdRange&&F.pdGet)?F.pdRange(F.pdGet(box)):null; };
+      function sub(box){ var r=PR(box); if(!r) return {cov:cov,tr:tr,W:W,D:D,M:M,G:G,ord:ord,r:null}; var lo=r[0], hi=r[1]==null?Infinity:r[1], c=cov.filter(function(t){ return t.closeTime>=lo&&t.closeTime<hi; });
+        var t2=[], G2={d:{},w:{},m:{},y:{}}, o2={d:[],w:[],m:[],y:[]}; c.forEach(function(t){ var K=keys(t.closeTime), bf=m.balAt(t.openTime||t.closeTime); t2.push({p:bf>0?t.pl/bf*100:0, h:(t.closeTime-t.openTime)/36e5});
+          ['d','w','m','y'].forEach(function(k){ if(!G2[k][K[k]]){ G2[k][K[k]]={n:0}; o2[k].push(K[k]); } G2[k][K[k]].n++; }); });
+        var rt=function(k){ return o2[k].map(function(key){ var b=bounds(k,key), a=Math.max(b[0].getTime(),lo), z=Math.min(b[1].getTime(),hi), sg=m.seg(a,z); return {k:key,r:sg.pct,pl:sg.pl,s:m.balAt(a),e:m.balAt(z),n:G2[k][key].n}; }); };
+        return {cov:c,tr:t2,W:rt('w'),D:rt('d'),M:rt('m'),G:G2,ord:o2,r:r}; }
 
       var CVy=m.curve||[];
       var inY=function(y,f){ var a=new Date(+y.k,0,1).getTime(), z=new Date(+y.k+1,0,1).getTime(), t=0; CVy.forEach(function(p){ if(p.t>=a&&p.t<z&&f(p)) t+=p.flow; }); return t; };
@@ -7731,15 +7738,16 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
           return row+'<div class="ytot '+(yy&&yy.r<0?'pl-down':'pl-up')+'" style="background:none;color:'+(yy?(yy.r<0?'var(--red-dark)':'#1f8a5b'):'')+'">'+(yy?pc(yy.r):'')+'</div>'; }).join('')+'</div>'+(has?'':empty);
 
       var wb=[[-1e9,-5,'< −5%'],[-5,-2,'−5 – −2%'],[-2,0,'−2 – 0%'],[0,2,'0 – 2%'],[2,5,'2 – 5%'],[5,1e9,'> 5%']];
-      el('pxWhist').innerHTML=bars(wb.map(function(b){return {l:b[2],lo:b[0],n:W.filter(function(x){return x.r>=b[0]&&x.r<b[1];}).length};}),function(x){return x.lo<0?'down':'up';});
-      var wUp=W.filter(function(x){return x.r>0;}).length, best=function(L){return L.reduce(function(a,x){return x.r>a.r?x:a;},L[0]||{r:0});}, worst=function(L){return L.reduce(function(a,x){return x.r<a.r?x:a;},L[0]||{r:0});};
+      var SWH=sub('pwh'); el('pxWhist').innerHTML=bars(wb.map(function(b){return {l:b[2],lo:b[0],n:SWH.W.filter(function(x){return x.r>=b[0]&&x.r<b[1];}).length};}),function(x){return x.lo<0?'down':'up';});
+      var W0=W; W=sub('pwk').W; var wUp=W.filter(function(x){return x.r>0;}).length, best=function(L){return L.reduce(function(a,x){return x.r>a.r?x:a;},L[0]||{r:0});}, worst=function(L){return L.reduce(function(a,x){return x.r<a.r?x:a;},L[0]||{r:0});};
       var avgW=W.length?W.reduce(function(a,x){return a+x.r;},0)/W.length:0;
       facts('pxWeeks',[['Weeks traded',W.length],['Winning weeks',wUp+' ('+(W.length?(wUp/W.length*100).toFixed(2):'0.00')+'%)'],['Losing weeks',W.length-wUp],['Average week',pc(avgW)],['Best week',pc(best(W).r)+' · '+dS(best(W).k)],['Worst week',pc(worst(W).r)+' · '+dS(worst(W).k)]]);
 
+      W=W0;
       var db=[[-1e9,-2,'< −2%'],[-2,-1,'−2 – −1%'],[-1,0,'−1 – 0%'],[0,1,'0 – 1%'],[1,2,'1 – 2%'],[2,1e9,'> 2%']];
-      el('pxDist').innerHTML=bars(db.map(function(b){return {l:b[2],lo:b[0],n:tr.filter(function(x){return x.p>=b[0]&&x.p<b[1];}).length};}),function(x){return x.lo<0?'down':'up';});
+      el('pxDist').innerHTML=bars(db.map(function(b){return {l:b[2],lo:b[0],n:sub('pdist').tr.filter(function(x){return x.p>=b[0]&&x.p<b[1];}).length};}),function(x){return x.lo<0?'down':'up';});
       var hb=[[0,1,'< 1 h'],[1,4,'1 – 4 h'],[4,24,'4 – 24 h'],[24,72,'1 to 3 days'],[72,1e9,'More than 3 days']];
-      el('pxHold').innerHTML=bars(hb.map(function(b){return {l:b[2],n:tr.filter(function(x){return x.h>=b[0]&&x.h<b[1];}).length};}));
+      var SHO=sub('phold'); el('pxHold').innerHTML=bars(hb.map(function(b){return {l:b[2],n:SHO.tr.filter(function(x){return x.h>=b[0]&&x.h<b[1];}).length};}));
 
       var eps=[], pk=0, pkT=0, cur=null, CV=m.curve||[];
       CV.forEach(function(p,i){ if(i===0){ pk=p.v; pkT=p.t; return; } if(p.flow && (!p.adj || p.cr)){ pk+=p.flow; if(p.v>pk){ pk=p.v; pkT=p.t; } return; } var b=p.v;
@@ -7752,10 +7760,11 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       el('pxDD').innerHTML='<thead><tr><th>From the high on</th><th>Lowest point</th><th>Depth</th><th>Back to the high</th></tr></thead><tbody>'+
         (has&&eps.length?eps.slice(0,5).map(function(e){return '<tr><td>'+dS(e.pk)+'</td><td>'+dS(e.lo)+'</td><td class="pl-down">−'+e.dd.toFixed(2)+'%</td><td>'+(e.rec?dS(e.rec):'Not yet')+'</td></tr>';}).join('')
          :'<tr><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>')+'</tbody>';
-      var bt=tr.reduce(function(a,x){return x.p>a?x.p:a;},tr.length?tr[0].p:0), wt=tr.reduce(function(a,x){return x.p<a?x.p:a;},tr.length?tr[0].p:0);
-      facts('pxWorst',[['Worst trade',pc(wt)],['Worst day',pc(worst(D).r)+' · '+dS(worst(D).k)],['Worst week',pc(worst(W).r)+' · '+dS(worst(W).k)],['Worst month',pc(worst(M).r)+' · '+mS(worst(M).k||'2000-01')]]);
-      facts('pxBest',[['Best trade',pc(bt)],['Best day',pc(best(D).r)+' · '+dS(best(D).k)],['Best week',pc(best(W).r)+' · '+dS(best(W).k)],['Best month',pc(best(M).r)+' · '+mS(best(M).k||'2000-01')]]);
-      (function(){ var ES=F.es?F.es():null, TX=m.tradeX||{}, loc=window.FTM_LOCALE||'en-GB', n2=function(v,d){ return (+v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+      (function(){ var X=sub('pworst'), T=X.tr, wt=T.reduce(function(a,x){return x.p<a?x.p:a;},T.length?T[0].p:0), e=!X.cov.length;
+        facts('pxWorst',e?[['Worst trade','—'],['Worst day','—'],['Worst week','—'],['Worst month','—']]:[['Worst trade',pc(wt)],['Worst day',pc(worst(X.D).r)+' · '+dS(worst(X.D).k)],['Worst week',pc(worst(X.W).r)+' · '+dS(worst(X.W).k)],['Worst month',pc(worst(X.M).r)+' · '+mS(worst(X.M).k||'2000-01')]]);
+        var Y2=sub('pbest'), T2=Y2.tr, bt=T2.reduce(function(a,x){return x.p>a?x.p:a;},T2.length?T2[0].p:0), e2=!Y2.cov.length;
+        facts('pxBest',e2?[['Best trade','—'],['Best day','—'],['Best week','—'],['Best month','—']]:[['Best trade',pc(bt)],['Best day',pc(best(Y2.D).r)+' · '+dS(best(Y2.D).k)],['Best week',pc(best(Y2.W).r)+' · '+dS(best(Y2.W).k)],['Best month',pc(best(Y2.M).r)+' · '+mS(best(Y2.M).k||'2000-01')]]); })();
+      (function(){ var XS=sub('pts'), cov=XS.cov, ord=XS.ord, G=XS.G, ES=XS.r?null:(F.es?F.es():null), TX=XS.r&&m.range?m.range(XS.r[0],XS.r[1]):(m.tradeX||{}), loc=window.FTM_LOCALE||'en-GB', n2=function(v,d){ return (+v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); };
         var wins=cov.filter(function(t){ return t.pl>0.004; }).length, losses=cov.filter(function(t){ return t.pl<-0.004; }).length;
         var total=ES&&ES.tradesClosed!=null?ES.tradesClosed:cov.length; if(ES&&ES.wins!=null) wins=ES.wins; if(ES&&ES.losses!=null) losses=ES.losses;
         var even=Math.max(0,total-wins-losses), wl=wins+losses, wp=ES&&ES.winRatePct!=null?ES.winRatePct:(wl?wins/wl*100:0), lp=wl?100-wp:0;
@@ -7779,6 +7788,9 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
         facts('pxFreq',[['Trading days',n2(ord.d.length,0)],['Trades per trading day',ord.d.length?n2(cov.length/ord.d.length,2):'—'],['Trades per week',n2(cov.length/span('w'),2)],['Trades per month',n2(cov.length/span('m'),2)],['Most trades in one day',dayMax?n2(G.d[dayMax].n,0)+' · '+dS(new Date(dayMax+'T00:00:00').getTime()):'—'],['Busiest weekday',cov.length?wdName+' · '+n2(wd[wdi],0):'—'],['Markets traded',n2(Object.keys(sym).length,0)]]);
         facts('pxHabit',[['Most wins in a row',n2(TX.winRun||0,0)],['Most losses in a row',n2(TX.lossRun||0,0)],['Average time in a trade',hold.length?dur(hold.reduce(function(a,x){ return a+x; },0)/hold.length):'—'],['Longest trade',hold.length?dur(Math.max.apply(null,hold)):'—'],['Shortest trade',hold.length?dur(Math.min.apply(null,hold)):'—'],['Most traded market',top?top+' · '+n2(sym[top]/cov.length*100,2)+'%':'—']]);
       })();
+      (function(){ var X=sub('psym'), bs={}; (X.r?X.cov:F.data.closed).forEach(function(t){ var b=bs[t.symbol]=bs[t.symbol]||{pl:0,n:0,w:0,lots:0}; b.n++; b.lots+=(t.lots||0); if(t.pl!=null){ b.pl+=t.pl; if(t.pl>0)b.w++; } });
+        var L=Object.keys(bs).sort(function(a,b){return bs[b].pl-bs[a].pl;}); el('perfSymbols').innerHTML='<thead><tr><th>Market</th><th>Trades</th><th>Win rate</th><th>Lots</th><th>Net P/L</th></tr></thead><tbody>'+(L.length?L.map(function(k){ var b=bs[k];
+          return '<tr><td><b>'+k+'</b></td><td>'+b.n+'</td><td>'+(b.w/b.n*100).toFixed(2)+'%</td><td>'+b.lots.toFixed(2)+'</td><td class="'+(b.pl>=0?'pl-up':'pl-down')+'">'+signed(b.pl,2)+'</td></tr>'; }).join(''):'<tr><td>&mdash;</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>')+'</tbody>'; })();
     }
     F.renderPerfX=renderPerfX;
 
@@ -11159,7 +11171,7 @@ tick();setInterval(tick,5000);})();
     P.forEach(function(t){ var i=Math.min(bars-1,Math.floor((+new Date(t.closeTime)-first)/span*bars)); if(i>=0) bk[i]++; });
     var mx=Math.max.apply(null,bk)||1, bw=W/bars, sF=function(t){ return new Date(t).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short',year:'numeric'}); };
     svg.innerHTML=bk.map(function(c,i){ var h=Math.max(2,(c/mx)*(H-4)), a0=first+span*i/bars, a1=first+span*(i+1)/bars; return '<rect data-tip="'+sF(a0)+' – '+sF(a1)+': '+c+' '+tr(c===1?'trade':'trades')+'" x="'+(i*bw+1).toFixed(2)+'" y="0" width="'+(bw-2).toFixed(2)+'" height="'+H+'" fill="transparent"/><rect pointer-events="none" x="'+(i*bw+1).toFixed(2)+'" y="'+(H-h).toFixed(2)+'" width="'+(bw-2).toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1" fill="#1F3A93" opacity=".55"/>'; }).join(''); }
-  F.pdChanged=function(){ try{ draw(); }catch(e){} };
+  F.pdChanged=function(){ try{ draw(); }catch(e){} try{ if(F.renderPerfX) F.renderPerfX(); }catch(e){} };
   function draw(){
     F.pdFill(document.querySelector('.rg-grid'));
     var M0=F.metrics?F.metrics():null, RG=function(box){ var k=F.pdGet(box), r=F.pdRange(k); return (r&&M0&&M0.range)?{R:M0.range(r[0],r[1]),a:r[0],b:r[1]}:null; };

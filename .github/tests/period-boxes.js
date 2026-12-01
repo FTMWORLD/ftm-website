@@ -44,8 +44,18 @@ await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:
 await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(3000);
 ok(await p.evaluate(()=>document.querySelector('select.pd-sel[data-pd="win"]').value==='year'),'['+label+'] the chosen period is remembered on this device');
 const fit=await p.evaluate(()=>[...document.querySelectorAll('.rg-grid .pd-row')].every(r=>{const a=r.getBoundingClientRect(),s=r.querySelector('select').getBoundingClientRect();return s.right<=a.right+1&&s.left>=a.left-1&&r.scrollWidth<=r.clientWidth+1;}));
-ok(fit,'['+label+'] the drop-down fits inside its box');
-if(process.env.SHOT_DIR) await p.locator('.rg-grid').screenshot({path:process.env.SHOT_DIR+'/pd-'+label.replace(/ /g,'_')+'.png'});
+ok(fit,'['+label+'] the drop-down fits inside its box'+(fit?'':' '+JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.rg-grid .pd-row')].map(r=>{const a=r.getBoundingClientRect(),s=r.querySelector('select').getBoundingClientRect();return [Math.round(a.left),Math.round(a.right),Math.round(s.left),Math.round(s.right),r.scrollWidth,r.clientWidth];})))));
+await p.evaluate(()=>FTM.showView('perf')); await p.waitForTimeout(1200);
+const pboxes=['psym','pwh','pwk','pdist','phold','pworst','pbest','pts'];
+ok(await p.evaluate(b=>b.every(k=>{const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]');return s&&s.options.length===8;}),pboxes),'['+label+'] the Performance boxes (By market, weeks, trade results, time in trade, best and worst periods, trade statistics) have the drop-down');
+const readP=()=>p.evaluate(()=>({sym:document.querySelectorAll('#perfSymbols tbody tr').length,sym0:(document.querySelector('#perfSymbols tbody td:nth-child(2)')||{}).textContent,dist:[...document.querySelectorAll('#pxDist b')].reduce((a,b)=>a+(+b.textContent||0),0),hold:[...document.querySelectorAll('#pxHold b')].reduce((a,b)=>a+(+b.textContent||0),0),tot:((document.querySelector('#pxTrades dd')||{}).textContent||'').trim(),best:((document.querySelector('#pxBest dd')||{}).textContent||'').trim()}));
+const pa=await readP(); const pickP=async v=>{ for(const k of pboxes) await p.selectOption('select.pd-sel[data-pd="'+k+'"]',v); await p.waitForTimeout(400); return readP(); };
+const pm=await pickP('month'); ok(pm.dist===0&&pm.hold===0&&pm.tot==='0'&&pm.best==='—'&&pm.sym0==='0','['+label+'] This month (no trades): trade results, time in trade, trade statistics, best periods and By market show nothing '+JSON.stringify(pm));
+const pl=await pickP('lmonth'); ok(pl.dist===tr.length&&pl.hold===tr.length&&pl.tot===String(tr.length)&&pl.best===pa.best&&pl.sym===pa.sym,'['+label+'] Last month (the fixture month) = all time '+JSON.stringify(pl));
+const pfit=await p.evaluate(()=>[...document.querySelectorAll('.app-view[data-view="perf"] .pd-row')].every(r=>r.scrollWidth<=r.clientWidth+1&&r.getBoundingClientRect().right<=document.documentElement.clientWidth+1));
+ok(pfit,'['+label+'] the Performance drop-downs fit');
+if(process.env.SHOT_DIR){ await p.evaluate(()=>document.querySelector('.ts-card').scrollIntoView({block:'start'})); await p.waitForTimeout(300); await p.screenshot({path:process.env.SHOT_DIR+'/pdts-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); }
+if(process.env.SHOT_DIR) await p.locator('.rg-grid').screenshot({path:process.env.SHOT_DIR+'/pd-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
 ok(!errs.length,'['+label+'] no script errors '+errs.join(' | '));
 await p.close();}
 await b.close(); console.log(fails?fails+' BROKEN':'ALL OK'); process.exit(fails?1:0); })().catch(e=>{console.error(e);process.exit(1);});
