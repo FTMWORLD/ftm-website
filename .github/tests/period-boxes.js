@@ -68,6 +68,12 @@ await p.selectOption('select[data-pd="hours"]','lmonth'); await p.waitForTimeout
 ok(hm===0&&hl>0,'['+label+'] Trade distribution by hour follows its period (this month: no hours, last month: '+hl+' hours)');
 if(process.env.SHOT_DIR) await p.locator('.cal-dist').screenshot({path:process.env.SHOT_DIR+'/hours-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
 await p.selectOption('select[data-pd="hours"]','all');
+await p.evaluate(()=>FTM.showView('sessions')); await p.waitForTimeout(900);
+const sc=()=>p.evaluate(()=>[...document.querySelectorAll('#sessTable tbody tr')].reduce((a,r)=>a+(+((r.children[3]||{}).textContent||0)||0),0));
+if(process.env.SHOT_DIR){ const h=await p.evaluate(()=>{ const a=document.getElementById('sessClock').closest('.app-card').getBoundingClientRect(), b=document.getElementById('sessBars').closest('.app-card').getBoundingClientRect(); return [Math.round(a.height),Math.round(b.height),Math.round(a.top),Math.round(b.top)]; }); console.log('SESS-H',label,JSON.stringify(h)); await p.locator('#sessBars').evaluate(e=>e.closest('.app-card').scrollIntoView({block:'center'})); await p.screenshot({path:process.env.SHOT_DIR+'/sess-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); }
+const s0=await sc(); await p.selectOption('select.pd-sel[data-pd="sess"] >> nth=0','month'); await p.waitForTimeout(400); const sm=await sc(); const syn=await p.evaluate(()=>[...document.querySelectorAll('select[data-pd="sess"]')].map(x=>x.value).join(','));
+await p.selectOption('select.pd-sel[data-pd="sess"] >> nth=0','all'); await p.waitForTimeout(300);
+ok(s0===tr.length&&sm===0&&syn==='month,month','['+label+'] Sessions: both boxes follow one period (all time '+s0+' trades, this month '+sm+', drop-downs '+syn+')');
 await p.evaluate(()=>FTM.showView('perf')); await p.waitForTimeout(1200);
 const pboxes=['psym','pwh','pwk','pdist','phold','pworst','pbest','pts'];
 ok(await p.evaluate(b=>b.every(k=>{const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]');return s&&s.options.length===8;}),pboxes),'['+label+'] the Performance boxes (By market, weeks, trade results, time in trade, best and worst periods, trade statistics) have the drop-down');

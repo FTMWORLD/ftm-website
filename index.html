@@ -4824,7 +4824,7 @@ body.op-lock{overflow:hidden}
               <p class="hint" id="sessNext">&mdash;</p>
             </div>
             <div class="app-card">
-              <span class="app-label">Session performance</span>
+              <div class="pd-row"><span class="app-label">Session performance</span><select class="pd-sel" data-pd="sess" aria-label="Period"></select></div>
               <b class="app-big" id="sessBest">&mdash;</b>
               <div class="tf" id="sessMode"><button class="is-on" data-mode="open">Entry</button><button data-mode="close">Exit</button></div>
               <div class="sess-bars" id="sessBars"></div>
@@ -4833,7 +4833,7 @@ body.op-lock{overflow:hidden}
             </div>
           </div>
           <div class="app-card">
-            <h3>By session</h3>
+            <div class="pd-row"><h3>By session</h3><select class="pd-sel" data-pd="sess" aria-label="Period"></select></div>
             <p class="hint">Trades grouped by the session that was open when they were placed.</p>
             <div class="app-scroll"><table class="app-trades" id="sessTable"></table></div>
           </div>
@@ -8142,10 +8142,12 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       el('sessNext').textContent=next?('Next: '+next.name+' opens in '+wait+'h '+(60-now.getUTCMinutes())+'m'):'All sessions open';
     }
 
+    F.renderSessionPerf=function(){ try{ renderSessionPerf(); }catch(e){} };
     function renderSessionPerf(){
       var stats={};
       SESSIONS.forEach(function(s){ stats[s.name]={pl:0,n:0,w:0}; });
-      F.data.closed.forEach(function(t){
+      if(F.pdFill) F.pdFill(el('sessBars').closest('.app-view')||document); var sR=(F.pdRange&&F.pdGet)?F.pdRange(F.pdGet('sess')):null;
+      F.data.closed.filter(function(t){ return !sR||(t.closeTime>=sR[0]&&(sR[1]==null||t.closeTime<sR[1])); }).forEach(function(t){
         var h=new Date(sessMode==='open'?t.openTime:t.closeTime).getUTCHours();
         var own=null, age=99; SESSIONS.forEach(function(s){ if(inSession(h,s)){ var a=(h-s.from+24)%24; if(a<age){ age=a; own=s; } } });
         if(own){ var x=stats[own.name]; x.n++; if(t.pl!=null){ x.pl+=t.pl; if(t.pl>0)x.w++; } }
@@ -11173,7 +11175,7 @@ tick();setInterval(tick,5000);})();
     P.forEach(function(t){ var i=Math.min(bars-1,Math.floor((+new Date(t.closeTime)-first)/span*bars)); if(i>=0) bk[i]++; });
     var mx=Math.max.apply(null,bk)||1, bw=W/bars, sF=function(t){ return new Date(t).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short',year:'numeric'}); };
     svg.innerHTML=bk.map(function(c,i){ var h=Math.max(2,(c/mx)*(H-4)), a0=first+span*i/bars, a1=first+span*(i+1)/bars; return '<rect data-tip="'+sF(a0)+' – '+sF(a1)+': '+c+' '+tr(c===1?'trade':'trades')+'" x="'+(i*bw+1).toFixed(2)+'" y="0" width="'+(bw-2).toFixed(2)+'" height="'+H+'" fill="transparent"/><rect pointer-events="none" x="'+(i*bw+1).toFixed(2)+'" y="'+(H-h).toFixed(2)+'" width="'+(bw-2).toFixed(2)+'" height="'+h.toFixed(2)+'" rx="1" fill="#1F3A93" opacity=".55"/>'; }).join(''); }
-  F.pdChanged=function(){ [draw,F.renderPerfX,F.riskCard,F.renderCalendar].forEach(function(fn){ try{ if(fn) fn(); }catch(e){} }); };
+  F.pdChanged=function(){ [draw,F.renderPerfX,F.riskCard,F.renderCalendar,F.renderSessionPerf].forEach(function(fn){ try{ if(fn) fn(); }catch(e){} }); };
   function draw(){
     F.pdFill(document.querySelector('.rg-grid')); F.pdFill(document.querySelector('.kp-grid'));
     var M0=F.metrics?F.metrics():null, RG=function(box){ var se=document.querySelector('select.pd-sel[data-pd="'+box+'"]'), k=F.pdGet(box,se&&se.getAttribute('data-def')), r=F.pdRange(k); return (r&&M0&&M0.range)?{R:M0.range(r[0],r[1]),a:r[0],b:r[1]}:null; };

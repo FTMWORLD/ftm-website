@@ -421,7 +421,7 @@
   },
   {
     "date": "2026-12-01",
-    "text": "In your dashboard and on the Performance page, every statistics box (profit, max drawdown, win rate, markets, trade count, win streaks, weekly figures, trade results, time in trade, best and worst periods, trade statistics, risk level, trades by hour) now has a period choice: all time, today, this week, last week, this month, last month, this year or last year."
+    "text": "In your dashboard, Performance, Calendar and Sessions pages, every statistics box (profit, max drawdown, win rate, markets, trade count, win streaks, weekly figures, trade results, time in trade, best and worst periods, trade statistics, risk level, trades by hour, sessions) now has a period choice: all time, today, this week, last week, this month, last month, this year or last year."
   },
   {
     "date": "2026-12-01",
