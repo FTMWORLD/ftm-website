@@ -158,6 +158,7 @@ this section wins.
 
 ## 00b. Trust engine data: FTM MACHINE 5.0 All in one (1 December 2026)
 - `performance.html` `const SA` = the capped 5.0 set from FTM MACHINE (allinone-profiles.json + month-detail as `months`), `const SE` = allinone-extra.json (rolling 12 months, months positive, best/worst day, yearly max drop, profit share by market and strategy, rendered by `proof()` in section `#proof-a`). Default size `MSZ.all='10000'`, `MKT.all.yrs=6.9`; every headline figure elsewhere is derived from it and pinned by `.github/tests/headline-figures.js`.
+- FTM MACHINE 1 Dec 11:00: 5.0 is NOT yet on the master account (it runs 4.1; the install waits for the owner's go). Until he sends the go-live date, never write that the live trades and the backtest are the same engine.
 - Why $100k and $1M look lower than $10k: every copied order is limited to the broker's maximum order size (the engine's real behaviour); FTM MACHINE sends new files when order-splitting lifts that.
 - The public per-trade files `data/trades/all/<size>/<profile>/<YYYY-MM>.json` are still from the previous run, so the All in one month popup reads `data/trades/all5/...` (hidden until FTM MACHINE sends the 5.0 trade files in the same format) and `render.js lossContext` falls back to the old files until `all5/10000/g2` exists.
 
