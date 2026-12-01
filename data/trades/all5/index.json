@@ -1,0 +1,17 @@
+{
+ "all5/1000000/conservative": 8572,
+ "all5/1000000/balanced": 8572,
+ "all5/1000000/g2": 8572,
+ "all5/100000/conservative": 8572,
+ "all5/100000/balanced": 8572,
+ "all5/100000/g2": 8572,
+ "all5/10000/conservative": 8568,
+ "all5/10000/balanced": 8572,
+ "all5/10000/g2": 8572,
+ "all5/1000/conservative": 8256,
+ "all5/1000/balanced": 8461,
+ "all5/1000/g2": 8523,
+ "all5/500/conservative": 7204,
+ "all5/500/balanced": 8348,
+ "all5/500/g2": 8441
+}
