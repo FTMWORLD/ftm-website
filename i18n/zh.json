@@ -2144,5 +2144,7 @@
 "{}× your subscription": "您订阅费的 {}×",
 "← Back to leaderboard": "← 返回排行榜",
 "Largest profits": "最大盈利",
-"The five best days or the five best trades, as a result on the balance at that moment.": "最好的五天或最好的五笔交易，按当时余额计算的结果。"
+"The five best days or the five best trades, as a result on the balance at that moment.": "最好的五天或最好的五笔交易，按当时余额计算的结果。",
+"Ranked after 3 trades this month": "本月完成 3 笔交易后排名",
+"Ranked after 3 trades in the month": "当月完成 3 笔交易后排名"
 }

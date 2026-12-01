@@ -506,5 +506,9 @@
   {
     "date": "2026-12-01",
     "text": "Website music is on by default: it starts by itself where the browser allows it, otherwise at the first tap; the speaker button turns it off."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Leaderboard: This month and Last month now list every account; those with fewer than 3 closed trades in the month say \"Ranked after 3 trades this month\" instead of being left out."
   }
 ]

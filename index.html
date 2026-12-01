@@ -2960,7 +2960,7 @@ h3.has-tip{cursor:help}
 @keyframes sessTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.sess-tick-in{animation:none}}
 .lb-flag{font-size:1.05em;margin-inline-start:6px;vertical-align:-1px}
-.lb-since{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}.lb-is-master{color:#a07c12!important}
+.lb-since{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}.lb-unr{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}.lb-is-master{color:#a07c12!important}
 .lb-master{display:inline-block;margin-inline-start:6px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#0b1440;background:linear-gradient(135deg,#E3B62F,#D4AF37);border-radius:5px;padding:2px 6px;vertical-align:middle}
 .cv-cmp{font:inherit;font-size:12.5px;font-weight:700;color:#0b1440;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;margin-inline-start:8px}.cv-cmp[hidden]{display:none}
 .cv-bench-l{font-size:11px;font-weight:800;fill:#152a7a;font-family:Inter,sans-serif}
@@ -10448,7 +10448,7 @@ tick();setInterval(tick,5000);})();
     }).join('')+'</div>';
     h+='<div class="app-scroll"><table class="app-trades lb-table"><thead><tr><th>#</th><th>'+esc(t('Nickname'))+'</th><th>'+esc(t('Return'))+'</th><th>'+esc(t('Trades'))+'</th><th>'+esc(t('Wins'))+'</th><th>'+esc(t('Risk profile'))+'</th><th>'+esc(t('Months on FTM'))+'</th></tr></thead><tbody>'+
       rows.map(function(e){ var r=parseFloat(e.return_pct);
-        return '<tr class="'+(e.is_you?'you':'')+'"><td>'+(e.rank==null?'':esc(e.rank)+'.')+'</td><td><b'+(e.is_master?' class="lb-is-master"':((!e.is_you&&!F().isFreeView())?' class="lb-cm" data-cm="'+esc(e.nickname)+'" role="button" tabindex="0" title="'+esc(t('Open profile in Community'))+'"':''))+'>'+esc(e.nickname)+'</b>'+fl(e)+mb(e)+since(e)+(e.is_you?'<span class="lb-you-tag">'+esc(t('YOU'))+'</span>':'')+'</td><td class="'+(r>=0?'pl-up':'pl-down')+'">'+esc(pct(e.return_pct))+'</td><td>'+esc(e.closed_copies)+'</td><td>'+esc(e.wins)+'</td><td>'+esc(e.risk_tier?t(TIER[e.risk_tier]||e.risk_tier):'—')+'</td><td>'+esc(e.months_on_ftm)+'</td></tr>';
+        return '<tr class="'+(e.is_you?'you':'')+'"><td>'+(e.rank==null?'':esc(e.rank)+'.')+'</td><td><b'+(e.is_master?' class="lb-is-master"':((!e.is_you&&!F().isFreeView())?' class="lb-cm" data-cm="'+esc(e.nickname)+'" role="button" tabindex="0" title="'+esc(t('Open profile in Community'))+'"':''))+'>'+esc(e.nickname)+'</b>'+fl(e)+mb(e)+since(e)+(e.is_you?'<span class="lb-you-tag">'+esc(t('YOU'))+'</span>':'')+(e.unranked?'<small class="lb-unr">'+esc(t(board==='MONTH'?'Ranked after 3 trades this month':'Ranked after 3 trades in the month'))+'</small>':'')+'</td><td class="'+(e.unranked?'':(r>=0?'pl-up':'pl-down'))+'">'+(e.unranked?'—':esc(pct(e.return_pct)))+'</td><td>'+(e.unranked?'—':esc(e.closed_copies))+'</td><td>'+(e.unranked?'—':esc(e.wins))+'</td><td>'+esc(e.risk_tier?t(TIER[e.risk_tier]||e.risk_tier):'—')+'</td><td>'+esc(e.months_on_ftm==null?'—':e.months_on_ftm)+'</td></tr>';
       }).join('')+'</tbody></table></div>';
     host.innerHTML=h;
   }
@@ -10457,8 +10457,12 @@ tick();setInterval(tick,5000);})();
     setSample(false); if(busy) return; busy=true; window.__lblT=Date.now();
     if(!last) host.innerHTML='<div class="lbl-empty">'+esc(t('Loading the leaderboard…'))+'</div>';
     var api=F().remote.api;
-    Promise.all([api('/leaderboard?board='+board), api('/leaderboard/profile').catch(function(){return null;})]).then(function(r){
-      busy=false; last=r[0]; profile=r[1]&&r[1].profile||profile; render(last);
+    Promise.all([api('/leaderboard?board='+board), api('/leaderboard/profile').catch(function(){return null;}), board!=='SINCE_CONNECT'?api('/leaderboard?board=SINCE_CONNECT').catch(function(){return null;}):null]).then(function(r){
+      busy=false; last=r[0]; profile=r[1]&&r[1].profile||profile;
+      if(r[2]&&last&&last.rows){ var key=function(e){ return String(e.nickname||'').toLowerCase(); }, have={}; last.rows.forEach(function(e){ have[key(e)]=1; });
+        var ex=(r[2].rows||[]).filter(function(e){ return e.nickname&&!have[key(e)]; }).map(function(e){ return {nickname:e.nickname, country:e.country, country_code:e.country_code, is_master:e.is_master, is_you:e.is_you, risk_tier:e.risk_tier, months_on_ftm:e.months_on_ftm, rank:null, unranked:true}; });
+        ex.sort(function(a,b){ return (b.is_master?1:0)-(a.is_master?1:0)||key(a).localeCompare(key(b)); }); last=Object.assign({},last,{rows:last.rows.concat(ex)}); }
+      render(last);
     }).catch(function(e){
       busy=false; last=null;
       host.innerHTML='<div class="lbl-empty">'+esc((e.status===404)?t('The leaderboard opens soon. Your results already count.'):why(e,'The leaderboard could not be loaded. Please try again.'))+'</div>';
