@@ -4,6 +4,21 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-01 — FTM MACHINE 5.0 ON THE MASTER (live 11:27 Berlin with the owner's "Yes, install now"); THE STATISTICS ROBOT NEVER FLOODS A BROKER LOGIN AGAIN (live 10:41 with the owner's "Yes, copy it live")
+
+WEBSITE: nothing changes on the website. Customers' copies were untouched all day; the master's view-only statement is refreshed at most hourly while it is being looked at (was every 15 minutes).
+
+WHY: the first master install this morning (07:05) rolled back by itself: after the restart the master terminal could not log in for hours. Cause: our statistics robot had logged in to the master account every 11-15 minutes all night (the website marks the master statement "viewed" around the clock), and the broker's European demo servers then stalled every NEW login from this server (a second demo login, the daily new-customer test at 10:30, hung the same way). The old EA (4.1) starts even without an account, so when the login finally came at 08:16 it placed its waiting orders next to the old ones (duplicates); a clean relaunch at 09:49 removed them all again.
+
+RULE 1 (EA, FTM MACHINE's 5.0 patch): the EA does nothing until the account is logged in, connected and has a balance; only then does the restart clean-up run (waiting orders removed and re-placed once). Proven live at 11:27:47-58: five "waiting for the account" charts, five "logged in and connected - starting now", 4 cancels, 4 placements, one order per pattern, positions untouched.
+RULE 2 (engine, scripts/sync-account-stats.js): a view-only row is re-read at most every 60 minutes while viewed; no view-only login within 30 minutes of the last attempt for ANY reason (at most 2 per hour), every other account at most every 10 minutes (the copy terminal holds the same login); a login that never completes backs off at least 30 minutes; a run that died mid-way counts as a failed attempt instead of relaunching at once; only the operator's --force overrides.
+
+PROOF: scripts/verify-sync-cap.js 22/0 (rolled back), verify-account-stats 66/0 against the new job, full regress.js 54/54 proof scripts green (the "daily new-customer test" line was red only while the broker refused logins; re-run after the master was back). Master install: update-ftm-ea.ps1 -ProofOnly "RESULT PROOF-ONLY OK" 11:30:33; copies 184/2022/4701 match the master's 5 positions; .env and the planner (0.9.5) unchanged.
+
+ALSO: ops/update-ftm-ea.ps1 -SyncWaitSec (longer wait for a slow broker login before the proof judges); ops/terminal-relogin.ps1 skip list (ops\relogin-skip\<terminal>); scripts/verify-rebase.js R17 reads a fresh clock (test only). The master's own Sender is off its chart until the next master restart (it fails to start without an account; Sender 1.14 fixes that) - the standby relays, as since 8 Nov.
+
+UNDO: EA: update-ftm-ea.ps1 -Terminal MT5_Master with the 4.1 hash (backup FTM_EA_BACKUP-20261201-100545). Engine: copy _backups/sync-account-stats.js.before-synccap-20261201 back; live at the job's next run. Applies to all accounts, past and future: yes.
+
 ## 2026-12-01 — ENGINE PACKAGE FOR FTM MACHINE 5.0: A PARTIAL CLOSE NEVER CUTS A COPY BELOW THE BROKER MINIMUM; STRATEGY 34698 "GOLD TREND" REGISTERED (live 02:02 Berlin with the owner's "Yes, step 1" in chat and his UAC click for the API restart; the EA itself is NOT installed yet: master and prop follow with the owner's own yes per terminal)
 
 - WEBSITE: no route or shape changes. A new strategy row is visible wherever strategies are listed: FTMM-34698 "FTM MACHINE 5.0 - gold trend" (XAUUSD, ACTIVE, every follower of the master subscribed; its first trade comes with the 5.0 install). A copy's execution list may now show a PARTIAL_CLOSE execution as SKIPPED with planning_reason SKIPPED_PARTIAL_KEEPS_COPY_WHOLE_... (see RULE); such a copy then closes with the master's final CLOSE.
