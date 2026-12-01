@@ -9,5 +9,16 @@
       "Keep watching",
       "Start with FTM today"
     ]
+  },
+  {
+    "id": "vid-2026-12-01-1300",
+    "at": "2026-12-01T12:00:00Z",
+    "text": "Today is Giving Tuesday. 🎁\nEvery evening, Mum gives her time to overtime. The kids want to play.\nWhat if the market worked the night shift instead? FTM MACHINE trades on her own account, and she can pause it any time.",
+    "video": "/social/posts/v2/vid-2026-12-01-1300-nc.mp4",
+    "poster": "/social/posts/v2/vid-2026-12-01-1300-cover.jpg",
+    "poll": [
+      "Time together",
+      "Something new"
+    ]
   }
 ]
