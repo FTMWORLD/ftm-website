@@ -1,6 +1,6 @@
 // Site sound (owner 1 Dec 2026, changed the same evening: ONE very calm, quiet song for the whole website): our own music
 // starts softly at the visitor's first tap (browsers allow no sound before it), the same song on every section and page, the speaker button
-// turns it off and the choice is remembered; nothing plays in the client area. The investment banner is a video.
+// turns it off and the choice is remembered; since 2 Dec it also plays in the client area (owner). The investment banner is a video.
 // Run: node .github/tests/site-sound.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
@@ -37,6 +37,10 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
       await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await p.waitForTimeout(1500);
       const ft=await p.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), t=document.querySelector('.risk .container'); const r=document.createRange(); r.selectNodeContents(t); const hit=[...r.getClientRects()].some(q=>!(a.right<=q.left||q.right<=a.left||a.bottom<=q.top||q.bottom<=a.top)); return {gap:innerHeight-a.bottom, hit}; });
       ok(ft.gap<=40 && !ft.hit, n+': at the end of the page it sits in the bottom corner, clear of the risk note text ('+JSON.stringify(ft)+')'); }
+    { await p.evaluate(()=>{ const a=document.getElementById('appView'); if(a) a.hidden=false; document.body.classList.add('ftm-app'); }); await p.waitForTimeout(1900);
+      const ap=await p.evaluate(()=>{ const b=document.querySelector('.snd-btn'), q=b.getBoundingClientRect(), top=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2); return {vis:getComputedStyle(b).display!=='none', ontop:!!(top&&top.closest('.snd-btn')), inside:q.right<=innerWidth&&q.bottom<=innerHeight, st:FTMSound.state()}; });
+      ok(ap.vis&&ap.ontop&&ap.inside&&ap.st.on&&ap.st.track==='site', n+': in the client area the song keeps playing and its button is on top, inside the screen '+JSON.stringify(ap));
+      await p.evaluate(()=>{ const a=document.getElementById('appView'); if(a) a.hidden=true; document.body.classList.remove('ftm-app'); }); await p.waitForTimeout(1900); }
     await p.click('.snd-btn'); await p.waitForTimeout(400);
     s=await p.evaluate(()=>({st:FTMSound.state(), ls:localStorage.getItem('ftm_snd'), label:document.querySelector('.snd-btn').getAttribute('aria-label')}));
     ok(!s.st.on && s.ls==='off' && s.label==='Turn sound on', n+': the button turns the sound off and remembers it ('+JSON.stringify(s)+')');
