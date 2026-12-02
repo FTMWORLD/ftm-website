@@ -3303,6 +3303,7 @@ body.op-lock{overflow:hidden}
 .um-actd{display:flex!important;align-items:center;gap:8px;color:#fff!important;background:#16a34a!important;margin:2px 0 6px;font-weight:800!important}.um-actd::before{content:'';width:16px;height:16px;flex:none;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
 .um-sup{display:flex!important;align-items:center;justify-content:space-between}.um-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:4px}.um-sup[aria-expanded="true"] .um-chev{transform:rotate(-135deg)}
 .um-sub{margin:0 0 4px 12px;padding-left:8px;border-left:2px solid #e3e6f0}.um-sub[hidden]{display:none}.um-sub .um-i{font-size:13.5px;padding:8px 10px}
+.shp-hero{text-align:center}.shp-hero svg{width:56px;height:56px}.shp-hero h3{margin:10px 0 4px;font-size:24px;color:#0B1440}.shp-hero p{margin:0;color:#5b6478}.shp-vision{margin:16px 0;padding:12px 14px;border-radius:12px;background:#0B1440;color:#E3B62F;font-weight:700;text-align:center;line-height:1.4}.shp-price{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px}.shp-price b{font-size:34px;color:#0B1440}.shp-price span{color:#5b6478}.shp-modal .btn{display:flex;justify-content:center;width:100%;margin:8px 0 0}.shp-safe,.shp-need{text-align:center;font-size:13px;color:#5b6478;margin:8px 0 0}
 </style>
 <script>
 (function(){
@@ -3875,7 +3876,7 @@ body.op-lock{overflow:hidden}
 
     <div class="inv-cta">
       <a class="btn btn-red js-invest" href="#invest">Invest now</a>
-      <button class="btn btn-outline js-login" type="button">Investor log in</button>
+      <button class="btn btn-outline js-shares" type="button">FTM shares</button>
     </div>
     <p class="inv-faq"><a class="js-faq" href="#faq">Questions? Read the FAQ <span aria-hidden="true">&rarr;</span></a></p>
 
@@ -4176,6 +4177,7 @@ body.op-lock{overflow:hidden}
       <button class="app-nav-item" data-view="charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M4 9h6M14 14h6"/></svg><span>Charts</span></button>
       <button class="app-nav-item nav-aff" data-view="aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 7h5M18.5 4.5v5"/><path d="M15 14.5h6M15 18h4"/></svg><span>Affiliate</span></button>
       <button class="app-nav-item nav-kyc" data-view="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="kyc-lb"><span>Know Your Customer (KYC)</span><em class="kyc-dot" id="kycDot">Verify your KYC</em></span><i class="kyc-ok" id="kycOk" hidden aria-label="Completed"></i></button>
+      <button class="app-nav-item nav-shares" data-view="shares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>FTM shares</span></button>
       <div class="sb-foot">
         <button type="button" class="sb-pill js-app-ai"><i></i>Ask here</button>
         <div class="sb-user"><span class="sb-av" id="sbAv">F</span><div><b id="sbEmail">&mdash;</b><small>FTM client</small><span class="sb-cid" id="sbCidW" hidden><small>Client ID</small> <em id="sbCid"></em></span></div></div>
@@ -8458,6 +8460,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 
     var VIEW_ORDER=['metrics','accounts','perf','calendar','sessions','board','community','charts'];
     function show(name){
+      if(name==='shares'){ if(window.FTM&&FTM.openShares) FTM.openShares(); return; }
       header(name);
 
       if(name==='metrics'){
@@ -11025,8 +11028,8 @@ tick();setInterval(tick,5000);})();
   function finSvc(L){ if(!L.length) return ''; var lv={critical:['mandatory','Critical'],important:['important','Important'],optional:['optional','Optional']};
     var row=function(x){ var g=lv[x.level]||lv.important; return '<details class="stf-afr stf-svc"><summary><span class="stf-fin-dot g-'+g[0]+'" aria-hidden="true"></span><span class="stf-afn"><b>'+esc(x.name)+'</b><small>'+esc(x.use)+'</small></span><span class="stf-tag'+(x.level==='critical'?' warn':'')+'">'+g[1]+'</span><span class="stf-fin-p">'+esc(x.paid?x.cost:'Free')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
       +'<dl class="stf-svc-d"><dt>What for</dt><dd>'+esc(x.use)+'</dd><dt>Plan</dt><dd>'+esc(x.plan)+'</dd><dt>Cost</dt><dd>'+esc(x.cost)+'</dd><dt>Key or login</dt><dd>'+esc(x.key)+'</dd></dl></details>'; };
-    var paid=L.filter(function(x){ return x.paid; }), free=L.filter(function(x){ return !x.paid; });
-    return '<h3 class="stf-svc-h">All services FTM uses <small>'+L.length+' in total · Critical = FTM stops without it</small></h3>'+fold('Services we pay for',paid.length,paid.map(row).join(''),false)+fold('Services that cost nothing',free.length,free.map(row).join(''),false); }
+    var paid=L.filter(function(x){ return x.paid&&!x.planned; }), free=L.filter(function(x){ return !x.paid&&!x.planned; }), plan=L.filter(function(x){ return x.planned; });
+    return '<h3 class="stf-svc-h">All services FTM uses <small>'+L.length+' in total · Critical = FTM stops without it</small></h3>'+fold('Services we pay for',paid.length,paid.map(row).join(''),false)+fold('Services that cost nothing',free.length,free.map(row).join(''),false)+(plan.length?fold('To set up or planned',plan.length,plan.map(row).join(''),false):''); }
   function finRender(open){ var p=pane('finance'), L=FIN.items||[], eur=function(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }, rg=function(r){ return Math.round(r[0])===Math.round(r[1])?eur(r[0]):eur(r[0])+' – '+eur(r[1]); }, today=new Date(); today.setHours(0,0,0,0);
     var act=L.filter(function(x){ return x.status==='active'; }), plan=L.filter(function(x){ return x.status==='planned'; });
     var mand=finSum(act.filter(function(x){ return x.group==='mandatory'; })), all=finSum(act), pl=finSum(plan), noAmt=L.filter(function(x){ return x.amount==null&&x.status!=='ended'; }).length;
@@ -12438,6 +12441,30 @@ tick();setInterval(tick,5000);})();
   document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.js-official,a[href="#official"]'); if(!t) return; e.preventDefault(); document.querySelectorAll('.um-btn[aria-expanded="true"]').forEach(function(x){ x.click(); }); open(); });
   if(location.hash==='#official') setTimeout(open,600);
   window.FTM=window.FTM||{}; window.FTM.openOfficial=open;
+})();
+</script>
+<script>
+(function(){
+  var LINK='';
+  var tr=function(x){ var I=window.FTM_I18N||window.I18NE; return (I&&I.t)?I.t(x):x; }, esc=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }, box=null;
+  function close(){ if(box){ box.hidden=true; document.body.classList.remove('ss-lock'); } }
+  function me(){ var F=window.FTM; return F&&F.session&&F.session.email?String(F.session.email):''; }
+  function open(){
+    if(!box){ box=document.createElement('div'); box.id='shpModal'; box.className='ss-modal shp-modal'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-labelledby','shpT');
+      box.innerHTML='<div class="ss-card"><button type="button" class="ss-x" aria-label="'+esc(tr('Close'))+'">&times;</button><div class="ss-body"></div></div>'; document.body.appendChild(box);
+      box.addEventListener('click',function(e){ if(e.target===box||e.target.closest('.ss-x')){ close(); return; } var s=e.target.closest('.shp-join'); if(s){ close(); var j=document.querySelector('.js-signup'); if(j) j.click(); } });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box&&!box.hidden) close(); }); }
+    var em=me(), buy=LINK?LINK+(LINK.indexOf('?')>-1?'&':'?')+'prefilled_email='+encodeURIComponent(em):'mailto:ftmwebnation@gmail.com?subject='+encodeURIComponent('FTM shares')+'&body='+encodeURIComponent('1 share (1%) · 5,000€ · '+em);
+    box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#152a7a"/><path d="M12 32l8-8 6 5 10-12" stroke="#E3B62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="shpT">'+esc(tr('FTM shares'))+'</h3><p>'+esc(tr('Own a part of Follow The Market Ltd.'))+'</p></div>'
+      +'<p class="shp-vision">'+esc(tr('FTM is projected to be a $1 trillion company by 2030.'))+'</p>'
+      +'<div class="shp-price"><b>5,000€</b><span>'+esc(tr('One share is 1% of FTM.'))+'</span></div>'
+      +(em?'<a class="btn btn-red shp-buy" href="'+esc(buy)+'"'+(LINK?' target="_blank" rel="noopener"':'')+'>'+esc(tr('Buy 1 share · 5,000€'))+'</a>'+(LINK?'<p class="shp-safe">'+esc(tr('Secure payment by Stripe'))+'</p>':'')
+          :'<p class="shp-need">'+esc(tr('You need an FTM account to buy shares. It takes one minute.'))+'</p><button type="button" class="btn btn-red shp-join">'+esc(tr('Create your account to buy shares'))+'</button>')
+      +'<a class="btn btn-outline shp-perf" href="/performance.html">'+esc(tr('See performance'))+'</a>';
+    box.hidden=false; document.body.classList.add('ss-lock');
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.js-shares'); if(!t) return; e.preventDefault(); open(); });
+  window.FTM=window.FTM||{}; window.FTM.openShares=open;
 })();
 </script>
 <script>

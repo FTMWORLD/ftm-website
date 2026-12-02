@@ -56,3 +56,6 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 13. [ ] Approve or not: show "your own return" (money-weighted, counts when you deposited) next to the account return; it would be a second formula
 14. [ ] Privacy page: 10 yellow lawyer notes are still visible to visitors (e.g. "[period]" for how long support messages and server logs are kept, "[Counsel to confirm ...]"). Send the lawyer's final wording, or say "remove the notes" and give the two keeping periods
 15. [ ] Your shareholders' names, emails and birthdays: add them in the staff console → FTM board (or send them and I add them)
+16. [ ] Send the Stripe payment link for 1 FTM share (5,000€); until then the Buy button emails FTM
+17. [ ] In the staff console → Shares → "Load from a file": load ftm-shares-private.json (sent to you 2 Dec)
+18. [ ] Lawyer check before selling shares to the public (Nigeria SEC / EU prospectus rules); your decision on 2 Dec was to start with Stripe

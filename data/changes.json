@@ -558,5 +558,13 @@
   {
     "date": "2026-12-02",
     "text": "The privacy page now names our company registration number and privacy contact email."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "FTM shares: the investment section and the client area now have an FTM shares button. One share is 1% of FTM for 5,000€; you need an FTM account to buy."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "The song now plays in the client area too, with its button at the bottom right."
   }
 ]
