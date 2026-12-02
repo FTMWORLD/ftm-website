@@ -43,7 +43,7 @@ await p.evaluate(()=>document.querySelector('#pxYears').closest('.app-card').que
 const P=await p.evaluate(()=>{ const t=id=>(document.getElementById(id)||{}).textContent||''; const col=(id,i)=>[...document.querySelectorAll('#'+id+' tbody tr')].map(r=>(r.cells[i]||{}).textContent||'');
   return {ls:localStorage.getItem('ftm_unit'), on:[...document.querySelectorAll('.u-tf')].map(x=>(x.querySelector('.is-on')||{}).getAttribute?.('data-u')), sw:(document.querySelector('#unitSw [data-unit="percent"]')||{getAttribute:()=>null}).getAttribute('aria-pressed'),
     sym:[...document.querySelectorAll('#perfSymbols tbody tr')].map(r=>[r.cells[0].textContent,r.cells[r.cells.length-1].textContent]), yrHead:t('pxYears'), lp:col('pxLP',1), mExp:t('mExp'), mSD:t('mSD'), mAvg:t('mAvg'), best:t('mBestT'), worst:t('mWorstT'),
-    win:t('ratioWinV'), net:t('dailyNet'), sess:col('sessTable',1), py:t('perfYears') }; });
+    win:t('ratioWinV'), net:t('dailyNet'), sess:col('sessTable',1), py:t('perfYears'), pp:[...document.querySelectorAll('#dxPnl .pp-v')].map(b=>b.textContent), dist:t('distInfo'), al:[...document.querySelectorAll('#alList .al-amt')].map(b=>b.textContent), alTf:!!document.querySelector('.al-head .u-tf'), per:t('pxBest')+t('pxWorst')+t('pxWeeks') }; });
 ok(P.ls==='percent' && P.on.every(x=>x==='percent') && P.sw!=='false','['+label+'] one tap on % switches every card and the dashboard switch, and is remembered '+JSON.stringify({ls:P.ls,on:P.on,sw:P.sw}));
 ok(P.sym.length && P.sym.every(r=>/%$/.test(r[1].trim()) && !/\$/.test(r[1])),'['+label+'] By market shows % '+JSON.stringify(P.sym));
 const xg=P.sym.find(r=>r[0]==='XAUUSD'); ok(xg && xg[1].trim()===pc((gx-1)*100),'['+label+'] By market XAUUSD % = its trades chained on the balance at each close ('+(xg&&xg[1])+' vs '+pc((gx-1)*100)+')');
@@ -54,11 +54,16 @@ ok(P.best.trim()===pc(best) && P.worst.trim()===pc(worst),'['+label+'] best / wo
 ok(/%/.test(P.win) && /%$/.test(P.net.trim()) && !/\$/.test(P.win+P.net),'['+label+'] Calendar avg day win / loss and Net daily P&L show % '+JSON.stringify([P.win,P.net]));
 ok(P.sess.every(x=>/%$/.test(x.trim())),'['+label+'] Session performance shows % '+JSON.stringify(P.sess));
 ok(/%/.test(P.py) && !/\$/.test(P.py),'['+label+'] Yearly performance shows % ');
+ok(/%/.test(P.dist)&&!/\$/.test(P.dist),'['+label+'] Trade distribution by hour shows % '+JSON.stringify(P.dist));
+ok(P.alTf && P.al.length && P.al.every(x=>/%$/.test(x.trim())),'['+label+'] Account activity has the switch and its trades show % '+JSON.stringify(P.al));
+ok(/%/.test(P.per)&&!/\$/.test(P.per),'['+label+'] Best / worst periods and weekly figures show % ');
+ok(P.pp.length===4 && P.pp.every(x=>/%$/.test(x.trim())),'['+label+'] Profit by period leads with % '+JSON.stringify(P.pp));
 await p.evaluate(()=>{ FTM.lpMode='trades'; FTM.renderPerfX(); }); await p.waitForTimeout(200);
 const lpT=await p.evaluate(()=>[...document.querySelectorAll('#pxLP tbody tr')].map(r=>r.cells[r.cells.length-1].textContent.trim()));
 ok(lpT[0]===pc(best),'['+label+'] Largest profits, trades: the top trade is the best trade % ('+lpT[0]+' vs '+pc(best)+')');
 await p.evaluate(()=>{ FTM.lpMode='days'; document.querySelector('#perfSymbols').closest('.app-card').querySelector('.u-tf [data-u="amount"]').click(); }); await p.waitForTimeout(400);
-const A=await p.evaluate(()=>({ls:localStorage.getItem('ftm_unit'), sym:[...document.querySelectorAll('#perfSymbols tbody tr')].map(r=>r.cells[r.cells.length-1].textContent), yr:document.getElementById('pxYears').textContent}));
+const A=await p.evaluate(()=>({per:document.getElementById('pxBest').textContent, ls:localStorage.getItem('ftm_unit'), sym:[...document.querySelectorAll('#perfSymbols tbody tr')].map(r=>r.cells[r.cells.length-1].textContent), yr:document.getElementById('pxYears').textContent}));
+ok(/\$/.test(A.per),'['+label+'] Best periods show money when money is chosen '+A.per.slice(0,80));
 ok(A.ls==='amount' && A.sym.every(x=>/\$/.test(x)) && /Start/.test(A.yr),'['+label+'] back to money: every card shows money again '+JSON.stringify(A.sym));
 if(vp.width<700){ await p.evaluate(()=>FTM.showView('perf')); await p.waitForTimeout(400);
   const h=p.locator('#pxYears').locator('xpath=ancestor::div[contains(@class,"app-card")]').locator('.m-head'); await h.click({position:{x:20,y:12}}); await p.waitForTimeout(300);

@@ -510,5 +510,13 @@
   {
     "date": "2026-12-02",
     "text": "Leaderboard: This month and Last month now list every account; those with fewer than 3 closed trades in the month say \"Ranked after 3 trades this month\" instead of being left out."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Client area: the money / % switch now also covers Profit by period, Trade distribution by hour, Account activity, Best and Worst periods and Weekly figures."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Phone: every card header looks the same (title and arrow on top, choices underneath) and the Yearly performance grid lines up on small phones."
   }
 ]
