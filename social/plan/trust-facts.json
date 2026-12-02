@@ -1,0 +1,330 @@
+{
+ "note": "One trust engine fact per day at 18:00 (owner 2 Dec 2026). Take the first fact whose id is not in used; add {date, id, angle, file} to used after posting.",
+ "facts": [
+  {
+   "id": "f01",
+   "fact": "Tested on real market ticks from January 2020 to November 2026, FTM MACHINE's All in one Growth profile grew +132,410%.",
+   "figure": "+132,410%",
+   "source": "performance.html, SA['10000'].g2 (All in one ($10,000 account, Growth)): final 13,250,959 / start 10,000 = +132409.59%, shown on the page (ticker, Total return) as +132,410%."
+  },
+  {
+   "id": "f02",
+   "fact": "All in one Growth ended all 7 calendar years in profit, 2020 to 2026.",
+   "figure": "7 of 7",
+   "source": "performance.html, SA['10000'].g2.yearly (All in one ($10,000 account, Growth)): 2020 +218.05%, 2021 +191.22%, 2022 +95.97%, 2023 +638.56%, 2024 +151.56%, 2025 +116.68%, 2026 +81.34% (2026 = Jan to Nov). Page ticker: \"Profitable years, All in one 7 of 7\"."
+  },
+  {
+   "id": "f03",
+   "fact": "Take any 12 months in a row from January 2020 to November 2026: all 72 of those stretches ended in profit for All in one Growth.",
+   "figure": "72 of 72",
+   "source": "performance.html, SE['10000'].g2.rolling12 (All in one ($10,000 account, Growth)): windows 72, positive_pct 100."
+  },
+  {
+   "id": "f04",
+   "fact": "All in one Growth averaged +183.4% a year, compounded, over 6.9 years.",
+   "figure": "+183.4% a year",
+   "source": "performance.html, SA['10000'].g2 (All in one ($10,000 account, Growth)): (final/start)^(1/6.9) - 1 = 183.465%, the page's cagr() with MKT.all.yrs 6.9; cut to one decimal, not rounded up."
+  },
+  {
+   "id": "f05",
+   "fact": "Gold alone brought 51% of All in one Growth's total profit.",
+   "figure": "51%",
+   "source": "performance.html, SE['10000'].g2.by_market.Gold.profit_share_pct (All in one ($10,000 account, Growth)); 1,649 trades, 51.5% won."
+  },
+  {
+   "id": "f06",
+   "fact": "Every month of 2026 so far, January to November, ended in profit for All in one Growth.",
+   "figure": "11 of 11",
+   "source": "performance.html, SA['10000'].g2.monthly 2026-01..2026-11 (All in one ($10,000 account, Growth)): +18.93, +3.32, +4.67, +10.24, +8.95, +4.87, +2.51, +1.41, +1.09, +0.68, +5.79 (%), all above zero."
+  },
+  {
+   "id": "f07",
+   "fact": "The best year was 2023: All in one Growth grew +638.56% in twelve months.",
+   "figure": "+638.56%",
+   "source": "performance.html, SA['10000'].g2.yearly 2023 (All in one ($10,000 account, Growth)); page ticker shows \"Best year, All in one +638.6%\"."
+  },
+  {
+   "id": "f08",
+   "fact": "Even the weakest 12-month stretch of All in one Growth still ended at +22.4%.",
+   "figure": "+22.4%",
+   "source": "performance.html, SE['10000'].g2.rolling12.worst_pct (All in one ($10,000 account, Growth)); recomputed from the monthly data: +22.35%."
+  },
+  {
+   "id": "f09",
+   "fact": "The calmest profile, Conservative, still grew +9,846% on All in one, and its largest drop was 11.71%.",
+   "figure": "+9,846%",
+   "source": "performance.html, SA['10000'].conservative (All in one, $10,000 account, Conservative): final 994,609 / start 10,000 = +9846.09% (cut, not rounded up); bdd 11.71."
+  },
+  {
+   "id": "f10",
+   "fact": "All in one Growth had 23 drops of 10% or more in almost 7 years, and every single one recovered to a new high.",
+   "figure": "23 of 23",
+   "source": "performance.html, SA['10000'].g2.episodes (All in one ($10,000 account, Growth)): 23 episodes (all dd >= 10%), every one has a rec (recovery) date."
+  },
+  {
+   "id": "f11",
+   "fact": "All in one Growth has just made 12 profitable months in a row, from December 2025 to November 2026, its longest run.",
+   "figure": "12 in a row",
+   "source": "performance.html, SA['10000'].g2.monthly (All in one ($10,000 account, Growth)): longest run of months above 0 = 12 (2025-12 to 2026-11); computed by counting consecutive positive months."
+  },
+  {
+   "id": "f12",
+   "fact": "In 2020, its first year, All in one Growth grew +218.05%.",
+   "figure": "+218.05%",
+   "source": "performance.html, SA['10000'].g2.yearly 2020 (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f13",
+   "fact": "The typical 12 months of All in one Growth (the median of all 72) brought +171.9%.",
+   "figure": "+171.9%",
+   "source": "performance.html, SE['10000'].g2.rolling12.median_pct (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f14",
+   "fact": "62 of 83 months ended in profit for All in one Growth.",
+   "figure": "62 of 83",
+   "source": "performance.html, SA['10000'].g2.monthly (All in one ($10,000 account, Growth)): months above 0 counted = 62 of 83 (74.70%); SE['10000'].g2.months_positive_pct 74.7."
+  },
+  {
+   "id": "f15",
+   "fact": "8,572 trades across five markets, every one taken automatically by FTM MACHINE, are behind the All in one result.",
+   "figure": "8,572",
+   "source": "performance.html, SA['10000'].g2.trades (All in one ($10,000 account, Growth)); SA['10000'].g2.markets: Gold 1649, Bitcoin 1021, USDJPY 1271, US Tech 100 3500, HK50 1131."
+  },
+  {
+   "id": "f16",
+   "fact": "The middle profile, Balanced, grew +94,909% on All in one, with a largest drop of 22.64%.",
+   "figure": "+94,909%",
+   "source": "performance.html, SA['10000'].balanced (All in one, $10,000 account, Balanced): final 9,500,925 / start 10,000 = +94909.25% (cut); bdd 22.64."
+  },
+  {
+   "id": "f17",
+   "fact": "In 2021, All in one Growth grew +191.22%.",
+   "figure": "+191.22%",
+   "source": "performance.html, SA['10000'].g2.yearly 2021 (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f18",
+   "fact": "The best month was December 2023: +88.38% in one month for All in one Growth.",
+   "figure": "+88.38%",
+   "source": "performance.html, SA['10000'].g2.monthly 2023-12 (All in one ($10,000 account, Growth)); SE['10000'].g2.best_month [\"2023.12\",88.4]."
+  },
+  {
+   "id": "f19",
+   "fact": "Every 2-year stretch from January 2020 to November 2026 ended in profit for All in one Growth; the weakest still made +322.6%.",
+   "figure": "60 of 60",
+   "source": "performance.html, SA['10000'].g2.monthly (All in one ($10,000 account, Growth)): all 60 windows of 24 consecutive months, months chained (product of 1+m/100); 60 positive, worst +322.61% (cut to one decimal)."
+  },
+  {
+   "id": "f20",
+   "fact": "US Tech 100 was the busiest market in All in one Growth: 3,500 trades and 33.1% of the profit.",
+   "figure": "33.1%",
+   "source": "performance.html, SE['10000'].g2.by_market['US Tech 100'] (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f21",
+   "fact": "FTM MACHINE wins with discipline, not luck: in All in one Growth the average winning trade made +0.78% and the average losing trade cost -0.54%.",
+   "figure": "+0.78% vs -0.54%",
+   "source": "performance.html, SA['10000'].g2.avgw / avgl (All in one ($10,000 account, Growth)); win rate 48.2%, profit factor 1.37."
+  },
+  {
+   "id": "f22",
+   "fact": "2022 was the weakest full year of All in one Growth, and it still ended at +95.97%.",
+   "figure": "+95.97%",
+   "source": "performance.html, SA['10000'].g2.yearly (All in one ($10,000 account, Growth)): lowest complete calendar year 2022 = +95.97% (2026, Jan to Nov only, is +81.34%)."
+  },
+  {
+   "id": "f23",
+   "fact": "On its own, the Gold market grew +3,658% at Growth from January 2020 to October 2026, with 7 of 7 years in profit.",
+   "figure": "+3,658%",
+   "source": "performance.html, GS['100000'].g2 (Gold market, $100,000 account, Growth): final 3,758,340 / start 100,000 = +3658.34%; yearly all positive. Page ticker: \"Gold +3,658%\"."
+  },
+  {
+   "id": "f24",
+   "fact": "29 of 83 months of All in one Growth made +10% or more.",
+   "figure": "29 of 83",
+   "source": "performance.html, SE['10000'].g2.months_10pct_plus (All in one ($10,000 account, Growth)); recounted from SA['10000'].g2.monthly: 29."
+  },
+  {
+   "id": "f25",
+   "fact": "On the largest account size FTM tests, All in one Growth grew +1,735.6%, with a largest drop of 17.91%.",
+   "figure": "+1,735.6%",
+   "source": "performance.html, SA['1000000'].g2 (All in one, $1,000,000 account, Growth): final 18,356,454 / start 1,000,000 = +1735.645% (cut); bdd 17.91."
+  },
+  {
+   "id": "f26",
+   "fact": "In 2024, All in one Growth grew +151.56%.",
+   "figure": "+151.56%",
+   "source": "performance.html, SA['10000'].g2.yearly 2024 (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f27",
+   "fact": "Every 3-year stretch from January 2020 to November 2026 ended in profit for All in one Growth; the weakest still made +1,525.2%.",
+   "figure": "48 of 48",
+   "source": "performance.html, SA['10000'].g2.monthly (All in one ($10,000 account, Growth)): all 48 windows of 36 consecutive months, chained; 48 positive, worst +1525.23% (cut)."
+  },
+  {
+   "id": "f28",
+   "fact": "226 of 360 weeks ended in profit for All in one Growth.",
+   "figure": "226 of 360",
+   "source": "performance.html, SA['10000'].g2.weekly (All in one ($10,000 account, Growth)): weeks above 0 counted = 226 of 360 (62.78%)."
+  },
+  {
+   "id": "f29",
+   "fact": "The dips are getting smaller: the deepest dip inside 2026 so far was 8%, the smallest of any year for All in one Growth.",
+   "figure": "8%",
+   "source": "performance.html, SE['10000'].g2.yearly_max_drop_pct (All in one ($10,000 account, Growth)): 2020 22.8, 2021 25.8, 2022 20.9, 2023 27.6, 2024 14.1, 2025 12, 2026 8."
+  },
+  {
+   "id": "f30",
+   "fact": "In 2025, All in one Growth grew +116.68%.",
+   "figure": "+116.68%",
+   "source": "performance.html, SA['10000'].g2.yearly 2025 (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f31",
+   "fact": "USD/JPY won 52.2% of its 1,271 trades, the highest win rate of the five markets in All in one Growth.",
+   "figure": "52.2%",
+   "source": "performance.html, SE['10000'].g2.by_market (All in one ($10,000 account, Growth)): win USDJPY 52.2, Gold 51.5, US Tech 100 47.5, HK50 46.1, Bitcoin 42.7; profit share USDJPY 10.8%."
+  },
+  {
+   "id": "f32",
+   "fact": "All 15 tested All in one setups (five account sizes, three profiles) ended every year and every 12-month stretch in profit.",
+   "figure": "15 of 15",
+   "source": "performance.html, SA[size][profile].yearly all > 0 and SE[size][profile].rolling12.positive_pct = 100 for sizes 500, 1000, 10000, 100000, 1000000 and profiles conservative, balanced, g2 (Growth)."
+  },
+  {
+   "id": "f33",
+   "fact": "The deepest drop of All in one Growth (25 November 2021 to 26 January 2022) was back at a new high 55 days after its low, on 22 March 2022.",
+   "figure": "55 days",
+   "source": "performance.html, SA['10000'].g2.episodes (All in one ($10,000 account, Growth)): deepest episode peak 2021-11-25, trough 2022-01-26, dd 32.5%, rec 2022-03-22; trough to rec = 55 days, peak to rec 117 days. Max drawdown on the page: bdd 32.73%."
+  },
+  {
+   "id": "f34",
+   "fact": "On its own, the Bitcoin market grew +570.4% at Growth from January 2020 to October 2026, with 7 of 7 years in profit.",
+   "figure": "+570.4%",
+   "source": "performance.html, BS['100000'].g2 (Bitcoin market, $100,000 account, Growth): final 670,497 / start 100,000 = +570.497% (cut); yearly all positive."
+  },
+  {
+   "id": "f36",
+   "fact": "The typical month of All in one Growth (the median of 83) brought +5.99%.",
+   "figure": "+5.99%",
+   "source": "performance.html, SE['10000'].g2.median_month_pct (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f37",
+   "fact": "From January to November 2026, All in one Growth grew +81.34%.",
+   "figure": "+81.34%",
+   "source": "performance.html, SA['10000'].g2.yearly 2026 (All in one ($10,000 account, Growth)), Jan to Nov."
+  },
+  {
+   "id": "f38",
+   "fact": "FTM MACHINE works both ways: All in one Growth took 5,003 buy trades and 3,569 sell trades, so it can earn when prices rise and when they fall.",
+   "figure": "5,003 buys · 3,569 sells",
+   "source": "performance.html, SA['10000'].g2.buys / sells (All in one ($10,000 account, Growth)): buys [5003,50.3], sells [3569,45.3] (count, win %)."
+  },
+  {
+   "id": "f39",
+   "fact": "On its own, the HK50 market grew +1,638.2% at Growth from August 2022 to October 2026, with every year in profit.",
+   "figure": "+1,638.2%",
+   "source": "performance.html, SHK['100000'].g2 (HK50 market, $100,000 account, Growth): final 1,738,252 / start 100,000 = +1638.25% (cut); yearly 2022 to 2026 all positive."
+  },
+  {
+   "id": "f40",
+   "fact": "All in one Growth traded on 1,654 different days, with 103.3 trades a month on average, all automatic.",
+   "figure": "1,654 days",
+   "source": "performance.html, SE['10000'].g2.days_traded and trades_per_month (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f41",
+   "fact": "The calmest profile, Conservative, ended 66 of 83 months in profit on All in one.",
+   "figure": "66 of 83",
+   "source": "performance.html, SA['10000'].conservative.monthly (All in one, $10,000 account, Conservative): months above 0 = 66 of 83 (79.52%); SE months_positive_pct 79.5."
+  },
+  {
+   "id": "f42",
+   "fact": "The best single week of All in one Growth was the week of 4 December 2023: +35.59%.",
+   "figure": "+35.59%",
+   "source": "performance.html, SA['10000'].g2.weekly 2023-W49 (All in one ($10,000 account, Growth)); week start from the page's wk() helper."
+  },
+  {
+   "id": "f43",
+   "fact": "All 6 drops of 20% or more in All in one Growth recovered to a new high; the longest wait for a new high was 127 days.",
+   "figure": "127 days",
+   "source": "performance.html, SA['10000'].g2.episodes with dd >= 20: 6, all with rec date; SE['10000'].g2.longest_below_peak_days 127 (All in one ($10,000 account, Growth))."
+  },
+  {
+   "id": "f44",
+   "fact": "75.8% of All in one Growth's trades closed within a day of opening.",
+   "figure": "75.8%",
+   "source": "performance.html, SA['10000'].g2.hold (All in one ($10,000 account, Growth)): buckets <1h, 1-4h, 4-8h, 8-24h = 1322+1582+1820+1776 = 6500 of 8572 trades = 75.83% (cut)."
+  },
+  {
+   "id": "f45",
+   "fact": "On its own, the US Tech 100 market grew +231.5% at Growth from November 2022 to October 2026, with every year in profit.",
+   "figure": "+231.5%",
+   "source": "performance.html, SU['100000'].g2 (US Tech 100 market, $100,000 account, Growth): final 331,504 / start 100,000 = +231.50%; monthly starts 2022-11; yearly all positive. Page ticker shows +232% (rounded); here cut to +231.5%."
+  },
+  {
+   "id": "f46",
+   "fact": "On a mid-size account, the weakest 12-month stretch of All in one Growth was still +46.9%.",
+   "figure": "+46.9%",
+   "source": "performance.html, SE['100000'].g2.rolling12.worst_pct (All in one, $100,000 account, Growth); 72 windows, positive_pct 100."
+  },
+  {
+   "id": "f47",
+   "fact": "76 of 78 six-month stretches of All in one Growth ended in profit.",
+   "figure": "76 of 78",
+   "source": "performance.html, SA['10000'].g2.monthly (All in one ($10,000 account, Growth)): all 78 windows of 6 consecutive months, chained; 76 positive."
+  },
+  {
+   "id": "f48",
+   "fact": "On its own, the Boom 1000 market grew +153.4% at Growth from January 2020 to October 2026.",
+   "figure": "+153.4%",
+   "source": "performance.html, SX['100000'].g2 (Boom 1000 market, $100,000 account, Growth): final 253,448 / start 100,000 = +153.45% (cut). Page ticker: \"Boom 1000 +153%\"."
+  },
+  {
+   "id": "f49",
+   "fact": "Over 8,572 trades, the winning trades of All in one Growth made 1.37 times what the losing trades cost.",
+   "figure": "1.37",
+   "source": "performance.html, SA['10000'].g2.pf profit factor (All in one ($10,000 account, Growth)) = gross profit / gross loss."
+  },
+  {
+   "id": "f50",
+   "fact": "The Balanced profile never had a year below +60.17% on All in one.",
+   "figure": "+60.17%",
+   "source": "performance.html, SA['10000'].balanced.yearly (All in one, $10,000 account, Balanced): 2020 +122.21, 2021 +115.3, 2022 +60.17, 2023 +481.57, 2024 +283.46, 2025 +188.24, 2026 +92.88; lowest = 2022."
+  },
+  {
+   "id": "f51",
+   "fact": "The Conservative profile averaged +94.7% a year on All in one, compounded.",
+   "figure": "+94.7% a year",
+   "source": "performance.html, SA['10000'].conservative (All in one, $10,000 account, Conservative): (final/start)^(1/6.9) - 1 = 94.767%, cut to one decimal."
+  },
+  {
+   "id": "f52",
+   "fact": "Three months after its hardest month, All in one Growth made +51.6% in March 2022 alone.",
+   "figure": "+51.6%",
+   "source": "performance.html, SA['10000'].g2.monthly 2022-03 (All in one ($10,000 account, Growth)); the hardest month was 2021-12 (-19.53%), SE worst_month [\"2021.12\",-19.5]."
+  },
+  {
+   "id": "f53",
+   "fact": "On the largest account size FTM tests, every year of All in one Growth made at least +38.61%.",
+   "figure": "+38.61%",
+   "source": "performance.html, SA['1000000'].g2.yearly (All in one, $1,000,000 account, Growth): 2020 +60.51, 2021 +40, 2022 +62.32, 2023 +49.58, 2024 +38.61, 2025 +56.87, 2026 +54.75."
+  },
+  {
+   "id": "f54",
+   "fact": "Five markets work together in All in one: US Tech 100, Gold, USD/JPY, HK50 and Bitcoin, all on one account.",
+   "figure": "5 markets",
+   "source": "performance.html, SA['10000'].g2.markets trade counts (All in one ($10,000 account, Growth)): Gold 1649, Bitcoin 1021, USDJPY 1271, US Tech 100 3500, HK50 1131; profit shares in SE['10000'].g2.by_market."
+  },
+  {
+   "id": "f55",
+   "fact": "On a mid-size account, All in one Growth grew +15,457.3%, with 7 of 7 years in profit.",
+   "figure": "+15,457.3%",
+   "source": "performance.html, SA['100000'].g2 (All in one, $100,000 account, Growth): final 15,557,384 / start 100,000 = +15457.384% (cut); yearly all positive."
+  }
+ ],
+ "used": []
+}

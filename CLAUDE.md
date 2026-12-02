@@ -106,8 +106,13 @@ Every customer-facing text must be live in all 50 languages at the same moment i
 - Open (floating) trades are shown ONLY when they are in profit (owner 23 Nov): never on a slide, story, video or caption while they are in loss (last24.py, render.js and stories.py drop them).
 - Stories are at most 60 s: a longer video gets a sped-up story copy (vid-D-story.mp4); Reels, Shorts (3 min) and TikTok take the full video.
 
+## No daily results on social media (owner 2 Dec 2026, final; replaces the 27 Nov loss-streak rule and the 23 Nov 18:00 result posts)
+- Results are shown on social media only in the Saturday 18:00 weekly summary (when the week is in profit; otherwise a trust engine statistic) and in the monthly results on the 1st. Never a daily result post, profit or loss.
+- Every day at 18:00 (except Saturday) the post is ONE trust engine statistic from the 7 years (Jan 2020 to Nov 2026): a real figure read from the trust engine data, a new fact and a new angle every day, logged in social/plan/trust-facts.json so nothing repeats. "Every trade is on our website" and the call to action stay.
+- Customer result emails continue as before. Job: trig_012RnMZcMx9xWioXnGotih8Z (6 p.m.), trig_011VpKJHSauRkmJ1yLbo9KxT (Saturday).
+- Older rules below about the 6 p.m. day result (last24.py, trades slide, loss-day slides, unusual days) apply only if the owner brings daily results back.
+
 ## Loss streaks and weekly focus (owner 27 Nov 2026)
-- Amplify the winning side. The 6 p.m. daily result is NOT posted when it is the second (or later) loss day in a row; a single loss day after a profit day is still posted. The Saturday 18:00 weekly summary then covers the whole week (profit or loss).
 - Sales texts (plans, chooser, ads, website offers) never mention losses or loss months (owner 27 Nov); they speak positively about what FTM MACHINE does, without promising results.
 - Live results on the website are always loaded live (never typed in): the FTM MACHINE alerts show the last 15 trading days, profit days first, at most one small loss day (under 2%) after every three profit days and never two loss days in a row. Backtest figures (95–183%, +132,410%, 7 of 7) stay fixed because they do not change.
 - Because some loss days are not posted, posts never claim "we show every loss day" or "every day shown"; they say "Every trade is on our website" (the website keeps every trade public).

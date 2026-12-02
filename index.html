@@ -897,6 +897,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
 .stf-fin-dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa1bf}.stf-fin-dot.g-mandatory{background:#E5323E}.stf-fin-dot.g-important{background:#D4AF37}.stf-fin-dot.g-optional{background:#7d8ab8}
 .stf-fin-p{flex:none;font-weight:800;color:var(--ink);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.stf-fin-p small{font-weight:600;color:var(--muted);font-size:12px}.stf-fin-miss{color:#b4232c;font-size:12px;font-weight:800}
 .stf-fin-ren{flex:none;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}.stf-fin-ren.soon{color:#b4232c}.stf-fin-ed{padding:2px 4px 16px}
+.stf-svc-h{margin:22px 0 10px;font-size:16px;color:var(--ink,#0b1440)}.stf-svc-h small{display:block;font-size:12px;font-weight:500;color:#5b6478;margin-top:2px}.stf-svc-d{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:4px 0 12px;padding:0 14px;font-size:13px}.stf-svc-d dt{color:#5b6478;font-weight:600}.stf-svc-d dd{margin:0;overflow-wrap:anywhere}@media (max-width:520px){.stf-svc-d{grid-template-columns:1fr;gap:2px}.stf-svc-d dd{margin-bottom:6px}}
 .stf-pane[data-p="finance"] .stf-hero b{overflow:hidden;text-overflow:ellipsis;font-size:22px}.stf-pane[data-p="finance"] .stf-hero small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stf-fin-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stf-fin-new{border-color:#D4AF37}
 @media (max-width:760px){.stf-fin-4{grid-template-columns:1fr 1fr}.stf-finr .stf-fin-ren{display:none}}
@@ -1693,6 +1694,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .sale-banner{animation:saleWiggle 3s ease-in-out infinite;transform-origin:50% 0}
   @keyframes saleWiggle{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}91%{transform:rotate(-2deg)}94%{transform:rotate(1.5deg)}97%{transform:rotate(-.5deg)}}
   @media (prefers-reduced-motion:reduce){.sale-banner{animation:none}}
+  @media (max-width:600px){.mx .sale-banner{display:inline-block;max-width:100%;margin:14px 0 0;padding:6px 12px;font-size:12.5px;line-height:1.3;white-space:nowrap;border-radius:999px;animation:none;box-shadow:0 4px 14px rgba(22,163,74,.25)}.mx .sale-banner b{font-weight:800}}
   .plan-bonus{display:inline-block;justify-self:start;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
   .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
   .plan li{padding-left:24px;position:relative}
@@ -3723,7 +3725,7 @@ body.op-lock{overflow:hidden}
       <div><b data-no-i18n>24/7</b><span>All markets and all 3 risk profiles</span></div>
     </div>
     <p class="mx-note">Portfolio backtest since 2020, from Conservative to Growth.</p>
-    <p class="mx-price">From <b>99€</b> for one month, or <b>499€</b> for a full year.</p>
+    <p class="mx-price">From <b>99€</b> for one month to <b>4,999€</b> for lifetime.</p>
     <button class="btn btn-red mx-go js-activate" type="button">Activate FTM MACHINE</button>
     <p class="sale-banner"><b>Sale:</b> up to 50% off every plan until 1 January 2028.</p>
   </div>
@@ -5231,6 +5233,8 @@ body.op-lock{overflow:hidden}
 </footer>
 <script>
 (function(){
+  function saleFit(){ var e=document.querySelector('.mx .sale-banner'); if(!e) return; e.style.fontSize=''; e.style.whiteSpace=''; e.style.borderRadius=''; if(innerWidth>600) return; var f=12.5; while(e.scrollWidth>e.clientWidth+1&&f>10){ f-=0.5; e.style.fontSize=f+'px'; } if(e.scrollWidth>e.clientWidth+1){ e.style.whiteSpace='normal'; e.style.fontSize='11.5px'; e.style.borderRadius='14px'; } }
+  saleFit(); addEventListener('resize',saleFit); addEventListener('load',saleFit); var se=document.querySelector('.mx .sale-banner'); if(se&&window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(saleFit); }).observe(se,{childList:true,characterData:true,subtree:true});
   var b=document.getElementById('mCta'); if(!b) return; var bar=document.getElementById('mCtaBar');
   var blocked=0, tick=false;
   function upd(){ tick=false; var on=window.scrollY>window.innerHeight*0.9&&!blocked; if(b.classList.contains('on')!==on){ b.classList.toggle('on',on); if(bar) bar.classList.toggle('on',on); b.setAttribute('aria-hidden',on?'false':'true'); b.tabIndex=on?0:-1; } }
@@ -10541,7 +10545,7 @@ tick();setInterval(tick,5000);})();
   function toEUR(amount,cur){ if(!FX||!FX.rates) return null; var r=FX.rates, c=String(cur||'').toUpperCase(); if(!r[c]||!r.EUR) return null; return amount/r[c]*r.EUR; }
   function flash(el,msg,bad){ el.className='stf-out'+(bad?' bad':''); el.innerHTML=msg; }
   function remove(){ var wasOn=!!(view&&!view.hidden); if(nav) nav.remove(); if(view) view.remove(); nav=view=null; D=null; if(wasOn&&F().showView) F().showView('metrics'); }
-  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['letter','Letter'],['finance','Finance','Company'],['team','Team'],['health','Health','System'],['activity','Activity']];
+  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['letter','Letter'],['finance','Finance and services','Company'],['team','Team'],['health','Health','System'],['activity','Activity']];
   var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',finance:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
   function foldCards(root,openRe){ if(!root) return; [].slice.call(root.querySelectorAll('.app-card.stf-card')).forEach(function(c){ if(c.closest('.stf-fold')||c.classList.contains('stf-chc')) return; var h=c.querySelector('.stf-ttl h3')||(c.firstElementChild&&c.firstElementChild.tagName==='H3'?c.firstElementChild:null); if(!h) return;
       var t=h.textContent, d=document.createElement('details'); d.className='stf-fold'; if(openRe&&openRe.test(t)) d.open=true; d.innerHTML='<summary><span class="stf-ft"></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fb"></div>'; d.querySelector('.stf-ft').textContent=t;
@@ -10949,6 +10953,11 @@ tick();setInterval(tick,5000);})();
   function finLoad(){ var p=pane('finance'); if(!FIN) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading FTM finance…</p></div>';
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
     Promise.all([S({op:'fin_get'}),fx]).then(function(r){ FIN=r[0]; FX=r[1]; finRender(); }).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  function finSvc(L){ if(!L.length) return ''; var lv={critical:['mandatory','Critical'],important:['important','Important'],optional:['optional','Optional']};
+    var row=function(x){ var g=lv[x.level]||lv.important; return '<details class="stf-afr stf-svc"><summary><span class="stf-fin-dot g-'+g[0]+'" aria-hidden="true"></span><span class="stf-afn"><b>'+esc(x.name)+'</b><small>'+esc(x.use)+'</small></span><span class="stf-tag'+(x.level==='critical'?' warn':'')+'">'+g[1]+'</span><span class="stf-fin-p">'+esc(x.paid?x.cost:'Free')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
+      +'<dl class="stf-svc-d"><dt>What for</dt><dd>'+esc(x.use)+'</dd><dt>Plan</dt><dd>'+esc(x.plan)+'</dd><dt>Cost</dt><dd>'+esc(x.cost)+'</dd><dt>Key or login</dt><dd>'+esc(x.key)+'</dd></dl></details>'; };
+    var paid=L.filter(function(x){ return x.paid; }), free=L.filter(function(x){ return !x.paid; });
+    return '<h3 class="stf-svc-h">All services FTM uses <small>'+L.length+' in total · Critical = FTM stops without it</small></h3>'+fold('Services we pay for',paid.length,paid.map(row).join(''),false)+fold('Services that cost nothing',free.length,free.map(row).join(''),false); }
   function finRender(open){ var p=pane('finance'), L=FIN.items||[], eur=function(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }, rg=function(r){ return Math.round(r[0])===Math.round(r[1])?eur(r[0]):eur(r[0])+' – '+eur(r[1]); }, today=new Date(); today.setHours(0,0,0,0);
     var act=L.filter(function(x){ return x.status==='active'; }), plan=L.filter(function(x){ return x.status==='planned'; });
     var mand=finSum(act.filter(function(x){ return x.group==='mandatory'; })), all=finSum(act), pl=finSum(plan), noAmt=L.filter(function(x){ return x.amount==null&&x.status!=='ended'; }).length;
@@ -10969,7 +10978,7 @@ tick();setInterval(tick,5000);})();
       +'<p class="stf-note">All totals in EUR (USD converted at today\'s rate). Each cost shows what FTM pays now → what it costs when FTM grows to about 1,000 members.'+(nextR?' Next renewal: <b>'+esc(nextR.x.name)+'</b>, '+new Date(nextR.t).toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'})+'.':' Add renewal dates to see what is due next.')+'</p>'
       +(noAmt?'<div class="stf-alert"><span>'+noAmt+' cost'+(noAmt===1?' has':'s have')+' no amount yet. Open it and add what FTM pays.</span></div>':'')
       +'<div class="stf-fin-bar"><button type="button" class="btn btn-sm btn-gold" id="finAdd">+ Add a cost</button><span class="stf-note">'+(FIN.updated?'Last changed '+esc(when(FIN.updated))+(FIN.by?' by '+esc(FIN.by):''):'Prices from the FTM budget and the official price pages (25 Nov 2026). Open any line to change it.')+'</span></div><div id="finNew"></div>'
-      +body+(ended.length?fold('Ended',ended.length,ended.map(row).join(''),false):'')+'<div class="stf-out" id="finOut"></div>';
+      +body+(ended.length?fold('Ended',ended.length,ended.map(row).join(''),false):'')+finSvc(FIN.services||[])+'<div class="stf-out" id="finOut"></div>';
     if(!p._finOn){ p._finOn=1; p.addEventListener('click',function(e){ var b=e.target.closest('[data-fin]'); if(e.target.id==='finAdd'){ $('#finNew').innerHTML='<div class="stf-fold stf-fin-new"><div class="stf-fb"><h4 class="stf-fin-g">New cost</h4>'+finForm({kind:'sub',group:'important',cycle:'month',cur:'EUR',status:'active'},true)+'</div></div>'; return; } if(!b) return;
         var f=b.closest('.stf-fin-f'), i=f.dataset.i==null||f.dataset.i===''?-1:+f.dataset.i, items=FIN.items.slice(), x=null;
         if(b.dataset.fin==='cancel'){ $('#finNew').innerHTML=''; return; }
@@ -12544,6 +12553,6 @@ tick();setInterval(tick,5000);})();
   [].forEach.call(document.querySelectorAll('.inv-vid'),function(v){ v.addEventListener('playing',function(){ v.classList.add('on'); }); io.observe(v); });
 })();
 </script>
-<script src="/sound.js?v=6" defer data-page="home"></script>
+<script src="/sound.js?v=7" defer data-page="home"></script>
 </body>
 </html>
