@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "Угоди згруповано за днем тижня, коли вони закрилися.",
 "Days to recover": "Днів до відновлення",
 "so far": "поки що",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Від <b>99€</b> за один місяць до <b>4,999€</b> довічно."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Від <b>99€</b> за один місяць до <b>4,999€</b> довічно.",
+"Your birthday": "Ваш день народження",
+"Optional. FTM sends you a birthday greeting on the day.": "Необов’язково. У цей день FTM надішле вам привітання з днем народження.",
+"Happy birthday from FTM": "З днем народження від FTM",
+"Happy birthday, {}!": "З днем народження, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "Уся команда FTM бажає вам чудового дня та року, сповненого здоров’я, радості й зростання.",
+"Thank you for being part of FTM Wealth Nation.": "Дякуємо, що ви частина FTM Wealth Nation.",
+"Open your FTM account": "Відкрийте свій акаунт FTM"
 }

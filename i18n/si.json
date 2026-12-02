@@ -2151,5 +2151,12 @@
 "Trades grouped by the day of the week they closed.": "ගනුදෙනු වසා දැමූ සතියේ දිනය අනුව සමූහගත කර ඇත.",
 "Days to recover": "යථා තත්ත්වයට පත්වීමට දින",
 "so far": "මේ දක්වා",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "මාසයකට <b>99€</b> සිට ජීවිත කාලය සඳහා <b>4,999€</b> දක්වා."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "මාසයකට <b>99€</b> සිට ජීවිත කාලය සඳහා <b>4,999€</b> දක්වා.",
+"Your birthday": "ඔබේ උපන්දිනය",
+"Optional. FTM sends you a birthday greeting on the day.": "විකල්පයි. එදිනට FTM ඔබට උපන්දින සුබපැතුමක් එවයි.",
+"Happy birthday from FTM": "FTM වෙතින් සුබ උපන්දිනයක්",
+"Happy birthday, {}!": "සුබ උපන්දිනයක්, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "FTM හි සැමගෙන් ඔබට අපූරු දිනයක් සහ සෞඛ්‍යය, සතුට සහ වර්ධනයෙන් පිරුණු වසරක් ප්‍රාර්ථනා කරමු.",
+"Thank you for being part of FTM Wealth Nation.": "FTM Wealth Nation හි කොටසක් වීම ගැන ස්තූතියි.",
+"Open your FTM account": "ඔබේ FTM ගිණුම විවෘත කරන්න"
 }

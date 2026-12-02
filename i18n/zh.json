@@ -2151,5 +2151,12 @@
 "Trades grouped by the day of the week they closed.": "交易按平仓的星期分组。",
 "Days to recover": "回升天数",
 "so far": "至今",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "一个月 <b>99€</b> 起，终身方案 <b>4,999€</b>。"
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "一个月 <b>99€</b> 起，终身方案 <b>4,999€</b>。",
+"Your birthday": "您的生日",
+"Optional. FTM sends you a birthday greeting on the day.": "选填。FTM 会在当天给您发送生日祝福。",
+"Happy birthday from FTM": "FTM 祝您生日快乐",
+"Happy birthday, {}!": "{}，生日快乐！",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "FTM 全体同仁祝您度过美好的一天，并拥有充满健康、喜悦与成长的一年。",
+"Thank you for being part of FTM Wealth Nation.": "感谢您成为 FTM Wealth Nation 的一员。",
+"Open your FTM account": "打开您的 FTM 账户"
 }

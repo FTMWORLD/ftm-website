@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "Savdolar yopilgan hafta kuni bo‘yicha guruhlangan.",
 "Days to recover": "Tiklanish kunlari",
 "so far": "hozircha",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Bir oy uchun <b>99€</b> dan umrbod <b>4,999€</b> gacha."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Bir oy uchun <b>99€</b> dan umrbod <b>4,999€</b> gacha.",
+"Your birthday": "Tug‘ilgan kuningiz",
+"Optional. FTM sends you a birthday greeting on the day.": "Ixtiyoriy. O‘sha kuni FTM sizga tug‘ilgan kun tabrigini yuboradi.",
+"Happy birthday from FTM": "FTM’dan tug‘ilgan kuningiz muborak",
+"Happy birthday, {}!": "Tug‘ilgan kuningiz muborak, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "FTM jamoasi sizga ajoyib kun hamda sog‘liq, quvonch va o‘sishga to‘la yil tilaydi.",
+"Thank you for being part of FTM Wealth Nation.": "FTM Wealth Nation’ning bir qismi bo‘lganingiz uchun rahmat.",
+"Open your FTM account": "FTM hisobingizni oching"
 }

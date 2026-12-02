@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "İşlemler kapandıkları haftanın gününe göre gruplandı.",
 "Days to recover": "Toparlanma günü",
 "so far": "şimdiye kadar",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Bir ay için <b>99€</b>'dan ömür boyu <b>4,999€</b>'ya kadar."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Bir ay için <b>99€</b>'dan ömür boyu <b>4,999€</b>'ya kadar.",
+"Your birthday": "Doğum gününüz",
+"Optional. FTM sends you a birthday greeting on the day.": "İsteğe bağlı. FTM o gün size doğum günü tebriği gönderir.",
+"Happy birthday from FTM": "FTM’den doğum gününüz kutlu olsun",
+"Happy birthday, {}!": "Doğum günün kutlu olsun, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "FTM’deki herkes size harika bir gün ve sağlık, mutluluk ve büyümeyle dolu bir yıl diler.",
+"Thank you for being part of FTM Wealth Nation.": "FTM Wealth Nation’ın bir parçası olduğunuz için teşekkürler.",
+"Open your FTM account": "FTM hesabınızı açın"
 }

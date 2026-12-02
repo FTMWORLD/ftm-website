@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "เทรดจัดกลุ่มตามวันในสัปดาห์ที่ปิด",
 "Days to recover": "วันที่ใช้ฟื้นตัว",
 "so far": "จนถึงตอนนี้",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "ตั้งแต่ <b>99€</b> สำหรับหนึ่งเดือน ถึง <b>4,999€</b> ตลอดชีพ"
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "ตั้งแต่ <b>99€</b> สำหรับหนึ่งเดือน ถึง <b>4,999€</b> ตลอดชีพ",
+"Your birthday": "วันเกิดของคุณ",
+"Optional. FTM sends you a birthday greeting on the day.": "ไม่บังคับ FTM จะส่งคำอวยพรวันเกิดให้คุณในวันนั้น",
+"Happy birthday from FTM": "สุขสันต์วันเกิดจาก FTM",
+"Happy birthday, {}!": "สุขสันต์วันเกิด {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "ทุกคนที่ FTM ขออวยพรให้คุณมีวันที่ยอดเยี่ยม และปีที่เต็มไปด้วยสุขภาพดี ความสุข และความเติบโต",
+"Thank you for being part of FTM Wealth Nation.": "ขอบคุณที่เป็นส่วนหนึ่งของ FTM Wealth Nation",
+"Open your FTM account": "เปิดบัญชี FTM ของคุณ"
 }

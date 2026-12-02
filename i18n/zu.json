@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "Ukuhweba kuqoqwe ngosuku lweviki okuvalwe ngalo.",
 "Days to recover": "Izinsuku zokululama",
 "so far": "kuze kube manje",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Kusukela ku-<b>99€</b> wenyanga eyodwa kuya ku-<b>4,999€</b> impilo yonke."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Kusukela ku-<b>99€</b> wenyanga eyodwa kuya ku-<b>4,999€</b> impilo yonke.",
+"Your birthday": "Usuku lwakho lokuzalwa",
+"Optional. FTM sends you a birthday greeting on the day.": "Akuphoqelekile. I-FTM ikuthumelela umbingelelo wosuku lokuzalwa ngalolo suku.",
+"Happy birthday from FTM": "Usuku lokuzalwa oluhle oluvela ku-FTM",
+"Happy birthday, {}!": "Usuku lokuzalwa oluhle, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "Wonke umuntu e-FTM ukufisela usuku oluhle nonyaka ogcwele impilo, injabulo nokukhula.",
+"Thank you for being part of FTM Wealth Nation.": "Siyabonga ngokuba yingxenye ye-FTM Wealth Nation.",
+"Open your FTM account": "Vula i-akhawunti yakho ye-FTM"
 }

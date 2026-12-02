@@ -2151,5 +2151,12 @@
 "Trades grouped by the day of the week they closed.": "Арилжааг хаагдсан гарагаар нь бүлэглэсэн.",
 "Days to recover": "Сэргэх хугацаа (өдөр)",
 "so far": "одоог хүртэл",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Нэг сард <b>99€</b>-оос насан туршид <b>4,999€</b> хүртэл."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "Нэг сард <b>99€</b>-оос насан туршид <b>4,999€</b> хүртэл.",
+"Your birthday": "Таны төрсөн өдөр",
+"Optional. FTM sends you a birthday greeting on the day.": "Сонголтоор. FTM тухайн өдөр танд төрсөн өдрийн мэнд хүргэнэ.",
+"Happy birthday from FTM": "FTM-ээс төрсөн өдрийн мэнд хүргэе",
+"Happy birthday, {}!": "Төрсөн өдрийн мэнд хүргэе, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "FTM-ийн бүх хамт олон танд гайхалтай өдөр, эрүүл мэнд, баяр баясгалан, өсөлтөөр дүүрэн жилийг хүсье.",
+"Thank you for being part of FTM Wealth Nation.": "FTM Wealth Nation-ий нэг хэсэг болсонд баярлалаа.",
+"Open your FTM account": "FTM дансаа нээх"
 }

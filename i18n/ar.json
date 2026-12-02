@@ -2151,5 +2151,12 @@
 "Trades grouped by the day of the week they closed.": "الصفقات مجمّعة حسب يوم الأسبوع الذي أُغلقت فيه.",
 "Days to recover": "أيام التعافي",
 "so far": "حتى الآن",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "من <b>99€</b> لشهر واحد إلى <b>4,999€</b> مدى الحياة."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "من <b>99€</b> لشهر واحد إلى <b>4,999€</b> مدى الحياة.",
+"Your birthday": "تاريخ ميلادك",
+"Optional. FTM sends you a birthday greeting on the day.": "اختياري. ترسل لك FTM تهنئة بعيد ميلادك في يومه.",
+"Happy birthday from FTM": "عيد ميلاد سعيد من FTM",
+"Happy birthday, {}!": "عيد ميلاد سعيد يا {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "يتمنى لك كل فريق FTM يومًا رائعًا وعامًا مليئًا بالصحة والفرح والنمو.",
+"Thank you for being part of FTM Wealth Nation.": "شكرًا لكونك جزءًا من FTM Wealth Nation.",
+"Open your FTM account": "افتح حسابك في FTM"
 }

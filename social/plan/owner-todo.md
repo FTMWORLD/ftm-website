@@ -36,21 +36,23 @@ A2. [ ] Decide: accept USDT for subscriptions (fast for Nigeria; can be added in
 A3. [ ] (1 Dec: "10M+ Customers" changed to "10M+ Users worldwide" as you asked; the rest still open) Say "remove them" for "10M+ customers", "$1T+ monthly volume" and the off-topic reviews; give the company address/number and a WhatsApp number for the site (scam-wary visitors leave on these)
 A4. [ ] Boost the new Nigeria ad (vid-ad-ng-3, posted Mon 30 Nov 11:00): Instagram > the reel "Up at five" > Boost reel > Goal: More website visits, link https://www.ftmwealthnation.com/?start=adng, button Learn more > Audience: Create your own, location Nigeria only, age 21–55 > €10 a day, 7 days > if asked, category Financial products and services > add card > Boost.
 A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promoting unregistered online trading schemes an offence; consider a lawyer/SEC check before scaling ads there. India needs SEBI registration for Meta investment ads, so India is excluded
-00. [ ] When a Metricool "Allow" appears in the Claude session, tap it: mostly at about 21:40 (tomorrow's posts, one sitting) and about 18:05 (the 6 p.m. result)
-01. [ ] ElevenLabs: make sure the Creator plan is active (key saved 25 Nov, works)
+00. [x] (2 Dec: Metricool is on Always allow; nothing to tap) When a Metricool "Allow" appears in the Claude session, tap it: mostly at about 21:40 (tomorrow's posts, one sitting) and about 18:05 (the 6 p.m. result)
+01. [x] (you said 2 Dec: active) ElevenLabs: make sure the Creator plan is active (key saved 25 Nov, works)
 01b. [ ] Runway developer credits: 23 left (not enough for one moving clip). Top up (e.g. USD 20 = 2,000 credits) before the next videos
-02. [ ] FTM staff → Finance: add the amounts and renewal dates you know (Contabo, Vercel, Supabase, domain, Claude, Metricool, Runway, ChatGPT) and the payment you made 2 days ago
+02. [ ] (2 Dec: you will update when you can; the section is now "Finance and services" with every service listed) FTM staff → Finance: add the amounts and renewal dates you know (Contabo, Vercel, Supabase, domain, Claude, Metricool, Runway, ChatGPT) and the payment you made 2 days ago
 0. [x] (you said 1 Dec: LinkedIn connected again) Reconnect LinkedIn in Metricool (Settings → Brand → LinkedIn → reconnect): the 25 Nov 13:25 post failed "401 Could not authenticate"; still failing 27 Nov 09:30 ("authentication failure")
-1. [ ] Say "remove them" for the invented sample quotes under "What our customers say" (free Trustpilot plan cannot show live reviews; keep the "Rate us on Trustpilot" button)
-2. [ ] Trustpilot: send members https://www.trustpilot.com/evaluate/ftmwealthnation.com (no TrustBox code needed: review-display widgets are paid; decide on a paid plan at about 20 reviews)
-3. [ ] Every day: answer comments and messages a few minutes after each post
-4. [ ] Ad test: Meta Ads Manager + payment card, then say "ads ready" (EUR 10 a day for 7 days)
+1. [x] (you said 2 Dec: KEEP them until we have live reviews) Say "remove them" for the invented sample quotes under "What our customers say" (free Trustpilot plan cannot show live reviews; keep the "Rate us on Trustpilot" button)
+2. [ ] (2 Dec: you will try) Trustpilot: send members https://www.trustpilot.com/evaluate/ftmwealthnation.com (no TrustBox code needed: review-display widgets are paid; decide on a paid plan at about 20 reviews)
+3. [x] (2 Dec: you and your wife do this) Every day: answer comments and messages a few minutes after each post
+4. [ ] (2 Dec: parked until there is money) Ad test: Meta Ads Manager + payment card, then say "ads ready" (EUR 10 a day for 7 days)
 5. [ ] Instagram collaborators accept the 13:00 invites; send new names
 6. [ ] Every day: forward the 6 p.m. video to WhatsApp status/groups (link ftmwealthnation.com/?start=wa)
-7. [ ] Privacy page: company address, registration number, privacy contact email
-8. [ ] Lawyer review of the Terms and Privacy pages before scaling ads
-9. [ ] OpenAI API key, so Claude makes the ChatGPT images itself
-10. [ ] X: Metricool add-on (EUR 10/month) or own connection (EUR 1–3/month)
-11. [ ] Forward to FTM MACHINE (1 Dec): leaderboard MONTH board lists only 2 accounts; master history lags (last deal 01:15 UTC 1 Dec); sync closed deals within a minute + last_synced_at
-12. [ ] Decide: make the GitHub repository ftmworld/ftm-website private (today anyone can read the engine requests about Stripe and investments)
-13. [ ] Approve or not: show "your own return" (money-weighted, counts when you deposited) next to the account return; it would be a second  0.000000ormula
+7. [x] (2 Dec: number 7309997 and ftmwebnation@gmail.com added in every language; no address, as you said) Privacy page: company address, registration number, privacy contact email
+8. [x] (you said 2 Dec: the lawyer reviewed the privacy page) Lawyer review of the Terms and Privacy pages before scaling ads
+9. [x] (2 Dec: not needed now) OpenAI API key, so Claude makes the ChatGPT images itself
+10. [x] (2 Dec: parked, no money for it) X: Metricool add-on (EUR 10/month) or own connection (EUR 1–3/month)
+11. [x] (2 Dec: already answered by FTM MACHINE on 1 Dec: the month board needs 3 trades, so the site now shows the others as unranked; the history delay comes from the broker's logins and the engine is moving master figures to its own data) Forward to FTM MACHINE (1 Dec): leaderboard MONTH board lists only 2 accounts; master history lags (last deal 01:15 UTC 1 Dec); sync closed deals within a minute + last_synced_at
+12. [x] (2 Dec advice: keep it public for now: no keys or passwords are in it; private would use up the free GitHub test minutes (paid after 2,000 a month) and break the video links Metricool and Telegram post from) Decide: make the GitHub repository ftmworld/ftm-website private (today anyone can read the engine requests about Stripe and investments)
+13. [ ] Approve or not: show "your own return" (money-weighted, counts when you deposited) next to the account return; it would be a second formula
+14. [ ] Privacy page: 10 yellow lawyer notes are still visible to visitors (e.g. "[period]" for how long support messages and server logs are kept, "[Counsel to confirm ...]"). Send the lawyer's final wording, or say "remove the notes" and give the two keeping periods
+15. [ ] Your shareholders' names, emails and birthdays: add them in the staff console → FTM board (or send them and I add them)

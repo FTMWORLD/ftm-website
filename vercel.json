@@ -74,6 +74,10 @@
     {
       "path": "/api/v1/renew-cron",
       "schedule": "19 10 * * *"
+    },
+    {
+      "path": "/api/v1/birthday-cron",
+      "schedule": "7 7 * * *"
     }
   ],
   "rewrites": [

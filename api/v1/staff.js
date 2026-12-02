@@ -168,6 +168,10 @@ module.exports = async function handler(req, res) {
     // FTM finance (owner 25 Nov 2026): what FTM pays for; owners only
     if (op.indexOf('fin_') === 0 && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'fin_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/finance').get(admin), { services: require('../_lib/services').LIST }));
+    // FTM board (owner 2 Dec 2026): shareholders; owners only
+    if (op.indexOf('board_') === 0 && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if (op === 'board_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/board').get(admin)));
+    if (op === 'board_save') { const r = await require('../_lib/board').save(admin, body.people, by); return res.status(r.ok ? 200 : 400).json(r); }
     if (op === 'fin_save') { const r = await require('../_lib/finance').save(admin, body.items, by); return res.status(r.ok ? 200 : 400).json(r); }
 
     // FTM affiliate programme (owner 21 Nov 2026): applications, approval (link + code + Stripe 5% code), money owed, monthly payout

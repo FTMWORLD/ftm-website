@@ -897,6 +897,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
 .stf-fin-dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:#9aa1bf}.stf-fin-dot.g-mandatory{background:#E5323E}.stf-fin-dot.g-important{background:#D4AF37}.stf-fin-dot.g-optional{background:#7d8ab8}
 .stf-fin-p{flex:none;font-weight:800;color:var(--ink);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.stf-fin-p small{font-weight:600;color:var(--muted);font-size:12px}.stf-fin-miss{color:#b4232c;font-size:12px;font-weight:800}
 .stf-fin-ren{flex:none;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}.stf-fin-ren.soon{color:#b4232c}.stf-fin-ed{padding:2px 4px 16px}
+.stf-sh-f{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:4px 14px 14px}.stf-sh-f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#5b6478}.stf-sh-f label.w{grid-column:1/-1}.stf-sh-f input{font:inherit;font-size:14px;font-weight:500;color:#0b1440;padding:9px 11px;border:1px solid #d9deea;border-radius:10px;background:#fff;min-width:0}.stf-sh-b{grid-column:1/-1;display:flex;gap:10px}@media (max-width:520px){.stf-sh-f{grid-template-columns:1fr}}
 .stf-svc-h{margin:22px 0 10px;font-size:16px;color:var(--ink,#0b1440)}.stf-svc-h small{display:block;font-size:12px;font-weight:500;color:#5b6478;margin-top:2px}.stf-svc-d{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:4px 0 12px;padding:0 14px;font-size:13px}.stf-svc-d dt{color:#5b6478;font-weight:600}.stf-svc-d dd{margin:0;overflow-wrap:anywhere}@media (max-width:520px){.stf-svc-d{grid-template-columns:1fr;gap:2px}.stf-svc-d dd{margin-bottom:6px}}
 .stf-pane[data-p="finance"] .stf-hero b{overflow:hidden;text-overflow:ellipsis;font-size:22px}.stf-pane[data-p="finance"] .stf-hero small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stf-fin-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stf-fin-new{border-color:#D4AF37}
@@ -4904,6 +4905,7 @@ body.op-lock{overflow:hidden}
                 <button type="button" data-v="35"><i>&#x1F680;</i><span>About 35% or more</span></button>
               </div>
               <div class="kyc-hint" id="kycHint" hidden><b>Matching profile:</b> <span id="kycTier"></span><small>A hint only. Your profile never changes automatically.</small></div></div></div>
+            <div class="kyc-q kyc-bd"><span class="kyc-n">&#x1F382;</span><div class="kyc-b"><label for="kycBirthday">Your birthday</label><input type="date" id="kycBirthday" min="1900-01-01" max="2015-12-31" autocomplete="bday"><small class="kyc-note">Optional. FTM sends you a birthday greeting on the day.</small></div></div>
             <div class="kyc-foot">
               <button type="button" class="btn btn-red" id="kycSave">Save</button>
               <p class="c-saved" id="kycMsg" role="status" hidden></p>
@@ -5428,6 +5430,14 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
         }).catch(function(){ return fresh(); });
       },
 
+      saveMeta: function(data){
+        if(!client||!data) return Promise.resolve(false);
+        return client.auth.updateUser({data:data}).then(function(r){ return !(r&&r.error); }).catch(function(){ return false; });
+      },
+      getMeta: function(){
+        if(!client) return Promise.resolve({});
+        return client.auth.getSession().then(function(r){ var s=r.data&&r.data.session; return (s&&s.user&&s.user.user_metadata)||{}; }).catch(function(){ return {}; });
+      },
       saveLang: function(code){
         if(!client||!code) return Promise.resolve(false);
         return client.auth.getSession().then(function(r){ var s=r.data&&r.data.session; if(!s||((s.user.user_metadata||{}).ftm_lang===code)) return false; return client.auth.updateUser({data:{ftm_lang:code}}).then(function(){ return true; }); }).catch(function(){ return false; });
@@ -9205,7 +9215,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
         if(document.activeElement!==el('kycName')) el('kycName').value=K.p.full_name||(F.session&&F.session.name)||'';
         el('kycCountry').value=K.p.country?String(K.p.country).toUpperCase():''; paint(); }
       function load(force){ if(!LIVE()||!F.remote.api) { paint(); return Promise.resolve(); } var who=F.session&&F.session.email; if(!force&&K.loaded&&K.who===who) return Promise.resolve();
-        K.who=who; return api('/kyc-profile').then(function(j){ K.loaded=true; fill((j&&j.profile)||{}); }).catch(function(){ paint(); }); }
+        K.who=who; if(F.auth&&F.auth.getMeta) F.auth.getMeta().then(function(m){ var bi=el('kycBirthday'); if(bi&&document.activeElement!==bi) bi.value=/^\d{4}-\d{2}-\d{2}$/.test(m.birthday||'')?m.birthday:''; }); return api('/kyc-profile').then(function(j){ K.loaded=true; fill((j&&j.profile)||{}); }).catch(function(){ paint(); }); }
       F.kycLoad=load;
       document.querySelectorAll('.kyc-tiles').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; K.sel[g.dataset.k]=b.dataset.v; el('kycMsg').hidden=true; paint(); }); });
       el('kycName').addEventListener('input',function(){ el('kycMsg').hidden=true; paint(); }); el('kycCountry').addEventListener('change',function(){ el('kycMsg').hidden=true; paint(); });
@@ -9217,6 +9227,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
         ['goal','experience'].forEach(function(k){ if(K.sel[k]) b[k]=K.sel[k]; });
         if(K.sel.drawdown_comfort) b.drawdown_comfort=+K.sel.drawdown_comfort;
         btn.disabled=true;
+        var bdv=(el('kycBirthday')||{}).value||''; if(F.auth&&F.auth.saveMeta&&(/^\d{4}-\d{2}-\d{2}$/.test(bdv)||bdv==='')) F.auth.saveMeta({birthday:bdv||null});
         api('/kyc-profile',{method:'PUT',body:b}).then(function(j){ btn.disabled=false; K.loaded=true; if(j&&j.profile) fill(j.profile); else return load(true);
             var n=filled(); say(n===5?tr2('Thank you. Your KYC is complete.'):tr2('Saved. You can finish the rest any time.'));
             if(F.renderBoard) setTimeout(F.renderBoard,300); })
@@ -10545,8 +10556,8 @@ tick();setInterval(tick,5000);})();
   function toEUR(amount,cur){ if(!FX||!FX.rates) return null; var r=FX.rates, c=String(cur||'').toUpperCase(); if(!r[c]||!r.EUR) return null; return amount/r[c]*r.EUR; }
   function flash(el,msg,bad){ el.className='stf-out'+(bad?' bad':''); el.innerHTML=msg; }
   function remove(){ var wasOn=!!(view&&!view.hidden); if(nav) nav.remove(); if(view) view.remove(); nav=view=null; D=null; if(wasOn&&F().showView) F().showView('metrics'); }
-  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['letter','Letter'],['finance','Finance and services','Company'],['team','Team'],['health','Health','System'],['activity','Activity']];
-  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',finance:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['letter','Letter'],['finance','Finance and services','Company'],['shareholders','FTM board'],['team','Team'],['health','Health','System'],['activity','Activity']];
+  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
   function foldCards(root,openRe){ if(!root) return; [].slice.call(root.querySelectorAll('.app-card.stf-card')).forEach(function(c){ if(c.closest('.stf-fold')||c.classList.contains('stf-chc')) return; var h=c.querySelector('.stf-ttl h3')||(c.firstElementChild&&c.firstElementChild.tagName==='H3'?c.firstElementChild:null); if(!h) return;
       var t=h.textContent, d=document.createElement('details'); d.className='stf-fold'; if(openRe&&openRe.test(t)) d.open=true; d.innerHTML='<summary><span class="stf-ft"></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fb"></div>'; d.querySelector('.stf-ft').textContent=t;
       var ttl=h.parentNode.classList&&h.parentNode.classList.contains('stf-ttl')?h.parentNode:null; h.remove(); if(ttl&&!ttl.children.length) ttl.remove(); c.parentNode.insertBefore(d,c); d.lastChild.appendChild(c); }); }
@@ -10558,12 +10569,12 @@ tick();setInterval(tick,5000);})();
     var kyc=host.querySelector('.nav-kyc'); if(kyc&&kyc.nextSibling) host.insertBefore(nav,kyc.nextSibling); else host.appendChild(nav);
     nav.addEventListener('click',function(){ F().showView('staff'); go(tab); });
     view=document.createElement('section'); view.className='app-view stf'; view.dataset.view='staff'; view.hidden=true; view.setAttribute('translate','no');
-    var tabs=TABS.filter(function(t){ return ((t[0]!=='team'&&t[0]!=='finance')||ROLE==='owner')&&(t[0]!=='letter'||ROLE!=='support'); });
+    var tabs=TABS.filter(function(t){ return ((t[0]!=='team'&&t[0]!=='finance'&&t[0]!=='shareholders')||ROLE==='owner')&&(t[0]!=='letter'||ROLE!=='support'); });
     view.innerHTML='<div class="app-main stf-main"><div class="stf-bar"><button type="button" class="stf-menu" id="stfMenu" aria-expanded="false" aria-controls="stfTabs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="stfMenuT">Board</span><i class="stf-fc" aria-hidden="true"></i></button>'+
       '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+(t[0]==='problems'?'<em id="stfPbN" hidden></em>':'')+'</button>'; }).join('')+'</nav>'+
       '<span class="stf-badge"><i class="stf-live"></i>'+(ROLE==='owner'?'Owner':ROLE==='support'?'Support':'Staff')+'</span></div>'+
       '<div class="stf-shell">'+
-      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','health','activity','aff','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
+      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','shareholders','health','activity','aff','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
     view.querySelector('#stfMenu').addEventListener('click',function(){ var bar=view.querySelector('.stf-bar'), op=!bar.classList.contains('open'); bar.classList.toggle('open',op); this.setAttribute('aria-expanded',op?'true':'false'); });
@@ -10574,7 +10585,7 @@ tick();setInterval(tick,5000);})();
   function go(t){ tab=t; view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
     view.querySelectorAll('.stf-pane').forEach(function(p){ p.hidden=p.dataset.p!==t; });
     if(t==='board'||t==='problems'||t==='accounts'){ if(!D) load(false); else render(); }
-    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='team') teamLoad(); if(t==='finance') finLoad(); if(t==='jobs') jobsLoad();
+    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='team') teamLoad(); if(t==='finance') finLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
   function load(force){
@@ -10953,6 +10964,28 @@ tick();setInterval(tick,5000);})();
   function finLoad(){ var p=pane('finance'); if(!FIN) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading FTM finance…</p></div>';
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
     Promise.all([S({op:'fin_get'}),fx]).then(function(r){ FIN=r[0]; FX=r[1]; finRender(); }).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  var SH=null;
+  function shLoad(){ var p=pane('shareholders'); if(!SH) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading FTM board…</p></div>';
+    S({op:'board_get'}).then(function(r){ SH=r; shRender(); }).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  function shBday(d){ if(!d) return '—'; var m=d.match(/(\d{2})-(\d{2})$/); if(!m) return '—'; var t=new Date(2000,+m[1]-1,+m[2]); var s=t.toLocaleDateString([], {day:'numeric',month:'long'}); return /^\d{4}/.test(d)?s+' '+d.slice(0,4):s; }
+  function shNext(d){ if(!d) return null; var m=d.match(/(\d{2})-(\d{2})$/); if(!m) return null; var n=new Date(); n.setHours(0,0,0,0); var b=new Date(n.getFullYear(),+m[1]-1,+m[2]); if(b<n) b.setFullYear(n.getFullYear()+1); return Math.round((b-n)/864e5); }
+  function shForm(x,i){ var v=function(k){ return esc(x[k]==null?'':x[k]); };
+    return '<div class="stf-sh-f" data-i="'+(i==null?'':i)+'"><label>Full name<input data-k="name" value="'+v('name')+'" maxlength="80" autocomplete="off"></label><label>Email<input data-k="email" type="email" value="'+v('email')+'" maxlength="160" autocomplete="off"></label><label>Birthday<input data-k="birthday" type="date" value="'+(/^\d{4}/.test(x.birthday||'')?v('birthday'):'')+'"></label><label>Share (%)<input data-k="share" type="number" min="0" max="100" step="0.01" value="'+v('share')+'"></label><label>Role<input data-k="role" value="'+v('role')+'" maxlength="60" placeholder="e.g. Founder, Director"></label><label class="w">Note<input data-k="note" value="'+v('note')+'" maxlength="300"></label>'
+      +'<div class="stf-sh-b"><button type="button" class="btn btn-sm btn-gold" data-sh="save">Save</button>'+(i!=null?'<button type="button" class="btn btn-sm btn-outline" data-sh="del">Remove</button>':'<button type="button" class="btn btn-sm btn-outline" data-sh="cancel">Cancel</button>')+'</div></div>'; }
+  function shRender(){ var p=pane('shareholders'), L=(SH&&SH.people)||[], tot=L.reduce(function(a,x){ return a+(+x.share||0); },0);
+    var up=L.map(function(x){ return {x:x,d:shNext(x.birthday)}; }).filter(function(o){ return o.d!=null; }).sort(function(a,b){ return a.d-b.d; })[0];
+    var rows=L.map(function(x,i){ var d=shNext(x.birthday); return '<details class="stf-afr stf-shr"><summary><span class="stf-afn"><b>'+esc(x.name)+'</b><small>'+esc([x.role,x.email].filter(Boolean).join(' · ')||'Add email and role')+'</small></span>'+(d!=null&&d<=14?'<span class="stf-tag warn">'+(d===0?'Birthday today':'Birthday in '+d+' d')+'</span>':'')+'<span class="stf-fin-p">'+(x.share!=null?x.share+'%':'')+'</span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed"><p class="stf-note">Birthday: '+esc(shBday(x.birthday))+'</p>'+shForm(x,i)+'</div></details>'; }).join('');
+    p.innerHTML='<div class="stf-hero stf-shhero"><div><span>Shareholders</span><b>'+L.length+'</b><small>on the FTM board</small></div><div><span>Shares listed</span><b>'+(Math.round(tot*100)/100)+'%</b><small>of Follow The Market Ltd.</small></div><div><span>Next birthday</span><b>'+(up?esc(up.x.name.split(' ')[0]):'—')+'</b><small>'+(up?(up.d===0?'today':'in '+up.d+' days, '+esc(shBday(up.x.birthday))):'add birthdays below')+'</small></div></div>'
+      +'<p class="stf-note">The shareholders of Follow The Market Ltd. Only owners see this. Each shareholder gets the FTM birthday email on their birthday.</p>'
+      +'<div class="stf-fin-bar"><button type="button" class="btn btn-sm btn-gold" id="shAdd">+ Add a shareholder</button><span class="stf-note">'+(SH&&SH.updated?'Last changed '+esc(when(SH.updated))+(SH.by?' by '+esc(SH.by):''):'No shareholders yet.')+'</span></div><div id="shNew"></div>'
+      +fold('Shareholders',L.length,rows||'<p class="stf-note">No shareholders yet. Add the first one above.</p>',true)+'<div class="stf-out" id="shOut"></div>';
+    if(!p._shOn){ p._shOn=1; p.addEventListener('click',function(e){ if(e.target.id==='shAdd'){ p.querySelector('#shNew').innerHTML='<div class="stf-fold stf-fin-new"><div class="stf-fb"><h4 class="stf-fin-g">New shareholder</h4>'+shForm({})+'</div></div>'; return; }
+      var b=e.target.closest('[data-sh]'); if(!b) return; var f=b.closest('.stf-sh-f'), i=f.dataset.i===''?-1:+f.dataset.i, people=(SH.people||[]).slice();
+      if(b.dataset.sh==='cancel'){ p.querySelector('#shNew').innerHTML=''; return; }
+      if(b.dataset.sh==='del'){ if(!confirm('Remove '+people[i].name+' from the FTM board?')) return; people.splice(i,1); }
+      else { var x={}; f.querySelectorAll('[data-k]').forEach(function(q){ x[q.dataset.k]=q.value.trim(); }); if(!x.name){ f.querySelector('[data-k="name"]').focus(); return; } if(i>-1) x.id=people[i].id; if(i>-1) people[i]=x; else people.push(x); }
+      b.disabled=true; S({op:'board_save',people:people}).then(function(r){ SH=r; shRender(); var o=pane('shareholders').querySelector('#shOut'); if(o){ o.textContent='Saved.'; o.className='stf-out ok'; } }).catch(function(er){ b.disabled=false; var o=p.querySelector('#shOut'); if(o){ o.textContent='Could not save ('+(er.code||er.message)+').'; o.className='stf-out bad'; } }); }); }
+  }
   function finSvc(L){ if(!L.length) return ''; var lv={critical:['mandatory','Critical'],important:['important','Important'],optional:['optional','Optional']};
     var row=function(x){ var g=lv[x.level]||lv.important; return '<details class="stf-afr stf-svc"><summary><span class="stf-fin-dot g-'+g[0]+'" aria-hidden="true"></span><span class="stf-afn"><b>'+esc(x.name)+'</b><small>'+esc(x.use)+'</small></span><span class="stf-tag'+(x.level==='critical'?' warn':'')+'">'+g[1]+'</span><span class="stf-fin-p">'+esc(x.paid?x.cost:'Free')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
       +'<dl class="stf-svc-d"><dt>What for</dt><dd>'+esc(x.use)+'</dd><dt>Plan</dt><dd>'+esc(x.plan)+'</dd><dt>Cost</dt><dd>'+esc(x.cost)+'</dd><dt>Key or login</dt><dd>'+esc(x.key)+'</dd></dl></details>'; };

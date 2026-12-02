@@ -2151,5 +2151,12 @@
 "Trades grouped by the day of the week they closed.": "거래가 종료된 요일별로 묶었습니다.",
 "Days to recover": "회복까지 걸린 일수",
 "so far": "지금까지",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "1개월 <b>99€</b>부터 평생 이용 <b>4,999€</b>까지."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "1개월 <b>99€</b>부터 평생 이용 <b>4,999€</b>까지.",
+"Your birthday": "생일",
+"Optional. FTM sends you a birthday greeting on the day.": "선택 사항입니다. 생일 당일에 FTM이 축하 인사를 보내드립니다.",
+"Happy birthday from FTM": "FTM이 생일을 축하드립니다",
+"Happy birthday, {}!": "생일 축하드립니다, {}님!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "FTM 모두가 멋진 하루와 건강, 기쁨, 성장으로 가득한 한 해를 기원합니다.",
+"Thank you for being part of FTM Wealth Nation.": "FTM Wealth Nation의 일원이 되어 주셔서 감사합니다.",
+"Open your FTM account": "FTM 계정 열기"
 }

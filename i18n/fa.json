@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "معاملات بر اساس روزی از هفته که بسته شدند گروه‌بندی شده‌اند.",
 "Days to recover": "روزهای بازیابی",
 "so far": "تا کنون",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "از <b>99€</b> برای یک ماه تا <b>4,999€</b> مادام‌العمر."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "از <b>99€</b> برای یک ماه تا <b>4,999€</b> مادام‌العمر.",
+"Your birthday": "تاریخ تولد شما",
+"Optional. FTM sends you a birthday greeting on the day.": "اختیاری. FTM در روز تولدتان برایتان تبریک می‌فرستد.",
+"Happy birthday from FTM": "تولدت مبارک از طرف FTM",
+"Happy birthday, {}!": "تولدت مبارک، {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "همه ما در FTM برایتان روزی فوق‌العاده و سالی سرشار از سلامتی، شادی و رشد آرزو می‌کنیم.",
+"Thank you for being part of FTM Wealth Nation.": "از اینکه بخشی از FTM Wealth Nation هستید سپاسگزاریم.",
+"Open your FTM account": "حساب FTM خود را باز کنید"
 }

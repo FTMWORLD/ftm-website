@@ -2153,5 +2153,12 @@
 "Trades grouped by the day of the week they closed.": "Az ügyletek a zárás hete napja szerint csoportosítva.",
 "Days to recover": "Helyreállás napjai",
 "so far": "eddig",
-"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "<b>99€</b>-tól egy hónapra, egészen <b>4,999€</b>-ig egy életre."
+"From <b>99€</b> for one month to <b>4,999€</b> for lifetime.": "<b>99€</b>-tól egy hónapra, egészen <b>4,999€</b>-ig egy életre.",
+"Your birthday": "Az Ön születésnapja",
+"Optional. FTM sends you a birthday greeting on the day.": "Nem kötelező. Az FTM a napon születésnapi üdvözletet küld Önnek.",
+"Happy birthday from FTM": "Boldog születésnapot az FTM-től",
+"Happy birthday, {}!": "Boldog születésnapot, {}!",
+"Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.": "Az FTM minden munkatársa csodálatos napot és egészségben, örömben és fejlődésben gazdag évet kíván Önnek.",
+"Thank you for being part of FTM Wealth Nation.": "Köszönjük, hogy az FTM Wealth Nation része.",
+"Open your FTM account": "Nyissa meg FTM-fiókját"
 }
