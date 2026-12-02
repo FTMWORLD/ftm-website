@@ -15,7 +15,7 @@ const BASE = process.argv[2] || 'http://localhost:8765';
     { id: 'c', email: 'cy@x.com', user_metadata: { birthday: '1990-12-24' } },
     { id: 'd', email: 'leap@x.com', email_confirmed_at: conf, user_metadata: { birthday: '2000-02-29', name: 'Lea' } }
   ];
-  const board = { people: [Board.clean({ name: 'Grace Board', email: 'grace@x.com', birthday: '1970-12-24', share: 30 }), Board.clean({ name: 'Ada Obi', email: 'ada@x.com', birthday: '1990-12-24' })] };
+  const board = { people: [{ name: 'Grace Board', email: 'grace@x.com', birthday: '1970-12-24' }, { name: 'Ada Obi', email: 'ada@x.com', birthday: '1990-12-24' }] };
   const mails = []; const send = async m => { mails.push(m); };
   const at = d => Date.parse(d + 'T09:00:00Z');
   let r = await B.run(admin, { now: at('2026-12-24'), users, board, send });

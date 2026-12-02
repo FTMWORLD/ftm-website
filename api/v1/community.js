@@ -373,7 +373,7 @@ module.exports = async function handler(req, res) {
       const srole = await StaffLib.role(admin, user);
       if (!srole) return res.status(403).json({ ok: false, error: 'STAFF_ONLY' });
       const op = String(body.op || '');
-      if (op === 'check') return res.status(200).json({ ok: true, staff: true, role: srole });
+      if (op === 'check') return res.status(200).json({ ok: true, staff: true, role: srole, perms: await StaffLib.perms(admin, user, srole) });
       if (srole === 'support' && op === 'post') return res.status(403).json({ ok: false, error: 'NOT_FOR_SUPPORT' });
       const allUsers = async () => { const out = []; for (let page = 1; page <= 20; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); out.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; } return out; };
       if (op === 'overview') {

@@ -1,29 +1,43 @@
-/* FTM board (owner 2 Dec 2026): the shareholders of Follow The Market Ltd., kept in the staff console.
-   Stored in staff/board.json. Owners only. Each shareholder: name, email, birthday, share and a note.
-   The birthday cron (api/v1/birthday-cron.js) also greets shareholders on their birthday. */
+/* FTM shares (owner 2 Dec 2026): the shareholders of Follow The Market Ltd. in the staff console (tab "Shares").
+   Stored only in the private bucket at staff/shares.json, never in this public repository. Owners (or a team member
+   given the "shares" right) see and change it. Collections:
+     holders     principal or public shareholder: name, group, share %, since (YYYY-MM), serial, email, birthday, role, note
+     investments money a holder put in: holder id, date, amount, currency, note
+     payouts     money paid to a holder: holder id, date, amount, currency, kind (dividend, birthday bonus, payout), note
+     prices      share price per year: year, price of 1%, currency
+     rules       short text rules (when payouts happen, how the price rises)
+     events      meetings and dates: title, date or "last Saturday of December", status, note
+   The birthday cron (api/v1/birthday-cron.js) greets holders with an email and a birthday on their birthday. */
 const P = require('./push');
-const FILE = 'staff/board.json';
+const FILE = 'staff/shares.json';
+const CURS = ['EUR', 'USD', 'GBP', 'NGN'];
 function id() { return Math.random().toString(36).slice(2, 10); }
-function clean(x) {
-  const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
-  const email = s(x.email, 160).toLowerCase(), bd = s(x.birthday, 10), sh = x.share === '' || x.share == null ? null : +x.share;
-  return {
-    id: /^[a-z0-9]{4,12}$/.test(String(x.id || '')) ? String(x.id) : id(),
-    name: s(x.name, 80) || 'Unnamed',
-    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
-    birthday: /^\d{4}-\d{2}-\d{2}$/.test(bd) || /^--\d{2}-\d{2}$/.test(bd) ? bd : null,
-    share: sh != null && isFinite(sh) && sh >= 0 && sh <= 100 ? Math.round(sh * 100) / 100 : null,
-    role: s(x.role, 60), note: s(x.note, 300)
-  };
-}
+const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+const num = v => { if (v === '' || v == null) return null; const x = +v; return isFinite(x) ? Math.round(x * 100) / 100 : null; };
+const date = v => { const d = s(v, 10); return /^\d{4}-\d{2}(-\d{2})?$/.test(d) || /^--\d{2}-\d{2}$/.test(d) ? d : null; };
+const cur = v => CURS.indexOf(String(v || '').toUpperCase()) !== -1 ? String(v).toUpperCase() : 'EUR';
+const keep = x => /^[a-z0-9]{4,12}$/.test(String(x || '')) ? String(x) : id();
+const CLEAN = {
+  holders: x => { const e = s(x.email, 160).toLowerCase(), sh = num(x.share); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', group: x.group === 'public' ? 'public' : 'principal', share: sh != null && sh >= 0 && sh <= 100 ? sh : null, since: date(x.since), serial: s(x.serial, 12), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', birthday: date(x.birthday), role: s(x.role, 60), note: s(x.note, 400) }; },
+  investments: x => ({ id: keep(x.id), holder: s(x.holder, 12), date: date(x.date), amount: num(x.amount), cur: cur(x.cur), note: s(x.note, 200) }),
+  payouts: x => ({ id: keep(x.id), holder: s(x.holder, 12), date: date(x.date), amount: num(x.amount), cur: cur(x.cur), kind: ['dividend', 'birthday bonus', 'payout'].indexOf(x.kind) !== -1 ? x.kind : 'payout', note: s(x.note, 200) }),
+  prices: x => ({ id: keep(x.id), year: /^\d{4}$/.test(String(x.year)) ? String(x.year) : '', price: num(x.price), cur: cur(x.cur), note: s(x.note, 200) }),
+  rules: x => ({ id: keep(x.id), text: s(x.text, 300) }),
+  events: x => ({ id: keep(x.id), title: s(x.title, 100) || 'Event', date: date(x.date), rule: x.rule === 'last-saturday-december' ? x.rule : '', status: ['planned', 'decided', 'done', 'not yet decided'].indexOf(x.status) !== -1 ? x.status : 'planned', note: s(x.note, 300) })
+};
+const KEYS = Object.keys(CLEAN);
+function clean(doc) { const out = {}; KEYS.forEach(k => { out[k] = (Array.isArray(doc && doc[k]) ? doc[k] : []).slice(0, 2000).map(CLEAN[k]); }); return out; }
+const EMPTY = () => Object.assign(clean({}), { events: [CLEAN.events({ title: 'End of year meeting', rule: 'last-saturday-december', status: 'not yet decided', note: 'Every year on the last Saturday of December. Start year to be decided by the owner.' })] });
 async function get(admin) {
   const f = await P.read(admin, FILE, null);
-  return f && Array.isArray(f.people) ? f : { people: [], updated: null, by: null };
+  return f && Array.isArray(f.holders) ? f : Object.assign(EMPTY(), { updated: null, by: null });
 }
-async function save(admin, people, by) {
-  if (!Array.isArray(people) || people.length > 200) return { ok: false, error: 'BAD_LIST' };
-  const out = { people: people.map(clean), updated: new Date().toISOString(), by: String(by || '') };
+async function save(admin, doc, by) {
+  if (!doc || typeof doc !== 'object') return { ok: false, error: 'BAD_DATA' };
+  const out = Object.assign(clean(doc), { updated: new Date().toISOString(), by: String(by || '') });
   await P.write(admin, FILE, out);
   return Object.assign({ ok: true }, out);
 }
-module.exports = { get, save, clean, FILE };
+/* For the birthday cron: everyone with an email and a birthday. */
+async function people(admin) { const d = await get(admin); return (d.holders || []).filter(h => h.email && h.birthday).map(h => ({ name: h.name, email: h.email, birthday: h.birthday })); }
+module.exports = { get, save, clean, people, FILE, KEYS };

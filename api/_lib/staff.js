@@ -27,4 +27,14 @@ function isStaff(user) {
   const e = String((user && user.email) || '').toLowerCase();
   return !!e && !!(user && user.email_confirmed_at) && (/@ftmwealthnation\.com$/.test(e) || owners().indexOf(e) !== -1);
 }
-module.exports = { role, isStaff, team, saveTeam, owners, _reset: () => { cache = { at: 0, members: null }; } };
+/* Rights only owners have, unless an owner grants them to a team member (owner 2 Dec 2026):
+   finance = change Finance and services, team = add or change team members, shares = see and change Shares,
+   aff_master = make an affiliate a master. Everyone on the team can see the other sections. */
+const PERMS = ['finance', 'team', 'shares', 'aff_master'];
+async function perms(admin, user, r) {
+  if (r === 'owner') return PERMS.slice();
+  const e = String((user && user.email) || '').toLowerCase();
+  let m = null; try { m = (await team(admin)).find(x => x.email === e); } catch (err) { m = null; }
+  return ((m && m.perms) || []).filter(x => PERMS.indexOf(x) !== -1);
+}
+module.exports = { role, perms, PERMS, isStaff, team, saveTeam, owners, _reset: () => { cache = { at: 0, members: null }; } };

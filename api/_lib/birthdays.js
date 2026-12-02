@@ -37,7 +37,7 @@ async function run(admin, o) {
   const send = o.send || (m => Mail.sendMail(m));
   let users = o.users;
   if (!users) { users = []; for (let page = 1; page <= 50; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); users.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; } }
-  const board = o.board || await require('./board').get(admin);
+  const board = o.board || { people: await require('./board').people(admin) };
   const S = await P.read(admin, STATE, { year, sent: [] });
   if (S.year !== year) { S.year = year; S.sent = []; }
   const sent = new Set(S.sent || []); let n = 0;

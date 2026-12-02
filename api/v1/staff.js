@@ -163,15 +163,23 @@ module.exports = async function handler(req, res) {
     const role = me ? await StaffLib.role(admin, me) : null;
     if (!role) return res.status(403).json({ ok: false, error: 'STAFF_ONLY' });
     const op = String(body.op || ''), by = me.email;
-    if (role === 'support' && (op === 'broadcast' || op.indexOf('letter_') === 0)) return res.status(403).json({ ok: false, error: 'NOT_FOR_SUPPORT' });
-    if (op.indexOf('team') === 0 && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    const my = await StaffLib.perms(admin, me, role), can = p => my.indexOf(p) !== -1;
+    if ((op === 'team_add' || op === 'team_role' || op === 'team_remove') && !can('team')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if (op === 'team_perms') {
+      if (role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const e = String(body.email || '').trim().toLowerCase(), T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
+      if (i === -1) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      const pp = (Array.isArray(body.perms) ? body.perms : []).filter(x => StaffLib.PERMS.indexOf(x) !== -1);
+      T[i] = Object.assign({}, T[i], { perms: pp }); await StaffLib.saveTeam(admin, T); await logIt(admin, by, 'team_perms', e, pp.join(', ') || 'none');
+      return res.status(200).json({ ok: true, message: e + (pp.length ? ' can now: ' + pp.join(', ') : ' has no extra rights now') + '.' });
+    }
     // FTM finance (owner 25 Nov 2026): what FTM pays for; owners only
-    if (op.indexOf('fin_') === 0 && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if (op === 'fin_save' && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'fin_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/finance').get(admin), { services: require('../_lib/services').LIST }));
     // FTM board (owner 2 Dec 2026): shareholders; owners only
-    if (op.indexOf('board_') === 0 && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if (op.indexOf('board_') === 0 && !can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'board_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/board').get(admin)));
-    if (op === 'board_save') { const r = await require('../_lib/board').save(admin, body.people, by); return res.status(r.ok ? 200 : 400).json(r); }
+    if (op === 'board_save') { const r = await require('../_lib/board').save(admin, body.doc, by); return res.status(r.ok ? 200 : 400).json(r); }
     if (op === 'fin_save') { const r = await require('../_lib/finance').save(admin, body.items, by); return res.status(r.ok ? 200 : 400).json(r); }
 
     // FTM affiliate programme (owner 21 Nov 2026): applications, approval (link + code + Stripe 5% code), money owed, monthly payout
@@ -188,6 +196,7 @@ module.exports = async function handler(req, res) {
       if (r.aff) r.aff = { code: r.aff.code, status: r.aff.status, promoError: r.aff.promoError || null };
       return res.status(r.ok ? 200 : 400).json(r);
     }
+    if ((op === 'aff_master' || op === 'aff_unmaster') && !can('aff_master')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'aff_master' || op === 'aff_unmaster') { const r = await require('../_lib/affiliate').setMaster(admin, body.code, op === 'aff_master', by); return res.status(r.ok ? 200 : 400).json(r); }
     if (op === 'aff_promo') { const r = await require('../_lib/affiliate').retryPromo(admin, body.code); return res.status(200).json(r); }
     if (op === 'aff_paid') { const r = await require('../_lib/affiliate').markPaid(admin, body.code, by, body.tx); return res.status(r.ok ? 200 : 400).json(r); }
@@ -195,14 +204,15 @@ module.exports = async function handler(req, res) {
     if (op === 'team') {
       const T = await StaffLib.team(admin, true), users = await allUsers(admin), byMail = {}; users.forEach(u => { if (u.email) byMail[u.email.toLowerCase()] = u; });
       const row = (e, r, fixed, extra) => { const u = byMail[e]; return Object.assign({ email: e, role: r, fixed: !!fixed, has_login: !!u, confirmed: !!(u && u.email_confirmed_at), last_login: u ? u.last_sign_in_at || null : null }, extra || {}); };
-      const list = StaffLib.owners().map(e => row(e, 'owner', true)).concat(T.filter(m => StaffLib.owners().indexOf(m.email) === -1).map(m => row(m.email, m.role, false, { name: m.name || '', added_by: m.by || '', added_at: m.at || null })));
+      const list = StaffLib.owners().map(e => row(e, 'owner', true)).concat(T.filter(m => StaffLib.owners().indexOf(m.email) === -1).map(m => row(m.email, m.role, false, { name: m.name || '', added_by: m.by || '', added_at: m.at || null, perms: m.perms || [] })));
       users.forEach(u => { const e = String(u.email || '').toLowerCase(); if (/@ftmwealthnation\.com$/.test(e) && !list.some(x => x.email === e)) list.push(row(e, 'staff', true)); });
-      return res.status(200).json({ ok: true, me: by, members: list });
+      return res.status(200).json({ ok: true, me: by, members: list, perms: StaffLib.PERMS });
     }
     if (op === 'team_add' || op === 'team_role' || op === 'team_remove') {
       const e = String(body.email || '').trim().toLowerCase(), r = ['owner', 'staff', 'support'].indexOf(body.role) !== -1 ? body.role : 'support';
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return res.status(400).json({ ok: false, error: 'EMAIL_INVALID' });
       if (StaffLib.owners().indexOf(e) !== -1) return res.status(400).json({ ok: false, error: 'FIXED_OWNER' });
+      if (r === 'owner' && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
       if (e === String(by).toLowerCase()) return res.status(400).json({ ok: false, error: 'NOT_YOURSELF' });
       const T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
       if (op === 'team_remove') {
