@@ -4176,8 +4176,8 @@ body.op-lock{overflow:hidden}
       <button class="app-nav-item" data-view="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/></svg><span>Community</span></button>
       <button class="app-nav-item" data-view="charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M4 9h6M14 14h6"/></svg><span>Charts</span></button>
       <button class="app-nav-item nav-aff" data-view="aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 7h5M18.5 4.5v5"/><path d="M15 14.5h6M15 18h4"/></svg><span>Affiliate</span></button>
-      <button class="app-nav-item nav-kyc" data-view="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="kyc-lb"><span>Know Your Customer (KYC)</span><em class="kyc-dot" id="kycDot">Verify your KYC</em></span><i class="kyc-ok" id="kycOk" hidden aria-label="Completed"></i></button>
       <button class="app-nav-item nav-shares" data-view="shares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>FTM shares</span></button>
+      <button class="app-nav-item nav-kyc" data-view="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="kyc-lb"><span>Know Your Customer (KYC)</span><em class="kyc-dot" id="kycDot">Verify your KYC</em></span><i class="kyc-ok" id="kycOk" hidden aria-label="Completed"></i></button>
       <div class="sb-foot">
         <button type="button" class="sb-pill js-app-ai"><i></i>Ask here</button>
         <div class="sb-user"><span class="sb-av" id="sbAv">F</span><div><b id="sbEmail">&mdash;</b><small>FTM client</small><span class="sb-cid" id="sbCidW" hidden><small>Client ID</small> <em id="sbCid"></em></span></div></div>
@@ -12445,7 +12445,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>
 (function(){
-  var LINK='';
+  var LINK='https://buy.stripe.com/cNi8wO4TN3ta6Fk2Jm7wA0n';
   var tr=function(x){ var I=window.FTM_I18N||window.I18NE; return (I&&I.t)?I.t(x):x; }, esc=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }, box=null;
   function close(){ if(box){ box.hidden=true; document.body.classList.remove('ss-lock'); } }
   function me(){ var F=window.FTM; return F&&F.session&&F.session.email?String(F.session.email):''; }
