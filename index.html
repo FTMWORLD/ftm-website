@@ -3304,6 +3304,7 @@ body.op-lock{overflow:hidden}
 .um-sup{display:flex!important;align-items:center;justify-content:space-between}.um-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:4px}.um-sup[aria-expanded="true"] .um-chev{transform:rotate(-135deg)}
 .um-sub{margin:0 0 4px 12px;padding-left:8px;border-left:2px solid #e3e6f0}.um-sub[hidden]{display:none}.um-sub .um-i{font-size:13.5px;padding:8px 10px}
 .shp-hero{text-align:center}.shp-hero svg{width:56px;height:56px}.shp-hero h3{margin:10px 0 4px;font-size:24px;color:#0B1440}.shp-hero p{margin:0;color:#5b6478}.shp-vision{margin:16px 0;padding:12px 14px;border-radius:12px;background:#0B1440;color:#E3B62F;font-weight:700;text-align:center;line-height:1.4}.shp-price{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px}.shp-price b{font-size:34px;color:#0B1440}.shp-price span{color:#5b6478}.shp-modal .btn{display:flex;justify-content:center;width:100%;margin:8px 0 0}.shp-safe,.shp-need{text-align:center;font-size:13px;color:#5b6478;margin:8px 0 0}
+.btn-blue{background:#2450d6;color:#fff;border:1px solid #2450d6;box-shadow:0 8px 22px rgba(36,80,214,.4)}.btn-blue:hover{background:#2d5ef0;border-color:#2d5ef0;color:#fff}
 </style>
 <script>
 (function(){
@@ -3387,7 +3388,7 @@ body.op-lock{overflow:hidden}
             <a href="#invest">Work out your share<small>An example of how your profit share is worked out.</small></a>
           </div>
           <div class="dd-cta"><span class="gs-reel dx-reel dd-reel r2" aria-hidden="true"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path class="gr-a" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3 L120 50 L0 50 Z"/><path class="gr-l" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3"/></svg><span class="gr-s" style="animation-delay:0.0s"><b>50%</b><small>of the profit is yours</small></span><span class="gr-s" style="animation-delay:2.5s"><b>No broker</b><small>nothing to set up</small></span><span class="gr-s" style="animation-delay:5.0s"><b>20% a year</b><small>of your profit share, from month 13</small></span><span class="gr-s" style="animation-delay:7.5s"><b>5 years</b><small>one simple contract</small></span><i class="gr-live">FTM</i></span>
-            <b>Invest without opening a broker account</b>
+            <b>Invest with FTM or own FTM shares</b>
             <p>No broker and nothing to install. Deposit into the FTM account, follow it in your client area and share in the profit over a 5-year contract.</p>
             <a class="btn btn-red btn-sm js-invest" href="#invest">Invest now</a>
           </div>
@@ -3837,8 +3838,8 @@ body.op-lock{overflow:hidden}
       <picture class="inv-banner-img"><source srcset="/invest-consult.webp?v=2" type="image/webp"><img src="/invest-consult.jpg?v=2" alt="" width="1200" height="998" loading="lazy" decoding="async"><video class="inv-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="/invest-consult.mp4?v=1" data-poster="/invest-consult-poster.jpg?v=1"></video></picture>
       <div class="inv-banner-txt">
         <p class="inv-eyebrow">FTM Investment</p>
-        <h2 class="inv-title">Invest without opening a broker account</h2>
-        <p class="inv-lead">Deposit with FTM and share in the profit. No broker, nothing to install.</p>
+        <h2 class="inv-title">Invest with FTM or own FTM shares</h2>
+        <p class="inv-lead">Deposit in the FTM master account and share in the profit. No broker, nothing to install.</p>
       </div>
     </div>
 
@@ -3876,7 +3877,7 @@ body.op-lock{overflow:hidden}
 
     <div class="inv-cta">
       <a class="btn btn-red js-invest" href="#invest">Invest now</a>
-      <button class="btn btn-outline js-shares" type="button">FTM shares</button>
+      <button class="btn btn-blue js-shares" type="button">FTM shares</button>
     </div>
     <p class="inv-faq"><a class="js-faq" href="#faq">Questions? Read the FAQ <span aria-hidden="true">&rarr;</span></a></p>
 
@@ -12457,7 +12458,7 @@ tick();setInterval(tick,5000);})();
     var em=me(), buy=LINK?LINK+(LINK.indexOf('?')>-1?'&':'?')+'prefilled_email='+encodeURIComponent(em):'mailto:ftmwebnation@gmail.com?subject='+encodeURIComponent('FTM shares')+'&body='+encodeURIComponent('1 share (1%) · 5,000€ · '+em);
     box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#152a7a"/><path d="M12 32l8-8 6 5 10-12" stroke="#E3B62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="shpT">'+esc(tr('FTM shares'))+'</h3><p>'+esc(tr('Own a part of Follow The Market Ltd.'))+'</p></div>'
       +'<p class="shp-vision">'+esc(tr('FTM is projected to be a $1 trillion company by 2030.'))+'</p>'
-      +'<div class="shp-price"><b>5,000€</b><span>'+esc(tr('One share is 1% of FTM.'))+'</span></div>'
+      +'<div class="shp-price"><b>5,000€</b><span>'+esc(tr('1% of FTM public shares.'))+'</span></div>'
       +(em?'<a class="btn btn-red shp-buy" href="'+esc(buy)+'"'+(LINK?' target="_blank" rel="noopener"':'')+'>'+esc(tr('Buy 1 share · 5,000€'))+'</a>'+(LINK?'<p class="shp-safe">'+esc(tr('Secure payment by Stripe'))+'</p>':'')
           :'<p class="shp-need">'+esc(tr('You need an FTM account to buy shares. It takes one minute.'))+'</p><button type="button" class="btn btn-red shp-join">'+esc(tr('Create your account to buy shares'))+'</button>')
       +'<a class="btn btn-outline shp-perf" href="/performance.html">'+esc(tr('See performance'))+'</a>';
