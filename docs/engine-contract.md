@@ -4,6 +4,32 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-02 — A GATE'S THROW-AWAY ROW IS NEVER PICKED BY A LIVE JOB (test-row fence; live 16:48 Berlin with the owner's "Yes, deploy", API restarted 16:53)
+
+At 00:47 the live validator picked trading account 7872 — a throw-away row of the deploy gate verify-password-change — and
+tried its dummy login at the broker. Harmless that time; never again:
+
+- `src/services/test-rows.js` says what a test row is: a customer whose auth_subject starts with `verify-` or whose email
+  ends in `@example.invalid` (every gate's pattern), and that customer's accounts. The engine's own end-to-end customers
+  (`ftm-e2e-test`, `ftm-e2e-newcustomer`) are NOT test rows: they exist to be handled like paying customers.
+- Every live job's account-picking SQL carries the fence: validator pick, provisioner candidate rule (+ its explain line
+  `not a throw-away test row`), statistics-sync pick, relauncher running-terminal rule, basic-alerts heartbeat, self-audit
+  copies/heartbeat, customer mail, planner eligibility, feed-movement, validation-health, leaderboard candidates and visible
+  board, investment overview/alerts, statement-lag, terminal-watch, equity history. 25 statements fenced, 18 single-row-by-id
+  reads unchanged.
+- The gate `scripts/verify-test-rows.js` ENUMERATES the statements itself: from the six job scripts and the planner it follows
+  every import and lists every SQL that reads ftm.trading_accounts or ftm.customers; an unfenced one fails the deploy gate.
+  Then, inside one rolled-back transaction, four throw-away customers (both patterns, each alone, and a control) prove the
+  validator pick, statistics pick, provisioner explain, validation-health, feed-movement and customer mail skip the test rows
+  and keep the control. 32/32.
+- Gates see their own rows through a session switch (`SET ftm.include_test_rows = 'on'` on the gate's own connection);
+  no live job file mentions it (checked by the gate) and a fresh connection has it off (checked live). A gate that starts its
+  own copy of the API in its process (verify-leaderboard, verify-investment) sets the switch for that whole process through the standard
+  connection-options variable PGOPTIONS, so its in-process API pool sees its rows too.
+- Website: nothing changes for customers. Operator: three leftover test customers of 4 Nov (verify-one-active) are deleted only with
+  the owner's own yes (asked separately).
+
+
 ## 2026-12-02 — EVERY ENGINE JOB IS WATCHED, EVERY DATA FEED MUST KEEP MOVING; THE WEBSITE-REQUESTS READER FINALLY RUNS (live 01:24 Berlin with the owner's "Yes, switch it on"; job files live at once, no API restart)
 
 WEBSITE: nothing to change. No API field changed. Answers below to REQ-013; REQ-014 and REQ-015 are with the owner and get their own entry.
