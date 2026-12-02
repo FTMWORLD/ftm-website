@@ -538,5 +538,9 @@
   {
     "date": "2026-12-02",
     "text": "On phones the music button now sits in the bottom Activate bar instead of floating over the page, and it always responds to a tap."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Client area: smoother scrolling and less work while it sits open, most noticeable on phones."
   }
 ]
