@@ -1239,6 +1239,88 @@
     ]
    ],
    "note": "Shows the compare tool only (market names, no figures or lines that cannot be checked). Earlier FTM pictures (plan rule). Jon only."
+  },
+  {
+   "date": "2026-12-03",
+   "slot": "09:30",
+   "stage": "Pillar · Time",
+   "format": "Day in the life of the machine: world clock",
+   "audience": "people in different time zones, busy people",
+   "sound": "news",
+   "voice": "Jon only",
+   "title": "While you sleep",
+   "vote": {
+    "q": "When do you check?",
+    "a": "Morning",
+    "b": "Night"
+   },
+   "open": "Two in the morning in Lagos. You're asleep!",
+   "scenes": [
+    [
+     "mumbai",
+     "Sunrise in Mumbai. The markets are already moving!"
+    ],
+    [
+     "london",
+     "Nine o'clock in London. Gold wakes up!"
+    ],
+    [
+     "machine",
+     "FTM Machine follows all of it, on your own account!"
+    ],
+    [
+     "rules",
+     "Fixed rules. No sleep needed!"
+    ],
+    [
+     "cta",
+     "When do you check? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "note": "No ChatGPT images for 3 Dec by the evening, so earlier FTM pictures are used (plan rule). Jon only."
+  },
+  {
+   "date": "2026-12-03-1300",
+   "slot": "13:00",
+   "stage": "Reality · Mothers",
+   "format": "Text-on-screen story",
+   "audience": "mothers who do it all",
+   "sound": "cinema",
+   "voice": "Jon only",
+   "title": "January school fees",
+   "vote": {
+    "q": "January is…",
+    "a": "Ready",
+    "b": "Not yet"
+   },
+   "open": "Every January, the same list!",
+   "scenes": [
+    [
+     "fees",
+     "School fees. Uniforms. Books."
+    ],
+    [
+     "jobs",
+     "She works two jobs. No time for charts!"
+    ],
+    [
+     "machine",
+     "So she let FTM Machine do the watching!"
+    ],
+    [
+     "own",
+     "It's her own account, in her name. And she can pause it whenever she wants!"
+    ],
+    [
+     "plan",
+     "Plan for January in December!"
+    ],
+    [
+     "cta",
+     "Is your January ready? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "note": "Earlier FTM pictures of one mother (25 Nov set), no ChatGPT images in. Jon only."
   }
  ],
  "2026-11-24-1800": {

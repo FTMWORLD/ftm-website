@@ -97,36 +97,22 @@ def pick(lst, o, k=0):
 
 
 def day_set(d):
-    y = latest_before(d)
-    dt = datetime.date.fromisoformat(y['date']); mon = MON[dt.month - 1]; f = month_facts(y)
-    yd = 'Yesterday' if (datetime.date.fromisoformat(d) - dt).days == 1 else WD[dt.weekday()]
-    up = y['pct'] >= 0
-    if up:
-        s11 = {'kicker': yd + ' on FTM', 'hook': yd + ', while you worked:', 'big': pc(y['pct']), 'bigTone': 'up',
-               'bigLabel': '%d trades on the live account' % y['trades']}
-    else:  # owner 18 Oct: lead with the best results -> the month's best real day
-        bd = max(y.get('cal') or [{'date': y['date'], 'pct': y['pct']}], key=lambda c: c.get('pct', 0)); tmon, tmtd = mon, y.get('mtd')
-        if bd.get('pct', 0) <= 0:
-            # 1 Dec 2026: on 2 Dec the month's only day was a loss day and the story read "Best day in December: -0.61%".
-            # A month with no profit day yet proves nothing: show last month's best day and last month's result instead.
-            try:
-                pl = (dt.replace(day=1) - datetime.timedelta(days=1)); py = fetch(pl.isoformat())
-                pb = max(py.get('cal') or [], key=lambda c: c.get('pct', 0))
-                if pb and pb.get('pct', 0) > 0: bd, tmon, tmtd = pb, MON[pl.month - 1], py.get('mtd')
-            except Exception:
-                pass
-        bdt = datetime.date.fromisoformat(bd['date'])
-        s11 = {'kicker': 'Best day in ' + tmon, 'hook': 'One day. <b>One account.</b>', 'big': pc(bd['pct']), 'bigTone': 'up' if bd['pct'] > 0 else 'down',
-               'bigLabel': '%s %d %s on the live account' % (WD[bdt.weekday()], bdt.day, tmon[:3])}
-        if tmon != mon: s11['title'] = ('%s on FTM: <b>%s</b>' % (tmon, pc(tmtd))) if tmtd is not None and tmtd > 0 else 'Every trade shown.'
-    s11.setdefault('title', ('%s so far: <b>%s</b>' % (mon, pc(y['mtd']))) if y.get('mtd') is not None and (up or y['mtd'] > 0) else 'Every trade shown.')
-    s11.update({
-           'chips': ['All trades taken in our customers\' accounts automatically, while they live their life.'], 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1})  # owner 1 Dec: every result says it was automatic
-    m = y.get('mtd')
-    s17 = {'kicker': 'Live account · ' + mon, 'hook': 'While you were busy,', 'big': pc(m) if m is not None else '%d trades' % f['trades'],
-           'bigTone': 'up' if (m or 0) >= 0 else 'down', 'bigLabel': mon + ' so far on FTM',
-           'title': 'Every trade shown. <b>%d profit days, %d loss days.</b>' % (f['green'], f['red']),
-           'chips': ['%d trades' % f['trades'], '5 markets', '24/7'], 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 2}
+    # owner 2 Dec 2026: no daily, weekly-so-far or month-so-far results on social media (only the Saturday weekly and the monthly
+    # results on the 1st). The two proof stories show trust engine facts (7 years on real ticks) instead, taken from the facts the
+    # 6 p.m. posts already used (social/plan/trust-facts.json), so a story never spends a fact before its 6 p.m. post.
+    dt = datetime.date.fromisoformat(d)
+    TF = json.load(open(os.path.join(HERE, '..', 'plan', 'trust-facts.json')))
+    byid = {x['id']: x for x in TF['facts']}
+    seen = []
+    for u in TF.get('used', []):
+        if u['id'] in byid and u['id'] not in seen and u.get('date', '9999') < d: seen.append(u['id'])
+    if len(seen) < 2: seen = [x['id'] for x in TF['facts'][:3]]
+    od0 = dt.toordinal()
+    f1, f2 = byid[seen[od0 % len(seen)]], byid[seen[(od0 + 1) % len(seen)]]
+    s11 = {'kicker': 'Trust engine · 2020 to 2026', 'hook': 'Tested on <b>real market ticks:</b>', 'big': f1['figure'], 'bigTone': 'up',
+           'bigLabel': f1['fact'], 'title': 'Every trade is on <b>our website.</b>', 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1}
+    s17 = {'kicker': 'Trust engine · 7 years', 'hook': 'Fixed rules. <b>7 years tested.</b>', 'big': f2['figure'], 'bigTone': 'up',
+           'bigLabel': f2['fact'], 'title': 'Every trade is on <b>our website.</b>', 'chips': ['5 markets', '24/7', 'No emotions'], 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 2}
     o = datetime.date.fromisoformat(d).toordinal() * 3
     br = []
     for k in range(3):
@@ -136,15 +122,15 @@ def day_set(d):
     myth = {'kicker': 'Myth vs fact', 'hook': 'Heard this <b>before?</b>', 'myth': my, 'fact': fa, 'theme': 'night', 'cta': 'See the facts', 'seed': dt.day * 5 + 11}
     ph, pt = pick(POVS, od)
     pov = {'kicker': 'POV', 'hook': ph, 'title': pt, 'theme': 'navy', 'cta': 'Tap the link in our bio', 'seed': dt.day * 5 + 13}
-    quiz = {'kicker': 'Quick question', 'hook': 'Today on FTM: <b>profit day or loss day?</b>', 'opts': ['Profit day', 'Loss day'],
-            'title': 'Reply with A or B. <b>The answer: today at 6 p.m.</b>', 'theme': 'gold', 'cta': 'Follow for the answer', 'seed': dt.day * 5 + 17}
+    quiz = {'kicker': 'Quick question', 'hook': 'What decides <b>your trades?</b>', 'opts': ['My feelings', 'Fixed rules'],
+            'title': 'FTM MACHINE: <b>fixed rules only.</b>', 'theme': 'gold', 'cta': 'Tap the link in our bio', 'seed': dt.day * 5 + 17}
     try:
         news = json.load(open(os.path.join(HERE, '..', 'plan', 'news.json'))).get(d)
     except Exception:
         news = None
-    s17['theme'] = 'gold' if s17.get('bigTone') == 'up' else 'navy'
+    s17['theme'] = 'gold'
     first = dict(news, seed=dt.day * 5 + 19) if news else (myth if od % 2 else pov)
-    mid = quiz if news or od % 2 == 0 else myth
+    mid = myth if (od % 2 == 0 and not news) else quiz  # 2 Dec 2026: on odd days 08:00 was already the myth, so 13:00 repeated it
     plan = [('0800', first), ('1030', s11), ('1300', mid), ('1530', s17), ('1800', pov if (news or od % 2) else br[0])]
     used = None
     for i, (slot, cfg) in enumerate(plan):

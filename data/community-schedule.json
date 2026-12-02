@@ -53,5 +53,27 @@
    "One big month",
    "7 years of proof"
   ]
+ },
+ {
+  "id": "vid-2026-12-03",
+  "at": "2026-12-03T08:30:00Z",
+  "text": "2 a.m. in Lagos, sunrise in Mumbai, 9 a.m. in London: the markets never sleep when you do.\nFTM MACHINE follows them by fixed rules, on your own account, around the clock. Every trade is on our website.\nWhen do you check?",
+  "video": "/social/posts/v2/vid-2026-12-03-nc.mp4",
+  "poster": "/social/posts/v2/vid-2026-12-03-cover.jpg",
+  "poll": [
+   "Morning",
+   "Night"
+  ]
+ },
+ {
+  "id": "vid-2026-12-03-1300",
+  "at": "2026-12-03T12:00:00Z",
+  "text": "Every January, the same list: school fees, uniforms, books.\nShe works two jobs and has no time for charts, so FTM MACHINE does the watching, on her own account, in her name. She can pause it any time.\nPlan for January in December. January is…",
+  "video": "/social/posts/v2/vid-2026-12-03-1300-nc.mp4",
+  "poster": "/social/posts/v2/vid-2026-12-03-1300-cover.jpg",
+  "poll": [
+   "Ready",
+   "Not yet"
+  ]
  }
 ]
