@@ -9,7 +9,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false; ['pointerdown','mousedown','click','keydown','touchend'].forEach(k=>addEventListener(k,e=>{ if(e.isTrusted) act=true; },true));
   window.AudioContext=class extends AC{ constructor(...a){ super(...a); if(!act) super.suspend(); } get state(){ return act?super.state:'suspended'; } resume(){ return act?super.resume():Promise.reject(new Error('blocked')); } }; })();`;
 (async()=>{ const b=await pw.chromium.launch({args:['--autoplay-policy=user-gesture-required']});
-  for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}]]){
+  for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}],['small phone',{width:360,height:740}]]){
     const c=await b.newContext({viewport:vp}); await c.addInitScript(BLOCK); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(800);
@@ -28,6 +28,12 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
     const r=await p.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), f=document.querySelector('.float-support .fs-btn,.float-support button'); const q=f?f.getBoundingClientRect():null; return {a:[a.left,a.top,a.right,a.bottom], f:q&&[q.left,q.top,q.right,q.bottom], vw:innerWidth, vh:innerHeight}; });
     const over=r.f && !(r.a[2]<=r.f[0]||r.f[2]<=r.a[0]||r.a[3]<=r.f[1]||r.f[3]<=r.a[1]);
     ok(r.a[2]<=r.vw-8 && r.a[3]<=r.vh && !over, n+': the speaker button sits inside the screen above the chat button, clear of it ('+JSON.stringify(r)+')');
+    if(vp.width<=520){ await p.evaluate(()=>document.getElementById('how')?document.getElementById('how').scrollIntoView():window.scrollTo(0,3000)); await p.waitForTimeout(1500);
+      const g=await p.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), c=document.getElementById('mCta').getBoundingClientRect(), bar=document.getElementById('mCtaBar'), br=bar.getBoundingClientRect(); return {on:bar.classList.contains('on'), a:[a.left,a.top,a.right,a.bottom], c:[c.left,c.top,c.right,c.bottom], barTop:br.top}; });
+      ok(g.on && g.a[1]>=g.barTop && g.a[0]>=g.c[2]+8 && Math.abs((g.a[1]+g.a[3])/2-(g.c[1]+g.c[3])/2)<=3, n+': with the Activate bar shown, the speaker button sits inside the bar next to the button, not over the page ('+JSON.stringify(g)+')');
+      await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await p.waitForTimeout(1500);
+      const ft=await p.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), t=document.querySelector('.risk .container'); const r=document.createRange(); r.selectNodeContents(t); const hit=[...r.getClientRects()].some(q=>!(a.right<=q.left||q.right<=a.left||a.bottom<=q.top||q.bottom<=a.top)); return {gap:innerHeight-a.bottom, hit}; });
+      ok(ft.gap<=40 && !ft.hit, n+': at the end of the page it sits in the bottom corner, clear of the risk note text ('+JSON.stringify(ft)+')'); }
     await p.click('.snd-btn'); await p.waitForTimeout(400);
     s=await p.evaluate(()=>({st:FTMSound.state(), ls:localStorage.getItem('ftm_snd'), label:document.querySelector('.snd-btn').getAttribute('aria-label')}));
     ok(!s.st.on && s.ls==='off' && s.label==='Turn sound on', n+': the button turns the sound off and remembers it ('+JSON.stringify(s)+')');

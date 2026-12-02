@@ -77,8 +77,12 @@ const tab=(p,t)=>p.click('#cTabs [data-tab="'+t+'"]');
   ok(await A.inputValue('#cChatInput')==='\uD83D\uDE80\uD83D\uDCC8','picked emojis go into the message');
   await A.press('#cChatInput','Enter'); await A.waitForTimeout(800);
   ok(await A.evaluate(()=>{ const b=[...document.querySelectorAll('#cChatLog .bub.me')].pop(); return !!b && b.classList.contains('jumbo') && b.textContent.indexOf('\uD83D\uDE80')!==-1; }),'an emoji-only message is sent and shown large');
-  await A.evaluate(()=>{ const rows=[...document.querySelectorAll('#cChatLog .msg-row.them')]; rows[rows.length-1].querySelector('.bub').click(); });
-  await A.waitForTimeout(150); await A.evaluate(()=>{ document.querySelector('#cChatLog .msg-row.open [data-react]').click(); }); await A.waitForTimeout(900);
+  for(let i=0;i<4;i++){
+    await A.evaluate(()=>{ const rows=[...document.querySelectorAll('#cChatLog .msg-row.them')]; const r=rows[rows.length-1]; if(r && !r.classList.contains('open')) r.querySelector('.bub').click(); });
+    const opened=await A.waitForSelector('#cChatLog .msg-row.open [data-react]',{timeout:1500}).then(()=>true,()=>false);
+    if(opened) await A.evaluate(()=>{ const x=document.querySelector('#cChatLog .msg-row.open [data-react]'); if(x) x.click(); });
+    if(await A.waitForSelector('#cChatLog .msg-row.them .bub-r',{timeout:2500}).then(()=>true,()=>false)) break;
+  }
   ok(await A.evaluate(()=>!!document.querySelector('#cChatLog .msg-row.them .bub-r')),'Tanaya reacts to Marine\'s message (tap, then a reaction)');
   await B.bringToFront(); await B.waitForTimeout(4800);
   ok(await B.evaluate(()=>!!document.querySelector('#cChatLog .msg-row.me .bub-r')),'Marine sees the reaction on her message live');
