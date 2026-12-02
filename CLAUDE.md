@@ -109,6 +109,7 @@ Every customer-facing text must be live in all 50 languages at the same moment i
 ## No daily results on social media (owner 2 Dec 2026, final; replaces the 27 Nov loss-streak rule and the 23 Nov 18:00 result posts)
 - Results are shown on social media only in the Saturday 18:00 weekly summary (when the week is in profit; otherwise a trust engine statistic) and in the monthly results on the 1st. Never a daily result post, profit or loss.
 - Every day at 18:00 (except Saturday) the post is ONE trust engine statistic from the 7 years (Jan 2020 to Nov 2026): a real figure read from the trust engine data, a new fact and a new angle every day, logged in social/plan/trust-facts.json so nothing repeats. "Every trade is on our website" and the call to action stay.
+- Slides fill the screen (owner 3 Dec 2026: "they were looking so tiny in the screen with a lot of space left"): slide videos are made with social/tools/factslides.js (drawn at the safe-zone size 840x1150, text grows to fill it) and social/tools/slidevideo.py, which stops with SLIDES TOO SMALL when a slide would be shrunk or leaves the screen mostly empty. Never bypass it.
 - Customer result emails continue as before. Job: trig_012RnMZcMx9xWioXnGotih8Z (6 p.m.), trig_011VpKJHSauRkmJ1yLbo9KxT (Saturday).
 - Older rules below about the 6 p.m. day result (last24.py, trades slide, loss-day slides, unusual days) apply only if the owner brings daily results back.
 

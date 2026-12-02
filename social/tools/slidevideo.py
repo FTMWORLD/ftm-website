@@ -6,15 +6,28 @@ out, slides = sys.argv[1], sys.argv[2:]
 per, fade, sr = float(os.environ.get('PER', 5)), 0.6, 48000
 tot = per * len(slides) - fade * (len(slides) - 1)
 tmp = tempfile.mkdtemp()
+# owner 3 Dec 2026 ("they were looking so tiny in the screen with a lot of space left"): the 2 Dec slides were drawn at 1680x2300
+# and shrunk by half into the safe zone. Slides must be made at the safe-zone size (social/tools/factslides.js, 840x1150) and fill it.
+# SIZECHECK=0 skips this only for drafts.
+if os.environ.get('SAFE', '1') == '1' and os.environ.get('SIZECHECK', '1') == '1':
+    from PIL import Image
+    bad = []
+    for s_ in slides:
+        im = Image.open(s_).convert('L'); w_, h_ = im.size; k_ = min(840 / w_, 1150 / h_)
+        px = im.point(lambda v: 255 if v > 150 else 0).getbbox()  # bright pixels = text, figures, buttons
+        fill = 0 if not px else ((px[3] - px[1]) * k_) / 1150
+        if k_ < 0.75: bad.append('%s: drawn at %dx%d, would be shrunk to %d%% (make it 840x1150 with social/tools/factslides.js)' % (s_, w_, h_, k_ * 100))
+        elif fill < 0.55: bad.append('%s: words fill only %d%% of the screen height (needs 55%%+): bigger text or more lines' % (s_, fill * 100))
+    if bad: sys.exit('SLIDES TOO SMALL:\n  ' + '\n  '.join(bad))
 # video: each slide centred on a navy 1080x1920 canvas with a slow zoom, then crossfades
 parts = []
 for i, s in enumerate(slides):
     p = os.path.join(tmp, 'p%d.mp4' % i)
     # owner 29 Nov ("ours is so messy, the others are clean"): TikTok/Reels lay their own tabs (top), buttons (right edge)
     # and caption (bottom ~25%) over the video. SAFE=1 (default) keeps every slide inside the visible safe zone:
-    # x 40..880, y 330..1480, slightly left of centre, the badge just above it, so nothing important sits under the app.
+    # y 330..1480, 840 wide; owner 1 Dec 2026: on the exact horizontal centre (x 120..960), the badge just above it.
     if os.environ.get('SAFE', '1') == '1':
-        bx, by, bw, bh = 40, 330, 840, 1150
+        bx, by, bw, bh = 120, 330, 840, 1150
         vf = ("scale=w=%d:h=%d:force_original_aspect_ratio=decrease,pad=1080:1920:%d+(%d-iw)/2:%d+(%d-ih)/2:color=0x0b1640,"
               "zoompan=z='min(zoom+0.0005,1.03)':d=%d:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,format=yuv420p" % (bw, bh, bx, bw, by, bh, int(per * 30)))
     else:
@@ -54,7 +67,7 @@ if os.environ.get('TAP', '1') != '0':
     d.text((86 * S2, H // 2), txt, font=fnt, fill='white', anchor='lm')
     im = im.resize((W // S2, H // S2), Image.LANCZOS); tapf = os.path.join(tmp, 'tap.png'); im.save(tapf)
     v2 = os.path.join(tmp, 'vt.mp4')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-loop', '1', '-i', tapf, '-filter_complex', "[1]format=rgba,fade=in:st=0.3:d=0.4:alpha=1[t];[0][t]overlay=%s:shortest=1,format=yuv420p" % ('460-w/2:244' if os.environ.get('SAFE', '1') == '1' else '(W-w)/2:150'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', v2], check=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-loop', '1', '-i', tapf, '-filter_complex', "[1]format=rgba,fade=in:st=0.3:d=0.4:alpha=1[t];[0][t]overlay=%s:shortest=1,format=yuv420p" % ('(W-w)/2:244' if os.environ.get('SAFE', '1') == '1' else '(W-w)/2:150'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', v2], check=True)
     vid = v2
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', wav, '-filter_complex', '[1]loudnorm=I=-14:TP=-1.5:LRA=7[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', out], check=True)
 if os.environ.get('NOSIG') != '1':  # owner 1 Dec 2026: every video ends with the FTM signature (social/tools/signature.py)
