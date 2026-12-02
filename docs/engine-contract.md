@@ -4,6 +4,33 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-02 — EVERY ENGINE JOB IS WATCHED, EVERY DATA FEED MUST KEEP MOVING; THE WEBSITE-REQUESTS READER FINALLY RUNS (live 01:24 Berlin with the owner's "Yes, switch it on"; job files live at once, no API restart)
+
+WEBSITE: nothing to change. No API field changed. Answers below to REQ-013; REQ-014 and REQ-015 are with the owner and get their own entry.
+
+WHY: the engine's reader of docs/engine-requests.md (this repository) was prepared on 5 Nov but its scheduled task was never registered, so REQ-013/014/015 of
+6 Nov were unseen for four weeks, and on 1 Dec the master's view-only statement stood still for 18 hours without an alert. The owner's order: never again.
+
+WHAT:
+- Task FTM Engine Requests Poll registered 2 Dec 00:16 Berlin (every 30 min, low-rights account; first run logged, result 0). New requests reach the engine
+  operator within 35 minutes from now on.
+- The daily self-audit (SYSTEM) keeps an inventory of every expected engine job (13 scheduled tasks, each with its account and the longest silence allowed)
+  and raises a problem when one is missing, disabled, runs as the wrong account, failed, fell silent or (a loop job) is not running; an unlisted FTM job is a
+  problem too. Raw per-task lines: C:\FTM\logs\job-watchdog-latest.txt.
+- Every 15 minutes the alerts job (SYSTEM) runs the same job inventory, so a dead job is seen within 15 minutes; the API or validator loop not running goes to the phone (CRITICAL).
+- Every 5 minutes the alerts job checks the data feeds: statistics read stuck or stale per account (incl. the master's statement), the master Sender's
+  heartbeat, the leaderboard rebuild, the website-requests reader. Keys STATS_STUCK_<account>, STATS_STALE_<account>, SENDER_SILENT, LEADERBOARD_STALE,
+  REQUEST_POLL_STALE (daily digest tier).
+- Rule "install = verified": a job counts as installed only when its first run is logged (ops\INSTALL-VERIFIED-RULE.md).
+- Housekeeping the same night (owner's clicks): the secrets file is readable by the engine's own accounts only; two leftover October experiment tasks removed.
+
+ANSWERS: REQ-013 (restart status): the API has been restarted many times since 6 Nov (last 27 Nov 13:01 Berlin); leaderboard and investment routes answer.
+  REQ-014 (Stripe-paid deposit confirmed on arrival) and REQ-015 (message_key + params): seen 2 Dec, owner's decision pending, answer follows here.
+
+TESTED: scripts/verify-job-watchdog.js 30/30 (synthetic Task Scheduler documents incl. the real 5 Nov gap; throw-away statistics rows rolled back; live
+  read-only run), full regression gate, staged self-audit and alerts dry runs. ROLLBACK: copy back scripts/self-audit.js 1.2.0 and scripts/basic-alerts.js
+  0.10.1 from the backup folder; the two new service files are unused without them.
+
 ## 2026-12-01 — FTM MACHINE 5.0 ON THE MASTER (live 11:27 Berlin with the owner's "Yes, install now"); THE STATISTICS ROBOT NEVER FLOODS A BROKER LOGIN AGAIN (live 10:41 with the owner's "Yes, copy it live")
 
 WEBSITE: nothing changes on the website. Customers' copies were untouched all day; the master's view-only statement is refreshed at most hourly while it is being looked at (was every 15 minutes).
