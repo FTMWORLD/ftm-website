@@ -4,6 +4,23 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-02 — THE STATISTICS ROBOT NEVER LOGS IN ON THE MASTER'S OWN LOGIN (live 17:17 Berlin with the owner's "Yes, switch it on"; job files live at once, no API restart)
+
+WEBSITE: nothing to change; no API field changed. The master's view-only statement (account 260) is NOT re-read for now: it stands at
+its last read of 1 Dec 05:53 UTC until the engine builds it from its own data (no second broker login). The refresh button on that row
+no longer starts a login.
+
+WHY: since 1 Dec ~06:00 UTC the IC Markets demo server refuses or long-delays NEW logins from this server. Likely trigger: on 28-30 Nov
+the statistics robot logged in on the master's own login 54-58 times a day; the live master then needed 60-90 min to log back in on
+1 Dec. The same block makes the daily new-customer test (an IC Markets demo account) fail at "connected".
+
+- `scripts/sync-account-stats.js`: the pick skips every row whose login is a master's login (`ftm.masters.account_ref`, any status),
+  with no override (not `--force`, not a refresh request). Rule by class; today it matches only the master's view-only row.
+- `src/services/feed-movement.js`: such a row says `STATS_MASTER_NO_LOGIN_<id>` in the daily digest (when the last read is over 6 h old)
+  instead of `STATS_STUCK` / `STATS_STALE`.
+- Gate `scripts/verify-sync-cap.js` scenario M (M1-M4, rolled back): a request is not picked, not even with --force; a normal row is
+  still picked; the alert key is the new one. 26/26.
+
 ## 2026-12-02 — A GATE'S THROW-AWAY ROW IS NEVER PICKED BY A LIVE JOB (test-row fence; live 16:48 Berlin with the owner's "Yes, deploy", API restarted 16:53)
 
 At 00:47 the live validator picked trading account 7872 — a throw-away row of the deploy gate verify-password-change — and
