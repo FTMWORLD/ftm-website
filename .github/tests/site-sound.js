@@ -17,6 +17,8 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
     await p.mouse.click(vp.width/2, 200); await p.waitForTimeout(1500);
     let s=await p.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='site', n+': the first tap starts the site music ('+JSON.stringify(s)+')');
     ok(s.session, n+': the tap also opens the media audio channel, so iPhones on silent still play the song');
+    { await p.evaluate(()=>FTMSound._ctx().suspend()); await p.waitForTimeout(300); await p.click('.snd-btn'); await p.waitForTimeout(800);
+      const q=await p.evaluate(()=>FTMSound.state()); ok(q.on && q.ctx==='running', n+': when the phone blocked the sound, tapping the button starts it (it does not turn it off) '+JSON.stringify(q)); }
     await p.evaluate(()=>document.getElementById('pricing').scrollIntoView()); await p.waitForTimeout(2200);
     s=await p.evaluate(()=>FTMSound.state()); ok(s.track==='site', n+': the same one calm song keeps playing in the FTM MACHINE section ('+s.track+')');
     await p.evaluate(()=>document.getElementById('invest').scrollIntoView()); await p.waitForTimeout(2200);
