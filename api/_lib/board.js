@@ -18,7 +18,7 @@ const date = v => { const d = s(v, 10); return /^\d{4}-\d{2}(-\d{2})?$/.test(d) 
 const cur = v => CURS.indexOf(String(v || '').toUpperCase()) !== -1 ? String(v).toUpperCase() : 'EUR';
 const keep = x => /^[a-z0-9]{4,12}$/.test(String(x || '')) ? String(x) : id();
 const CLEAN = {
-  holders: x => { const e = s(x.email, 160).toLowerCase(), sh = num(x.share); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', group: x.group === 'public' ? 'public' : 'principal', share: sh != null && sh >= 0 && sh <= 100 ? sh : null, since: date(x.since), serial: s(x.serial, 12), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', birthday: date(x.birthday), role: s(x.role, 60), note: s(x.note, 400) }; },
+  holders: x => { const e = s(x.email, 160).toLowerCase(), sh = num(x.share); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', group: x.group === 'public' ? 'public' : 'principal', share: sh != null && sh >= 0 && sh <= 100 ? sh : null, since: date(x.since), serial: s(x.serial, 12), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', birthday: date(x.birthday), role: s(x.role, 60), unit: s(x.unit, 60), note: s(x.note, 400) }; },
   investments: x => ({ id: keep(x.id), holder: s(x.holder, 12), date: date(x.date), amount: num(x.amount), cur: cur(x.cur), note: s(x.note, 200) }),
   payouts: x => ({ id: keep(x.id), holder: s(x.holder, 12), date: date(x.date), amount: num(x.amount), cur: cur(x.cur), kind: ['dividend', 'birthday bonus', 'payout'].indexOf(x.kind) !== -1 ? x.kind : 'payout', note: s(x.note, 200) }),
   prices: x => ({ id: keep(x.id), year: /^\d{4}$/.test(String(x.year)) ? String(x.year) : '', price: num(x.price), cur: cur(x.cur), note: s(x.note, 200) }),
