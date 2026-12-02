@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
-<link rel="preload" as="image" href="/hero-bg-1.webp?v=1" fetchpriority="high">
+<link rel="preload" as="image" href="/hero-bg-1.webp?v=1" fetchpriority="high" media="(min-width:601px)"><link rel="preload" as="image" href="/hero-bg-1-m.webp?v=1" fetchpriority="high" media="(max-width:600px)">
 <title>FTM — Follow The Market | Auto Trading, Investment &amp; Affiliate</title>
 <meta name="description" content="Follow The Market (FTM): forex, metals, stocks, indices, commodities and crypto on one platform, plus FTM MACHINE for automated trading and support around the clock.">
 <link rel="canonical" href="https://www.ftmwealthnation.com/">
@@ -3657,7 +3657,7 @@ body.op-lock{overflow:hidden}
 
 
 <section class="busy-band">
-  <picture class="busy-img"><source srcset="/busy-people.webp" type="image/webp"><img src="/busy-people.jpg" alt="" width="1600" height="886" loading="lazy" decoding="async"><video class="inv-vid busy-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="/busy-people.mp4?v=2" poster="/busy-people-poster.jpg?v=2"></video></picture>
+  <picture class="busy-img"><source srcset="/busy-people.webp" type="image/webp"><img src="/busy-people.jpg" alt="" width="1600" height="886" loading="lazy" decoding="async"><video class="inv-vid busy-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="/busy-people.mp4?v=2" data-poster="/busy-people-poster.jpg?v=2"></video></picture>
   <div class="container busy-txt">
     <h2>Made for busy people:<br>doctors, pilots,<br>professionals</h2>
     <p>No 4 a.m. signals to chase, unlike copy trading</p>
@@ -3826,7 +3826,7 @@ body.op-lock{overflow:hidden}
   <div class="container">
     <p class="inv-eyebrow inv-eyebrow-m">FTM Investment</p>
     <div class="inv-banner">
-      <picture class="inv-banner-img"><source srcset="/invest-consult.webp?v=2" type="image/webp"><img src="/invest-consult.jpg?v=2" alt="" width="1200" height="998" loading="lazy" decoding="async"><video class="inv-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="/invest-consult.mp4?v=1" poster="/invest-consult-poster.jpg?v=1"></video></picture>
+      <picture class="inv-banner-img"><source srcset="/invest-consult.webp?v=2" type="image/webp"><img src="/invest-consult.jpg?v=2" alt="" width="1200" height="998" loading="lazy" decoding="async"><video class="inv-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="/invest-consult.mp4?v=1" data-poster="/invest-consult-poster.jpg?v=1"></video></picture>
       <div class="inv-banner-txt">
         <p class="inv-eyebrow">FTM Investment</p>
         <h2 class="inv-title">Invest without opening a broker account</h2>
@@ -11429,11 +11429,11 @@ tick();setInterval(tick,5000);})();
   var pic=document.querySelector('.hero-photo'); if(!pic||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   var alts=[].slice.call(pic.querySelectorAll('.hp-alt')); if(!alts.length) return;
   function start(){
-    var mob=matchMedia('(max-width:600px)').matches; alts.forEach(function(im){ var u=im.getAttribute('data-src'); im.src=mob?u.replace('.webp','-m.webp'):u; });
-    var i=-1;
+    var mob=matchMedia('(max-width:600px)').matches, load=function(k){ var im=alts[k]; if(im&&!im.getAttribute('src')){ var u=im.getAttribute('data-src'); im.src=mob?u.replace('.webp','-m.webp'):u; } };
+    load(0); var i=-1;
     setInterval(function(){
-      if(document.hidden || window.__ftmAppOpen) return;
-      var next=i+1>=alts.length?-1:i+1;
+      if(document.hidden || window.__ftmAppOpen || pic.getBoundingClientRect().bottom<0) return;
+      var next=i+1>=alts.length?-1:i+1; if(next>=0){ load(next); load(next+1); }
       if(i>=0) alts[i].classList.remove('on');
       if(next>=0 && alts[next].complete) alts[next].classList.add('on');
       i=next;
@@ -12533,7 +12533,7 @@ tick();setInterval(tick,5000);})();
 (function(){
   var cn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||(cn&&(cn.saveData||/(^|-)2g$|^3g$/.test(cn.effectiveType||'')))) return;
-  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ var v=en.target; if(en.isIntersecting){ if(!v.getAttribute('src')){ var u=v.getAttribute('data-src'); if(!v.canPlayType('video/mp4; codecs="avc1.42E01E"')) u=u.replace('.mp4','.webm'); v.preload='auto'; v.src=u; } var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else v.pause(); }); },{rootMargin:'300px 0px'});
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ var v=en.target; if(en.isIntersecting){ if(!v.getAttribute('src')){ var u=v.getAttribute('data-src'), po=v.getAttribute('data-poster'); if(po) v.poster=po; if(!v.canPlayType('video/mp4; codecs="avc1.42E01E"')) u=u.replace('.mp4','.webm'); v.preload='auto'; v.src=u; } var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else v.pause(); }); },{rootMargin:'300px 0px'});
   [].forEach.call(document.querySelectorAll('.inv-vid'),function(v){ v.addEventListener('playing',function(){ v.classList.add('on'); }); io.observe(v); });
 })();
 </script>

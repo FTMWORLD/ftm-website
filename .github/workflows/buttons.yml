@@ -38,6 +38,7 @@ jobs:
           node .github/tests/headline-figures.js
           node .github/tests/no-comments.js
           node .github/tests/hero-phone.js http://localhost:8765
+          node .github/tests/first-load.js http://localhost:8765
           node .github/tests/site-sound.js http://localhost:8765
           node .github/tests/positions-live.js http://localhost:8765
           node .github/tests/affiliate-apply-path.js http://localhost:8765

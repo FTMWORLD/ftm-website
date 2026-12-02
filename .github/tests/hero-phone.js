@@ -8,6 +8,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
   for(const w of [360,390,430]){ const p=await b.newPage({viewport:{width:w,height:844}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(1500);
+    for(let k=0;k<6;k++){ await p.waitForTimeout(6100); if(await p.evaluate(()=>[...document.querySelectorAll('.hero-photo .hp-alt')].every(i=>i.getAttribute('src')))) break; } // the slides load one ahead of the show (sales loop 2 Dec: lighter first visit)
     const r=await p.evaluate(()=>{ const box=document.querySelector('.hero-photo').getBoundingClientRect(); return [...document.querySelectorAll('.hero-photo img')].map(i=>{ const q=i.getBoundingClientRect(), cs=getComputedStyle(i); return {src:(i.currentSrc||i.src).split('/').pop(), dl:Math.round(q.left-box.left), dw:Math.round(q.width-box.width), fit:cs.objectFit, pos:cs.objectPosition}; }); });
     ok(r.length===5 && r.every(x=>/-m\.webp/.test(x.src)), w+'px: every slide uses its phone crop ('+r.map(x=>x.src).join(' ')+')');
     ok(new Set(r.map(x=>x.src)).size===5, w+'px: the five slides show five different photos');

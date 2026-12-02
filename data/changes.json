@@ -526,5 +526,9 @@
   {
     "date": "2026-12-02",
     "text": "Performance: Largest drawdowns now shows how many days each fall took to recover."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Homepage loads faster on phones: pictures that are not on the screen yet (later hero slides, video posters) now load only when needed, about 420 KB less on the first visit."
   }
 ]
