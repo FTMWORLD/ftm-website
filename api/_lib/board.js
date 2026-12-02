@@ -30,6 +30,10 @@ function clean(doc) { const out = {}; KEYS.forEach(k => { out[k] = (Array.isArra
 const EMPTY = () => Object.assign(clean({}), { events: [CLEAN.events({ title: 'End of year meeting', rule: 'last-saturday-december', status: 'not yet decided', note: 'Every year on the last Saturday of December. Start year to be decided by the owner.' })] });
 async function get(admin) {
   const f = await P.read(admin, FILE, null);
+  if (f && Array.isArray(f.holders) && !f.holders.some(h => h.unit)) {
+    // owner 2 Dec 2026: the family is one principal row, The Ubakas, that opens to each member (Gospel included)
+    f.holders.forEach(h => { if (h.group !== 'public' && (/ubaka/i.test(h.name) || /^gospel$/i.test(String(h.name).trim()) || /The Ubakas/.test(h.note || ''))) { h.unit = 'The Ubakas'; if (/^gospel$/i.test(String(h.name).trim())) h.name = 'Gospel Ubaka'; } if (h.group !== 'public') h.name = String(h.name).replace(/\s*\([^)]*\)\s*$/, ''); });
+  }
   return f && Array.isArray(f.holders) ? f : Object.assign(EMPTY(), { updated: null, by: null });
 }
 async function save(admin, doc, by) {
