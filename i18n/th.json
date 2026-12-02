@@ -2148,5 +2148,9 @@
 "Largest profits": "กำไรสูงสุด",
 "The five best days or the five best trades, as a result on the balance at that moment.": "ห้าวันที่ดีที่สุดหรือห้าเทรดที่ดีที่สุด แสดงเป็นผลลัพธ์เทียบกับยอดเงินในขณะนั้น",
 "Ranked after 3 trades this month": "ได้รับอันดับหลังเทรดครบ 3 ครั้งในเดือนนี้",
-"Ranked after 3 trades in the month": "ได้รับอันดับหลังเทรดครบ 3 ครั้งในเดือนนั้น"
+"Ranked after 3 trades in the month": "ได้รับอันดับหลังเทรดครบ 3 ครั้งในเดือนนั้น",
+"By weekday": "ตามวันในสัปดาห์",
+"Trades grouped by the day of the week they closed.": "เทรดจัดกลุ่มตามวันในสัปดาห์ที่ปิด",
+"Days to recover": "วันที่ใช้ฟื้นตัว",
+"so far": "จนถึงตอนนี้"
 }

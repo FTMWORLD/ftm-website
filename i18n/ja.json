@@ -2148,5 +2148,9 @@
 "Largest profits": "最大の利益",
 "The five best days or the five best trades, as a result on the balance at that moment.": "最も良かった5日間、または最も良かった5件の取引。その時点の残高に対する結果です。",
 "Ranked after 3 trades this month": "今月3件の取引でランク入り",
-"Ranked after 3 trades in the month": "その月に3件の取引でランク入り"
+"Ranked after 3 trades in the month": "その月に3件の取引でランク入り",
+"By weekday": "曜日別",
+"Trades grouped by the day of the week they closed.": "決済された曜日ごとにまとめた取引です。",
+"Days to recover": "回復までの日数",
+"so far": "現在まで"
 }

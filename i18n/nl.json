@@ -2148,5 +2148,9 @@
 "Largest profits": "Grootste winsten",
 "The five best days or the five best trades, as a result on the balance at that moment.": "De vijf beste dagen of de vijf beste trades, als resultaat op het saldo op dat moment.",
 "Ranked after 3 trades this month": "Gerangschikt na 3 trades deze maand",
-"Ranked after 3 trades in the month": "Gerangschikt na 3 trades in de maand"
+"Ranked after 3 trades in the month": "Gerangschikt na 3 trades in de maand",
+"By weekday": "Per weekdag",
+"Trades grouped by the day of the week they closed.": "Trades gegroepeerd op de weekdag waarop ze sloten.",
+"Days to recover": "Dagen tot herstel",
+"so far": "tot nu toe"
 }

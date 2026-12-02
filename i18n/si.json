@@ -2146,5 +2146,9 @@
 "Largest profits": "විශාලතම ලාභ",
 "The five best days or the five best trades, as a result on the balance at that moment.": "හොඳම දින පහ හෝ හොඳම ගනුදෙනු පහ, එම මොහොතේ ශේෂය මත ප්‍රතිඵලය ලෙස.",
 "Ranked after 3 trades this month": "මෙම මාසයේ ගනුදෙනු 3කට පසු ශ්‍රේණිගත වේ",
-"Ranked after 3 trades in the month": "මාසය තුළ ගනුදෙනු 3කට පසු ශ්‍රේණිගත වේ"
+"Ranked after 3 trades in the month": "මාසය තුළ ගනුදෙනු 3කට පසු ශ්‍රේණිගත වේ",
+"By weekday": "සතියේ දිනය අනුව",
+"Trades grouped by the day of the week they closed.": "ගනුදෙනු වසා දැමූ සතියේ දිනය අනුව සමූහගත කර ඇත.",
+"Days to recover": "යථා තත්ත්වයට පත්වීමට දින",
+"so far": "මේ දක්වා"
 }

@@ -2146,5 +2146,9 @@
 "Largest profits": "Faida kubwa zaidi",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Siku tano bora au biashara tano bora, kama matokeo kwenye salio wakati huo.",
 "Ranked after 3 trades this month": "Huorodheshwa baada ya biashara 3 mwezi huu",
-"Ranked after 3 trades in the month": "Huorodheshwa baada ya biashara 3 katika mwezi"
+"Ranked after 3 trades in the month": "Huorodheshwa baada ya biashara 3 katika mwezi",
+"By weekday": "Kwa siku ya wiki",
+"Trades grouped by the day of the week they closed.": "Biashara zimepangwa kwa siku ya wiki zilipofungwa.",
+"Days to recover": "Siku za kurejea",
+"so far": "hadi sasa"
 }

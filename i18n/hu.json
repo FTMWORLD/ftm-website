@@ -2148,5 +2148,9 @@
 "Largest profits": "Legnagyobb nyereségek",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Az öt legjobb nap vagy az öt legjobb ügylet, az akkori egyenlegre vetített eredményként.",
 "Ranked after 3 trades this month": "Rangsorolva 3 ügylet után ebben a hónapban",
-"Ranked after 3 trades in the month": "Rangsorolva 3 ügylet után a hónapban"
+"Ranked after 3 trades in the month": "Rangsorolva 3 ügylet után a hónapban",
+"By weekday": "A hét napja szerint",
+"Trades grouped by the day of the week they closed.": "Az ügyletek a zárás hete napja szerint csoportosítva.",
+"Days to recover": "Helyreállás napjai",
+"so far": "eddig"
 }

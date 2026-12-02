@@ -2148,5 +2148,9 @@
 "Largest profits": "הרווחים הגדולים ביותר",
 "The five best days or the five best trades, as a result on the balance at that moment.": "חמשת הימים הטובים ביותר או חמש העסקאות הטובות ביותר, כתוצאה ביחס ליתרה באותו רגע.",
 "Ranked after 3 trades this month": "מדורג אחרי 3 עסקאות החודש",
-"Ranked after 3 trades in the month": "מדורג אחרי 3 עסקאות בחודש"
+"Ranked after 3 trades in the month": "מדורג אחרי 3 עסקאות בחודש",
+"By weekday": "לפי יום בשבוע",
+"Trades grouped by the day of the week they closed.": "עסקאות מקובצות לפי יום השבוע שבו נסגרו.",
+"Days to recover": "ימים עד התאוששות",
+"so far": "עד כה"
 }

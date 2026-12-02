@@ -2148,5 +2148,9 @@
 "Largest profits": "Cele mai mari profituri",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Cele mai bune cinci zile sau cele mai bune cinci tranzacții, ca rezultat raportat la soldul din acel moment.",
 "Ranked after 3 trades this month": "Clasat după 3 tranzacții luna aceasta",
-"Ranked after 3 trades in the month": "Clasat după 3 tranzacții în lună"
+"Ranked after 3 trades in the month": "Clasat după 3 tranzacții în lună",
+"By weekday": "După ziua săptămânii",
+"Trades grouped by the day of the week they closed.": "Tranzacții grupate după ziua săptămânii în care s-au închis.",
+"Days to recover": "Zile până la revenire",
+"so far": "până acum"
 }

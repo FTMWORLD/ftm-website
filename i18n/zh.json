@@ -2146,5 +2146,9 @@
 "Largest profits": "最大盈利",
 "The five best days or the five best trades, as a result on the balance at that moment.": "最好的五天或最好的五笔交易，按当时余额计算的结果。",
 "Ranked after 3 trades this month": "本月完成 3 笔交易后排名",
-"Ranked after 3 trades in the month": "当月完成 3 笔交易后排名"
+"Ranked after 3 trades in the month": "当月完成 3 笔交易后排名",
+"By weekday": "按星期",
+"Trades grouped by the day of the week they closed.": "交易按平仓的星期分组。",
+"Days to recover": "回升天数",
+"so far": "至今"
 }

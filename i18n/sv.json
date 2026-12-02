@@ -2148,5 +2148,9 @@
 "Largest profits": "Största vinster",
 "The five best days or the five best trades, as a result on the balance at that moment.": "De fem bästa dagarna eller de fem bästa affärerna, som resultat på saldot i det ögonblicket.",
 "Ranked after 3 trades this month": "Rankas efter 3 affärer denna månad",
-"Ranked after 3 trades in the month": "Rankas efter 3 affärer under månaden"
+"Ranked after 3 trades in the month": "Rankas efter 3 affärer under månaden",
+"By weekday": "Per veckodag",
+"Trades grouped by the day of the week they closed.": "Affärer grupperade efter veckodagen de stängdes.",
+"Days to recover": "Dagar till återhämtning",
+"so far": "hittills"
 }

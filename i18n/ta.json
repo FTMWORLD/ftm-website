@@ -2146,5 +2146,9 @@
 "Largest profits": "மிகப்பெரிய லாபங்கள்",
 "The five best days or the five best trades, as a result on the balance at that moment.": "சிறந்த ஐந்து நாட்கள் அல்லது சிறந்த ஐந்து வர்த்தகங்கள், அந்த நேரத்து இருப்பின் மீதான முடிவாக.",
 "Ranked after 3 trades this month": "இந்த மாதம் 3 வர்த்தகங்களுக்குப் பிறகு தரவரிசை",
-"Ranked after 3 trades in the month": "மாதத்தில் 3 வர்த்தகங்களுக்குப் பிறகு தரவரிசை"
+"Ranked after 3 trades in the month": "மாதத்தில் 3 வர்த்தகங்களுக்குப் பிறகு தரவரிசை",
+"By weekday": "வாரநாள் வாரியாக",
+"Trades grouped by the day of the week they closed.": "வர்த்தகங்கள் மூடப்பட்ட வாரநாளின்படி தொகுக்கப்பட்டுள்ளன.",
+"Days to recover": "மீள்வதற்கான நாட்கள்",
+"so far": "இதுவரை"
 }

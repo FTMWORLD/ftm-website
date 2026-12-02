@@ -2148,5 +2148,9 @@
 "Largest profits": "Největší zisky",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Pět nejlepších dní nebo pět nejlepších obchodů jako výsledek vůči zůstatku v daném okamžiku.",
 "Ranked after 3 trades this month": "Pořadí po 3 obchodech tento měsíc",
-"Ranked after 3 trades in the month": "Pořadí po 3 obchodech v měsíci"
+"Ranked after 3 trades in the month": "Pořadí po 3 obchodech v měsíci",
+"By weekday": "Podle dne v týdnu",
+"Trades grouped by the day of the week they closed.": "Obchody seskupené podle dne v týdnu, kdy byly uzavřeny.",
+"Days to recover": "Dny do zotavení",
+"so far": "zatím"
 }

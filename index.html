@@ -2960,7 +2960,7 @@ h3.has-tip{cursor:help}
 @keyframes sessTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.sess-tick-in{animation:none}}
 .lb-flag{font-size:1.05em;margin-inline-start:6px;vertical-align:-1px}
-.lb-since{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}.lb-unr{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}.lb-is-master{color:#a07c12!important}
+.lb-since{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}@media (min-width:701px){#wdTable tr.wd-best td{background:rgba(227,182,47,.10)}#wdTable tr.wd-best td:first-child{box-shadow:inset 3px 0 0 #E3B62F}}@media (max-width:700px){#appView #wdTable tr.wd-best{border-color:rgba(227,182,47,.85)!important;background:rgba(227,182,47,.06)}}.lb-unr{display:block;font-size:11.5px;font-weight:600;color:#8a90a6;margin-top:2px}.lb-is-master{color:#a07c12!important}
 .lb-master{display:inline-block;margin-inline-start:6px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#0b1440;background:linear-gradient(135deg,#E3B62F,#D4AF37);border-radius:5px;padding:2px 6px;vertical-align:middle}
 .cv-cmp{font:inherit;font-size:12.5px;font-weight:700;color:#0b1440;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;margin-inline-start:8px}.cv-cmp[hidden]{display:none}
 .cv-bench-l{font-size:11px;font-weight:800;fill:#152a7a;font-family:Inter,sans-serif}
@@ -4854,6 +4854,11 @@ body.op-lock{overflow:hidden}
             <p class="hint">Trades grouped by the session that was open when they were placed.</p>
             <div class="app-scroll"><table class="app-trades" id="sessTable"></table></div>
           </div>
+          <div class="app-card">
+            <div class="pd-row"><h3>By weekday</h3><select class="pd-sel" data-pd="wday" aria-label="Period"></select></div>
+            <p class="hint">Trades grouped by the day of the week they closed.</p>
+            <div class="app-scroll"><table class="app-trades" id="wdTable"></table></div>
+          </div>
         </div>
       </section>
       <div class="app-main dx-feat-wrap">        <h3 class="dx-sec">Featured</h3>
@@ -6416,7 +6421,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
     F.tradePct=function(t,M){ M=M||(F.metrics&&F.metrics()); var b=M&&M.balAt?M.balAt(+new Date(t.closeTime)):0; return b>0&&t.pl!=null?t.pl/b*100:0; };
     F.tradePcts=function(P,M){ M=M||(F.metrics&&F.metrics()); return (P||[]).map(function(t){ return F.tradePct(t,M); }); };
     F.pctS=function(v){ return (v>0.00499?'+':(v<-0.00499?'-':''))+Math.abs(v).toFixed(2)+'%'; };
-    F.unitMount=function(){ ['perfYears','perfSymbols','pxYears','pxLP','mExp','mBestT','calRatio','dailyNet','sessBars','distChart','pxWorst','pxBest','pxWeeks'].forEach(function(id){ var e=document.getElementById(id), c=e&&e.closest('.app-card'), row=c&&c.querySelector('.pd-row'); if(!row||row.querySelector('.u-tf')) return;
+    F.unitMount=function(){ ['perfYears','perfSymbols','pxYears','pxLP','mExp','mBestT','calRatio','dailyNet','sessBars','distChart','pxWorst','pxBest','pxWeeks','wdTable'].forEach(function(id){ var e=document.getElementById(id), c=e&&e.closest('.app-card'), row=c&&c.querySelector('.pd-row'); if(!row||row.querySelector('.u-tf')) return;
       var t=document.createElement('div'); t.className='tf u-tf'; t.setAttribute('role','group'); t.innerHTML='<button type="button" data-u="amount">\u20AC</button><button type="button" data-u="percent">%</button>';
       var ctl=document.createElement('div'); ctl.className='pd-ctl'; var sel=row.querySelector('select.pd-sel'); if(sel){ row.insertBefore(ctl,sel); ctl.appendChild(t); ctl.appendChild(sel); } else { row.appendChild(ctl); ctl.appendChild(t); } }); document.querySelectorAll('#appView .app-card .pd-row>select.pd-sel').forEach(function(sel){ var ctl=document.createElement('div'); ctl.className='pd-ctl'; sel.parentNode.insertBefore(ctl,sel); ctl.appendChild(sel); }); var sb=document.querySelector('#alList')&&document.querySelector('.al-head .st-bar'); if(sb&&!sb.querySelector('.u-tf')){ var t2=document.createElement('div'); t2.className='tf u-tf'; t2.setAttribute('role','group'); t2.innerHTML='<button type="button" data-u="amount">\u20AC</button><button type="button" data-u="percent">%</button>'; sb.insertBefore(t2,sb.firstChild); } };
     F.unitSync=function(){ F.unitMount(); document.querySelectorAll('.u-tf,#calUnit').forEach(function(tf){ tf.querySelectorAll('button[data-u]').forEach(function(b){ b.classList.toggle('is-on',b.getAttribute('data-u')===F.unit); }); }); var sw=document.getElementById('unitSw'); if(sw) sw.querySelectorAll('[data-unit]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.unit===F.unit?'true':'false'); }); };
@@ -7834,9 +7839,10 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       eps=eps.filter(function(e){return e.dd>=0.01&&e.lo;});
       var ESd=F.es&&F.es(); if(ESd && ESd.drawdowns && ESd.drawdowns.length) eps=ESd.drawdowns.map(function(d){ return {pk:Date.parse(d.peak_at), lo:Date.parse(d.trough_at), dd:+d.depth_pct, rec:d.recovered_at?Date.parse(d.recovered_at):null}; }).filter(function(e){ return isFinite(e.dd)&&e.lo; });
       eps.sort(function(a,b){return b.dd-a.dd;});
-      el('pxDD').innerHTML='<thead><tr><th>From the high on</th><th>Lowest point</th><th>Depth</th><th>Back to the high</th></tr></thead><tbody>'+
-        (has&&eps.length?eps.slice(0,5).map(function(e){return '<tr><td>'+dS(e.pk)+'</td><td>'+dS(e.lo)+'</td><td class="pl-down">−'+e.dd.toFixed(2)+'%</td><td>'+(e.rec?dS(e.rec):'Not yet')+'</td></tr>';}).join('')
-         :'<tr><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>')+'</tbody>';
+      var dd0=function(t){ var x=new Date(t); return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(); }, dRec=function(e){ return Math.max(0,Math.round((dd0(e.rec||Date.now())-dd0(e.pk))/864e5)); };
+      el('pxDD').innerHTML='<thead><tr><th>From the high on</th><th>Lowest point</th><th>Depth</th><th>Back to the high</th><th>Days to recover</th></tr></thead><tbody>'+
+        (has&&eps.length?eps.slice(0,5).map(function(e){return '<tr><td>'+dS(e.pk)+'</td><td>'+dS(e.lo)+'</td><td class="pl-down">−'+e.dd.toFixed(2)+'%</td><td>'+(e.rec?dS(e.rec):'Not yet')+'</td><td>'+(e.rec?dRec(e):dRec(e)+' '+((window.I18NE&&I18NE.t)?I18NE.t('so far'):'so far'))+'</td></tr>';}).join('')
+         :'<tr><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>')+'</tbody>';
       (function(){ var esL=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }, X=sub('plp'), mode=F.lpMode||'days', up=function(v){ return '+'+v.toFixed(2)+'%'; }, U=F.unitPct&&F.unitPct();
         var tf=el('lpTf'); if(tf){ [].forEach.call(tf.querySelectorAll('button'),function(b){ b.classList.toggle('is-on',b.getAttribute('data-lp')===mode); if(!b._lp){ b._lp=1; b.addEventListener('click',function(){ F.lpMode=b.getAttribute('data-lp'); F.renderPerfX(); }); } }); }
         var rows='';
@@ -8261,6 +8267,11 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
           return '<tr><td><b>'+s.name+'</b></td><td class="'+(val(x)>=0?'pl-up':'pl-down')+'">'+fm(val(x),2)+'</td>'+
                  '<td>'+(x.n?(x.w/x.n*100).toFixed(2):'0.00')+'%</td><td>'+x.n+'</td><td>'+(x.n?(U?F.pctS(x.ps/x.n):signed(x.pl/x.n,2)):'-')+'</td></tr>';
         }).join('')+'</tbody>';
+      (function(){ var tb=el('wdTable'); if(!tb) return; if(F.pdFill) F.pdFill(tb.closest('.app-card')); var wR=(F.pdRange&&F.pdGet)?F.pdRange(F.pdGet('wday')):null, W=[0,1,2,3,4,5,6].map(function(){ return {pl:0,n:0,w:0,f:1}; });
+        F.data.closed.filter(function(t){ return t.pl!=null&&(!wR||(t.closeTime>=wR[0]&&(wR[1]==null||t.closeTime<wR[1]))); }).forEach(function(t){ var d=(new Date(t.closeTime).getDay()+6)%7, x=W[d]; x.n++; x.pl+=t.pl; if(t.pl>0.004) x.w++; x.f*=1+F.tradePct(t,MS)/100; });
+        var nm=function(i){ return new Date(2024,0,1+i).toLocaleDateString((window.FTM_LOCALE||undefined),{weekday:'long'}); }, best=-1; W.forEach(function(x,i){ if(x.n&&(best<0||val(x)>val(W[best]))) best=i; });
+        tb.innerHTML='<thead><tr><th>'+trs('Day')+'</th><th>'+trs('Result')+'</th><th>'+trs('Trades')+'</th><th>'+trs('Win rate')+'</th></tr></thead><tbody>'+W.map(function(x,i){ var v=U?(x.f-1)*100:x.pl;
+          return '<tr'+(i===best?' class="wd-best"':'')+'><td><b>'+nm(i)+'</b></td><td class="'+(x.n?(v>=0?'pl-up':'pl-down'):'')+'">'+(x.n?fm(v,2):'—')+'</td><td>'+x.n+'</td><td>'+(x.n?(x.w/x.n*100).toFixed(2)+'%':'—')+'</td></tr>'; }).join('')+'</tbody>'; })();
     }
     el('sessMode').addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b)return;

@@ -2148,5 +2148,9 @@
 "Largest profits": "အကြီးဆုံး အမြတ်များ",
 "The five best days or the five best trades, as a result on the balance at that moment.": "အကောင်းဆုံး ငါးရက် သို့မဟုတ် အကောင်းဆုံး အရောင်းအဝယ် ငါးခု၊ ထိုအချိန်ရှိ လက်ကျန်ငွေအပေါ် ရလဒ်အဖြစ်။",
 "Ranked after 3 trades this month": "ဤလတွင် အရောင်းအဝယ် ၃ ခုပြီးနောက် အဆင့်သတ်မှတ်မည်",
-"Ranked after 3 trades in the month": "လအတွင်း အရောင်းအဝယ် ၃ ခုပြီးနောက် အဆင့်သတ်မှတ်မည်"
+"Ranked after 3 trades in the month": "လအတွင်း အရောင်းအဝယ် ၃ ခုပြီးနောက် အဆင့်သတ်မှတ်မည်",
+"By weekday": "ရက်သတ္တပတ်ရက်အလိုက်",
+"Trades grouped by the day of the week they closed.": "အရောင်းအဝယ်များကို ပိတ်ခဲ့သည့် ရက်အလိုက် စုစည်းထားသည်။",
+"Days to recover": "ပြန်လည်ကောင်းမွန်ရန် ရက်များ",
+"so far": "ယခုအထိ"
 }

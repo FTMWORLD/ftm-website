@@ -2148,5 +2148,9 @@
 "Largest profits": "ትልቁ ትርፎች",
 "The five best days or the five best trades, as a result on the balance at that moment.": "አምስቱ ምርጥ ቀናት ወይም አምስቱ ምርጥ ግብይቶች፣ በዚያ ጊዜ በነበረው ሂሳብ ላይ እንደ ውጤት።",
 "Ranked after 3 trades this month": "በዚህ ወር ከ3 ግብይቶች በኋላ ደረጃ ይሰጣል",
-"Ranked after 3 trades in the month": "በወሩ ከ3 ግብይቶች በኋላ ደረጃ ይሰጣል"
+"Ranked after 3 trades in the month": "በወሩ ከ3 ግብይቶች በኋላ ደረጃ ይሰጣል",
+"By weekday": "በሳምንቱ ቀን",
+"Trades grouped by the day of the week they closed.": "ግብይቶች በተዘጉበት የሳምንቱ ቀን ተመድበዋል።",
+"Days to recover": "ለማገገም የወሰዱ ቀናት",
+"so far": "እስካሁን"
 }

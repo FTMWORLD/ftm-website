@@ -2148,5 +2148,9 @@
 "Largest profits": "En büyük kârlar",
 "The five best days or the five best trades, as a result on the balance at that moment.": "En iyi beş gün veya en iyi beş işlem, o andaki bakiyeye göre sonuç olarak.",
 "Ranked after 3 trades this month": "Bu ay 3 işlemden sonra sıralanır",
-"Ranked after 3 trades in the month": "Ay içinde 3 işlemden sonra sıralanır"
+"Ranked after 3 trades in the month": "Ay içinde 3 işlemden sonra sıralanır",
+"By weekday": "Haftanın gününe göre",
+"Trades grouped by the day of the week they closed.": "İşlemler kapandıkları haftanın gününe göre gruplandı.",
+"Days to recover": "Toparlanma günü",
+"so far": "şimdiye kadar"
 }

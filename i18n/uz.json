@@ -2148,5 +2148,9 @@
 "Largest profits": "Eng katta foydalar",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Eng yaxshi besh kun yoki eng yaxshi besh savdo, o'sha paytdagi balansga nisbatan natija sifatida.",
 "Ranked after 3 trades this month": "Shu oy 3 ta savdodan keyin reytingga kiradi",
-"Ranked after 3 trades in the month": "Oy davomida 3 ta savdodan keyin reytingga kiradi"
+"Ranked after 3 trades in the month": "Oy davomida 3 ta savdodan keyin reytingga kiradi",
+"By weekday": "Hafta kuni bo‘yicha",
+"Trades grouped by the day of the week they closed.": "Savdolar yopilgan hafta kuni bo‘yicha guruhlangan.",
+"Days to recover": "Tiklanish kunlari",
+"so far": "hozircha"
 }

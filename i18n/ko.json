@@ -2146,5 +2146,9 @@
 "Largest profits": "가장 큰 수익",
 "The five best days or the five best trades, as a result on the balance at that moment.": "가장 좋았던 5일 또는 가장 좋았던 5건의 거래이며, 그 시점의 잔고 대비 결과입니다.",
 "Ranked after 3 trades this month": "이번 달 거래 3건 후 순위 부여",
-"Ranked after 3 trades in the month": "해당 월 거래 3건 후 순위 부여"
+"Ranked after 3 trades in the month": "해당 월 거래 3건 후 순위 부여",
+"By weekday": "요일별",
+"Trades grouped by the day of the week they closed.": "거래가 종료된 요일별로 묶었습니다.",
+"Days to recover": "회복까지 걸린 일수",
+"so far": "지금까지"
 }

@@ -2148,5 +2148,9 @@
 "Largest profits": "بزرگ‌ترین سودها",
 "The five best days or the five best trades, as a result on the balance at that moment.": "پنج روز برتر یا پنج معامله برتر، به‌صورت نتیجه نسبت به موجودی در همان لحظه.",
 "Ranked after 3 trades this month": "پس از ۳ معامله در این ماه رتبه می‌گیرد",
-"Ranked after 3 trades in the month": "پس از ۳ معامله در ماه رتبه می‌گیرد"
+"Ranked after 3 trades in the month": "پس از ۳ معامله در ماه رتبه می‌گیرد",
+"By weekday": "بر اساس روز هفته",
+"Trades grouped by the day of the week they closed.": "معاملات بر اساس روزی از هفته که بسته شدند گروه‌بندی شده‌اند.",
+"Days to recover": "روزهای بازیابی",
+"so far": "تا کنون"
 }

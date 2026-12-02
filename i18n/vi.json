@@ -2146,5 +2146,9 @@
 "Largest profits": "Lợi nhuận lớn nhất",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Năm ngày tốt nhất hoặc năm giao dịch tốt nhất, tính theo kết quả trên số dư tại thời điểm đó.",
 "Ranked after 3 trades this month": "Được xếp hạng sau 3 giao dịch trong tháng này",
-"Ranked after 3 trades in the month": "Được xếp hạng sau 3 giao dịch trong tháng"
+"Ranked after 3 trades in the month": "Được xếp hạng sau 3 giao dịch trong tháng",
+"By weekday": "Theo ngày trong tuần",
+"Trades grouped by the day of the week they closed.": "Giao dịch được nhóm theo ngày trong tuần mà chúng đóng.",
+"Days to recover": "Số ngày phục hồi",
+"so far": "cho đến nay"
 }

@@ -2146,5 +2146,9 @@
 "Largest profits": "Plus gros gains",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Les cinq meilleurs jours ou les cinq meilleures transactions, en résultat sur le solde à ce moment-là.",
 "Ranked after 3 trades this month": "Classé après 3 transactions ce mois-ci",
-"Ranked after 3 trades in the month": "Classé après 3 transactions dans le mois"
+"Ranked after 3 trades in the month": "Classé après 3 transactions dans le mois",
+"By weekday": "Par jour de la semaine",
+"Trades grouped by the day of the week they closed.": "Transactions regroupées selon le jour de la semaine de leur clôture.",
+"Days to recover": "Jours pour se rétablir",
+"so far": "jusqu’ici"
 }

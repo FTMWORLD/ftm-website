@@ -518,5 +518,13 @@
   {
     "date": "2026-12-02",
     "text": "Phone: every card header looks the same (title and arrow on top, choices underneath) and the Yearly performance grid lines up on small phones."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Sessions: new By weekday card shows the result, trades and win rate for each day of the week, in money or %, for any period."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Performance: Largest drawdowns now shows how many days each fall took to recover."
   }
 ]

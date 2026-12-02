@@ -2148,5 +2148,9 @@
 "Largest profits": "सर्वात मोठे नफे",
 "The five best days or the five best trades, as a result on the balance at that moment.": "पाच सर्वोत्तम दिवस किंवा पाच सर्वोत्तम ट्रेड, त्या क्षणीच्या बॅलन्सवरील निकाल म्हणून.",
 "Ranked after 3 trades this month": "या महिन्यात 3 ट्रेडनंतर क्रमांक",
-"Ranked after 3 trades in the month": "महिन्यात 3 ट्रेडनंतर क्रमांक"
+"Ranked after 3 trades in the month": "महिन्यात 3 ट्रेडनंतर क्रमांक",
+"By weekday": "आठवड्याच्या दिवसानुसार",
+"Trades grouped by the day of the week they closed.": "ट्रेड ज्या दिवशी बंद झाले त्या दिवसानुसार गटबद्ध.",
+"Days to recover": "पुनर्प्राप्तीचे दिवस",
+"so far": "आतापर्यंत"
 }

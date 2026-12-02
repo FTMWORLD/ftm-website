@@ -2148,5 +2148,9 @@
 "Largest profits": "Inzuzo enkulu kakhulu",
 "The five best days or the five best trades, as a result on the balance at that moment.": "Izinsuku ezinhlanu ezinhle kakhulu noma ukuhweba okuhlanu okuhle kakhulu, njengomphumela kubhalansi ngaleso sikhathi.",
 "Ranked after 3 trades this month": "Kuzolinganiswa ngemuva kokuhweba oku-3 kule nyanga",
-"Ranked after 3 trades in the month": "Kuzolinganiswa ngemuva kokuhweba oku-3 enyangeni"
+"Ranked after 3 trades in the month": "Kuzolinganiswa ngemuva kokuhweba oku-3 enyangeni",
+"By weekday": "Ngosuku lweviki",
+"Trades grouped by the day of the week they closed.": "Ukuhweba kuqoqwe ngosuku lweviki okuvalwe ngalo.",
+"Days to recover": "Izinsuku zokululama",
+"so far": "kuze kube manje"
 }

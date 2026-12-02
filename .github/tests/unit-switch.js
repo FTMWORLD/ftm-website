@@ -43,7 +43,7 @@ await p.evaluate(()=>document.querySelector('#pxYears').closest('.app-card').que
 const P=await p.evaluate(()=>{ const t=id=>(document.getElementById(id)||{}).textContent||''; const col=(id,i)=>[...document.querySelectorAll('#'+id+' tbody tr')].map(r=>(r.cells[i]||{}).textContent||'');
   return {ls:localStorage.getItem('ftm_unit'), on:[...document.querySelectorAll('.u-tf')].map(x=>(x.querySelector('.is-on')||{}).getAttribute?.('data-u')), sw:(document.querySelector('#unitSw [data-unit="percent"]')||{getAttribute:()=>null}).getAttribute('aria-pressed'),
     sym:[...document.querySelectorAll('#perfSymbols tbody tr')].map(r=>[r.cells[0].textContent,r.cells[r.cells.length-1].textContent]), yrHead:t('pxYears'), lp:col('pxLP',1), mExp:t('mExp'), mSD:t('mSD'), mAvg:t('mAvg'), best:t('mBestT'), worst:t('mWorstT'),
-    win:t('ratioWinV'), net:t('dailyNet'), sess:col('sessTable',1), py:t('perfYears'), pp:[...document.querySelectorAll('#dxPnl .pp-v')].map(b=>b.textContent), dist:t('distInfo'), al:[...document.querySelectorAll('#alList .al-amt')].map(b=>b.textContent), alTf:!!document.querySelector('.al-head .u-tf'), per:t('pxBest')+t('pxWorst')+t('pxWeeks') }; });
+    win:t('ratioWinV'), net:t('dailyNet'), sess:col('sessTable',1), py:t('perfYears'), pp:[...document.querySelectorAll('#dxPnl .pp-v')].map(b=>b.textContent), dist:t('distInfo'), al:[...document.querySelectorAll('#alList .al-amt')].map(b=>b.textContent), alTf:!!document.querySelector('.al-head .u-tf'), per:t('pxBest')+t('pxWorst')+t('pxWeeks'), wd:col('wdTable',1), wdN:col('wdTable',2).reduce((a,x)=>a+(+x||0),0), dd:[...document.querySelectorAll('#pxDD thead th')].map(x=>x.textContent).join('|')+' '+col('pxDD',4).join(',') }; });
 ok(P.ls==='percent' && P.on.every(x=>x==='percent') && P.sw!=='false','['+label+'] one tap on % switches every card and the dashboard switch, and is remembered '+JSON.stringify({ls:P.ls,on:P.on,sw:P.sw}));
 ok(P.sym.length && P.sym.every(r=>/%$/.test(r[1].trim()) && !/\$/.test(r[1])),'['+label+'] By market shows % '+JSON.stringify(P.sym));
 const xg=P.sym.find(r=>r[0]==='XAUUSD'); ok(xg && xg[1].trim()===pc((gx-1)*100),'['+label+'] By market XAUUSD % = its trades chained on the balance at each close ('+(xg&&xg[1])+' vs '+pc((gx-1)*100)+')');
@@ -57,6 +57,8 @@ ok(/%/.test(P.py) && !/\$/.test(P.py),'['+label+'] Yearly performance shows % ')
 ok(/%/.test(P.dist)&&!/\$/.test(P.dist),'['+label+'] Trade distribution by hour shows % '+JSON.stringify(P.dist));
 ok(P.alTf && P.al.length && P.al.every(x=>/%$/.test(x.trim())),'['+label+'] Account activity has the switch and its trades show % '+JSON.stringify(P.al));
 ok(/%/.test(P.per)&&!/\$/.test(P.per),'['+label+'] Best / worst periods and weekly figures show % ');
+ok(P.wd.length===7 && P.wdN===tr.length && P.wd.every(x=>x.trim()==='—'||/%$/.test(x.trim())),'['+label+'] By weekday: 7 days, every trade counted once, results in % '+JSON.stringify(P.wd));
+ok(/Days to recover/.test(P.dd) && /\d/.test(P.dd.split(' ').pop()),'['+label+'] Largest drawdowns shows how many days each fall took to recover '+P.dd);
 ok(P.pp.length===4 && P.pp.every(x=>/%$/.test(x.trim())),'['+label+'] Profit by period leads with % '+JSON.stringify(P.pp));
 await p.evaluate(()=>{ FTM.lpMode='trades'; FTM.renderPerfX(); }); await p.waitForTimeout(200);
 const lpT=await p.evaluate(()=>[...document.querySelectorAll('#pxLP tbody tr')].map(r=>r.cells[r.cells.length-1].textContent.trim()));
