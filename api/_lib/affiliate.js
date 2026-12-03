@@ -98,7 +98,7 @@ async function click(admin, code) {
   if (!a || a.status !== 'approved') return { ok: true, valid: false };
   const C = await P.read(admin, CLK, {}) || {}, d = new Date().toISOString().slice(0, 10);
   C[code] = C[code] || { n: 0, days: {} }; C[code].n++; C[code].days[d] = (C[code].days[d] || 0) + 1;
-  Object.keys(C[code].days).sort().slice(0, -120).forEach(k => delete C[code].days[k]);
+  Object.keys(C[code].days).sort().slice(0, -800).forEach(k => delete C[code].days[k]); // owner 2 Dec 2026: keep 2+ years so every period can be shown
   await P.write(admin, CLK, C);
   return { ok: true, valid: true };
 }
@@ -176,6 +176,8 @@ async function summary(admin, email) {
   out.aff.link = linkOf(a.code);
   out.stats = { clicks: (K && K[a.code] && K[a.code].n) || 0, signups: custs.length, paying: paying.size, pending: sum('pending'), payable: sum('payable'), paid: sum('paid'),
     total: Math.round(mine.reduce((t, r) => t + r.commission, 0) * 100) / 100, currency: (mine[0] && mine[0].currency) || 'EUR' };
+  // dated rows for the period drop-down (owner 2 Dec 2026): link visits per day and the sign-up date of each customer
+  out.stats.clickDays = (K && K[a.code] && K[a.code].days) || {}; out.stats.signupDates = custs.map(e => C[e].at).filter(Boolean);
   out.stats.invested = Math.round(mine.filter(r => r.paidHow === 'invested').reduce((t, r) => t + r.commission, 0) * 100) / 100;
   out.list = mine.slice(0, 200).map(r => ({ at: r.at, customer: mask(r.customer), amount: r.amount, commission: r.commission, rate: r.rate || RATE * 100, currency: r.currency, status: r.paidHow === 'invested' ? 'invested' : statusOf(r, now), payable: r.payable, paidOut: r.paidOut || null, tx: r.tx || null }));
   return out;
@@ -219,7 +221,9 @@ async function staffList(admin) {
   await catchUp(admin, I, L);
   const rows = Object.values(I.affs).map(a => { const mine = ((L && L.list) || []).filter(r => r.code === a.code), s = st => Math.round(mine.filter(r => st === 'invested' ? r.paidHow === 'invested' : statusOf(r, now) === st && !(st === 'paid' && r.paidHow === 'invested')).reduce((t, r) => t + r.commission, 0) * 100) / 100;
     return { code: a.code, name: a.name, email: a.email, country: a.country, channel: a.channel, audience: a.audience, message: a.message, status: a.status, applied: a.applied, approved: a.approved || null, promoError: a.promoError || null,
-      payout: a.payout || null, master: !!a.master, masterBy: a.masterBy || null, masterAt: a.masterAt || null, rate: rateOf(a) * 100, paying: payingOf(L, a.code), clicks: (K && K[a.code] && K[a.code].n) || 0, signups: Object.keys(C || {}).filter(e => C[e].code === a.code).length, pending: s('pending'), payable: s('payable'), paid: s('paid'), invested: s('invested'), revoked: a.revoked || null }; });
+      payout: a.payout || null, master: !!a.master, masterBy: a.masterBy || null, masterAt: a.masterAt || null, rate: rateOf(a) * 100, paying: payingOf(L, a.code), clicks: (K && K[a.code] && K[a.code].n) || 0, signups: Object.keys(C || {}).filter(e => C[e].code === a.code).length,
+      clickDays: (K && K[a.code] && K[a.code].days) || {}, signupDates: Object.keys(C || {}).filter(e => C[e].code === a.code).map(e => C[e].at).filter(Boolean),
+      com: mine.map(r => ({ at: r.at, c: r.commission, st: r.paidHow === 'invested' ? 'invested' : statusOf(r, now), paidOut: r.paidOut || null, customer: r.customer })), pending: s('pending'), payable: s('payable'), paid: s('paid'), invested: s('invested'), revoked: a.revoked || null }; });
   rows.sort((x, y) => (x.status === 'pending' ? 0 : 1) - (y.status === 'pending' ? 0 : 1) || String(y.applied).localeCompare(String(x.applied)));
   return { ok: true, affiliates: rows, minPayout: MIN_PAYOUT, masterAt: MASTER_AT, rate: RATE * 100, masterRate: MASTER_RATE * 100 };
 }

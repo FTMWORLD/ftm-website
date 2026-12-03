@@ -104,6 +104,31 @@ const pfit=await p.evaluate(()=>[...document.querySelectorAll('.app-view[data-vi
 ok(pfit,'['+label+'] the Performance drop-downs fit');
 if(process.env.SHOT_DIR){ await p.evaluate(()=>document.querySelector('.ts-card').scrollIntoView({block:'start'})); await p.waitForTimeout(300); await p.screenshot({path:process.env.SHOT_DIR+'/pdts-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); }
 if(process.env.SHOT_DIR) await p.locator('.rg-grid').screenshot({path:process.env.SHOT_DIR+'/pd-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
+// owner 2 Dec 2026: Risk, Capital flows, Recently closed trades, Yearly performance, Year by year, Month by month and Largest drawdowns have the period too
+for(const k of ['mrisk','mflow','rct','pyp','pyr','pmon','pldd']) ok(await p.evaluate(k=>{const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]');return !!s&&s.options.length===8;},k),'['+label+'] "'+k+'" has the period drop-down');
+const setPd=async(k,v)=>{ await p.evaluate(([k,v])=>{ const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]'); s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); },[k,v]); await p.waitForTimeout(350); };
+await p.evaluate(()=>FTM.showView('metrics')); await p.waitForTimeout(600);
+await setPd('mflow','month'); const fm=await p.evaluate(()=>({d:document.getElementById('mDep').textContent,l:document.getElementById('mLots').textContent}));
+await setPd('mflow','lmonth'); const fl=await p.evaluate(()=>({d:document.getElementById('mDep').textContent,l:document.getElementById('mLots').textContent}));
+ok(/^\D*0[.,]00/.test(fm.d)&&fm.l==='0.00'&&/100[,.]?000/.test(fl.d)&&fl.l===tr.reduce((a,x)=>a+x[3],0).toFixed(2),'['+label+'] Capital flows follow the period (this month '+JSON.stringify(fm)+', last month '+JSON.stringify(fl)+')');
+await setPd('mrisk','month'); const rm=await p.evaluate(()=>({h:document.getElementById('mHigh').textContent}));
+await setPd('mrisk','lmonth'); const rl=await p.evaluate(()=>({h:document.getElementById('mHigh').textContent,dd:document.getElementById('mDDbal').textContent}));
+ok(rm.h==='\u2014'&&rl.h!=='\u2014'&&new RegExp(maxdd.toFixed(2).replace('.','[.,]')).test(rl.dd),'['+label+'] Risk follows the period (this month '+JSON.stringify(rm)+', last month '+JSON.stringify(rl)+')');
+await setPd('mflow','all'); await setPd('mrisk','all');
+await setPd('rct','month'); const cm0=await p.evaluate(()=>document.querySelectorAll('#mClosedRows tr').length);
+await setPd('rct','lmonth'); const cl0=await p.evaluate(()=>document.querySelectorAll('#mClosedRows tr').length);
+if(process.env.SHOT_DIR) await p.locator('#mClosedRows').locator('xpath=ancestor::div[contains(@class,"app-card")][1]').screenshot({path:process.env.SHOT_DIR+'/rct-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
+ok(await p.evaluate(()=>{ const h=document.querySelector('.cl-head'); return h.scrollWidth<=h.clientWidth+1&&[...h.children].filter(x=>x.offsetParent).every(x=>x.getBoundingClientRect().right<=h.getBoundingClientRect().right+1); }),'['+label+'] Recently closed trades: title and drop-downs fit');
+ok(cm0===0&&cl0>0,'['+label+'] Recently closed trades follow the period (this month '+cm0+', last month '+cl0+')'); await setPd('rct','all');
+await p.evaluate(()=>FTM.showView('perf')); await p.waitForTimeout(900);
+for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,'lyear');
+const ly2=await p.evaluate(()=>({yp:document.querySelectorAll('#perfYears .perf-row .yr').length,yr:document.querySelectorAll('#pxYears tbody tr td b').length,hm:document.querySelectorAll('#pxHeat .y').length,dd:(document.querySelector('#pxDD tbody td')||{}).textContent}));
+for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,'year');
+const ty2=await p.evaluate(()=>({yp:document.querySelectorAll('#perfYears .perf-row .yr').length,dd:(document.querySelector('#pxDD tbody td')||{}).textContent,out:document.querySelectorAll('#pxHeat .pd-out').length}));
+ok(ly2.yp===0&&ly2.dd==='\u2014'&&ty2.yp===1,'['+label+'] Yearly performance, Month by month and Largest drawdowns follow the period (last year '+JSON.stringify(ly2)+', this year '+JSON.stringify(ty2)+')');
+for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,'all');
+const pfit2=await p.evaluate(()=>[...document.querySelectorAll('.pd-row')].filter(r=>r.offsetParent).every(r=>r.scrollWidth<=r.clientWidth+1&&r.getBoundingClientRect().right<=document.documentElement.clientWidth+1));
+ok(pfit2,'['+label+'] every visible drop-down fits');
 ok(!errs.length,'['+label+'] no script errors '+errs.join(' | '));
 await p.close();}
 await b.close(); console.log(fails?fails+' BROKEN':'ALL OK'); process.exit(fails?1:0); })().catch(e=>{console.error(e);process.exit(1);});

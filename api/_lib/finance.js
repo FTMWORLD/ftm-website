@@ -49,7 +49,10 @@ function clean(x) {
     max: mx != null && isFinite(mx) && mx >= 0 ? Math.round(mx * 100) / 100 : null,
     cur: CURS.indexOf(String(x.cur || '').toUpperCase()) !== -1 ? String(x.cur).toUpperCase() : 'EUR',
     cycle: CYCLES.indexOf(x.cycle) !== -1 ? x.cycle : 'month', status: STATUS.indexOf(x.status) !== -1 ? x.status : 'active',
-    renews: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null
+    renews: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null,
+    // owner 2 Dec 2026: start and end dates let the staff console show what FTM paid in any period
+    since: /^\d{4}-\d{2}-\d{2}$/.test(s(x.since, 10)) ? s(x.since, 10) : null,
+    until: /^\d{4}-\d{2}-\d{2}$/.test(s(x.until, 10)) ? s(x.until, 10) : null
   };
 }
 /* What one item costs per month (a yearly bill is spread over 12 months; one-off costs are not monthly). */

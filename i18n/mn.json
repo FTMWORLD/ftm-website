@@ -2167,5 +2167,8 @@
 "You need an FTM account to buy shares. It takes one minute.": "Хувьцаа авахад FTM данс хэрэгтэй. Нэг минут болно.",
 "Invest with FTM or own FTM shares": "FTM-тэй хөрөнгө оруулах эсвэл FTM-ийн хувьцаа эзэмших",
 "Deposit in the FTM master account and share in the profit. No broker, nothing to install.": "FTM-ийн үндсэн дансанд мөнгө байршуулж, ашгаас хувь хүртээрэй. Брокергүй, суулгах зүйлгүй.",
-"1% of FTM public shares.": "FTM-ийн нийтийн хувьцааны 1%."
+"1% of FTM public shares.": "FTM-ийн нийтийн хувьцааны 1%.",
+"No trades closed in this period.": "Энэ хугацаанд хаагдсан арилжаа алга.",
+"Your figures": "Таны тоо баримт",
+"No commissions in this period.": "Энэ хугацаанд шимтгэл алга."
 }

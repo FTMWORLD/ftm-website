@@ -2169,5 +2169,8 @@
 "You need an FTM account to buy shares. It takes one minute.": "คุณต้องมีบัญชี FTM เพื่อซื้อหุ้น ใช้เวลาเพียงหนึ่งนาที",
 "Invest with FTM or own FTM shares": "ลงทุนกับ FTM หรือเป็นเจ้าของหุ้น FTM",
 "Deposit in the FTM master account and share in the profit. No broker, nothing to install.": "ฝากเงินในบัญชีหลักของ FTM และรับส่วนแบ่งกำไร ไม่ต้องมีโบรกเกอร์ ไม่ต้องติดตั้งอะไร",
-"1% of FTM public shares.": "1% ของหุ้นสาธารณะของ FTM"
+"1% of FTM public shares.": "1% ของหุ้นสาธารณะของ FTM",
+"No trades closed in this period.": "ไม่มีการเทรดที่ปิดในช่วงเวลานี้",
+"Your figures": "ตัวเลขของคุณ",
+"No commissions in this period.": "ไม่มีค่าคอมมิชชันในช่วงเวลานี้"
 }

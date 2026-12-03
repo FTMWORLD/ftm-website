@@ -60,7 +60,7 @@ function stripeKey() { return process.env.STRIPE_SECRET_KEY || process.env.STRIP
 async function stripePayments(since) {
   const key = stripeKey(); if (!key) return null;
   const out = []; let after = null;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 30; i++) {
     const url = 'https://api.stripe.com/v1/checkout/sessions?limit=100&created[gte]=' + Math.floor(since / 1000) + (after ? '&starting_after=' + after : '');
     const r = await within(8000, fetch(url, { headers: { Authorization: 'Bearer ' + key } })); if (!r.ok) break; const j = await r.json();
     (j.data || []).forEach(s => { if (s.status === 'complete' && (s.payment_status === 'paid' || s.payment_status === 'no_payment_required')) out.push({ id: s.id, at: new Date(s.created * 1000).toISOString(), amount: (s.amount_total || 0) / 100, currency: String(s.currency || '').toUpperCase(), email: (s.customer_details && s.customer_details.email) || s.customer_email || '', link: s.payment_link || null }); });
@@ -248,9 +248,11 @@ module.exports = async function handler(req, res) {
       const accounts = [], money = {}; let open = 0, trading = 0;
       (cr.customers || []).forEach(c => (c.accounts || []).forEach(a => { accounts.push(Object.assign({ email: c.email, uid: c.uid }, a)); if (a.trading) trading++; open += a.open; const k = a.currency || '?'; money[k] = money[k] || { balance: 0, equity: 0, floating: 0, accounts: 0 }; money[k].balance += a.balance; money[k].equity += a.equity; money[k].floating += a.floating; money[k].accounts++; }));
       const count = (f) => accounts.reduce((o, a) => { const k = f(a) || 'unknown'; o[k] = (o[k] || 0) + 1; return o; }, {});
-      let pay = null; try { const list = await stripePayments(now - 90 * day); if (list) { const mStart = new Date(); mStart.setUTCDate(1); mStart.setUTCHours(0, 0, 0, 0); const sum = (L) => L.reduce((o, p) => { o[p.currency] = (o[p.currency] || 0) + p.amount; return o; }, {});
+      let pay = null; try { const ly = new Date(now); const since = Date.UTC(ly.getUTCFullYear() - 1, 0, 1); const all = await stripePayments(since); const list = all && all.filter(p => Date.parse(p.at) >= now - 90 * day); if (list) { const mStart = new Date(); mStart.setUTCDate(1); mStart.setUTCHours(0, 0, 0, 0); const sum = (L) => L.reduce((o, p) => { o[p.currency] = (o[p.currency] || 0) + p.amount; return o; }, {});
         pay = { mtd: sum(list.filter(p => Date.parse(p.at) >= mStart.getTime())), d30: sum(list.filter(p => Date.parse(p.at) >= now - 30 * day)), d90: sum(list), count30: list.filter(p => Date.parse(p.at) >= now - 30 * day).length,
-          plans: list.reduce((o, p) => { const k = planOf(p.link); o[k] = (o[k] || 0) + 1; return o; }, {}), recent: list.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 12).map(p => Object.assign({ plan: planOf(p.link) }, p)) }; } } catch (e) { console.error('staff stripe', e.message); }
+          plans: list.reduce((o, p) => { const k = planOf(p.link); o[k] = (o[k] || 0) + 1; return o; }, {}), recent: list.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 12).map(p => Object.assign({ plan: planOf(p.link) }, p)),
+          // owner 2 Dec 2026: every staff figure has a period; the page filters these dated rows (since 1 January last year)
+          list: all.sort((a, b) => b.at.localeCompare(a.at)).map(p => ({ at: p.at, amount: p.amount, currency: p.currency, plan: planOf(p.link), email: p.email })) }; } } catch (e) { console.error('staff stripe', e.message); }
       const idx = await P.read(admin, 'index.json', { members: {} }), pres = await P.read(admin, 'presence.json', {}), posts = (await P.read(admin, 'posts.json', { posts: [] })).posts;
       const stats = { customers: users.length, paying: paidIds.size, investors: invIds.size, free: users.filter(u => !(prof[u.id] || []).length).length,
         new_1d: users.filter(u => now - Date.parse(u.created_at) < day).length, new_7d: users.filter(u => now - Date.parse(u.created_at) < 7 * day).length, new_30d: users.filter(u => now - Date.parse(u.created_at) < 30 * day).length,
@@ -262,8 +264,10 @@ module.exports = async function handler(req, res) {
       stats.conversion = stats.customers ? Math.round(stats.paying / stats.customers * 1000) / 10 : 0;
       // sign-ups by link (?start=ig|fb|tt|yt|wa...), last 30 days and all time
       stats.sources_30d = users.filter(u => now - Date.parse(u.created_at) < 30 * day).reduce((o, u) => { const k = (u.user_metadata && u.user_metadata.ftm_src) || 'direct'; o[k] = (o[k] || 0) + 1; return o; }, {});
+      // dated rows (no names or emails) so the board can show any period: [joined, last login, source, kind p/i/f]
+      const ev = { users: users.map(u => [Date.parse(u.created_at) || 0, Date.parse(u.last_sign_in_at || 0) || 0, (u.user_metadata && u.user_metadata.ftm_src) || 'direct', paidIds.has(u.id) ? 'p' : invIds.has(u.id) ? 'i' : (prof[u.id] || []).length ? 'o' : 'f']), posts: posts.map(x => Date.parse(x.t) || 0) };
       if (role === 'support') pay = null;
-      return res.status(200).json({ ok: true, role, at: cr.at, crawl_ms: cr.ms, stats, days, money, by_status: count(a => a.status), by_tier: count(a => a.tier), by_broker: count(a => a.broker), payments: pay,
+      return res.status(200).json({ ok: true, role, at: cr.at, crawl_ms: cr.ms, stats, days, ev, money, by_status: count(a => a.status), by_tier: count(a => a.tier), by_broker: count(a => a.broker), payments: pay,
         accounts: accounts.sort((a, b) => b.equity - a.equity), problems: problems(users, prof, cr),
         free: users.filter(u => !(prof[u.id] || []).length).map(u => { const m = u.user_metadata || {}; return { uid: u.id, email: u.email || '', name: String(m.full_name || m.name || [m.first_name, m.last_name].filter(Boolean).join(' ') || '').slice(0, 60), joined: u.created_at || null, last: u.last_sign_in_at || null, confirmed: !!u.email_confirmed_at }; }).sort((a, b) => String(b.joined || '').localeCompare(String(a.joined || ''))) });
     }

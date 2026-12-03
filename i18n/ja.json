@@ -2169,5 +2169,8 @@
 "You need an FTM account to buy shares. It takes one minute.": "株式の購入にはFTMアカウントが必要です。1分で完了します。",
 "Invest with FTM or own FTM shares": "FTMで投資する、またはFTMの株式を保有する",
 "Deposit in the FTM master account and share in the profit. No broker, nothing to install.": "FTMのマスター口座に入金し、利益を分配で受け取れます。ブローカー不要、インストール不要。",
-"1% of FTM public shares.": "FTM公開株式の1%。"
+"1% of FTM public shares.": "FTM公開株式の1%。",
+"No trades closed in this period.": "この期間に決済された取引はありません。",
+"Your figures": "あなたの数字",
+"No commissions in this period.": "この期間のコミッションはありません。"
 }

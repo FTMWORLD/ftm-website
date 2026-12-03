@@ -570,5 +570,9 @@
   {
     "date": "2026-12-02",
     "text": "Investment section: \"Invest with FTM or own FTM shares\", with a blue FTM shares button; one share is 1% of FTM public shares for 5,000€."
+  },
+  {
+    "date": "2026-12-02",
+    "text": "Every figure box in the client area now has a period choice (today, this week, this month, this year, last year or all time), including Risk, Capital flows, Recently closed trades, Year by year, Month by month, Largest drawdowns and your affiliate figures."
   }
 ]

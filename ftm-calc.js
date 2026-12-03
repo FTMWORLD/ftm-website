@@ -254,10 +254,14 @@
         for(var j=ord.length-1;j>=0;j--){ if(dy[ord[j]]===0) continue; if(dy[ord[j]]>0) nD++; else break; }
         var pk=null, run=null, ddA=0, ddP=0; for(var ci=0; ci<curve.length; ci++){ var cp=curve[ci]; if(cp.t>=hi) break; if(cp.t<lo){ run=cp.v; pk=cp.v; continue; } if(run===null){ run=cp.v; pk=cp.v; continue; }
           if(cp.flow && !(cp.adj && !cp.cr)){ pk+=cp.flow; run=cp.v; continue; } run=cp.v; if(cp.op) continue; if(run>pk) pk=run; var dr=pk-run; if(dr>ddA){ ddA=dr; ddP=pk>0?dr/pk*100:0; } }
+        var hv=null, ht=null; for(var hi2=0; hi2<curve.length; hi2++){ var hp=curve[hi2]; if(hp.t<lo||hp.t>=hi||hp.op) continue; if(hv===null||hp.v>hv){ hv=hp.v; ht=hp.t; } }
+        var inR=function(t){ return t>=lo&&t<hi; }, fe=0, lt=0, dep=0, wdr=0;
+        if(useDeals) es.deals.forEach(function(x){ if(inR(x.t)) fe+=x.cost||0; }); else P.forEach(function(t){ fe+=(t.commission||0)+(t.swap||0); });
+        P.forEach(function(t){ if(t.lots!=null) lt+=t.lots; }); flows.forEach(function(f){ if(inR(f.t)){ if(f.amt>0) dep+=f.amt; else wdr-=f.amt; } });
         var n2=P.length, sg=seg(a,b);
         return {count:n2, wins:w, losses:l, winRate:(w+l)?w/(w+l)*100:null, profitFactor:gl>0?gp/gl:null, grossProfit:gp, grossLoss:gl, avgWin:w?gp/w:0, avgLoss:l?gl/l:0,
           avgDurMs:n2?du/n2:0, expectancy:n2?P.reduce(function(s2,t){ return s2+t.pl; },0)/n2:0, best:bw, worst:ww, winRun:mw, lossRun:ml, longs:L, longWon:Lw, shorts:S, shortWon:Sw,
-          bestTrades:mw, bestDays:bD, streakTrades:nowT, streakDays:nD, profitDays:pd, lossDays:ld, markets:mk, pl:sg.pl, pct:sg.pct, dd:{abs:ddA, pct:ddP}, trades:P}; },
+          bestTrades:mw, bestDays:bD, streakTrades:nowT, streakDays:nD, profitDays:pd, lossDays:ld, markets:mk, pl:sg.pl, pct:sg.pct, dd:{abs:ddA, pct:ddP}, high:hv, highAt:ht, fees:fe, lots:lt, deposits:dep, withdrawals:wdr, trades:P}; },
       groups:function(a,b,keyOf){ var g={}, lo=a==null?-Infinity:a, hi=b==null?Infinity:b, pk={}, add=function(k,d,bb){ if(!k) return null; var x=g[k]||(g[k]={pl:0,fac:1,n:0,w:0}); x.pl+=d; if(bb>0) x.fac*=1+d/bb; return x; };
         if(useDeals){ closed.forEach(function(t){ if(t.positionRef!=null) pk[String(t.positionRef)]=keyOf(t); });
           for(var gi=1; gi<curve.length; gi++){ var gp=curve[gi], gq=curve[gi-1]; if(gp.flow||!(gp.t>=lo&&gp.t<hi)) continue; add(gp.pos!=null?pk[String(gp.pos)]:null, gp.v-gq.v, gq.v); }

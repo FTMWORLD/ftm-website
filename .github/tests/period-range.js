@@ -10,6 +10,10 @@ for (const seed of [3, 11, 42]) {
   const sumPl = closed.reduce((a, t) => a + t.pl, 0), bal = 52000 + sumPl, live = { accountId: 'x', balance: bal, equity: bal, currency: 'USD' };
   const M = Calc.build({ data: { accounts: [live], account: { currency: 'USD', deposits: 55000, withdrawals: 3000 }, closed, open: [] }, live, es: null, flows });
   const A = M.range(null, null);
+  // owner 2 Dec 2026: Capital flows and Risk follow a period: deposits/withdrawals/lots in the period, highest balance reached in it
+  ok(Math.abs(A.deposits - 55000) < 1e-6 && Math.abs(A.withdrawals - 3000) < 1e-6 && Math.abs(A.lots - closed.length) < 1e-9, 'seed ' + seed + ': all time deposits, withdrawals and lots = the account totals');
+  { const a1 = t0 + 30 * 864e5, b1 = t0 + 60 * 864e5, Q = M.range(a1, b1); ok(Math.abs(Q.deposits - 5000) < 1e-6 && Q.withdrawals === 0 && Q.lots === closed.filter(t => t.closeTime >= a1 && t.closeTime < b1).length, 'seed ' + seed + ': a period holds only its own deposit and lots');
+    ok(Q.high != null && Q.high <= A.high + 1e-9 && Q.highAt >= a1 && Q.highAt < b1, 'seed ' + seed + ': the highest balance of a period is reached inside it and never above the all-time high'); }
   ok(A.count === M.coveredCount && Math.abs(A.winRate - M.winRate) < 1e-9 && Math.abs((A.profitFactor || 0) - (M.profitFactor || 0)) < 1e-9, 'seed ' + seed + ': all time = the all-time count, win rate and profit factor');
   ok(A.bestTrades === M.bestTrades && A.bestDays === M.bestDays && A.streakTrades === M.streakTrades && A.streakDays === M.streakDays, 'seed ' + seed + ': all time = the all-time win streaks (best and current, trades and days)');
   ok(Math.abs(A.pct - M.seg(null, null).pct) < 1e-9 && Math.abs(A.pl - M.seg(null, null).pl) < 1e-6, 'seed ' + seed + ': all time % and money = seg');

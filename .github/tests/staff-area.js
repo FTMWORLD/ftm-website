@@ -178,6 +178,24 @@ const BASE=process.argv[2]||'http://localhost:8765';
     await tab('health'); await p.waitForTimeout(500); ok(await p.evaluate(()=>document.querySelectorAll('.stf-hl>div').length===2&&!!document.querySelector('.stf-hl .bad')),'['+label+'] Health: every service with problems in red');
     await tab('activity'); await p.waitForTimeout(500); ok(/signout all/.test(await p.evaluate(()=>document.querySelector('[data-p="activity"]').innerText)),'['+label+'] Activity: staff actions listed');
     if(process.env.SHOT_DIR){ for(const t of (process.env.SHOT_TABS||'board,customers').split(',')){ await tab(t); await p.waitForTimeout(300); const h=await p.evaluate(()=>{ const sc=document.querySelector('.app-view[data-view="staff"] .stf-main'); return Math.min(6000,Math.ceil(sc.getBoundingClientRect().height)+200); }); await p.setViewportSize({width:vp.width,height:h}); await p.waitForTimeout(300); await p.screenshot({path:path.join(process.env.SHOT_DIR,'staff-'+label.replace(/ /g,'_')+'-'+t+'.png')}); await p.setViewportSize(vp); } }
+    // owner 2 Dec 2026: every staff figure has the period drop-down (board, finance, shares, activity, affiliates)
+    { const now=Date.now()-60e3, ly=new Date(new Date().getFullYear()-1,5,15).getTime();
+      DASH.ev={users:[[now,now,'ig','f'],[now,now,'tt','f'],[now,0,'direct','p'],[ly,ly,'direct','p'],[ly,now,'yt','f']],posts:[now,now,ly]};
+      DASH.payments.list=[{at:new Date(now).toISOString(),amount:100,currency:'EUR',plan:'Annual',email:'a@x.com'},{at:new Date(now).toISOString(),amount:200,currency:'EUR',plan:'Lifetime',email:'b@x.com'},{at:new Date(ly).toISOString(),amount:50,currency:'EUR',plan:'Annual',email:'c@x.com'}];
+      await tab('board'); await p.waitForTimeout(200); await p.click('[data-p="board"] [data-a="refresh"]'); await p.waitForTimeout(700);
+      const sel=await p.evaluate(()=>['ssig','sfig','spay'].map(k=>{ const s=document.querySelector('[data-p="board"] select.pd-sel[data-pd="'+k+'"]'); return s?s.options.length:0; }));
+      ok(sel.every(n=>n===8),'['+label+'] Board: sign-ups, company figures and payments each have the period drop-down '+JSON.stringify(sel));
+      const setPd=async(k,v)=>{ await p.evaluate(([k,v])=>{ const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]'); s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); },[k,v]); await p.waitForTimeout(300); };
+      const rd=()=>p.evaluate(()=>{ const q=document.querySelector('[data-p="board"]'), t=[...q.querySelectorAll('.stf-tiles')][0]; return {first:t.querySelector('div b').textContent,label:t.querySelector('div span').textContent,hero:q.querySelectorAll('.stf-hero>div')[2].innerText.replace(/\s+/g,' '),pay:(q.querySelector('.stf-t3 b')||{}).textContent,cols:q.querySelectorAll('.stf-col').length}; });
+      await setPd('sfig','month'); await setPd('spay','month'); await setPd('ssig','month'); const m=await rd();
+      await setPd('sfig','lyear'); await setPd('spay','lyear'); await setPd('ssig','lyear'); const y=await rd();
+      ok(m.label==='Sign-ups'&&m.first==='3'&&y.first==='2'&&/300/.test(m.pay)&&/50\.00/.test(y.pay)&&/last year/i.test(y.hero)&&/50\.00/.test(y.hero)&&m.cols>=1&&y.cols>=50,'['+label+'] Board: figures follow their period (this month '+JSON.stringify(m)+', last year '+JSON.stringify(y)+')');
+      for(const k of ['sfig','spay','ssig']) await setPd(k,k==='sfig'?'all':'month');
+      if(process.env.SHOT_DIR){ const vs=p.viewportSize(); await p.setViewportSize({width:vs.width,height:3800}); await p.waitForTimeout(400); await p.locator('[data-p="board"]').screenshot({path:process.env.SHOT_DIR+'/stf-pd-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); await p.setViewportSize(vs); }
+      ok(await wide(),'['+label+'] Board with periods: no sideways scroll');
+      await tab('finance'); await p.waitForTimeout(400); ok(await p.evaluate(()=>{ const s=document.querySelector('[data-p="finance"] select.pd-sel[data-pd="sfin"]'); return !!s&&s.options.length===8&&/Paid in this period/.test(document.querySelector('[data-p="finance"]').innerText); }),'['+label+'] Finance: "Paid in this period" with the period drop-down');
+      await tab('shareholders'); await p.waitForTimeout(400); ok(await p.evaluate(()=>!!document.querySelector('[data-p="shareholders"] select.pd-sel[data-pd="sshare"]')),'['+label+'] Shares: period drop-down');
+      await tab('activity'); await p.waitForTimeout(500); await setPd('sact','lyear'); ok(/No staff actions in this period/.test(await p.evaluate(()=>document.querySelector('[data-p="activity"]').innerText)),'['+label+'] Activity follows its period'); await setPd('sact','all'); delete DASH.ev; delete DASH.payments.list; }
     ok(!errs.length,'['+label+'] no script errors '+errs.join(' | '));
     await p.close();
   }
