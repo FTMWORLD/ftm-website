@@ -1851,47 +1851,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-08-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "News reaction: recession fears (FTM as the light)",
-   "audience": "working people worried about a recession",
-   "pillar": "emotion",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Recession fears? Be the lighthouse",
-   "vote": {
-    "q": "Recession news makes you…",
-    "a": "Panic",
-    "b": "Plan"
-   },
-   "open": "Jon: Recession. The word everyone is searching right now!",
-   "scenes": [
-    [
-     "imf",
-     "Jon: Even the International Monetary Fund warned the world could slip to the edge of one!"
-    ],
-    [
-     "panic",
-     "Jon: In a storm, most people panic. They sell at the bottom!"
-    ],
-    [
-     "year",
-     "Jon: Twenty twenty-two. Stocks fell almost twenty percent. FTM Machine, tested on real ticks?"
-    ],
-    [
-     "light",
-     "Jon: Rules do not panic. When the storm comes, be the lighthouse!"
-    ],
-    [
-     "cta",
-     "Jon: Does recession news make you panic, or plan? Vote below. Tap the link in our bio!"
-    ]
-   ],
-   "source": "IMF April 2026 outlook: warned the world could be pushed to the edge of recession if the oil shock lasts (CommBank newsroom, Gulf News). S&P 500 2022: -19.4% (price). FTM 2022 backtest +95.97% (trust-facts f22).",
-   "auto": 1
-  },
-  {
    "date": "2026-12-10-1800",
    "slot": "18:00",
    "stage": "Trust engine fact",
@@ -1992,6 +1951,118 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f13",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-08-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "News reaction: recession fears (FTM as the light)",
+   "audience": "working people worried about a recession",
+   "pillar": "emotion",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Recession fears? Be the lighthouse",
+   "vote": {
+    "q": "Recession news makes you…",
+    "a": "Panic",
+    "b": "Plan"
+   },
+   "open": "Jon: Recession. The word everyone is searching right now!",
+   "scenes": [
+    [
+     "imf",
+     "Jon: Even the International Monetary Fund warned the world could slip to the edge of one!"
+    ],
+    [
+     "panic",
+     "Jon: In a storm, most people panic. They sell at the bottom!"
+    ],
+    [
+     "year",
+     "Jon: Twenty twenty-two. Stocks fell almost twenty percent. FTM Machine, tested on real ticks?"
+    ],
+    [
+     "light",
+     "Jon: Rules do not panic. When the storm comes, be the lighthouse!"
+    ],
+    [
+     "cta",
+     "Jon: Does recession news make you panic, or plan? Vote below. Tap the link in our bio!"
+    ]
+   ],
+   "source": "IMF April 2026 outlook: warned the world could be pushed to the edge of recession if the oil shock lasts (CommBank newsroom, Gulf News). S&P 500 2022: -19.4% (price). FTM 2022 backtest +95.97% (trust-facts f22).",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-12-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "\"This is us\" money joke",
+   "audience": "families and young workers",
+   "pillar": "time",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Me in December vs me in January",
+   "vote": {
+    "q": "January hits you with…",
+    "a": "Rent",
+    "b": "School fees",
+    "c": "Both"
+   },
+   "open": "Jon: Me in December!",
+   "scenes": [
+    [
+     "jan",
+     "Jon: Me in January. Rent. School fees. Empty account!"
+    ],
+    [
+     "machine",
+     "Jon: FTM Machine has no December mood. It follows the same fixed rules in December and in January!"
+    ],
+    [
+     "proof",
+     "Jon: In its seven-year test, every single month of twenty twenty-six ended in profit!"
+    ],
+    [
+     "cta",
+     "Jon: What hits you in January? Rent, school fees, or both? Tag the friend who needs this!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-12-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The best single week",
+   "vote": {
+    "q": "This week you…",
+    "a": "Watched charts",
+    "b": "Lived your life"
+   },
+   "open": "Jon: It's Saturday. The best single week FTM Machine ever had? Plus thirty-five percent!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: One week. Every trade automatic. And the rules were the same as every other week!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f42",
    "auto": 1
   }
  ],
