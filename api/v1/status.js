@@ -1,7 +1,8 @@
 /* GET /api/v1/status — FTM watchdog.
    Checks every outside service the website depends on and returns one line
    per service (ok or the failure), never any secret. With ?alert=1 (sent by
-   the hourly GitHub Action and the daily Vercel cron) it also emails the FTM
+   the hourly GitHub Action and the Vercel crons every two hours; GitHub's
+   timer alone ran only once or twice a day) it also emails the FTM
    support inbox when something is down, so problems are found before a
    customer finds them. */
 

@@ -622,5 +622,9 @@
   {
     "date": "2026-12-03",
     "text": "The payment page now opens in the language you chose on the FTM website (every language Stripe offers)."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Terms and Privacy: choosing a section now shows its heading clearly below the top bar, on phone, tablet and laptop."
   }
 ]

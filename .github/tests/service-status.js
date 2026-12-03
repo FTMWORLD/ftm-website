@@ -4,6 +4,9 @@
 const path=require('path'), Module=require('module'); let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const BASE=process.argv[2]||'http://localhost:8765';
 (async()=>{
+  { const V=require(path.join(__dirname,'..','..','vercel.json')), H=[...new Set((V.crons||[]).filter(c=>/^\/api\/v1\/status\?alert=1/.test(c.path)).map(c=>+c.schedule.split(' ')[1]))].sort((x,y)=>x-y);
+    const gap=H.length?Math.max(...H.map((h,i)=>((H[(i+1)%H.length]-h+24)%24)||24)):24;
+    ok(H.length>=8 && gap<=3, 'the watchdog runs through the day on its own ('+H.length+' Vercel runs, longest gap '+gap+' h), so the status page is never hours old'); }
   process.env.SUPABASE_SERVICE_ROLE_KEY='k'; process.env.SUPABASE_URL='https://x.supabase.co';
   const files={};
   const fake={createClient:()=>({auth:{admin:{listUsers:async()=>({data:{users:[]}})}},from:()=>({select:()=>({limit:async()=>({data:[],error:null}),range:async()=>({data:[],error:null})})}),

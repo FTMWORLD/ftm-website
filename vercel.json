@@ -56,6 +56,50 @@
       "schedule": "0 7 * * *"
     },
     {
+      "path": "/api/v1/status?alert=1&r=1",
+      "schedule": "41 1 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=3",
+      "schedule": "41 3 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=5",
+      "schedule": "41 5 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=9",
+      "schedule": "41 9 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=11",
+      "schedule": "41 11 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=13",
+      "schedule": "41 13 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=15",
+      "schedule": "41 15 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=17",
+      "schedule": "41 17 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=19",
+      "schedule": "41 19 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=21",
+      "schedule": "41 21 * * *"
+    },
+    {
+      "path": "/api/v1/status?alert=1&r=23",
+      "schedule": "41 23 * * *"
+    },
+    {
       "path": "/api/v1/letter-cron",
       "schedule": "23 9 * * *"
     },

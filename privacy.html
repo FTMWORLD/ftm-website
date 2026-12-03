@@ -51,7 +51,8 @@
 
   .layout{max-width:1240px;margin:0 auto;padding:20px 24px 120px;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
 
-  .side{position:sticky;top:76px;display:grid;gap:4px;align-self:start}
+  .side{position:sticky;top:var(--toph,76px);display:grid;gap:4px;align-self:start;max-height:calc(100vh - var(--toph,76px) - 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  section[id]{scroll-margin-top:calc(var(--toph,76px) + 8px)}
   .side-group{margin-bottom:18px}
   .side-label{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 14px;margin-bottom:8px}
   .side a{display:block;padding:11px 14px;border-radius:12px;color:var(--text);text-decoration:none;font-size:14.5px;border-left:3px solid transparent}
@@ -100,7 +101,7 @@
   @media (max-width:900px){
     .layout{grid-template-columns:1fr;padding-top:0}
     .side{display:none}
-    .side-mobile{display:flex;gap:8px;overflow-x:auto;padding:14px 24px;margin:0 -24px 24px;border-bottom:1px solid var(--line);background:var(--bg-3);position:sticky;top:60px;z-index:40;-webkit-overflow-scrolling:touch}
+    .side-mobile{display:flex;gap:8px;overflow-x:auto;padding:14px 24px;margin:0 0 24px;border-bottom:1px solid var(--line);background:var(--bg-3);position:sticky;top:60px;z-index:40;-webkit-overflow-scrolling:touch}
     .side-mobile a{flex:none;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13.5px;white-space:nowrap}
     .side-mobile a.is-active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
   }
@@ -108,8 +109,8 @@
 html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
   body{text-wrap:pretty}
   h1,h2,h3,h4{text-wrap:balance}
-  @media (max-width:760px){.side-mobile{margin:0 0 24px!important;padding:12px 0!important;max-width:100%}}
-  @media (max-width:760px){.top{position:static}.side-mobile{top:0!important}section[id]{scroll-margin-top:72px}}
+  @media (max-width:760px){.side-mobile{margin:0 0 24px!important;padding:12px 16px!important;max-width:100%;scroll-padding-inline:16px}}
+  @media (max-width:900px){.top{position:static}.side-mobile{top:0!important}section[id]{scroll-margin-top:72px}}
 </style>
 </head>
 <body>
@@ -274,6 +275,10 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   (function(){
     var side=document.getElementById('side'), mobile=document.getElementById('sideMobile');
     if(!side||!mobile)return;
+    var topBar=document.querySelector('.top');
+    function topH(){ if(topBar) document.documentElement.style.setProperty('--toph',topBar.offsetHeight+'px'); }
+    topH(); window.addEventListener('resize',topH);
+    if(topBar&&'ResizeObserver' in window) new ResizeObserver(topH).observe(topBar);
     mobile.innerHTML = [].map.call(side.querySelectorAll('a'),function(a){ return a.outerHTML; }).join('');
     var allLinks=[].slice.call(document.querySelectorAll('.side a, .side-mobile a'));
     var sections=[].slice.call(document.querySelectorAll('section[id]'));
@@ -282,7 +287,9 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
         a.classList.toggle('is-active', a.getAttribute('href')==='#'+id);
       });
       var activeMobile=mobile.querySelector('a.is-active');
-      if(activeMobile) activeMobile.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+      if(activeMobile&&mobile.offsetWidth) mobile.scrollTo({left:Math.max(0,activeMobile.offsetLeft-(mobile.clientWidth-activeMobile.offsetWidth)/2),behavior:'smooth'});
+      var activeSide=side.querySelector('a.is-active');
+      if(activeSide&&side.offsetHeight&&side.scrollHeight>side.clientHeight){ var y=activeSide.getBoundingClientRect().top-side.getBoundingClientRect().top+side.scrollTop; if(y<side.scrollTop||y+activeSide.offsetHeight>side.scrollTop+side.clientHeight) side.scrollTo({top:Math.max(0,y-side.clientHeight/2),behavior:'smooth'}); }
     }
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(entries){
