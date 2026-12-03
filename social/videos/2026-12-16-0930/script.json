@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
+  "see": ""
+ },
+ {
+  "id": "options",
+  "vo": "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!",
+  "see": ""
+ },
+ {
+  "id": "count",
+  "vo": "Jon: Three. Two. One!",
+  "see": ""
+ },
+ {
+  "id": "reveal",
+  "vo": "Jon: Gold! Fifty-one percent of all the profit!",
+  "see": ""
+ },
+ {
+  "id": "second",
+  "vo": "Jon: Second place went to the big American tech stocks. All traded automatically, by fixed rules!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Did you guess right? Vote below, and tap the link in our bio!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

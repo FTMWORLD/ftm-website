@@ -2284,6 +2284,39 @@
    "auto": 1
   },
   {
+   "date": "2026-12-17-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Any 3 years: profit",
+   "vote": {
+    "q": "You think in…",
+    "a": "Days",
+    "b": "Years"
+   },
+   "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Even the weakest three-year stretch made plus fifteen hundred and twenty-five percent!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f27",
+   "auto": 1
+  },
+  {
    "date": "2026-12-15-1800",
    "slot": "18:00",
    "stage": "Trust engine fact",
@@ -2302,7 +2335,7 @@
    "scenes": [
     [
      "explain",
-     "Jon: About a hundred trades a month. Not one of them needed a person at the screen!"
+     "Jon: That is around one hundred trades every month. Not one of them needed a person at the screen!"
     ],
     [
      "proof",
@@ -2314,47 +2347,6 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f40",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-16-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Guess the winner (quiz)",
-   "audience": "curious viewers",
-   "pillar": "system",
-   "sound": "bright",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Which market made the most?",
-   "vote": {
-    "q": "Your guess was…",
-    "a": "Right",
-    "b": "Wrong"
-   },
-   "open": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
-   "scenes": [
-    [
-     "options",
-     "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!"
-    ],
-    [
-     "count",
-     "Jon: Three. Two. One!"
-    ],
-    [
-     "reveal",
-     "Jon: Gold! Fifty-one percent of all the profit!"
-    ],
-    [
-     "second",
-     "Jon: US Tech one hundred came second. All traded automatically, by fixed rules!"
-    ],
-    [
-     "cta",
-     "Jon: Did you guess right? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
    "auto": 1
   },
   {
@@ -2395,36 +2387,44 @@
    "auto": 1
   },
   {
-   "date": "2026-12-17-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
+   "date": "2026-12-16-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Guess the winner (quiz)",
+   "audience": "curious viewers",
    "pillar": "system",
-   "sound": "drive",
+   "sound": "bright",
    "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Any 3 years: profit",
+   "title": "Which market made the most?",
    "vote": {
-    "q": "You think in…",
-    "a": "Days",
-    "b": "Years"
+    "q": "Your guess was…",
+    "a": "Right",
+    "b": "Wrong"
    },
-   "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
+   "open": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
    "scenes": [
     [
-     "explain",
-     "Jon: Even the weakest three-year stretch made plus fifteen hundred and twenty-five percent!"
+     "options",
+     "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!"
     ],
     [
-     "proof",
-     "Jon: Every single trade is on our website!"
+     "count",
+     "Jon: Three. Two. One!"
+    ],
+    [
+     "reveal",
+     "Jon: Gold! Fifty-one percent of all the profit!"
+    ],
+    [
+     "second",
+     "Jon: Second place went to the big American tech stocks. All traded automatically, by fixed rules!"
     ],
     [
      "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+     "Jon: Did you guess right? Vote below, and tap the link in our bio!"
     ]
    ],
-   "source": "social/plan/trust-facts.json f27",
+   "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
    "auto": 1
   }
  ],
