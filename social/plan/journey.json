@@ -2107,39 +2107,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-13-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "In and out within a day",
-   "vote": {
-    "q": "You hold a losing trade…",
-    "a": "Hours",
-    "b": "Weeks"
-   },
-   "open": "Jon: How long does FTM Machine hold a trade? Three out of four close within a day!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f44",
-   "auto": 1
-  },
-  {
    "date": "2026-12-14-0930",
    "slot": "09:30",
    "stage": "Morning education",
@@ -2207,6 +2174,220 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f32",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-16-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "12 profit months in a row",
+   "vote": {
+    "q": "Your savings this year…",
+    "a": "Grew",
+    "b": "Shrank"
+   },
+   "open": "Jon: Twelve months in a row. All in profit. The longest run yet!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: December twenty twenty-five to November twenty twenty-six. Every single month in profit!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f11",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-17-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Day in the life",
+   "audience": "busy mothers",
+   "pillar": "time",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "When would she watch a chart?",
+   "vote": {
+    "q": "Your day is…",
+    "a": "Busy",
+    "b": "Very busy"
+   },
+   "open": "Jon: Six in the morning. School run!",
+   "scenes": [
+    [
+     "work",
+     "Jon: Then work. Then the market. Then cooking!"
+    ],
+    [
+     "night",
+     "Jon: Homework, bath time, bedtime stories!"
+    ],
+    [
+     "question",
+     "Jon: So when would she watch a chart?"
+    ],
+    [
+     "machine",
+     "Jon: She does not have to. FTM Machine trades for her, by fixed rules, in her own account!"
+    ],
+    [
+     "cta",
+     "Jon: Send this to the busiest mum you know. Tap the link in our bio!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-17-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Any 3 years: profit",
+   "vote": {
+    "q": "You think in…",
+    "a": "Days",
+    "b": "Years"
+   },
+   "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: The weakest three years still made plus one thousand five hundred twenty-five percent!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f27",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-13-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "In and out within a day",
+   "vote": {
+    "q": "You hold a losing trade…",
+    "a": "Hours",
+    "b": "Weeks"
+   },
+   "open": "Jon: How long does FTM Machine hold a trade? Three out of four are finished within a day!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f44",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-15-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "1,654 days, all automatic",
+   "vote": {
+    "q": "Screen time a day?",
+    "a": "Under an hour",
+    "b": "Way too much"
+   },
+   "open": "Jon: How many days has FTM Machine traded since January twenty twenty? Sixteen hundred and fifty-four days!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: About a hundred trades a month. Not one of them needed a person at the screen!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f40",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-16-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Guess the winner (quiz)",
+   "audience": "curious viewers",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Which market made the most?",
+   "vote": {
+    "q": "Your guess was…",
+    "a": "Right",
+    "b": "Wrong"
+   },
+   "open": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
+   "scenes": [
+    [
+     "options",
+     "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!"
+    ],
+    [
+     "count",
+     "Jon: Three. Two. One!"
+    ],
+    [
+     "reveal",
+     "Jon: Gold! Fifty-one percent of all the profit!"
+    ],
+    [
+     "second",
+     "Jon: US Tech one hundred came second. All traded automatically, by fixed rules!"
+    ],
+    [
+     "cta",
+     "Jon: Did you guess right? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
    "auto": 1
   },
   {

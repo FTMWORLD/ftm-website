@@ -49,7 +49,7 @@
   },
   {
    "id": "options",
-   "vo": "Jon: US Tech one hundred? Gold? Or Bitcoin? Guess now!",
+   "vo": "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!",
    "type": "text",
    "hue": "#14506a",
    "items": [

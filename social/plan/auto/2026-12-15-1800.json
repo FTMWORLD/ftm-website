@@ -27,7 +27,7 @@
  "scenes": [
   {
    "id": "hook",
-   "vo": "Jon: How many days did FTM Machine trade since twenty twenty? One thousand six hundred fifty-four!",
+   "vo": "Jon: How many days has FTM Machine traded since January twenty twenty? Sixteen hundred and fifty-four days!",
    "type": "text",
    "hue": "#1d3590",
    "items": [
