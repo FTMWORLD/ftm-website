@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Two friends. Same job. Same salary. January twenty twenty!",
+  "see": ""
+ },
+ {
+  "id": "split",
+  "vo": "Jon: One saved in naira. One saved in dollars. Today?",
+  "see": ""
+ },
+ {
+  "id": "naira",
+  "vo": "Jon: The naira savings buy seventy-seven percent fewer dollars!",
+  "see": ""
+ },
+ {
+  "id": "reveal",
+  "vo": "Jon: And the same fixed rules, tested on real market ticks since twenty twenty? Plus one hundred thirty-two thousand percent!",
+  "see": ""
+ },
+ {
+  "id": "turn",
+  "vo": "Jon: Same job. Same salary. Different decision!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Where are your savings? Vote below, and send this to the friend still saving in naira!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

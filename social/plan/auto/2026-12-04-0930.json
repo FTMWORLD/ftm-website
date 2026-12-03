@@ -74,7 +74,7 @@
   },
   {
    "id": "naira",
-   "vo": "Jon: Today, those naira savings get you seventy-seven percent fewer dollars!",
+   "vo": "Jon: The naira savings buy seventy-seven percent fewer dollars!",
    "type": "photo",
    "img": "ad-ng-2/market.jpg",
    "items": [
@@ -85,7 +85,7 @@
     },
     {
      "t": "line",
-     "text": "Those naira savings get",
+     "text": "The naira savings buy",
      "size": 84,
      "color": "white",
      "d": 0.1
