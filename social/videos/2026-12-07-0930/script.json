@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: P O V. Twelve-hour night shift!",
+  "see": ""
+ },
+ {
+  "id": "locker",
+  "vo": "Jon: Three in the morning. Your phone is in the locker!",
+  "see": ""
+ },
+ {
+  "id": "market",
+  "vo": "Jon: The market moves. You never see it!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: FTM Machine does. By fixed rules, in your own account!",
+  "see": ""
+ },
+ {
+  "id": "morning",
+  "vo": "Jon: You finish your shift. Every trade is on our website!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Do you work days or nights? Vote below, and tag someone on nights this week!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]
