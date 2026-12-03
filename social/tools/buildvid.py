@@ -33,7 +33,13 @@ if STYLE:
 if os.environ.get('VO_AD', '1') == '1':
     mix = mix.replace("highpass=f=80,equalizer=f=3000:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.4",
                       "highpass=f=90,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=9000:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=4:attack=3:release=80:makeup=2,volume=1.6")
-    mix = mix.replace("loudnorm=I=-14:TP=-1.5:LRA=9", "loudnorm=I=-11:TP=-1:LRA=8").replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,0.65)")
+    mix = mix.replace("loudnorm=I=-14:TP=-1.5:LRA=9", "loudnorm=I=-11:TP=-1:LRA=8")
+# owner 3 Dec 2026 ("why don't you add some sound in the background as you speak?"): the music bed was ducked to almost nothing
+# under the voice. Now it plays clearly under every word (MUSIC level, default 0.34; it dips only 40% when Jon speaks).
+mix = mix.replace("mus*=0.22;", "mus*=%s;" % os.environ.get('MUSIC', '0.34')).replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,0.4)")
+# APPLAUSE="scene:seconds,scene:seconds" (owner 1 Dec: a clap and a cheering crowd the moment a profit figure lands)
+if os.environ.get('APPLAUSE'):
+    mix = mix.replace("for name,arr in [('_v.wav',vo),('_m.wav',mus)]:", "import sys as _s2;_s2.path.insert(0,%r);from applause import applause as _ap\nfor _x in %r.split(','):\n    _sid,_off=_x.split(':')\n    if _sid in ids:\n        _a=_ap(3.2,sr);_at=int((T['T'][ids.index(_sid)]+float(_off))*sr);_e=min(n,_at+len(_a));mus[_at:_e]+=_a[:_e-_at]*0.55\nfor name,arr in [('_v.wav',vo),('_m.wav',mus)]:" % (os.path.dirname(os.path.abspath(__file__)), os.environ['APPLAUSE']), 1)
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
 # owner 1 Dec 2026: every video ends with our signature: "FTM Wealth Nation. Invest today, secure tomorrow." (graphic = base.html SCN.sig; NOSIG=1 skips)
@@ -72,6 +78,37 @@ except Exception:
 _bad = []
 TRAPS = {'lives': 'laɪvz', 'close': 'kloʊs', 'closes': 'kloʊsɪz', 'lead': 'lɛd', 'wind': 'waɪnd', 'tear': 'tɛɹ', 'minute': 'maɪnuːt', 'wound': 'waʊnd', 'refuse': 'ɹɛfjuːs', 'object': 'ɑbdʒɛkt', 'present': 'pɹɛzənt', 'record': 'ɹɛkɚd', 'content': 'kɑntɛnt', 'live': 'laɪv', 'read': 'ɹiːd', 'row': 'ɹaʊ', 'bow': 'baʊ', 'use': 'juːs'}
 _wm = None
+_NUM = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
+_NUM.update({'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90})
+_MUL = {'hundred': 100, 'thousand': 1000, 'million': 1000000}
+def words2num(toks):
+    """Collapse runs of number words into one digit token: ['one','hundred','and','thirty','two','thousand'] -> ['132000'].
+    Decimals keep their digits the way the recogniser writes them without the dot: 'two point three four' -> '234' (2.34).
+    A lone small number word ('one', 'two') stays a word, so 'one of them' is still compared as words."""
+    out, i = [], 0
+    while i < len(toks):
+        j, total, cur, seen_mul, dec = i, 0, 0, False, None
+        while j < len(toks):
+            t = toks[j]
+            if t in _NUM:
+                v = _NUM[t]
+                # 3 Dec 2026: "three four" is two digits, not 3 + 4 = 7; only "thirty two" or "hundred (and) five" add up
+                if j > i and not (cur == 0 or (cur % 100 == 0 and v < 100) or (cur % 100 >= 20 and cur % 10 == 0 and v < 10)): break
+                cur += v
+            elif t == 'hundred' and cur: cur *= 100; seen_mul = True
+            elif t in ('thousand', 'million') and (cur or total): total += (cur or 1) * _MUL[t]; cur = 0; seen_mul = True
+            elif t == 'and' and (cur or total) and j + 1 < len(toks) and toks[j + 1] in _NUM: pass
+            elif t == 'point' and j > i and j + 1 < len(toks) and _NUM.get(toks[j + 1], 99) < 10:
+                k, dec = j + 1, ''
+                while k < len(toks) and _NUM.get(toks[k], 99) < 10: dec += str(_NUM[toks[k]]); k += 1
+                j = k; break
+            else: break
+            j += 1
+        if dec: out.append(str(total + cur) + dec); i = j
+        elif j > i and (seen_mul or j - i > 1): out.append(str(total + cur)); i = j
+        else: out.append(toks[i]); i += 1
+    return out
+
 def heard(wav, said):
     """Speech-to-text listen check of one voice line: (clear?, reason, score). Clear = every word heard, each with confidence
     >= 0.25 (whisper scores a clean first word low, so confidence only catches mumbling), and no more than 4.2 words a second
@@ -85,9 +122,11 @@ def heard(wav, said):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     seg, _ = _wm.transcribe(x, word_timestamps=True, language='en')
     W = [w for s in seg for w in s.words]
-    norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower().replace('-', ' ')).split()
-    want = norm(re.sub(r'\[[a-z ]+\]', '', said).replace('FTM', 'F T M')); got = norm(' '.join(w.word for w in W))
-    num = {'five': '5', 'ten': '10', 'two': '2', 'one': '1', 'three': '3', 'four': '4', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9'}
+    # 3 Dec 2026: whisper writes big figures as digits ("132,410%"), so number words in the script are collapsed to digits
+    # before comparing ("one hundred and thirty-two thousand percent" -> "132000 percent"); '%' counts as the word percent.
+    norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower().replace('-', ' ').replace('%', ' percent ')).split()
+    want = words2num(norm(re.sub(r'\[[a-z ]+\]', '', said).replace('FTM', 'F T M'))); got = norm(re.sub(r'(\d)\s*\.\s*(\d)', r'\1\2', ' '.join(w.word for w in W)))  # whisper splits 2.34 into '2' '.34'
+    num = {'five': '5', 'ten': '10', 'two': '2', 'one': '1', 'three': '3', 'four': '4', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9', 'eleven': '11', 'twelve': '12'}
     cmp = lambda a: [num.get(t, t) for t in ' '.join(a).replace('f t m', 'ftm').split()]
     import difflib
     G = cmp(got)
@@ -169,6 +208,11 @@ for sid, vo in lines:
             if _best is None or _sc > _best[0]: _best = (_sc, open(wav, 'rb').read(), _ok, _why)
             if _ok: break
         open(wav, 'wb').write(_best[1])
+        # owner 3 Dec 2026 ("speak a little bit faster"): eleven_v3 has no speed setting, so every line is sped up here
+        # without changing the pitch (VO_TEMPO, default 1.12; 1 = as recorded)
+        _tp = float(os.environ.get('VO_TEMPO', '1.12'))
+        if abs(_tp - 1) > .001:
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'atempo=%.3f' % _tp, '-ac', '1', '-ar', '24000', wav + '.t.wav'], check=True, timeout=120, stdin=subprocess.DEVNULL); os.replace(wav + '.t.wav', wav)
         if not _best[2] and not os.environ.get('VOICE_OK'): raise SystemExit('STOP: line %s is still unclear after 4 takes (%s). Reword it: a few more words, no run-together sounds (VOICE_OK=1 only after listening).' % (sid, _best[3]))
         a, sr = sf.read(wav); durs.append(round(len(a) / sr, 2))
         hop = sr // 25; env = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]

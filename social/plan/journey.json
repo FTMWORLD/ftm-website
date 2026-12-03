@@ -1321,6 +1321,89 @@
     ]
    ],
    "note": "Earlier FTM pictures of one mother (25 Nov set), no ChatGPT images in. Jon only."
+  },
+  {
+   "date": "2026-12-04",
+   "slot": "09:30",
+   "stage": "Share-first · copied skeleton",
+   "format": "Two friends, one decision (skeleton of a 3.2M-view TikTok: same job, same raises, years later only one has a house)",
+   "audience": "Nigerians saving in naira; sent to the friend who still does",
+   "sound": "drive",
+   "voice": "Jon only",
+   "title": "Two friends, same salary, January 2020",
+   "vote": {
+    "q": "Your savings are in…",
+    "a": "Naira",
+    "b": "Dollars"
+   },
+   "news": "CBN official rate: ₦307/$ in January 2020 (FMDQ, CBN monthly table) vs about ₦1,350/$ in November 2026 (abokiforex, techeconomy.ng): naira savings buy 77% fewer dollars.",
+   "open": "Two friends. Same job. Same salary. January 2020!",
+   "scenes": [
+    [
+     "split",
+     "One saved in naira. One saved in dollars!"
+    ],
+    [
+     "naira",
+     "Today, the naira savings have lost most of their dollar value!"
+    ],
+    [
+     "dollars",
+     "The dollar savings? Still dollars!"
+    ],
+    [
+     "reveal",
+     "And the same fixed rules, tested on real market ticks since January 2020? Plus one hundred and thirty-two thousand percent. Seven of seven years in profit. FTM Machine!"
+    ],
+    [
+     "turn",
+     "Same job. Same salary. Different decision!"
+    ],
+    [
+     "cta",
+     "Where are your savings? Vote below, and send this to the friend still saving in naira!"
+    ]
+   ],
+   "note": "Viral research 3 Dec: FTM named only in the last 20%; the payoff is at the end; the first 80% is the viewer's own money. Figures: CBN rate verified in two sources; +132,410% = trust engine Growth, All in one."
+  },
+  {
+   "date": "2026-12-03-18",
+   "slot": "18:00",
+   "stage": "Profit day · last 24 hours",
+   "format": "6 p.m. result on a profit day (owner 3 Dec: every profit day gets the 6 p.m. result, floating included)",
+   "audience": "everyone: sceptics who want proof",
+   "sound": "drive",
+   "voice": "Jon only, faster (VO_TEMPO 1.12), music clearly under the voice",
+   "title": "Last 24 hours: profit",
+   "vote": {
+    "q": "Tomorrow at 6 p.m. you are…",
+    "a": "Still watching",
+    "b": "In with FTM"
+   },
+   "open": "Jon: The last twenty-four hours on FTM? PROFIT!",
+   "scenes": [
+    [
+     "result",
+     "Jon: Plus two point three four percent. Closed, in profit!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+    ],
+    [
+     "live",
+     "Jon: And it's not over! Eleven trades still open, plus three point nine two percent, running in profit right now!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Tomorrow at six, are you still watching, or in with us? Tap the link in our bio!"
+    ]
+   ],
+   "source": "Live 3 Dec 18:20 Berlin: /api/v1/community?dayresult=2026-12-03&preview=1&last24=1 -> last24 pct +2.34 (Wed 2 Dec 18:00 to Thu 3 Dec 18:00, shared seg); floating +3.92% of balance, 11 open trades (engine)."
   }
  ],
  "2026-11-24-1800": {
