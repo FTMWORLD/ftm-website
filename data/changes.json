@@ -594,5 +594,9 @@
   {
     "date": "2026-12-03",
     "text": "The plan chooser now says how you can pay: by card, Apple Pay or Google Pay."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "The trust engine now shows, under each market and strategy, its number of trades, win rate and average trade, also on phones."
   }
 ]
