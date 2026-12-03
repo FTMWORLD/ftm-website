@@ -574,5 +574,21 @@
   {
     "date": "2026-12-02",
     "text": "Every figure box in the client area now has a period choice (today, this week, this month, this year, last year or all time), including Risk, Capital flows, Recently closed trades, Year by year, Month by month, Largest drawdowns and your affiliate figures."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Change the language inside the client area with the new globe button next to your name; the language search now also finds a language by its code or its own name (DE, Deutsch, Deutschland)."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Every password field has an eye to show or hide what you type."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "The dashboard shows your Largest profits in gold: best day, best month and best trade, for any period."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Affiliate application: the country is now chosen from a list, and affiliates can no longer earn on their own payments, also not under another email."
   }
 ]

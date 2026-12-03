@@ -258,10 +258,16 @@
         var inR=function(t){ return t>=lo&&t<hi; }, fe=0, lt=0, dep=0, wdr=0;
         if(useDeals) es.deals.forEach(function(x){ if(inR(x.t)) fe+=x.cost||0; }); else P.forEach(function(t){ fe+=(t.commission||0)+(t.swap||0); });
         P.forEach(function(t){ if(t.lots!=null) lt+=t.lots; }); flows.forEach(function(f){ if(inR(f.t)){ if(f.amt>0) dep+=f.amt; else wdr-=f.amt; } });
+        var best=function(keyOf, endOf){ var g={}, o=[]; P.forEach(function(t){ var q=new Date(ct(t)), k=keyOf(q); if(!g[k]){ g[k]={at:k, pl:0, n:0}; o.push(g[k]); } g[k].pl+=t.pl; g[k].n++; });
+          var c=o.filter(function(x){ return x.pl>0; }).sort(function(x,y){ return y.pl-x.pl; }).slice(0,20); c.forEach(function(x){ x.pct=seg(Math.max(x.at,lo), Math.min(endOf(x.at),hi)).pct; });
+          c.sort(function(x,y){ return y.pct-x.pct; }); return c[0]||null; };
+        var bDay=best(function(q){ return new Date(q.getFullYear(),q.getMonth(),q.getDate()).getTime(); }, function(t){ var e=new Date(t); e.setDate(e.getDate()+1); return e.getTime(); }),
+          bMon=best(function(q){ return new Date(q.getFullYear(),q.getMonth(),1).getTime(); }, function(t){ var e=new Date(t); e.setMonth(e.getMonth()+1); return e.getTime(); }),
+          bTr=null; P.forEach(function(t){ if(t.pl>0&&(!bTr||t.pl>bTr.pl)) bTr=t; });
         var n2=P.length, sg=seg(a,b);
         return {count:n2, wins:w, losses:l, winRate:(w+l)?w/(w+l)*100:null, profitFactor:gl>0?gp/gl:null, grossProfit:gp, grossLoss:gl, avgWin:w?gp/w:0, avgLoss:l?gl/l:0,
           avgDurMs:n2?du/n2:0, expectancy:n2?P.reduce(function(s2,t){ return s2+t.pl; },0)/n2:0, best:bw, worst:ww, winRun:mw, lossRun:ml, longs:L, longWon:Lw, shorts:S, shortWon:Sw,
-          bestTrades:mw, bestDays:bD, streakTrades:nowT, streakDays:nD, profitDays:pd, lossDays:ld, markets:mk, pl:sg.pl, pct:sg.pct, dd:{abs:ddA, pct:ddP}, high:hv, highAt:ht, fees:fe, lots:lt, deposits:dep, withdrawals:wdr, trades:P}; },
+          bestTrades:mw, bestDays:bD, streakTrades:nowT, streakDays:nD, profitDays:pd, lossDays:ld, markets:mk, pl:sg.pl, pct:sg.pct, dd:{abs:ddA, pct:ddP}, high:hv, highAt:ht, fees:fe, lots:lt, deposits:dep, withdrawals:wdr, bestDay:bDay, bestMonth:bMon, bestTrade:bTr, trades:P}; },
       groups:function(a,b,keyOf){ var g={}, lo=a==null?-Infinity:a, hi=b==null?Infinity:b, pk={}, add=function(k,d,bb){ if(!k) return null; var x=g[k]||(g[k]={pl:0,fac:1,n:0,w:0}); x.pl+=d; if(bb>0) x.fac*=1+d/bb; return x; };
         if(useDeals){ closed.forEach(function(t){ if(t.positionRef!=null) pk[String(t.positionRef)]=keyOf(t); });
           for(var gi=1; gi<curve.length; gi++){ var gp=curve[gi], gq=curve[gi-1]; if(gp.flow||!(gp.t>=lo&&gp.t<hi)) continue; add(gp.pos!=null?pk[String(gp.pos)]:null, gp.v-gq.v, gq.v); }

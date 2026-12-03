@@ -20,6 +20,16 @@ const SITE = () => (process.env.SITE_URL || 'https://www.ftmwealthnation.com').r
 const clean = (s, n) => Array.from(String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, n).join('');
 const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
 const normEmail = e => String(e || '').trim().toLowerCase();
+/* One person, many addresses: "an.na+ftm@gmail.com" is the same inbox as "anna@gmail.com". */
+const baseEmail = e => { const m = normEmail(e).match(/^([^@]+)@(.+)$/); if (!m) return normEmail(e); let u = m[1].split('+')[0], d = m[2] === 'googlemail.com' ? 'gmail.com' : m[2]; if (d === 'gmail.com') u = u.replace(/\./g, ''); return u + '@' + d; };
+const baseName = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z\u00c0-\uffff]+/g, ' ').trim().split(' ').filter(Boolean).sort().join(' ');
+/* Affiliates never earn on themselves (owner 2 Dec 2026, customer review): the same inbox, or the same full name on the payment. */
+function isSelf(a, email, name) {
+  if (!a) return false;
+  if (email && baseEmail(email) === baseEmail(a.email)) return true;
+  const n = baseName(name), m = baseName(a.name);
+  return !!(n && m && n.indexOf(' ') > 0 && n === m);
+}
 
 async function idx(admin) { const d = await P.read(admin, IDX, null) || {}; d.affs = d.affs || {}; return d; }
 function byEmail(I, email) { email = normEmail(email); return Object.values(I.affs).find(a => a.email === email) || null; }
@@ -104,10 +114,11 @@ async function click(admin, code) {
 }
 
 /* Tie a customer to an affiliate. The first affiliate wins; an affiliate never earns on their own payments. */
-async function attribute(admin, email, code, how) {
+async function attribute(admin, email, code, how, name) {
   email = normEmail(email); code = normCode(code); if (!email || !code) return { ok: false };
   const I = await idx(admin), a = I.affs[code];
-  if (!a || a.status !== 'approved' || a.email === email) return { ok: false, error: 'NOT_VALID' };
+  if (!a || a.status !== 'approved') return { ok: false, error: 'NOT_VALID' };
+  if (isSelf(a, email, name)) return { ok: false, error: 'OWN_CODE' };
   const C = await P.read(admin, CUS, {}) || {};
   if (C[email]) return { ok: true, code: C[email].code, kept: true };
   C[email] = { code, at: new Date().toISOString(), how: how || 'link' }; await P.write(admin, CUS, C);
@@ -121,10 +132,11 @@ async function onPayment(admin, p) {
   const I = await idx(admin);
   let code = p.promoId ? (Object.values(I.affs).find(a => a.promoId === p.promoId) || {}).code : null;
   if (!code && p.promoCode) code = normCode(p.promoCode);
-  if (code) await attribute(admin, email, code, 'code');
+  if (code) await attribute(admin, email, code, 'code', p.name);
   const C = await P.read(admin, CUS, {}) || {}, owner = C[email] && C[email].code;
   const a = owner && I.affs[owner];
-  if (!a || a.status !== 'approved' || a.email === email) return { ok: true, skipped: 'no affiliate' };
+  if (!a || a.status !== 'approved') return { ok: true, skipped: 'no affiliate' };
+  if (isSelf(a, email, p.name)) return { ok: true, skipped: 'own payment' };
   const L = await P.read(admin, COM, { list: [] }) || { list: [] }; L.list = L.list || [];
   if (L.list.some(x => x.id === p.id)) return { ok: true, skipped: 'already counted' };
   const at = p.at ? new Date(p.at) : new Date();
@@ -235,4 +247,4 @@ async function markPaid(admin, code, by, tx) {
   await P.write(admin, COM, L); return { ok: true, paid: Math.round(total * 100) / 100, n };
 }
 
-module.exports = { RATE, MASTER_RATE, MASTER_AT, rateOf, setMaster, revoke, restore, invest, HOLD_DAYS, MIN_PAYOUT, DISCOUNT_PCT, normCode, linkOf, apply, approve, retryPromo, reject, click, attribute, onPayment, summary, setPayout, staffList, markPaid, statusOf, byEmail, idx };
+module.exports = { isSelf, baseEmail, RATE, MASTER_RATE, MASTER_AT, rateOf, setMaster, revoke, restore, invest, HOLD_DAYS, MIN_PAYOUT, DISCOUNT_PCT, normCode, linkOf, apply, approve, retryPromo, reject, click, attribute, onPayment, summary, setPayout, staffList, markPaid, statusOf, byEmail, idx };

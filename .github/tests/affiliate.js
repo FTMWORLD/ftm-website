@@ -45,6 +45,10 @@ const BASE = process.argv[2] || 'http://localhost:8765';
   r = await call({ code: 'ADA' }, null, 'GET'); ok(r[1].valid === true, 'GET ?code= says whether a code is live');
   // customers
   ok((await A.attribute(admin, 'aff@x.com', 'ADA')).ok === false, 'an affiliate is never their own customer');
+  ok((await A.attribute(admin, 'Aff+2@X.com', 'ADA')).error === 'OWN_CODE', 'self-referral with a +alias of the same inbox is refused (customer review 2 Dec)');
+  ok((await A.attribute(admin, 'other@y.com', 'ADA', 'code', 'LOVELACE ada')).error === 'OWN_CODE', 'self-referral under another email but the same full name is refused');
+  ok(A.isSelf({ email: 'ann.lee@gmail.com', name: 'Ann Lee' }, 'annlee+x@googlemail.com') && !A.isSelf({ email: 'a@x.com', name: 'Ann' }, 'b@y.com', 'Ann'), 'same inbox across gmail dots/+tags is self; one shared first name alone is not');
+  { const s0 = await A.onPayment(admin, { id: 'self1', email: 'ada.l@y.com', name: 'Ada Lovelace', amountCents: 9900, currency: 'eur', promoCode: 'ADA' }); ok(s0.skipped === 'own payment' || (s0.ok && !s0.row), 'an affiliate paying with their own code under a new email earns no commission (' + JSON.stringify(s0) + ')'); }
   ok((await A.attribute(admin, 'cust@x.com', 'ADA')).code === 'ADA', 'a sign-up through the link belongs to the affiliate');
   await A.apply(admin, { name: 'Zed', email: 'zed@x.com', agree: true }); await A.approve(admin, 'ZED');
   ok((await A.attribute(admin, 'cust@x.com', 'ZED')).code === 'ADA', 'the first affiliate keeps the customer');
@@ -131,6 +135,8 @@ const BASE = process.argv[2] || 'http://localhost:8765';
     await p.evaluate(() => FTM.affApply()); await p.waitForTimeout(300);
     const m = await p.evaluate(() => { const c = document.querySelector('#afModal .af-mcard').getBoundingClientRect(); return { vis: !document.getElementById('afModal').hidden, fit: c.left >= 0 && c.right <= document.documentElement.clientWidth + 1, f: !!document.querySelector('#afModal form') }; });
     ok(m.vis && m.fit && m.f, '[' + label + '] "Become an FTM affiliate" opens the application and fits the screen');
+    { const cc = await p.evaluate(() => { const c = document.querySelector('#afModal #afCountry'); return c ? { tag: c.tagName, n: c.options ? c.options.length : 0 } : null; });
+      ok(cc && cc.tag === 'SELECT' && cc.n > 150, '[' + label + '] the country is a drop-down list of every country (customer review 2 Dec): ' + JSON.stringify(cc)); }
     await p.click('#afModal button[type=submit]'); ok(/Please enter your name/.test(await p.textContent('#afModal .af-err')), '[' + label + '] the form says what is missing');
     await p.fill('#afModal #afName', 'Ada'); await p.fill('#afModal #afEmail', 'a@b.com'); await p.check('#afModal #afAgree'); await p.click('#afModal button[type=submit]'); await p.waitForTimeout(300);
     ok(/being reviewed/.test(await p.textContent('#afModal')) && posted.some(d => d.action === 'apply' && d.name === 'Ada' && d.agree === true), '[' + label + '] the application is sent and confirmed');

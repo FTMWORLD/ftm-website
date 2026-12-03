@@ -460,13 +460,13 @@ async function affiliatePayment(event) {
     if (PAYMENT_LINK_PRODUCT[o.payment_link] === 'invest') return 'investment';
     if (!PAYMENT_LINK_PRODUCT[o.payment_link] && (o.amount_total || 0) < 40000) return 'not a plan';
     const email = (o.customer_details && o.customer_details.email) || o.customer_email;
-    return Aff.onPayment(ad(), { id: o.id, email, amountCents: o.amount_total, currency: o.currency, promoId: typeof promoOf(o) === 'string' ? promoOf(o) : null, at: (o.created || event.created) * 1000, kind: 'plan' });
+    return Aff.onPayment(ad(), { id: o.id, email, name: o.customer_details && o.customer_details.name, amountCents: o.amount_total, currency: o.currency, promoId: typeof promoOf(o) === 'string' ? promoOf(o) : null, at: (o.created || event.created) * 1000, kind: 'plan' });
   }
   if (event.type === 'invoice.paid') {
     if (!(o.amount_paid > 0)) return 'nothing paid';
     const meta = o.metadata || (o.subscription_details && o.subscription_details.metadata) || {};
     if (meta.ftm_product === 'invest') return 'investment';
-    return Aff.onPayment(ad(), { id: o.id, email: o.customer_email, amountCents: o.amount_paid, currency: o.currency, promoId: typeof promoOf(o) === 'string' ? promoOf(o) : null, at: (o.status_transitions && o.status_transitions.paid_at || o.created || event.created) * 1000, kind: o.billing_reason === 'subscription_cycle' ? 'renewal' : 'subscription' });
+    return Aff.onPayment(ad(), { id: o.id, email: o.customer_email, name: o.customer_name, amountCents: o.amount_paid, currency: o.currency, promoId: typeof promoOf(o) === 'string' ? promoOf(o) : null, at: (o.status_transitions && o.status_transitions.paid_at || o.created || event.created) * 1000, kind: o.billing_reason === 'subscription_cycle' ? 'renewal' : 'subscription' });
   }
   return 'not a payment';
 }

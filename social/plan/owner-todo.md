@@ -59,3 +59,4 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 16. [ ] Send the Stripe payment link for 1 FTM share (5,000€); until then the Buy button emails FTM
 17. [ ] In the staff console → Shares → "Load from a file": load ftm-shares-private.json (sent to you 2 Dec)
 18. [ ] Lawyer check before selling shares to the public (Nigeria SEC / EU prospectus rules); your decision on 2 Dec was to start with Stripe
+19. [ ] (customer review 2 Dec) Stripe Dashboard → Settings → Payment methods → Link → turn off. The green "Link" button next to Apple Pay sends an SMS code to the customer's phone and confuses people; Apple Pay, Google Pay and cards stay. 30 seconds, reversible.
