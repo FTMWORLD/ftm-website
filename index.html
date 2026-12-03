@@ -2683,8 +2683,8 @@ h3.has-tip{cursor:help}
 .hp-it{display:flex;flex-direction:column;gap:4px;min-width:0}
 .hp-it>span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .hp-it>b{font-size:26px;font-weight:800;color:#E3B62F;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hp-it>small{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:560px){.hp-grid{gap:8px}.hp-it>b{font-size:clamp(13px,4.2vw,18px)}.hp-it>span{font-size:10px}.hp-it>small{font-size:10.5px;white-space:normal;overflow:visible;line-height:1.35}}
+.hp-it>small{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hp-it>small>i{font-style:normal}
+@media (max-width:560px){.hp-grid{gap:8px}.hp-it>b{font-size:clamp(13px,4.2vw,18px)}.hp-it>span{font-size:10px}.hp-it>small{font-size:10.5px;white-space:normal;overflow:visible;line-height:1.35}.hp-it>small>span{display:block;white-space:nowrap}.hp-it>small>i{display:none}}
 #appView.onboard #hpCard{display:none!important}
 .kp{grid-template-rows:auto auto auto 1fr;align-content:stretch;position:relative;padding:22px 22px 20px}.kp>.kp-sub{align-self:start}
 @supports (grid-template-rows:subgrid){#appView .kp-grid>.kp{grid-row:span 4;grid-template-rows:subgrid;row-gap:8px}}
@@ -11547,7 +11547,7 @@ tick();setInterval(tick,5000);})();
       if(M0 && kk!=='year'){ var g=kk==='all'?M0.seg(null,null):M0.range.apply(null,F.pdRange(kk)); set2('mYear',pc2(g.pct),tn(g.pct)); set2('mNet',mo(g.pl),tn(g.pl)); }
       (function(){ var hs=document.querySelector('select[data-pd="hprof"]'); if(!$('hpDay')) return; var hk=F.pdGet('hprof',hs&&hs.getAttribute('data-def')), hr=F.pdRange(hk), H=(M0&&M0.range)?(hr?M0.range(hr[0],hr[1]):M0.range(null,null)):null, U=F.unitPct&&F.unitPct(), L=window.FTM_LOCALE||'en-GB',
           dF=function(t,o){ try{ return new Date(t).toLocaleDateString(L,o); }catch(e){ return new Date(t).toDateString(); } }, mo2=function(v){ return '+'+F.moneyIn(Math.abs(v),2,(F.data.account||{}).currency); }, pp=function(v){ return '+'+v.toFixed(2)+'%'; },
-          put=function(id,x,pct,sub){ if(!x){ set2(id,'\u2014'); $(id+'S').textContent='\u2014'; return; } set2(id,U?pp(pct):mo2(x.pl),'up'); $(id+'S').textContent=sub+' \u00b7 '+(U?mo2(x.pl):pp(pct)); };
+          put=function(id,x,pct,sub){ if(!x){ set2(id,'\u2014'); $(id+'S').textContent='\u2014'; return; } set2(id,U?pp(pct):mo2(x.pl),'up'); var E=function(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }; $(id+'S').innerHTML=String(sub).split(' \u00b7 ').concat([U?mo2(x.pl):pp(pct)]).map(function(t){ return '<span>'+E(t)+'</span>'; }).join('<i> \u00b7 </i>'); };
         put('hpDay',H&&H.bestDay,H&&H.bestDay&&H.bestDay.pct,H&&H.bestDay?dF(H.bestDay.at,{day:'numeric',month:'short',year:'numeric'}):'');
         put('hpMon',H&&H.bestMonth,H&&H.bestMonth&&H.bestMonth.pct,H&&H.bestMonth?dF(H.bestMonth.at,{month:'long',year:'numeric'}):'');
         var bt=H&&H.bestTrade; put('hpTr',bt,bt?F.tradePct(bt,M0):0,bt?(String(bt.symbol||'')+' \u00b7 '+dF(+new Date(bt.closeTime),{day:'numeric',month:'short'})):''); })();
