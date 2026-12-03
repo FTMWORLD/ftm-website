@@ -30,7 +30,8 @@ function isStaff(user) {
 /* Rights only owners have, unless an owner grants them to a team member (owner 2 Dec 2026):
    finance = change Finance and services, team = add or change team members, shares = see and change Shares,
    aff_master = make an affiliate a master. Everyone on the team can see the other sections. */
-const PERMS = ['finance', 'team', 'shares', 'aff_master'];
+// shares_view = may read the shareholders; shares = may read and change them (owner 3 Dec 2026)
+const PERMS = ['finance', 'team', 'shares_view', 'shares', 'aff_master'];
 async function perms(admin, user, r) {
   if (r === 'owner') return PERMS.slice();
   const e = String((user && user.email) || '').toLowerCase();

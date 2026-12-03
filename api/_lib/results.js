@@ -54,18 +54,36 @@ async function master(admin) {
   return { reader, m, h };
 }
 
+/* Every position with a realised result in [a, z): fully closed trades AND partial closes of trades that are still open.
+   3 Dec 2026: the master closed parts of 11 open trades (+2.34% in the 24 hours) and the day result said "no trades",
+   because only fully closed trades were listed. Each row's money is what that position realised inside the window
+   (the engine's closing deals), so the rows add up to the period's realised result; p: 1 marks a partial close. */
+function realized(h, a, z) {
+  const T = h.closed.filter(t => t.closeTime >= a && t.closeTime < z && t.pl != null);
+  const D = ((h.es && h.es.deals) || []).filter(x => !x.open && x.t >= a && x.t < z && x.pl != null && x.symbol);
+  if (!D.length) return T.map(t => ({ o: t.openTime || null, c: t.closeTime, s: t.symbol, d: t.dir, v: t.lots, pl: +t.pl })).sort((p, q) => p.c - q.c);
+  const by = {}; D.forEach(x => { const k = x.pos != null ? String(x.pos) : 'd' + (x.ticket || x.t); (by[k] = by[k] || []).push(x); });
+  const sum = L => L.reduce((s, x) => s + x.pl, 0), used = new Set(), rows = [];
+  T.forEach(t => { const k = t.positionRef != null ? String(t.positionRef) : null, L = k && by[k]; if (L) used.add(k);
+    rows.push({ o: t.openTime || null, c: t.closeTime, s: t.symbol, d: t.dir, v: t.lots, pl: L ? sum(L) : +t.pl }); });
+  // a deal group with no positionRef match is the same full close when a closed trade has its symbol, close second and result
+  const same = (L) => { const l = L[L.length - 1], pl = sum(L); return T.some(t => t.symbol === l.symbol && Math.abs(t.closeTime - l.t) < 3 && Math.abs(+t.pl - pl) < 0.011); };
+  Object.keys(by).forEach(k => { if (used.has(k) || same(by[k])) return; const L = by[k], l = L[L.length - 1];
+    rows.push({ o: null, c: l.t, s: l.symbol, d: /SELL/.test(String(l.side || '').toUpperCase()) ? 'BUY' : 'SELL', v: L.reduce((s, x) => s + (x.lots || 0), 0), pl: sum(L), p: 1 }); });
+  return rows.filter(r => r.pl !== 0).sort((p, q) => p.c - q.c);
+}
 function dayCard(h, cur, y, m, d) {
   const a = edge(y, m, d), [y2, m2, d2] = addDays(y, m, d, 1), z = edge(y2, m2, d2), sg = h.M.seg(a, z);
-  const T = h.closed.filter(t => t.closeTime >= a && t.closeTime < z && t.pl != null).sort((p, q) => p.closeTime - q.closeTime);
+  const T = realized(h, a, z);
   const card = { k: 'day', date: ymd(y, m, d), cur, net: +sg.pl.toFixed(2), pct: +sg.pct.toFixed(4), n: T.length,
-    rows: T.slice(0, 60).map(t => ({ o: t.openTime || null, c: t.closeTime, s: t.symbol, d: t.dir, v: t.lots, pl: +(+t.pl).toFixed(2) })) };
+    rows: T.slice(0, 60).map(t => Object.assign({ o: t.o, c: t.c, s: t.s, d: t.d, v: t.v, pl: +(+t.pl).toFixed(2) }, t.p ? { p: 1 } : {})) };
   const wd = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   card.x = 'FTM MACHINE · ' + wd + ', ' + d + ' ' + MONTHS[m - 1] + ' ' + y + ': ' + (T.length ? T.length + ' trade' + (T.length === 1 ? '' : 's') + ' closed, net ' + money(sg.pl, cur) + ' (' + pct(sg.pct) + ').' : 'no trades closed today.');
   return card;
 }
 function periodCard(k, h, cur, from, to, label) {
   const a = edge(from[0], from[1], from[2]), z = edge(to[0], to[1], to[2]), sg = h.M.seg(a, z);
-  const T = h.closed.filter(t => t.closeTime >= a && t.closeTime < z && t.pl != null), wins = T.filter(t => t.pl > 0).length;
+  const T = realized(h, a, z).map(r => ({ closeTime: r.c, symbol: r.s, pl: r.pl })), wins = T.filter(t => t.pl > 0).length;
   const days = []; let cur3 = from.slice();
   for (let i = 0; i < 32; i++) { const s = edge(cur3[0], cur3[1], cur3[2]); if (s >= z) break; const nx = addDays(cur3[0], cur3[1], cur3[2], 1), e = edge(nx[0], nx[1], nx[2]);
     const n = T.filter(t => t.closeTime >= s && t.closeTime < e).length; if (n) { const g = h.M.seg(s, e); days.push({ date: ymd(cur3[0], cur3[1], cur3[2]), n, pl: +g.pl.toFixed(2), pct: +g.pct.toFixed(4) }); } cur3 = nx; }
@@ -390,4 +408,4 @@ async function samples(admin, which, so) {
   return { log };
 }
 
-module.exports = { HOLD, master, reader: readerOf, ymd, run, recheck, mail, samples, emailFor, whyNone, vsMaster, cardFor, statementFor, ownAccounts, mailAccounts, parts, midnight, dayCard, periodCard, TZ };
+module.exports = { realized, HOLD, master, reader: readerOf, ymd, run, recheck, mail, samples, emailFor, whyNone, vsMaster, cardFor, statementFor, ownAccounts, mailAccounts, parts, midnight, dayCard, periodCard, TZ };

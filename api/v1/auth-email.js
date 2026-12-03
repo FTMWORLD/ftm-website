@@ -6,6 +6,7 @@
 
 const { createClient } = require('@supabase/supabase-js');
 const { sendPasswordEmail, sendLoginEmail, sendResetEmail } = require('../_lib/passwordEmail');
+const disposable = require('../_lib/disposable');
 
 const recent = new Map(); // best-effort limit on a warm instance: 5 per email per hour
 const perIp = new Map();  // and 8 per sender (IP) per hour, so the form cannot be used to email strangers in bulk
@@ -30,6 +31,8 @@ module.exports = async function handler(req, res) {
   const mode = String(body.mode || '');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ ok: false, error: 'INVALID_EMAIL' });
   if (!/^(signup|login|reset)$/.test(mode)) return res.status(400).json({ ok: false, error: 'INVALID_MODE' });
+  // throwaway inboxes (euploading.com, mailinator.com …) cannot open an account (owner 3 Dec 2026: fake sign-ups)
+  if (mode === 'signup' && disposable(email)) { console.error('auth-email: throwaway domain', email.split('@')[1]); return res.status(400).json({ ok: false, error: 'INVALID_EMAIL', reason: 'DISPOSABLE' }); }
 
   if (body.website) return res.status(200).json({ ok: true }); // hidden field only bots fill in
   const now = Date.now(), hits = (recent.get(email) || []).filter(t => now - t < 3600000);

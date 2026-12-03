@@ -3,6 +3,15 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-016 (open) 2026-12-03
+**Leaderboard: more periods (owner 3 Dec 2026)**
+The leaderboard period choice now offers This week, Last 7 days, This month, Last month, This year and All time.
+Please accept three more `board` values on `GET /customer/leaderboard` (and `GET /leaderboard`): `WEEK` (Monday 00:00 Berlin
+to now), `LAST_7_DAYS` (the last 7 x 24 hours) and `YEAR` (1 January to now), each computed like MONTH (time-weighted return of
+the closed trades in the window, the same qualification rules, `you.would_rank`). `SINCE_CONNECT` stays and is shown as "All time".
+Until they exist the website shows "This period is coming soon" for those three (status 400/422), so no customer sees an error.
+Also list the accepted boards in docs/engine-contract.json.
+
 ## REQ-015 (open) 2026-11-06
 **Error codes for every message, so the site can translate them**
 Messages from the engine (for example INVESTMENT_WITHDRAWAL_LIMIT "Your next allowance unlocks on 2029-01-01.") arrive

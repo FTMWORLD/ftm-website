@@ -66,6 +66,13 @@ const BASE=process.argv[2]||'http://localhost:8765';
   r=await sc('tokS',{op:'team_perms',email:'helper@x.com',perms:['finance','bogus']}); ok(r[0]===200,'Team: the owner gives a member the finance right');
   r=await sc('tokH',{op:'fin_save',items:[]}); ok(r[0]===200,'Finance: with the right given, they can change it');
   r=await sc('tokS',{op:'team_perms',email:'helper@x.com',perms:[]}); ok(r[0]===200,'Team: the owner takes the right back');
+  // owner 3 Dec 2026: "See shares" is a right of its own; "Change shares" includes seeing
+  r=await sc('tokS',{op:'team_perms',email:'helper@x.com',perms:['shares_view']}); ok(r[0]===200,'Team: the owner gives "See shares" only');
+  r=await sc('tokH',{op:'board_get'}); ok(r[0]===200&&Array.isArray(r[1].holders),'Shares: with "See shares" they can read the shareholders');
+  r=await sc('tokH',{op:'board_save',doc:{holders:[]}}); ok(r[0]===403,'Shares: with "See shares" only they cannot change anything');
+  r=await sc('tokS',{op:'team_perms',email:'helper@x.com',perms:['shares']}); r=await sc('tokH',{op:'board_save',doc:{holders:[{name:'Ada',email:'ada@x.com',share:1}]}}); ok(r[0]===200,'Shares: with "Change shares" they can save');
+  r=await sc('tokH',{op:'board_get'}); ok(r[0]===200&&r[1].holders.length===1&&'has_login' in r[1].holders[0],'Shares: each holder with an email says whether an FTM login exists for it');
+  r=await sc('tokS',{op:'team_perms',email:'helper@x.com',perms:[]});
   r=await sc('tokH',{op:'dashboard'}); ok(r[0]===200&&r[1].payments===null,'support: sees the board but not payments');
   r=await sc('tokH',{op:'broadcast',segment:'paying',channel:'email',dry:true}); ok(r[0]===200,'support: can see and write group messages (owner 2 Dec)');
   r=await call('tokH',{op:'post',text:'x'}); ok(r[0]===403,'support: no FTM news posts');

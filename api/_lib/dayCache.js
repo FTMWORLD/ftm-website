@@ -23,10 +23,10 @@ function dayData(h, day, now) {
   const sg = h.M.seg(R.midnight(y, m, 1, R.TZ), zb);
   if (sg && isFinite(sg.pct)) mtd = +sg.pct.toFixed(2);
   const bv = h.M.balAt ? h.M.balAt(Math.min(zb, now)) : null; if (bv != null && isFinite(bv)) balance = +(+bv).toFixed(2);
-  cal = []; for (let i = 1; i <= d; i++) { const a2 = R.midnight(y, m, i, R.TZ), n2 = new Date(Date.UTC(y, m - 1, i + 1)), z2 = R.midnight(n2.getUTCFullYear(), n2.getUTCMonth() + 1, n2.getUTCDate(), R.TZ), s2 = h.M.seg(a2, z2), k = h.closed.filter(t => t.closeTime >= a2 && t.closeTime < z2 && t.pl != null).length;
+  cal = []; for (let i = 1; i <= d; i++) { const a2 = R.midnight(y, m, i, R.TZ), n2 = new Date(Date.UTC(y, m - 1, i + 1)), z2 = R.midnight(n2.getUTCFullYear(), n2.getUTCMonth() + 1, n2.getUTCDate(), R.TZ), s2 = h.M.seg(a2, z2), k = R.realized(h, a2, z2).length;
     cal.push({ date: R.ymd ? R.ymd(y, m, i) : y + '-' + String(m).padStart(2, '0') + '-' + String(i).padStart(2, '0'), pct: s2 && isFinite(s2.pct) ? +s2.pct.toFixed(2) : 0, n: k }); }
   // the 6 p.m. post (owner 23 Nov): 18:00 the day before to 18:00 this day, Berlin time, with the same shared seg as every view
-  const z3 = zb - 6 * 3600e3, a3 = R.midnight(y, m, d, R.TZ) - 6 * 3600e3, s3 = h.M.seg(a3, Math.min(z3, now)), n3 = h.closed.filter(t => t.closeTime >= a3 && t.closeTime < z3 && t.pl != null).length;
+  const z3 = zb - 6 * 3600e3, a3 = R.midnight(y, m, d, R.TZ) - 6 * 3600e3, s3 = h.M.seg(a3, Math.min(z3, now)), n3 = R.realized(h, a3, z3).length;
   last24 = { from: a3, to: z3, pct: s3 && isFinite(s3.pct) ? +s3.pct.toFixed(2) : 0, n: n3 };
   return { c, mtd, balance, cal, last24 };
 }

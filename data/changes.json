@@ -598,5 +598,25 @@
   {
     "date": "2026-12-03",
     "text": "The trust engine now shows, under each market and strategy, its number of trades, win rate and average trade, also on phones."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Client area: the period choice and the money/percent switch now sit on the same line as each card title, at the right; Open positions shows two trades and a See all button; Largest profits lives on the Performance page next to Largest drawdowns; the leaderboard offers This week, Last 7 days, This year and All time."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Result emails and the day results now list every trade FTM MACHINE partly closed, by market, not only the trades closed in full."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Shareholders now see their own FTM shares page in the client area: their share, value today, investments, payouts and dividends."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "Sign-up now refuses throwaway email addresses, so every FTM account belongs to a real person."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "The FTM Telegram channel now gets every video and every profit result automatically."
   }
 ]

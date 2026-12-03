@@ -118,8 +118,9 @@ module.exports = async function handler(req, res) {
   // be left without access because a payment link id changed in Stripe. FTM is alerted to update the map.
   // An unmapped link still grants Auto Trading when it is a real plan payment (400 or more); a small payment
   // such as a 1 EUR test grants nothing. FTM is alerted either way to update the map.
-  const unknownLink = !PAYMENT_LINK_PRODUCT[linkId];
-  const product = PAYMENT_LINK_PRODUCT[linkId] || ((session.amount_total || 0) >= 40000 || isMonthlyAmount(session) ? 'auto' : null);
+  const shares = isSharesPayment(session);
+  const unknownLink = !PAYMENT_LINK_PRODUCT[linkId] && !shares;
+  const product = PAYMENT_LINK_PRODUCT[linkId] || (shares ? 'shares' : ((session.amount_total || 0) >= 40000 || isMonthlyAmount(session) ? 'auto' : null));
   if (unknownLink) console.error('Stripe webhook: unrecognised payment_link', linkId, 'for', email, '— granted Auto Trading, map needs updating.');
 
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
@@ -196,6 +197,12 @@ module.exports = async function handler(req, res) {
     } else if (!product) {
       report.error = 'UNRECOGNISED_PAYMENT_LINK';
       report.paymentLink = linkId || null;
+    } else if (product === 'shares') {
+      // FTM shares (owner 3 Dec 2026): the buyer becomes (or grows as) a public shareholder in the private shares
+      // list, with the payment as an investment; their client area then shows the shareholder page. Not a plan.
+      report.shares = await recordShares(admin, email, payerName, session).catch(e => { console.error('Stripe webhook: shares record failed:', e.message); return 'failed: ' + e.message; });
+      report.granted = !/^failed/.test(String(report.shares));
+      if (!report.granted) report.error = 'SHARES_RECORD_FAILED';
     } else {
       const existing = await admin.from('profiles').select('products').eq('id', userId).maybeSingle();
       if (existing.error) console.error('Stripe webhook: profiles read failed:', existing.error.message);
@@ -341,6 +348,31 @@ const PLAN_MONTHS = {
   'plink_1USfs7AZWClTb7yxxDVMAKmY': null, 'plink_1UHLQXAZWClTb7yxBn9gU95g': null
 };
 
+/* FTM shares (owner 3 Dec 2026): 1 share = 1% of the public shares = 5,000 EUR, paid through its own Payment Link.
+   Recognised by its id once Gospel adds it to PAYMENT_LINK_PRODUCT as 'shares'; until then by the amount: a whole
+   number of shares at 5,000 EUR (or 4,750 with the 5% affiliate code). 4,999 EUR (Lifetime) is not a share. */
+const SHARE_EUR = 5000;
+function isSharesPayment(o) {
+  if (!o) return false; if (PAYMENT_LINK_PRODUCT[o.payment_link]) return PAYMENT_LINK_PRODUCT[o.payment_link] === 'shares';
+  const a = o.amount_total || 0, cur = String(o.currency || 'eur').toLowerCase();
+  return cur === 'eur' && o.mode !== 'subscription' && a >= 475000 && (a % (SHARE_EUR * 100) === 0 || a % 475000 === 0);
+}
+async function recordShares(admin, email, name, session) {
+  const Board = require('../_lib/board'), d = await Board.get(admin), doc = {}; Board.KEYS.forEach(k => { doc[k] = (d[k] || []).slice(); });
+  const tag = 'Stripe ' + session.id, paid = Math.round((session.amount_total || 0)) / 100, cur = String(session.currency || 'eur').toUpperCase();
+  if (doc.investments.some(x => String(x.note || '').indexOf(tag) !== -1)) return 'already recorded';
+  const want = String(email).toLowerCase(), day = new Date((session.created || Math.floor(Date.now() / 1000)) * 1000).toISOString().slice(0, 10);
+  const year = day.slice(0, 4), pr = doc.prices.filter(p => p.year <= year && p.price > 0).sort((a, b) => a.year < b.year ? 1 : -1)[0];
+  const perPct = pr && pr.cur === cur ? +pr.price : SHARE_EUR, units = Math.round(paid / perPct * 100) / 100;
+  let h = doc.holders.filter(x => x.email && String(x.email).toLowerCase() === want)[0];
+  if (!h) { h = Board.clean({ holders: [{ name: name || email.split('@')[0], group: 'public', share: 0, since: day.slice(0, 7), email, note: 'Bought through the website' }] }).holders[0]; doc.holders.push(h); }
+  h.share = Math.round(((+h.share || 0) + units) * 100) / 100;
+  doc.investments.push({ holder: h.id, date: day, amount: paid, cur, note: units + '% · ' + tag });
+  const r = await Board.save(admin, doc, 'stripe'); if (!r.ok) throw new Error(r.error || 'SAVE_FAILED');
+  return units + '% to ' + h.name;
+}
+module.exports.isSharesPayment = isSharesPayment; module.exports.recordShares = recordShares;
+
 /* Monthly plan (owner 27 Nov 2026): 99 EUR for 1 month + 1 month free = 2 months active. Recognised by its amount
    (99 EUR, or less with an affiliate discount) until its payment link id is added to the two maps above. */
 const MONTHLY_MONTHS = 2;
@@ -394,6 +426,7 @@ async function syncEngine(event) {
     case 'checkout.session.completed': {
       if (o.payment_status !== 'paid' && o.payment_status !== 'no_payment_required') return 'skipped (not paid)';
       if (PAYMENT_LINK_PRODUCT[o.payment_link] === 'invest') return 'skipped (investment)';
+      if (isSharesPayment(o)) return 'skipped (shares)';
       if (!PAYMENT_LINK_PRODUCT[o.payment_link] && (o.amount_total || 0) < 40000 && !isMonthlyAmount(o)) return 'skipped (not a plan payment)';
       status = 'ACTIVE';
       email = (o.customer_details && o.customer_details.email) || o.customer_email || null;

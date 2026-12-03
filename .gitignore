@@ -35,3 +35,4 @@ social/videos/week-*/*.timing.json
 social/posts/v2/*.tmp/
 social/videos/assets/*-0930s/*/
 social/videos/assets/*-1300s/*/
+social/plan/journey.json.lock

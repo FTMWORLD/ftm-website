@@ -177,8 +177,15 @@ module.exports = async function handler(req, res) {
     if (op === 'fin_save' && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'fin_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/finance').get(admin), { services: require('../_lib/services').LIST }));
     // FTM board (owner 2 Dec 2026): shareholders; owners only
-    if (op.indexOf('board_') === 0 && !can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
-    if (op === 'board_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/board').get(admin)));
+    if (op === 'board_get' && !(can('shares') || can('shares_view'))) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if (op.indexOf('board_') === 0 && op !== 'board_get' && !can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if (op === 'board_get') {
+      // owner 3 Dec 2026: each holder says whether their email already has an FTM login (then their client area shows the shareholder page)
+      const doc = await require('../_lib/board').get(admin);
+      const mails = {}; try { (await allUsers(admin)).forEach(u => { if (u.email) mails[String(u.email).toLowerCase()] = true; }); } catch (e) { /* the list still shows without it */ }
+      (doc.holders || []).forEach(h => { if (h.email) h.has_login = !!mails[String(h.email).toLowerCase()]; });
+      return res.status(200).json(Object.assign({ ok: true }, doc));
+    }
     if (op === 'board_save') { const r = await require('../_lib/board').save(admin, body.doc, by); return res.status(r.ok ? 200 : 400).json(r); }
     if (op === 'fin_save') { const r = await require('../_lib/finance').save(admin, body.items, by); return res.status(r.ok ? 200 : 400).json(r); }
 

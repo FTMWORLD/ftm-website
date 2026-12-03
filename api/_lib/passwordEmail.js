@@ -113,6 +113,8 @@ function html(kind, o) {
     ? 'After you create your password you go straight into your client area. Look around the leaderboard, charts and community, and subscribe whenever you want FTM MACHINE to trade for you.'
     : o.product === 'invest'
     ? 'After you create your password you go straight into your client area, where you follow the FTM account and your share.'
+    : o.product === 'shares'
+    ? 'After you create your password you go straight into your client area. Open <b>FTM shares</b> in the menu to see your share, your payments and your dividends.'
     : 'After you create your password you go straight into your client area. Then open the menu (&#8801;) at the top right, click <b>Activate FTM MACHINE</b> and enter your MT5 server, account number and master password. FTM MACHINE starts trading automatically.';
   return shell('Welcome to FTM', hello(o.name) + P(lead) + BTN(o.link, 'Create my password')
     + P('<b>Next step:</b> ' + next)

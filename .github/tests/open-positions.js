@@ -1,4 +1,4 @@
-// Open positions: with many trades the card shows 4 and a See all button; the pop-up lists every trade and closing it puts the card back. Laptop and phone.
+// Open positions: with many trades the card shows 2 (owner 3 Dec 2026) and a See all button; the pop-up lists every trade and closing it puts the card back. Laptop and phone.
 // Run: node .github/tests/open-positions.js (site on :8765)
 const {chromium}=(()=>{try{return require('playwright');}catch(e){return require('/opt/node-tools/node_modules/playwright');}})();
 const BASE=process.argv[2]||'http://localhost:8765', SHOTS=process.env.KYC_SHOTS||'';
@@ -33,7 +33,7 @@ async function open(b,vp,E,dflt){
     const p=await open(b,vp,engine()); await p.waitForTimeout(2500);
     const n=await p.evaluate(()=>document.querySelectorAll('#mOpenRows tr').length);
     const vis=await p.evaluate(()=>[...document.querySelectorAll('#mOpenRows tr')].filter(r=>r.offsetParent!==null).length);
-    ok(n===10&&vis===4,label+': 10 open trades, only 4 shown in the card ('+n+'/'+vis+')');
+    ok(n===10&&vis===2,label+': 10 open trades, only 2 shown in the card ('+n+'/'+vis+')');
     ok(await p.isVisible('#mOpenAll') && /10/.test(await p.textContent('#mOpenAll')),label+': a "See all 10 positions" button shows');
     const h1=await p.evaluate(()=>document.getElementById('mOpenRows').closest('.app-card').getBoundingClientRect().height);
     await p.evaluate(()=>document.getElementById('mOpenAll').click()); await p.waitForTimeout(400);
@@ -43,7 +43,7 @@ async function open(b,vp,E,dflt){
     if(process.env.OP_SHOTS) await p.screenshot({path:process.env.OP_SHOTS+'/open_all_'+label+'.png'});
     await p.click('#opMX'); await p.waitForTimeout(300);
     const h2=await p.evaluate(()=>document.getElementById('mOpenRows').closest('.app-card').getBoundingClientRect().height);
-    ok(!(await p.isVisible('#opModal')) && Math.abs(h1-h2)<2 && await p.evaluate(()=>[...document.querySelectorAll('#mOpenRows tr')].filter(r=>r.offsetParent!==null).length)===4,label+': closing puts the card back as it was (4 trades)');
+    ok(!(await p.isVisible('#opModal')) && Math.abs(h1-h2)<2 && await p.evaluate(()=>[...document.querySelectorAll('#mOpenRows tr')].filter(r=>r.offsetParent!==null).length)===2,label+': closing puts the card back as it was (2 trades)');
     ok(!p.errs.length,label+': no script errors '+(p.errs[0]||''));
     await p.close();
   }
