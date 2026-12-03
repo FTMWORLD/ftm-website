@@ -2251,39 +2251,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-17-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Any 3 years: profit",
-   "vote": {
-    "q": "You think in…",
-    "a": "Days",
-    "b": "Years"
-   },
-   "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: The weakest three years still made plus one thousand five hundred twenty-five percent!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f27",
-   "auto": 1
-  },
-  {
    "date": "2026-12-13-1800",
    "slot": "18:00",
    "stage": "Trust engine fact",
@@ -2425,6 +2392,39 @@
     ]
    ],
    "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-17-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Any 3 years: profit",
+   "vote": {
+    "q": "You think in…",
+    "a": "Days",
+    "b": "Years"
+   },
+   "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Even the weakest three-year stretch made plus fifteen hundred and twenty-five percent!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f27",
    "auto": 1
   }
  ],
