@@ -60,3 +60,5 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 17. [ ] In the staff console → Shares → "Load from a file": load ftm-shares-private.json (sent to you 2 Dec)
 18. [ ] Lawyer check before selling shares to the public (Nigeria SEC / EU prospectus rules); your decision on 2 Dec was to start with Stripe
 19. [ ] (customer review 2 Dec) Stripe Dashboard → Settings → Payment methods → Link → turn off. The green "Link" button next to Apple Pay sends an SMS code to the customer's phone and confuses people; Apple Pay, Google Pay and cards stay. 30 seconds, reversible.
+20. [ ] (viral research 3 Dec) Open an official FTM WhatsApp Channel (WhatsApp → Updates → + → New channel, name "FTM Wealth Nation") and send me its link; every video then also goes there, ready for people to forward to their status and groups
+21. [ ] (viral research 3 Dec) Your decision: (a) an extra 9–12 s TikTok-only clip at 20:30 each day (TikTok rewards more posts while an account is small); (b) you or a staff member reply to every comment in the first hour after each post (Metricool cannot reply)

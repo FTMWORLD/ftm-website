@@ -8,6 +8,9 @@ Every 09:30 video, 13:00 couple video and story follows this. The 18:00 results 
 - Facebook: a short curiosity hook did best ("Most people miss the markets for one reason…", 73).
 - So: lead with a real number or a real moment, never with "FTM MACHINE does it for you"; keep 21–40 s; give people a reason to comment, save or send.
 
+## Share-first (3 Dec 2026, overrides the length and opening rules below)
+Read social/plan/viral.md before every brief. In two weeks no FTM video was shared even once (0 shares, 0 saves on ~60 posts), so: pass the send test, FTM named only in the last 20%, the answer at the end, 9–20 s for reach posts, at least one share-first format per evening batch.
+
 ## Rules for every 09:30 and 13:00 video
 1. ONE viewer, named in the first 1.5 s, in their words ("If you sold Nvidia last week…", "POV: you're on a night shift…").
 2. ONE format from the list below, never the same format as any of the last 7 posts (check social/plan/journey.json: every entry logs "format", "sound", "audience", "news").
