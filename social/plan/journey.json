@@ -2208,6 +2208,43 @@
    ],
    "source": "social/plan/trust-facts.json f32",
    "auto": 1
+  },
+  {
+   "date": "2026-12-15-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "One-line money rule",
+   "audience": "salary earners",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Pay yourself first",
+   "vote": {
+    "q": "Payday, you first pay…",
+    "a": "Everyone else",
+    "b": "Yourself"
+   },
+   "open": "Jon: One money rule that changes everything!",
+   "scenes": [
+    [
+     "rule",
+     "Jon: Pay yourself first. The day your salary lands, not what is left at the end of the month!"
+    ],
+    [
+     "why",
+     "Jon: Because willpower runs out. Automatic does not!"
+    ],
+    [
+     "machine",
+     "Jon: That is the idea behind FTM Machine. Automatic trades, fixed rules, in your own account!"
+    ],
+    [
+     "cta",
+     "Jon: On payday, who do you pay first? Vote below, and save this for your next payday!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
