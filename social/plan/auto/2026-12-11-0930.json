@@ -1,0 +1,167 @@
+{
+ "id": "2026-12-11-0930",
+ "format": "Money then vs now",
+ "audience": "Nigerian savers",
+ "pillar": "system",
+ "sound": "news",
+ "bpm": 118,
+ "chord": 2,
+ "title": "Your money is melting",
+ "vote": {
+  "q": "Your money is…",
+  "a": "Sitting still",
+  "b": "Working"
+ },
+ "cover": {
+  "top": "Nigeria inflation",
+  "big": "14.06%",
+  "title": "Money that sits still<br><b>buys less</b>",
+  "sub": "Watch",
+  "tone": "down",
+  "bg": "2026-11-28-1300/2026-11-28-1300-01.jpg"
+ },
+ "source": "NBS: headline inflation 14.06% year on year in October 2026 (Ecofin Agency, P.M. News, Rio Times, 16 Nov 2026); food inflation 19.13%.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Your money is melting, and you cannot even see it!",
+   "type": "photo",
+   "img": "2026-11-28-1300/2026-11-28-1300-01.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Your money",
+     "size": 120,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "is melting.",
+     "size": 130,
+     "color": "red",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "cpi",
+   "vo": "Jon: Prices in Nigeria rose fourteen percent in one year. Food, nineteen percent!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "kick",
+     "text": "NBS · OCTOBER 2026",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Prices in one year",
+     "size": 92,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "red",
+     "d": 0.8,
+     "count": 14.06,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Food: +19.13%",
+     "size": 90,
+     "color": "gold",
+     "d": 2.2
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "vo": "Jon: Money that sits still buys less every single year!",
+   "type": "photo",
+   "img": "2026-11-28-1300/2026-11-28-1300-02.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Money that sits still",
+     "size": 92,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "buys less every year.",
+     "size": 92,
+     "color": "red",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "vo": "Jon: Put it to work. FTM Machine trades five markets by fixed rules, in your own account!",
+   "type": "text",
+   "conf": 1.6,
+   "items": [
+    {
+     "t": "kick",
+     "text": "PUT IT TO WORK",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "FTM MACHINE",
+     "size": 120,
+     "color": "gold",
+     "d": 0.3
+    },
+    {
+     "t": "line",
+     "text": "5 markets. Fixed rules.",
+     "size": 88,
+     "color": "white",
+     "d": 1.2
+    },
+    {
+     "t": "line",
+     "text": "In your own account.",
+     "size": 80,
+     "color": "green",
+     "d": 2.2
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Is your money sitting still, or working? Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

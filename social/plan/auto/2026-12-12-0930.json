@@ -1,0 +1,176 @@
+{
+ "id": "2026-12-12-0930",
+ "format": "\"This is us\" money joke",
+ "audience": "families and young workers",
+ "pillar": "time",
+ "sound": "bright",
+ "bpm": 128,
+ "chord": 0,
+ "title": "Me in December vs me in January",
+ "vote": {
+  "q": "January hits you with…",
+  "a": "Rent",
+  "b": "School fees",
+  "c": "Both"
+ },
+ "cover": {
+  "top": "This is us",
+  "title": "Me in December<br><b>vs me in January</b>",
+  "sub": "Tag your friend",
+  "tone": "gold",
+  "bg": "2026-11-27-0930/2026-11-27-0930-01.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Me in December!",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-01.jpg",
+   "conf": 0.6,
+   "items": [
+    {
+     "t": "kick",
+     "text": "DECEMBER",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Owambe. Shopping.",
+     "size": 100,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "“Enjoy, it’s Christmas!”",
+     "size": 84,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "jan",
+   "vo": "Jon: Me in January. Rent. School fees. Empty account!",
+   "type": "photo",
+   "img": "2026-11-25-0930/2026-11-25-0930-02.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "JANUARY",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Rent.",
+     "size": 120,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "School fees.",
+     "size": 120,
+     "color": "white",
+     "d": 0.7
+    },
+    {
+     "t": "line",
+     "text": "Empty account.",
+     "size": 120,
+     "color": "red",
+     "d": 1.4
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: FTM Machine has no December mood. It follows the same fixed rules in December and in January!",
+   "type": "text",
+   "items": [
+    {
+     "t": "kick",
+     "text": "FTM MACHINE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No December mood.",
+     "size": 104,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "Same fixed rules",
+     "size": 96,
+     "color": "gold",
+     "d": 1.6
+    },
+    {
+     "t": "line",
+     "text": "in December and January.",
+     "size": 80,
+     "color": "white",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: In its seven-year test, every single month of twenty twenty-six ended in profit!",
+   "type": "text",
+   "conf": 2.4,
+   "items": [
+    {
+     "t": "kick",
+     "text": "BACKTEST · 2026",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 0.6,
+     "count": 11,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 11",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "months in profit.",
+     "size": 96,
+     "color": "white",
+     "d": 1.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: What hits you in January? Rent, school fees, or both? Tag the friend who needs this!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Tag the friend",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "who needs this.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

@@ -1,0 +1,186 @@
+{
+ "id": "2026-12-16-0930",
+ "format": "Guess the winner (quiz)",
+ "audience": "curious viewers",
+ "pillar": "system",
+ "sound": "bright",
+ "bpm": 128,
+ "chord": 1,
+ "title": "Which market made the most?",
+ "vote": {
+  "q": "Your guess was…",
+  "a": "Right",
+  "b": "Wrong"
+ },
+ "applause": "reveal:1.4",
+ "cover": {
+  "top": "Quiz",
+  "title": "Which market made<br><b>FTM MACHINE the most?</b>",
+  "sub": "Guess first",
+  "tone": "gold"
+ },
+ "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
+   "type": "text",
+   "items": [
+    {
+     "t": "kick",
+     "text": "QUICK QUIZ",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Which market made",
+     "size": 100,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "the most profit?",
+     "size": 100,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "options",
+   "vo": "Jon: US Tech one hundred? Gold? Or Bitcoin? Guess now!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "A · US Tech 100",
+     "size": 92,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "B · Gold",
+     "size": 92,
+     "color": "gold",
+     "d": 0.8
+    },
+    {
+     "t": "line",
+     "text": "C · Bitcoin",
+     "size": 92,
+     "color": "white",
+     "d": 1.6
+    },
+    {
+     "t": "line",
+     "text": "Guess now…",
+     "size": 70,
+     "color": "soft",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "vo": "Jon: Three. Two. One!",
+   "type": "text",
+   "items": [
+    {
+     "t": "big",
+     "size": 230,
+     "color": "white",
+     "d": 0,
+     "text": "3 · 2 · 1"
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "vo": "Jon: Gold! Fifty-one percent of all the profit!",
+   "type": "text",
+   "hue": "#4a3a10",
+   "conf": 1.0,
+   "items": [
+    {
+     "t": "kick",
+     "text": "THE ANSWER",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 260,
+     "color": "gold",
+     "d": 0.2,
+     "text": "GOLD"
+    },
+    {
+     "t": "big",
+     "size": 200,
+     "color": "green",
+     "d": 1.0,
+     "count": 51,
+     "dp": 0,
+     "pre": "",
+     "suf": "% of the profit",
+     "dur": 1.0,
+     "sep": false
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "vo": "Jon: US Tech one hundred came second. All traded automatically, by fixed rules!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "2nd: US Tech 100 · 33.1%",
+     "size": 80,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "All automatic.",
+     "size": 100,
+     "color": "gold",
+     "d": 1.4
+    },
+    {
+     "t": "line",
+     "text": "Backtest · 2020–2026",
+     "size": 44,
+     "color": "soft",
+     "d": 2.0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Did you guess right? Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

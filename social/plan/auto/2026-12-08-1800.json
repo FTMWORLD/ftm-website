@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-08-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "2022: its weakest year",
+ "vote": {
+  "q": "In a bad year you…",
+  "a": "Sell everything",
+  "b": "Follow a plan"
+ },
+ "cover": {
+  "top": "Trust engine · 2022",
+  "big": "+95.97%",
+  "title": "Its <b>weakest</b> year",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "explain:1.4",
+ "fact": "f22",
+ "source": "social/plan/trust-facts.json f22",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Twenty twenty-two. Stocks had their worst year since two thousand eight. FTM Machine?",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "2022",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Stocks: worst year since 2008.",
+     "size": 76,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "FTM MACHINE?",
+     "size": 110,
+     "color": "gold",
+     "d": 1.6
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Plus ninety-five point nine seven percent. Its weakest full year!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "ITS WEAKEST FULL YEAR",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 0.2,
+     "count": 95.97,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.2,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Its weakest year.",
+     "size": 96,
+     "color": "gold",
+     "d": 1.8
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.3
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

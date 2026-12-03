@@ -1,0 +1,147 @@
+{
+ "id": "2026-12-12-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "The best single week",
+ "vote": {
+  "q": "This week you…",
+  "a": "Watched charts",
+  "b": "Lived your life"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "+35.59%",
+  "title": "The best <b>single week</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:2.8",
+ "fact": "f42",
+ "source": "social/plan/trust-facts.json f42",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: It's Saturday. The best single week FTM Machine ever had? Plus thirty-five percent!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SATURDAY · THE BEST WEEK",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Week of 4 December 2023",
+     "size": 80,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 1.6,
+     "count": 35.59,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.1,
+     "sep": false
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: One week. Every trade automatic. And the rules were the same as every other week!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "One week.",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Every trade automatic.",
+     "size": 96,
+     "color": "gold",
+     "d": 0.8
+    },
+    {
+     "t": "line",
+     "text": "Same rules as every week.",
+     "size": 80,
+     "color": "white",
+     "d": 1.8
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

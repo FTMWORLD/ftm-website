@@ -1,0 +1,98 @@
+"""Telegram on autopilot (owner 3 Dec 2026: "everything should run automatically without me"). Run by .github/workflows/telegram-auto.yml.
+  python3 social/tools/tgauto.py sched     posts every entry of social/plan/telegram-schedule.json whose time falls in this run's window
+  python3 social/tools/tgauto.py results   18:00 Berlin: the last 24 hours when in profit; Saturday: the week when in profit; 1st: the month when in profit
+DRY=1 prints instead of posting. The bot token comes only from the GitHub secret TELEGRAM_BOT_TOKEN (env TOKEN)."""
+import os, sys, json, time, datetime, subprocess, urllib.request, urllib.parse
+from zoneinfo import ZoneInfo
+BER = ZoneInfo('Europe/Berlin')
+CHAT = os.environ.get('CHAT', '@FTMstrategy')
+DRY = os.environ.get('DRY') == '1'
+SITE = 'https://www.ftmwealthnation.com'
+LINK = SITE + '/?start=tg'
+root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def api(method, data):
+    if DRY: print('DRY', method, json.dumps(data)[:400]); return {'message_id': 0}
+    tok = os.environ.get('TOKEN', '')
+    if not tok: sys.exit('The secret TELEGRAM_BOT_TOKEN is not set.')
+    req = urllib.request.Request('https://api.telegram.org/bot' + tok + '/' + method, data=urllib.parse.urlencode(data).encode())
+    try: r = json.load(urllib.request.urlopen(req, timeout=90))
+    except urllib.error.HTTPError as e: r = json.load(e)
+    if not r.get('ok'): raise RuntimeError(method + ' failed: ' + str(r.get('description')))
+    return r['result']
+
+def video(url, cap):
+    if DRY: print('DRY sendVideo', url, cap[:200]); return
+    subprocess.run(['curl', '-sSfL', '--retry', '3', '-o', 'v.mp4', url], check=True)
+    out = subprocess.run(['curl', '-sS', '--retry', '2', 'https://api.telegram.org/bot' + os.environ['TOKEN'] + '/sendVideo',
+                          '--form-string', 'chat_id=' + CHAT, '--form-string', 'caption=' + cap[:1024],
+                          '--form-string', 'supports_streaming=true', '-F', 'video=@v.mp4;type=video/mp4'], capture_output=True, text=True)
+    r = json.loads(out.stdout or '{}')
+    if not r.get('ok'): raise RuntimeError('sendVideo failed: ' + str(r.get('description')))
+
+def poll(q, opts):
+    if q and len(opts) >= 2:
+        time.sleep(2); api('sendPoll', {'chat_id': CHAT, 'question': q[:300], 'options': json.dumps([{'text': o[:100]} for o in opts[:10]]), 'is_anonymous': 'true'})
+
+def get(path):
+    for k in range(3):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(SITE + path, headers={'User-Agent': 'ftm-telegram-auto'}), timeout=60))
+        except Exception as e: err = e; time.sleep(10)
+    raise RuntimeError('site read failed: %s %s' % (path, err))
+
+WIN = [(6, 40), (11, 40), (16, 40)]  # the cron times (UTC) of the video runs; each run owns the 5 hours after its own slot
+def sched():
+    now = datetime.datetime.now(datetime.timezone.utc)
+    starts = [now.replace(hour=h, minute=m, second=0, microsecond=0) for h, m in WIN]
+    past = [s for s in starts if s <= now + datetime.timedelta(minutes=1)]
+    if not past: print('no window yet'); return
+    a = past[-1]; z = a + datetime.timedelta(hours=5)
+    items = json.load(open(os.path.join(root, 'social', 'plan', 'telegram-schedule.json')))['posts']
+    due = sorted([x for x in items if a <= datetime.datetime.fromisoformat(x['at']).astimezone(datetime.timezone.utc) < z], key=lambda x: x['at'])
+    print('window %s - %s: %d posts' % (a.isoformat(), z.isoformat(), len(due)))
+    bad = 0
+    for x in due:
+        wait = datetime.datetime.fromisoformat(x['at']).timestamp() - time.time()
+        if wait > 0 and not DRY: print('waiting %d s for %s' % (wait, x['id'])); time.sleep(wait)
+        try:
+            video(x['video'], x['caption']); poll(x.get('poll_question'), x.get('poll_options', [])); print('posted', x['id'])
+        except Exception as e: print('FAILED', x['id'], e); bad += 1
+    if bad: sys.exit(1)
+
+def pc(v): return ('+' if v >= 0 else '') + ('%.2f' % v) + '%'
+AUTO = "All trades taken in our customers' accounts automatically, while they live their life. Every trade is on our website."
+def results():
+    nb = datetime.datetime.now(BER); today = nb.date()
+    if os.environ.get('MODE_DAY'): today = datetime.date.fromisoformat(os.environ['MODE_DAY'])
+    msgs = []
+    if today.day == 1:  # the month that just ended (owner 1 Dec: monthly results on the 1st)
+        last = today - datetime.timedelta(days=1)
+        d = get('/api/v1/community?dayresult=%s' % last.isoformat())
+        if d.get('ok') and d.get('mtd') is not None and d['mtd'] > 0:
+            cal = d.get('cal') or []; prof = sum(1 for c in cal if c.get('pct', 0) > 0); best = max(cal, key=lambda c: c.get('pct', 0)) if cal else None
+            msgs.append('🏆 %s on FTM: %s.\n\n%d profit days.%s\n\n%s\n\nCreate your account: %s' % (last.strftime('%B'), pc(d['mtd']), prof,
+                        (' Best day: %s, %s.' % (datetime.date.fromisoformat(best['date']).strftime('%-d %B'), pc(best['pct']))) if best else '', AUTO, LINK))
+    d = get('/api/v1/community?dayresult=%s&preview=1&last24=1' % today.isoformat())
+    l24 = (d.get('last24') or {}).get('pct')
+    fl = d.get('floating') or {}
+    if today.weekday() == 5:  # Saturday 18:00 = the week (owner 22 Nov), chained from the seven 18:00-to-18:00 days
+        g, n = 1.0, 0
+        for k in range(7):
+            day = today - datetime.timedelta(days=k)
+            r = d if k == 0 else get('/api/v1/community?dayresult=%s&last24=1' % day.isoformat())
+            p = (r.get('last24') or {}).get('pct')
+            if p is None and k: r = get('/api/v1/community?dayresult=%s&preview=1&last24=1' % day.isoformat()); p = (r.get('last24') or {}).get('pct')
+            if p is not None: g *= 1 + p / 100; n += 1
+        wk = (g - 1) * 100
+        if n and wk > 0:
+            msgs.append('📈 This week on FTM: %s.\n\n%s\n\nCreate your account: %s' % (pc(wk), AUTO, LINK))
+    elif l24 is not None and l24 > 0:  # profit days get the 6 p.m. result (owner 3 Dec)
+        opn = ('\nOpen trades right now: %s (%d trades).' % (pc(fl['pct']), fl.get('n', 0))) if fl.get('pct') and fl['pct'] > 0 else ''
+        msgs.append('📈 Last 24 hours on FTM: %s closed in profit.%s\n\n%s\n\nCreate your account: %s' % (pc(l24), opn, AUTO, LINK))
+    if not msgs: print('no profit result to post today (last 24 hours: %s)' % l24); return
+    for m in msgs: api('sendMessage', {'chat_id': CHAT, 'text': m}); print('posted:', m.replace('\n', ' ')[:160])
+    if today.weekday() != 5 and l24 and l24 > 0:
+        poll('Tomorrow at 6 p.m. you are…', ['Still watching', 'In with FTM'])
+
+if __name__ == '__main__':
+    {'sched': sched, 'results': results}[sys.argv[1]]()

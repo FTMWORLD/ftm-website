@@ -1,0 +1,174 @@
+{
+ "id": "2026-12-06-0930",
+ "format": "Explain like I am 12 (dialogue)",
+ "audience": "older people and their families",
+ "pillar": "system",
+ "sound": "lofi",
+ "bpm": 92,
+ "chord": 0,
+ "title": "Grandpa asks",
+ "vote": {
+  "q": "Who asks you about money?",
+  "a": "Parents",
+  "b": "Friends"
+ },
+ "cover": {
+  "top": "Grandpa asks",
+  "title": "\"What is this<br><b>robot trader?\"</b>",
+  "sub": "Hear the answer",
+  "tone": "gold",
+  "bg": "2026-11-26-1300/2026-11-26-1300-02.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Grandpa asked me. So what is this robot trader of yours?",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-02.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "GRANDPA ASKS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "\"What is this",
+     "size": 110,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "robot trader?\"",
+     "size": 110,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "vo": "Jon: It follows fixed rules, Grandpa. Like your recipes!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-01.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "It follows fixed rules.",
+     "size": 92,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Like your recipes.",
+     "size": 100,
+     "color": "gold",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "vo": "Jon: And who holds the money? You do. It is your own broker account!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-04.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "\"Who holds the money?\"",
+     "size": 88,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "You do.",
+     "size": 150,
+     "color": "gold",
+     "d": 1.2
+    },
+    {
+     "t": "line",
+     "text": "Your own broker account.",
+     "size": 80,
+     "color": "white",
+     "d": 1.8
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "vo": "Jon: And if I want to stop? One tap!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-03.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "\"And if I want to stop?\"",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "One tap.",
+     "size": 160,
+     "color": "green",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: And every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Send this to someone who asks you about money. Tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Send this to someone",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "who asks you about money.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

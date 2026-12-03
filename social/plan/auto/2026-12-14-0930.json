@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-14-0930",
+ "format": "Myth vs fact",
+ "audience": "students and beginners",
+ "pillar": "time",
+ "sound": "bright",
+ "bpm": 126,
+ "chord": 2,
+ "title": "Myth: you must watch charts all day",
+ "vote": {
+  "q": "You thought trading meant…",
+  "a": "Charts all day",
+  "b": "Fixed rules"
+ },
+ "cover": {
+  "top": "Myth vs fact",
+  "title": "You must watch<br><b>charts all day?</b>",
+  "sub": "Watch the fact",
+  "tone": "gold",
+  "bg": "2026-11-26-0930/2026-11-26-0930-01.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Myth! To make money in the markets, you must watch charts all day!",
+   "type": "photo",
+   "img": "2026-11-26-0930/2026-11-26-0930-01.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "MYTH",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "You must watch",
+     "size": 104,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "charts all day.",
+     "size": 110,
+     "color": "red",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "fact",
+   "vo": "Jon: Fact! FTM Machine took eight thousand five hundred trades in its seven-year test!",
+   "type": "text",
+   "conf": 2.0,
+   "items": [
+    {
+     "t": "kick",
+     "text": "FACT",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 230,
+     "color": "gold",
+     "d": 0.5,
+     "count": 8572,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 1.2,
+     "sep": true
+    },
+    {
+     "t": "line",
+     "text": "trades in the 7-year test.",
+     "size": 84,
+     "color": "white",
+     "d": 1.6
+    }
+   ]
+  },
+  {
+   "id": "nobody",
+   "vo": "Jon: Not one of them needed a person at the screen!",
+   "type": "photo",
+   "img": "2026-11-26-0930/2026-11-26-0930-04.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Not one needed",
+     "size": 104,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "a person at the screen.",
+     "size": 92,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "you",
+   "vo": "Jon: So go to class. Go to work. Live your day. The rules keep working!",
+   "type": "photo",
+   "img": "2026-11-26-0930/2026-11-26-0930-06.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Go to class.",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Go to work.",
+     "size": 110,
+     "color": "white",
+     "d": 0.7
+    },
+    {
+     "t": "line",
+     "text": "The rules keep working.",
+     "size": 92,
+     "color": "gold",
+     "d": 1.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: What did you think trading meant? Vote below, and send this to a friend who stares at charts!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Send this to the friend",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "who stares at charts.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

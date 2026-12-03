@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Grandpa asked me. So what is this robot trader of yours?",
+  "see": ""
+ },
+ {
+  "id": "rules",
+  "vo": "Jon: It follows fixed rules, Grandpa. Like your recipes!",
+  "see": ""
+ },
+ {
+  "id": "money",
+  "vo": "Jon: And who holds the money? You do. It is your own broker account!",
+  "see": ""
+ },
+ {
+  "id": "stop",
+  "vo": "Jon: And if I want to stop? One tap!",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: And every single trade is on our website!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Send this to someone who asks you about money. Tap the link in our bio!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

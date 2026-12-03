@@ -1,0 +1,207 @@
+{
+ "id": "2026-12-04-0930",
+ "format": "Two identical people, one difference (share-first)",
+ "audience": "Nigerians saving in naira",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 118,
+ "chord": 2,
+ "title": "Two friends. Same salary.",
+ "vote": {
+  "q": "Your savings are in…",
+  "a": "Naira",
+  "b": "Dollars"
+ },
+ "applause": "reveal:1.6",
+ "cover": {
+  "top": "January 2020",
+  "title": "Two friends.<br><b>Same salary.</b>",
+  "sub": "See who won",
+  "tone": "gold",
+  "bg": "ad-ng-1/01.jpg"
+ },
+ "source": "₦307/$ CBN official Jan 2020 (FMDQ, CBN monthly table 306.96) vs about ₦1,350/$ Nov 2026 (abokiforex 10 Nov, techeconomy.ng): 307/1350 = 0.227 -> 77% fewer dollars. +132,410% trust-facts f01.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Two friends. Same job. Same salary. January twenty twenty!",
+   "type": "photo",
+   "img": "ad-ng-1/01.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "JANUARY 2020",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Two friends.",
+     "size": 120,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "Same job. Same salary.",
+     "size": 92,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "vo": "Jon: One saved in naira. One saved in dollars. Today?",
+   "type": "versus",
+   "left": {
+    "label": "Saved in naira",
+    "value": "₦",
+    "color": "white"
+   },
+   "right": {
+    "label": "Saved in dollars",
+    "value": "$",
+    "color": "gold"
+   },
+   "rd": 1.0,
+   "items": [
+    {
+     "t": "kick",
+     "text": "TWO CHOICES",
+     "d": 0
+    }
+   ]
+  },
+  {
+   "id": "naira",
+   "vo": "Jon: Today, those naira savings get you seventy-seven percent fewer dollars!",
+   "type": "photo",
+   "img": "ad-ng-2/market.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "NOVEMBER 2026",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Those naira savings get",
+     "size": 84,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 230,
+     "color": "red",
+     "d": 0.9,
+     "count": 77,
+     "dp": 0,
+     "pre": "",
+     "suf": "%",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "fewer dollars.",
+     "size": 96,
+     "color": "white",
+     "d": 1.6
+    },
+    {
+     "t": "line",
+     "text": "CBN official rate, Jan 2020 → Nov 2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.0
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "vo": "Jon: And the same fixed rules, tested on real market ticks since twenty twenty? Plus one hundred thirty-two thousand percent!",
+   "type": "text",
+   "conf": 3.2,
+   "items": [
+    {
+     "t": "kick",
+     "text": "SAME RULES SINCE 2020",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "FTM MACHINE, tested on real ticks",
+     "size": 64,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "big",
+     "size": 190,
+     "color": "gold",
+     "d": 1.6,
+     "count": 132410,
+     "dp": 0,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.6,
+     "sep": true
+    },
+    {
+     "t": "line",
+     "text": "7 of 7 years in profit · backtest",
+     "size": 52,
+     "color": "green",
+     "d": 3.4
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "vo": "Jon: Same job. Same salary. Different decision!",
+   "type": "photo",
+   "img": "ad-ng-1/04.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Same job. Same salary.",
+     "size": 92,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Different decision.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Where are your savings? Vote below, and send this to the friend still saving in naira!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Send this to the friend",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "still saving in naira.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

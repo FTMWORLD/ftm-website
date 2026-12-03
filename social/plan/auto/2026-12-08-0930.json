@@ -1,0 +1,172 @@
+{
+ "id": "2026-12-08-0930",
+ "format": "News reaction: recession fears (FTM as the light)",
+ "audience": "working people worried about a recession",
+ "pillar": "emotion",
+ "sound": "cinema",
+ "bpm": 100,
+ "chord": 1,
+ "title": "Recession fears? Be the lighthouse",
+ "vote": {
+  "q": "Recession news makes you…",
+  "a": "Panic",
+  "b": "Plan"
+ },
+ "applause": "light:2.2",
+ "cover": {
+  "top": "Recession fears",
+  "title": "When the storm comes,<br><b>be the lighthouse</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-28-0930/2026-11-28-0930-01.jpg"
+ },
+ "source": "IMF April 2026 outlook: warned the world could be pushed to the edge of recession if the oil shock lasts (CommBank newsroom, Gulf News). S&P 500 2022: -19.4% (price). FTM 2022 backtest +95.97% (trust-facts f22).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Recession. The word everyone is searching right now!",
+   "type": "photo",
+   "img": "2026-11-28-0930/2026-11-28-0930-01.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "IN THE NEWS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "RECESSION.",
+     "size": 150,
+     "color": "red",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "Everyone is searching it.",
+     "size": 80,
+     "color": "white",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "imf",
+   "vo": "Jon: Even the I M F warned the world could slip to the edge of one!",
+   "type": "text",
+   "hue": "#2a1a3a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "IMF · APRIL 2026",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "The world could slip",
+     "size": 92,
+     "color": "white",
+     "d": 0.3
+    },
+    {
+     "t": "line",
+     "text": "to the edge of recession.",
+     "size": 84,
+     "color": "gold",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "panic",
+   "vo": "Jon: In a storm, most people panic. They sell at the bottom!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "line",
+     "text": "In a storm,",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "most people panic.",
+     "size": 110,
+     "color": "red",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "year",
+   "vo": "Jon: Twenty twenty-two. Stocks fell almost twenty percent. FTM Machine, tested on real ticks?",
+   "type": "versus",
+   "left": {
+    "label": "S&P 500 · 2022",
+    "value": "−19.4%",
+    "color": "red"
+   },
+   "right": {
+    "label": "FTM backtest · 2022",
+    "value": "+95.97%",
+    "color": "green"
+   },
+   "rd": 3.4,
+   "items": [
+    {
+     "t": "kick",
+     "text": "THE LAST BAD YEAR",
+     "d": 0
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "vo": "Jon: Rules do not panic. When the storm comes, be the lighthouse!",
+   "type": "photo",
+   "img": "2026-11-28-0930/2026-11-28-0930-02.jpg",
+   "conf": 2.0,
+   "items": [
+    {
+     "t": "line",
+     "text": "Rules don’t panic.",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Be the lighthouse.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.3
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Does recession news make you panic, or plan? Vote below. Tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "No emotions.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

@@ -1,0 +1,176 @@
+{
+ "id": "2026-12-10-0930",
+ "format": "News: gold fell from its record",
+ "audience": "people who buy on hype",
+ "pillar": "emotion",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 0,
+ "title": "Gold fell a third from its record",
+ "vote": {
+  "q": "You buy when…",
+  "a": "Everyone talks",
+  "b": "Rules say so"
+ },
+ "cover": {
+  "top": "Gold",
+  "big": "−33%",
+  "title": "from the record.<br><b>Who bought the top?</b>",
+  "sub": "Watch",
+  "tone": "down"
+ },
+ "source": "Gold record high late January 2026 about $5,600/oz (Trading Economics 5,608; WiseVoter 5,595); 3 Dec 2026 spot about $3,740 (AOL, BigGo Finance) = about one third lower (WiseVoter: about 33% below). FTM sells: 3,569 sell trades (trust-facts f38).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: January. Gold hits a record. Everyone is buying!",
+   "type": "text",
+   "hue": "#4a3a10",
+   "conf": 1.0,
+   "items": [
+    {
+     "t": "kick",
+     "text": "JANUARY 2026",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "GOLD: RECORD HIGH",
+     "size": 100,
+     "color": "gold",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "Everyone is buying.",
+     "size": 90,
+     "color": "white",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "vo": "Jon: December? About a third lower!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "kick",
+     "text": "DECEMBER 2026",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 280,
+     "color": "red",
+     "d": 0.3,
+     "count": -33,
+     "dp": 0,
+     "pre": "",
+     "suf": "%",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "from the record.",
+     "size": 96,
+     "color": "white",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "fomo",
+   "vo": "Jon: The people who bought because everyone was talking? They bought the top!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-04.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Bought because",
+     "size": 100,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "everyone was talking.",
+     "size": 92,
+     "color": "white",
+     "d": 0.6
+    },
+    {
+     "t": "line",
+     "text": "They bought the top.",
+     "size": 100,
+     "color": "red",
+     "d": 1.8
+    }
+   ]
+  },
+  {
+   "id": "sell",
+   "vo": "Jon: FTM Machine does not follow the crowd. It can buy, and it can sell. Three and a half thousand sell trades in its seven-year test!",
+   "type": "text",
+   "items": [
+    {
+     "t": "kick",
+     "text": "FTM MACHINE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "It can buy. It can sell.",
+     "size": 92,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "big",
+     "size": 200,
+     "color": "gold",
+     "d": 2.4,
+     "count": 3569,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 1.0,
+     "sep": true
+    },
+    {
+     "t": "line",
+     "text": "sell trades · backtest",
+     "size": 70,
+     "color": "soft",
+     "d": 3.2
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Do you buy when everyone talks, or when the rules say so? Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "No hype.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

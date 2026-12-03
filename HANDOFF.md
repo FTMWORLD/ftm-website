@@ -173,6 +173,17 @@ this section wins.
 - What stops while Claude is paused: the scheduled posting jobs (stories 07:22, 13:00 video 11:31, 6 p.m. trust engine fact, evening batch 21:37, midnight 9:30 video, Saturday weekly), the 4-hourly sales loop and the daily review. They are scheduled tasks on the owner's claude.ai account and fire again by themselves once the subscription is active.
 - To resume: open the FTM-WEB.COM session (or start a new cloud session on FTMWORLD/ftm-website), say "continue from HANDOFF.md 00d". Claude reads CLAUDE.md, HANDOFF.md, social/plan/owner-todo.md and docs/sales-log.md and carries on. Keys stay where they are (Vercel environment variables, GitHub secret TELEGRAM_BOT_TOKEN, the Claude environment's network secrets for ElevenLabs and Runway, the Metricool connector); the full list with where each key lives is in the staff console → Finance and services (api/_lib/services.js).
 
+## 00e. 3 December 2026
+- Staff console tab bar glides (index.html glide()): on a laptop the tab row moves slowly right to left and back so people see there are more tabs; it stops while the cursor or a finger is on it, follows the person's own scroll, and goes on a moment after they leave; never in the phone menu (tabs in a column) and never with reduced motion.
+- Shareholder page (index.html shares pop-up open()/mine(), api/v1/shares.js): a logged-in person whose login email is on the staff Shares list (or who bought through the Stripe shares link, api/stripe/webhook.js recordShares) sees their share, value today, investments, payouts, rules and events instead of the buy pop-up. Owner: put the person's FTM login email on their row in staff Shares; the row then shows "client area linked".
+- Day results include partial closes (api/_lib/results.js realized()): the 3 Dec master closed parts of 11 open trades (+2.34%) and the day result said "no trades". Rows now come from the engine's closing deals per position inside the window.
+- Video pipeline (social/tools/buildvid.py): VO_TEMPO (default 1.12) speeds every line without changing pitch, MUSIC (default 0.34) keeps the bed audible under the voice, APPLAUSE=scene:seconds adds the crowd; the voice check reads decimals ("two point three four" = 2.34).
+
+
+### Autopilot (3 Dec 2026, evening)
+- The owner's Claude subscription may pause. Pre-scheduled 4-17 Dec: 28 videos (09:30 + 18:00) in Metricool, Telegram autopilot workflow (telegram-auto.yml + social/tools/tgauto.py + social/plan/telegram-schedule.json), Community entries. Video generator: social/tools/autovid.py (specs in social/plan/auto/). buildvid.py voice check now reads spoken years ("twenty twenty" = 2020), lone tens ("sixty" = 60) and buy/by.
+- Throwaway email domains are refused at sign-up (api/_lib/disposable.js). euploading.com / mailinator.com sign-ups seen 3 Dec were bots or testers, not a breach.
+
 ## 0. Current state and launch checklist (updated 5 October 2026)
 
 **Read this section first; sections 2, 3 and 6 below were corrected, the rest is the

@@ -1,0 +1,166 @@
+{
+ "id": "2026-12-15-0930",
+ "format": "One-line money rule",
+ "audience": "salary earners",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 3,
+ "title": "Pay yourself first",
+ "vote": {
+  "q": "Payday, you first pay…",
+  "a": "Everyone else",
+  "b": "Yourself"
+ },
+ "cover": {
+  "top": "One money rule",
+  "title": "Pay yourself<br><b>first</b>",
+  "sub": "Save this",
+  "tone": "gold",
+  "bg": "ad-ng-1/03.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: One money rule that changes everything!",
+   "type": "photo",
+   "img": "ad-ng-1/03.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SAVE THIS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "One money rule",
+     "size": 110,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "that changes everything.",
+     "size": 88,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "vo": "Jon: Pay yourself first. The day your salary lands, not what is left at the end of the month!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Pay yourself",
+     "size": 130,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "FIRST.",
+     "size": 200,
+     "color": "gold",
+     "d": 0.5
+    },
+    {
+     "t": "line",
+     "text": "The day salary lands.",
+     "size": 84,
+     "color": "white",
+     "d": 1.6
+    },
+    {
+     "t": "line",
+     "text": "Not what’s left.",
+     "size": 84,
+     "color": "red",
+     "d": 2.6
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "vo": "Jon: Because willpower runs out. Automatic does not!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Willpower runs out.",
+     "size": 100,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Automatic doesn’t.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: That is the idea behind FTM Machine. Automatic trades, fixed rules, in your own account!",
+   "type": "text",
+   "conf": 1.2,
+   "items": [
+    {
+     "t": "kick",
+     "text": "FTM MACHINE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Automatic trades.",
+     "size": 104,
+     "color": "gold",
+     "d": 0.3
+    },
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 104,
+     "color": "white",
+     "d": 1.0
+    },
+    {
+     "t": "line",
+     "text": "In your own account.",
+     "size": 84,
+     "color": "green",
+     "d": 1.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: On payday, who do you pay first? Vote below, and save this for your next payday!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Save this for",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "your next payday.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

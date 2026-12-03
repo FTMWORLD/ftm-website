@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-09-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "It can sell too",
+ "vote": {
+  "q": "When prices fall you…",
+  "a": "Panic",
+  "b": "See a chance"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "3,569",
+  "title": "sell trades.<br><b>It earns both ways.</b>",
+  "sub": "Watch the proof",
+  "tone": "gold"
+ },
+ "applause": "",
+ "fact": "f38",
+ "source": "social/plan/trust-facts.json f38",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Prices falling? FTM Machine can sell too!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "BUY AND SELL",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Prices falling?",
+     "size": 110,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "It can sell too.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.0
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Five thousand buy trades. Three thousand five hundred sell trades. It can earn when prices rise, and when they fall!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "big",
+     "size": 190,
+     "color": "green",
+     "d": 0.2,
+     "count": 5003,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 1.0,
+     "sep": true
+    },
+    {
+     "t": "line",
+     "text": "buy trades",
+     "size": 80,
+     "color": "white",
+     "d": 0.6
+    },
+    {
+     "t": "big",
+     "size": 190,
+     "color": "gold",
+     "d": 1.6,
+     "count": 3569,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 1.0,
+     "sep": true
+    },
+    {
+     "t": "line",
+     "text": "sell trades",
+     "size": 80,
+     "color": "white",
+     "d": 2.0
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.6
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

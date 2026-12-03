@@ -1,0 +1,315 @@
+{
+ "note": "Videos the Telegram autopilot (.github/workflows/telegram-auto.yml) posts by itself at \"at\". Add one entry per feed video.",
+ "posts": [
+  {
+   "id": "2026-12-04-0930",
+   "at": "2026-12-04T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-04-0930.mp4",
+   "caption": "Two friends. Same job. Same salary. January 2020.\n\nOne saved in naira, one in dollars. Today the naira savings buy 77% fewer dollars (CBN official rate). The same fixed rules, tested on real market ticks since 2020: +132,410% in the backtest, 7 of 7 years in profit.\n\nSend this to the friend still saving in naira.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your savings are in…",
+   "poll_options": [
+    "Naira",
+    "Dollars"
+   ]
+  },
+  {
+   "id": "2026-12-04-1800",
+   "at": "2026-12-04T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-04-1800.mp4",
+   "caption": "Pick any two years in a row since 2020: all 60 ended in profit.\n\nEven the weakest two-year stretch of FTM MACHINE's All in one Growth backtest still made +322.6%. Same fixed rules, real market ticks, 2020 to 2026.\n\nSend this to the friend who invests for a few weeks and quits.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You invest for…",
+   "poll_options": [
+    "A few months",
+    "Years"
+   ]
+  },
+  {
+   "id": "2026-12-05-0930",
+   "at": "2026-12-05T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-05-0930.mp4",
+   "caption": "Unpopular opinion: your feelings are a bad broker.\n\nFear sells too early. Greed holds too long. Revenge trades at 2 a.m. FTM MACHINE has no feelings, just fixed rules, in your own account.\n\nSend this to the friend who revenge trades.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your weak spot?",
+   "poll_options": [
+    "Fear",
+    "Greed",
+    "Revenge"
+   ]
+  },
+  {
+   "id": "2026-12-05-1800",
+   "at": "2026-12-05T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-05-1800.mp4",
+   "caption": "Since 2020, FTM MACHINE ended 226 of 360 weeks in profit.\n\nNot every week wins. The profit weeks add up: 7 of 7 years in profit in the All in one Growth backtest, real market ticks, 2020 to 2026.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your best week was…",
+   "poll_options": [
+    "This year",
+    "Still coming"
+   ]
+  },
+  {
+   "id": "2026-12-06-0930",
+   "at": "2026-12-06T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-06-0930.mp4",
+   "caption": "Grandpa asked: \"So what is this robot trader?\"\n\nIt follows fixed rules, like his recipes. The money stays in his own broker account, and he can stop with one tap. Every trade is on our website.\n\nSend this to someone who asks you about money.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Who asks you about money?",
+   "poll_options": [
+    "Parents",
+    "Friends"
+   ]
+  },
+  {
+   "id": "2026-12-06-1800",
+   "at": "2026-12-06T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-06-1800.mp4",
+   "caption": "2020: the world stopped. FTM MACHINE's rules kept going: +218.05%.\n\nIts first tested year, every trade by fixed rules while people stayed at home. All in one Growth backtest, real market ticks.\n\nSend this to someone who remembers 2020.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "In 2020 you were…",
+   "poll_options": [
+    "Scared",
+    "Ready"
+   ]
+  },
+  {
+   "id": "2026-12-07-0930",
+   "at": "2026-12-07T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-07-0930.mp4",
+   "caption": "POV: 12-hour night shift.\n\n3 a.m. Your phone is in the locker. The market moves and you never see it. FTM MACHINE does, by fixed rules, in your own account. You finish your shift: every trade is on our website.\n\nTag someone on nights this week.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You work…",
+   "poll_options": [
+    "Days",
+    "Nights"
+   ]
+  },
+  {
+   "id": "2026-12-07-1800",
+   "at": "2026-12-07T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-07-1800.mp4",
+   "caption": "FTM MACHINE's secret is not luck. It is discipline.\n\nAverage winning trade +0.78%, average losing trade −0.54%, over 8,572 trades in the All in one Growth backtest (2020 to 2026). Small losses, bigger wins, every time.\n\nSend this to the friend who never cuts a loss.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You cut losses…",
+   "poll_options": [
+    "Fast",
+    "Too late"
+   ]
+  },
+  {
+   "id": "2026-12-08-0930",
+   "at": "2026-12-08T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-08-0930.mp4",
+   "caption": "Recession: the word everyone is searching.\n\nThe IMF warned the world could slip to the edge of one. In a storm, most people panic. In 2022 the S&P 500 fell 19.4%; FTM MACHINE's fixed rules, tested on real market ticks, made +95.97% that year. Rules don't panic. Be the lighthouse.\n\nSend this to the friend who panics at the news.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Recession news makes you…",
+   "poll_options": [
+    "Panic",
+    "Plan"
+   ]
+  },
+  {
+   "id": "2026-12-08-1800",
+   "at": "2026-12-08T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-08-1800.mp4",
+   "caption": "2022: stocks had their worst year since 2008. FTM MACHINE: +95.97%.\n\nAnd that was its weakest full year. All in one Growth backtest, real market ticks, 2020 to 2026.\n\nSend this to the friend who sold everything in 2022.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "In a bad year you…",
+   "poll_options": [
+    "Sell everything",
+    "Follow a plan"
+   ]
+  },
+  {
+   "id": "2026-12-09-0930",
+   "at": "2026-12-09T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-09-0930.mp4",
+   "caption": "Scam alert: 4 signs your trading \"account manager\" is a scam.\n\n1. They message you first. 2. They promise a fixed profit every day. 3. They want your money sent to their account. 4. They ask for your password or a code. With FTM MACHINE, the money stays in your own broker account and every trade is on our website.\n\nSend this to your family group. It could save someone.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Has a \"manager\" messaged you?",
+   "poll_options": [
+    "Yes",
+    "Not yet"
+   ]
+  },
+  {
+   "id": "2026-12-09-1800",
+   "at": "2026-12-09T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-09-1800.mp4",
+   "caption": "Prices falling? FTM MACHINE can sell too.\n\n5,003 buy trades and 3,569 sell trades in the All in one Growth backtest: it can earn when prices rise and when they fall.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "When prices fall you…",
+   "poll_options": [
+    "Panic",
+    "See a chance"
+   ]
+  },
+  {
+   "id": "2026-12-10-0930",
+   "at": "2026-12-10T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-10-0930.mp4",
+   "caption": "January: gold hits a record and everyone buys. December: about a third lower.\n\nThe people who bought because everyone was talking bought the top. FTM MACHINE does not follow the crowd: it can buy and it can sell, 3,569 sell trades in its 7-year backtest.\n\nSend this to the friend who bought gold in January.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You buy when…",
+   "poll_options": [
+    "Everyone talks",
+    "Rules say so"
+   ]
+  },
+  {
+   "id": "2026-12-10-1800",
+   "at": "2026-12-10T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-10-1800.mp4",
+   "caption": "The deepest drop in 7 years: back at a new high in 55 days.\n\nThe rules did not change. They never do. Every drop of FTM MACHINE's All in one Growth backtest recovered to a new high.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "After a drop you…",
+   "poll_options": [
+    "Give up",
+    "Stay the course"
+   ]
+  },
+  {
+   "id": "2026-12-11-0930",
+   "at": "2026-12-11T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-11-0930.mp4",
+   "caption": "Your money is melting, and you cannot see it.\n\nPrices in Nigeria rose 14.06% in a year (NBS, October 2026); food 19.13%. Money that sits still buys less every year. FTM MACHINE trades five markets by fixed rules, in your own account.\n\nSend this to the friend keeping cash under the mattress.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your money is…",
+   "poll_options": [
+    "Sitting still",
+    "Working"
+   ]
+  },
+  {
+   "id": "2026-12-11-1800",
+   "at": "2026-12-11T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-11-1800.mp4",
+   "caption": "A typical 12 months of FTM MACHINE: +171.9%.\n\nNot the best year, not the worst: the median of all 72 twelve-month stretches of the All in one Growth backtest, 2020 to 2026.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "A good year for you is…",
+   "poll_options": [
+    "+10%",
+    "More than that"
+   ]
+  },
+  {
+   "id": "2026-12-12-0930",
+   "at": "2026-12-12T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-12-0930.mp4",
+   "caption": "Me in December vs me in January.\n\nDecember: owambe, shopping, \"enjoy, it's Christmas\". January: rent, school fees, empty account. FTM MACHINE has no December mood: the same fixed rules every month, and every month of 2026 ended in profit in its backtest.\n\nTag the friend who needs this.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "January hits you with…",
+   "poll_options": [
+    "Rent",
+    "School fees",
+    "Both"
+   ]
+  },
+  {
+   "id": "2026-12-12-1800",
+   "at": "2026-12-12T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-12-1800.mp4",
+   "caption": "It's Saturday. FTM MACHINE's best single week: +35.59%.\n\nThe week of 4 December 2023. Every trade automatic, the same rules as every other week. All in one Growth backtest.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "This week you…",
+   "poll_options": [
+    "Watched charts",
+    "Lived your life"
+   ]
+  },
+  {
+   "id": "2026-12-13-0930",
+   "at": "2026-12-13T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-13-0930.mp4",
+   "caption": "There are 168 hours in a week. You sleep 56 of them.\n\nYou work 40 or more. The markets are open 24 hours, 5 days a week, and Bitcoin never closes. You can't watch it all. FTM MACHINE does, every hour, by fixed rules.\n\nSend this to the friend who checks charts at 2 a.m.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Hours you watch markets?",
+   "poll_options": [
+    "Under 5",
+    "Over 20"
+   ]
+  },
+  {
+   "id": "2026-12-13-1800",
+   "at": "2026-12-13T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-13-1800.mp4",
+   "caption": "75.8% of FTM MACHINE's trades closed within a day.\n\nNo hoping, no holding on for weeks. In, out, by fixed rules. All in one Growth backtest, 2020 to 2026.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You hold a losing trade…",
+   "poll_options": [
+    "Hours",
+    "Weeks"
+   ]
+  },
+  {
+   "id": "2026-12-14-0930",
+   "at": "2026-12-14T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-14-0930.mp4",
+   "caption": "Myth: to make money in the markets, you must watch charts all day.\n\nFact: FTM MACHINE took 8,572 trades in its 7-year test, and not one needed a person at the screen. Go to class, go to work, the rules keep working.\n\nSend this to the friend who stares at charts.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You thought trading meant…",
+   "poll_options": [
+    "Charts all day",
+    "Fixed rules"
+   ]
+  },
+  {
+   "id": "2026-12-14-1800",
+   "at": "2026-12-14T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-14-1800.mp4",
+   "caption": "5 account sizes, 3 risk profiles: 15 setups. All 15 in profit every year.\n\nEvery year and every 12-month stretch, from 2020 to 2026, in FTM MACHINE's All in one backtest.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your style is…",
+   "poll_options": [
+    "Calm",
+    "Bold"
+   ]
+  },
+  {
+   "id": "2026-12-15-0930",
+   "at": "2026-12-15T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-15-0930.mp4",
+   "caption": "One money rule that changes everything: pay yourself first.\n\nThe day your salary lands, not what's left at the end of the month. Willpower runs out; automatic doesn't. That is the idea behind FTM MACHINE: automatic trades, fixed rules, in your own account.\n\nSave this for your next payday.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Payday, you first pay…",
+   "poll_options": [
+    "Everyone else",
+    "Yourself"
+   ]
+  },
+  {
+   "id": "2026-12-15-1800",
+   "at": "2026-12-15T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-15-1800.mp4",
+   "caption": "FTM MACHINE traded on 1,654 days since 2020. All automatic.\n\nAbout 103 trades a month, and not one needed a person at the screen. All in one Growth backtest.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Screen time a day?",
+   "poll_options": [
+    "Under an hour",
+    "Way too much"
+   ]
+  },
+  {
+   "id": "2026-12-16-0930",
+   "at": "2026-12-16T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-16-0930.mp4",
+   "caption": "Quick quiz: which market made FTM MACHINE the most profit in 7 years?\n\nUS Tech 100, Gold or Bitcoin? The answer: Gold, 51% of all the profit in the All in one Growth backtest. US Tech 100 came second with 33.1%.\n\nSend this to a friend and see if they guess right.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your guess was…",
+   "poll_options": [
+    "Right",
+    "Wrong"
+   ]
+  },
+  {
+   "id": "2026-12-16-1800",
+   "at": "2026-12-16T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-16-1800.mp4",
+   "caption": "12 profit months in a row: FTM MACHINE's longest run.\n\nDecember 2025 to November 2026, every single month in profit in the All in one Growth backtest.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your savings this year…",
+   "poll_options": [
+    "Grew",
+    "Shrank"
+   ]
+  },
+  {
+   "id": "2026-12-17-0930",
+   "at": "2026-12-17T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-17-0930.mp4",
+   "caption": "06:00 school run. Then work, shopping, cooking, homework, bedtime stories.\n\nSo when would she watch a chart? She doesn't have to. FTM MACHINE trades for her, by fixed rules, in her own account.\n\nSend this to the busiest mum you know.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your day is…",
+   "poll_options": [
+    "Busy",
+    "Very busy"
+   ]
+  },
+  {
+   "id": "2026-12-17-1800",
+   "at": "2026-12-17T18:00:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-17-1800.mp4",
+   "caption": "Pick any three years since 2020: all 48 ended in profit.\n\nThe weakest three-year stretch still made +1,525.2%. FTM MACHINE All in one Growth backtest, real market ticks.\n\nSend this to the friend who thinks in years.\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "You think in…",
+   "poll_options": [
+    "Days",
+    "Years"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-05-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "Profit weeks since 2020",
+ "vote": {
+  "q": "Your best week was…",
+  "a": "This year",
+  "b": "Still coming"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "226",
+  "title": "profit weeks<br><b>since 2020</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:1.4",
+ "fact": "f28",
+ "source": "social/plan/trust-facts.json f28",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: It's Saturday. So how many weeks did FTM Machine end in profit since twenty twenty?",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SATURDAY · THE WEEKS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Weeks in profit since 2020",
+     "size": 84,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 1.2,
+     "count": 226,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 360",
+     "dur": 1.2,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Backtest, Growth profile",
+     "size": 52,
+     "color": "soft",
+     "d": 2.2
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Not every week wins. But the profit weeks add up, year after year!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Not every week wins.",
+     "size": 92,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "The profit weeks add up.",
+     "size": 92,
+     "color": "gold",
+     "d": 1.4
+    },
+    {
+     "t": "big",
+     "size": 200,
+     "color": "green",
+     "d": 2.4,
+     "count": 7,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 7",
+     "dur": 0.8,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "years in profit.",
+     "size": 84,
+     "color": "white",
+     "d": 3.0
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

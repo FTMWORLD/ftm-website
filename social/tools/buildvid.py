@@ -93,6 +93,9 @@ def words2num(toks):
             if t in _NUM:
                 v = _NUM[t]
                 # 3 Dec 2026: "three four" is two digits, not 3 + 4 = 7; only "thirty two" or "hundred (and) five" add up
+                # 3 Dec 2026: a spoken year ("twenty twenty", "twenty twenty-two") is how the recogniser writes 2020 / 2022
+                if j > i and total == 0 and not seen_mul and 10 <= cur <= 99 and (10 <= v <= 19 or (v % 10 == 0 and 20 <= v <= 90)):
+                    cur = cur * 100 + v; j += 1; continue
                 if j > i and not (cur == 0 or (cur % 100 == 0 and v < 100) or (cur % 100 >= 20 and cur % 10 == 0 and v < 10)): break
                 cur += v
             elif t == 'hundred' and cur: cur *= 100; seen_mul = True
@@ -127,6 +130,8 @@ def heard(wav, said):
     norm = lambda t: re.sub(r'[^a-z0-9 ]', '', t.lower().replace('-', ' ').replace('%', ' percent ')).split()
     want = words2num(norm(re.sub(r'\[[a-z ]+\]', '', said).replace('FTM', 'F T M'))); got = norm(re.sub(r'(\d)\s*\.\s*(\d)', r'\1\2', ' '.join(w.word for w in W)))  # whisper splits 2.34 into '2' '.34'
     num = {'five': '5', 'ten': '10', 'two': '2', 'one': '1', 'three': '3', 'four': '4', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9', 'eleven': '11', 'twelve': '12'}
+    num.update({w: str(v) for w, v in _NUM.items() if v >= 10})  # 3 Dec 2026: a lone "sixty" is written "60" by the recogniser
+    num.update({'by': 'buy', 'bye': 'buy'})  # same sound
     cmp = lambda a: [num.get(t, t) for t in ' '.join(a).replace('f t m', 'ftm').split()]
     import difflib
     G = cmp(got)

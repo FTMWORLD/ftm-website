@@ -1,0 +1,147 @@
+{
+ "id": "2026-12-11-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "A typical year: +171.9%",
+ "vote": {
+  "q": "A good year for you is…",
+  "a": "+10%",
+  "b": "More than that"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "+171.9%",
+  "title": "A <b>typical</b> year",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:3.0",
+ "fact": "f13",
+ "source": "social/plan/trust-facts.json f13",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: What does a typical year of FTM Machine look like? Plus one hundred seventy-one percent!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "A TYPICAL 12 MONTHS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "The middle of all 72",
+     "size": 88,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 1.6,
+     "count": 171.9,
+     "dp": 1,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.2,
+     "sep": false
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Not the best year. Not the worst. The typical one!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Not the best year.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Not the worst.",
+     "size": 96,
+     "color": "white",
+     "d": 0.8
+    },
+    {
+     "t": "line",
+     "text": "The typical one.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.5
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.2
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

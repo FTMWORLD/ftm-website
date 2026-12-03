@@ -1,0 +1,168 @@
+{
+ "id": "2026-12-07-0930",
+ "format": "POV",
+ "audience": "night-shift workers",
+ "pillar": "time",
+ "sound": "cinema",
+ "bpm": 96,
+ "chord": 1,
+ "title": "POV: 12-hour night shift",
+ "vote": {
+  "q": "You work…",
+  "a": "Days",
+  "b": "Nights"
+ },
+ "cover": {
+  "top": "POV",
+  "title": "12-hour<br><b>night shift</b>",
+  "sub": "Watch what you miss",
+  "tone": "gold",
+  "bg": "2026-11-27-1300/2026-11-27-1300-05.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: P O V. Twelve-hour night shift!",
+   "type": "photo",
+   "img": "2026-11-27-1300/2026-11-27-1300-05.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "POV",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "12-hour",
+     "size": 150,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "night shift.",
+     "size": 130,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "locker",
+   "vo": "Jon: Three in the morning. Your phone is in the locker!",
+   "type": "text",
+   "hue": "#0e1a4a",
+   "items": [
+    {
+     "t": "big",
+     "size": 260,
+     "color": "gold",
+     "d": 0,
+     "text": "03:00"
+    },
+    {
+     "t": "line",
+     "text": "Your phone is in the locker.",
+     "size": 80,
+     "color": "white",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "vo": "Jon: The market moves. You never see it!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "The market moves.",
+     "size": 104,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "You never see it.",
+     "size": 104,
+     "color": "red",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: FTM Machine does. By fixed rules, in your own account!",
+   "type": "text",
+   "conf": 0.9,
+   "items": [
+    {
+     "t": "kick",
+     "text": "MEANWHILE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "FTM MACHINE does.",
+     "size": 110,
+     "color": "gold",
+     "d": 0.3
+    },
+    {
+     "t": "line",
+     "text": "By fixed rules.",
+     "size": 96,
+     "color": "white",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "morning",
+   "vo": "Jon: You finish your shift. Every trade is on our website!",
+   "type": "photo",
+   "img": "2026-11-27-1300/2026-11-27-1300-06.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Shift over.",
+     "size": 120,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Every trade is on our website.",
+     "size": 70,
+     "color": "gold",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Do you work days or nights? Vote below, and tag someone on nights this week!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Tag someone",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on nights this week.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

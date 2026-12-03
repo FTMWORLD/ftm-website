@@ -1,0 +1,225 @@
+{
+ "id": "2026-12-09-0930",
+ "format": "Scam alert (share-first)",
+ "audience": "families on WhatsApp",
+ "pillar": "system",
+ "sound": "news",
+ "bpm": 126,
+ "chord": 3,
+ "title": "4 signs of a trading scam",
+ "vote": {
+  "q": "Has a \"manager\" messaged you?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
+ "cover": {
+  "top": "Scam alert",
+  "big": "4 signs",
+  "title": "your \"account manager\"<br><b>is a scam</b>",
+  "sub": "Protect your family",
+  "tone": "down",
+  "bg": "ad-ng-1/02.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Scam alert! Four signs your trading account manager on WhatsApp is a scam!",
+   "type": "photo",
+   "img": "ad-ng-1/02.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "⚠ SCAM ALERT",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 210,
+     "color": "red",
+     "d": 0.3,
+     "text": "4 signs"
+    },
+    {
+     "t": "line",
+     "text": "your “account manager”",
+     "size": 80,
+     "color": "white",
+     "d": 1.0
+    },
+    {
+     "t": "line",
+     "text": "is a scam.",
+     "size": 100,
+     "color": "gold",
+     "d": 1.5
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "vo": "Jon: One. They message you first!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "big",
+     "size": 220,
+     "color": "red",
+     "d": 0,
+     "text": "1"
+    },
+    {
+     "t": "line",
+     "text": "They message you first.",
+     "size": 96,
+     "color": "white",
+     "d": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "vo": "Jon: Two. They promise a fixed profit every day!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "big",
+     "size": 220,
+     "color": "red",
+     "d": 0,
+     "text": "2"
+    },
+    {
+     "t": "line",
+     "text": "They promise a fixed",
+     "size": 96,
+     "color": "white",
+     "d": 0.4
+    },
+    {
+     "t": "line",
+     "text": "profit every day.",
+     "size": 96,
+     "color": "white",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "vo": "Jon: Three. They want your money sent to them!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "big",
+     "size": 220,
+     "color": "red",
+     "d": 0,
+     "text": "3"
+    },
+    {
+     "t": "line",
+     "text": "Your money goes",
+     "size": 96,
+     "color": "white",
+     "d": 0.4
+    },
+    {
+     "t": "line",
+     "text": "to THEIR account.",
+     "size": 96,
+     "color": "white",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "vo": "Jon: Four. They ask for your password or a code!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "big",
+     "size": 220,
+     "color": "red",
+     "d": 0,
+     "text": "4"
+    },
+    {
+     "t": "line",
+     "text": "They ask for your",
+     "size": 96,
+     "color": "white",
+     "d": 0.4
+    },
+    {
+     "t": "line",
+     "text": "password or a code.",
+     "size": 96,
+     "color": "white",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "vo": "Jon: With FTM Machine, the money stays in your own broker account, and every trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "kick",
+     "text": "THE SAFE WAY",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Your money stays in",
+     "size": 92,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "YOUR own account.",
+     "size": 100,
+     "color": "gold",
+     "d": 1.2
+    },
+    {
+     "t": "line",
+     "text": "Every trade is on our website.",
+     "size": 66,
+     "color": "green",
+     "d": 3.0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Send this to your family group. It could save someone! Tap the link in our bio.",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Send this to your",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "family group.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

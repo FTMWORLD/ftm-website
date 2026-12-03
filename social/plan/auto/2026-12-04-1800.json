@@ -1,0 +1,157 @@
+{
+ "id": "2026-12-04-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "Any 2 years since 2020: profit",
+ "vote": {
+  "q": "You invest for…",
+  "a": "A few months",
+  "b": "Years"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "60 of 60",
+  "title": "Every 2 years<br><b>in profit</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:1.0",
+ "fact": "f19",
+ "source": "social/plan/trust-facts.json f19",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Pick any two years since twenty twenty. All sixty of them? Profit!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "FTM MACHINE · 7 YEARS TESTED",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Any 2 years in a row",
+     "size": 92,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 0.9,
+     "count": 60,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 60",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "ended in profit.",
+     "size": 96,
+     "color": "gold",
+     "d": 1.9
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Even the weakest two-year stretch still made plus three hundred twenty-two percent!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "THE WEAKEST 2 YEARS",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 230,
+     "color": "green",
+     "d": 0.5,
+     "count": 322.6,
+     "dp": 1,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.4,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "still in profit.",
+     "size": 96,
+     "color": "gold",
+     "d": 2.0
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

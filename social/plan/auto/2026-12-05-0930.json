@@ -1,0 +1,169 @@
+{
+ "id": "2026-12-05-0930",
+ "format": "Unpopular opinion",
+ "audience": "people who trade on emotion",
+ "pillar": "emotion",
+ "sound": "news",
+ "bpm": 124,
+ "chord": 3,
+ "title": "Your feelings are a bad broker",
+ "vote": {
+  "q": "Your weak spot?",
+  "a": "Fear",
+  "b": "Greed",
+  "c": "Revenge"
+ },
+ "cover": {
+  "top": "Unpopular opinion",
+  "title": "Your feelings are<br><b>a bad broker</b>",
+  "sub": "Watch why",
+  "tone": "gold",
+  "bg": "2026-11-24-1300/2026-11-24-1300-01.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Unpopular opinion. Your feelings are a bad broker!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-01.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "UNPOPULAR OPINION",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Your feelings are",
+     "size": 100,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "a bad broker.",
+     "size": 120,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "fear",
+   "vo": "Jon: Fear sells too early!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-02.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Fear",
+     "size": 200,
+     "color": "red",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "sells too early.",
+     "size": 100,
+     "color": "white",
+     "d": 0.5
+    }
+   ]
+  },
+  {
+   "id": "greed",
+   "vo": "Jon: Greed holds too long!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-05.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Greed",
+     "size": 200,
+     "color": "gold",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "holds too long.",
+     "size": 100,
+     "color": "white",
+     "d": 0.5
+    }
+   ]
+  },
+  {
+   "id": "revenge",
+   "vo": "Jon: And revenge trades at two in the morning!",
+   "type": "text",
+   "hue": "#3a1530",
+   "items": [
+    {
+     "t": "line",
+     "text": "Revenge",
+     "size": 190,
+     "color": "red",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "trades at 2 a.m.",
+     "size": 100,
+     "color": "white",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "vo": "Jon: FTM Machine has no feelings. Just fixed rules, in your own account!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-06.jpg",
+   "items": [
+    {
+     "t": "kick",
+     "text": "FTM MACHINE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No feelings.",
+     "size": 120,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "Just fixed rules.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: What is your weak spot? Fear, greed, or revenge? Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "No emotions.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

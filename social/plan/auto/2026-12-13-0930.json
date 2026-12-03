@@ -1,0 +1,195 @@
+{
+ "id": "2026-12-13-0930",
+ "format": "Count the hours",
+ "audience": "busy people",
+ "pillar": "time",
+ "sound": "lofi",
+ "bpm": 96,
+ "chord": 1,
+ "title": "168 hours a week",
+ "vote": {
+  "q": "Hours you watch markets?",
+  "a": "Under 5",
+  "b": "Over 20"
+ },
+ "cover": {
+  "top": "Do the maths",
+  "big": "168",
+  "title": "hours in a week.<br><b>You sleep 56.</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-24-0930/2026-11-24-0930-01.jpg"
+ },
+ "source": "168 hours a week; 8 h sleep a night = 56 h; forex trades 24 hours, 5 days (120 h); Bitcoin trades 24/7.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: There are one hundred sixty-eight hours in a week!",
+   "type": "text",
+   "items": [
+    {
+     "t": "kick",
+     "text": "DO THE MATHS",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 300,
+     "color": "gold",
+     "d": 0.2,
+     "count": 168,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 1.2,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "hours in a week.",
+     "size": 96,
+     "color": "white",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "sleep",
+   "vo": "Jon: You sleep fifty-six of them!",
+   "type": "photo",
+   "img": "2026-11-24-0930/2026-11-24-0930-01.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "You sleep",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 260,
+     "color": "soft",
+     "d": 0.4,
+     "count": 56,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 0.8,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "of them.",
+     "size": 100,
+     "color": "white",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "vo": "Jon: You work forty or more!",
+   "type": "photo",
+   "img": "2026-11-24-0930/2026-11-24-0930-02.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "You work",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 260,
+     "color": "soft",
+     "d": 0.4,
+     "text": "40+"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "vo": "Jon: But the markets? Open twenty-four hours, five days a week. Bitcoin never closes!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Markets: 24 hours,",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "5 days a week.",
+     "size": 96,
+     "color": "white",
+     "d": 0.6
+    },
+    {
+     "t": "line",
+     "text": "Bitcoin never closes.",
+     "size": 96,
+     "color": "gold",
+     "d": 2.0
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: You cannot watch all of it. FTM Machine does. Every hour, by fixed rules!",
+   "type": "text",
+   "conf": 1.4,
+   "items": [
+    {
+     "t": "line",
+     "text": "You can’t watch it all.",
+     "size": 92,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "FTM MACHINE does.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.0
+    },
+    {
+     "t": "line",
+     "text": "Every hour. Fixed rules.",
+     "size": 80,
+     "color": "green",
+     "d": 2.0
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: How many hours do you watch the markets? Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

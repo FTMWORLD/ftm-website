@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-07-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "Not luck: discipline",
+ "vote": {
+  "q": "You cut losses…",
+  "a": "Fast",
+  "b": "Too late"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "+0.78%",
+  "title": "Not luck.<br><b>Discipline.</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:1.6",
+ "fact": "f21",
+ "source": "social/plan/trust-facts.json f21",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: The secret of FTM Machine is not luck. It is this!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "NOT LUCK",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Average winning trade",
+     "size": 84,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 0.9,
+     "count": 0.78,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Average losing trade: −0.54%",
+     "size": 70,
+     "color": "soft",
+     "d": 1.8
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Small losses, bigger wins, eight thousand five hundred times. That is discipline!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Small losses.",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Bigger wins.",
+     "size": 110,
+     "color": "gold",
+     "d": 0.8
+    },
+    {
+     "t": "big",
+     "size": 200,
+     "color": "green",
+     "d": 1.6,
+     "count": 8572,
+     "dp": 0,
+     "pre": "",
+     "suf": "",
+     "dur": 1.2,
+     "sep": true
+    },
+    {
+     "t": "line",
+     "text": "trades. That is discipline.",
+     "size": 80,
+     "color": "white",
+     "d": 2.6
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

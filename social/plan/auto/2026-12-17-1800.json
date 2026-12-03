@@ -1,0 +1,150 @@
+{
+ "id": "2026-12-17-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "Any 3 years: profit",
+ "vote": {
+  "q": "You think in…",
+  "a": "Days",
+  "b": "Years"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "48 of 48",
+  "title": "Every 3 years<br><b>in profit</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:2.4",
+ "fact": "f27",
+ "source": "social/plan/trust-facts.json f27",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "ANY 3 YEARS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "3-year stretches in profit",
+     "size": 84,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 1.2,
+     "count": 48,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 48",
+     "dur": 1.0,
+     "sep": false
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: The weakest three years still made plus one thousand five hundred twenty-five percent!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "THE WEAKEST 3 YEARS",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 210,
+     "color": "green",
+     "d": 0.5,
+     "count": 1525.2,
+     "dp": 1,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.4,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "still in profit.",
+     "size": 96,
+     "color": "gold",
+     "d": 2.1
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.5
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "id": "2026-12-17-0930",
+ "format": "Day in the life",
+ "audience": "busy mothers",
+ "pillar": "time",
+ "sound": "lofi",
+ "bpm": 96,
+ "chord": 2,
+ "title": "When would she watch a chart?",
+ "vote": {
+  "q": "Your day is…",
+  "a": "Busy",
+  "b": "Very busy"
+ },
+ "cover": {
+  "top": "A day in her life",
+  "title": "When would she<br><b>watch a chart?</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-25-0930/2026-11-25-0930-01.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Six in the morning. School run!",
+   "type": "photo",
+   "img": "2026-11-25-0930/2026-11-25-0930-01.jpg",
+   "items": [
+    {
+     "t": "big",
+     "size": 220,
+     "color": "gold",
+     "d": 0,
+     "text": "06:00"
+    },
+    {
+     "t": "line",
+     "text": "School run.",
+     "size": 110,
+     "color": "white",
+     "d": 0.5
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "vo": "Jon: Then work. Then the market. Then cooking!",
+   "type": "photo",
+   "img": "2026-11-25-0930/2026-11-25-0930-03.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Work.",
+     "size": 120,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Shopping.",
+     "size": 120,
+     "color": "white",
+     "d": 0.6
+    },
+    {
+     "t": "line",
+     "text": "Cooking.",
+     "size": 120,
+     "color": "white",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "vo": "Jon: Homework, bath time, bedtime stories!",
+   "type": "photo",
+   "img": "2026-11-25-0930/2026-11-25-0930-05.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Homework.",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Bedtime stories.",
+     "size": 110,
+     "color": "white",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "vo": "Jon: So when would she watch a chart?",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "So when would she",
+     "size": 104,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "watch a chart?",
+     "size": 120,
+     "color": "gold",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: She does not have to. FTM Machine trades for her, by fixed rules, in her own account!",
+   "type": "photo",
+   "img": "2026-11-25-0930/2026-11-25-0930-06.jpg",
+   "conf": 1.0,
+   "items": [
+    {
+     "t": "line",
+     "text": "She doesn’t have to.",
+     "size": 100,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "FTM MACHINE does.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.0
+    },
+    {
+     "t": "line",
+     "text": "In her own account.",
+     "size": 84,
+     "color": "green",
+     "d": 2.2
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Send this to the busiest mum you know. Tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Send this to the",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "busiest mum you know.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-06-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "2020: +218.05%",
+ "vote": {
+  "q": "In 2020 you were…",
+  "a": "Scared",
+  "b": "Ready"
+ },
+ "cover": {
+  "top": "Trust engine · 2020",
+  "big": "+218.05%",
+  "title": "The year<br><b>the world stopped</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "hook:3.2",
+ "fact": "f12",
+ "source": "social/plan/trust-facts.json f12",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Twenty twenty. The world stopped. FTM Machine kept going. Plus two hundred eighteen percent!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "2020 · THE YEAR THE WORLD STOPPED",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "The world stopped.",
+     "size": 96,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "The rules kept going.",
+     "size": 96,
+     "color": "gold",
+     "d": 1.2
+    },
+    {
+     "t": "big",
+     "size": 240,
+     "color": "green",
+     "d": 2.2,
+     "count": 218.05,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.2,
+     "sep": false
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Its first tested year. Every trade by fixed rules, while people stayed at home!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "FIRST TESTED YEAR",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Every trade by fixed rules,",
+     "size": 84,
+     "color": "white",
+     "d": 0.2
+    },
+    {
+     "t": "line",
+     "text": "while people stayed home.",
+     "size": 84,
+     "color": "gold",
+     "d": 1.4
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.2
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

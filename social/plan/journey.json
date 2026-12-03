@@ -1404,6 +1404,303 @@
     ]
    ],
    "source": "Live 3 Dec 18:20 Berlin: /api/v1/community?dayresult=2026-12-03&preview=1&last24=1 -> last24 pct +2.34 (Wed 2 Dec 18:00 to Thu 3 Dec 18:00, shared seg); floating +3.92% of balance, 11 open trades (engine)."
+  },
+  {
+   "date": "2026-12-04-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Two identical people, one difference (share-first)",
+   "audience": "Nigerians saving in naira",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Two friends. Same salary.",
+   "vote": {
+    "q": "Your savings are in…",
+    "a": "Naira",
+    "b": "Dollars"
+   },
+   "open": "Jon: Two friends. Same job. Same salary. January twenty twenty!",
+   "scenes": [
+    [
+     "split",
+     "Jon: One saved in naira. One saved in dollars. Today?"
+    ],
+    [
+     "naira",
+     "Jon: The naira savings buy seventy-seven percent fewer dollars!"
+    ],
+    [
+     "reveal",
+     "Jon: And the same fixed rules, tested on real market ticks since twenty twenty? Plus one hundred thirty-two thousand percent!"
+    ],
+    [
+     "turn",
+     "Jon: Same job. Same salary. Different decision!"
+    ],
+    [
+     "cta",
+     "Jon: Where are your savings? Vote below, and send this to the friend still saving in naira!"
+    ]
+   ],
+   "source": "₦307/$ CBN official Jan 2020 (FMDQ, CBN monthly table 306.96) vs about ₦1,350/$ Nov 2026 (abokiforex 10 Nov, techeconomy.ng): 307/1350 = 0.227 -> 77% fewer dollars. +132,410% trust-facts f01.",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-05-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Unpopular opinion",
+   "audience": "people who trade on emotion",
+   "pillar": "emotion",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Your feelings are a bad broker",
+   "vote": {
+    "q": "Your weak spot?",
+    "a": "Fear",
+    "b": "Greed",
+    "c": "Revenge"
+   },
+   "open": "Jon: Unpopular opinion. Your feelings are a bad broker!",
+   "scenes": [
+    [
+     "fear",
+     "Jon: Fear sells too early!"
+    ],
+    [
+     "greed",
+     "Jon: Greed holds too long!"
+    ],
+    [
+     "revenge",
+     "Jon: And revenge trades at two in the morning!"
+    ],
+    [
+     "turn",
+     "Jon: FTM Machine has no feelings. Just fixed rules, in your own account!"
+    ],
+    [
+     "cta",
+     "Jon: What is your weak spot? Fear, greed, or revenge? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-05-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Profit weeks since 2020",
+   "vote": {
+    "q": "Your best week was…",
+    "a": "This year",
+    "b": "Still coming"
+   },
+   "open": "Jon: It's Saturday. So how many weeks did FTM Machine end in profit since twenty twenty?",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Not every week wins. But the profit weeks add up, year after year!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f28",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-06-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Explain like I am 12 (dialogue)",
+   "audience": "older people and their families",
+   "pillar": "system",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Grandpa asks",
+   "vote": {
+    "q": "Who asks you about money?",
+    "a": "Parents",
+    "b": "Friends"
+   },
+   "open": "Jon: Grandpa asked me. So what is this robot trader of yours?",
+   "scenes": [
+    [
+     "rules",
+     "Jon: It follows fixed rules, Grandpa. Like your recipes!"
+    ],
+    [
+     "money",
+     "Jon: And who holds the money? You do. It is your own broker account!"
+    ],
+    [
+     "stop",
+     "Jon: And if I want to stop? One tap!"
+    ],
+    [
+     "proof",
+     "Jon: And every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Send this to someone who asks you about money. Tap the link in our bio!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-06-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "2020: +218.05%",
+   "vote": {
+    "q": "In 2020 you were…",
+    "a": "Scared",
+    "b": "Ready"
+   },
+   "open": "Jon: Twenty twenty. The world stopped. FTM Machine kept going. Plus two hundred eighteen percent!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Its first tested year. Every trade by fixed rules, while people stayed at home!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f12",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-04-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Any 2 years since 2020: profit",
+   "vote": {
+    "q": "You invest for…",
+    "a": "A few months",
+    "b": "Years"
+   },
+   "open": "Jon: Pick any two years since twenty twenty. All sixty of them? Profit!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Even the weakest two-year stretch still made plus three hundred twenty-two percent!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f19",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-07-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "POV",
+   "audience": "night-shift workers",
+   "pillar": "time",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "POV: 12-hour night shift",
+   "vote": {
+    "q": "You work…",
+    "a": "Days",
+    "b": "Nights"
+   },
+   "open": "Jon: P O V. Twelve-hour night shift!",
+   "scenes": [
+    [
+     "locker",
+     "Jon: Three in the morning. Your phone is in the locker!"
+    ],
+    [
+     "market",
+     "Jon: The market moves. You never see it!"
+    ],
+    [
+     "machine",
+     "Jon: FTM Machine does. By fixed rules, in your own account!"
+    ],
+    [
+     "morning",
+     "Jon: You finish your shift. Every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Do you work days or nights? Vote below, and tag someone on nights this week!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-07-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Not luck: discipline",
+   "vote": {
+    "q": "You cut losses…",
+    "a": "Fast",
+    "b": "Too late"
+   },
+   "open": "Jon: The secret of FTM Machine is not luck. It is this!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Small losses, bigger wins, eight thousand five hundred times. That is discipline!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f21",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

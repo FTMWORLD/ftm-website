@@ -1,0 +1,140 @@
+{
+ "id": "2026-12-14-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "15 of 15 setups",
+ "vote": {
+  "q": "Your style is…",
+  "a": "Calm",
+  "b": "Bold"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "15 of 15",
+  "title": "setups in profit<br><b>every year</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "explain:1.0",
+ "fact": "f32",
+ "source": "social/plan/trust-facts.json f32",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Five account sizes. Three risk profiles. Fifteen setups. How many made profit every year?",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "15 SETUPS TESTED",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "5 account sizes × 3 profiles",
+     "size": 80,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "Profit every year?",
+     "size": 100,
+     "color": "gold",
+     "d": 1.6
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: All fifteen. Every year, and every twelve-month stretch!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "big",
+     "size": 280,
+     "color": "green",
+     "d": 0.1,
+     "count": 15,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 15",
+     "dur": 0.9,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Every year in profit.",
+     "size": 96,
+     "color": "white",
+     "d": 1.2
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.0
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

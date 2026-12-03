@@ -1,0 +1,147 @@
+{
+ "id": "2026-12-13-1800",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "In and out within a day",
+ "vote": {
+  "q": "You hold a losing trade…",
+  "a": "Hours",
+  "b": "Weeks"
+ },
+ "cover": {
+  "top": "Trust engine",
+  "big": "75.8%",
+  "title": "closed <b>within a day</b>",
+  "sub": "Watch the proof",
+  "tone": "gold"
+ },
+ "applause": "",
+ "fact": "f44",
+ "source": "social/plan/trust-facts.json f44",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: How long does FTM Machine hold a trade? Three out of four close within a day!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "IN AND OUT",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Trades closed within a day",
+     "size": 84,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 260,
+     "color": "green",
+     "d": 1.6,
+     "count": 75.8,
+     "dp": 1,
+     "pre": "",
+     "suf": "%",
+     "dur": 1.1,
+     "sep": false
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "No hoping.",
+     "size": 110,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No holding on for weeks.",
+     "size": 88,
+     "color": "white",
+     "d": 0.8
+    },
+    {
+     "t": "line",
+     "text": "In. Out. Fixed rules.",
+     "size": 100,
+     "color": "gold",
+     "d": 1.8
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 40,
+     "color": "soft",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}
