@@ -590,5 +590,9 @@
   {
     "date": "2026-12-03",
     "text": "Affiliate application: the country is now chosen from a list, and affiliates can no longer earn on their own payments, also not under another email."
+  },
+  {
+    "date": "2026-12-03",
+    "text": "The plan chooser now says how you can pay: by card, Apple Pay or Google Pay."
   }
 ]

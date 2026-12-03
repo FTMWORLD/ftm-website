@@ -2173,5 +2173,6 @@
 "No trades closed in this period.": "この期間に決済された取引はありません。",
 "Your figures": "あなたの数字",
 "No commissions in this period.": "この期間のコミッションはありません。",
-"Your best day, best month and best trade in the period you choose, each in % of the balance at that moment.": "選んだ期間の最高の日、最高の月、最高の取引。それぞれその時点の残高に対する%で表示します。"
+"Your best day, best month and best trade in the period you choose, each in % of the balance at that moment.": "選んだ期間の最高の日、最高の月、最高の取引。それぞれその時点の残高に対する%で表示します。",
+"Pay by card, Apple Pay or Google Pay": "カード、Apple Pay、Google Payでお支払いいただけます"
 }
