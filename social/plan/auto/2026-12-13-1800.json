@@ -27,7 +27,7 @@
  "scenes": [
   {
    "id": "hook",
-   "vo": "Jon: How long does FTM Machine hold a trade? Three out of four close within a day!",
+   "vo": "Jon: How long does FTM Machine hold a trade? Three out of four are finished within a day!",
    "type": "text",
    "hue": "#1d3590",
    "items": [

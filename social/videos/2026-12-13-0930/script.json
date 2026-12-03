@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: There are one hundred sixty-eight hours in a week!",
+  "see": ""
+ },
+ {
+  "id": "sleep",
+  "vo": "Jon: You sleep fifty-six of them!",
+  "see": ""
+ },
+ {
+  "id": "work",
+  "vo": "Jon: You work forty or more!",
+  "see": ""
+ },
+ {
+  "id": "market",
+  "vo": "Jon: But the markets? Open twenty-four hours, five days a week. Bitcoin never closes!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: You cannot watch all of it. FTM Machine does. Every hour, by fixed rules!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: How many hours do you watch the markets? Vote below, and tap the link in our bio!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

@@ -2064,6 +2064,150 @@
    ],
    "source": "social/plan/trust-facts.json f42",
    "auto": 1
+  },
+  {
+   "date": "2026-12-13-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Count the hours",
+   "audience": "busy people",
+   "pillar": "time",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "168 hours a week",
+   "vote": {
+    "q": "Hours you watch markets?",
+    "a": "Under 5",
+    "b": "Over 20"
+   },
+   "open": "Jon: There are one hundred sixty-eight hours in a week!",
+   "scenes": [
+    [
+     "sleep",
+     "Jon: You sleep fifty-six of them!"
+    ],
+    [
+     "work",
+     "Jon: You work forty or more!"
+    ],
+    [
+     "market",
+     "Jon: But the markets? Open twenty-four hours, five days a week. Bitcoin never closes!"
+    ],
+    [
+     "machine",
+     "Jon: You cannot watch all of it. FTM Machine does. Every hour, by fixed rules!"
+    ],
+    [
+     "cta",
+     "Jon: How many hours do you watch the markets? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "168 hours a week; 8 h sleep a night = 56 h; forex trades 24 hours, 5 days (120 h); Bitcoin trades 24/7.",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-13-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "In and out within a day",
+   "vote": {
+    "q": "You hold a losing trade…",
+    "a": "Hours",
+    "b": "Weeks"
+   },
+   "open": "Jon: How long does FTM Machine hold a trade? Three out of four close within a day!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f44",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-14-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Myth vs fact",
+   "audience": "students and beginners",
+   "pillar": "time",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Myth: you must watch charts all day",
+   "vote": {
+    "q": "You thought trading meant…",
+    "a": "Charts all day",
+    "b": "Fixed rules"
+   },
+   "open": "Jon: Myth! To make money in the markets, you must watch charts all day!",
+   "scenes": [
+    [
+     "fact",
+     "Jon: Fact! FTM Machine took eight thousand five hundred trades in its seven-year test!"
+    ],
+    [
+     "nobody",
+     "Jon: Not one of them needed a person at the screen!"
+    ],
+    [
+     "you",
+     "Jon: So go to class. Go to work. Live your day. The rules keep working!"
+    ],
+    [
+     "cta",
+     "Jon: What did you think trading meant? Vote below, and send this to a friend who stares at charts!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-14-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "15 of 15 setups",
+   "vote": {
+    "q": "Your style is…",
+    "a": "Calm",
+    "b": "Bold"
+   },
+   "open": "Jon: Five account sizes. Three risk profiles. Fifteen setups. How many made profit every year?",
+   "scenes": [
+    [
+     "explain",
+     "Jon: All fifteen. Every year, and every twelve-month stretch!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f32",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
