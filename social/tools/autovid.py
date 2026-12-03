@@ -126,13 +126,14 @@ scn = os.path.join(root, 'videos', 'assets', 'scn-auto-%s.js' % vid)
 open(scn, 'w').write(src)
 
 # journey entry (buildvid reads open + scenes from here)
-jp = os.path.join(root, 'plan', 'journey.json'); J = json.load(open(jp))
+import fcntl  # two builds run at once: lock the read-modify-write and replace the file atomically so neither reads half a file
+jp = os.path.join(root, 'plan', 'journey.json'); lk = open(jp + '.lock', 'w'); fcntl.flock(lk, fcntl.LOCK_EX); J = json.load(open(jp))
 J['days'] = [d for d in J['days'] if d.get('date') != vid]
 J['days'].append({'date': vid, 'slot': S.get('slot'), 'stage': S.get('stage', ''), 'format': S.get('format', ''), 'audience': S.get('audience', ''),
                   'pillar': S.get('pillar', ''), 'sound': S.get('sound', 'drive'), 'voice': 'Jon only (VO_TEMPO 1.12), music under the voice',
                   'title': S.get('title', ''), 'vote': S['vote'], 'open': S['scenes'][0]['vo'],
                   'scenes': [[sc['id'], sc['vo']] for sc in S['scenes'][1:]], 'source': S.get('source', ''), 'auto': 1})
-json.dump(J, open(jp, 'w'), indent=1, ensure_ascii=False)
+json.dump(J, open(jp + '.tmp', 'w'), indent=1, ensure_ascii=False); os.replace(jp + '.tmp', jp); fcntl.flock(lk, fcntl.LOCK_UN)
 
 out = os.path.join(root, 'posts', 'v2')
 if S.get('cover') and not os.environ.get('NOCOVER'):

@@ -1701,6 +1701,298 @@
    ],
    "source": "social/plan/trust-facts.json f21",
    "auto": 1
+  },
+  {
+   "date": "2026-12-09-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Scam alert (share-first)",
+   "audience": "families on WhatsApp",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "4 signs of a trading scam",
+   "vote": {
+    "q": "Has a \"manager\" messaged you?",
+    "a": "Yes",
+    "b": "Not yet"
+   },
+   "open": "Jon: Scam alert! Four signs your trading account manager on WhatsApp is a scam!",
+   "scenes": [
+    [
+     "s1",
+     "Jon: One. They message you first!"
+    ],
+    [
+     "s2",
+     "Jon: Two. They promise a fixed profit every day!"
+    ],
+    [
+     "s3",
+     "Jon: Three. They want your money sent to them!"
+    ],
+    [
+     "s4",
+     "Jon: Four. They ask for your password or a code!"
+    ],
+    [
+     "safe",
+     "Jon: With FTM Machine, the money stays in your own broker account, and every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Send this to your family group. It could save someone! Tap the link in our bio."
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-09-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "It can sell too",
+   "vote": {
+    "q": "When prices fall you…",
+    "a": "Panic",
+    "b": "See a chance"
+   },
+   "open": "Jon: Prices falling? FTM Machine can sell too!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Five thousand buy trades. Three thousand five hundred sell trades. It can earn when prices rise, and when they fall!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f38",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-08-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "2022: its weakest year",
+   "vote": {
+    "q": "In a bad year you…",
+    "a": "Sell everything",
+    "b": "Follow a plan"
+   },
+   "open": "Jon: Twenty twenty-two. Stocks had their worst year since two thousand eight. FTM Machine?",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Plus ninety-five point nine seven percent. Its weakest full year!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f22",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-10-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "News: gold fell from its record",
+   "audience": "people who buy on hype",
+   "pillar": "emotion",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Gold fell a third from its record",
+   "vote": {
+    "q": "You buy when…",
+    "a": "Everyone talks",
+    "b": "Rules say so"
+   },
+   "open": "Jon: January. Gold hits a record. Everyone is buying!",
+   "scenes": [
+    [
+     "fall",
+     "Jon: December? About a third lower!"
+    ],
+    [
+     "fomo",
+     "Jon: The people who bought because everyone was talking? They bought the top!"
+    ],
+    [
+     "sell",
+     "Jon: FTM Machine does not follow the crowd. It can buy, and it can sell. Three and a half thousand sell trades in its seven-year test!"
+    ],
+    [
+     "cta",
+     "Jon: Do you buy when everyone talks, or when the rules say so? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "Gold record high late January 2026 about $5,600/oz (Trading Economics 5,608; WiseVoter 5,595); 3 Dec 2026 spot about $3,740 (AOL, BigGo Finance) = about one third lower (WiseVoter: about 33% below). FTM sells: 3,569 sell trades (trust-facts f38).",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-08-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "News reaction: recession fears (FTM as the light)",
+   "audience": "working people worried about a recession",
+   "pillar": "emotion",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Recession fears? Be the lighthouse",
+   "vote": {
+    "q": "Recession news makes you…",
+    "a": "Panic",
+    "b": "Plan"
+   },
+   "open": "Jon: Recession. The word everyone is searching right now!",
+   "scenes": [
+    [
+     "imf",
+     "Jon: Even the International Monetary Fund warned the world could slip to the edge of one!"
+    ],
+    [
+     "panic",
+     "Jon: In a storm, most people panic. They sell at the bottom!"
+    ],
+    [
+     "year",
+     "Jon: Twenty twenty-two. Stocks fell almost twenty percent. FTM Machine, tested on real ticks?"
+    ],
+    [
+     "light",
+     "Jon: Rules do not panic. When the storm comes, be the lighthouse!"
+    ],
+    [
+     "cta",
+     "Jon: Does recession news make you panic, or plan? Vote below. Tap the link in our bio!"
+    ]
+   ],
+   "source": "IMF April 2026 outlook: warned the world could be pushed to the edge of recession if the oil shock lasts (CommBank newsroom, Gulf News). S&P 500 2022: -19.4% (price). FTM 2022 backtest +95.97% (trust-facts f22).",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-10-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "55 days to a new high",
+   "vote": {
+    "q": "After a drop you…",
+    "a": "Give up",
+    "b": "Stay the course"
+   },
+   "open": "Jon: The deepest drop in seven years. How long until a new high? Fifty-five days!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: The rules did not change. They never do. And every drop since then recovered too!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f33",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-11-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Money then vs now",
+   "audience": "Nigerian savers",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Your money is melting",
+   "vote": {
+    "q": "Your money is…",
+    "a": "Sitting still",
+    "b": "Working"
+   },
+   "open": "Jon: Your money is melting, and you cannot even see it!",
+   "scenes": [
+    [
+     "cpi",
+     "Jon: Prices in Nigeria rose fourteen percent in one year. Food, nineteen percent!"
+    ],
+    [
+     "still",
+     "Jon: Money that sits still buys less every single year!"
+    ],
+    [
+     "work",
+     "Jon: Put it to work. FTM Machine trades five markets by fixed rules, in your own account!"
+    ],
+    [
+     "cta",
+     "Jon: Is your money sitting still, or working? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "NBS: headline inflation 14.06% year on year in October 2026 (Ecofin Agency, P.M. News, Rio Times, 16 Nov 2026); food inflation 19.13%.",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-11-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "A typical year: +171.9%",
+   "vote": {
+    "q": "A good year for you is…",
+    "a": "+10%",
+    "b": "More than that"
+   },
+   "open": "Jon: What does a typical year of FTM Machine look like? Plus one hundred seventy-one percent!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Not the best year. Not the worst. The typical one!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f13",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
