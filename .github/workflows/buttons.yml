@@ -82,6 +82,7 @@ jobs:
           node .github/tests/welcome-emails.js
           node .github/tests/start-link.js http://localhost:8765
           node .github/tests/stripe-locale.js http://localhost:8765
+          node .github/tests/number-format.js http://localhost:8765
           node .github/tests/signup-nudge.js http://localhost:8765
           node .github/tests/service-status.js http://localhost:8765
           node .github/tests/official-channels.js http://localhost:8765

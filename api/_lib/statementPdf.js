@@ -27,11 +27,13 @@ function stack(lang) {
 }
 function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-/* The client area's money format (index.html F.moneyIn): de-DE digits and a trailing € for EUR, en-US digits and a leading symbol otherwise. */
-function moneyIn(n, dp, currency) {
+/* The client area's money format (index.html F.moneyIn): the member's language for the digits (Latin digits), a trailing € for EUR,
+   a leading symbol otherwise. */
+function numLoc(loc) { try { return Intl.NumberFormat.supportedLocalesOf([loc]).length ? loc + '-u-nu-latn' : 'en-GB'; } catch (e) { return 'en-GB'; } }
+function moneyIn(n, dp, currency, loc) {
   if (n == null || isNaN(n)) return '—';
   dp = dp || 0;
-  const v = Math.abs(n).toLocaleString(currency === 'EUR' ? 'de-DE' : 'en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }), sign = n < 0 ? '-' : '';
+  const v = Math.abs(n).toLocaleString(numLoc(loc || 'en-GB'), { minimumFractionDigits: dp, maximumFractionDigits: dp }), sign = n < 0 ? '-' : '';
   if (!currency) return sign + v;
   let sym; try { sym = new Intl.NumberFormat('de-DE', { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).formatToParts(0).filter(p => p.type === 'currency')[0].value; } catch (e) { return sign + v + ' ' + currency; }
   return sign + (currency === 'EUR' ? v + sym : (/^[A-Za-z]{2,}$/.test(sym) ? sym + ' ' + v : sym + v));
@@ -71,7 +73,7 @@ async function build(h, o) {
   let dep = 0, wd = 0, res = 0, adjT = 0, nT = 0, nW = 0; const pRes = {}, pKeys = [];
   rows.forEach((e, ix) => { if (e.k === 'in') dep += e.amt; else if (e.k === 'out') wd += -e.amt; else if (e.k === 'adj') adjT += e.amt; else { res += e.amt; const pk = e.pos || ('#' + ix); if (pRes[pk] === undefined) { pRes[pk] = { v: 0, c: false }; pKeys.push(pk); } pRes[pk].v += e.amt; if (e.k === 'trade') pRes[pk].c = true; } });
   pKeys.forEach(pk => { if (!pRes[pk].c) return; nT++; if (pRes[pk].v > 0.004) nW++; });
-  const M = n => moneyIn(n, 2, cur), S = n => (n > 0 ? '+' : (n < 0 ? '-' : '')) + moneyIn(Math.abs(n), 2, cur), N = x => '<bdi dir="ltr">' + esc(x) + '</bdi>';
+  const M = n => moneyIn(n, 2, cur, loc), S = n => (n > 0 ? '+' : (n < 0 ? '-' : '')) + moneyIn(Math.abs(n), 2, cur, loc), N = x => '<bdi dir="ltr">' + esc(x) + '</bdi>';
   const det = e => { if (e.k === 'adj') { const T = String(e.type || ''); return tr(/^DIVIDEND/.test(T) ? 'Dividend' : (T === 'TAX' ? 'Tax' : (T === 'CREDIT' ? 'Credit' : (/^COMMISSION/.test(T) ? 'Commission' : (T === 'INTEREST' ? 'Interest' : 'Adjustment'))))); }
     if (e.k === 'in') return tr('Deposited'); if (e.k === 'out') return tr('Withdrawn'); if (e.k === 'fee') return tr('Commission') + (e.sym ? ' · ' + e.sym : '');
     return (e.sym || '') + ' · ' + (/SELL/.test(String(e.side || '')) ? tr('Sell') : tr('Buy')) + (e.lots != null ? ' · ' + (+e.lots).toFixed(2) : ''); };
@@ -96,7 +98,7 @@ async function build(h, o) {
     const X = t => Lm + (W - Lm - R) * (t - t0) / (t1 - t0), Y = v => T + (H - T - B) * (y1 - v) / (y1 - y0);
     let d = 'M' + X(P[0][0]).toFixed(1) + ' ' + Y(P[0][1]).toFixed(1); for (let i = 1; i < P.length; i++) d += ' H' + X(P[i][0]).toFixed(1) + ' V' + Y(P[i][1]).toFixed(1);
     const area = d + ' V' + (H - B) + ' H' + X(t0).toFixed(1) + ' Z'; let grid = '';
-    for (let k = 0; k <= 4; k++) { const v = y0 + (y1 - y0) * k / 4, yy = Y(v).toFixed(1); grid += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#eceef5"/><text x="' + (Lm - 8) + '" y="' + (+yy + 4) + '" text-anchor="end" font-size="10" fill="#6b7393">' + esc(moneyIn(v, 0, cur)) + '</text>'; }
+    for (let k = 0; k <= 4; k++) { const v = y0 + (y1 - y0) * k / 4, yy = Y(v).toFixed(1); grid += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#eceef5"/><text x="' + (Lm - 8) + '" y="' + (+yy + 4) + '" text-anchor="end" font-size="10" fill="#6b7393">' + esc(moneyIn(v, 0, cur, loc)) + '</text>'; }
     const xl = '<text x="' + Lm + '" y="' + (H - 6) + '" font-size="10" fill="#6b7393">' + esc(o.from && t0 === a ? dY(o.from) : dl(t0)) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="#6b7393">' + esc(o.to && t1 >= b - 1 ? dY(o.to) : dl(Math.min(t1, b - 1))) + '</text>' + (t1 - t0 > 20 * 864e5 ? '<text x="' + ((Lm + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="#6b7393">' + esc(dl((t0 + t1) / 2)) + '</text>' : '');
     const dots = rows.filter(e => e.k === 'in' || e.k === 'out').map(e => '<circle cx="' + X(e.t).toFixed(1) + '" cy="' + Y(e.after).toFixed(1) + '" r="4" fill="' + (e.k === 'in' ? '#15803d' : '#c81e2b') + '" stroke="#fff" stroke-width="1.5"/>').join('');
     const sg = h.M && h.M.seg ? h.M.seg(a, b) : null, pc = sg ? sg.pct : null, hasF = rows.some(e => e.k === 'in' || e.k === 'out');
