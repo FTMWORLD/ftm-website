@@ -27,7 +27,7 @@ const act=async(sel)=>{ await p.evaluate(s=>{ const e=document.querySelector(s),
 const tipText=()=>p.evaluate(()=>{ const t=document.querySelector('.ftm-tip'); return t&&!t.hidden?t.textContent:''; });
 // blue box graph
 await p.evaluate(()=>FTM.showView('metrics')); await p.waitForTimeout(800);
-await act('#dxSpark'); const ht=await p.evaluate(()=>{ const t=document.querySelector('.hx-tip'); return t&&!t.hidden?t.innerText:''; });
+let ht=''; for(let k=0;k<3&&!(/\d{4}/.test(ht)&&/[$€]/.test(ht));k++){ if(k) await p.waitForTimeout(400); await act('#dxSpark'); ht=await p.evaluate(()=>{ const t=document.querySelector('.hx-tip'); return t&&!t.hidden?t.innerText:''; }); }
 ok(/\d{4}/.test(ht) && /[$€]/.test(ht), n+': blue-box graph shows date, balance and change ('+ht.replace(/\n/g,' | ')+')');
 const checks=[['metrics','#rgWin circle[data-tip]','win/loss donut',/\d+ (winning|losing) \(/i],['metrics','#rgMkt circle[data-tip]','markets donut',/: \d+ trades? /i],['metrics','#mSpark rect[data-tip]','activity bars',/: \d+ trades?$/i],
   ['calendar','#calGauge path[data-tip]','winning days gauge',/days: \d+/i],['calendar','#ratioWin','win/loss day ratio',/avg/i],['sessions','#sessBars .row[data-tip]','session bars',/trade/i],['perf','.px-bars [data-tip]','performance bars',/:/],['perf','#pxHeat [data-tip]','monthly heatmap',/%/]];

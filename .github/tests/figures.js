@@ -52,6 +52,7 @@ const fails=[]; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) 
     return {yr, allTime:all[3]||'', perfTotal:(document.querySelector('#perfYears .perf-cell.ytd b')||{}).textContent||'', pxYear:(()=>{const h=[...document.querySelectorAll('#pxYears thead th')].map(x=>x.textContent.trim()).indexOf('Return');const td=document.querySelectorAll('#pxYears tbody tr:first-child td')[h];return td?td.textContent:'';})()};});
   ok(/8\.06%/.test(same.yr), label+': profit this year matches the gain (got '+same.yr+')');
   ok(/8\.06%/.test(same.allTime)&&/\+\$23|\+\$22/.test(same.allTime), label+': profit by period, all time = +22.53 and +8.06% (got '+same.allTime+')');
+  for(let k=0;k<30&&!/8\.06%/.test(same.pxYear);k++){ await p.waitForTimeout(100); same.pxYear=await p.evaluate(()=>{const h=[...document.querySelectorAll('#pxYears thead th')].map(x=>x.textContent.trim()).indexOf('Return');const td=document.querySelectorAll('#pxYears tbody tr:first-child td')[h];return td?td.textContent:'';}); }
   ok(/8\.06%/.test(same.pxYear), label+': year-by-year return matches (got '+same.pxYear+')');
   const pt=await p.evaluate(()=>{FTM.unit='percent';document.querySelector('#appView .app-nav-item[data-view="perf"]').click();return new Promise(r=>setTimeout(()=>{FTM.unit='percent';if(FTM.redrawAllViews)FTM.redrawAllViews();setTimeout(()=>r((document.querySelector('#perfYears .perf-cell.ytd b')||{}).textContent||''),600);},600));});
   ok(/8\.06%/.test(pt), label+': yearly performance total (in %) matches (got '+pt+')');
