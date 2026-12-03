@@ -10366,6 +10366,7 @@ tick();setInterval(tick,5000);})();
     var F=window.FTM||{}, u=new URL(l.href);
     if(F.publicId) u.searchParams.set('client_reference_id',F.publicId);
     if(F.session&&F.session.email) u.searchParams.set('prefilled_email',F.session.email);
+    var sl=function(){ var c=String(document.documentElement.lang||'').toLowerCase(), m={'zh-tw':'zh-TW',zh:'zh'}; if(m[c]) return m[c]; return /^(en|cs|de|el|es|fil|fr|hu|id|it|ja|ko|ms|nl|pl|pt|ro|ru|sv|th|tr|vi)$/.test(c)?c:''; }; if(sl()) u.searchParams.set('locale',sl());
     l.href=u.toString();
   },true);
   setInterval(function(){
@@ -11461,7 +11462,7 @@ tick();setInterval(tick,5000);})();
     var a=e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]'); if(!a) return;
     var base=a.getAttribute('data-base')||a.getAttribute('href').split('?')[0]; a.setAttribute('data-base',base);
     var s=F.session, u=new URL(base); if(F.publicId) u.searchParams.set('client_reference_id',F.publicId); if(s&&s.email) u.searchParams.set('prefilled_email',s.email);
-    var rf=F.affRef&&F.affRef(); if(rf&&!/5kA7uka0Y4t27zWbIN/.test(base)) u.searchParams.set('prefilled_promo_code',rf); a.setAttribute('href',u.toString());
+    var rf=F.affRef&&F.affRef(); if(rf&&!/5kA7uka0Y4t27zWbIN/.test(base)) u.searchParams.set('prefilled_promo_code',rf); var sl=function(){ var c=String(document.documentElement.lang||'').toLowerCase(), m={'zh-tw':'zh-TW',zh:'zh'}; if(m[c]) return m[c]; return /^(en|cs|de|el|es|fil|fr|hu|id|it|ja|ko|ms|nl|pl|pt|ro|ru|sv|th|tr|vi)$/.test(c)?c:''; }; if(sl()) u.searchParams.set('locale',sl()); a.setAttribute('href',u.toString());
   },true);
   var lastCheck=0;
   function recheck(){
