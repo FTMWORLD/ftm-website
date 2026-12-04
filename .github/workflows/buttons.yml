@@ -84,6 +84,7 @@ jobs:
           node .github/tests/stripe-locale.js http://localhost:8765
           node .github/tests/number-format.js http://localhost:8765
           node .github/tests/hero-layout.js http://localhost:8765
+          node .github/tests/perf-data.js http://localhost:8765
           node .github/tests/get-started-buy.js http://localhost:8765
           node .github/tests/app-bar-phone.js http://localhost:8765
           node .github/tests/rg-foot-wrap.js http://localhost:8765

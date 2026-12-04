@@ -4,7 +4,7 @@
 const fs=require('fs'), path=require('path'); const R=path.join(__dirname,'../..'); let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const perf=fs.readFileSync(path.join(R,'performance.html'),'utf8');
-const SA=JSON.parse(perf.slice(perf.indexOf('const SA=')+9, perf.indexOf(';\nconst SE=')));
+const PD=fs.readFileSync(path.join(R,'perf-data.js'),'utf8'), SA=JSON.parse(PD.slice(PD.indexOf('const SA=')+9, PD.indexOf(';\nconst SE=')));
 const size=/const MSZ=\{[^}]*all:'(\d+)'/.exec(perf)[1], yrs=+/suf:'-a',yrs:([\d.]+)\}/.exec(perf)[1];
 const F=p=>{ const x=SA[size][p], g=x.final/x.start; return { ret:(g-1)*100>=0?'+'+Math.round((g-1)*100).toLocaleString('en-US')+'%':'', dd:'-'+x.bdd+'%', tr:x.trades.toLocaleString('en-US'),
   by:'+'+Math.max(...x.yearly.map(y=>y[1])).toFixed(2)+'%', cagr:Math.round((Math.pow(g,1/yrs)-1)*100), final:x.final }; };

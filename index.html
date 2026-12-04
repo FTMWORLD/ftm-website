@@ -12828,5 +12828,17 @@ tick();setInterval(tick,5000);})();
 })();
 </script>
 <script src="/sound.js?v=10" defer data-page="home"></script>
+<script>
+(function(){
+  var D='/perf-data.js?v=91de59dfb1', c=navigator.connection||navigator.mozConnection||navigator.webkitConnection, done=0;
+  if(c&&(c.saveData||/(^|-)2g$|^3g$/.test(c.effectiveType||''))) return;
+  function add(){ ['/performance.html',D].forEach(function(u){ var l=document.createElement('link'); l.rel='prefetch'; l.href=u; document.head.appendChild(l); }); }
+  function go(){ if(done) return; done=1; if(document.readyState==='complete') setTimeout(add,400); else addEventListener('load',function(){ setTimeout(add,1200); }); }
+  var links=[].slice.call(document.querySelectorAll('a[href^="/performance.html"]'));
+  links.forEach(function(a){ a.addEventListener('pointerenter',go,{once:true}); a.addEventListener('touchstart',go,{once:true,passive:true}); a.addEventListener('focus',go,{once:true}); });
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); go(); } },{rootMargin:'300px 0px'});
+    links.filter(function(a){ return !a.closest('nav,header,.mobile-menu,.nav,.dd'); }).forEach(function(a){ io.observe(a); }); }
+})();
+</script>
 </body>
 </html>
