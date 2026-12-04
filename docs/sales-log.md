@@ -16,6 +16,7 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
 ## Done
+- 4 Dec 2026 · Owner (staff Shares): "Paid out" showed small and grey next to "Invested". Cause: a total in several currencies is wrapped in a span (EUR total, breakdown on hover) and the tile label style `.stf-tiles span` hit it. Nested figure spans now inherit the figure style in tiles and the hero. Test: staff-area.js adds a USD investment and compares styles.
 - 4 Dec 2026 · Owner: the leaderboard opens on All time (was This month); the period drop-down still switches, and the menu dot follows the All time board. Test lb-unranked.js checks the default.
 - 4 Dec 2026 · Laptop client-area audit (1024–1920 px, 11 views): no sideways scroll, clipping or script errors. One fix: at 1280 px the Best win streak footer broke "2 trades · 2 / days"; card footers now keep the figure whole and move it under the label when narrow. Test rg-foot-wrap.js (laptop + phone).
 - 4 Dec 2026 · CI flake fixed at its root: aligned-buttons.js compared a button inside an open fixed pop-up (the FTM shares window that the shares view opens and never closed) with a button elsewhere on the page, as if they were two cards in one row; whether they matched depended on timing (failed 3 Dec and today, blocking pushes). Fixed-position pop-ups no longer count as cards in a row, and every pop-up is closed before the next view is scanned.
