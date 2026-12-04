@@ -51,6 +51,15 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
     const rq=await q.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), f=document.querySelector('.fs-help'); const h=f&&f.getBoundingClientRect(); return h?!(a.right<=h.left||h.right<=a.left||a.bottom<=h.top||h.bottom<=a.top):false; }); ok(!rq, n+': on the performance page the speaker button is clear of the chat button');
     s=await q.evaluate(()=>FTMSound.state()); ok(s.on && s.track==='site', n+': the performance page plays the same one song ('+JSON.stringify(s)+')');
     ok(!errs.length, n+': no script errors '+(errs[0]||'')); await c.close(); }
+  // first visit on a phone that blocks sound until a tap (most phones): the 640 KB song is not downloaded while the page loads,
+  // only at the first tap, so the hero and pictures get the whole connection (sales loop 4 Dec 2026)
+  { const c=await b.newContext({viewport:{width:390,height:844}}); await c.addInitScript(BLOCK); const p=await c.newPage(); let mp3=0;
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); p.on('request',r=>{ if(/\/sound\/site\.mp3/.test(r.url())) mp3++; });
+    await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(2500);
+    const w=await p.evaluate(()=>({on:FTMSound.state().on, wait:document.querySelector('.snd-btn').classList.contains('snd-wait')}));
+    ok(mp3===0 && !w.on && w.wait, 'first visit, sound blocked: the song is not downloaded before the first tap and the button shows it is waiting ('+JSON.stringify(w)+', files '+mp3+')');
+    await p.mouse.click(195,200); await p.waitForTimeout(1500);
+    ok(mp3>0 && await p.evaluate(()=>FTMSound.state().on), 'first visit, sound blocked: the first tap downloads and plays the song (files '+mp3+')'); await c.close(); }
   // on by default (owner 1 Dec, late): where the browser allows sound without a tap, the song starts by itself, no tap needed
   { const b2=await pw.chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}); const c=await b2.newContext({viewport:{width:390,height:844}}); const p=await c.newPage();
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(2500);

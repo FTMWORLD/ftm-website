@@ -46,7 +46,10 @@
   addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon);
   document.addEventListener('visibilitychange',function(){ if(!on||!el) return; if(document.hidden) el.pause(); else { var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
   setInterval(place,1500);
-  function auto(){ if(!want || slow()) return; start(); }
+  function allowed(cb){ try{ if(navigator.getAutoplayPolicy){ cb(navigator.getAutoplayPolicy('mediaelement')==='allowed'); return; } }catch(e){}
+    var t=new Audio(), pr=null, done=function(v){ if(t){ try{ t.pause(); }catch(e){} t.removeAttribute('src'); t=null; cb(v); } }; t.preload='auto'; t.src='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+    try{ pr=t.play(); }catch(e){ done(false); return; } if(pr&&pr.then) pr.then(function(){ done(true); },function(){ done(false); }); else done(!t.paused); setTimeout(function(){ done(false); },1500); }
+  function auto(){ if(!want || slow()) return; allowed(function(y){ if(on||!want) return; if(y) start(); else show(false); }); }
   function mount(){ label(); document.body.appendChild(b); place(); auto(); }
   if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
   window.FTMSound={start:start, stop:stop, state:function(){ var p=!!el&&!el.paused; return {on:on, want:want, track:on?'site':null, page:PAGE, session:p, ctx:p?'running':'suspended'}; }, _ctx:function(){ return {suspend:function(){ if(el) el.pause(); return Promise.resolve(); }}; }};

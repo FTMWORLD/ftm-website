@@ -654,5 +654,9 @@
   {
     "date": "2026-12-04",
     "text": "Staff console on phones: tables scroll sideways instead of being cut off, and range figures fit their box."
+  },
+  {
+    "date": "2026-12-04",
+    "text": "Homepage on phones: about 70% less to download on a first visit; the site music now loads when it starts playing."
   }
 ]
