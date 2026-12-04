@@ -32,7 +32,7 @@ let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails+
   const before=engineCalls; r=await call('tokB',{action:'find',nickname:'member_FFF2'}); ok(r[0]===200&&engineCalls===before,'the name map is reused (no engine calls for the next click)');
   r=await call('tokF',{action:'find',nickname:'Tanaya'}); ok(r[0]===403,'a free account cannot open Community profiles from the leaderboard (Community is for subscribers)');
   r=await call('tokA',{action:'find',nickname:'ghost_name'}); ok(r[0]===404,'a name no member has is still NOT_FOUND');
-  const fs=require('fs'), html=fs.readFileSync(require('path').join(__dirname,'../../index.html'),'utf8');
+  const fs=require('fs'), html=fs.readFileSync(require('path').join(__dirname,'../../index.html'),'utf8')+fs.readFileSync(require('path').join(__dirname,'../../ftm-app.js'),'utf8');
   ok(/data-cm="'\+esc\(e\.nickname\)/.test(html)&&/openMemberByNick\(cm\.getAttribute\('data-cm'\)\)/.test(html),'leaderboard cards and names carry the member link');
   ok(/var ck=!e\.is_you&&!e\.is_master/.test(html),'your own row and the FTM MASTER row are not links');
   ok(/\[data-peek\],\[data-cm\]/.test(html),'on the phone, tapping the name opens the profile instead of folding the row');

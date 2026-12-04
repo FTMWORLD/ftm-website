@@ -149,6 +149,15 @@
       ]
     },
     {
+      "source": "/(ftm-app|perf-data)\\.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.(webp|jpg|jpeg|png|gif|svg|ico|mp4|webm|mp3|woff2)",
       "headers": [
         {

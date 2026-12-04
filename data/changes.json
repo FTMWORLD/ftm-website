@@ -674,5 +674,9 @@
   {
     "date": "2026-12-04",
     "text": "Trust engine page: opens much faster, especially on phones (about 95% less to download)."
+  },
+  {
+    "date": "2026-12-04",
+    "text": "Homepage and client area: open faster on every visit after the first (the app is now kept by your browser)."
   }
 ]
