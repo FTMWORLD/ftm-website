@@ -1,5 +1,6 @@
 // Owner 21 Nov 2026 (precision): cards that sit side by side in one row keep their buttons, headings and bottom edges on one straight line.
 // Scans the homepage and the client area on laptop and tablet; any row whose card buttons differ by more than 2 px is BROKEN.
+// A fixed pop-up (e.g. the FTM shares window a view can open) is not a card in a row, and is closed before the next view.
 // Run: node .github/tests/aligned-buttons.js [base]
 const BASE = process.argv[2] || 'http://localhost:8765'; let fails = 0; const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fails++; };
 const scan = () => {
@@ -7,7 +8,7 @@ const scan = () => {
   const out = [], seen = new Set();
   document.querySelectorAll('*').forEach(par => {
     if (!vis(par) || par.closest('[aria-hidden="true"]')) return;
-    const kids = [...par.children].filter(k => vis(k) && k.getBoundingClientRect().width > 140);
+    const kids = [...par.children].filter(k => vis(k) && k.getBoundingClientRect().width > 140 && getComputedStyle(k).position !== 'fixed');
     if (kids.length < 2) return;
     const btnOf = k => { const b = [...k.querySelectorAll('a.btn,button.btn,.btn')].filter(vis); return b.length ? b[b.length - 1] : null; };
     const rows = {}; kids.forEach(k => { const t = Math.round(k.getBoundingClientRect().top); (rows[t] = rows[t] || []).push(k); });
@@ -39,7 +40,7 @@ const scan = () => {
     await p.evaluate(() => FTM.loadLive().then(() => FTM.openArea('auto'))).catch(() => {}); await p.waitForTimeout(1200);
     const views = await p.evaluate(() => [...document.querySelectorAll('#appView .app-nav-item[data-view]')].map(n => n.dataset.view).filter(v => v !== 'staff'));
     const bad = [];
-    for (const v of views) { await p.evaluate(x => FTM.showView(x), v).catch(() => {}); await p.waitForTimeout(350); const x = await p.evaluate(scan); if (x.length) bad.push({ view: v, x }); }
+    for (const v of views) { await p.evaluate(x => FTM.showView(x), v).catch(() => {}); await p.waitForTimeout(350); const x = await p.evaluate(scan); if (x.length) bad.push({ view: v, x }); await p.keyboard.press('Escape').catch(() => {}); }
     ok(!bad.length, '[' + label + '] client area (' + views.length + ' views): card buttons in one row sit on one line ' + JSON.stringify(bad));
     await p.close();
   }
