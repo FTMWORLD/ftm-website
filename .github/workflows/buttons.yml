@@ -86,6 +86,7 @@ jobs:
           node .github/tests/hero-proof.js http://localhost:8765
           node .github/tests/get-started-buy.js http://localhost:8765
           node .github/tests/app-bar-phone.js http://localhost:8765
+          node .github/tests/rg-foot-wrap.js http://localhost:8765
           node .github/tests/signup-nudge.js http://localhost:8765
           node .github/tests/service-status.js http://localhost:8765
           node .github/tests/official-channels.js http://localhost:8765

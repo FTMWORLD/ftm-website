@@ -642,5 +642,13 @@
   {
     "date": "2026-12-04",
     "text": "Client area on phones: the top bar now fits on one line on most phones, so your figures start higher on the screen."
+  },
+  {
+    "date": "2026-12-04",
+    "text": "The leaderboard now opens on All time; you can still choose another period."
+  },
+  {
+    "date": "2026-12-04",
+    "text": "Dashboard on laptops: the Best win streak card keeps your current streak on one clean line."
   }
 ]
