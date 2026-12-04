@@ -1,7 +1,8 @@
 // "Get started" opens "How would you like to join?". The Auto Trading card has its own "Activate FTM MACHINE" button that
 // opens the plan chooser at once (sales loop 4 Dec 2026: the card only led to more reading, so paying took 4 taps; now 2).
 // The button is on the first screen of small phones, the window opens at its top (close button visible), and the card's
-// "See Auto Trading" link still scrolls to the section. Run: node .github/tests/get-started-buy.js [baseUrl]
+// "See Auto Trading" link still scrolls to the section. Owner 4 Dec 2026: Investment and Affiliate Marketing have their own button too
+// (Activate blue, Invest now red, Become an affiliate gold), all three on one line on laptops. Run: node .github/tests/get-started-buy.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
@@ -36,6 +37,17 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.click('#gsOverlay .gs-main .gs-go',{force:true}); await p.waitForTimeout(900);
     const s=await p.evaluate(()=>({gs:document.getElementById('gsOverlay').hidden, pick:document.getElementById('planPick').hidden, top:Math.round(document.getElementById('auto').getBoundingClientRect().top)}));
     ok(s.gs && s.pick && s.top>=0 && s.top<200, n+': "See Auto Trading" still scrolls to the Auto Trading section (top '+s.top+')');
+    { await p.evaluate(()=>window.scrollTo(0,0)); await p.click('.hero .js-start'); await p.waitForTimeout(600);
+      const q=await p.evaluate(()=>[...document.querySelectorAll('#gsOverlay .gs-card')].map(c=>{ const x=c.querySelector('.gs-buy'); if(!x) return null; const r=x.getBoundingClientRect(); return {top:Math.round(r.top), bg:getComputedStyle(x).backgroundColor}; }));
+      ok(q.every(Boolean), n+': every card has its own button');
+      ok(q[0]&&q[0].bg==='rgb(36, 80, 214)' && q[1]&&q[1].bg==='rgb(229, 50, 62)' && q[2]&&q[2].bg==='rgb(212, 175, 55)', n+': Activate is blue, Invest now red, Become an affiliate gold '+JSON.stringify(q.map(x=>x&&x.bg)));
+      if(!phone) ok(q.every(x=>x&&x.top===q[0].top), n+': the three buttons sit on one line '+JSON.stringify(q.map(x=>x&&x.top)));
+      const reqs=[]; p.on('request',r=>reqs.push(r.url())); await p.click('#gsOverlay [data-buy-aff]',{force:true}); await p.waitForTimeout(800);
+      const af=await p.evaluate(()=>{ const m=document.getElementById('afModal'); return {gs:document.getElementById('gsOverlay').hidden, af:!!m&&!m.hidden&&getComputedStyle(m).display!=='none'}; });
+      ok(af.gs && af.af, n+': Become an affiliate closes the window and opens the affiliate form '+JSON.stringify(af));
+      await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(800); await p.click('.hero .js-start'); await p.waitForTimeout(600);
+      reqs.length=0; await p.click('#gsOverlay [data-buy-invest]',{force:true}); await p.waitForTimeout(900);
+      ok(reqs.some(u=>/^https:\/\/buy\.stripe\.com\//.test(u)), n+': Invest now goes to the investment payment page, like the Investment section\'s Invest now'); }
     ok(!errs.length, n+': no script errors '+(errs[0]||''));
     await c.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'GET STARTED BUY OK'); process.exit(fails?1:0); })();
