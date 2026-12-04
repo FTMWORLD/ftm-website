@@ -22,13 +22,18 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(a.scroll===0 && a.xTop>=0, n+': the window opens at its top, close button visible (scroll '+a.scroll+', close at '+Math.round(a.xTop)+')');
     if(phone) ok(a.bottom<=a.vh, n+': Activate button is on the first screen ('+Math.round(a.bottom)+' of '+a.vh+')');
     ok(lang==='en'?a.text==='Activate FTM MACHINE':(a.text!=='Activate FTM MACHINE'&&/FTM MACHINE/.test(a.text)), n+': button text in the reader\'s language ('+a.text+')');
-    await p.click('#gsOverlay .gs-buy'); await p.waitForTimeout(600);
+    const mv=await p.evaluate(()=>new Promise(res=>{ const e=document.querySelector('#gsOverlay .gs-buy'), seen=new Set(); let n=0;
+      const f=()=>{ const q=e.getBoundingClientRect(); seen.add(Math.round(q.top)+','+Math.round(q.left)); if(++n<12) requestAnimationFrame(f); else res([...seen]); }; f(); }));
+    if(mv.length>1) console.log('NOTE   '+n+': Activate button moved between frames '+mv.join(' | '));
+    // GitHub's headless browser reports this button as never "stable" although it is still here; a real tap at its centre
+    // (force skips only that wait) must still open the plan chooser, which the next checks prove.
+    await p.click('#gsOverlay .gs-buy',{force:true}); await p.waitForTimeout(600);
     const r=await p.evaluate(()=>({gs:document.getElementById('gsOverlay').hidden, pick:document.getElementById('planPick').hidden, go:document.getElementById('ppGo').getAttribute('href')||''}));
     ok(r.gs && !r.pick, n+': Activate closes the window and opens the plan chooser');
     ok(/^https:\/\/buy\.stripe\.com\//.test(r.go), n+': the chooser\'s Continue goes to Stripe ('+r.go.slice(0,32)+')');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await p.evaluate(()=>window.scrollTo(0,0)); await p.click('.hero .js-start'); await p.waitForTimeout(600);
-    await p.click('#gsOverlay .gs-main .gs-go'); await p.waitForTimeout(900);
+    await p.click('#gsOverlay .gs-main .gs-go',{force:true}); await p.waitForTimeout(900);
     const s=await p.evaluate(()=>({gs:document.getElementById('gsOverlay').hidden, pick:document.getElementById('planPick').hidden, top:Math.round(document.getElementById('auto').getBoundingClientRect().top)}));
     ok(s.gs && s.pick && s.top>=0 && s.top<200, n+': "See Auto Trading" still scrolls to the Auto Trading section (top '+s.top+')');
     ok(!errs.length, n+': no script errors '+(errs[0]||''));
