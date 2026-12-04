@@ -1243,7 +1243,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .gs-go svg{width:18px;height:18px;transition:transform .18s}
   .gs-buy{justify-self:start;margin-top:8px;min-height:48px;padding-inline:26px;font-size:16px}
   .gs-buy+.gs-go{margin-top:2px}
-  @media (min-width:701px){.gs-buy{order:2;margin-top:10px}.gs-buy+.gs-go{margin-top:6px}}
+  @media (min-width:701px){.gs-buy{order:2;margin-top:10px;justify-content:center;text-align:center}.gs-buy+.gs-go{margin-top:6px}}
   @media (max-width:700px){.gs-buy{justify-self:stretch;justify-content:center;text-align:center}.gs .gs-inner{padding-top:52px}.gs .gs-eyebrow{font-size:12px;margin-bottom:8px}.gs h2{font-size:30px;margin-bottom:10px}.gs .gs-lead{font-size:15px;line-height:1.5;margin-bottom:22px}.gs .gs-card{padding:24px 22px;gap:10px}.gs .gs-card:has(.gs-reel) .gs-ic{margin-bottom:28px}}
   .gs-card:hover .gs-go svg{transform:translateX(5px)}
   .gs-foot{margin-top:30px;color:rgba(255,255,255,.75);font-size:15px}
@@ -9986,8 +9986,11 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       lastFocus=document.activeElement;
       var menu=document.getElementById('mobileMenu'); if(menu)menu.classList.remove('open');
       ov.hidden=false; ov.scrollTop=0; document.body.style.overflow='hidden'; ov.classList.add('gs-still'); ov.addEventListener('mousemove',function mv(){ ov.classList.remove('gs-still'); ov.removeEventListener('mousemove',mv); });
+      gsEq(); setTimeout(gsEq,80);
       var first=ov.querySelector('.gs-card'); if(first)setTimeout(function(){try{first.focus({preventScroll:true});}catch(e){first.focus();} ov.scrollTop=0;},40);
     }
+    function gsEq(){ var bs=ov.querySelectorAll('.gs-buy'), m=0; bs.forEach(function(x){ x.style.minWidth=''; }); if(ov.hidden||innerWidth<=700) return; bs.forEach(function(x){ m=Math.max(m,x.getBoundingClientRect().width); }); bs.forEach(function(x){ x.style.minWidth=Math.ceil(m)+'px'; }); }
+    addEventListener('resize',function(){ if(!ov.hidden) gsEq(); });
     function close(){
       ov.hidden=true; document.body.style.overflow='';
       if(lastFocus&&lastFocus.focus)lastFocus.focus();
