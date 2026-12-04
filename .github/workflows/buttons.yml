@@ -84,6 +84,7 @@ jobs:
           node .github/tests/stripe-locale.js http://localhost:8765
           node .github/tests/number-format.js http://localhost:8765
           node .github/tests/hero-proof.js http://localhost:8765
+          node .github/tests/get-started-buy.js http://localhost:8765
           node .github/tests/signup-nudge.js http://localhost:8765
           node .github/tests/service-status.js http://localhost:8765
           node .github/tests/official-channels.js http://localhost:8765

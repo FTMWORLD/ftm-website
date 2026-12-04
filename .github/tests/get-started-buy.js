@@ -1,0 +1,36 @@
+// "Get started" opens "How would you like to join?". The Auto Trading card has its own "Activate FTM MACHINE" button that
+// opens the plan chooser at once (sales loop 4 Dec 2026: the card only led to more reading, so paying took 4 taps; now 2).
+// The button is on the first screen of small phones, the window opens at its top (close button visible), and the card's
+// "See Auto Trading" link still scrolls to the section. Run: node .github/tests/get-started-buy.js [baseUrl]
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
+const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
+const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+(async()=>{ const b=await pw.chromium.launch();
+  for(const [w,h,lang] of [[360,640,'en'],[390,664,'fr'],[1366,768,'en']]){
+    const n=w+'x'+h+' '+lang, phone=w<700;
+    const c=await b.newContext({viewport:{width:w,height:h},isMobile:phone,hasTouch:phone});
+    await c.addInitScript(l=>{ try{ localStorage.setItem('ftm-lang',l); localStorage.setItem('ftm-lang-manual','1'); localStorage.setItem('ftm_nudge','1'); localStorage.setItem('ftm_nudge_c','9'); localStorage.setItem('ftm-sound','off'); }catch(e){} },lang);
+    const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(1200);
+    await p.click('.hero .js-start'); await p.waitForTimeout(700);
+    const a=await p.evaluate(()=>{ const ov=document.getElementById('gsOverlay'), btn=ov.querySelector('.gs-main .gs-buy'), x=document.getElementById('gsClose');
+      if(!btn) return null; const r=btn.getBoundingClientRect(), xr=x.getBoundingClientRect();
+      return {open:!ov.hidden, top:r.top, bottom:r.bottom, text:btn.textContent.trim(), xTop:xr.top, scroll:ov.scrollTop, vh:innerHeight}; });
+    if(!a){ ok(false,n+': Auto Trading card has an Activate button'); await c.close(); continue; }
+    ok(a.open, n+': Get started opens the "How would you like to join?" window');
+    ok(a.scroll===0 && a.xTop>=0, n+': the window opens at its top, close button visible (scroll '+a.scroll+', close at '+Math.round(a.xTop)+')');
+    if(phone) ok(a.bottom<=a.vh, n+': Activate button is on the first screen ('+Math.round(a.bottom)+' of '+a.vh+')');
+    ok(lang==='en'?a.text==='Activate FTM MACHINE':(a.text!=='Activate FTM MACHINE'&&/FTM MACHINE/.test(a.text)), n+': button text in the reader\'s language ('+a.text+')');
+    await p.click('#gsOverlay .gs-buy'); await p.waitForTimeout(600);
+    const r=await p.evaluate(()=>({gs:document.getElementById('gsOverlay').hidden, pick:document.getElementById('planPick').hidden, go:document.getElementById('ppGo').getAttribute('href')||''}));
+    ok(r.gs && !r.pick, n+': Activate closes the window and opens the plan chooser');
+    ok(/^https:\/\/buy\.stripe\.com\//.test(r.go), n+': the chooser\'s Continue goes to Stripe ('+r.go.slice(0,32)+')');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await p.evaluate(()=>window.scrollTo(0,0)); await p.click('.hero .js-start'); await p.waitForTimeout(600);
+    await p.click('#gsOverlay .gs-main .gs-go'); await p.waitForTimeout(900);
+    const s=await p.evaluate(()=>({gs:document.getElementById('gsOverlay').hidden, pick:document.getElementById('planPick').hidden, top:Math.round(document.getElementById('auto').getBoundingClientRect().top)}));
+    ok(s.gs && s.pick && s.top>=0 && s.top<200, n+': "See Auto Trading" still scrolls to the Auto Trading section (top '+s.top+')');
+    ok(!errs.length, n+': no script errors '+(errs[0]||''));
+    await c.close(); }
+  await b.close(); console.log(fails?'FAILED: '+fails:'GET STARTED BUY OK'); process.exit(fails?1:0); })();

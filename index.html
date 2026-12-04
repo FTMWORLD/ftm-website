@@ -1240,6 +1240,10 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .gs-card p{font-size:15.5px;line-height:1.55;color:var(--text);min-height:72px}
   .gs-go{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--red);font-size:15.5px;margin-top:6px}
   .gs-go svg{width:18px;height:18px;transition:transform .18s}
+  .gs-buy{justify-self:start;margin-top:8px;min-height:48px;padding-inline:26px;font-size:16px}
+  .gs-buy+.gs-go{margin-top:2px}
+  @media (min-width:701px){.gs-buy{order:2;margin-top:10px}.gs-buy+.gs-go{margin-top:6px}}
+  @media (max-width:700px){.gs-buy{justify-self:stretch;justify-content:center;text-align:center}.gs .gs-inner{padding-top:52px}.gs .gs-eyebrow{font-size:12px;margin-bottom:8px}.gs h2{font-size:30px;margin-bottom:10px}.gs .gs-lead{font-size:15px;line-height:1.5;margin-bottom:22px}.gs .gs-card{padding:24px 22px;gap:10px}.gs .gs-card:has(.gs-reel) .gs-ic{margin-bottom:28px}}
   .gs-card:hover .gs-go svg{transform:translateX(5px)}
   .gs-foot{margin-top:30px;color:rgba(255,255,255,.75);font-size:15px}
   .gs-foot.gs-free{margin-top:8px}
@@ -5101,6 +5105,7 @@ body.op-lock{overflow:hidden}
         <span class="gs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 10 11l4 4 6-8"/><circle cx="20" cy="7" r="1.6" fill="currentColor"/></svg></span>
         <b>Auto Trading</b>
         <p>Let FTM MACHINE trade for you automatically, on a plan that suits you.</p>
+        <span class="btn btn-red gs-buy" data-buy>Activate FTM MACHINE</span>
         <span class="gs-go">See Auto Trading <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="gs-card" href="#invest" data-go="invest">
@@ -9986,7 +9991,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
       lastFocus=document.activeElement;
       var menu=document.getElementById('mobileMenu'); if(menu)menu.classList.remove('open');
       ov.hidden=false; ov.scrollTop=0; document.body.style.overflow='hidden';
-      var first=ov.querySelector('.gs-card'); if(first)setTimeout(function(){first.focus();},40);
+      var first=ov.querySelector('.gs-card'); if(first)setTimeout(function(){try{first.focus({preventScroll:true});}catch(e){first.focus();} ov.scrollTop=0;},40);
     }
     function close(){
       ov.hidden=true; document.body.style.overflow='';
@@ -9998,6 +10003,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
     ov.querySelectorAll('.gs-card').forEach(function(c){
       c.addEventListener('click',function(e){
         e.preventDefault();
+        if(e.target.closest&&e.target.closest('[data-buy]')&&window.FTM&&FTM.openPlans){ ov.hidden=true; document.body.style.overflow=''; lastFocus=null; FTM.openPlans(); return; }
         var target=document.querySelector(c.getAttribute('href'));
         ov.hidden=true; document.body.style.overflow=''; lastFocus=null;
         if(target){
