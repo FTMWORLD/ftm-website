@@ -51,7 +51,7 @@ await p.selectOption('select[data-pd="kgain"]','year'); await p.selectOption('se
 if(process.env.SHOT_DIR) await p.locator('.kp-grid').screenshot({path:process.env.SHOT_DIR+'/kp-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
 ok(await p.evaluate(()=>[...document.querySelectorAll('.kp-grid .app-tile')].every(t=>t.scrollWidth<=t.clientWidth+1)),'['+label+'] the tiles keep their shape with the drop-down');
 const ly=await pick('year'); ok(ly.cnt===String(tr.length),'['+label+'] This year holds the fixture trades');
-await p.reload(); await p.waitForTimeout(800);
+await p.reload({waitUntil:'load'}); await p.waitForFunction(()=>window.FTM&&typeof FTM.loadLive==='function'&&typeof FTM.openArea==='function',null,{timeout:20000}); await p.waitForTimeout(800);
 await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()});F.session={email:'a@ftm.com',products:['auto'],name:'A'};});
 await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(3000);
 ok(await p.evaluate(()=>document.querySelector('select.pd-sel[data-pd="win"]').value==='year'),'['+label+'] the chosen period is remembered on this device');
