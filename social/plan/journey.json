@@ -2426,6 +2426,45 @@
    ],
    "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
    "auto": 1
+  },
+  {
+   "date": "2026-12-04-18",
+   "slot": "18:00",
+   "stage": "Profit day · last 24 hours",
+   "format": "6 p.m. result on a profit day (model: 3 Dec 6 p.m.), small profit day: small wins add up",
+   "audience": "everyone: sceptics who want proof",
+   "sound": "drive",
+   "voice": "Jon only, VO_TEMPO 1.12, music under the voice",
+   "title": "Last 24 hours: profit",
+   "vote": {
+    "q": "Tomorrow at 6 p.m. you are…",
+    "a": "Still watching",
+    "b": "In with FTM"
+   },
+   "open": "Jon: The last twenty-four hours on FTM? PROFIT!",
+   "scenes": [
+    [
+     "result",
+     "Jon: Plus zero point five two percent. Closed, in profit! Small wins add up!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+    ],
+    [
+     "live",
+     "Jon: And it's not over! Five trades still open, plus one point one one percent, running in profit right now!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Tomorrow at six, are you still watching, or in with us? Tap the link in our bio!"
+    ]
+   ],
+   "source": "Live 4 Dec 18:02 Berlin: /api/v1/community?dayresult=2026-12-04&preview=1&last24=1 -> last24 pct +0.52 (Thu 3 Dec 18:00 to Fri 4 Dec 18:00, shared seg, 10 trades); floating +1.11% of balance, 5 open trades (engine). The 18:00 fact posts (60 of 60 two-year windows) went out on Facebook and LinkedIn before they could be held; Instagram, TikTok and YouTube fact posts were moved to drafts (18 Dec)."
   }
  ],
  "2026-11-24-1800": {
