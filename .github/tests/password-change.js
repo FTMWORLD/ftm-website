@@ -26,7 +26,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
     await p.click('#pwSend',{force:true}).catch(()=>{}); await p.waitForTimeout(200); ok(mails.length===1,'['+label+'] a second tap right away sends nothing');
     // the link from the email still opens the "choose a new password" form
     await p.evaluate(()=>{ document.getElementById('pwModal').hidden=true; }); 
-    const rec=await p.evaluate(()=>{ const s=[...document.scripts].map(x=>x.textContent).join(''); return /pwEmailMode\(false\); document\.getElementById\('pwTitle'\)\.textContent='Reset your password'/.test(s); });
+    const rec=await p.evaluate(async()=>{ let s=[...document.scripts].map(x=>x.textContent).join(''); for(const x of document.scripts){ if(/\/ftm-app\.js/.test(x.src)) s+=await (await fetch(x.src)).text(); } return /pwEmailMode\(false\); document\.getElementById\('pwTitle'\)\.textContent='Reset your password'/.test(s); });
     ok(rec,'['+label+'] opening the emailed link shows the new-password boxes again (Reset your password)');
     const lay=await p.evaluate(()=>{ document.querySelector('.js-pw').click(); const bx=document.querySelector('#pwModal .mdl-box').getBoundingClientRect(), s=document.getElementById('pwSend').getBoundingClientRect(); return {inside:s.left>=bx.left&&s.right<=bx.right, sw:document.documentElement.scrollWidth<=innerWidth}; });
     ok(lay.inside&&lay.sw,'['+label+'] the dialog fits the screen '+JSON.stringify(lay));
