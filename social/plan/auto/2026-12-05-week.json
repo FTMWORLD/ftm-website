@@ -1,0 +1,213 @@
+{
+ "id": "2026-12-05-week",
+ "slot": "18:00",
+ "stage": "Weekly result (Saturday 18:00)",
+ "format": "Weekly result, 3 Dec style",
+ "audience": "sceptics who want proof",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 122,
+ "chord": 2,
+ "title": "This week on FTM",
+ "vote": {
+  "q": "Your week was…",
+  "a": "In profit",
+  "b": "Still building"
+ },
+ "cover": {
+  "top": "This week on FTM",
+  "big": "+1.76%",
+  "title": "Saturday to Saturday.<br><b>All automatic.</b>",
+  "sub": "Watch the week",
+  "tone": "up"
+ },
+ "applause": "hook:1.4",
+ "source": "/api/v1/community dayresult last24, 7 days chained (site seg), 29 Nov-5 Dec 2026",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: This week on FTM? Plus one point seven six percent!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SATURDAY · THE WEEK",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "This week on FTM",
+     "size": 88,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "big",
+     "size": 250,
+     "color": "green",
+     "d": 1.0,
+     "count": 1.76,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.2,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "53 closed trades",
+     "size": 56,
+     "color": "soft",
+     "d": 2.0
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "days",
+   "vo": "Jon: A slow start. Then three profit days in a row!",
+   "type": "bars",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "A slow start.",
+     "size": 88,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Then 3 profit days in a row.",
+     "size": 80,
+     "color": "gold",
+     "d": 1.0
+    }
+   ],
+   "bars": [
+    [
+     "Sun",
+     -0.2,
+     "-0.20%"
+    ],
+    [
+     "Mon",
+     -1.29,
+     "-1.29%"
+    ],
+    [
+     "Tue",
+     -0.69,
+     "-0.69%"
+    ],
+    [
+     "Wed",
+     -2.06,
+     "-2.06%"
+    ],
+    [
+     "Thu",
+     2.34,
+     "+2.34%"
+    ],
+    [
+     "Fri",
+     0.52,
+     "+0.52%"
+    ],
+    [
+     "Sat",
+     3.24,
+     "+3.24%"
+    ]
+   ],
+   "conf": 2.2
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "line",
+     "text": "All trades taken",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "in our customers' accounts",
+     "size": 80,
+     "color": "white",
+     "d": 0.5
+    },
+    {
+     "t": "line",
+     "text": "automatically.",
+     "size": 110,
+     "color": "gold",
+     "d": 1.3
+    },
+    {
+     "t": "line",
+     "text": "While they live their life.",
+     "size": 72,
+     "color": "soft",
+     "d": 2.3
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}

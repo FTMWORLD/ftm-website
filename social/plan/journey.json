@@ -2465,6 +2465,43 @@
     ]
    ],
    "source": "Live 4 Dec 18:02 Berlin: /api/v1/community?dayresult=2026-12-04&preview=1&last24=1 -> last24 pct +0.52 (Thu 3 Dec 18:00 to Fri 4 Dec 18:00, shared seg, 10 trades); floating +1.11% of balance, 5 open trades (engine). The 18:00 fact posts (60 of 60 two-year windows) went out on Facebook and LinkedIn before they could be held; Instagram, TikTok and YouTube fact posts were moved to drafts (18 Dec)."
+  },
+  {
+   "date": "2026-12-05-week",
+   "slot": "18:00",
+   "stage": "Weekly result (Saturday 18:00)",
+   "format": "Weekly result, 3 Dec style",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "This week on FTM",
+   "vote": {
+    "q": "Your week was…",
+    "a": "In profit",
+    "b": "Still building"
+   },
+   "open": "Jon: This week on FTM? Plus one point seven six percent!",
+   "scenes": [
+    [
+     "days",
+     "Jon: A slow start. Then three profit days in a row!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "/api/v1/community dayresult last24, 7 days chained (site seg), 29 Nov-5 Dec 2026",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
