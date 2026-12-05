@@ -138,7 +138,7 @@ const BASE = process.argv[2] || 'http://localhost:8765';
     { const cc = await p.evaluate(() => { const c = document.querySelector('#afModal #afCountry'); return c ? { tag: c.tagName, n: c.options ? c.options.length : 0 } : null; });
       ok(cc && cc.tag === 'SELECT' && cc.n > 150, '[' + label + '] the country is a drop-down list of every country (customer review 2 Dec): ' + JSON.stringify(cc)); }
     await p.click('#afModal button[type=submit]'); ok(/Please enter your name/.test(await p.textContent('#afModal .af-err')), '[' + label + '] the form says what is missing');
-    await p.fill('#afModal #afName', 'Ada'); await p.fill('#afModal #afEmail', 'a@b.com'); await p.check('#afModal #afAgree'); await p.click('#afModal button[type=submit]'); await p.waitForTimeout(300);
+    await p.fill('#afModal #afName', 'Ada'); await p.fill('#afModal #afEmail', 'a@b.com'); await p.check('#afModal #afAgree'); await p.click('#afModal button[type=submit]'); await p.waitForFunction(() => /being reviewed/.test((document.getElementById('afModal') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
     ok(/being reviewed/.test(await p.textContent('#afModal')) && posted.some(d => d.action === 'apply' && d.name === 'Ada' && d.agree === true), '[' + label + '] the application is sent and confirmed');
     await p.keyboard.press('Escape');
     const pc = await p.evaluate(() => ({ cards: [...document.querySelectorAll('#partner .partner-card h3')].map(h => h.textContent), first: (document.querySelector('#partner .partner-card a') || {}).getAttribute && document.querySelector('#partner .partner-card a').getAttribute('href'), agent: /Payment agent/.test(document.body.innerHTML) }));
