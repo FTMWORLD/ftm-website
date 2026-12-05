@@ -61,7 +61,7 @@ BRAND = [
      'cta': 'Create your account'},
     {'kicker': 'Your account', 'hook': 'See it all <b>before you start.</b>', 'title': 'The live account, every trade, every day. <b>In your account.</b>',
      'chips': ['No card needed', 'One tap'], 'cta': 'Open your account'},
-    {'kicker': 'Transparency', 'hook': 'Every trade. <b>Every day. Public.</b>', 'title': 'Profit days and loss days, posted at %s. <b>Nothing hidden.</b>' % ('6 p.m.' if EVE else '11 p.m.'),
+    {'kicker': 'Transparency', 'hook': 'Every trade. <b>Every day. Public.</b>', 'title': 'Every trade is on our website. <b>Nothing hidden.</b>',  # owner 27 Nov: never claim every loss day is posted
      'cta': 'See it in your account'},
     {'kicker': 'How it works', 'hook': '3 steps. <b>About 10 minutes.</b>', 'title': 'You stay in control. <b>Pause any time.</b>',
      'chips': ['1 · Create your account', '2 · Connect your broker', '3 · FTM MACHINE trades'], 'cta': 'Start with step 1'},
@@ -79,7 +79,7 @@ MYTHS = [  # owner 23 Nov 2026: more formats; every fact here is true and shown 
     ('It\'s only for traders.', 'It\'s built for <b>people with jobs, families and no time.</b>'),
     ('You only see results after you pay.', 'The live account and every trade are <b>open to watch.</b>'),
     ('One good month proves a strategy.', 'We tested 2020–2026: <b>7 of 7 years profitable.</b>'),
-    ('Automated trading never has a loss day.', 'It does. <b>We post every loss day too.</b>'),
+    ('Automated trading never has a loss day.', 'It does. <b>Every trade is on our website.</b>'),  # owner 27 Nov: never "we post every loss day"
 ]
 POVS = [
     ('POV: you\'re asleep and <b>Bitcoin moves at 3 a.m.</b>', 'FTM MACHINE was awake. <b>Every trade shown.</b>'),
@@ -132,11 +132,20 @@ def day_set(d):
     first = dict(news, seed=dt.day * 5 + 19) if news else (myth if od % 2 else pov)
     mid = myth if (od % 2 == 0 and not news) else quiz  # 2 Dec 2026: on odd days 08:00 was already the myth, so 13:00 repeated it
     plan = [('0800', first), ('1030', s11), ('1300', mid), ('1530', s17), ('1800', pov if (news or od % 2) else br[0])]
+    # owner rule: no two stories in a row with the same theme (5 Dec 2026: the quiz and the trust engine story were both gold)
+    TH = ['navy', 'paper', 'night', 'gold']
+    for i in range(1, len(plan)):
+        prev, cur = plan[i - 1][1].get('theme', 'navy'), plan[i][1].get('theme', 'navy')
+        if cur == prev:
+            nxt = plan[i + 1][1].get('theme', 'navy') if i + 1 < len(plan) else None
+            plan[i][1]['theme'] = next(t for t in TH if t not in (prev, nxt))
+    # stories job: the warm sounds afro and house in at least 2 of the 5, never two neighbours with the same sound
+    w0 = od % 2; warm = {w0: 'afro' if od % 4 < 2 else 'house', w0 + 3: 'house' if od % 4 < 2 else 'afro'}
     used = None
     for i, (slot, cfg) in enumerate(plan):
         if not cfg.get('sound'):
-            snd = SOUNDS[(od + i * 2) % len(SOUNDS)]
-            if snd == used: snd = SOUNDS[(SOUNDS.index(snd) + 1) % len(SOUNDS)]
+            snd = warm.get(i) or SOUNDS[(od + i * 2) % len(SOUNDS)]
+            if snd == used: snd = SOUNDS[(SOUNDS.index(snd) + 1) % len(SOUNDS)] if snd in SOUNDS else 'drive'
             cfg['sound'] = snd
         used = cfg['sound']
     return plan
