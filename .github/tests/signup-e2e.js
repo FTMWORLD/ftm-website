@@ -24,10 +24,12 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',dev
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), n+': nothing wider than the screen');
   // failure: the person is told, and can send again
   await p.evaluate(()=>{ document.getElementById('authOverlay').hidden=true; }); mailMode='fail';
-  await open(); await p.fill('#suEmail','second@example.com'); await p.click('#signupPane button[type=submit]'); await p.waitForTimeout(900);
+  await open(); await p.fill('#suEmail','second@example.com'); await p.click('#signupPane button[type=submit]');
+  await p.waitForFunction(()=>/could not send/i.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
   st=await p.evaluate(()=>[document.getElementById('suState').textContent, !document.getElementById('suResend').hidden]);
   ok(/could not send/i.test(st[0]) && st[1], n+': a failed email is shown with "Send the link again" ('+st[0]+')');
-  mailMode='ok'; await p.click('#suResend'); await p.waitForTimeout(700);
+  mailMode='ok'; await p.click('#suResend');
+  await p.waitForFunction(()=>/^Sent/.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
   st=await p.evaluate(()=>document.getElementById('suState').textContent);
   ok(/^Sent/.test(st) && mails.length===3, n+': sending again works ('+st+')');
   ok(!errs.length, n+': no script errors '+(errs[0]||''));

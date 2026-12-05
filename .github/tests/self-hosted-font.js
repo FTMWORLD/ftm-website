@@ -15,7 +15,8 @@ for(const f of ['index.html','performance.html']){ const s=fs.readFileSync(path.
   ok(s.includes('<link rel="preload" href="/fonts/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin>'), f+': the Latin font file is preloaded');
   for(const m of faces){ const p=path.join(R,m[1]); ok(fs.existsSync(p) && fs.readFileSync(p).slice(0,4).toString()==='wOF2', f+': '+m[1]+' exists and is a woff2 font'); } }
 const vc=JSON.parse(fs.readFileSync(path.join(R,'vercel.json'),'utf8')), rule=(vc.headers||[]).find(h=>h.source==='/fonts/(.*)');
-ok(rule && /immutable/.test(JSON.stringify(rule.headers)), 'font files are cached for a year');
+const lastCC=(vc.headers||[]).filter(h=>new RegExp('^'+h.source.replace(/\(\.\*\)/g,'.*')+'$').test('/fonts/inter-v20-latin.woff2')&&h.headers.some(x=>/cache-control/i.test(x.key))).pop();
+ok(rule && lastCC===rule && /immutable/.test(JSON.stringify(rule.headers)), 'font files are cached for a year (the last matching cache rule wins on Vercel)');
 ok(fs.existsSync(path.join(R,'fonts/OFL.txt')), 'the font licence (SIL OFL) is kept with the files');
 (async()=>{ const b=await pw.chromium.launch();
   for(const [name,vp] of [['phone',{width:390,height:844}],['laptop',{width:1366,height:850}]]) for(const pg of ['/','/performance.html']){
