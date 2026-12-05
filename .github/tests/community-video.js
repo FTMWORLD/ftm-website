@@ -11,7 +11,7 @@ if (S.length) { const s = S[0], t = Date.parse(s.at), P = { posts: [] };
   ok(!C._scheduled(P, t - 60e3) && !P.posts.length, 'nothing is published before its time');
   ok(C._scheduled(P, t + 60e3) && P.posts.length === 1 && P.posts[0].ftm && P.posts[0].vid && P.posts[0].t === new Date(t).toISOString(), 'after its time it is published once, as FTM, with the video, dated at its time');
   ok(!C._scheduled(P, t + 3600e3) && P.posts.length === 1, 'a second feed read does not publish it again'); }
-const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8') + fs.readFileSync(path.join(__dirname, '../../ftm-app.js'), 'utf8'), m = /function vidHTML\(p\)\{[\s\S]*?\n/.exec(html);
+const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8') + fs.readFileSync(path.join(__dirname, '../../ftm-app.js'), 'utf8')+fs.readFileSync(path.join(__dirname, '../../ftm-staff.js'), 'utf8')+fs.readFileSync(path.join(__dirname, '../../ftm-dash.js'), 'utf8'), m = /function vidHTML\(p\)\{[\s\S]*?\n/.exec(html);
 ok(!!m, 'the feed card has a video player (vidHTML)');
 if (m) { const tr2 = x => x, esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); const vidHTML = eval('(' + m[0].replace(/^function vidHTML/, 'function') + ')');
   ok(/<video src="\/social\/posts\/v2\/a\.mp4" poster="\/social\/posts\/v2\/a\.jpg" controls playsinline preload="none">/.test(vidHTML({ video: { src: '/social/posts/v2/a.mp4', poster: '/social/posts/v2/a.jpg' } })), 'our own video plays in the card, with its cover, and loads only when tapped');

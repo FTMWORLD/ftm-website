@@ -2,7 +2,7 @@
 // performance charts fit phones, performance page footer, no "-0.00", empty states. Run: node .github/tests/site-polish.js (site on :8765)
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const fs=require('fs'), path=require('path'); const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
-const html=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8')+fs.readFileSync(path.join(__dirname,'../../ftm-app.js'),'utf8'), perf=fs.readFileSync(path.join(__dirname,'../../performance.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8')+fs.readFileSync(path.join(__dirname,'../../ftm-app.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../../ftm-staff.js'),'utf8')+fs.readFileSync(path.join(__dirname,'../../ftm-dash.js'),'utf8'), perf=fs.readFileSync(path.join(__dirname,'../../performance.html'),'utf8');
 ok(!/class="trust-head">\s*<div class="marquee"/.test(html),'the "Your money, working around the clock" headline is calm and complete (no sideways scroll)');
 ok(!/\.how-steps\{display:none!important\}/.test(html),'"How FTM MACHINE works" keeps its steps on phones');
 ok(!/inv-tl|Everything is paid out|tl-graph/.test(html),'the investment timeline (Day 1 … End of year 5) is removed on phone and laptop');

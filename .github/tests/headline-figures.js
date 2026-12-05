@@ -10,7 +10,7 @@ const F=p=>{ const x=SA[size][p], g=x.final/x.start; return { ret:(g-1)*100>=0?'
   by:'+'+Math.max(...x.yearly.map(y=>y[1])).toFixed(2)+'%', cagr:Math.round((Math.pow(g,1/yrs)-1)*100), final:x.final }; };
 const G=F('g2'), B=F('balanced'), C=F('conservative'), range=C.cagr+'–'+G.cagr+'%';
 console.log('trust engine default', '$'+size, G.ret, G.dd, G.tr, G.by, range);
-const idx=fs.readFileSync(path.join(R,'index.html'),'utf8')+fs.readFileSync(path.join(R,'ftm-app.js'),'utf8');
+const idx=fs.readFileSync(path.join(R,'index.html'),'utf8')+fs.readFileSync(path.join(R,'ftm-app.js'),'utf8')+fs.readFileSync(path.join(R,'ftm-staff.js'),'utf8')+fs.readFileSync(path.join(R,'ftm-dash.js'),'utf8');
 ok(idx.includes('id="lcRet" data-no-i18n>'+G.ret+'<'), 'homepage card total return = trust engine ('+G.ret+')');
 ok(idx.includes('id="lcDD" data-no-i18n>'+G.dd+'<') && idx.includes('id="lcTr" data-no-i18n>'+G.tr+'<') && idx.includes('id="lcBY" data-no-i18n>'+G.by+'<'), 'homepage card drawdown, trades and best year = trust engine');
 const pr=/var PR=\[\{y:(\[[^\]]*\]),ret:'([^']*)'/.exec(idx); ok(pr && JSON.stringify(JSON.parse(pr[1]))===JSON.stringify(SA[size].g2.yearly.map(y=>y[1])) && pr[2]===G.ret, 'homepage yearly bars = trust engine Growth years');

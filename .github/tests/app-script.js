@@ -17,6 +17,15 @@ const big=[...idx.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1].length)
 ok(big<200000, 'no inline script in index.html is larger than 200 KB (largest '+Math.round(big/1024)+' KB)');
 const vc=JSON.parse(fs.readFileSync(path.join(R,'vercel.json'),'utf8')), rule=(vc.headers||[]).find(h=>new RegExp('^'+h.source.replace(/\(\.\*\)/g,'.*')+'$').test('/ftm-app.js'));
 ok(rule && /immutable/.test(JSON.stringify(rule.headers)), 'ftm-app.js is cached for a year (safe because the address changes with every edit)');
+// Staff console and dashboard cards (sales loop 5 Dec 2026) follow the same rule: own file, own fingerprint, cached for a year.
+for(const [f,mark] of [['ftm-staff.js',/var MAINT=/],['ftm-dash.js',/riskCard/]]){
+  const src=fs.readFileSync(path.join(R,f),'utf8'), fv=crypto.createHash('sha1').update(src).digest('hex').slice(0,10), u='/'+f+'?v='+fv;
+  let okp=true; try{ new Function(src); }catch(e){ okp=false; console.log(e.message); }
+  ok(okp && mark.test(src), f+' parses and holds its code');
+  ok(idx.split('<script src="'+u+'"></script>').length===2, 'index.html loads '+f+' once with its current fingerprint ('+fv+')');
+  const r2=(vc.headers||[]).find(h=>new RegExp('^'+h.source.replace(/\(\.\*\)/g,'.*')+'$').test('/'+f));
+  ok(r2 && /immutable/.test(JSON.stringify(r2.headers)), f+' is cached for a year');
+}
 (async()=>{ const b=await pw.chromium.launch();
   for(const [name,vp] of [['phone',{width:390,height:844}],['laptop',{width:1366,height:850}]]){
     const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));

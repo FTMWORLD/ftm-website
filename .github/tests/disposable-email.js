@@ -5,7 +5,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m)
 ok(d('madelinemorris3871@euploading.com') && d('pt90243.1794167435@mailinator.com'), 'euploading.com and mailinator.com are refused');
 ok(d('a@x.mailinator.com'), 'a sub-domain of a throwaway domain is refused');
 ok(!['gmail.com', 'yahoo.com', 'outlook.com', 'icloud.com', 'proton.me', 'hotmail.com', 'gmx.de', 'yahoo.co.uk'].some(x => d('a@' + x)), 'real email providers pass');
-const api = fs.readFileSync(__dirname + '/../../api/v1/auth-email.js', 'utf8'), page = fs.readFileSync(__dirname + '/../../index.html', 'utf8') + fs.readFileSync(__dirname + '/../../ftm-app.js', 'utf8');
+const api = fs.readFileSync(__dirname + '/../../api/v1/auth-email.js', 'utf8'), page = fs.readFileSync(__dirname + '/../../index.html', 'utf8') + fs.readFileSync(__dirname + '/../../ftm-app.js', 'utf8')+fs.readFileSync(__dirname + '/../../ftm-staff.js', 'utf8')+fs.readFileSync(__dirname + '/../../ftm-dash.js', 'utf8');
 ok(/mode === 'signup' && disposable\(email\)/.test(api), 'auth-email refuses throwaway domains at sign-up');
 ok(/err\.status===400\?'Please enter a valid email address\.'/.test(page), 'the sign-up form tells the person to enter a valid email');
 console.log(bad ? bad + ' BROKEN' : 'DISPOSABLE OK'); process.exit(bad ? 1 : 0);

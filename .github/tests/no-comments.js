@@ -2,7 +2,7 @@
 // block comments and no JS line comments in index.html, performance.html, terms.html and privacy.html. Run: node .github/tests/no-comments.js
 const fs=require('fs'), path=require('path'); let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
-for(const f of ['index.html','performance.html','terms.html','privacy.html','ftm-app.js','perf-data.js']){
+for(const f of ['index.html','performance.html','terms.html','privacy.html','ftm-app.js','ftm-staff.js','ftm-dash.js','perf-data.js']){
   const t=fs.readFileSync(path.join(__dirname,'../..',f),'utf8');
   const html=(t.match(/<!--[\s\S]*?-->/g)||[]), block=(t.match(/\/\*\s[^*]{2,}?\*\//g)||[]), line=(t.match(/^[ \t]*\/\/[^\n]*$/gm)||[]);
   ok(!html.length, f+': no HTML comments'+(html.length?' ('+html[0].slice(0,60)+')':''));
