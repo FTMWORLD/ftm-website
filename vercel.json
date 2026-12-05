@@ -149,6 +149,15 @@
       ]
     },
     {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/(ftm-app|ftm-staff|ftm-dash|perf-data)\\.js",
       "headers": [
         {

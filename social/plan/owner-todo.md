@@ -18,6 +18,7 @@ Tick an item only when the owner says it is done.
 - [x] Trustpilot page claimed — 24 Nov ("Rate us on Trustpilot" button on the homepage)
 
 ## Open (most important first; order agreed with the owner 25 Nov)
+P1. [ ] Privacy page (for you or counsel to approve): the font is now served from our own site, so the paragraph "The site also loads the Inter typeface from Google Fonts … [Counsel to confirm whether these should be self-hosted]" can become "The site's typeface (Inter) is served from our own website; no third party receives your IP address for it." Say "approved" and I change it in all 50 languages.
 I1. [ ] Investor page file (v2, 29 Nov): get the founder, the legal adviser and the developer to sign off in writing before sending it to any investor
 I2. [ ] Investor evidence to collect: live-account register from 4 Nov 2026 (ID, FTM or customer, broker, server, type, currency, start date); original MT5 and broker files for the first and latest period; one-page reconciliation signed and dated by the reporting owner
 I3. [ ] Investor company file: CAC certificate and filings, constitution, shareholder register and dated cap table, Class B term sheet, IP assignments, current written legal advice (Nigeria; Germany/EU separately)
