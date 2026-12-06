@@ -698,5 +698,9 @@
   {
     "date": "2026-12-06",
     "text": "On phones, the \"Complete your KYC\" note on the dashboard now reads as two clean lines (the title, then 1 minute) instead of breaking after a dot."
+  },
+  {
+    "date": "2026-12-06",
+    "text": "The homepage shows its first screen sooner on slow phone networks: the log in code and the staff tools no longer hold up the page."
   }
 ]

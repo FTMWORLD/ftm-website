@@ -22,7 +22,8 @@ for(const [f,mark] of [['ftm-staff.js',/var MAINT=/],['ftm-dash.js',/riskCard/]]
   const src=fs.readFileSync(path.join(R,f),'utf8'), fv=crypto.createHash('sha1').update(src).digest('hex').slice(0,10), u='/'+f+'?v='+fv;
   let okp=true; try{ new Function(src); }catch(e){ okp=false; console.log(e.message); }
   ok(okp && mark.test(src), f+' parses and holds its code');
-  ok(idx.split('<script src="'+u+'"></script>').length===2, 'index.html loads '+f+' once with its current fingerprint ('+fv+')');
+  const n=f==='ftm-staff.js'?idx.split("x.src='"+u+"'").length:idx.split('<script src="'+u+'"></script>').length;
+  ok(n===2, 'index.html loads '+f+' once with its current fingerprint ('+fv+')'+(f==='ftm-staff.js'?', after the page has loaded':''));
   const r2=(vc.headers||[]).find(h=>new RegExp('^'+h.source.replace(/\(\.\*\)/g,'.*')+'$').test('/'+f));
   ok(r2 && /immutable/.test(JSON.stringify(r2.headers)), f+' is cached for a year');
 }

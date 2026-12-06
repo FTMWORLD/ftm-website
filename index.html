@@ -55,8 +55,6 @@ document.addEventListener('visibilitychange',function(){
 addEventListener('pagehide',function(){ try{ if(ftmAppOpen()) localStorage.setItem('ftm_app_seen',String(Date.now())); }catch(e){} });
 document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.app-home,#invHome,#appHome'); if(t){ try{ localStorage.setItem('ftm_app_seen',String(Date.now())); }catch(x){} } },true);
 </script>
-<script src="/vendor/supabase-2.119.0.min.js"></script>
-<script src="/ftm-calc.js"></script>
 <style>
   :root{
     --red:#E5323E; --red-dark:#C4262F; --red-soft:#FF6B74;
@@ -5337,6 +5335,8 @@ body.op-lock{overflow:hidden}
 window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/\/|www\.)[^\s<]+[^\s<.,;:!?)'"])/gi,function(m,a,u){ var href=/^www\./i.test(u)?'https://'+u:u; if(!/^https?:\/\//i.test(href)) return m; return a+'<a class="ux-link" href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer nofollow ugc">'+u+'</a>'; }).replace(/(^|[\s(>])((?:\+|0)\d[\d\s().-]{6,}\d)(?=$|[\s).,;:!?<])/g,function(m,a,n){ return a+'<a class="ux-link" href="tel:'+n.replace(/[^\d+]/g,'')+'">'+n+'</a>'; }); };
 </script>
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
+<script src="/vendor/supabase-2.119.0.min.js"></script>
+<script src="/ftm-calc.js"></script>
 <script src="/ftm-app.js?v=49e8b2dcb6"></script>
 <script>
 
@@ -5810,7 +5810,7 @@ tick();setInterval(tick,5000);})();
   window.FTM.isFreeView=function(){ var a=document.getElementById('appView'); return !!(a&&a.classList.contains('free')); };
 })();
 </script>
-<script src="/ftm-staff.js?v=3c69528e07"></script>
+<script>(function(){ var go=function(){ var x=document.createElement('script'); x.src='/ftm-staff.js?v=3c69528e07'; document.body.appendChild(x); }; if(document.readyState==='complete') go(); else addEventListener('load',go); })();</script>
 <script>
 (function(){
   var btn=document.getElementById('fsLive'), box=document.getElementById('fsLiveChat'); if(!btn||!box) return;
