@@ -20,13 +20,15 @@
   function label(){ var l=t(on||want?'Turn sound off':'Turn sound on'); b.setAttribute('aria-label',l); b.title=l; b.setAttribute('aria-pressed',on?'true':'false'); }
   function inApp(){ var a=document.getElementById('appView'); return !!(window.__ftmAppOpen || (a && !a.hidden)); }
 
-  var lastB='', lastH=null;
+  var lastB='', lastR='', lastH=null;
   function place(){ var bar=document.getElementById('mCtaBar'), mm=document.querySelector('.mobile-menu.open'), hide=!!mm, app=inApp()||document.body.classList.contains('ftm-app'); b.classList.toggle('snd-app',app);
     if(hide!==lastH){ lastH=hide; b.classList.toggle('snd-hide',hide); } if(hide) return;
     if(app){ var nb0='calc(18px + env(safe-area-inset-bottom,0px))'; if(nb0!==lastB){ lastB=nb0; b.style.bottom=nb0; } return; }
     var fs=document.querySelector('.float-support'), barOn=!!(bar&&bar.classList.contains('on')&&getComputedStyle(bar).display!=='none'), chat=!!(fs&&!fs.classList.contains('fs-tuck')&&getComputedStyle(fs).display!=='none');
-    var nb=barOn?'calc(26px + env(safe-area-inset-bottom,0px))':(innerWidth<=520&&!chat&&fs)?'calc(26px + env(safe-area-inset-bottom,0px))':(innerWidth<=520&&document.querySelector('.fs-help'))?'calc(150px + env(safe-area-inset-bottom,0px))':'';
-    if(nb!==lastB){ lastB=nb; b.style.bottom=nb; } }
+    var nb=barOn?'calc(26px + env(safe-area-inset-bottom,0px))':(innerWidth<=520&&!chat&&fs)?'calc(26px + env(safe-area-inset-bottom,0px))':'', nr='';
+    if(innerWidth<=520&&!barOn){ var tg=chat?fs.querySelector('.fs-btn'):(!fs?document.querySelector('.fs-help'):null);
+      if(tg&&getComputedStyle(tg).display!=='none'&&tg.offsetWidth){ var cs=getComputedStyle(chat?fs:tg); nr=(parseFloat(cs.right)+tg.offsetWidth+10)+'px'; nb=(parseFloat(cs.bottom)+(tg.offsetHeight-b.offsetHeight)/2)+'px'; } }
+    if(nb!==lastB){ lastB=nb; b.style.bottom=nb; } if(nr!==lastR){ lastR=nr; b.style.right=nr; } }
   var el=null, fadeT=0;
   function audio(){ if(el) return el; el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline',''); el.setAttribute('x-webkit-airplay','deny'); try{ el.volume=0; }catch(e){} el.src='/sound/site.mp3'+V; return el; }
   function fade(to){ clearInterval(fadeT); var a=audio(); fadeT=setInterval(function(){ var v=a.volume, up=to>v, n=up?Math.min(to,v+.04):Math.max(to,v-.06); try{ a.volume=n; }catch(e){} if(n===to||a.volume===v){ clearInterval(fadeT); if(to===0) a.pause(); } },60); }
