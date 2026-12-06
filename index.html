@@ -257,6 +257,10 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   @keyframes amBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @media (prefers-reduced-motion:reduce){.am-slide.on .am-line,.am-slide.on .am-area,.am-coins span,.am-shield svg,.am-bars i.on::after{animation:none}.am-slide.on .am-line{stroke-dashoffset:0}}
   @media (max-width:860px){.auth-split{grid-template-columns:1fr}.auth-media{display:none}.auth-split .auth-form{padding:40px 28px}}
+  .su-proof{display:none}
+  @media (max-width:860px){.su-proof{display:block;background:#070d2e;color:#fff;border-radius:14px;padding:10px 12px;margin:0}.su-proof p{margin:0}.su-proof-top{display:flex;align-items:center;gap:10px}.su-proof-big{color:#D4AF37;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}.su-proof-top span{font-size:11.5px;line-height:1.25;color:rgba(255,255,255,.8)}.su-proof-safe{display:flex;align-items:center;gap:7px;margin-top:7px!important;font-size:11.5px;line-height:1.25;color:rgba(255,255,255,.9)}.su-proof-safe svg{width:16px;height:16px;flex:none}}
+  .auth-overlay>.auth-panel{margin:auto}
+  @media (max-width:520px){.auth-overlay{padding:12px}.auth-split .auth-form{padding:30px 20px 24px}}
   .auth-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border:0;border-radius:50%;background:var(--bg-2);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
   .auth-close:hover{background:#e6e9f2}
   .auth-panel h2{font-size:28px}
@@ -4163,6 +4167,7 @@ body.op-lock{overflow:hidden}
     <p class="auth-foot">No subscription yet? <a href="#pricing" id="authToPricing">See the plans</a></p>
     </div>
     <div class="auth-form" id="signupPane" hidden>
+    <div class="su-proof"><p class="su-proof-top"><b class="su-proof-big">+132,410%</b><span>FTM MACHINE Portfolio, Growth, backtest since 2020</span></p><p class="su-proof-safe"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Your money stays with your broker. FTM only places the trades.</span></p></div>
     <h2>Create a free account</h2>
     <p class="auth-sub">Free, no card needed. Get FTM updates by email and auto trade or invest whenever you are ready.</p>
     <form class="js-news" data-source="signup" novalidate>
