@@ -1,5 +1,5 @@
 """Telegram on autopilot (owner 3 Dec 2026: "everything should run automatically without me"). Run by .github/workflows/telegram-auto.yml.
-  python3 social/tools/tgauto.py sched     posts every entry of social/plan/telegram-schedule.json whose time falls in this run's window
+  python3 social/tools/tgauto.py sched     posts every entry of social/plan/telegram-schedule.json that is due and not posted yet
   python3 social/tools/tgauto.py results   18:00 Berlin: the last 24 hours when in profit; Saturday: the week when in profit; 1st: the month when in profit
 DRY=1 prints instead of posting. The bot token comes only from the GitHub secret TELEGRAM_BOT_TOKEN (env TOKEN)."""
 import os, sys, json, time, datetime, subprocess, urllib.request, urllib.parse
@@ -40,22 +40,34 @@ def get(path):
         except Exception as e: err = e; time.sleep(10)
     raise RuntimeError('site read failed: %s %s' % (path, err))
 
-WIN = [(6, 40), (11, 40), (16, 40)]  # the cron times (UTC) of the video runs; each run owns the 5 hours after its own slot
+# GitHub starts scheduled runs late, sometimes by hours (6 Dec: the 06:40 run started 15:57 UTC), so a run never owns a fixed window:
+# every run posts what is due now or within the next 65 minutes, up to 10 hours late, and the list of posted ids (kept between runs in
+# the workflow cache, file SENT) makes sure nothing goes out twice (6 Dec: the 18:00 video went out at 19:31 and again at 22:56 UTC).
+SENT = os.environ.get('SENT', os.path.join(root, '.tg-sent.json'))
+def sent():
+    try: return set(json.load(open(SENT)))
+    except Exception: pass
+    # first run without a list: everything already past counts as posted, so nothing old is sent again
+    cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=5)
+    old = [x['id'] for x in json.load(open(os.path.join(root, 'social', 'plan', 'telegram-schedule.json')))['posts'] if datetime.datetime.fromisoformat(x['at']).astimezone(datetime.timezone.utc) < cut]
+    old.append('results-' + datetime.datetime.now(BER).date().isoformat())
+    json.dump(sorted(old), open(SENT, 'w')); return set(old)
+def mark(key):
+    if DRY: return
+    s = sent(); s.add(key); json.dump(sorted(s)[-400:], open(SENT, 'w'))
 def sched():
-    now = datetime.datetime.now(datetime.timezone.utc)
-    starts = [now.replace(hour=h, minute=m, second=0, microsecond=0) for h, m in WIN]
-    past = [s for s in starts if s <= now + datetime.timedelta(minutes=1)]
-    if not past: print('no window yet'); return
-    a = past[-1]; z = a + datetime.timedelta(hours=5)
+    now = datetime.datetime.now(datetime.timezone.utc); done = sent()
     items = json.load(open(os.path.join(root, 'social', 'plan', 'telegram-schedule.json')))['posts']
-    due = sorted([x for x in items if a <= datetime.datetime.fromisoformat(x['at']).astimezone(datetime.timezone.utc) < z], key=lambda x: x['at'])
-    print('window %s - %s: %d posts' % (a.isoformat(), z.isoformat(), len(due)))
+    at = lambda x: datetime.datetime.fromisoformat(x['at']).astimezone(datetime.timezone.utc)
+    due = sorted([x for x in items if x['id'] not in done and now - datetime.timedelta(hours=10) <= at(x) <= now + datetime.timedelta(minutes=65)], key=lambda x: x['at'])
+    print('%s: %d posts due' % (now.isoformat(), len(due)))
     bad = 0
     for x in due:
         wait = datetime.datetime.fromisoformat(x['at']).timestamp() - time.time()
         if wait > 0 and not DRY: print('waiting %d s for %s' % (wait, x['id'])); time.sleep(wait)
         try:
-            video(x['video'], x['caption']); poll(x.get('poll_question'), x.get('poll_options', [])); print('posted', x['id'])
+            if x['id'] in sent(): print('already posted', x['id']); continue
+            video(x['video'], x['caption']); mark(x['id']); poll(x.get('poll_question'), x.get('poll_options', [])); print('posted', x['id'])
         except Exception as e: print('FAILED', x['id'], e); bad += 1
     if bad: sys.exit(1)
 
@@ -90,6 +102,9 @@ def results():
         opn = ('\nOpen trades right now: %s (%d trades).' % (pc(fl['pct']), fl.get('n', 0))) if fl.get('pct') and fl['pct'] > 0 else ''
         msgs.append('📈 Last 24 hours on FTM: %s closed in profit.%s\n\n%s\n\nCreate your account: %s' % (pc(l24), opn, AUTO, LINK))
     if not msgs: print('no profit result to post today (last 24 hours: %s)' % l24); return
+    key = 'results-' + today.isoformat()
+    if key in sent(): print('results already posted for', today); return
+    mark(key)
     for m in msgs: api('sendMessage', {'chat_id': CHAT, 'text': m}); print('posted:', m.replace('\n', ' ')[:160])
     if today.weekday() != 5 and l24 and l24 > 0:
         poll('Tomorrow at 6 p.m. you are…', ['Still watching', 'In with FTM'])

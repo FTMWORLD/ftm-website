@@ -4,9 +4,7 @@ name: Telegram autopilot
 # The bot token lives only in the repository secret TELEGRAM_BOT_TOKEN.
 on:
   schedule:
-    - cron: '40 6 * * *'
-    - cron: '40 11 * * *'
-    - cron: '40 16 * * *'
+    - cron: '23 * * * *'
     - cron: '7 17 * * *'
   workflow_dispatch:
     inputs:
@@ -22,15 +20,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: telegram-auto-${{ github.event.schedule || inputs.mode }}
+  group: telegram-auto
   cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Posted list (kept between runs, so nothing goes out twice)
+        uses: actions/cache/restore@v4
+        with:
+          path: .tg-sent.json
+          key: tg-sent-${{ github.run_id }}
+          restore-keys: tg-sent-
       - name: Post
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -39,3 +43,9 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then M="${{ inputs.mode }}";
           elif [ "${{ github.event.schedule }}" = "7 17 * * *" ]; then M=results; else M=sched; fi
           python3 social/tools/tgauto.py "$M"
+      - name: Save posted list
+        if: always() && hashFiles('.tg-sent.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .tg-sent.json
+          key: tg-sent-${{ github.run_id }}
