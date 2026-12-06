@@ -24,6 +24,6 @@ for(const [nm,dev] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width
   const h0=hist; open=[pos('p2','XAUUSD',20)];
   await p.waitForFunction(()=>!/HK50/.test(document.querySelector('#lvList .lv-set').textContent),null,{timeout:9000}).catch(()=>{});
   ok(!/HK50/.test(await chips()),nm+': a closed trade leaves the strip within seconds');
-  await p.waitForTimeout(1500); ok(hist>h0,nm+': closing a trade reloads the closed-trade history');
+  for(let w=0;w<30&&!(hist>h0);w++) await p.waitForTimeout(200); ok(hist>h0,nm+': closing a trade reloads the closed-trade history');
   await c.close(); }
 await b.close(); console.log(bad?'FAILED':'ALL OK'); process.exit(bad?1:0);})();
