@@ -24,6 +24,7 @@
       floating: num(a.floating_profit!=null?a.floating_profit:(a.performance&&a.performance.floating_profit)),
       currency: a.currency || null,
       openPositions: a.open_positions || 0,
+      openKnown: a.open_positions!=null && a.open_positions!=='' && isFinite(+a.open_positions),
       deposits: num(a.deposits), withdrawals: num(a.withdrawals),
       riskTier: a.risk_tier || null,
       statusSignature: a.status_signature || null,

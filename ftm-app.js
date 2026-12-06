@@ -1458,8 +1458,9 @@
         var plCell=t.pl==null?'&mdash;':(F.unitPct&&F.unitPct()&&m.balance>0?F.pctS(t.pl/m.balance*100):((t.pl>=0?'+':'')+cur(t.pl)));
         return '<tr><td>'+t.symbol+tlab(t)+'</td><td>'+t.dir+'</td><td>'+t.lots.toFixed(2)+'</td><td>'+t.open+'</td><td>'+(t.current==null?'&mdash;':t.current)+'</td><td class="'+cls+'">'+plCell+'</td><td>'+((canClose&&t.positionRef&&window.FTM.remote&&window.FTM.remote.ready()&&window.FTM.session)?'<button type="button" class="conn-btn pos-close" data-ref="'+String(t.positionRef).replace(/"/g,'')+'">Close</button>':'')+'</td></tr>';
       }).join('');
-      set('mOpenHint', m.open.length+' position'+(m.open.length===1?'':'s')+' currently open.');
-      var oe=document.getElementById('mOpenEmpty'); if(oe){ oe.hidden=m.open.length>0; var tbl=tb.closest('table'); if(tbl) tbl.hidden=!m.open.length; }
+      var stl=m.open.stale, oN=stl?stl.n:m.open.length;
+      set('mOpenHint', oN+' position'+(oN===1?'':'s')+' currently open.'+(stl?' The trade list is updating.':''));
+      var oe=document.getElementById('mOpenEmpty'); if(oe){ oe.hidden=m.open.length>0||!!stl; var tbl=tb.closest('table'); if(tbl) tbl.hidden=!m.open.length; }
       var oa=document.getElementById('mOpenAll'); if(oa){ var tr2o=(window.I18NE&&I18NE.t)?I18NE.t:function(x){return x;}; oa.hidden=m.open.length<=2; oa.textContent=tr2o('See all {} positions').replace('{}',m.open.length); }
     }
 
@@ -1722,6 +1723,21 @@
       }
 
       var num=FTMCalc.num, px=FTMCalc.px, mapAccount=FTMCalc.mapAccount, mapExecution=FTMCalc.mapExecution;
+      var openRow={}, openLogged={};
+      function openCheck(id, L){
+        var a=((window.FTM.data&&window.FTM.data.accounts)||[]).filter(function(x){ return x.accountId===id; })[0];
+        if(!a || !a.openKnown || a.openPositions===L.length) return L;
+        var c=openRow[id], got=(c && Date.now()-c.at<15000) ? Promise.resolve(c) : call('/accounts').then(function(j){
+          var r=((j&&j.accounts)||[]).map(mapAccount).filter(function(x){ return x.accountId===id; })[0];
+          return (openRow[id]={at:Date.now(), n:(r&&r.openKnown)?r.openPositions:null});
+        }).catch(function(){ return {n:null}; });
+        return got.then(function(c){
+          if(c.n==null || c.n===L.length) return L;
+          var out=[]; out.stale={n:c.n, listed:L.length};
+          if(!openLogged[id+'|'+L.length+'|'+c.n]){ openLogged[id+'|'+L.length+'|'+c.n]=1; try{ navigator.sendBeacon('/api/v1/client-log', JSON.stringify({ev:'positions_stale', reason:'list '+L.length+' acct '+c.n+' '+String(id).slice(0,8), live:true, at:new Date().toISOString()})); }catch(e){} }
+          return out;
+        });
+      }
 
       return {
         ready: ready,
@@ -1788,7 +1804,7 @@
                 snapshotAt:p.snapshot_at?Date.parse(p.snapshot_at):null,
                 positionRef:p.position_ref||null, openTime:p.opened_at?Date.parse(p.opened_at):null, partialCloses:p.partial_closes||0 };
             });
-          });
+          }).then(function(L){ return openCheck(accountId, L); });
         },
 
         connectAccount: function(brokerServer, accountNumber, password, riskTier){

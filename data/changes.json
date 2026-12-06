@@ -722,5 +722,9 @@
   {
     "date": "2026-12-06",
     "text": "Phones: the sound button now sits beside the support button instead of on top of it."
+  },
+  {
+    "date": "2026-12-06",
+    "text": "Client area: open positions never show trades that have already closed. If the trade list is behind the account, it shows the live number of open trades and says the list is updating."
   }
 ]
