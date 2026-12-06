@@ -682,5 +682,9 @@
   {
     "date": "2026-12-05",
     "text": "Website: the lettering now loads from our own site, so pages appear sooner on phones and no visitor data goes to Google for it."
+  },
+  {
+    "date": "2026-12-06",
+    "text": "Log in: the Log in link on the Terms and Privacy pages now opens a log in window that works fully (before, Continue reloaded the page)."
   }
 ]

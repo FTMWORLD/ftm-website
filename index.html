@@ -5324,7 +5324,7 @@ body.op-lock{overflow:hidden}
 window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/\/|www\.)[^\s<]+[^\s<.,;:!?)'"])/gi,function(m,a,u){ var href=/^www\./i.test(u)?'https://'+u:u; if(!/^https?:\/\//i.test(href)) return m; return a+'<a class="ux-link" href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer nofollow ugc">'+u+'</a>'; }).replace(/(^|[\s(>])((?:\+|0)\d[\d\s().-]{6,}\d)(?=$|[\s).,;:!?<])/g,function(m,a,n){ return a+'<a class="ux-link" href="tel:'+n.replace(/[^\d+]/g,'')+'">'+n+'</a>'; }); };
 </script>
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
-<script src="/ftm-app.js?v=8187555ad6"></script>
+<script src="/ftm-app.js?v=49e8b2dcb6"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];

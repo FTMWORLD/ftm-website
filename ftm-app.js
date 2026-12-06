@@ -655,10 +655,6 @@
       open();
     });});
 
-    if((location.hash||'').toLowerCase()==='#login'){
-      if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
-      open();
-    }
     document.getElementById('authClose').addEventListener('click',close);
     overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)close();});
@@ -1142,6 +1138,10 @@
       this.setAttribute('aria-pressed',on?'true':'false');
       this.setAttribute('aria-label',on?'Hide password':'Show password');
     });
+    if((location.hash||'').toLowerCase()==='#login'){
+      if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+      open();
+    }
   })();
 
   window.FTM = window.FTM || {};

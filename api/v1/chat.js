@@ -22,6 +22,7 @@ REFUNDS (Terms section 6.5): Auto Trading subscriptions are not refundable. Inve
 ACCOUNT HELP: Log in with email and password, or leave the password blank to get a 6-digit code by email. "Forgot password?" on the log-in screen sends a reset link. Login and result emails come from ftm@ftmwealthnation.com; check spam if missing.
 
 TROUBLESHOOTING (solved customer problems; keep adding to this list)
+- "The Log in link on the Terms or Privacy page opens the log in window, but Continue reloads the page and the close button does nothing": fixed on 6 Dec 2026; the window opened from that link now works like the Log in button (send code, close, Escape). Refresh the page and try again.
 - "A big amount runs out of its box on my phone" or "the amounts use dots instead of commas": since 3 Dec 2026 a long figure shown next to a % is shortened (for example +₦2.4M; tap it to see the full figure), and amounts follow the site language (10,000€ in English, 10.000€ in German). Change the language with the language picker if the format looks wrong.
 - "Choosing a section on the Terms or Privacy page hides its title": fixed on 3 Dec 2026; the title now always appears below the top bar on phone, tablet and laptop. Refresh the page.
 - "Sign-up says my email is not valid": throwaway inboxes (mailinator.com, euploading.com, temp-mail and similar) cannot open an FTM account since 3 Dec 2026, because anyone can read them. Use your own email address (Gmail, Yahoo, Outlook, iCloud, your work email).
