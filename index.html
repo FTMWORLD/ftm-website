@@ -1668,6 +1668,8 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .pp-box h3{margin:0 0 16px;font-size:26px;color:var(--ink);letter-spacing:-.02em}
   .pp-x{position:absolute;top:14px;right:14px}
   .pp-sel select{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:14px 44px 14px 16px;border:2px solid var(--gold);border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1440' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;appearance:none;-webkit-appearance:none;cursor:pointer}
+  .pp-sel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+  .pp-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.pp-pill{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:2px solid var(--line,#e3e6ef);border-radius:14px;background:#fff;font:inherit;color:var(--ink,#0b1440);text-align:start;cursor:pointer;min-height:56px}.pp-pill span{font-size:13px;font-weight:600;color:var(--muted,#5b6480);line-height:1.2}.pp-pill b{font-size:18px;font-weight:800;line-height:1.15;white-space:nowrap}.pp-pill[aria-checked="true"]{border-color:var(--gold,#D4AF37);background:#fff8e3;box-shadow:0 0 0 1px var(--gold,#D4AF37)}.pp-pill:focus-visible{outline:2px solid var(--blue,#152a7a);outline-offset:2px}
   .pp-card{margin:16px 0 18px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#fff,#fff8e3);box-shadow:0 0 0 2px rgba(212,175,55,.55);display:flex;flex-direction:column;gap:10px}
   .pp-price b{font-size:40px;color:var(--ink);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;margin-right:8px}
   .pp-price .old{font-size:20px;font-weight:700;color:#5b6378;text-decoration:line-through;text-decoration-color:#e63946;margin-right:8px}
@@ -3769,6 +3771,7 @@ body.op-lock{overflow:hidden}
     <p class="eyebrow" style="color:var(--gold);margin:0 0 6px">FTM Auto Trading subscription</p>
     <h3 id="ppTitle">Choose your plan</h3>
     <label class="pp-sel"><select id="ppPlan"></select></label>
+    <div class="pp-pills" id="ppPills" role="radiogroup" aria-labelledby="ppTitle"></div>
     <div class="pp-card"><div class="pp-price"><s class="old" id="ppOld" data-no-i18n></s><b id="ppNow" data-no-i18n></b><span id="ppPer"></span></div><div class="plan-bonus" id="ppBonus"></div><p id="ppText"></p><p class="pp-sub" id="ppSub"></p></div>
     <a class="btn btn-red pp-go" id="ppGo" href="#">Continue</a>
     <ul class="pp-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Your money stays in your own broker account</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Pause or stop any time</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>FTM takes 0% of your profit</span></li></ul>
@@ -3789,14 +3792,19 @@ body.op-lock{overflow:hidden}
   ].filter(function(x){ return x.url; });
   var ov=document.getElementById('planPick'), sel=document.getElementById('ppPlan'), go=document.getElementById('ppGo'); if(!ov||!sel) return;
   function $(i){ return document.getElementById(i); }
-  function fill(){ sel.innerHTML=PLANS.map(function(x){ return '<option value="'+x.k+'"'+(x.def?' selected':'')+'>'+tr(x.name)+' · '+x.now+'</option>'; }).join(''); show(); }
+  function fill(){ sel.innerHTML=PLANS.map(function(x){ return '<option value="'+x.k+'"'+(x.def?' selected':'')+'>'+tr(x.name)+' · '+x.now+'</option>'; }).join('');
+    var pl=$('ppPills'); if(pl){ pl.innerHTML=PLANS.map(function(x){ return '<button type="button" class="pp-pill" role="radio" data-k="'+x.k+'"><span>'+tr(x.name)+'</span><b data-no-i18n>'+x.now+'</b></button>'; }).join(''); }
+    show(); }
   function show(){ var x=PLANS.filter(function(y){ return y.k===sel.value; })[0]||PLANS[0];
     $('ppNow').textContent=x.now; $('ppOld').textContent=x.old; $('ppOld').hidden=!x.old; $('ppPer').textContent=tr(x.per);
     $('ppBonus').textContent=tr(x.bonus); $('ppText').textContent=tr(x.text); $('ppSub').textContent=tr(x.sub);
-    go.setAttribute('href',x.url); go.removeAttribute('data-base'); }
-  function open(){ fill(); ov.hidden=false; document.documentElement.classList.add('pp-open'); setTimeout(function(){ try{ sel.focus({preventScroll:true}); }catch(e){} },60); }
+    go.setAttribute('href',x.url); go.removeAttribute('data-base');
+    [].forEach.call(document.querySelectorAll('#ppPills .pp-pill'),function(b){ var on=b.getAttribute('data-k')===x.k; b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; }); }
+  function open(){ fill(); ov.hidden=false; document.documentElement.classList.add('pp-open'); setTimeout(function(){ try{ (document.querySelector('#ppPills .pp-pill[aria-checked="true"]')||sel).focus({preventScroll:true}); }catch(e){} },60); }
   function close(){ ov.hidden=true; document.documentElement.classList.remove('pp-open'); }
   sel.addEventListener('change',show);
+  var pills=$('ppPills'); if(pills){ pills.addEventListener('click',function(e){ var b=e.target.closest('.pp-pill'); if(!b) return; sel.value=b.getAttribute('data-k'); show(); });
+    pills.addEventListener('keydown',function(e){ var k=e.key, l=[].slice.call(pills.querySelectorAll('.pp-pill')), i=l.indexOf(document.activeElement); if(i<0||!/^Arrow/.test(k)) return; e.preventDefault(); var n=l[(i+(k==='ArrowRight'||k==='ArrowDown'?1:l.length-1))%l.length]; sel.value=n.getAttribute('data-k'); show(); n.focus(); }); }
   ov.addEventListener('click',function(e){ if(e.target===ov||e.target.closest('.pp-x')) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) close(); });
   document.addEventListener('click',function(e){
