@@ -694,5 +694,9 @@
   {
     "date": "2026-12-06",
     "text": "Plan choice: all four plans (month, year, 5 years, lifetime) are now shown side by side with their prices; tap one to choose it."
+  },
+  {
+    "date": "2026-12-06",
+    "text": "On phones, the \"Complete your KYC\" note on the dashboard now reads as two clean lines (the title, then 1 minute) instead of breaking after a dot."
   }
 ]
