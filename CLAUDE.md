@@ -231,6 +231,10 @@ FTM MACHINE answers all three: it is in the market around the clock, has no emot
 ## Charts explain themselves (owner instruction, 10 November 2026)
 - Every chart, bar, pie or drawing in the client area shows its details on hover (tap on phones): date, money, %, trades. New charts must do the same (data-tip on each part, or a crosshair), and get a check in .github/tests/charts-hover.js.
 
+## Real reviews replace sample reviews (owner instruction, 6 December 2026)
+- "For every real review we get, we take out one fake on our site, until they are all real people." The review band on the homepage (#reviewMarquee) keeps 30 cards: each real review (a card with class rv-real, data-real, five Trustpilot stars, the person's own words unchanged, first name + initial, flag after the name, and a link to that review on Trustpilot) replaces one sample card, in both halves of the looping band. Add the removed name to REMOVED in .github/tests/real-reviews.js so it never comes back.
+- Remove first the samples that describe FTM wrongly (broker, spreads, deposits, demo account, learning material).
+
 ## No refunds, no guarantees (owner instruction, 12 November 2026)
 - Subscriptions are not refundable. FTM makes no satisfaction guarantee or "promise" of any kind. This is final and is not to be argued or discussed, on the site, in Ask here, or in proposals.
 
