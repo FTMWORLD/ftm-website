@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>FTM Trust engine | FTM MACHINE results</title>
-<link rel="preload" href="/perf-data.js?v=91de59dfb1" as="script">
+<link rel="preload" href="/perf-data.js?v=02659b11e6" as="script">
 <meta name="description" content="Every year, month, week and trade of FTM MACHINE on gold, Bitcoin, USD/JPY, US Tech 100, HK50, Boom 1000 and the All in one portfolio.">
 <link rel="canonical" href="https://www.ftmwealthnation.com/performance.html">
 <meta property="og:title" content="FTM Trust engine">
@@ -1036,7 +1036,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
 </div></div>
 
 
-<script src="/perf-data.js?v=91de59dfb1"></script>
+<script src="/perf-data.js?v=02659b11e6"></script>
 <script>
 
 let SIZE='100000';
@@ -1308,9 +1308,10 @@ function renderDays(key){
 }
 
 
-Object.keys(GMD).forEach(z=>Object.keys(GMD[z]).forEach(k=>{if(GS[z]&&GS[z][k])GS[z][k].months=GMD[z][k]}));
+let MLOAD=null;
+function loadMonths(){if(MLOAD)return MLOAD;MLOAD=new Promise(r=>{const sc=document.createElement('script');sc.src='/perf-months.js?v=55090f4028';sc.onload=()=>{const M=window.PM||{};[['GS',GS],['BS',BS],['SJ',SJ],['SU',SU],['SX',SX],['SHK',SHK],['SA',SA]].forEach(([n,o])=>{const d=M[n]||{};Object.keys(d).forEach(z=>Object.keys(d[z]).forEach(k=>{if(o[z]&&o[z][k])o[z][k].months=d[z][k]}))});r(true)};sc.onerror=()=>{MLOAD=null;sc.remove();r(false)};document.head.appendChild(sc)});return MLOAD}
+if(document.readyState==='complete')setTimeout(loadMonths,300);else addEventListener('load',()=>setTimeout(loadMonths,300));
 
-Object.keys(BMD).forEach(z=>Object.keys(BMD[z]).forEach(k=>{if(BS[z]&&BS[z][k])BS[z][k].months=BMD[z][k]}));
 const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const monLabel=k=>MONF[+k.slice(5)-1]+' '+k.slice(0,4);
 const fri=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+4);return t.toISOString().slice(0,7)};
@@ -1339,6 +1340,15 @@ function monthChart(st){
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Balance through the month"><line x1="${pl}" x2="${w-pr}" y1="${Y(st.start)}" y2="${Y(st.start)}" stroke="var(--line)" stroke-dasharray="4 4"/><path d="${area}" fill="${col}" opacity=".12"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>${vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${col}"/><text class="mc-amt" x="${X(i)+(i===0?-2:0)}" y="${Y(v)-9}" text-anchor="${an(i)}" style="fill:${css('--ink')};font-size:12px;font-weight:700">${sh(v)}</text><text x="${X(i)}" y="${h-6}" text-anchor="${an(i)}">${lab[i]}</text><rect x="${Math.max(0,X(i)-seg/2)}" y="0" width="${seg}" height="${h-pb}" fill="transparent" data-tip="${tipOf(v,i)}"/>`).join('')}</svg>`;
 }
 let mKey=null;
+function monthTrades(p,key){
+  const T=p.months&&p.months[key];$('m-trades').hidden=!T;
+  if(!p.months)loadMonths().then(ok=>{if(ok&&mKey===key&&!$('mback').hidden&&p.months)monthTrades(p,key)});
+  if(T){const row=t=>`<tr><td>${t.open||''}</td><td>${t.dir||''}</td><td>${t.hold||''}</td><td class="${t.pnl>0?'up':'down'}">${t.pnl<0||Object.is(t.pnl,-0)?pct(t.pnl,2).replace(/^(?!-)/,'-'):pct(t.pnl,2)}</td></tr>`;
+    const tbl=(list,none)=>list&&list.length?`<table class="mtable"><tr><th>Opened</th><th>Side</th><th>Held</th><th>Result</th></tr>${list.map(row).join('')}</table>`:`<p class="mnote">${none}</p>`;
+    $('m-trades-body').innerHTML=`<div class="mkpis m5">${[['Trades closed',T.trades,'positions closed this month'],['Winning trades',T.win+'%','closed in profit'],['Profit factor',T.pf||'No losses',T.pf?'gross profit ÷ gross loss':'no losing trades this month'],['Longest losing run',T.streak_loss+' trades','in a row'],['Balance drawdown','-'+Number(T.max_dd_intramonth).toFixed(1)+'%','deepest drop from the month\'s own high, closed trades']].map(([l,v,x])=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${x}</span></div>`).join('')}</div>
+    <div class="mgrid" style="margin-top:14px"><div><h4>Biggest losing trades</h4>${tbl(T.worst,'No losing trades this month.')}</div><div><h4>Biggest winning trades</h4>${tbl(T.best,'No winning trades this month.')}</div></div>
+    <p class="mnote" style="margin-top:10px">Result is the share of the balance when the trade opened, after commission and swap. Times are server time.</p>`}
+}
 function openMonth(key){
   const mc=secK('months'),p=P[mc],st=monthStats(p,key);mKey=key;
   $('m-title').textContent=monLabel(key)+' · '+MKT[mkt].name+(mkt==='gold'?' '+usd(+SIZE).replace(',000','k'):'')+' · '+NAMES[mc];
@@ -1353,12 +1363,7 @@ function openMonth(key){
   $('m-weeks').innerHTML='<tr><th>Week of</th><th>Return</th><th>Balance</th><th>Below high</th></tr>'+st.weeks.map(w=>`<tr><td>${w.start}</td><td class="${w.ret>=0?'up':'down'}">${pct(w.ret,2)}</td><td>${usd(w.bal)}</td><td>${w.dd.toFixed(1)}%</td></tr>`).join('');
   $('m-profiles').innerHTML='<tr><th>Risk profile</th><th>Return</th><th>Profit or loss</th></tr>'+Object.keys(NAMES).map(n=>{const s2=monthStats(P[n],key);return `<tr class="${n===mc?'cur':''}"><td>${NAMES[n]}</td><td class="${s2.ret>=0?'up':'down'}">${pct(s2.ret,2)}</td><td>${usd(s2.end-s2.start)}</td></tr>`}).join('');
   $('m-dd').innerHTML=st.eps.length?'<table class="mtable"><tr><th>From high</th><th>Low</th><th>Drop</th><th>Recovered</th></tr>'+st.eps.map(e=>`<tr><td>${e.peak}</td><td>${e.trough}</td><td class="down">-${e.dd}%</td><td>${e.rec||'not yet'}</td></tr>`).join('')+'</table><p class="mnote">Every larger drawdown that was running during this month.</p>':'<p class="mnote">No larger drawdown was running during this month.</p>';
-  const T=p.months&&p.months[key];$('m-trades').hidden=!T;
-  if(T){const row=t=>`<tr><td>${t.open||''}</td><td>${t.dir||''}</td><td>${t.hold||''}</td><td class="${t.pnl>0?'up':'down'}">${t.pnl<0||Object.is(t.pnl,-0)?pct(t.pnl,2).replace(/^(?!-)/,'-'):pct(t.pnl,2)}</td></tr>`;
-    const tbl=(list,none)=>list&&list.length?`<table class="mtable"><tr><th>Opened</th><th>Side</th><th>Held</th><th>Result</th></tr>${list.map(row).join('')}</table>`:`<p class="mnote">${none}</p>`;
-    $('m-trades-body').innerHTML=`<div class="mkpis m5">${[['Trades closed',T.trades,'positions closed this month'],['Winning trades',T.win+'%','closed in profit'],['Profit factor',T.pf||'No losses',T.pf?'gross profit ÷ gross loss':'no losing trades this month'],['Longest losing run',T.streak_loss+' trades','in a row'],['Balance drawdown','-'+Number(T.max_dd_intramonth).toFixed(1)+'%','deepest drop from the month\'s own high, closed trades']].map(([l,v,x])=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${x}</span></div>`).join('')}</div>
-    <div class="mgrid" style="margin-top:14px"><div><h4>Biggest losing trades</h4>${tbl(T.worst,'No losing trades this month.')}</div><div><h4>Biggest winning trades</h4>${tbl(T.best,'No winning trades this month.')}</div></div>
-    <p class="mnote" style="margin-top:10px">Result is the share of the balance when the trade opened, after commission and swap. Times are server time.</p>`}
+  monthTrades(p,key);
   $('m-candles-h').textContent=`${MKT[mkt].name} price this month, with every trade`;
   $('m-candles').hidden=mkt!=='gold';if(mkt==='gold')renderCandles(key);renderDays(key);
   $('mback').dataset.mk=mkt;document.querySelectorAll('.mz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===SIZE?'true':'false'));

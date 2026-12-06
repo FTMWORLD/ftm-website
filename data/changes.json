@@ -710,5 +710,9 @@
   {
     "date": "2026-12-06",
     "text": "Homepage: the background behind the headline now appears together with the first screen on phones, instead of a few seconds later."
+  },
+  {
+    "date": "2026-12-06",
+    "text": "Trust engine: the figures and charts appear much sooner on phones and slow connections."
   }
 ]

@@ -7057,7 +7057,7 @@ tick();setInterval(tick,5000);})();
 <script src="/sound.js?v=10" defer data-page="home"></script>
 <script>
 (function(){
-  var D='/perf-data.js?v=91de59dfb1', c=navigator.connection||navigator.mozConnection||navigator.webkitConnection, done=0;
+  var D='/perf-data.js?v=02659b11e6', c=navigator.connection||navigator.mozConnection||navigator.webkitConnection, done=0;
   if(c&&(c.saveData||/(^|-)2g$|^3g$/.test(c.effectiveType||''))) return;
   function add(){ ['/performance.html',D].forEach(function(u){ var l=document.createElement('link'); l.rel='prefetch'; l.href=u; document.head.appendChild(l); }); }
   function go(){ if(done) return; done=1; if(document.readyState==='complete') setTimeout(add,400); else addEventListener('load',function(){ setTimeout(add,1200); }); }

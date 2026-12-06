@@ -149,7 +149,7 @@
       ]
     },
     {
-      "source": "/(ftm-app|ftm-staff|ftm-dash|perf-data)\\.js",
+      "source": "/(ftm-app|ftm-staff|ftm-dash|perf-data|perf-months)\\.js",
       "headers": [
         {
           "key": "Cache-Control",
