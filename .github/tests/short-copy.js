@@ -41,5 +41,23 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
   ok(!errs.length, L+'no page errors ('+errs.join(' | ')+')');
   await p.close();
  }
+ // The trust engine (performance.html) says the same in few words too: short notes, a colour key for the month grid.
+ for(const [dev,vp] of [['laptop',{width:1366,height:850}],['small phone',{width:360,height:740}]]){
+  const p=await b.newPage({viewport:vp}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(()=>{try{localStorage.setItem('ftm-sound','off');localStorage.setItem('ftm_nudge','1')}catch(e){}});
+  await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+  await p.goto(BASE+'/performance.html',{waitUntil:'load'}); await p.waitForTimeout(1500);
+  const s=await p.evaluate(()=>{const vis=e=>e.getBoundingClientRect().height>0;
+   const notes=['#compare-a .note','#growth-a .note','#compare-a .hint'].map(q=>(document.querySelector(q)||{textContent:''}).textContent.trim());
+   const k=document.querySelector('#months-a .heat-key'); const r=k&&k.getBoundingClientRect();
+   return {lead:(document.getElementById('hero-lead')||{textContent:''}).textContent, notes, key:!!(k&&vis(k)&&r.right<=innerWidth+1), month:(document.querySelector('#months-a .note')||{textContent:''}).textContent, wide:document.documentElement.scrollWidth>innerWidth+1};});
+  const L='trust engine '+dev+': ';
+  ok(words(s.lead)<=14, L+'the opening line is short ('+words(s.lead)+' words)');
+  ok(s.notes.every(t=>t&&words(t)<=12), L+'chart notes stay short ('+s.notes.map(words).join(',')+' words)');
+  ok(s.key, L+'the month grid has its loss/gain colour key');
+  ok(/30 November 2026/.test(s.month), L+'the month note still says where the test ends');
+  ok(!s.wide&&!errs.length, L+'no overflow, no page errors ('+errs.join(' | ')+')');
+  await p.close();
+ }
  await b.close(); console.log(fails.length?'FAILED: '+fails.length:'SHORT COPY OK'); process.exit(fails.length?1:0);
 })();
