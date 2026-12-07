@@ -1,6 +1,7 @@
 // "Your money, working around the clock" (owner 7 Dec 2026): the three cards and the stats strip became one 24-hour dial
 // (market sessions, sweeping hand, automation gear, profit line inside, "24/7" in the centre) with the five markets
-// around it and the three promises beside it. Phone: the dial comes first, markets and the proof line sit under it.
+// around it and the three promises beside it. Phone: the dial comes first, the markets sit around it (tiny), the proof line
+// under it. Under the section the figures move (sideways on laptop, upwards on phones) with Vision 2030 under them (owner 7 Dec).
 // Checks: dial visible and round, 3 promises + 4 stats, markets and proof shown, nothing overflows or scrolls sideways,
 // German translated, the animation runs only while the dial is on screen; laptop 1440 + phones 390 and 360.
 // Run: node .github/tests/trust-dial.js [baseUrl]
@@ -20,9 +21,11 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.evaluate(()=>document.getElementById('tdDial').scrollIntoView({block:'center'})); await p.waitForTimeout(700);
     const s=await p.evaluate(()=>{ const d=document.getElementById('tdDial'), f=d.querySelector('.td-face').getBoundingClientRect(), sec=d.closest('section');
       const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0;};
-      const out=[...sec.querySelectorAll('.td-p,.td-p h3,.td-p p,.td-stats div,.td-mk li,.td-proof,.td-core b,.td-key span')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&(r.left<-1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2);}).map(e=>e.textContent.trim().slice(0,24));
+      const out=[...sec.querySelectorAll('.td-p,.td-p h3,.td-p p,.td-mk li,.td-proof,.td-core b,.td-key span')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&(r.left<-1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2);}).map(e=>e.textContent.trim().slice(0,24));
       return {run:d.classList.contains('td-run'), w:f.width, h:f.height, core:d.querySelector('.td-core b').textContent.trim(),
-        pill:[...sec.querySelectorAll('.td-p')].filter(vis).length, stats:[...sec.querySelectorAll('.td-stats div')].filter(vis).length,
+        pill:[...sec.querySelectorAll('.td-p')].filter(vis).length, stats:sec.querySelectorAll('.stats-track .stat:not([aria-hidden])').length,
+        anim:getComputedStyle(sec.querySelector('.stats-track')).animationName, vision:vis(sec.querySelector('.stats-vision'))?sec.querySelector('.stats-vision').textContent.trim():'',
+        sub:sec.querySelector('.trust-head p').textContent.trim(), around:[...sec.querySelectorAll('.td-mk li')].every(e=>{const r=e.getBoundingClientRect();return r.top>=f.top-14&&r.bottom<=f.bottom+14&&r.left>=-1&&r.right<=innerWidth+1;}),
         mk:[...sec.querySelectorAll('.td-mk li')].filter(vis).map(e=>e.textContent.trim()), proof:vis(sec.querySelector('.td-proof'))?sec.querySelector('.td-proof').textContent.trim():'',
         h3:[...sec.querySelectorAll('.td-p h3')].map(e=>e.textContent.trim()), auto:d.querySelector('.td-auto').textContent.trim(),
         gridTop:sec.querySelector('.td-p1').getBoundingClientRect().top, dialTop:f.top, out, wide:document.documentElement.scrollWidth>innerWidth+1};});
@@ -30,7 +33,10 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(s.run,n+'the dial moves while it is on screen');
     ok(s.w>=(name==='laptop'?440:280)&&Math.abs(s.w-s.h)<2,n+'the dial is big and round ('+Math.round(s.w)+'x'+Math.round(s.h)+')');
     ok(s.core==='24/7',n+'24/7 in the centre');
-    ok(s.pill===3&&s.stats===4,n+'3 promises and 4 figures are shown ('+s.pill+','+s.stats+')');
+    ok(s.pill===3&&s.stats===3,n+'3 promises and the 3 figures are shown ('+s.pill+','+s.stats+')');
+    ok(s.anim===(name==='laptop'?'marquee':'marquee-vertical')&&/2030/.test(s.vision),n+'the figures move ('+s.anim+') with Vision 2030 under them (owner 7 Dec)');
+    ok(s.around,n+'the five markets sit around the dial (owner 7 Dec: on phones too)');
+    if(lang==='en') ok(/^Automate your participation/.test(s.sub)&&s.proof==='7 of 7 years in profit',n+'subtitle starts with Automate; proof line without (backtest)');
     ok(s.mk.length===5&&s.proof.length>5,n+'5 markets and the proof line are shown '+JSON.stringify(s.mk));
     ok(!s.out.length&&!s.wide,n+'nothing overflows or scrolls sideways '+JSON.stringify(s.out));
     if(name!=='laptop') ok(s.dialTop<s.gridTop,n+'on phones the dial comes first');
