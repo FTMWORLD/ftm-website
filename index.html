@@ -225,6 +225,11 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .partner-card .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);background:var(--ink);padding:6px 10px;border-radius:99px;justify-self:start}
   .partner-card ul{margin:0;padding-left:18px;color:var(--text);display:grid;gap:6px;font-size:15px}
   .partner-card .btn{align-self:flex-start;margin-top:auto}.partner-card ul{margin-bottom:8px}.partner-card .tag{align-self:flex-start}
+  .pc-big{font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}.pc-big-s{font-size:26px;letter-spacing:-.02em;line-height:1.15}
+  .partner-card .pc-big+p{margin-top:-4px;color:var(--text)}
+  .partner-card .pc-chips{list-style:none;margin:2px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .pc-chips li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink)}
+  .pc-chips svg{width:16px;height:16px;flex:none;fill:none;stroke:#9A7414;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .partner-card.pc-ftm{box-shadow:0 0 0 2px var(--gold),0 18px 44px -18px rgba(212,175,55,.55)}.partner-card.pc-ftm .tag{background:linear-gradient(90deg,#D4AF37,#E3B62F);color:#0B1440}
   .partner-note{max-width:720px;margin:32px auto 0;text-align:center;font-size:14px;color:var(--muted)}
   @media (max-width:900px){.partner-grid{grid-template-columns:1fr}}
@@ -1547,6 +1552,14 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .auto-list{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:10px}
   .auto-list li{padding-left:28px;position:relative;color:rgba(255,255,255,.9)}
   .auto-list li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+  .auto-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .auto-chips li{padding:9px 15px 9px 11px;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(212,175,55,.38);background:rgba(255,255,255,.06);border-radius:999px;font-weight:600;font-size:14.5px;color:#fff;line-height:1.2}
+  .auto-chips li::before{display:none}
+  .auto-chips svg,.sec-chips svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sec-chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .sec-chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600;color:#fff}
+  @media (min-width:1001px){.how-line li{position:relative}.how-line li:not(:last-child)::after{content:"";position:absolute;z-index:2;right:-19px;top:30px;width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1440' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 4px #fff}}
+  @media (max-width:560px){.auto-chips li,.sec-chips li{font-size:13.5px}}
   .auto .feature-art.dark{background:none;overflow:visible;aspect-ratio:auto;border-radius:0}
   .auto .art-card{background:#fff}
   .auto-art-col[hidden],.busy-chart[hidden]{display:none!important}
@@ -2140,7 +2153,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     #platforms .feature-art{display:none}
     #platforms .feature{padding-block:18px;gap:0}
     #platforms .feature p{margin-bottom:12px}
-    .partner-card ul{display:none}
+    .partner-card ul:not(.pc-chips){display:none}
     .partner-card{gap:10px;padding:24px}
     .facts{gap:14px 16px;padding:22px;grid-template-columns:1fr 1fr!important}
     .mk-card .phone{width:min(100%,230px)!important}
@@ -2177,7 +2190,6 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   @media (max-width:760px) and (prefers-reduced-motion:reduce){.trust-head .marquee-track h2{animation:none;color:var(--ink);background:none}}
   @media (max-width:760px){
     .allday,#platforms{display:none}
-    .auto-list li:nth-child(n+3){display:none}
     .perf-tile{padding:20px 22px!important}
     .perf-grid>.pt-desk{display:none!important}
     .perf-grid>.perf-tile:nth-child(4){top:98px}
@@ -3659,9 +3671,9 @@ body.op-lock{overflow:hidden}
       <p data-i18n="trust.sub">FTM automates your participation in the financial market with profitable proven strategies.</p>
     </div>
     <div class="trust-cards">
-      <div class="trust-card"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg></span><h3 data-i18n="trust.c1">Verified Performance</h3><p>Every FTM MACHINE result is published with its drawdown, not just its return.</p></div>
-      <div class="trust-card"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><h3 data-i18n="trust.c2">Risk Transparency</h3><p>Max exposure, leverage and stop rules are stated upfront on every product. No surprises after you fund.</p></div>
-      <div class="trust-card"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><h3 data-i18n="trust.c3">Long-Term Philosophy</h3><p>We build for anyone who plans in years. Steady conditions, no gimmicks, and a team that answers.</p></div>
+      <div class="trust-card"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg></span><h3 data-i18n="trust.c1">Verified Performance</h3><p>Every result published, drawdown included.</p></div>
+      <div class="trust-card"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><h3 data-i18n="trust.c2">Risk Transparency</h3><p>Exposure, leverage and stops stated upfront.</p></div>
+      <div class="trust-card"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><h3 data-i18n="trust.c3">Long-Term Philosophy</h3><p>Built for years, with a team that answers.</p></div>
     </div>
     <div class="stats stats-marquee">
       <div class="marquee">
@@ -3689,8 +3701,8 @@ body.op-lock{overflow:hidden}
 <section class="auto" id="auto">
   <div class="container">
     <div class="feature">
-      <div><p class="eyebrow auto-eyebrow" style="color:var(--gold);margin-bottom:12px">Auto Trading</p><h3>FTM MACHINE trades the plan, not the mood</h3><p>Link your trading account and FTM MACHINE trades for you across gold, forex, crypto and stocks. Pause or withdraw any time.</p>
-        <ul class="auto-list"><li>No emotions: every trade follows the rules</li><li>Averaged 95–183% a year in the backtest since 2020</li><li>Runs 24/7 on the FTM trading engine, nothing to install</li></ul>
+      <div><p class="eyebrow auto-eyebrow" style="color:var(--gold);margin-bottom:12px">Auto Trading</p><h3>FTM MACHINE trades the plan, not the mood</h3><p>Gold, forex, crypto and stocks, traded in your own account.</p>
+        <ul class="auto-list auto-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>No emotions, fixed rules</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg><span>95–183% a year (backtest)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>24/7, nothing to install</span></li></ul>
         <a class="btn btn-red" href="#pricing">Explore FTM MACHINE</a></div>
       <div class="auto-art-col">
         <div class="feature-art dark"><div class="lcx" id="lcx">
@@ -3730,16 +3742,16 @@ body.op-lock{overflow:hidden}
 <section class="how" id="how">
   <div class="container">
     <h2 class="section-title" style="margin-bottom:16px" data-i18n="how.title">How FTM MACHINE works</h2>
-    <p class="perf-sub">No software to install. FTM runs the strategy in the cloud and your account receives the trades.</p>
-    <ol class="how-steps">
-      <li><b>Subscribe to FTM MACHINE</b><p>Choose a plan in a couple of minutes.</p><a class="btn btn-red btn-sm js-plans" href="#pricing">See subscription plans</a></li>
-      <li><b>Link a trading account</b><p>Link your MT5 account, or open one through FTM.</p><a class="btn btn-red btn-sm" href="#open-account" data-i18n="btn.open">Open account</a></li>
-      <li><b>Trading starts automatically</b><p>FTM MACHINE trades your account 24/7.</p><a class="btn btn-red btn-sm how-perf" href="/performance.html">See performance</a></li>
-      <li><b>Monitor from your dashboard</b><p>Track your results. Pause or withdraw any time.</p><button class="btn btn-red btn-sm js-login" type="button" data-i18n="btn.login">Log in</button></li>
+    <p class="perf-sub">No software. FTM MACHINE runs in the cloud.</p>
+    <ol class="how-steps how-line">
+      <li><b>Subscribe to FTM MACHINE</b><p>A plan in two minutes.</p><a class="btn btn-red btn-sm js-plans" href="#pricing">See subscription plans</a></li>
+      <li><b>Link a trading account</b><p>Your MT5, or open one with FTM.</p><a class="btn btn-red btn-sm" href="#open-account" data-i18n="btn.open">Open account</a></li>
+      <li><b>Trading starts automatically</b><p>24/7, in every market.</p><a class="btn btn-red btn-sm how-perf" href="/performance.html">See performance</a></li>
+      <li><b>Monitor from your dashboard</b><p>Pause or withdraw any time.</p><button class="btn btn-red btn-sm js-login" type="button" data-i18n="btn.login">Log in</button></li>
     </ol>
     <div class="how-security">
       <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
-      <div><b>Your funds stay yours</b><p>FTM never asks for withdrawal access. Your MT5 password is encrypted, and trading stops automatically if your subscription ends.</p></div>
+      <div><b>Your funds stay yours</b><ul class="sec-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg><span>No withdrawal access</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Encrypted MT5 password</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Stops when your plan ends</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -3748,11 +3760,11 @@ body.op-lock{overflow:hidden}
 <section class="perf" id="performance">
   <div class="container">
     <h2 class="section-title" style="margin-bottom:16px" data-i18n="perf.title">Performance you can verify</h2>
-    <p class="perf-sub">Every figure comes from the FTM MACHINE backtest since 2020 and is shown with its drawdown, losing periods included.</p>
+    <p class="perf-sub">Backtest since 2020, drawdowns included.</p>
     <div class="perf-grid">
-      <div class="perf-tile"><span>Average yearly return</span><b>95–183%</b><small>Portfolio backtest since 2020, from Conservative to Growth.</small></div>
-      <div class="perf-tile pt-desk"><span>Trades open at a time</span><b>3 to 6</b><small>Six market setups, each with its own rules.</small></div>
-      <div class="perf-tile pt-desk"><span>Risk profiles</span><b>3</b><small>Same strategy, different trade size.</small></div>
+      <div class="perf-tile"><span>Average yearly return</span><b>95–183%</b><small>Conservative to Growth.</small></div>
+      <div class="perf-tile pt-desk"><span>Trades open at a time</span><b>3 to 6</b><small>Six setups, each with its own rules.</small></div>
+      <div class="perf-tile pt-desk"><span>Risk profiles</span><b>3</b><small>Same strategy, other trade size.</small></div>
       <div class="perf-tile"><span>Profitable years, Portfolio</span><b>7 of 7</b><small>Every year since 2020.</small></div>
     </div>
     <div class="perf-cta"><a class="btn btn-gold" href="/performance.html">View performance record</a></div>
@@ -3939,11 +3951,11 @@ body.op-lock{overflow:hidden}
 <section class="partner" id="partner">
   <div class="container">
     <h2 class="section-title" style="margin-bottom:16px" data-i18n="partner.title">Partner with FTM</h2>
-    <p style="text-align:center;max-width:640px;margin:0 auto 48px;font-size:18px">Earn with FTM's own affiliate programme, or join Deriv's programmes through FTM as master affiliate.</p>
+    <p style="text-align:center;max-width:640px;margin:0 auto 48px;font-size:18px">Earn with FTM, or with Deriv through FTM.</p>
     <div class="partner-grid">
-      <div class="partner-card pc-ftm"><span class="tag">Most popular</span><h3>FTM affiliate programme</h3><p>Earn 10% of every subscription payment of the people you bring to FTM.</p><ul><li>10% of every payment, renewals included</li><li>Your own link and code: 5% off for the people you invite</li><li>Paid every month from €50</li></ul><a class="btn btn-red" href="#affiliate">Apply now</a></div>
-      <div class="partner-card"><span class="tag">With Deriv</span><h3>Deriv affiliate via FTM</h3><p>Refer people to Deriv and earn recurring commission.</p><ul><li>Revenue share or CPA plans</li><li>Marketing materials and landing pages</li><li>Onboarding support from the FTM team</li></ul><a class="btn btn-outline" href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Apply now</a></div>
-      <div class="partner-card"><span class="tag">For communities</span><h3>Introducing broker</h3><p>Bring your community and earn on what your members trade.</p><ul><li>Tiered rewards as your network grows</li><li>Sub-affiliate tracking</li><li>Dedicated partner manager</li></ul><a class="btn btn-outline" href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Apply now</a></div>
+      <div class="partner-card pc-ftm"><span class="tag">Most popular</span><h3>FTM affiliate programme</h3><b class="pc-big">10%</b><p>of every payment, renewals included.</p><ul class="pc-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>5% off with your code</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Paid monthly from €50</span></li></ul><a class="btn btn-red" href="#affiliate">Apply now</a></div>
+      <div class="partner-card"><span class="tag">With Deriv</span><h3>Deriv affiliate via FTM</h3><b class="pc-big pc-big-s">Revenue share or CPA</b><p>Recurring commission on people you refer.</p><ul class="pc-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l13 5V6zM16 9a3 3 0 0 1 0 6M6 13l1 6h3l-1-5"/></svg><span>Ready-made marketing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Set up by the FTM team</span></li></ul><a class="btn btn-outline" href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Apply now</a></div>
+      <div class="partner-card"><span class="tag">For communities</span><h3>Introducing broker</h3><b class="pc-big pc-big-s">Tiered rewards</b><p>Earn on what your community trades.</p><ul class="pc-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/></svg><span>Sub-affiliate tracking</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Your own partner manager</span></li></ul><a class="btn btn-outline" href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Apply now</a></div>
     </div>
     <p class="partner-note">Deriv is a separate company. Commission terms are set by Deriv and may change.</p>
   </div>
@@ -3956,7 +3968,7 @@ body.op-lock{overflow:hidden}
     <h2 class="section-title" data-i18n="steps.title">Get started in three steps</h2>
     <div class="steps-stack">
 <div class="step light">
-      <div class="txt"><h3 data-i18n="step.signup">Subscribe</h3><p>Choose your plan in minutes. Link a trading account afterwards.</p><a class="btn btn-red" href="#pricing">See the plans</a></div>
+      <div class="txt"><h3 data-i18n="step.signup">Subscribe</h3><p>A plan in minutes, then link your account.</p><a class="btn btn-red" href="#pricing">See the plans</a></div>
       <div class="visual"><div class="form-card"><label>Email<span>sam@example.com</span></label><label>Password<span>••••••••</span></label><a class="btn btn-red" href="#open-account">Create account</a></div></div>
     </div>
     <div class="step red">
@@ -4084,7 +4096,7 @@ body.op-lock{overflow:hidden}
 <section class="company" id="company">
   <div class="container">
     <div class="feature">
-      <div><p class="eyebrow" style="color:var(--gold);margin-bottom:12px">Company</p><h3 data-i18n="company.title">Registered and trading since 2021</h3><p>Follow The Market Ltd started in 2021 as a trading and investment business. Today it runs FTM MACHINE on secure cloud infrastructure for clients worldwide.</p></div>
+      <div><p class="eyebrow" style="color:var(--gold);margin-bottom:12px">Company</p><h3 data-i18n="company.title">Registered and trading since 2021</h3><p>Follow The Market Ltd, since 2021. FTM MACHINE runs on secure cloud servers for people worldwide.</p></div>
       <dl class="facts">
         <div><dt>Company</dt><dd>Follow The Market Ltd.</dd></div>
         <div><dt>Developer</dt><dd>FTM Team</dd></div>
@@ -4101,7 +4113,7 @@ body.op-lock{overflow:hidden}
 <section class="support" id="support">
   <div class="container">
     <div class="feature">
-      <div><h3 data-i18n="support.title">Get answers when you need them</h3><p>Our support team is available around the clock, wherever you are.</p><a class="link" href="mailto:ftmwebnation@gmail.com">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div><h3 data-i18n="support.title">Get answers when you need them</h3><p>Support around the clock, wherever you are.</p><a class="link" href="mailto:ftmwebnation@gmail.com">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="feature-art"><div class="online"><i></i>FTM Support is online</div><div class="bubble me">Hi, how do I set up FTM MACHINE?</div><div class="bubble them">Hi Sam! Choose a plan, then connect your MT5 account in your dashboard. FTM MACHINE starts trading for you.</div></div>
     </div>
   </div>
