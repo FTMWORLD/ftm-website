@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-08-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only 10 s clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 124,
+ "chord": 2,
+ "title": "The best month was a December",
+ "vote": {
+  "q": "This December, your money is…",
+  "a": "Sleeping",
+  "b": "Working"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "+88.38%",
+  "title": "Best month ever<br><b>In one December</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.8",
+ "fact": "f18",
+ "source": "social/plan/trust-facts.json f18 +88.38% Dec 2023",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: The best month in seven years? A December! Plus eighty-eight percent, in one month!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "BEST MONTH EVER",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "December 2023",
+     "size": 80,
+     "color": "white",
+     "d": 0.3
+    },
+    {
+     "t": "big",
+     "size": 220,
+     "color": "gold",
+     "d": 1.4,
+     "dur": 1.0,
+     "count": 88.38,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%"
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 38,
+     "color": "soft",
+     "d": 2.2
+    }
+   ],
+   "conf": 1.3,
+   "flash": true
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 0.9,
+   "items": [
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Your own account.",
+     "size": 88,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "tt": "best month december 2023 trading 👉 Best month ever: +88.38% In one December. All in one backtest on real market ticks, 2020–2026. Fixed rules, on your own account. This December, your money is… 🅰️ Sleeping 🅱️ Working. Reply 🅰️ or 🅱️ Link in bio #automatedtrading #investing #moneytips #fintech #ftmmachine",
+ "tt_title": "Its best month was a December",
+ "at_iso": "2026-12-08T20:30:00+01:00"
+}

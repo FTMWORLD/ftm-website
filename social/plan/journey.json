@@ -2502,6 +2502,256 @@
    ],
    "source": "/api/v1/community dayresult last24, 7 days chained (site seg), 29 Nov-5 Dec 2026",
    "auto": 1
+  },
+  {
+   "date": "2026-12-13-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "23 drops, 23 comebacks",
+   "vote": {
+    "q": "After a drop you…",
+    "a": "Panic",
+    "b": "Wait for the rules"
+   },
+   "open": "Jon: Twenty-three drops of ten percent or more. Twenty-three comebacks to a new high!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f10 23 of 23 drops recovered",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-08-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The best month was a December",
+   "vote": {
+    "q": "This December, your money is…",
+    "a": "Sleeping",
+    "b": "Working"
+   },
+   "open": "Jon: The best month in seven years? A December! Plus eighty-eight percent, in one month!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f18 +88.38% Dec 2023",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-14-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Balanced: never below +60% a year",
+   "vote": {
+    "q": "You are more…",
+    "a": "Balanced",
+    "b": "Growth"
+   },
+   "open": "Jon: The Balanced profile. Its weakest year? Still plus sixty percent!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f50 Balanced never below +60.17% a year",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-09-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Gold alone: +3,658%",
+   "vote": {
+    "q": "Gold for you is…",
+    "a": "Jewellery",
+    "b": "An investment"
+   },
+   "open": "Jon: Gold, on its own, since twenty twenty. Plus three thousand six hundred and fifty-eight percent!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-15-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Its worst 12 months: +22.4%",
+   "vote": {
+    "q": "Your worst year was…",
+    "a": "A loss",
+    "b": "Still a gain"
+   },
+   "open": "Jon: The worst twelve months since twenty twenty? Still plus twenty-two percent!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f08 weakest 12-month stretch +22.4%",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-10-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Bitcoin alone: +570%",
+   "vote": {
+    "q": "Bitcoin makes you…",
+    "a": "Nervous",
+    "b": "Curious"
+   },
+   "open": "Jon: Bitcoin, on its own, since twenty twenty. Plus five hundred and seventy percent! Up or down, fixed rules.",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f34 Bitcoin +570.4% Growth Jan 2020–Oct 2026",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-16-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "2026: the smallest dip yet",
+   "vote": {
+    "q": "Small dips make you…",
+    "a": "Calm",
+    "b": "Still nervous"
+   },
+   "open": "Jon: The deepest dip of twenty twenty-six so far? Just eight percent. The smallest of any year!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f29 deepest dip in 2026 so far 8%",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-11-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Hong Kong 50: +1,638%",
+   "vote": {
+    "q": "At 3 a.m. you are…",
+    "a": "Asleep",
+    "b": "Checking charts"
+   },
+   "open": "Jon: Hong Kong opens while you sleep. FTM Machine trades it anyway. Plus one thousand six hundred and thirty-eight percent!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f39 HK50 +1,638.2% Growth Aug 2022–Oct 2026",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-17-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "+183% a year, on average",
+   "vote": {
+    "q": "Your savings grew…",
+    "a": "Under 5%",
+    "b": "Over 5%"
+   },
+   "open": "Jon: Since twenty twenty, on average, every single year. Plus one hundred and eighty-three percent!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f04 +183.4% a year compounded over 6.9 years",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-12-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "76 of 78 half-years in profit",
+   "vote": {
+    "q": "Six months feels…",
+    "a": "Too long",
+    "b": "Short"
+   },
+   "open": "Jon: Take any six months in a row since twenty twenty. Seventy-six out of seventy-eight ended in profit!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f47 76 of 78 six-month stretches",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

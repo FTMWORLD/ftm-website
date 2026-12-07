@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-12-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only 10 s clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "bright",
+ "bpm": 124,
+ "chord": 2,
+ "title": "76 of 78 half-years in profit",
+ "vote": {
+  "q": "Six months feels…",
+  "a": "Too long",
+  "b": "Short"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "76 of 78",
+  "title": "Any 6 months in a row<br><b>in profit</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.8",
+ "fact": "f47",
+ "source": "social/plan/trust-facts.json f47 76 of 78 six-month stretches",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Take any six months in a row since twenty twenty. Seventy-six out of seventy-eight ended in profit!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "ANY 6 MONTHS IN A ROW",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "In profit",
+     "size": 80,
+     "color": "white",
+     "d": 0.3
+    },
+    {
+     "t": "big",
+     "size": 220,
+     "color": "green",
+     "d": 1.4,
+     "dur": 1.0,
+     "count": 76,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 78"
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 38,
+     "color": "soft",
+     "d": 2.2
+    }
+   ],
+   "conf": 1.3,
+   "flash": true
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 0.9,
+   "items": [
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Your own account.",
+     "size": 88,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "tt": "6 months investing results 👉 Any 6 months in a row: 76 of 78 in profit. All in one backtest on real market ticks, 2020–2026. Fixed rules, on your own account. Six months feels… 🅰️ Too long 🅱️ Short. Reply 🅰️ or 🅱️ Link in bio #automatedtrading #investing #moneytips #fintech #ftmmachine",
+ "tt_title": "76 of 78 half-years in profit",
+ "at_iso": "2026-12-12T20:30:00+01:00"
+}

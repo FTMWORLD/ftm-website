@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-16-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only 10 s clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "bright",
+ "bpm": 124,
+ "chord": 2,
+ "title": "2026: the smallest dip yet",
+ "vote": {
+  "q": "Small dips make you…",
+  "a": "Calm",
+  "b": "Still nervous"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "8%",
+  "title": "Deepest dip of 2026<br><b>the smallest of any year</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.8",
+ "fact": "f29",
+ "source": "social/plan/trust-facts.json f29 deepest dip in 2026 so far 8%",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: The deepest dip of twenty twenty-six so far? Just eight percent. The smallest of any year!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "2026 SO FAR",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Deepest dip inside the year",
+     "size": 80,
+     "color": "white",
+     "d": 0.3
+    },
+    {
+     "t": "big",
+     "size": 220,
+     "color": "green",
+     "d": 1.4,
+     "dur": 1.0,
+     "count": 8,
+     "dp": 0,
+     "pre": "",
+     "suf": "%"
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2020–2026",
+     "size": 38,
+     "color": "soft",
+     "d": 2.2
+    }
+   ],
+   "conf": 1.3,
+   "flash": true
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 0.9,
+   "items": [
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Your own account.",
+     "size": 88,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "tt": "smallest drawdown 2026 trading 👉 Deepest dip of 2026: 8% the smallest of any year. All in one backtest on real market ticks, 2020–2026. Fixed rules, on your own account. Small dips make you… 🅰️ Calm 🅱️ Still nervous. Reply 🅰️ or 🅱️ Link in bio #automatedtrading #investing #moneytips #fintech #ftmmachine",
+ "tt_title": "2026: the smallest dip yet",
+ "at_iso": "2026-12-16T20:30:00+01:00"
+}

@@ -1,0 +1,95 @@
+{
+ "id": "2026-12-11-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only 10 s clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "news",
+ "bpm": 124,
+ "chord": 2,
+ "title": "Hong Kong 50: +1,638%",
+ "vote": {
+  "q": "At 3 a.m. you are…",
+  "a": "Asleep",
+  "b": "Checking charts"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "+1,638.2%",
+  "title": "Hong Kong 50<br><b>Since August 2022</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.8",
+ "fact": "f39",
+ "source": "social/plan/trust-facts.json f39 HK50 +1,638.2% Growth Aug 2022–Oct 2026",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Hong Kong opens while you sleep. FTM Machine trades it anyway. Plus one thousand six hundred and thirty-eight percent!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "HONG KONG 50",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "While you sleep",
+     "size": 80,
+     "color": "white",
+     "d": 0.3
+    },
+    {
+     "t": "big",
+     "size": 220,
+     "color": "gold",
+     "d": 1.4,
+     "dur": 1.0,
+     "count": 1638.2,
+     "dp": 1,
+     "pre": "+",
+     "suf": "%",
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Backtest · real market ticks · 2022–2026",
+     "size": 38,
+     "color": "soft",
+     "d": 2.2
+    }
+   ],
+   "conf": 1.3,
+   "flash": true
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 0.9,
+   "items": [
+    {
+     "t": "line",
+     "text": "Fixed rules.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Your own account.",
+     "size": 88,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ],
+ "tt": "hong kong 50 trading while you sleep 👉 Hong Kong 50: +1,638.2% Since August 2022. Growth backtest on real market ticks, 2020–2026. Fixed rules, on your own account. At 3 a.m. you are… 🅰️ Asleep 🅱️ Checking charts. Reply 🅰️ or 🅱️ Link in bio #automatedtrading #investing #moneytips #fintech #ftmmachine",
+ "tt_title": "Hong Kong 50 while you sleep",
+ "at_iso": "2026-12-11T20:30:00+01:00"
+}
