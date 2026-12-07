@@ -4593,8 +4593,16 @@
         $('ivcBreak').textContent = r>=0
           ? eur(a)+' capital + '+eur(profit)+' profit share'
           : 'Your deposit after a '+Math.abs(r)+'% loss';
+        var T=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }, tl=$('ivcTl');
+        if(tl){
+          var steps=[[T('Month {}').replace('{}',1),T('You join')]];
+          [13,25,37,49].forEach(function(m){ if(m<12*Y) steps.push([T('Month {}').replace('{}',m),T('20% unlocks')]); });
+          steps.push([T('End of year {}').replace('{}',Y),T('Capital + the rest')]);
+          tl.textContent=''; steps.forEach(function(s,i){ var li=document.createElement('li'); if(i===steps.length-1) li.className='end'; var b=document.createElement('b'), sp=document.createElement('span'); b.textContent=s[0]; sp.textContent=s[1]; li.appendChild(b); li.appendChild(sp); tl.appendChild(li); });
+          tl.hidden=!(r>0);
+        }
         $('ivcNote').textContent = r>0
-          ? 'In months 13, 25, 37 and 49, 20% of your profit share unlocks. Unlocked amounts stay available until you take them. At the end of year 5 you receive your capital and all remaining profit share. If you withdraw nothing, you receive it all then.'
+          ? 'Unlocked amounts stay available until you take them.'
           : 'Your capital is at risk. If the account is down over your period there is no profit share, and you get back less than you invested.';
       }
       [amt,ret,join,yrs].forEach(function(i){ i.addEventListener('input',calc); });

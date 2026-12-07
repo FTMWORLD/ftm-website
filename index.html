@@ -1166,6 +1166,15 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .inv-out .big .ivc-year{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15);color:var(--gold-light);font-weight:700;font-size:15px}
   .inv-out .big b{color:var(--gold-light);font-size:30px}
   .inv-out-note{font-size:13px;color:var(--muted);line-height:1.5}
+  .ivt{list-style:none;margin:16px 0 8px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative}
+  .ivt::before{content:"";position:absolute;left:8%;right:8%;top:6px;height:2px;background:linear-gradient(90deg,var(--gold),#E3B62F)}
+  .ivt li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:20px 2px 0;min-width:0}
+  .ivt li::before{content:"";position:absolute;top:0;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid var(--gold);box-sizing:border-box}
+  .ivt li.end::before{background:var(--gold);width:16px;height:16px;margin-left:-8px;top:-1px}
+  .ivt b{font-size:12px;color:var(--ink);line-height:1.2}
+  .ivt span{font-size:11.5px;color:var(--muted);line-height:1.25}
+  .ivt li.end span{color:#9A7414;font-weight:700}
+  @media (max-width:520px){.ivt{grid-auto-flow:row;grid-auto-columns:auto;gap:12px;margin:18px 0 10px}.ivt::before{left:6px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),#E3B62F)}.ivt li{flex-direction:row;align-items:baseline;justify-content:flex-start;text-align:left;gap:8px;padding:0 0 0 28px}.ivt li::before{top:2px;left:0;margin-left:0}.ivt li.end::before{top:1px;left:-1px;margin-left:0}.ivt b{font-size:13.5px;flex:none}.ivt span{font-size:13px}}
   .inv-risk{margin-top:26px;background:rgba(229,50,62,.14);border:1px solid rgba(229,50,62,.4);border-radius:16px;padding:18px 22px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.9)}
   .inv-risk b{color:#fff}
   .inv-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
@@ -3937,6 +3946,7 @@ body.op-lock{overflow:hidden}
           <div><span>Your profit share</span><b id="ivcPct">&mdash;</b></div><div><span>Contract ends</span><b id="ivcEnd">&mdash;</b></div>
           <div class="big"><span>Payable to you</span><b id="ivcEur">&mdash;</b><small id="ivcBreak">&mdash;</small><small id="ivcYear" class="ivc-year">&mdash;</small></div>
         </div>
+        <ol class="ivt" id="ivcTl" hidden></ol>
         <p class="inv-out-note" id="ivcNote"></p>
       </div>
     </div>
@@ -5367,7 +5377,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=cb0b562516"></script>
+<script src="/ftm-app.js?v=d7e3731f3f"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];

@@ -21,7 +21,7 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
    const over=[...document.querySelectorAll('.auto-chips li,.sec-chips li,.pc-chips li,.trust-card,.partner-card,.how-steps li > *')].filter(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.textContent.trim().slice(0,30));
    return {trust:txt('.trust-card p'), steps:txt('.how-steps li p'), sub:txt('#how .perf-sub,#performance .perf-sub'), tiles:txt('.perf-tile small'),
      auto:[...document.querySelectorAll('.auto-chips li')].filter(vis).length, sec:[...document.querySelectorAll('.sec-chips li')].filter(vis).length,
-     stepN:[...document.querySelectorAll('.how-steps li')].filter(vis).length, pc:[...document.querySelectorAll('.partner-card .pc-chips li')].filter(vis).length, pcFtm:(document.querySelector('.pc-ftm')||{textContent:''}).textContent, autoP:(document.querySelector('#auto .feature p:not(.eyebrow)')||{textContent:''}).textContent, over, wide:document.documentElement.scrollWidth>innerWidth+1};
+     stepN:[...document.querySelectorAll('.how-steps li')].filter(vis).length, tl:(()=>{const t=document.querySelector('.calc-toggle'); const c=document.querySelector('#ivCalc .calc-toggle'); if(c&&getComputedStyle(c).display!=='none') c.click(); const L=[...document.querySelectorAll('#ivcTl li')]; return {n:L.length, last:L.length?L[L.length-1].className:'', over:L.filter(e=>e.scrollWidth>e.clientWidth+2).length}; })(), pc:[...document.querySelectorAll('.partner-card .pc-chips li')].filter(vis).length, pcFtm:(document.querySelector('.pc-ftm')||{textContent:''}).textContent, autoP:(document.querySelector('#auto .feature p:not(.eyebrow)')||{textContent:''}).textContent, over, wide:document.documentElement.scrollWidth>innerWidth+1};
   });
   const L=dev+' '+lang+': ';
   if(lang==='en'){
@@ -34,6 +34,7 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
   ok(s.auto===3, L+'the three Auto Trading chips are shown ('+s.auto+')');
   ok(s.sec===3, L+'the three "Your funds stay yours" chips are shown ('+s.sec+')');
   ok(s.stepN===4, L+'all four steps are shown');
+  ok(s.tl.n===6&&s.tl.last==='end'&&!s.tl.over, L+'the investment payout shows as a 6-step timeline ending with capital + the rest ('+s.tl.n+' steps)');
   ok(s.pc===6, L+'the partner cards show their key points as chips, phone included ('+s.pc+' of 6)');
   ok(/10%/.test(s.pcFtm)&&/5%/.test(s.pcFtm)&&/50/.test(s.pcFtm), L+'the FTM affiliate card keeps 10%, 5% off and the 50 minimum');
   ok(!s.over.length && !s.wide, L+'nothing overflows ('+s.over.join(' | ')+')');
