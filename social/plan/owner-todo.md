@@ -46,7 +46,7 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 2. [ ] (2 Dec: you will try) Trustpilot: send members https://www.trustpilot.com/evaluate/ftmwealthnation.com (no TrustBox code needed: review-display widgets are paid; decide on a paid plan at about 20 reviews)
 3. [x] (2 Dec: you and your wife do this) Every day: answer comments and messages a few minutes after each post
 4. [ ] (2 Dec: parked until there is money) Ad test: Meta Ads Manager + payment card, then say "ads ready" (EUR 10 a day for 7 days)
-5. [ ] Instagram collaborators accept the 13:00 invites; send new names
+5. [x] (7 Dec: you said keep adding them) Instagram collaborators: we keep inviting 3 a day on the 13:00 posts from 18 Dec; they accept in their own app. Send new names whenever you have them
 6. [ ] Every day: forward the 6 p.m. video to WhatsApp status/groups (link ftmwealthnation.com/?start=wa)
 7. [x] (2 Dec: number 7309997 and ftmwebnation@gmail.com added in every language; no address, as you said) Privacy page: company address, registration number, privacy contact email
 8. [x] (you said 2 Dec: the lawyer reviewed the privacy page) Lawyer review of the Terms and Privacy pages before scaling ads
@@ -63,5 +63,5 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 19. [ ] (customer review 2 Dec) Stripe Dashboard → Settings → Payment methods → Link → turn off. The green "Link" button next to Apple Pay sends an SMS code to the customer's phone and confuses people; Apple Pay, Google Pay and cards stay. 30 seconds, reversible.
 20. [ ] (viral research 3 Dec) Open an official FTM WhatsApp Channel (WhatsApp → Updates → + → New channel, name "FTM Wealth Nation") and send me its link; every video then also goes there, ready for people to forward to their status and groups
 21. [ ] (viral research 3 Dec) Your decision: (a) an extra 9–12 s TikTok-only clip at 20:30 each day (TikTok rewards more posts while an account is small); (b) you or a staff member reply to every comment in the first hour after each post (Metricool cannot reply)
-22. [ ] (3 Dec) Autopilot: 09:30 and 18:00 videos are scheduled in Metricool for 4–17 Dec (5 platforms each); Telegram, the Community feed, result emails and the monthly letter run by themselves. From 18 Dec, new videos need a Claude session again: start one by 17 Dec.
-23. [ ] (7 Dec) Images for 18–24 Dec: paste the image prompts of social/plan/december-plan-2.md into ChatGPT (9:16, one set per video, 39 pictures) and send them back named as in the plan (e.g. 2026-12-18-0930-01.jpg) by 17 Dec. Without them the videos are built from our own animation.
+22. [x] (7 Dec: no action needed, this session takes over on 18 Dec) Autopilot: 09:30 and 18:00 videos are scheduled in Metricool for 4–17 Dec (5 platforms each); Telegram, the Community feed, result emails and the monthly letter run by themselves. From 18 Dec, new videos need a Claude session again: start one by 17 Dec.
+23. [ ] (7 Dec) Pictures for 18–24 Dec (39): top up Runway with about USD 10 (runwayml.com → Developer → Billing; 2 credits left, a picture costs about 8) and I make them all myself. Otherwise paste the prompts of social/plan/december-plan-2.md into ChatGPT as before, by 17 Dec. Replaces 01b.
