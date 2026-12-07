@@ -1,0 +1,42 @@
+// "Your money, working around the clock" (owner 7 Dec 2026): the three cards and the stats strip became one 24-hour dial
+// (market sessions, sweeping hand, automation gear, profit line inside, "24/7" in the centre) with the five markets
+// around it and the three promises beside it. Phone: the dial comes first, markets and the proof line sit under it.
+// Checks: dial visible and round, 3 promises + 4 stats, markets and proof shown, nothing overflows or scrolls sideways,
+// German translated, the animation runs only while the dial is on screen; laptop 1440 + phones 390 and 360.
+// Run: node .github/tests/trust-dial.js [baseUrl]
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
+const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
+const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+(async()=>{ const b=await pw.chromium.launch();
+  for(const [name,opt] of [['laptop',{viewport:{width:1440,height:900}}],['390',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['360',{viewport:{width:360,height:640},isMobile:true,hasTouch:true}]]) for(const lang of ['en','de']){
+    const c=await b.newContext(opt);
+    await c.addInitScript(()=>{ try{ localStorage.setItem('ftm-sound','off'); localStorage.setItem('ftm_nudge','1'); localStorage.setItem('ftm_nudge_c','9'); }catch(e){} });
+    const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.route('**/api/v1/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
+    await p.goto(BASE+'/'+(lang==='en'?'':'?lang='+lang),{waitUntil:'load'}); await p.waitForTimeout(1200);
+    const n=name+' '+lang+': ';
+    const off=await p.evaluate(()=>document.getElementById('tdDial').classList.contains('td-run'));
+    await p.evaluate(()=>document.getElementById('tdDial').scrollIntoView({block:'center'})); await p.waitForTimeout(700);
+    const s=await p.evaluate(()=>{ const d=document.getElementById('tdDial'), f=d.querySelector('.td-face').getBoundingClientRect(), sec=d.closest('section');
+      const vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0;};
+      const out=[...sec.querySelectorAll('.td-p,.td-p h3,.td-p p,.td-stats div,.td-mk li,.td-proof,.td-core b,.td-key span')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&(r.left<-1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2);}).map(e=>e.textContent.trim().slice(0,24));
+      return {run:d.classList.contains('td-run'), w:f.width, h:f.height, core:d.querySelector('.td-core b').textContent.trim(),
+        pill:[...sec.querySelectorAll('.td-p')].filter(vis).length, stats:[...sec.querySelectorAll('.td-stats div')].filter(vis).length,
+        mk:[...sec.querySelectorAll('.td-mk li')].filter(vis).map(e=>e.textContent.trim()), proof:vis(sec.querySelector('.td-proof'))?sec.querySelector('.td-proof').textContent.trim():'',
+        h3:[...sec.querySelectorAll('.td-p h3')].map(e=>e.textContent.trim()), auto:d.querySelector('.td-auto').textContent.trim(),
+        gridTop:sec.querySelector('.td-p1').getBoundingClientRect().top, dialTop:f.top, out, wide:document.documentElement.scrollWidth>innerWidth+1};});
+    ok(!off,n+'the dial stands still while it is off screen');
+    ok(s.run,n+'the dial moves while it is on screen');
+    ok(s.w>=(name==='laptop'?440:280)&&Math.abs(s.w-s.h)<2,n+'the dial is big and round ('+Math.round(s.w)+'x'+Math.round(s.h)+')');
+    ok(s.core==='24/7',n+'24/7 in the centre');
+    ok(s.pill===3&&s.stats===4,n+'3 promises and 4 figures are shown ('+s.pill+','+s.stats+')');
+    ok(s.mk.length===5&&s.proof.length>5,n+'5 markets and the proof line are shown '+JSON.stringify(s.mk));
+    ok(!s.out.length&&!s.wide,n+'nothing overflows or scrolls sideways '+JSON.stringify(s.out));
+    if(name!=='laptop') ok(s.dialTop<s.gridTop,n+'on phones the dial comes first');
+    if(lang==='de') ok(s.auto==='Automatisch'&&s.mk.includes('Aktienindizes')&&/Gewinn/.test(s.proof)&&!s.h3.includes('Verified Performance'),n+'German: '+s.auto+' / '+s.proof);
+    ok(!errs.length,n+'no page errors '+errs.join(' | ').slice(0,200));
+    await c.close();
+  }
+  await b.close(); console.log(fails?fails+' failed':'0 failed'); process.exit(fails?1:0);
+})();

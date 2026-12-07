@@ -2248,5 +2248,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Tam adı brokerınızın karşılama e-postasında veya MT5'te Dosya, İşlem Hesabına Giriş altında bulabilirsiniz.",
 "The master password your broker sent with the account.": "Brokerınızın hesapla birlikte gönderdiği ana şifre.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Ücretsiz hesap.</b> FTM ana hesabını görüyorsunuz. Kendi hesabınızda çalıştırmak için abone olun.",
-"About {} a month": "Ayda yaklaşık {}"
+"About {} a month": "Ayda yaklaşık {}",
+"Automatic": "Otomatik",
+"Sydney": "Sidney",
+"Tokyo": "Tokyo",
+"London": "Londra",
+"New York": "New York",
+"Market sessions, UTC": "Piyasa seansları, UTC",
+"7 of 7 years in profit (backtest)": "7 yılın 7'sinde kâr (backtest)",
+"Crypto": "Kriptolar",
+"Indices": "Hisse Endeksleri"
 }

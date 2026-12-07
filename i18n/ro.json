@@ -2248,5 +2248,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Numele exact îl găsești în e-mailul de bun venit de la broker sau în MT5 la Fișier, Autentificare la contul de tranzacționare.",
 "The master password your broker sent with the account.": "Parola principală trimisă de broker odată cu contul.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Cont gratuit.</b> Vezi contul principal FTM. Abonează-te ca să-l rulezi pe propriul cont.",
-"About {} a month": "Circa {} pe lună"
+"About {} a month": "Circa {} pe lună",
+"Automatic": "Automat",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "Londra",
+"New York": "New York",
+"Market sessions, UTC": "Sesiuni de piață, UTC",
+"7 of 7 years in profit (backtest)": "7 din 7 ani pe profit (backtest)",
+"Crypto": "Criptomonede",
+"Indices": "Indici bursieri"
 }

@@ -2248,5 +2248,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Aniq nomni broker xush kelibsiz xatida yoki MT5 da File, Login to Trade Account ostida topasiz.",
 "The master password your broker sent with the account.": "Brokeringiz hisob bilan birga yuborgan asosiy parol.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Bepul hisob.</b> Siz FTM asosiy hisobini ko‘ryapsiz. Uni o‘z hisobingizda ishga tushirish uchun obuna bo‘ling.",
-"About {} a month": "Oyiga taxminan {}"
+"About {} a month": "Oyiga taxminan {}",
+"Automatic": "Avtomatik",
+"Sydney": "Sidney",
+"Tokyo": "Tokio",
+"London": "London",
+"New York": "Nyu-York",
+"Market sessions, UTC": "Bozor sessiyalari, UTC",
+"7 of 7 years in profit (backtest)": "7 yildan 7 tasida foyda (backtest)",
+"Crypto": "Kriptolar",
+"Indices": "Aksiya indekslari"
 }

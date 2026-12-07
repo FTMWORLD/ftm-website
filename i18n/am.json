@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ትክክለኛው ስም በደላላዎ የእንኳን ደህና መጡ ኢሜይል ወይም በMT5 ውስጥ በFile, Login to Trade Account ስር ይገኛል።",
 "The master password your broker sent with the account.": "ደላላዎ ከመለያው ጋር የላከው ዋና የይለፍ ቃል።",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ነፃ መለያ።</b> የFTM ዋና መለያን እያዩ ነው። በራስዎ መለያ ላይ እንዲሠራ ይመዝገቡ።",
-"About {} a month": "በወር ወደ {} ገደማ"
+"About {} a month": "በወር ወደ {} ገደማ",
+"Automatic": "ራስ-ሰር",
+"Sydney": "ሲድኒ",
+"Tokyo": "ቶኪዮ",
+"London": "ለንደን",
+"New York": "ኒው ዮርክ",
+"Market sessions, UTC": "የገበያ ክፍለ ጊዜዎች፣ UTC",
+"7 of 7 years in profit (backtest)": "ከ7 ዓመታት 7ቱ በትርፍ (backtest)",
+"Crypto": "ክሪፕቶዎች",
+"Indices": "የአክሲዮን ኢንዴክሶች"
 }

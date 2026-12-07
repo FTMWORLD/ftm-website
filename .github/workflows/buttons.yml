@@ -90,6 +90,7 @@ jobs:
           node .github/tests/login-hash.js http://localhost:8765
           node .github/tests/signup-proof.js http://localhost:8765
           node .github/tests/plan-tiles.js http://localhost:8765
+          node .github/tests/trust-dial.js http://localhost:8765
           node .github/tests/kyc-banner-lines.js http://localhost:8765
           node .github/tests/head-speed.js http://localhost:8765
           node .github/tests/perf-section-profile.js http://localhost:8765

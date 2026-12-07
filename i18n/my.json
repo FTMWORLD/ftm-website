@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "အမည်အတိအကျကို သင့်ဘရိုကာ၏ ကြိုဆိုသောအီးမေးလ်တွင် သို့မဟုတ် MT5 ရှိ File, Login to Trade Account အောက်တွင် တွေ့ရမည်။",
 "The master password your broker sent with the account.": "သင့်ဘရိုကာက အကောင့်နှင့်အတူ ပို့ပေးသော မာစတာစကားဝှက်။",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>အခမဲ့ အကောင့်။</b> သင်သည် FTM မာစတာကို ကြည့်နေသည်။ သင့်ကိုယ်ပိုင်အကောင့်တွင် လည်ပတ်စေရန် စာရင်းသွင်းပါ။",
-"About {} a month": "တစ်လလျှင် {} ခန့်"
+"About {} a month": "တစ်လလျှင် {} ခန့်",
+"Automatic": "အလိုအလျောက်",
+"Sydney": "ဆစ်ဒနီ",
+"Tokyo": "တိုကျို",
+"London": "လန်ဒန်",
+"New York": "နယူးယောက်",
+"Market sessions, UTC": "စျေးကွက်ချိန်များ၊ UTC",
+"7 of 7 years in profit (backtest)": "၇ နှစ်တွင် ၇ နှစ်လုံး အမြတ် (backtest)",
+"Crypto": "ခရစ်ပ်တိုများ",
+"Indices": "စတော့အင်ဒက်စ်များ"
 }

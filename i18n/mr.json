@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "नेमके नाव तुमच्या ब्रोकरच्या स्वागत ईमेलमध्ये किंवा MT5 मध्ये File, Login to Trade Account येथे मिळेल.",
 "The master password your broker sent with the account.": "तुमच्या ब्रोकरने खात्यासोबत पाठवलेला मास्टर पासवर्ड.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>मोफत खाते.</b> तुम्ही FTM मास्टर पाहत आहात. ते तुमच्या स्वतःच्या खात्यावर चालवण्यासाठी सदस्यता घ्या.",
-"About {} a month": "महिन्याला सुमारे {}"
+"About {} a month": "महिन्याला सुमारे {}",
+"Automatic": "स्वयंचलित",
+"Sydney": "सिडनी",
+"Tokyo": "टोकियो",
+"London": "लंडन",
+"New York": "न्यूयॉर्क",
+"Market sessions, UTC": "बाजार सत्रे, UTC",
+"7 of 7 years in profit (backtest)": "7 पैकी 7 वर्षे नफ्यात (बॅकटेस्ट)",
+"Crypto": "क्रिप्टो",
+"Indices": "स्टॉक इंडिसेस"
 }

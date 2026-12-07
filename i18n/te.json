@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ఖచ్చితమైన పేరు మీ బ్రోకర్ వెల్కమ్ ఇమెయిల్‌లో లేదా MT5లో File, Login to Trade Account కింద దొరుకుతుంది.",
 "The master password your broker sent with the account.": "ఖాతాతో పాటు మీ బ్రోకర్ పంపిన మాస్టర్ పాస్‌వర్డ్.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ఉచిత ఖాతా.</b> మీరు FTM మాస్టర్‌ను చూస్తున్నారు. దీన్ని మీ సొంత ఖాతాలో నడపడానికి సబ్‌స్క్రైబ్ చేయండి.",
-"About {} a month": "నెలకు సుమారు {}"
+"About {} a month": "నెలకు సుమారు {}",
+"Automatic": "ఆటోమేటిక్",
+"Sydney": "సిడ్నీ",
+"Tokyo": "టోక్యో",
+"London": "లండన్",
+"New York": "న్యూయార్క్",
+"Market sessions, UTC": "మార్కెట్ సెషన్లు, UTC",
+"7 of 7 years in profit (backtest)": "7లో 7 సంవత్సరాలూ లాభంలో (బ్యాక్‌టెస్ట్)",
+"Crypto": "క్రిప్టోలు",
+"Indices": "స్టాక్ ఇండిసెస్"
 }

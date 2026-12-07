@@ -2246,5 +2246,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Точное название есть в приветственном письме брокера или в MT5: Файл, Вход в торговый счёт.",
 "The master password your broker sent with the account.": "Мастер-пароль, который брокер прислал вместе со счётом.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Бесплатный аккаунт.</b> Вы видите главный счёт FTM. Оформите подписку, чтобы запустить его на своём счёте.",
-"About {} a month": "Около {} в месяц"
+"About {} a month": "Около {} в месяц",
+"Automatic": "Автоматически",
+"Sydney": "Сидней",
+"Tokyo": "Токио",
+"London": "Лондон",
+"New York": "Нью-Йорк",
+"Market sessions, UTC": "Торговые сессии, UTC",
+"7 of 7 years in profit (backtest)": "7 из 7 лет в прибыли (бэктест)",
+"Crypto": "Криптовалюты",
+"Indices": "Фондовые индексы"
 }

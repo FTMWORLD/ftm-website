@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ชื่อที่ถูกต้องอยู่ในอีเมลต้อนรับจากโบรกเกอร์ หรือใน MT5 ที่ ไฟล์ เข้าสู่ระบบบัญชีเทรด",
 "The master password your broker sent with the account.": "รหัสผ่านหลักที่โบรกเกอร์ส่งมาพร้อมกับบัญชี",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>บัญชีฟรี</b> คุณกำลังดูบัญชีหลักของ FTM สมัครสมาชิกเพื่อให้ทำงานบนบัญชีของคุณเอง",
-"About {} a month": "ประมาณ {} ต่อเดือน"
+"About {} a month": "ประมาณ {} ต่อเดือน",
+"Automatic": "อัตโนมัติ",
+"Sydney": "ซิดนีย์",
+"Tokyo": "โตเกียว",
+"London": "ลอนดอน",
+"New York": "นิวยอร์ก",
+"Market sessions, UTC": "ช่วงเวลาตลาด, UTC",
+"7 of 7 years in profit (backtest)": "กำไร 7 ใน 7 ปี (แบ็กเทสต์)",
+"Crypto": "คริปโต",
+"Indices": "ดัชนีหุ้น"
 }

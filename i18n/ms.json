@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Nama tepatnya ada dalam e-mel alu-aluan broker anda, atau dalam MT5 di Fail, Log masuk ke Akaun Dagangan.",
 "The master password your broker sent with the account.": "Kata laluan induk yang dihantar broker anda bersama akaun.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Akaun percuma.</b> Anda sedang melihat akaun induk FTM. Langgan untuk menjalankannya pada akaun anda sendiri.",
-"About {} a month": "Kira-kira {} sebulan"
+"About {} a month": "Kira-kira {} sebulan",
+"Automatic": "Automatik",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Sesi pasaran, UTC",
+"7 of 7 years in profit (backtest)": "7 daripada 7 tahun untung (backtest)",
+"Crypto": "Kripto",
+"Indices": "Indeks saham"
 }

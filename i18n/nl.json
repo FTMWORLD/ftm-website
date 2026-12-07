@@ -2248,5 +2248,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "De exacte naam staat in de welkomstmail van je broker, of in MT5 onder Bestand, Inloggen op handelsaccount.",
 "The master password your broker sent with the account.": "Het masterwachtwoord dat je broker met het account stuurde.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Gratis account.</b> Je bekijkt de masterrekening van FTM. Abonneer je om hem op je eigen rekening te laten draaien.",
-"About {} a month": "Ongeveer {} per maand"
+"About {} a month": "Ongeveer {} per maand",
+"Automatic": "Automatisch",
+"Sydney": "Sydney",
+"Tokyo": "Tokio",
+"London": "Londen",
+"New York": "New York",
+"Market sessions, UTC": "Marktsessies, UTC",
+"7 of 7 years in profit (backtest)": "7 van de 7 jaar winstgevend (backtest)",
+"Crypto": "Crypto's",
+"Indices": "Aandelenindices"
 }

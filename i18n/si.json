@@ -2245,5 +2245,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "නිවැරදි නම ඔබේ තැරැව්කරුගේ සාදරයෙන් පිළිගැනීමේ විද්‍යුත් තැපෑලේ හෝ MT5 හි File, Login to Trade Account යටතේ ඇත.",
 "The master password your broker sent with the account.": "ඔබේ තැරැව්කරු ගිණුම සමඟ එවූ ප්‍රධාන මුරපදය.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>නොමිලේ ගිණුම.</b> ඔබ FTM ප්‍රධාන ගිණුම බලමින් සිටී. එය ඔබේම ගිණුමේ ධාවනය කිරීමට දායක වන්න.",
-"About {} a month": "මසකට {} පමණ"
+"About {} a month": "මසකට {} පමණ",
+"Automatic": "ස්වයංක්‍රීය",
+"Sydney": "සිඩ්නි",
+"Tokyo": "ටෝකියෝ",
+"London": "ලන්ඩන්",
+"New York": "නිව් යෝර්ක්",
+"Market sessions, UTC": "වෙළඳපොළ සැසි, UTC",
+"7 of 7 years in profit (backtest)": "වසර 7න් 7ම ලාභයේ (backtest)",
+"Crypto": "ක්‍රිප්ටෝ",
+"Indices": "කොටස් දර්ශක"
 }

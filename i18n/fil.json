@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Nasa welcome email ng broker mo ang eksaktong pangalan, o sa MT5 sa File, Login to Trade Account.",
 "The master password your broker sent with the account.": "Ang master password na ipinadala ng broker mo kasama ng account.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Libreng account.</b> Tinitingnan mo ang FTM master. Mag-subscribe para patakbuhin ito sa sarili mong account.",
-"About {} a month": "Mga {} kada buwan"
+"About {} a month": "Mga {} kada buwan",
+"Automatic": "Awtomatiko",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Mga sesyon ng merkado, UTC",
+"7 of 7 years in profit (backtest)": "7 sa 7 taon na may kita (backtest)",
+"Crypto": "Crypto",
+"Indices": "Stock Indices"
 }

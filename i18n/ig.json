@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Aha ziri ezi dị na email nnabata onye ahịa gị, ma ọ bụ na MT5 n'okpuru File, Login to Trade Account.",
 "The master password your broker sent with the account.": "Okwuntughe isi onye ahịa gị zitere gị na akaụntụ ahụ.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Akaụntụ efu.</b> Ị na-ele akaụntụ isi FTM. Debanye aha ka ọ rụọ ọrụ n'akaụntụ gị.",
-"About {} a month": "Ihe dị ka {} kwa ọnwa"
+"About {} a month": "Ihe dị ka {} kwa ọnwa",
+"Automatic": "Na-akpaghị aka",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Oge ahịa, UTC",
+"7 of 7 years in profit (backtest)": "Afọ 7 n'ime 7 nwere uru (backtest)",
+"Crypto": "Crypto",
+"Indices": "Ndepụta òkè"
 }

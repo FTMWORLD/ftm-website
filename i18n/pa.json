@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ਸਹੀ ਨਾਮ ਤੁਹਾਡੇ ਬ੍ਰੋਕਰ ਦੀ ਵੈਲਕਮ ਈਮੇਲ ਵਿੱਚ, ਜਾਂ MT5 ਵਿੱਚ File, Login to Trade Account ਹੇਠ ਮਿਲੇਗਾ।",
 "The master password your broker sent with the account.": "ਉਹ ਮਾਸਟਰ ਪਾਸਵਰਡ ਜੋ ਤੁਹਾਡੇ ਬ੍ਰੋਕਰ ਨੇ ਖਾਤੇ ਨਾਲ ਭੇਜਿਆ।",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ਮੁਫ਼ਤ ਖਾਤਾ।</b> ਤੁਸੀਂ FTM ਮਾਸਟਰ ਵੇਖ ਰਹੇ ਹੋ। ਇਸਨੂੰ ਆਪਣੇ ਖਾਤੇ 'ਤੇ ਚਲਾਉਣ ਲਈ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ।",
-"About {} a month": "ਮਹੀਨੇ ਦੇ ਲਗਭਗ {}"
+"About {} a month": "ਮਹੀਨੇ ਦੇ ਲਗਭਗ {}",
+"Automatic": "ਆਟੋਮੈਟਿਕ",
+"Sydney": "ਸਿਡਨੀ",
+"Tokyo": "ਟੋਕੀਓ",
+"London": "ਲੰਡਨ",
+"New York": "ਨਿਊਯਾਰਕ",
+"Market sessions, UTC": "ਬਾਜ਼ਾਰ ਸੈਸ਼ਨ, UTC",
+"7 of 7 years in profit (backtest)": "7 ਵਿੱਚੋਂ 7 ਸਾਲ ਮੁਨਾਫ਼ੇ ਵਿੱਚ (ਬੈਕਟੈਸਟ)",
+"Crypto": "ਕ੍ਰਿਪਟੋ",
+"Indices": "ਸਟਾਕ ਇੰਡੈਕਸ"
 }

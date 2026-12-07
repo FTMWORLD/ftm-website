@@ -2248,5 +2248,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "A pontos nevet a bróker üdvözlő e-mailjében, vagy az MT5-ben a Fájl, Bejelentkezés a kereskedési számlára menüben találja.",
 "The master password your broker sent with the account.": "A mesterjelszó, amelyet a bróker a számlával együtt küldött.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Ingyenes fiók.</b> Az FTM mesterszámláját látod. Fizess elő, hogy a saját számládon is fusson.",
-"About {} a month": "Kb. {} havonta"
+"About {} a month": "Kb. {} havonta",
+"Automatic": "Automatikus",
+"Sydney": "Sydney",
+"Tokyo": "Tokió",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Piaci szakaszok, UTC",
+"7 of 7 years in profit (backtest)": "7 évből 7 nyereséges (backteszt)",
+"Crypto": "Kriptók",
+"Indices": "Részvényindexek"
 }

@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "את השם המדויק תמצאו במייל הברוכים הבאים מהברוקר, או ב-MT5 תחת קובץ, התחברות לחשבון מסחר.",
 "The master password your broker sent with the account.": "סיסמת המאסטר שהברוקר שלח לכם עם החשבון.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>חשבון חינמי.</b> את/ה צופה בחשבון הראשי של FTM. הירשמו כדי להפעיל אותו בחשבון שלכם.",
-"About {} a month": "כ-{} לחודש"
+"About {} a month": "כ-{} לחודש",
+"Automatic": "אוטומטי",
+"Sydney": "סידני",
+"Tokyo": "טוקיו",
+"London": "לונדון",
+"New York": "ניו יורק",
+"Market sessions, UTC": "מושבי מסחר, UTC",
+"7 of 7 years in profit (backtest)": "7 מתוך 7 שנים ברווח (בקטסט)",
+"Crypto": "קריפטו",
+"Indices": "מדדי מניות"
 }

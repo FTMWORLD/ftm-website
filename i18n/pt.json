@@ -2246,5 +2246,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "O nome exato está no e-mail de boas-vindas do seu corretor, ou no MT5 em Ficheiro, Iniciar sessão na conta de negociação.",
 "The master password your broker sent with the account.": "A palavra-passe mestre que o seu corretor enviou com a conta.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Conta gratuita.</b> Está a ver a conta principal da FTM. Subscreva para a executar na sua própria conta.",
-"About {} a month": "Cerca de {} por mês"
+"About {} a month": "Cerca de {} por mês",
+"Automatic": "Automático",
+"Sydney": "Sydney",
+"Tokyo": "Tóquio",
+"London": "Londres",
+"New York": "Nova Iorque",
+"Market sessions, UTC": "Sessões de mercado, UTC",
+"7 of 7 years in profit (backtest)": "7 de 7 anos com lucro (backtest)",
+"Crypto": "Criptomoedas",
+"Indices": "Índices bolsistas"
 }

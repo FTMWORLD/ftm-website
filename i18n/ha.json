@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Ainihin sunan yana cikin imel ɗin maraba na dillalinka, ko a MT5 a File, Login to Trade Account.",
 "The master password your broker sent with the account.": "Babbar kalmar sirrin da dillalinka ya aiko tare da asusun.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Asusu kyauta.</b> Kana kallon babban asusun FTM. Yi rajista don ya yi aiki a asusunka.",
-"About {} a month": "Kusan {} a wata"
+"About {} a month": "Kusan {} a wata",
+"Automatic": "Kai tsaye",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Lokutan kasuwa, UTC",
+"7 of 7 years in profit (backtest)": "Shekaru 7 cikin 7 da riba (backtest)",
+"Crypto": "Crypto",
+"Indices": "Ma'aunin hannun jari"
 }

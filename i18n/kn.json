@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ನಿಖರ ಹೆಸರು ನಿಮ್ಮ ಬ್ರೋಕರ್‌ನ ಸ್ವಾಗತ ಇಮೇಲ್‌ನಲ್ಲಿ ಅಥವಾ MT5 ನಲ್ಲಿ File, Login to Trade Account ಅಡಿಯಲ್ಲಿ ಸಿಗುತ್ತದೆ.",
 "The master password your broker sent with the account.": "ನಿಮ್ಮ ಬ್ರೋಕರ್ ಖಾತೆಯೊಂದಿಗೆ ಕಳುಹಿಸಿದ ಮಾಸ್ಟರ್ ಪಾಸ್‌ವರ್ಡ್.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ಉಚಿತ ಖಾತೆ.</b> ನೀವು FTM ಮಾಸ್ಟರ್ ಅನ್ನು ನೋಡುತ್ತಿದ್ದೀರಿ. ಅದನ್ನು ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಲ್ಲಿ ನಡೆಸಲು ಚಂದಾದಾರರಾಗಿ.",
-"About {} a month": "ತಿಂಗಳಿಗೆ ಸುಮಾರು {}"
+"About {} a month": "ತಿಂಗಳಿಗೆ ಸುಮಾರು {}",
+"Automatic": "ಸ್ವಯಂಚಾಲಿತ",
+"Sydney": "ಸಿಡ್ನಿ",
+"Tokyo": "ಟೋಕಿಯೋ",
+"London": "ಲಂಡನ್",
+"New York": "ನ್ಯೂಯಾರ್ಕ್",
+"Market sessions, UTC": "ಮಾರುಕಟ್ಟೆ ಅವಧಿಗಳು, UTC",
+"7 of 7 years in profit (backtest)": "7 ರಲ್ಲಿ 7 ವರ್ಷ ಲಾಭದಲ್ಲಿ (ಬ್ಯಾಕ್‌ಟೆಸ್ಟ್)",
+"Crypto": "ಕ್ರಿಪ್ಟೋಗಳು",
+"Indices": "ಸ್ಟಾಕ್ ಸೂಚ್ಯಂಕಗಳು"
 }

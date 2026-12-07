@@ -2245,5 +2245,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Jina kamili liko kwenye barua pepe ya karibu kutoka kwa dalali wako, au kwenye MT5 chini ya Faili, Ingia kwenye Akaunti ya Biashara.",
 "The master password your broker sent with the account.": "Nenosiri kuu ambalo dalali wako alikutumia pamoja na akaunti.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Akaunti ya bure.</b> Unaangalia akaunti kuu ya FTM. Jiandikishe ili iendeshwe kwenye akaunti yako mwenyewe.",
-"About {} a month": "Takriban {} kwa mwezi"
+"About {} a month": "Takriban {} kwa mwezi",
+"Automatic": "Kiotomatiki",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Vipindi vya soko, UTC",
+"7 of 7 years in profit (backtest)": "Miaka 7 kati ya 7 kwa faida (backtest)",
+"Crypto": "Sarafu za kidijitali",
+"Indices": "Fahirisi za hisa"
 }

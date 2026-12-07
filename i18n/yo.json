@@ -2247,5 +2247,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Orúkọ gan-an wà nínú ímeèlì kíkí olùtajà rẹ, tàbí nínú MT5 lábẹ́ File, Login to Trade Account.",
 "The master password your broker sent with the account.": "Ọ̀rọ̀ aṣínà olórí tí olùtajà rẹ fi ránṣẹ́ pẹ̀lú àkọọ́lẹ̀ náà.",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Àkáǹtì ọ̀fẹ́.</b> O ń wo àkáǹtì olórí FTM. Forúkọsílẹ̀ kí ó lè ṣiṣẹ́ lórí àkáǹtì tìrẹ.",
-"About {} a month": "Nǹkan bí {} lóṣù"
+"About {} a month": "Nǹkan bí {} lóṣù",
+"Automatic": "Fúnra rẹ̀",
+"Sydney": "Sydney",
+"Tokyo": "Tokyo",
+"London": "London",
+"New York": "New York",
+"Market sessions, UTC": "Àwọn àkókò ọjà, UTC",
+"7 of 7 years in profit (backtest)": "Ọdún 7 nínú 7 ní èrè (backtest)",
+"Crypto": "Àwọn crypto",
+"Indices": "Àwọn atọ́ka ìpín"
 }

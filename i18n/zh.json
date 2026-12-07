@@ -2245,5 +2245,14 @@
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "准确名称可在经纪商的欢迎邮件中找到，或在 MT5 的“文件”→“登录到交易账户”中查看。",
 "The master password your broker sent with the account.": "经纪商随账户发给您的主密码。",
 "<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>免费账户。</b>您正在查看 FTM 主账户。订阅后即可在您自己的账户上运行。",
-"About {} a month": "每月约 {}"
+"About {} a month": "每月约 {}",
+"Automatic": "自动",
+"Sydney": "悉尼",
+"Tokyo": "东京",
+"London": "伦敦",
+"New York": "纽约",
+"Market sessions, UTC": "市场交易时段（UTC）",
+"7 of 7 years in profit (backtest)": "7 年中 7 年盈利（回测）",
+"Crypto": "加密货币",
+"Indices": "股指"
 }
