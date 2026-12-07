@@ -1400,6 +1400,117 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .how-security b{display:block;font-size:18px;margin-bottom:6px}
   .how-security p{color:rgba(255,255,255,.85);font-size:15px}
   .how-security .tc-icon{flex:none;background:var(--blue)}
+.pv-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:44px}
+  .pv-head .section-title{margin:0}
+  .pv-head .perf-sub{margin:0 auto}
+  .pv-eyebrow{margin:0 0 4px;color:#8A6A10;font-weight:800;letter-spacing:.16em}
+  .pv-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center}
+  .pv-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:12px;color:var(--ink);min-width:0}
+  .pv-name{font-size:18px}
+  .pv-ret{font-size:clamp(30px,3.1vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pv-meta{margin:0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 6px}
+  .pv-meta span+span::before{content:"·";margin-right:6px}
+  .pv-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .pv-bar em{font-style:normal;color:#C42A35;letter-spacing:0}
+  .pv-bar i{flex:0 0 100%;height:8px;border-radius:8px;background:#EEF0F6;position:relative;overflow:hidden}
+  .pv-bar i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:inherit;background:#1F9D5C;transform-origin:left;animation:pvGrow 6s cubic-bezier(.2,.8,.2,1) infinite}
+  .pv-dd i::after{background:#E5323E;animation-delay:.3s}
+  @keyframes pvGrow{0%{transform:scaleX(0)}45%,100%{transform:scaleX(1)}}
+  .pv-g{position:relative;background:var(--ink);color:#fff;border:0;padding:36px 34px 32px;gap:14px;box-shadow:0 40px 80px -30px rgba(11,20,64,.55);animation:pvLift 5s ease-in-out infinite}
+  @keyframes pvLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .pv-badge{position:absolute;top:-14px;left:34px;padding:6px 14px;border-radius:999px;background:#E3B62F;color:#0B1440;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .pv-top{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+  .pv-g .pv-name{font-size:20px}
+  .pv-yrs{font-size:13px;font-weight:700;color:#4ADE80}
+  .pv-g .pv-ret{font-size:clamp(40px,4.3vw,62px);font-weight:900;background:linear-gradient(100deg,#E3B62F 30%,#FFF1BF 45%,#E3B62F 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pvSheen 5s linear infinite}
+  @keyframes pvSheen{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .pv-g .pv-meta,.pv-g .pv-bar{color:rgba(255,255,255,.72)}
+  .pv-g .pv-bar i{height:10px;background:rgba(255,255,255,.12)}
+  .pv-g .pv-bar i::after{background:linear-gradient(90deg,#E3B62F,#4ADE80)}
+  .pv-g .pv-dd i::after{background:#FF7A84}
+  .pv-g .pv-bar em{color:#FF9AA2}
+  .pv-btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .pv-btns .btn{width:100%;justify-content:center;text-align:center}
+  #performance .perf-grid{margin-top:28px;gap:14px}
+  #performance .perf-tile{border:1px solid var(--line);box-shadow:none;border-radius:18px;padding:18px 20px;gap:6px}
+  #performance .perf-tile b{font-size:30px}
+  #performance .perf-tile:first-child b{color:#8A6A10}
+  #performance .perf-tile:last-child b{color:#1F9D5C}
+  #performance .perf-ticker{margin-top:24px;border-top:1px solid var(--line)}
+  .hw{background:#fff}
+  .hw-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-bottom:56px}
+  .hw-title{display:flex;flex-direction:column;gap:22px;min-width:0}
+  .hw-eyebrow{margin:0;color:#8A6A10;font-weight:800;letter-spacing:.18em}
+  .hw .hw-title .section-title{margin:0;text-align:left;font-size:clamp(34px,4vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.04;white-space:nowrap}
+  .hw-intro{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+  .hw-intro .perf-sub{margin:0;text-align:left;max-width:none;font-size:19px}
+  .hw .how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 0;counter-reset:step}
+  .hw .how-steps li{background:none;border-radius:0;padding:0 26px;border-left:1px solid var(--line);gap:10px;min-width:0}
+  .hw .how-steps li:first-child{padding-left:0;border-left:0}
+  .hw .how-steps li::before{content:counter(step,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;display:block;margin:0 0 12px;font-size:clamp(80px,8.4vw,124px);line-height:.9;font-weight:900;letter-spacing:-.05em;color:#F2E3AE;animation:hwNum 6s ease-in-out infinite}
+  .hw .how-steps li:nth-child(2)::before{animation-delay:.8s}
+  .hw .how-steps li:nth-child(3)::before{animation-delay:1.6s}
+  .hw .how-steps li:nth-child(4)::before{animation-delay:2.4s}
+  @keyframes hwNum{0%,100%{color:#F2E3AE}40%,60%{color:#E3B62F}}
+  .hw .how-steps b{font-size:21px;line-height:1.22}
+  .hw .how-steps p{margin:0;font-size:16px;color:var(--muted)}
+  .hw-go{margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#8A6A10;text-decoration:none;cursor:pointer}
+  .hw-go::after{content:" \2192"}
+  .hw-go:hover{color:var(--ink)}
+  .hw-strip{margin-top:56px;padding:16px 0;border-block:1px solid var(--line);overflow:hidden}
+  .hw-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+  .hw-set{display:flex;flex:none;align-items:center}
+  .hw-set>span{margin-right:44px;white-space:nowrap;font-size:18px;font-weight:700;color:var(--ink)}
+  .hw-set .hw-star{color:#D4AF37}
+  .hw .how-security{margin-top:36px;padding:0;background:none;border:0;border-radius:0;color:var(--ink);display:flex;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 32px}
+  .hw-sec-t{display:flex;align-items:center;gap:14px}
+  .hw .how-security .hw-sec-t b{display:inline;margin:0;font-size:20px}
+  .hw-shield{width:48px;height:48px;border-radius:14px;background:#152a7a;display:grid;place-items:center;flex:none}
+  .hw-shield svg{width:24px;height:24px;fill:none;stroke:#E3B62F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hw .hw-chips{margin:0;gap:10px 28px}
+  .hw .hw-chips li{padding:0;background:none;border:0;border-radius:0;color:var(--ink);font-size:15px}
+  .hw .hw-chips svg{stroke:#D4AF37;stroke-width:2.6}
+  @media (prefers-reduced-motion:reduce){.pv-g,.pv-g .pv-ret,.pv-bar i::after,.hw .how-steps li::before,.hw-track{animation:none}.hw .how-steps li::before{color:#E3B62F}}
+  @media (max-width:1000px){
+    .pv-cards{grid-template-columns:1fr 1fr;align-items:stretch}
+    .pv-g{grid-column:1/-1;order:-1;animation:none}
+    #performance .perf-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .hw-head{grid-template-columns:1fr}
+    .hw .how-steps{grid-template-columns:1fr 1fr}
+    .hw .how-steps li:nth-child(3){padding-left:0;border-left:0}
+  }
+  @media (max-width:760px){
+    .pv-head{margin-bottom:34px}
+    .pv-cards{gap:12px}
+    .pv-card{padding:18px 16px;border-radius:20px;gap:9px}
+    .pv-g{padding:28px 20px 22px}
+    .pv-badge{left:20px}
+    .pv-ret{font-size:24px}
+    .pv-g .pv-ret{font-size:44px}
+    .pv-name{font-size:16px}
+    .pv-bar{font-size:10.5px;letter-spacing:.04em}
+    .hw-head{gap:22px;margin-bottom:28px}
+    .hw-title{gap:16px}
+    .hw .hw-title .section-title{white-space:normal;font-size:clamp(38px,11.4vw,46px);line-height:1.02}
+    .hw-intro .perf-sub{font-size:17px}
+    .hw .how-steps{grid-template-columns:1fr;gap:0}
+    .hw .how-steps li,.hw .how-steps li:first-child,.hw .how-steps li:nth-child(3){display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start;padding:18px 0;border-left:0;border-top:1px solid var(--line)}
+    .hw .how-steps li::before{grid-row:1/span 3;margin:0;font-size:66px}
+    .pv-c .pv-meta span+span,.pv-b .pv-meta span+span{display:none}
+    #performance .perf-tile{padding:16px 14px}
+    #performance .perf-tile>*{min-width:0}
+    #performance .perf-tile span{font-size:11.5px;letter-spacing:.04em;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+    #performance .perf-tile b{font-size:clamp(22px,7vw,28px);white-space:nowrap}
+    .pv-ret{font-size:clamp(20px,6.4vw,24px)}
+    .hw .how-steps li>*{grid-column:2}
+    .hw .how-steps b{font-size:18px}
+    .hw .how-steps p{font-size:15px}
+    .hw-go{justify-self:start}
+    .hw-strip{margin-top:8px;padding:12px 0}
+    .hw-set>span{font-size:15px;margin-right:30px}
+    .hw .how-security{margin-top:24px;flex-direction:column;align-items:flex-start}
+    .hw .hw-chips{flex-direction:column;gap:10px}
+  }
   .company{background:var(--bg)}
   .facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--bg-2);border-radius:24px;padding:32px}
   .facts dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -2192,13 +2303,13 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   .longterm .compound-calc{box-shadow:0 18px 44px -26px rgba(11,20,64,.3);border:1px solid var(--line)}
   @media (max-width:900px){.longterm{padding-block:56px}}
   @media (max-width:760px){
-    .trust-cards,.how-steps,.perf-grid,.plans,.partner-grid{display:block!important}
-    .trust-cards>*,.how-steps>*,.perf-grid>*,.plans>*,.partner-grid>*{position:sticky;top:84px;box-shadow:0 -16px 44px -8px rgba(11,20,64,.18);transform:none!important}
-    .trust-cards>*:nth-child(2),.how-steps>*:nth-child(2),.perf-grid>*:nth-child(2),.plans>*:nth-child(2),.partner-grid>*:nth-child(2){top:98px}
-    .trust-cards>*:nth-child(3),.how-steps>*:nth-child(3),.perf-grid>*:nth-child(3),.plans>*:nth-child(3),.partner-grid>*:nth-child(3){top:112px}
-    .trust-cards>*:nth-child(4),.how-steps>*:nth-child(4),.perf-grid>*:nth-child(4),.plans>*:nth-child(4),.partner-grid>*:nth-child(4){top:126px}
-    .trust-cards>*+*,.how-steps>*+*,.perf-grid>*+*,.plans>*+*,.partner-grid>*+*{margin-top:22px}
-    .trust-cards,.how-steps,.perf-grid,.plans,.partner-grid{padding-bottom:6vh}
+    .trust-cards,.plans,.partner-grid{display:block!important}
+    .trust-cards>*,.plans>*,.partner-grid>*{position:sticky;top:84px;box-shadow:0 -16px 44px -8px rgba(11,20,64,.18);transform:none!important}
+    .trust-cards>*:nth-child(2),.plans>*:nth-child(2),.partner-grid>*:nth-child(2){top:98px}
+    .trust-cards>*:nth-child(3),.plans>*:nth-child(3),.partner-grid>*:nth-child(3){top:112px}
+    .trust-cards>*:nth-child(4),.plans>*:nth-child(4),.partner-grid>*:nth-child(4){top:126px}
+    .trust-cards>*+*,.plans>*+*,.partner-grid>*+*{margin-top:22px}
+    .trust-cards,.plans,.partner-grid{padding-bottom:6vh}
     .perf-grid>*{background:#fff}
     .plans{margin-top:18px}
   }
@@ -3832,36 +3943,65 @@ body.op-lock{overflow:hidden}
 })();
 </script>
 
-<section class="how" id="how">
-  <div class="container">
-    <h2 class="section-title" style="margin-bottom:16px" data-i18n="how.title">How FTM MACHINE works</h2>
-    <p class="perf-sub">No software. FTM MACHINE runs in the cloud.</p>
-    <ol class="how-steps how-line">
-      <li><b>Subscribe to FTM MACHINE</b><p>A plan in two minutes.</p><a class="btn btn-red btn-sm js-plans" href="#pricing">See subscription plans</a></li>
-      <li><b>Link a trading account</b><p>Your MT5, or open one with FTM.</p><a class="btn btn-red btn-sm" href="#open-account" data-i18n="btn.open">Open account</a></li>
-      <li><b>Trading starts automatically</b><p>24/7, in every market.</p><a class="btn btn-red btn-sm how-perf" href="/performance.html">See performance</a></li>
-      <li><b>Monitor from your dashboard</b><p>Pause or withdraw any time.</p><button class="btn btn-red btn-sm js-login" type="button" data-i18n="btn.login">Log in</button></li>
-    </ol>
-    <div class="how-security">
-      <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div>
-      <div><b>Your funds stay yours</b><ul class="sec-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg><span>No withdrawal access</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Encrypted MT5 password</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Stops when your plan ends</span></li></ul></div>
-    </div>
-  </div>
-</section>
-
-
 <section class="perf" id="performance">
   <div class="container">
-    <h2 class="section-title" style="margin-bottom:16px" data-i18n="perf.title">Performance you can verify</h2>
-    <p class="perf-sub">Backtest since 2020, drawdowns included.</p>
+    <div class="pv-head">
+      <p class="eyebrow pv-eyebrow">Performance</p>
+      <h2 class="section-title" data-i18n="perf.title">Performance you can verify</h2>
+      <p class="perf-sub">Backtest since 2020, drawdowns included.</p>
+    </div>
+    <div class="pv-cards">
+      <article class="pv-card pv-c">
+        <b class="pv-name">Conservative</b>
+        <b class="pv-ret">+9,846%</b>
+        <p class="pv-meta"><span>Total return</span><span>2020–2026</span></p>
+        <div class="pv-bar"><span>Return</span><i style="--w:7.4%"></i></div>
+        <div class="pv-bar pv-dd"><span>Max drawdown</span><em>−11.71%</em><i style="--w:11.71%"></i></div>
+      </article>
+      <article class="pv-card pv-g">
+        <span class="pv-badge">Highest return</span>
+        <div class="pv-top"><b class="pv-name">Growth</b><span class="pv-yrs">7 of 7 years in profit</span></div>
+        <b class="pv-ret">+132,410%</b>
+        <p class="pv-meta"><span>Total return</span><span>2020–2026</span></p>
+        <div class="pv-bar"><span>Return</span><i style="--w:100%"></i></div>
+        <div class="pv-bar pv-dd"><span>Max drawdown</span><em>−32.73%</em><i style="--w:32.73%"></i></div>
+        <div class="pv-btns"><a class="btn btn-red js-activate" href="#pricing">Activate FTM MACHINE</a><a class="btn btn-gold" href="/performance.html">View performance record</a></div>
+      </article>
+      <article class="pv-card pv-b">
+        <b class="pv-name">Balanced</b>
+        <b class="pv-ret">+94,909%</b>
+        <p class="pv-meta"><span>Total return</span><span>2020–2026</span></p>
+        <div class="pv-bar"><span>Return</span><i style="--w:71.7%"></i></div>
+        <div class="pv-bar pv-dd"><span>Max drawdown</span><em>−22.64%</em><i style="--w:22.64%"></i></div>
+      </article>
+    </div>
     <div class="perf-grid">
       <div class="perf-tile"><span>Average yearly return</span><b>95–183%</b><small>Conservative to Growth.</small></div>
       <div class="perf-tile pt-desk"><span>Trades open at a time</span><b>3 to 6</b><small>Six setups, each with its own rules.</small></div>
       <div class="perf-tile pt-desk"><span>Risk profiles</span><b>3</b><small>Same strategy, other trade size.</small></div>
       <div class="perf-tile"><span>Profitable years, Portfolio</span><b>7 of 7</b><small>Every year since 2020.</small></div>
     </div>
-    <div class="perf-cta"><a class="btn btn-gold" href="/performance.html">View performance record</a></div>
     <div class="marquee perf-ticker"><div class="marquee-track pt-track"><a class="pt-item" href="/performance.html"><b>Portfolio · Conservative</b> · 2020–2026 · <span>+9,846% total return · −11.71% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Balanced</b> · 2020–2026 · <span>+94,909% total return · −22.64% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Growth</b> · 2020–2026 · <span>+132,410% total return · −32.73% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Conservative</b> · 2020–2026 · <span>+9,846% total return · −11.71% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Balanced</b> · 2020–2026 · <span>+94,909% total return · −22.64% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Growth</b> · 2020–2026 · <span>+132,410% total return · −32.73% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Conservative</b> · 2020–2026 · <span>+9,846% total return · −11.71% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Balanced</b> · 2020–2026 · <span>+94,909% total return · −22.64% max drawdown</span></a><a class="pt-item" href="/performance.html"><b>Portfolio · Growth</b> · 2020–2026 · <span>+132,410% total return · −32.73% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Conservative</b> · 2020–2026 · <span>+9,846% total return · −11.71% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Balanced</b> · 2020–2026 · <span>+94,909% total return · −22.64% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Growth</b> · 2020–2026 · <span>+132,410% total return · −32.73% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Conservative</b> · 2020–2026 · <span>+9,846% total return · −11.71% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Balanced</b> · 2020–2026 · <span>+94,909% total return · −22.64% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Growth</b> · 2020–2026 · <span>+132,410% total return · −32.73% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Conservative</b> · 2020–2026 · <span>+9,846% total return · −11.71% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Balanced</b> · 2020–2026 · <span>+94,909% total return · −22.64% max drawdown</span></a><a class="pt-item" href="/performance.html" aria-hidden="true" tabindex="-1"><b>Portfolio · Growth</b> · 2020–2026 · <span>+132,410% total return · −32.73% max drawdown</span></a></div></div>
+  </div>
+</section>
+
+<section class="how hw" id="how">
+  <div class="container">
+    <div class="hw-head">
+      <div class="hw-title"><p class="eyebrow hw-eyebrow">How it works</p><h2 class="section-title" data-i18n="how.title">How FTM MACHINE works</h2></div>
+      <div class="hw-intro"><p class="perf-sub">No software. FTM MACHINE runs in the cloud.</p><a class="btn btn-red js-plans" href="#pricing">See subscription plans</a></div>
+    </div>
+    <ol class="how-steps hw-steps">
+      <li><b>Subscribe to FTM MACHINE</b><p>A plan in two minutes.</p><a class="hw-go js-plans" href="#pricing">See subscription plans</a></li>
+      <li><b>Link a trading account</b><p>Your MT5, or open one with FTM.</p><a class="hw-go" href="#open-account" data-i18n="btn.open">Open account</a></li>
+      <li><b>Trading starts automatically</b><p>24/7, in every market.</p><a class="hw-go how-perf" href="/performance.html">See performance</a></li>
+      <li><b>Monitor from your dashboard</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
+    </ol>
+    <div class="hw-strip"><div class="hw-track"><div class="hw-set"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div><div class="hw-set" aria-hidden="true"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div></div></div>
+    <div class="how-security hw-sec">
+      <div class="hw-sec-t"><span class="hw-shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/></svg></span><b>Your funds stay yours</b></div>
+      <ul class="sec-chips hw-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>No withdrawal access</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Encrypted MT5 password</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Stops when your plan ends</span></li></ul>
+    </div>
   </div>
 </section>
 

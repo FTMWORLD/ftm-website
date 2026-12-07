@@ -41,7 +41,7 @@
 "7 days": "7 días",
 "7 of 7": "7 de 7",
 "90 days ago": "Hace 90 días",
-"95–183% a year": "95–183% % al año",
+"95–183% a year": "95–183% al año",
 "999€ a year, 3,999€ for 5 years or 9,999€ for life": "999€ al año, 3,999€ por 5 años o 9,999€ de por vida",
 "<b>+12,137%</b> on All in one": "<b>+12,137%</b> en Todo en uno",
 "<b>+12,137%</b> portfolio growth": "<b>+12,137%</b> de crecimiento de la cartera",
@@ -185,7 +185,7 @@
 "All currencies": "Todas las monedas",
 "All in one": "Todo en uno",
 "All in one backtest since 2020, from Conservative to Growth.": "Prueba histórica de Todo en uno desde 2020, de Conservador a Growth.",
-"All in one since 2020: 95–183% a year.": "Todo en uno desde 2020: 95–183% % al año.",
+"All in one since 2020: 95–183% a year.": "Todo en uno desde 2020: 95–183% al año.",
 "All in one · Balanced": "Todo en uno · Equilibrado",
 "All in one · Conservative": "Todo en uno · Conservador",
 "All in one · Growth": "Todo en uno · Growth",
@@ -1306,7 +1306,7 @@
 "Portfolio": "Cartera",
 "Portfolio backtest since 2020, from Conservative to Growth.": "Prueba histórica de Cartera desde 2020, de Conservador a Growth.",
 "Portfolio since 2020": "Cartera desde 2020",
-"Portfolio since 2020: 95–183% a year.": "Cartera desde 2020: 95–183% % al año.",
+"Portfolio since 2020: 95–183% a year.": "Cartera desde 2020: 95–183% al año.",
 "Portfolio · Balanced": "Cartera · Equilibrado",
 "Portfolio · Conservative": "Cartera · Conservador",
 "Portfolio · Five markets on one account": "Cartera · Cinco mercados en una sola cuenta",
@@ -2261,5 +2261,7 @@
 "7 of 7 years in profit": "7 de 7 años en beneficio",
 "Your money, working 24/7": "Tu dinero, trabajando 24/7",
 "Automate your trading and investments with proven strategies.": "Automatiza tu trading y tus inversiones con estrategias probadas.",
-"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE sigue el <b>plan</b>, no el <em>estado de ánimo</em>"
+"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE sigue el <b>plan</b>, no el <em>estado de ánimo</em>",
+"Highest return": "Mayor rentabilidad",
+"Total return": "Rentabilidad total"
 }

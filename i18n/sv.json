@@ -41,7 +41,7 @@
 "7 days": "7 dagar",
 "7 of 7": "7 av 7",
 "90 days ago": "För 90 dagar sedan",
-"95–183% a year": "95–183% % per år",
+"95–183% a year": "95–183% per år",
 "999€ a year, 3,999€ for 5 years or 9,999€ for life": "999€ per år, 3,999€ för 5 år eller 9,999€ livstid",
 "<b>+12,137%</b> on All in one": "<b>+12,137%</b> på Allt i ett",
 "<b>+12,137%</b> portfolio growth": "<b>+12,137%</b> portföljtillväxt",
@@ -185,7 +185,7 @@
 "All currencies": "Alla valutor",
 "All in one": "Allt i ett",
 "All in one backtest since 2020, from Conservative to Growth.": "Historiskt test av Allt i ett sedan 2020, från Konservativ till Growth.",
-"All in one since 2020: 95–183% a year.": "Allt i ett sedan 2020: 95–183% % per år.",
+"All in one since 2020: 95–183% a year.": "Allt i ett sedan 2020: 95–183% per år.",
 "All in one · Balanced": "Allt i ett · Balanserad",
 "All in one · Conservative": "Allt i ett · Konservativ",
 "All in one · Growth": "Allt i ett · Growth",
@@ -1308,7 +1308,7 @@
 "Portfolio": "Portfölj",
 "Portfolio backtest since 2020, from Conservative to Growth.": "Historiskt test av Portfölj sedan 2020, från Konservativ till Growth.",
 "Portfolio since 2020": "Portfölj sedan 2020",
-"Portfolio since 2020: 95–183% a year.": "Portfölj sedan 2020: 95–183% % per år.",
+"Portfolio since 2020: 95–183% a year.": "Portfölj sedan 2020: 95–183% per år.",
 "Portfolio · Balanced": "Portfölj · Balanserad",
 "Portfolio · Conservative": "Portfölj · Konservativ",
 "Portfolio · Five markets on one account": "Portfölj · Fem marknader på ett konto",
@@ -2263,5 +2263,7 @@
 "7 of 7 years in profit": "7 av 7 år med vinst",
 "Your money, working 24/7": "Dina pengar arbetar 24/7",
 "Automate your trading and investments with proven strategies.": "Automatisera din trading och dina investeringar med beprövade strategier.",
-"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE handlar efter <b>planen</b>, inte <em>humöret</em>"
+"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE handlar efter <b>planen</b>, inte <em>humöret</em>",
+"Highest return": "Högst avkastning",
+"Total return": "Total avkastning"
 }

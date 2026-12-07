@@ -41,7 +41,7 @@
 "7 days": "7 dní",
 "7 of 7": "7 z 7",
 "90 days ago": "Před 90 dny",
-"95–183% a year": "95–183% % ročně",
+"95–183% a year": "95–183% ročně",
 "999€ a year, 3,999€ for 5 years or 9,999€ for life": "999€ ročně, 3,999€ na 5 let nebo 9,999€ doživotně",
 "<b>+12,137%</b> on All in one": "<b>+12,137%</b> na Vše v jednom",
 "<b>+12,137%</b> portfolio growth": "<b>+12,137%</b> růst portfolia",
@@ -185,7 +185,7 @@
 "All currencies": "Všechny měny",
 "All in one": "Vše v jednom",
 "All in one backtest since 2020, from Conservative to Growth.": "Historický test Vše v jednom od roku 2020, od Konzervativní po Growth.",
-"All in one since 2020: 95–183% a year.": "Vše v jednom od roku 2020: 95–183% % ročně.",
+"All in one since 2020: 95–183% a year.": "Vše v jednom od roku 2020: 95–183% ročně.",
 "All in one · Balanced": "Vše v jednom · Vyvážený",
 "All in one · Conservative": "Vše v jednom · Konzervativní",
 "All in one · Growth": "Vše v jednom · Growth",
@@ -1308,7 +1308,7 @@
 "Portfolio": "Portfolio",
 "Portfolio backtest since 2020, from Conservative to Growth.": "Historický test Portfolio od roku 2020, od Konzervativní po Growth.",
 "Portfolio since 2020": "Portfolio od roku 2020",
-"Portfolio since 2020: 95–183% a year.": "Portfolio od roku 2020: 95–183% % ročně.",
+"Portfolio since 2020: 95–183% a year.": "Portfolio od roku 2020: 95–183% ročně.",
 "Portfolio · Balanced": "Portfolio · Vyvážený",
 "Portfolio · Conservative": "Portfolio · Konzervativní",
 "Portfolio · Five markets on one account": "Portfolio · Pět trhů na jednom účtu",
@@ -2263,5 +2263,7 @@
 "7 of 7 years in profit": "7 ze 7 let v zisku",
 "Your money, working 24/7": "Vaše peníze pracují 24/7",
 "Automate your trading and investments with proven strategies.": "Automatizujte své obchodování a investice pomocí osvědčených strategií.",
-"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE obchoduje podle <b>plánu</b>, ne podle <em>nálady</em>"
+"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE obchoduje podle <b>plánu</b>, ne podle <em>nálady</em>",
+"Highest return": "Nejvyšší výnos",
+"Total return": "Celkový výnos"
 }

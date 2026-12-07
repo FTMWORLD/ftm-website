@@ -41,7 +41,7 @@
 "7 days": "7 Tage",
 "7 of 7": "7 von 7",
 "90 days ago": "Vor 90 Tagen",
-"95–183% a year": "95–183% % pro Jahr",
+"95–183% a year": "95–183% pro Jahr",
 "999€ a year, 3,999€ for 5 years or 9,999€ for life": "999€ pro Jahr, 3,999€ für 5 Jahre oder 9,999€ lebenslang",
 "<b>+12,137%</b> on All in one": "<b>+12,137%</b> mit Alles in einem",
 "<b>+12,137%</b> portfolio growth": "<b>+12,137%</b> Portfoliowachstum",
@@ -185,7 +185,7 @@
 "All currencies": "Alle Währungen",
 "All in one": "Alles in einem",
 "All in one backtest since 2020, from Conservative to Growth.": "Historischer Test von Alles in einem seit 2020, von Konservativ bis Growth.",
-"All in one since 2020: 95–183% a year.": "Alles in einem seit 2020: 95–183% % pro Jahr.",
+"All in one since 2020: 95–183% a year.": "Alles in einem seit 2020: 95–183% pro Jahr.",
 "All in one · Balanced": "Alles in einem · Ausgewogen",
 "All in one · Conservative": "Alles in einem · Konservativ",
 "All in one · Growth": "Alles in einem · Growth",
@@ -1306,7 +1306,7 @@
 "Portfolio": "Portfolio",
 "Portfolio backtest since 2020, from Conservative to Growth.": "Historischer Test des Portfolios seit 2020, von Konservativ bis Growth.",
 "Portfolio since 2020": "Portfolio seit 2020",
-"Portfolio since 2020: 95–183% a year.": "Portfolio seit 2020: 95–183% % pro Jahr.",
+"Portfolio since 2020: 95–183% a year.": "Portfolio seit 2020: 95–183% pro Jahr.",
 "Portfolio · Balanced": "Portfolio · Ausgewogen",
 "Portfolio · Conservative": "Portfolio · Konservativ",
 "Portfolio · Five markets on one account": "Portfolio · Fünf Märkte auf einem Konto",
@@ -2261,5 +2261,7 @@
 "7 of 7 years in profit": "7 von 7 Jahren im Gewinn",
 "Your money, working 24/7": "Ihr Geld arbeitet 24/7",
 "Automate your trading and investments with proven strategies.": "Automatisieren Sie Ihr Trading und Ihre Investitionen mit bewährten Strategien.",
-"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE handelt nach <b>Plan</b>, nicht nach <em>Laune</em>"
+"FTM MACHINE trades the <b>plan</b>, not the <em>mood</em>": "FTM MACHINE handelt nach <b>Plan</b>, nicht nach <em>Laune</em>",
+"Highest return": "Höchste Rendite",
+"Total return": "Gesamtrendite"
 }
