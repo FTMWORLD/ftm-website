@@ -24,7 +24,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       return {w:L.getBoundingClientRect().width, inAuto:!!L.closest('#auto'), inBusy:!!L.closest('.busy-band'), col:bt.length===3&&bt[1].top>bt[0].bottom-1&&Math.abs(bt[1].left-bt[0].left)<2,
         after:getComputedStyle(L.querySelector('.lcx-seg button'),'::after').content, bars:L.querySelectorAll('.lcx-b').length, barH:Math.max(...[...L.querySelectorAll('.lcx-b i')].map(i=>i.getBoundingClientRect().height)),
         footLink:vis(document.querySelector('.ax-link')), cardLink:vis(L.querySelector('.lcx-link')), chips:[...document.querySelectorAll('#auto .auto-chips li')].filter(vis).length,
-        cap:L.querySelector('.ax-cap b').textContent.trim(), h3:document.querySelector('#auto h3').textContent.trim(), ret:document.getElementById('lcRet').getAttribute('aria-label'),
+        cap:L.querySelector('.ax-cap b').textContent.trim(), h3:document.querySelector('#auto h3').textContent.trim(), hb:(function(){var b=document.querySelector('#auto h3 b'),e=document.querySelector('#auto h3 em'),ey=document.querySelector('#auto .ax-copy .eyebrow');if(!b||!e)return null;var cb=getComputedStyle(b),ce=getComputedStyle(e);return {plan:b.textContent.trim(),mood:e.textContent.trim(),gold:cb.color===getComputedStyle(ey).color,strike:/line-through/.test(ce.textDecorationLine)&&ce.textDecorationColor==='rgb(212, 175, 55)',bold:+getComputedStyle(ey).fontWeight>=800};})(), ret:document.getElementById('lcRet').getAttribute('aria-label'),
         ctaVis:vis(document.querySelector('.ax-cta')), out, wide:document.documentElement.scrollWidth>innerWidth+1};});
     if(lap){
       ok(s.inAuto&&s.w>=900,n+'the panel is wide inside Auto Trading ('+Math.round(s.w)+'px)');
@@ -38,6 +38,8 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(s.bars===7,n+'seven yearly towers');
     ok(s.chips===3&&s.ctaVis,n+'three promises and the Explore button are shown');
     ok(!s.out&&!s.wide,n+'nothing overflows or scrolls sideways ('+s.out+')');
+    ok(s.hb&&s.hb.gold&&s.hb.strike&&s.hb.bold&&(lang!=='en'||(s.hb.plan==='plan'&&s.hb.mood==='mood')),n+'"plan" in the eyebrow gold, "mood" crossed out in gold, bolder eyebrow '+JSON.stringify(s.hb));
+    if(lang==='de') ok(s.hb&&s.hb.plan==='Plan'&&s.hb.mood==='Laune',n+'German keeps gold Plan and crossed Laune');
     if(lang==='de') ok(s.cap==='Jedes Jahr im Gewinn'&&s.h3!=='FTM MACHINE trades the plan, not the mood',n+'German: '+s.cap);
     if(lang==='en'&&name==='1440'){ await p.evaluate(()=>document.querySelector('.lcx-seg [data-p="2"]').click()); await p.waitForTimeout(1200);
       ok(/9,846/.test(await p.evaluate(()=>document.getElementById('lcRet').getAttribute('aria-label'))),n+'Conservative shows +9,846%'); }
