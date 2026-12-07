@@ -2247,5 +2247,6 @@
 "Not the investor password or portal login": "Όχι ο κωδικός επενδυτή ή η σύνδεση στην πύλη",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Το ακριβές όνομα θα το βρείτε στο email καλωσορίσματος του broker σας ή στο MT5 στο Αρχείο, Σύνδεση σε λογαριασμό συναλλαγών.",
 "The master password your broker sent with the account.": "Ο κύριος κωδικός που σας έστειλε ο broker μαζί με τον λογαριασμό.",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Δωρεάν λογαριασμός.</b> Βλέπετε τον κύριο λογαριασμό της FTM. Εγγραφείτε για να λειτουργεί και στον δικό σας λογαριασμό."
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Δωρεάν λογαριασμός.</b> Βλέπετε τον κύριο λογαριασμό της FTM. Εγγραφείτε για να λειτουργεί και στον δικό σας λογαριασμό.",
+"About {} a month": "Περίπου {} τον μήνα"
 }

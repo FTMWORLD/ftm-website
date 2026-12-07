@@ -2246,5 +2246,6 @@
 "Not the investor password or portal login": "የኢንቨስተር የይለፍ ቃል ወይም የፖርታል መግቢያ አይደለም",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ትክክለኛው ስም በደላላዎ የእንኳን ደህና መጡ ኢሜይል ወይም በMT5 ውስጥ በFile, Login to Trade Account ስር ይገኛል።",
 "The master password your broker sent with the account.": "ደላላዎ ከመለያው ጋር የላከው ዋና የይለፍ ቃል።",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ነፃ መለያ።</b> የFTM ዋና መለያን እያዩ ነው። በራስዎ መለያ ላይ እንዲሠራ ይመዝገቡ።"
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ነፃ መለያ።</b> የFTM ዋና መለያን እያዩ ነው። በራስዎ መለያ ላይ እንዲሠራ ይመዝገቡ።",
+"About {} a month": "በወር ወደ {} ገደማ"
 }

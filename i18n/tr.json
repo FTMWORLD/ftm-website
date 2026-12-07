@@ -2247,5 +2247,6 @@
 "Not the investor password or portal login": "Yatırımcı şifresi veya portal girişi değil",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Tam adı brokerınızın karşılama e-postasında veya MT5'te Dosya, İşlem Hesabına Giriş altında bulabilirsiniz.",
 "The master password your broker sent with the account.": "Brokerınızın hesapla birlikte gönderdiği ana şifre.",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Ücretsiz hesap.</b> FTM ana hesabını görüyorsunuz. Kendi hesabınızda çalıştırmak için abone olun."
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Ücretsiz hesap.</b> FTM ana hesabını görüyorsunuz. Kendi hesabınızda çalıştırmak için abone olun.",
+"About {} a month": "Ayda yaklaşık {}"
 }

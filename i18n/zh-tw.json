@@ -2244,5 +2244,6 @@
 "Not the investor password or portal login": "不是投資者密碼或門戶登入資訊",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "準確名稱可在經紀商的歡迎郵件中找到，或在 MT5 的“檔案”→“登入到交易帳戶”中檢視。",
 "The master password your broker sent with the account.": "經紀商隨帳戶發給您的主密碼。",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>免費帳戶。</b>您正在查看 FTM 主帳戶。訂閱後即可在您自己的帳戶上運行。"
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>免費帳戶。</b>您正在查看 FTM 主帳戶。訂閱後即可在您自己的帳戶上運行。",
+"About {} a month": "每月約 {}"
 }

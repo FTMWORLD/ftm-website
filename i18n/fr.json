@@ -2245,5 +2245,6 @@
 "Not the investor password or portal login": "Ni le mot de passe investisseur, ni l'identifiant du portail",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Le nom exact figure dans l'e-mail de bienvenue de votre courtier, ou dans MT5 sous Fichier, Se connecter à un compte de trading.",
 "The master password your broker sent with the account.": "Le mot de passe maître envoyé par votre courtier avec le compte.",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Compte gratuit.</b> Vous voyez le compte maître de FTM. Abonnez-vous pour le faire tourner sur votre propre compte."
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Compte gratuit.</b> Vous voyez le compte maître de FTM. Abonnez-vous pour le faire tourner sur votre propre compte.",
+"About {} a month": "Environ {} par mois"
 }

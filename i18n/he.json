@@ -2246,5 +2246,6 @@
 "Not the investor password or portal login": "לא סיסמת המשקיע ולא הכניסה לפורטל",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "את השם המדויק תמצאו במייל הברוכים הבאים מהברוקר, או ב-MT5 תחת קובץ, התחברות לחשבון מסחר.",
 "The master password your broker sent with the account.": "סיסמת המאסטר שהברוקר שלח לכם עם החשבון.",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>חשבון חינמי.</b> את/ה צופה בחשבון הראשי של FTM. הירשמו כדי להפעיל אותו בחשבון שלכם."
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>חשבון חינמי.</b> את/ה צופה בחשבון הראשי של FTM. הירשמו כדי להפעיל אותו בחשבון שלכם.",
+"About {} a month": "כ-{} לחודש"
 }

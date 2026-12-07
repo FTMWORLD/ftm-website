@@ -750,5 +750,9 @@
   {
     "date": "2026-12-07",
     "text": "Free members: the banner on the dashboard is shorter: \"Free account. You are viewing the FTM master. Subscribe to run it on your own account.\""
+  },
+  {
+    "date": "2026-12-07",
+    "text": "Plan chooser: each plan now shows what it comes to per month (Annual about 42€ a month, 5 Years about 33€ a month), next to its price."
   }
 ]

@@ -2,7 +2,7 @@
 // visitor saw only "Annual · 499€" and never the 99€ start unless they opened the list. Each plan is now a tile
 // (name + price) under "Choose your plan"; tapping one fills the card and points Continue at that plan's Stripe link.
 // Checks: 4 tiles that match the drop-down's plans, Annual chosen first, every tile switches price and link, arrow keys
-// move the choice, Continue stays on the first screen of a 360x640 phone, no sideways scroll, laptop and phone, EN + DE.
+// move the choice, each tile shows a short value line (about X€ a month: Annual /12, 5 Years /60; sales loop 7 Dec), Continue stays on the first screen of a 360x640 phone, no sideways scroll, laptop and phone, EN + DE.
 // Run: node .github/tests/plan-tiles.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
@@ -17,11 +17,15 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.goto(BASE+'/'+(lang==='en'?'':'?lang='+lang),{waitUntil:'load'}); await p.waitForTimeout(1200);
     await p.evaluate(()=>document.querySelector('.js-activate').click()); await p.waitForTimeout(500);
     const n=name+' '+lang+': ';
-    const st=await p.evaluate(()=>({tiles:[...document.querySelectorAll('#ppPills .pp-pill')].map(t=>({k:t.dataset.k,txt:t.textContent.trim(),on:t.getAttribute('aria-checked'),vis:!!t.offsetParent})),
+    const st=await p.evaluate(()=>({tiles:[...document.querySelectorAll('#ppPills .pp-pill')].map(t=>({k:t.dataset.k,txt:(t.querySelector('span').textContent+t.querySelector('b').textContent).trim(),sm:(t.querySelector('small')||{}).textContent||'',smVis:!!(t.querySelector('small')&&t.querySelector('small').offsetHeight),on:t.getAttribute('aria-checked'),vis:!!t.offsetParent})),
       opts:[...document.querySelectorAll('#ppPlan option')].map(o=>({k:o.value,txt:o.textContent})), sel:document.getElementById('ppPlan').value,
       selBox:document.querySelector('.pp-sel').getBoundingClientRect().width, focus:document.activeElement&&document.activeElement.className}));
     ok(st.tiles.length===4&&st.tiles.every(t=>t.vis),n+'4 plan tiles are shown');
     ok(st.tiles.length===st.opts.length&&st.tiles.every((t,k)=>t.k===st.opts[k].k&&t.txt.endsWith((st.opts[k].txt.split('·')[1]||'').trim())&&t.txt.length>(st.opts[k].txt.split('·')[1]||'').trim().length),n+'tiles match the plans and prices of the drop-down '+JSON.stringify(st.tiles.map(t=>t.txt)));
+    { const eur=v=>parseFloat(String(v).replace(/[^0-9.]/g,'')); const T=k=>st.tiles.find(t=>t.k===k)||{}; const pr=k=>eur((T(k).txt.match(/[\d,]+€/)||[''])[0].replace(/,/g,''));
+      ok(st.tiles.every(t=>t.sm&&t.smVis),n+'every tile has its short value line '+JSON.stringify(st.tiles.map(t=>t.sm)));
+      ok(T('annual').sm.includes(Math.round(pr('annual')/12)+'€')&&T('5y').sm.includes(Math.round(pr('5y')/60)+'€'),n+'per-month figures match the prices (Annual /12, 5 Years /60)');
+      if(lang==='en') ok(T('annual').sm==='About 42€ a month'&&T('monthly').sm==='+1 month free'&&T('life').sm==='Never pay again',n+'English value lines'); else ok(!/About|month free|Never pay/.test(st.tiles.map(t=>t.sm).join()),n+'value lines are translated'); }
     ok(st.sel==='annual'&&st.tiles.filter(t=>t.on==='true').map(t=>t.k).join()==='annual',n+'Annual is chosen first');
     ok(st.selBox<=1,n+'the drop-down itself is hidden (the tiles replace it)');
     for(const t of st.tiles){

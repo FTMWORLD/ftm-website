@@ -2247,5 +2247,6 @@
 "Not the investor password or portal login": "Inte investerarlösenordet eller portalinloggningen",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Det exakta namnet finns i din mäklares välkomstmejl, eller i MT5 under Arkiv, Logga in på handelskonto.",
 "The master password your broker sent with the account.": "Huvudlösenordet din mäklare skickade med kontot.",
-"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Gratiskonto.</b> Du ser FTM:s masterkonto. Prenumerera för att köra det på ditt eget konto."
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Gratiskonto.</b> Du ser FTM:s masterkonto. Prenumerera för att köra det på ditt eget konto.",
+"About {} a month": "Cirka {} i månaden"
 }
