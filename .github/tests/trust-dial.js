@@ -25,7 +25,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       return {run:d.classList.contains('td-run'), w:f.width, h:f.height, core:d.querySelector('.td-core b').textContent.trim(),
         pill:[...sec.querySelectorAll('.td-p')].filter(vis).length, stats:sec.querySelectorAll('.stats-track .stat:not([aria-hidden])').length,
         anim:getComputedStyle(sec.querySelector('.stats-track')).animationName, vision:vis(sec.querySelector('.stats-vision'))?sec.querySelector('.stats-vision').textContent.trim():'',
-        sub:sec.querySelector('.trust-head p').textContent.trim(), around:[...sec.querySelectorAll('.td-mk li')].every(e=>{const r=e.getBoundingClientRect();return r.top>=f.top-14&&r.bottom<=f.bottom+14&&r.left>=-1&&r.right<=innerWidth+1;}),
+        title:sec.querySelector('.trust-title').textContent.trim(), sub:sec.querySelector('.trust-head p').textContent.trim(), around:[...sec.querySelectorAll('.td-mk li')].every(e=>{const r=e.getBoundingClientRect();return r.top>=f.top-14&&r.bottom<=f.bottom+14&&r.left>=-1&&r.right<=innerWidth+1;}),
         mk:[...sec.querySelectorAll('.td-mk li')].filter(vis).map(e=>e.textContent.trim()), proof:vis(sec.querySelector('.td-proof'))?sec.querySelector('.td-proof').textContent.trim():'',
         h3:[...sec.querySelectorAll('.td-p h3')].map(e=>e.textContent.trim()), auto:d.querySelector('.td-auto').textContent.trim(),
         gridTop:sec.querySelector('.td-p1').getBoundingClientRect().top, dialTop:f.top, out, wide:document.documentElement.scrollWidth>innerWidth+1};});
@@ -36,7 +36,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(s.pill===3&&s.stats===3,n+'3 promises and the 3 figures are shown ('+s.pill+','+s.stats+')');
     ok(s.anim===(name==='laptop'?'marquee':'marquee-vertical')&&/2030/.test(s.vision),n+'the figures move ('+s.anim+') with Vision 2030 under them (owner 7 Dec)');
     ok(s.around,n+'the five markets sit around the dial (owner 7 Dec: on phones too)');
-    if(lang==='en') ok(/^Automate your participation/.test(s.sub)&&s.proof==='7 of 7 years in profit',n+'subtitle starts with Automate; proof line without (backtest)');
+    if(lang==='en') ok(s.title==='Your money, working 24/7'&&s.sub==='Automate your trading and investments with proven strategies.'&&s.proof==='7 of 7 years in profit',n+'title says working 24/7, subtitle Automate your trading and investments; proof line without (backtest)');
     ok(s.mk.length===5&&s.proof.length>5,n+'5 markets and the proof line are shown '+JSON.stringify(s.mk));
     ok(!s.out.length&&!s.wide,n+'nothing overflows or scrolls sideways '+JSON.stringify(s.out));
     if(name!=='laptop') ok(s.dialTop<s.gridTop,n+'on phones the dial comes first');
