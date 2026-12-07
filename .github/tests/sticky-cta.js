@@ -1,5 +1,5 @@
 // Phones: a sticky "Activate FTM MACHINE" button appears after the first screen, opens the plan chooser, steps aside at the
-// plans and the footer, never covers the chat button and never shows on laptops or in the client area.
+// plans, Partner (Apply now) and the footer, never covers the chat button and never shows on laptops or in the client area.
 // Run: node .github/tests/sticky-cta.js http://localhost:8765
 const { chromium } = require('playwright'); let fails = 0; const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fails++; };
 const BASE = process.argv[2] || 'http://localhost:8765';
@@ -21,6 +21,8 @@ const BASE = process.argv[2] || 'http://localhost:8765';
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await p.evaluate(() => document.getElementById('pricing').scrollIntoView({behavior:'instant'})); await p.waitForTimeout(600);
     ok(!(await on()), vp.n + ': steps aside at the plans');
+    await p.evaluate(() => { const a = document.querySelector('#partner a[href="#affiliate"]'); a.scrollIntoView({behavior:'instant',block:'end'}); }); await p.waitForTimeout(600);
+    ok(!(await on()), vp.n + ': steps aside at Partner, so Apply now is never hidden (7 Dec 2026)');
     await p.evaluate(() => window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})); await p.waitForTimeout(600);
     ok(!(await on()), vp.n + ': steps aside at the footer');
     ok(!errs.length, vp.n + ': no script errors ' + errs.join(' | '));
