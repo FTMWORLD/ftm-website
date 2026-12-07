@@ -59,5 +59,27 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
   ok(!s.wide&&!errs.length, L+'no overflow, no page errors ('+errs.join(' | ')+')');
   await p.close();
  }
+ // Connect account, password step: the 50-word paragraph became one line and four check/cross chips (all facts kept).
+ for(const [dev,vp] of [['phone',{width:390,height:844}],['small phone',{width:360,height:740}],['laptop',{width:1366,height:900}]]) for(const lang of ['en','de']){
+  const p=await b.newPage({viewport:vp}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(()=>{try{localStorage.setItem('ftm-sound','off');localStorage.setItem('ftm_nudge','1')}catch(e){}});
+  await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+  await p.route('**/api/v1/**',r=>{ const u=r.request().url(), J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+   if(/\/customer\/accounts(\?|$)/.test(u)) return J({ok:true,account_limit:{max:3,used:0},accounts:[]});
+   if(u.includes('/billing')) return J({status:'ACTIVE',plan:'ANNUAL',period_end:new Date(Date.now()+300*864e5).toISOString()});
+   if(u.includes('/history')) return J({ok:true,trades:[],page:{offset:0,limit:200,total:0}});
+   return J({ok:true,positions:[]}); });
+  await p.goto(BASE+'/'+(lang==='en'?'':'?lang='+lang),{waitUntil:'load'}); await p.waitForTimeout(1000);
+  await p.evaluate(()=>{ const F=window.FTM; F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('t'),signOut:()=>Promise.resolve()}); F.session={email:'n@example.com',products:['auto'],name:''}; return F.loadLive().then(()=>F.openArea('auto')); });
+  await p.waitForTimeout(1500);
+  await p.evaluate(()=>{ FTM.cxWizard.open(); document.querySelectorAll('.cw-step').forEach(e=>e.classList.toggle('on',e.dataset.s==='3')); }); await p.waitForTimeout(500);
+  const s=await p.evaluate(()=>{ const L=[...document.querySelectorAll('.pw-chips li')].filter(e=>e.offsetParent); const h=document.querySelector('.cw-step[data-s="3"] .pw-hint');
+   return {n:L.length, no:L.filter(e=>e.classList.contains('no')).length, hint:h?h.textContent:'', over:L.filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.scrollWidth>e.clientWidth+2).length, txt:L.map(e=>e.textContent).join(' | ')}; });
+  const L='connect '+dev+' '+lang+': ';
+  ok(s.n===4&&s.no===1, L+'the password step shows its 4 facts as chips, one marked as what not to use ('+s.txt+')');
+  if(lang==='en'){ ok(words(s.hint)<=10, L+'the password line is short ('+words(s.hint)+' words)'); ok(/withdraw/i.test(s.txt)&&/MT5/.test(s.txt)&&/investor/i.test(s.txt), L+'chips still say: cannot withdraw, change it in MT5, not the investor password'); }
+  ok(!s.over&&!errs.length, L+'no chip overflows, no page errors ('+errs.join(' | ')+')');
+  await p.close();
+ }
  await b.close(); console.log(fails.length?'FAILED: '+fails.length:'SHORT COPY OK'); process.exit(fails.length?1:0);
 })();

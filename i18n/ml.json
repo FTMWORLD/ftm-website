@@ -2239,5 +2239,11 @@
 "End of year {}": "{}-ാം വർഷത്തിന്റെ അവസാനം",
 "Month {}": "{}-ാം മാസം",
 "Unlocked amounts stay available until you take them.": "ലഭ്യമായ തുകകൾ നിങ്ങൾ എടുക്കുന്നതുവരെ ലഭ്യമായിരിക്കും.",
-"You join": "നിങ്ങൾ ചേരുന്നു"
+"You join": "നിങ്ങൾ ചേരുന്നു",
+"Cannot withdraw money": "പണം പിൻവലിക്കാനാവില്ല",
+"Change it in MT5 to stop access": "ആക്സസ് നിർത്താൻ MT5-ൽ മാറ്റുക",
+"Lets FTM MACHINE place trades": "FTM MACHINE-ന് ട്രേഡുകൾ ഇടാൻ അനുവദിക്കുന്നു",
+"Not the investor password or portal login": "ഇൻവെസ്റ്റർ പാസ്‌വേഡോ പോർട്ടൽ ലോഗിനോ അല്ല",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "കൃത്യമായ പേര് നിങ്ങളുടെ ബ്രോക്കറുടെ വെൽക്കം ഇമെയിലിലോ MT5-ൽ File, Login to Trade Account എന്നതിന് കീഴിലോ കാണാം.",
+"The master password your broker sent with the account.": "അക്കൗണ്ടിനൊപ്പം നിങ്ങളുടെ ബ്രോക്കർ അയച്ച മാസ്റ്റർ പാസ്‌വേഡ്."
 }

@@ -2981,7 +2981,7 @@ h3.has-tip{cursor:help}
 #cChatErr{padding:0 14px 10px}
 .cw-nav{display:flex;gap:10px;margin-top:18px}.cw-nav .btn{flex:1;min-height:48px}
 .cw-nav.last #cwNext{display:none}.cw-nav:not(.last) #appConnect{display:none}
-.cx-sheet .bk-hint,.cx-sheet .pw-hint{margin-top:10px}.cw-nav.first #cwBack{visibility:hidden}
+.cx-sheet .bk-hint,.cx-sheet .pw-hint{margin-top:10px}.pw-chips{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.pw-chips li{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.25;background:rgba(22,147,90,.1);color:#0f6b41;border:1px solid rgba(22,147,90,.25)}.pw-chips li.no{background:rgba(229,50,62,.08);color:#b4232e;border-color:rgba(229,50,62,.25)}.pw-chips svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.cw-nav.first #cwBack{visibility:hidden}
 .cx-sheet #appConnect{flex:1.4;min-height:48px;margin:0}
 .cx-card .cx-open-btn{display:inline-flex}
 .sub-ring-row{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
@@ -4445,7 +4445,7 @@ body.op-lock{overflow:hidden}
               <svg class="bk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
               <ul class="bk-list" id="bkList" role="listbox" hidden></ul>
             </div>
-            <p class="bk-hint" id="bkHint">Use the exact server name. You will find it in your broker's welcome email, or in MT5 under File, Login to Trade Account.</p>
+            <p class="bk-hint" id="bkHint">The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.</p>
             <p class="cw-nobk">No broker account yet?<a href="#open-account">Create one</a></p>
             </div>
             <div class="cw-step" data-s="2">
@@ -4460,7 +4460,7 @@ body.op-lock{overflow:hidden}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
-            <p class="pw-hint">This is the MT5 master password your broker sent when you opened the account. It lets FTM MACHINE place trades. It cannot be used to withdraw money, and you can revoke access any time by changing it in MT5. Do not use your investor password or your broker portal login.</p>
+            <p class="pw-hint">The master password your broker sent with the account.</p><ul class="pw-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Lets FTM MACHINE place trades</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Cannot withdraw money</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Change it in MT5 to stop access</span></li><li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Not the investor password or portal login</span></li></ul>
             </div>
             <div class="cw-step" data-s="4">
             <label for="appProfile">Risk profile</label>

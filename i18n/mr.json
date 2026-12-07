@@ -2239,5 +2239,11 @@
 "End of year {}": "वर्ष {} चा शेवट",
 "Month {}": "महिना {}",
 "Unlocked amounts stay available until you take them.": "उपलब्ध झालेली रक्कम तुम्ही काढेपर्यंत उपलब्ध राहते.",
-"You join": "तुम्ही सामील होता"
+"You join": "तुम्ही सामील होता",
+"Cannot withdraw money": "यातून पैसे काढता येत नाहीत",
+"Change it in MT5 to stop access": "अ‍ॅक्सेस थांबवण्यासाठी MT5 मध्ये तो बदला",
+"Lets FTM MACHINE place trades": "FTM MACHINE ला ट्रेड लावू देतो",
+"Not the investor password or portal login": "इन्व्हेस्टर पासवर्ड किंवा पोर्टल लॉगिन नाही",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "नेमके नाव तुमच्या ब्रोकरच्या स्वागत ईमेलमध्ये किंवा MT5 मध्ये File, Login to Trade Account येथे मिळेल.",
+"The master password your broker sent with the account.": "तुमच्या ब्रोकरने खात्यासोबत पाठवलेला मास्टर पासवर्ड."
 }

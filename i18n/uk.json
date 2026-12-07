@@ -2240,5 +2240,11 @@
 "End of year {}": "Кінець {}-го року",
 "Month {}": "{}-й місяць",
 "Unlocked amounts stay available until you take them.": "Розблоковані суми залишаються доступними, доки ви їх не виведете.",
-"You join": "Ви приєднуєтеся"
+"You join": "Ви приєднуєтеся",
+"Cannot withdraw money": "Ним не можна вивести кошти",
+"Change it in MT5 to stop access": "Змініть його в MT5, щоб закрити доступ",
+"Lets FTM MACHINE place trades": "Дозволяє FTM MACHINE відкривати угоди",
+"Not the investor password or portal login": "Не інвесторський пароль і не вхід до порталу",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Точну назву ви знайдете у вітальному листі від брокера або в MT5 у меню Файл, Вхід до торгового рахунку.",
+"The master password your broker sent with the account.": "Майстер-пароль, який брокер надіслав разом із рахунком."
 }

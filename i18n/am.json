@@ -2239,5 +2239,11 @@
 "End of year {}": "የ{}ኛው ዓመት መጨረሻ",
 "Month {}": "{}ኛ ወር",
 "Unlocked amounts stay available until you take them.": "የተለቀቁ መጠኖች እስኪያወጡዋቸው ድረስ ይቆያሉ።",
-"You join": "እርስዎ ይቀላቀላሉ"
+"You join": "እርስዎ ይቀላቀላሉ",
+"Cannot withdraw money": "ገንዘብ ማውጣት አይቻልም",
+"Change it in MT5 to stop access": "መዳረሻ ለማቆም በMT5 ውስጥ ይቀይሩት",
+"Lets FTM MACHINE place trades": "FTM MACHINE ግብይቶችን እንዲያስቀምጥ ያስችላል",
+"Not the investor password or portal login": "የኢንቨስተር የይለፍ ቃል ወይም የፖርታል መግቢያ አይደለም",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ትክክለኛው ስም በደላላዎ የእንኳን ደህና መጡ ኢሜይል ወይም በMT5 ውስጥ በFile, Login to Trade Account ስር ይገኛል።",
+"The master password your broker sent with the account.": "ደላላዎ ከመለያው ጋር የላከው ዋና የይለፍ ቃል።"
 }

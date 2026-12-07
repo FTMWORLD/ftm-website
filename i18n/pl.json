@@ -2238,5 +2238,11 @@
 "End of year {}": "Koniec roku {}",
 "Month {}": "Miesiąc {}",
 "Unlocked amounts stay available until you take them.": "Odblokowane kwoty pozostają dostępne, dopóki ich nie wypłacisz.",
-"You join": "Dołączasz"
+"You join": "Dołączasz",
+"Cannot withdraw money": "Nie służy do wypłaty pieniędzy",
+"Change it in MT5 to stop access": "Zmień je w MT5, by cofnąć dostęp",
+"Lets FTM MACHINE place trades": "Pozwala FTM MACHINE składać zlecenia",
+"Not the investor password or portal login": "Nie hasło inwestora ani logowanie do portalu",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Dokładną nazwę znajdziesz w e-mailu powitalnym od brokera lub w MT5 w Plik, Zaloguj się do konta handlowego.",
+"The master password your broker sent with the account.": "Hasło główne, które broker przesłał wraz z kontem."
 }

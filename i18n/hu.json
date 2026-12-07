@@ -2240,5 +2240,11 @@
 "End of year {}": "A(z) {}. év vége",
 "Month {}": "{}. hónap",
 "Unlocked amounts stay available until you take them.": "A felszabadult összegek elérhetők maradnak, amíg fel nem veszi őket.",
-"You join": "Ön csatlakozik"
+"You join": "Ön csatlakozik",
+"Cannot withdraw money": "Pénzkivételre nem használható",
+"Change it in MT5 to stop access": "MT5-ben módosítva megszűnik a hozzáférés",
+"Lets FTM MACHINE place trades": "Az FTM MACHINE ügyleteket nyithat vele",
+"Not the investor password or portal login": "Nem a befektetői jelszó vagy a portál belépés",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "A pontos nevet a bróker üdvözlő e-mailjében, vagy az MT5-ben a Fájl, Bejelentkezés a kereskedési számlára menüben találja.",
+"The master password your broker sent with the account.": "A mesterjelszó, amelyet a bróker a számlával együtt küldött."
 }

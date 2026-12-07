@@ -2237,5 +2237,11 @@
 "End of year {}": "Mwisho wa mwaka wa {}",
 "Month {}": "Mwezi wa {}",
 "Unlocked amounts stay available until you take them.": "Kiasi kilichofunguliwa kinabaki kupatikana hadi utakapokichukua.",
-"You join": "Unajiunga"
+"You join": "Unajiunga",
+"Cannot withdraw money": "Haliwezi kutumika kutoa pesa",
+"Change it in MT5 to stop access": "Libadilishe kwenye MT5 kusitisha ufikiaji",
+"Lets FTM MACHINE place trades": "Linaiwezesha FTM MACHINE kuweka biashara",
+"Not the investor password or portal login": "Si nenosiri la mwekezaji wala la lango",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Jina kamili liko kwenye barua pepe ya karibu kutoka kwa dalali wako, au kwenye MT5 chini ya Faili, Ingia kwenye Akaunti ya Biashara.",
+"The master password your broker sent with the account.": "Nenosiri kuu ambalo dalali wako alikutumia pamoja na akaunti."
 }

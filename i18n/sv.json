@@ -2240,5 +2240,11 @@
 "End of year {}": "Slutet av år {}",
 "Month {}": "Månad {}",
 "Unlocked amounts stay available until you take them.": "Frigjorda belopp finns kvar tills du tar ut dem.",
-"You join": "Du går med"
+"You join": "Du går med",
+"Cannot withdraw money": "Kan inte användas för uttag",
+"Change it in MT5 to stop access": "Ändra det i MT5 för att stoppa åtkomsten",
+"Lets FTM MACHINE place trades": "Låter FTM MACHINE lägga affärer",
+"Not the investor password or portal login": "Inte investerarlösenordet eller portalinloggningen",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Det exakta namnet finns i din mäklares välkomstmejl, eller i MT5 under Arkiv, Logga in på handelskonto.",
+"The master password your broker sent with the account.": "Huvudlösenordet din mäklare skickade med kontot."
 }

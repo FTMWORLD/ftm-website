@@ -2237,5 +2237,11 @@
 "End of year {}": "نهاية السنة {}",
 "Month {}": "الشهر {}",
 "Unlocked amounts stay available until you take them.": "تبقى المبالغ المتاحة متوفرة إلى أن تسحبها.",
-"You join": "انضمامك"
+"You join": "انضمامك",
+"Cannot withdraw money": "لا يمكن استخدامها لسحب الأموال",
+"Change it in MT5 to stop access": "غيّرها في MT5 لإيقاف الوصول",
+"Lets FTM MACHINE place trades": "تتيح لـ FTM MACHINE تنفيذ الصفقات",
+"Not the investor password or portal login": "ليست كلمة مرور المستثمر ولا بيانات البوابة",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "تجد الاسم الدقيق في رسالة الترحيب من وسيطك، أو في MT5 تحت ملف ثم تسجيل الدخول إلى حساب التداول.",
+"The master password your broker sent with the account.": "كلمة المرور الرئيسية التي أرسلها وسيطك مع الحساب."
 }

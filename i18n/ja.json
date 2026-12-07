@@ -2239,5 +2239,11 @@
 "End of year {}": "{}年目の終わり",
 "Month {}": "{}か月目",
 "Unlocked amounts stay available until you take them.": "引き出し可能になった金額は、お受け取りになるまでそのまま残ります。",
-"You join": "ご参加"
+"You join": "ご参加",
+"Cannot withdraw money": "出金には使えません",
+"Change it in MT5 to stop access": "MT5で変更すればアクセスを停止できます",
+"Lets FTM MACHINE place trades": "FTM MACHINEが取引を行えます",
+"Not the investor password or portal login": "投資家パスワードやポータルログインではありません",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "正確な名前は、ブローカーからのウェルカムメール、またはMT5の「ファイル」→「取引口座にログイン」で確認できます。",
+"The master password your broker sent with the account.": "ブローカーから口座と一緒に届いたマスターパスワードです。"
 }

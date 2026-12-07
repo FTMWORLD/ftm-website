@@ -2239,5 +2239,11 @@
 "End of year {}": "سال {} کا اختتام",
 "Month {}": "مہینہ {}",
 "Unlocked amounts stay available until you take them.": "دستیاب ہونے والی رقم تب تک دستیاب رہتی ہے جب تک آپ اسے نکال نہ لیں۔",
-"You join": "آپ شامل ہوتے ہیں"
+"You join": "آپ شامل ہوتے ہیں",
+"Cannot withdraw money": "اس سے رقم نہیں نکالی جا سکتی",
+"Change it in MT5 to stop access": "رسائی روکنے کے لیے MT5 میں اسے بدلیں",
+"Lets FTM MACHINE place trades": "FTM MACHINE کو ٹریڈز کرنے دیتا ہے",
+"Not the investor password or portal login": "انویسٹر پاس ورڈ یا پورٹل لاگ اِن نہیں",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "درست نام آپ کو اپنے بروکر کی ویلکم ای میل میں ملے گا، یا MT5 میں File، Login to Trade Account کے تحت۔",
+"The master password your broker sent with the account.": "وہ ماسٹر پاس ورڈ جو آپ کے بروکر نے اکاؤنٹ کے ساتھ بھیجا۔"
 }

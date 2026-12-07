@@ -2240,5 +2240,11 @@
 "End of year {}": "Akhir tahun {}",
 "Month {}": "Bulan {}",
 "Unlocked amounts stay available until you take them.": "Jumlah yang sudah dibuka tetap tersedia sampai Anda menariknya.",
-"You join": "Anda bergabung"
+"You join": "Anda bergabung",
+"Cannot withdraw money": "Tidak bisa untuk menarik uang",
+"Change it in MT5 to stop access": "Ubah di MT5 untuk menghentikan akses",
+"Lets FTM MACHINE place trades": "Memungkinkan FTM MACHINE menempatkan trade",
+"Not the investor password or portal login": "Bukan kata sandi investor atau login portal",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Nama persisnya ada di email selamat datang dari broker Anda, atau di MT5 pada File, Login ke Akun Trading.",
+"The master password your broker sent with the account.": "Kata sandi master yang dikirim broker Anda bersama akun."
 }

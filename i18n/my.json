@@ -2239,5 +2239,11 @@
 "End of year {}": "နှစ် {} အဆုံး",
 "Month {}": "လ {}",
 "Unlocked amounts stay available until you take them.": "ထုတ်ယူနိုင်သော ငွေပမာဏများကို သင်ထုတ်ယူသည်အထိ ရရှိနိုင်နေပါမည်။",
-"You join": "သင် ပါဝင်သည်"
+"You join": "သင် ပါဝင်သည်",
+"Cannot withdraw money": "ငွေထုတ်ရန် မသုံးနိုင်ပါ",
+"Change it in MT5 to stop access": "ဝင်ခွင့်ရပ်ရန် MT5 တွင် ပြောင်းပါ",
+"Lets FTM MACHINE place trades": "FTM MACHINE အား ရောင်းဝယ်မှုများ ထည့်ခွင့်ပေးသည်",
+"Not the investor password or portal login": "ရင်းနှီးမြှုပ်နှံသူစကားဝှက် သို့မဟုတ် ပေါ်တယ်လော့ဂ်အင် မဟုတ်ပါ",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "အမည်အတိအကျကို သင့်ဘရိုကာ၏ ကြိုဆိုသောအီးမေးလ်တွင် သို့မဟုတ် MT5 ရှိ File, Login to Trade Account အောက်တွင် တွေ့ရမည်။",
+"The master password your broker sent with the account.": "သင့်ဘရိုကာက အကောင့်နှင့်အတူ ပို့ပေးသော မာစတာစကားဝှက်။"
 }

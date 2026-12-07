@@ -2240,5 +2240,11 @@
 "End of year {}": "Einde van jaar {}",
 "Month {}": "Maand {}",
 "Unlocked amounts stay available until you take them.": "Vrijgekomen bedragen blijven beschikbaar tot je ze opneemt.",
-"You join": "Je stapt in"
+"You join": "Je stapt in",
+"Cannot withdraw money": "Je kunt er geen geld mee opnemen",
+"Change it in MT5 to stop access": "Wijzig het in MT5 om de toegang te stoppen",
+"Lets FTM MACHINE place trades": "Laat FTM MACHINE trades plaatsen",
+"Not the investor password or portal login": "Niet je beleggerswachtwoord of portaallogin",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "De exacte naam staat in de welkomstmail van je broker, of in MT5 onder Bestand, Inloggen op handelsaccount.",
+"The master password your broker sent with the account.": "Het masterwachtwoord dat je broker met het account stuurde."
 }

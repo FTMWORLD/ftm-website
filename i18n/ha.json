@@ -2239,5 +2239,11 @@
 "End of year {}": "Ƙarshen shekara ta {}",
 "Month {}": "Wata na {}",
 "Unlocked amounts stay available until you take them.": "Kuɗaɗen da aka buɗe suna nan har sai ka cire su.",
-"You join": "Ka shiga"
+"You join": "Ka shiga",
+"Cannot withdraw money": "Ba za a iya cire kuɗi da ita ba",
+"Change it in MT5 to stop access": "Canza ta a MT5 don dakatar da damar",
+"Lets FTM MACHINE place trades": "Tana bai wa FTM MACHINE damar sanya ciniki",
+"Not the investor password or portal login": "Ba kalmar sirrin mai saka jari ko shigar tasha ba",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Ainihin sunan yana cikin imel ɗin maraba na dillalinka, ko a MT5 a File, Login to Trade Account.",
+"The master password your broker sent with the account.": "Babbar kalmar sirrin da dillalinka ya aiko tare da asusun."
 }

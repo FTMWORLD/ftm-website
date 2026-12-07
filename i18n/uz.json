@@ -2240,5 +2240,11 @@
 "End of year {}": "{}-yil oxiri",
 "Month {}": "{}-oy",
 "Unlocked amounts stay available until you take them.": "Ochilgan summalar siz olguningizcha mavjud bo'lib qoladi.",
-"You join": "Siz qo'shilasiz"
+"You join": "Siz qo'shilasiz",
+"Cannot withdraw money": "Undan pul yechib bo‘lmaydi",
+"Change it in MT5 to stop access": "Kirishni to‘xtatish uchun MT5 da o‘zgartiring",
+"Lets FTM MACHINE place trades": "FTM MACHINE ga savdolarni joylashtirish imkonini beradi",
+"Not the investor password or portal login": "Investor paroli yoki portal kirishi emas",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Aniq nomni broker xush kelibsiz xatida yoki MT5 da File, Login to Trade Account ostida topasiz.",
+"The master password your broker sent with the account.": "Brokeringiz hisob bilan birga yuborgan asosiy parol."
 }

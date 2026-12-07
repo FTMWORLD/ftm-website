@@ -2239,5 +2239,11 @@
 "End of year {}": "پایان سال {}",
 "Month {}": "ماه {}",
 "Unlocked amounts stay available until you take them.": "مبالغ آزادشده تا زمانی که برداشتشان کنید در دسترس می‌مانند.",
-"You join": "عضو می‌شوید"
+"You join": "عضو می‌شوید",
+"Cannot withdraw money": "برداشت پول با آن ممکن نیست",
+"Change it in MT5 to stop access": "برای قطع دسترسی، آن را در MT5 تغییر دهید",
+"Lets FTM MACHINE place trades": "به FTM MACHINE اجازه ثبت معاملات می‌دهد",
+"Not the investor password or portal login": "رمز سرمایه‌گذار یا ورود به پرتال نیست",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "نام دقیق را در ایمیل خوش‌آمدگویی بروکر یا در MT5 از مسیر File، Login to Trade Account پیدا می‌کنید.",
+"The master password your broker sent with the account.": "رمز اصلی‌ای که بروکر همراه حساب برایتان فرستاده است."
 }

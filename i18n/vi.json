@@ -2238,5 +2238,11 @@
 "End of year {}": "Cuối năm {}",
 "Month {}": "Tháng {}",
 "Unlocked amounts stay available until you take them.": "Số tiền đã mở khóa vẫn sẵn sàng cho đến khi bạn rút.",
-"You join": "Bạn tham gia"
+"You join": "Bạn tham gia",
+"Cannot withdraw money": "Không thể dùng để rút tiền",
+"Change it in MT5 to stop access": "Đổi trong MT5 để chặn quyền truy cập",
+"Lets FTM MACHINE place trades": "Cho phép FTM MACHINE đặt lệnh",
+"Not the investor password or portal login": "Không phải mật khẩu nhà đầu tư hay đăng nhập cổng",
+"The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Tên chính xác có trong email chào mừng của nhà môi giới, hoặc trong MT5 tại Tệp, Đăng nhập vào tài khoản giao dịch.",
+"The master password your broker sent with the account.": "Mật khẩu chính mà nhà môi giới gửi kèm tài khoản."
 }

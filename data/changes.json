@@ -742,5 +742,9 @@
   {
     "date": "2026-12-07",
     "text": "Trust engine: shorter notes under the charts, and the month grid now has a simple loss/gain colour key. All figures unchanged."
+  },
+  {
+    "date": "2026-12-07",
+    "text": "Connect account: the password step now shows its four safety facts as short check marks (places trades, cannot withdraw money, change it in MT5 to stop access, not the investor password)."
   }
 ]
