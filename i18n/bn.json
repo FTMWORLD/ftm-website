@@ -2243,5 +2243,6 @@
 "Lets FTM MACHINE place trades": "FTM MACHINE-কে ট্রেড করতে দেয়",
 "Not the investor password or portal login": "ইনভেস্টর পাসওয়ার্ড বা পোর্টাল লগইন নয়",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "সঠিক নামটি আপনার ব্রোকারের স্বাগত ইমেইলে, বা MT5-এ ফাইল, ট্রেড অ্যাকাউন্টে লগইন-এর অধীনে পাবেন।",
-"The master password your broker sent with the account.": "আপনার ব্রোকার অ্যাকাউন্টের সাথে যে মাস্টার পাসওয়ার্ড পাঠিয়েছে।"
+"The master password your broker sent with the account.": "আপনার ব্রোকার অ্যাকাউন্টের সাথে যে মাস্টার পাসওয়ার্ড পাঠিয়েছে।",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ফ্রি অ্যাকাউন্ট।</b> আপনি FTM মাস্টার দেখছেন। নিজের অ্যাকাউন্টে এটি চালাতে সাবস্ক্রাইব করুন।"
 }

@@ -2246,5 +2246,6 @@
 "Lets FTM MACHINE place trades": "Permite FTM MACHINE să plaseze tranzacții",
 "Not the investor password or portal login": "Nu parola de investitor sau autentificarea în portal",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Numele exact îl găsești în e-mailul de bun venit de la broker sau în MT5 la Fișier, Autentificare la contul de tranzacționare.",
-"The master password your broker sent with the account.": "Parola principală trimisă de broker odată cu contul."
+"The master password your broker sent with the account.": "Parola principală trimisă de broker odată cu contul.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Cont gratuit.</b> Vezi contul principal FTM. Abonează-te ca să-l rulezi pe propriul cont."
 }

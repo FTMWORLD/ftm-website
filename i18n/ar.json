@@ -2243,5 +2243,6 @@
 "Lets FTM MACHINE place trades": "تتيح لـ FTM MACHINE تنفيذ الصفقات",
 "Not the investor password or portal login": "ليست كلمة مرور المستثمر ولا بيانات البوابة",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "تجد الاسم الدقيق في رسالة الترحيب من وسيطك، أو في MT5 تحت ملف ثم تسجيل الدخول إلى حساب التداول.",
-"The master password your broker sent with the account.": "كلمة المرور الرئيسية التي أرسلها وسيطك مع الحساب."
+"The master password your broker sent with the account.": "كلمة المرور الرئيسية التي أرسلها وسيطك مع الحساب.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>حساب مجاني.</b> أنت تشاهد الحساب الرئيسي لـ FTM. اشترك لتشغيله على حسابك الخاص."
 }

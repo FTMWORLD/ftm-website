@@ -746,5 +746,9 @@
   {
     "date": "2026-12-07",
     "text": "Connect account: the password step now shows its four safety facts as short check marks (places trades, cannot withdraw money, change it in MT5 to stop access, not the investor password)."
+  },
+  {
+    "date": "2026-12-07",
+    "text": "Free members: the banner on the dashboard is shorter: \"Free account. You are viewing the FTM master. Subscribe to run it on your own account.\""
   }
 ]

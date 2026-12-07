@@ -2245,5 +2245,6 @@
 "Lets FTM MACHINE place trades": "ให้ FTM MACHINE วางออเดอร์ได้",
 "Not the investor password or portal login": "ไม่ใช่รหัสผ่านนักลงทุนหรือการเข้าสู่ระบบพอร์ทัล",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ชื่อที่ถูกต้องอยู่ในอีเมลต้อนรับจากโบรกเกอร์ หรือใน MT5 ที่ ไฟล์ เข้าสู่ระบบบัญชีเทรด",
-"The master password your broker sent with the account.": "รหัสผ่านหลักที่โบรกเกอร์ส่งมาพร้อมกับบัญชี"
+"The master password your broker sent with the account.": "รหัสผ่านหลักที่โบรกเกอร์ส่งมาพร้อมกับบัญชี",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>บัญชีฟรี</b> คุณกำลังดูบัญชีหลักของ FTM สมัครสมาชิกเพื่อให้ทำงานบนบัญชีของคุณเอง"
 }

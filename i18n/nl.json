@@ -2246,5 +2246,6 @@
 "Lets FTM MACHINE place trades": "Laat FTM MACHINE trades plaatsen",
 "Not the investor password or portal login": "Niet je beleggerswachtwoord of portaallogin",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "De exacte naam staat in de welkomstmail van je broker, of in MT5 onder Bestand, Inloggen op handelsaccount.",
-"The master password your broker sent with the account.": "Het masterwachtwoord dat je broker met het account stuurde."
+"The master password your broker sent with the account.": "Het masterwachtwoord dat je broker met het account stuurde.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Gratis account.</b> Je bekijkt de masterrekening van FTM. Abonneer je om hem op je eigen rekening te laten draaien."
 }

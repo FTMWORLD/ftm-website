@@ -2243,5 +2243,6 @@
 "Lets FTM MACHINE place trades": "FTM MACHINE ට වෙළඳාම් තැබීමට ඉඩ දෙයි",
 "Not the investor password or portal login": "ආයෝජක මුරපදය හෝ ද්වාර පිවිසුම නොවේ",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "නිවැරදි නම ඔබේ තැරැව්කරුගේ සාදරයෙන් පිළිගැනීමේ විද්‍යුත් තැපෑලේ හෝ MT5 හි File, Login to Trade Account යටතේ ඇත.",
-"The master password your broker sent with the account.": "ඔබේ තැරැව්කරු ගිණුම සමඟ එවූ ප්‍රධාන මුරපදය."
+"The master password your broker sent with the account.": "ඔබේ තැරැව්කරු ගිණුම සමඟ එවූ ප්‍රධාන මුරපදය.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>නොමිලේ ගිණුම.</b> ඔබ FTM ප්‍රධාන ගිණුම බලමින් සිටී. එය ඔබේම ගිණුමේ ධාවනය කිරීමට දායක වන්න."
 }

@@ -2245,5 +2245,6 @@
 "Lets FTM MACHINE place trades": "FTM MACHINE ట్రేడ్‌లు పెట్టేలా చేస్తుంది",
 "Not the investor password or portal login": "ఇన్వెస్టర్ పాస్‌వర్డ్ లేదా పోర్టల్ లాగిన్ కాదు",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "ఖచ్చితమైన పేరు మీ బ్రోకర్ వెల్కమ్ ఇమెయిల్‌లో లేదా MT5లో File, Login to Trade Account కింద దొరుకుతుంది.",
-"The master password your broker sent with the account.": "ఖాతాతో పాటు మీ బ్రోకర్ పంపిన మాస్టర్ పాస్‌వర్డ్."
+"The master password your broker sent with the account.": "ఖాతాతో పాటు మీ బ్రోకర్ పంపిన మాస్టర్ పాస్‌వర్డ్.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>ఉచిత ఖాతా.</b> మీరు FTM మాస్టర్‌ను చూస్తున్నారు. దీన్ని మీ సొంత ఖాతాలో నడపడానికి సబ్‌స్క్రైబ్ చేయండి."
 }

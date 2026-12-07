@@ -81,5 +81,26 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
   ok(!s.over&&!errs.length, L+'no chip overflows, no page errors ('+errs.join(' | ')+')');
   await p.close();
  }
+ // Free members: the upgrade banner says it in one short line, and Upgrade stays on the same row on phones.
+ for(const [dev,vp] of [['phone',{width:390,height:844}],['small phone',{width:360,height:740}],['laptop',{width:1366,height:900}]]){
+  const p=await b.newPage({viewport:vp}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(()=>{try{localStorage.setItem('ftm-sound','off');localStorage.setItem('ftm_nudge','1')}catch(e){}});
+  await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+  await p.route('**/api/v1/**',r=>{ const u=r.request().url(), J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+   if(/\/customer\/accounts(\?|$)/.test(u)) return J({ok:true,account_limit:{max:3,used:0},accounts:[]});
+   if(u.includes('/billing')) return J({status:'NONE'});
+   if(u.includes('/history')) return J({ok:true,trades:[],page:{offset:0,limit:200,total:0}});
+   return J({ok:true,positions:[]}); });
+  await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(1000);
+  await p.evaluate(()=>{ const F=window.FTM; F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('t'),signOut:()=>Promise.resolve()}); F.session={email:'f@example.com',products:[],name:''}; return F.loadLive().then(()=>F.openArea('auto')); });
+  await p.waitForTimeout(1800);
+  const s=await p.evaluate(()=>{ const bar=document.getElementById('freeBar'); const t=bar?bar.querySelector('p'):null, a=bar?bar.querySelector('.js-free-plans'):null;
+   return {shown:!!(bar&&!bar.hidden&&bar.offsetParent), txt:t?t.textContent.trim():'', btn:!!(a&&a.offsetParent), over:bar?bar.scrollWidth>bar.clientWidth+2:true}; });
+  const L='free banner '+dev+': ';
+  ok(s.shown&&s.btn, L+'free members see the banner with its Upgrade button');
+  ok(words(s.txt)<=16&&/master/.test(s.txt)&&/Subscribe/.test(s.txt), L+'it says it in one short line ('+words(s.txt)+' words)');
+  ok(!s.over&&!errs.length, L+'no overflow, no page errors ('+errs.join(' | ')+')');
+  await p.close();
+ }
  await b.close(); console.log(fails.length?'FAILED: '+fails.length:'SHORT COPY OK'); process.exit(fails.length?1:0);
 })();

@@ -2244,5 +2244,6 @@
 "Lets FTM MACHINE place trades": "Erlaubt FTM MACHINE, Trades zu platzieren",
 "Not the investor password or portal login": "Nicht das Investor-Passwort oder der Portal-Zugang",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Den genauen Namen finden Sie in der Willkommens-E-Mail Ihres Brokers oder in MT5 unter Datei, Anmelden bei Handelskonto.",
-"The master password your broker sent with the account.": "Das Master-Passwort, das Ihr Broker mit dem Konto geschickt hat."
+"The master password your broker sent with the account.": "Das Master-Passwort, das Ihr Broker mit dem Konto geschickt hat.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Kostenloses Konto.</b> Sie sehen den FTM-Master. Abonnieren Sie, um ihn auf Ihrem eigenen Konto laufen zu lassen."
 }

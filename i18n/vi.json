@@ -2244,5 +2244,6 @@
 "Lets FTM MACHINE place trades": "Cho phép FTM MACHINE đặt lệnh",
 "Not the investor password or portal login": "Không phải mật khẩu nhà đầu tư hay đăng nhập cổng",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Tên chính xác có trong email chào mừng của nhà môi giới, hoặc trong MT5 tại Tệp, Đăng nhập vào tài khoản giao dịch.",
-"The master password your broker sent with the account.": "Mật khẩu chính mà nhà môi giới gửi kèm tài khoản."
+"The master password your broker sent with the account.": "Mật khẩu chính mà nhà môi giới gửi kèm tài khoản.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Tài khoản miễn phí.</b> Bạn đang xem tài khoản chính của FTM. Đăng ký để chạy nó trên tài khoản của riêng bạn."
 }

@@ -2245,5 +2245,6 @@
 "Lets FTM MACHINE place trades": "Pinapahintulutan ang FTM MACHINE na maglagay ng mga trade",
 "Not the investor password or portal login": "Hindi ang investor password o portal login",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Nasa welcome email ng broker mo ang eksaktong pangalan, o sa MT5 sa File, Login to Trade Account.",
-"The master password your broker sent with the account.": "Ang master password na ipinadala ng broker mo kasama ng account."
+"The master password your broker sent with the account.": "Ang master password na ipinadala ng broker mo kasama ng account.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Libreng account.</b> Tinitingnan mo ang FTM master. Mag-subscribe para patakbuhin ito sa sarili mong account."
 }

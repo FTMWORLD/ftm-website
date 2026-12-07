@@ -2243,5 +2243,6 @@
 "Lets FTM MACHINE place trades": "FTM MACHINE-д арилжаа хийх боломж олгоно",
 "Not the investor password or portal login": "Хөрөнгө оруулагчийн нууц үг эсвэл порталын нэвтрэлт биш",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "Яг нэрийг брокерийн угтан авах имэйлээс эсвэл MT5 дахь Файл, Арилжааны данс руу нэвтрэх хэсгээс олно.",
-"The master password your broker sent with the account.": "Брокерийн тань данстай хамт илгээсэн үндсэн нууц үг."
+"The master password your broker sent with the account.": "Брокерийн тань данстай хамт илгээсэн үндсэн нууц үг.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Үнэгүй бүртгэл.</b> Та FTM-ийн мастер дансыг харж байна. Өөрийн дансанд ажиллуулахын тулд захиалаарай."
 }

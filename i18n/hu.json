@@ -2246,5 +2246,6 @@
 "Lets FTM MACHINE place trades": "Az FTM MACHINE ügyleteket nyithat vele",
 "Not the investor password or portal login": "Nem a befektetői jelszó vagy a portál belépés",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "A pontos nevet a bróker üdvözlő e-mailjében, vagy az MT5-ben a Fájl, Bejelentkezés a kereskedési számlára menüben találja.",
-"The master password your broker sent with the account.": "A mesterjelszó, amelyet a bróker a számlával együtt küldött."
+"The master password your broker sent with the account.": "A mesterjelszó, amelyet a bróker a számlával együtt küldött.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>Ingyenes fiók.</b> Az FTM mesterszámláját látod. Fizess elő, hogy a saját számládon is fusson."
 }

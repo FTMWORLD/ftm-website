@@ -2243,5 +2243,6 @@
 "Lets FTM MACHINE place trades": "FTM MACHINE이 거래를 체결할 수 있음",
 "Not the investor password or portal login": "투자자 비밀번호나 포털 로그인 아님",
 "The exact name is in your broker's welcome email, or in MT5 under File, Login to Trade Account.": "정확한 이름은 브로커의 환영 이메일이나 MT5의 파일, 거래 계좌에 로그인에서 찾을 수 있습니다.",
-"The master password your broker sent with the account.": "브로커가 계좌와 함께 보내 준 마스터 비밀번호입니다."
+"The master password your broker sent with the account.": "브로커가 계좌와 함께 보내 준 마스터 비밀번호입니다.",
+"<b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.": "<b>무료 계정.</b> 지금 FTM 마스터를 보고 있습니다. 구독하면 회원님의 계좌에서도 실행됩니다."
 }
