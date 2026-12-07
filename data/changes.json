@@ -782,5 +782,9 @@
   {
     "date": "2026-12-07",
     "text": "Homepage: Performance now comes before How it works, with the three profiles side by side, and How FTM MACHINE works has a new white design with big step numbers."
+  },
+  {
+    "date": "2026-12-07",
+    "text": "Privacy page: the lawyer's draft notes are gone in every language; it now names our server provider and no longer mentions Google Fonts, since the site serves its own font."
   }
 ]

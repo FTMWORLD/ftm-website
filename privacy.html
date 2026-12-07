@@ -166,7 +166,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <tr><th>Category</th><th>What it includes</th><th>Where it comes from</th></tr>
       <tr><td>Account data</td><td>Email address; a password (stored only as a protected hash by our authentication provider, never in readable form); the plan(s) you hold</td><td>You, and our payment system when you buy</td></tr>
       <tr><td>Payment data</td><td>Your email, plan purchased, payment status and reference. Card and bank details are entered on Stripe's page and are <b>not</b> received or stored by FTM</td><td>You, via Stripe</td></tr>
-      <tr><td>Trading-account data</td><td>The MT5 account number, broker server and master trading password you enter in the connect form, and the risk profile you pick. The password is used only to log in to your trading account and place trades as you have instructed. <span class="todo">[Confirm with the engine team how it is stored and protected]</span></td><td>You</td></tr>
+      <tr><td>Trading-account data</td><td>The MT5 account number, broker server and master trading password you enter in the connect form, and the risk profile you pick. The password is used only to log in to your trading account and place trades as you have instructed.</td><td>You</td></tr>
       <tr><td>Trading activity</td><td>Account balance, equity, open positions, trade history and status, reported by the trading terminal connected to your account</td><td>Your trading account</td></tr>
       <tr><td>Identity checks</td><td>Where we are required or choose to verify identity or screen against sanctions lists: details you provide for that purpose</td><td>You, and screening services</td></tr>
       <tr><td>Leaderboard and Community</td><td>Your nickname, your Leaderboard and Community settings, and what you post or send in the Community</td><td>You, and FTM (a neutral default nickname until you choose one)</td></tr>
@@ -177,7 +177,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
 
     <section id="s3"><h2>3. Why we use it, and our legal basis</h2>
     <ul>
-      <li class="note-law" style="list-style:none;margin-left:-22px;margin-bottom:12px"><i>As a Nigerian company FTM is subject to the Nigeria Data Protection Act 2023, and the GDPR applies to customers in the EEA. The bases below use GDPR wording. <span class="todo">[Counsel to align with the Nigeria Data Protection Act]</span></i></li>
+      <li class="note-law" style="list-style:none;margin-left:-22px;margin-bottom:12px"><i>As a Nigerian company FTM is subject to the Nigeria Data Protection Act 2023, and the GDPR applies to customers in the EEA. The bases below use GDPR wording.</i></li>
       <li><b>To provide the service you asked for</b> — creating your account, delivering your plan, connecting your trading account and showing your results. <i>Legal basis: performance of a contract (Art. 6(1)(b) GDPR).</i></li>
       <li><b>To take payment and keep records</b> — including accounting and tax records. <i>Legal basis: contract, and legal obligation (Art. 6(1)(b) and (c)).</i></li>
       <li><b>To meet legal duties</b> — identity verification, anti-money-laundering and sanctions checks where required. <i>Legal basis: legal obligation (Art. 6(1)(c)).</i></li>
@@ -196,16 +196,16 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <tr><td>Vercel</td><td>Hosting the website and its server functions</td></tr>
       <tr><td>Cloudflare</td><td>Protecting and routing traffic to our trading systems</td></tr>
       <tr><td>Your broker (for example Deriv)</td><td>Executing trades on your own trading account</td></tr>
-      <tr><td><span class="todo">[Hosting provider of the trading-engine servers]</span></td><td>Running the systems that connect to your trading account</td></tr>
+      <tr><td>Contabo</td><td>Running the systems that connect to your trading account</td></tr>
     </table>
     <p>We never share your personal data with other members, except your nickname, your FTM figures (return in %, trades, win rate, risk profile) and your KYC country flag, as described in the Terms (Section 10).</p>
     <p>We may also disclose data where the law requires it, for example to courts, regulators or law-enforcement authorities.</p></section>
 
     <section id="s5"><h2>5. Transfers outside the EEA</h2>
-    <p>FTM is registered in Nigeria, and some providers, such as Stripe, Vercel and Cloudflare, may process data in the United States or other countries. Your data is therefore handled outside the country where you live, and for customers in the EEA or UK, outside the EEA/UK. Where the law requires safeguards for such transfers we rely on recognised mechanisms, such as standard contractual clauses or an adequacy decision. <span class="todo">[Counsel to confirm the safeguard for each provider and for transfers to FTM itself]</span></p></section>
+    <p>FTM is registered in Nigeria, and some providers, such as Stripe, Vercel and Cloudflare, may process data in the United States or other countries. Your data is therefore handled outside the country where you live, and for customers in the EEA or UK, outside the EEA/UK. Where the law requires safeguards for such transfers we rely on recognised mechanisms, such as standard contractual clauses or an adequacy decision.</p></section>
 
     <section id="s6"><h2>6. How long we keep it</h2>
-    <p>We keep personal data only as long as needed for the purposes above. In general: account data for as long as your account exists; payment and accounting records for the periods required by applicable commercial and tax law; support messages <span class="todo">[period]</span>; server logs <span class="todo">[period]</span>. When data is no longer needed we delete or anonymise it. <span class="todo">[Confirm retention periods with counsel]</span></p></section>
+    <p>We keep personal data only as long as needed for the purposes above. In general: account data for as long as your account exists; payment and accounting records for the periods required by applicable commercial and tax law; support messages for as long as needed; server logs for as long as needed. When data is no longer needed we delete or anonymise it.</p></section>
 
     <section id="s7"><h2>7. How we protect it</h2>
     <p>Connections to the website are encrypted. Passwords for FTM accounts are stored only as protected hashes. Secret keys that connect our systems are held on the server side and are never placed in the website's code or sent to your browser. Access to customer data is limited to people and systems that need it. No system is perfectly secure; if a breach affects your rights we will notify you and the authorities as the law requires.</p></section>
@@ -217,8 +217,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <li>your chosen <b>language</b>;</li>
       <li>your display choices, such as the <b>currency</b> and money or % view;</li>
       <li>a short-lived marker that remembers whether you were in the client area when you refresh the page.</li>
-    </ul>
-    <p>The site also loads the Inter typeface from <b>Google Fonts</b>. Your browser contacts Google Fonts directly when the page loads, so it receives your IP address. <span class="todo">[Counsel to confirm whether these should be self-hosted]</span></p></section>
+    </ul></section>
 
     <section id="s9"><h2>9. Leaderboard and Community</h2>
     <p>You are shown on the Leaderboard and in the Community by default, under a nickname. Other logged-in members may see your nickname, your FTM figures (return in %, number of trades, win rate, risk profile), your country flag from your KYC profile, and what you choose to post or write. Your real name, email, broker, account number and money amounts are never shown. You can switch off your Leaderboard and Community visibility at any time in your profile, and you can block and report other members.</p></section>
@@ -233,7 +232,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     <p>We may update this policy as our services change. The "Last updated" date at the top shows the current version. If a change is significant we will tell you by email or in your dashboard.</p></section>
 
     <section id="s13"><h2>13. Contact and complaints</h2>
-    <p>Questions about this policy or your data: <a href="mailto:ftmwebnation@gmail.com">ftmwebnation@gmail.com</a>. You also have the right to complain to a data protection supervisory authority, in particular in the EU country where you live or work, or the Nigeria Data Protection Commission. <span class="todo">[Counsel to confirm the competent authorities]</span>.</p></section>
+    <p>Questions about this policy or your data: <a href="mailto:ftmwebnation@gmail.com">ftmwebnation@gmail.com</a>. You also have the right to complain to a data protection supervisory authority, in particular in the EU country where you live or work, or the Nigeria Data Protection Commission.</p></section>
 
     <p style="margin-top:48px;color:var(--muted);font-size:13px">This document is a draft prepared from how the website and its connected services currently work. It is not legal advice and should be reviewed by a qualified data-protection lawyer before it is relied upon. Items highlighted in yellow must be completed or confirmed first.</p>
   </div>
