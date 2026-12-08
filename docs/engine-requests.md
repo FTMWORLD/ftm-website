@@ -3,6 +3,17 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-017 (open) 2026-12-08
+**Open positions: take profit, stop loss and what each is worth (owner 8 Dec 2026)**
+The client area's Open positions list now has four columns: Market, Floating, Target profit, Estimated loss.
+`GET /customer/accounts/{id}/positions` sends no target or stop today, so please add to every position:
+`take_profit` and `stop_loss` (the broker's price levels, null when the trade has none) and, if the engine already knows them,
+`target_profit` and `estimated_loss` (the money each level is worth on that account, in the account currency, loss negative).
+Until they arrive the website works out the money from the engine's own numbers for that trade
+(floating profit minus swap, divided by the price move so far, applied to the distance to each level) and shows a dash when a
+trade has no level or has not moved yet. It never guesses a level.
+Applies to all accounts, past and future: yes
+
 ## REQ-016 (open) 2026-12-03
 **Leaderboard: more periods (owner 3 Dec 2026)**
 The leaderboard period choice now offers This week, Last 7 days, This month, Last month, This year and All time.

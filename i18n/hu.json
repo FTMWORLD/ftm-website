@@ -2307,5 +2307,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "Eddig {} USDT érkezett meg. Küldje el a fennmaradó {} USDT-t.",
 "Every year builds on the last.": "Minden év az előzőre épül.",
 "Profit years": "Nyereséges évek",
-"About {} · charged in euros": "Kb. {} · euróban terhelve"
+"About {} · charged in euros": "Kb. {} · euróban terhelve",
+"Target profit": "Célnyereség",
+"Estimated loss": "Becsült veszteség"
 }

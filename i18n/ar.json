@@ -2304,5 +2304,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "تم استلام {} USDT حتى الآن. أرسل المبلغ المتبقي {} USDT.",
 "Every year builds on the last.": "كل عام يبني على ما قبله.",
 "Profit years": "سنوات مربحة",
-"About {} · charged in euros": "حوالي {} · الدفع باليورو"
+"About {} · charged in euros": "حوالي {} · الدفع باليورو",
+"Target profit": "الربح المستهدف",
+"Estimated loss": "الخسارة المقدرة"
 }

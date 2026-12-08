@@ -2304,5 +2304,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "මෙතෙක් {} USDT ලැබී ඇත. ඉතිරි {} USDT යවන්න.",
 "Every year builds on the last.": "සෑම වසරක්ම පෙර වසර මත ගොඩනැඟේ.",
 "Profit years": "ලාභ වසර",
-"About {} · charged in euros": "ආසන්න වශයෙන් {} · යූරෝවලින් අය කෙරේ"
+"About {} · charged in euros": "ආසන්න වශයෙන් {} · යූරෝවලින් අය කෙරේ",
+"Target profit": "ඉලක්ක ලාභය",
+"Estimated loss": "ඇස්තමෙන්තුගත අලාභය"
 }

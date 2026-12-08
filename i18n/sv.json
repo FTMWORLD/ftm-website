@@ -2307,5 +2307,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "{} USDT mottagna hittills. Skicka resterande {} USDT.",
 "Every year builds on the last.": "Varje år bygger på det förra.",
 "Profit years": "Vinstår",
-"About {} · charged in euros": "Cirka {} · debiteras i euro"
+"About {} · charged in euros": "Cirka {} · debiteras i euro",
+"Target profit": "Målvinst",
+"Estimated loss": "Beräknad förlust"
 }

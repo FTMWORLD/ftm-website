@@ -2306,5 +2306,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "ได้รับแล้ว {} USDT กรุณาส่งอีก {} USDT ที่เหลือ",
 "Every year builds on the last.": "ทุกปีต่อยอดจากปีก่อน",
 "Profit years": "ปีที่ทำกำไร",
-"About {} · charged in euros": "ประมาณ {} · เรียกเก็บเป็นยูโร"
+"About {} · charged in euros": "ประมาณ {} · เรียกเก็บเป็นยูโร",
+"Target profit": "กำไรเป้าหมาย",
+"Estimated loss": "ขาดทุนที่หมาย"
 }

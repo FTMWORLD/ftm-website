@@ -2306,5 +2306,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "これまでに{} USDTを受け取りました。残りの{} USDTを送金してください。",
 "Every year builds on the last.": "毎年が前の年の上に積み上がります。",
 "Profit years": "利益の年",
-"About {} · charged in euros": "約 {} · ユーロで請求"
+"About {} · charged in euros": "約 {} · ユーロで請求",
+"Target profit": "目標利益",
+"Estimated loss": "想定損失"
 }

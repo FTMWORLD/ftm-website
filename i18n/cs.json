@@ -2307,5 +2307,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "Zatím přijato {} USDT. Odešlete zbývajících {} USDT.",
 "Every year builds on the last.": "Každý rok staví na předchozím.",
 "Profit years": "Ziskové roky",
-"About {} · charged in euros": "Přibližně {} · účtováno v eurech"
+"About {} · charged in euros": "Přibližně {} · účtováno v eurech",
+"Target profit": "Cílový zisk",
+"Estimated loss": "Odhadovaná ztráta"
 }

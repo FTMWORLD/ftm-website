@@ -2307,5 +2307,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "Hozircha {} USDT qabul qilindi. Qolgan {} USDT ni yuboring.",
 "Every year builds on the last.": "Har yil oldingi yil ustiga quriladi.",
 "Profit years": "Foydali yillar",
-"About {} · charged in euros": "Taxminan {} · evroda hisoblanadi"
+"About {} · charged in euros": "Taxminan {} · evroda hisoblanadi",
+"Target profit": "Maqsadli foyda",
+"Estimated loss": "Taxminiy zarar"
 }

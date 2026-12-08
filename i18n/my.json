@@ -2306,5 +2306,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "ယခုအထိ {} USDT လက်ခံရရှိပါပြီ။ ကျန် {} USDT ကို ပို့ပါ။",
 "Every year builds on the last.": "နှစ်တိုင်းသည် ယခင်နှစ်အပေါ် တည်ဆောက်သည်။",
 "Profit years": "အမြတ်ရသောနှစ်များ",
-"About {} · charged in euros": "ခန့်မှန်း {} · ယူရိုဖြင့် ကောက်ခံသည်"
+"About {} · charged in euros": "ခန့်မှန်း {} · ယူရိုဖြင့် ကောက်ခံသည်",
+"Target profit": "ပန်းတိုင် အမြတ်",
+"Estimated loss": "ခန့်မှန်း အရှုံး"
 }

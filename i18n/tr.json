@@ -2307,5 +2307,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "Şimdiye kadar {} USDT alındı. Kalan {} USDT'yi gönderin.",
 "Every year builds on the last.": "Her yıl bir öncekinin üzerine kurulur.",
 "Profit years": "Kâr eden yıllar",
-"About {} · charged in euros": "Yaklaşık {} · euro olarak tahsil edilir"
+"About {} · charged in euros": "Yaklaşık {} · euro olarak tahsil edilir",
+"Target profit": "Hedef kâr",
+"Estimated loss": "Tahmini zarar"
 }

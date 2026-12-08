@@ -2306,5 +2306,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "تا کنون {} USDT دریافت شده است. {} USDT باقی‌مانده را ارسال کنید.",
 "Every year builds on the last.": "هر سال بر سال پیش بنا می‌شود.",
 "Profit years": "سال‌های سودده",
-"About {} · charged in euros": "حدود {} · پرداخت به یورو"
+"About {} · charged in euros": "حدود {} · پرداخت به یورو",
+"Target profit": "سود هدف",
+"Estimated loss": "ضرر تخمینی"
 }

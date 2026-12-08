@@ -2306,5 +2306,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "እስካሁን {} USDT ተቀብለናል። ቀሪውን {} USDT ይላኩ።",
 "Every year builds on the last.": "ሁሉም ዓመት ባለፈው ላይ ይገነባል።",
 "Profit years": "ትርፍ ያስገኙ ዓመታት",
-"About {} · charged in euros": "ገደማ {} · በዩሮ ይከፈላል"
+"About {} · charged in euros": "ገደማ {} · በዩሮ ይከፈላል",
+"Target profit": "ዒላመ ትርፈ",
+"Estimated loss": "የተገመተ ኪሳራ"
 }

@@ -489,6 +489,11 @@
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; }); Promise.all([S({op:'board_get'}),fx]).then(function(r){ SH=r[0]; FX=r[1]||FX; shRender(); }).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
   function shSym(c){ return c==='USD'?'$':c==='GBP'?'£':c==='NGN'?'₦':'€'; }
   function shMoney(v,c){ return v==null?'—':shSym(c)+(+v).toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); }
+  function shWho(h,inv){ var y=String(h.since||'').slice(0,4), m=inv&&inv.length?shSum(inv):'';
+    if(y&&m&&m!=='—') return esc(y)+', '+m;
+    if(y) return esc(y);
+    if(m&&m!=='—') return m;
+    return esc(h.group==='public'?'Public shareholder':'Principal shareholder'); }
   function shSum(L,c){ var t={}; L.forEach(function(x){ if(x.amount!=null){ t[x.cur]=(t[x.cur]||0)+(+x.amount); } }); var k=Object.keys(t); if(!k.length) return '—'; var parts=k.map(function(c2){ return shMoney(Math.round(t[c2]*100)/100,c2); });
     if(k.length===1) return parts[0]; var eur=0, okk=true; k.forEach(function(c2){ var e=c2==='EUR'?t[c2]:toEUR(t[c2],c2); if(e==null) okk=false; else eur+=e; });
     return okk?'<span title="'+esc(parts.join(' + ')+' at today\'s rate')+'">'+shMoney(Math.round(eur),'EUR')+'</span>':parts.join(' + '); }
@@ -514,7 +519,7 @@
     pub=srt(pub); top=Math.max.apply(null,units.map(function(u){ return u.share; }).concat(pub.map(function(h){ return +h.share||0; })).concat([1]));
     var price=PR[PR.length-1], yr=new Date().getFullYear(), ev=(D.events||[]);
     var hrow=function(h){ var i=H.indexOf(h), inv=I.filter(function(x){ return x.holder===h.id; }), po=PO.filter(function(x){ return x.holder===h.id; });
-      return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+esc([h.serial?'No. '+h.serial:'',h.role,h.since?'since '+shDay(h.since):''].filter(Boolean).join(' · ')||(h.group==='public'?'Public shareholder':'Principal shareholder'))+'</small><i class="sh2-bar"><i style="width:'+Math.min(100,(+h.share||0)/(top||1)*100)+'%"></i></i></span><span class="sh2-p">'+(h.share!=null?h.share+'<small>%</small>':'—')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
+      return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+shWho(h,inv)+'</small><i class="sh2-bar"><i style="width:'+Math.min(100,(+h.share||0)/(top||1)*100)+'%"></i></i></span><span class="sh2-p">'+(h.share!=null?h.share+'<small>%</small>':'—')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
         +'<div class="stf-fin-ed"><dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+(h.email?' <small class="stf-tag'+(h.has_login?' ok':'')+'">'+(h.has_login?'client area linked':'no FTM login with this email yet')+'</small>':'')+'</dd><dt>Birthday</dt><dd>'+esc(shDay(h.birthday))+'</dd><dt>Invested</dt><dd>'+(inv.length?inv.map(function(x){ return esc(shDay(x.date))+': '+shMoney(x.amount,x.cur); }).join('<br>'):'—')+'</dd><dt>Paid out</dt><dd>'+(po.length?po.map(function(x){ return esc(shDay(x.date))+': '+shMoney(x.amount,x.cur)+' ('+esc(x.kind)+')'; }).join('<br>'):'—')+'</dd>'+(h.note?'<dt>Note</dt><dd>'+esc(h.note)+'</dd>':'')+'</dl>'+(CAN('shares')?shForm('holders',h,i):'')+'</div></details>'; };
     var list=function(col,L,line){ return L.map(function(x){ var i=(D[col]||[]).indexOf(x); return '<details class="stf-afr stf-shr"><summary><span class="stf-afn">'+line(x)+'</span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed">'+shForm(col,x,i)+'</div></details>'; }).join('')||'<p class="stf-note">Nothing yet.</p>'; };
     var years={}; I.forEach(function(x){ var y=(x.date||'').slice(0,4); if(y){ (years[y]=years[y]||[]).push(x); } });

@@ -2304,5 +2304,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "目前已收到 {} USDT。请发送剩余的 {} USDT。",
 "Every year builds on the last.": "每一年都建立在上一年之上。",
 "Profit years": "盈利年份",
-"About {} · charged in euros": "约 {} · 以欧元收费"
+"About {} · charged in euros": "约 {} · 以欧元收费",
+"Target profit": "目标盈利",
+"Estimated loss": "预估亏损"
 }

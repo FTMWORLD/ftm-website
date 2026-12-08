@@ -2305,5 +2305,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "Получено {} USDT. Отправьте оставшиеся {} USDT.",
 "Every year builds on the last.": "Каждый год строится на предыдущем.",
 "Profit years": "Прибыльные годы",
-"About {} · charged in euros": "Около {} · оплата в евро"
+"About {} · charged in euros": "Около {} · оплата в евро",
+"Target profit": "Целевая прибыль",
+"Estimated loss": "Оценочный убыток"
 }

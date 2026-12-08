@@ -2304,5 +2304,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "এখন পর্যন্ত {} USDT গৃহীত হয়েছে। বাকি {} USDT পাঠান।",
 "Every year builds on the last.": "প্রতিটি বছর আগের বছরের উপর গড়ে ওঠে।",
 "Profit years": "লাভের বছর",
-"About {} · charged in euros": "প্রায় {} · ইউরোতে চার্জ করা হয়"
+"About {} · charged in euros": "প্রায় {} · ইউরোতে চার্জ করা হয়",
+"Target profit": "লক্ষ্য লাভ",
+"Estimated loss": "অনুমানিক ক্ষতি"
 }

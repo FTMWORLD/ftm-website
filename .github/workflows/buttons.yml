@@ -136,6 +136,7 @@ jobs:
           node .github/tests/kyc-e2e.js http://localhost:8765
           node .github/tests/nav-dots-e2e.js http://localhost:8765
           node .github/tests/open-positions.js http://localhost:8765
+          node .github/tests/position-targets.js http://localhost:8765
           node .github/tests/daily-tip.js http://localhost:8765
           node .github/tests/renew.js http://localhost:8765
           node .github/tests/charts-hover.js http://localhost:8765

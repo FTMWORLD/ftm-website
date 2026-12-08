@@ -2307,5 +2307,7 @@
 "{} USDT received so far. Send the remaining {} USDT.": "Наразі отримано {} USDT. Надішліть решту {} USDT.",
 "Every year builds on the last.": "Кожен рік будується на попередньому.",
 "Profit years": "Прибуткові роки",
-"About {} · charged in euros": "Близько {} · оплата в євро"
+"About {} · charged in euros": "Близько {} · оплата в євро",
+"Target profit": "Цільовий прибуток",
+"Estimated loss": "Оцінений збиток"
 }

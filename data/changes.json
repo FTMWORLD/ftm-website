@@ -818,5 +818,9 @@
   {
     "date": "2026-12-08",
     "text": "Homepage: a navy frame with the FTM MACHINE code and the market names now runs around the hero, every section has far more space around it, and on the 24/7 dial the markets are written inside the watch in gold."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "Open positions now show four columns: the market, the floating result, the target profit the trade is aiming for and the loss it is risking. The top menu is shorter, and the investment section opens with the offer next to the picture."
   }
 ]

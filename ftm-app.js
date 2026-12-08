@@ -1460,11 +1460,23 @@
     function drawOpen(m){
       var tb=document.getElementById('mOpenRows'); if(!tb)return;
       var va=F.viewedAccount&&F.viewedAccount(), canClose=!!(va && !va.isMaster && !va.isPreview && va.canControl!==false);
+      var na='<span class="op-na">&mdash;</span>';
+      function money(v){ if(v==null) return na; return (F.unitPct&&F.unitPct()&&m.balance>0)?F.pctS(v/m.balance*100):((v>=0?'+':'')+cur(v)); }
+      function rate(t){ if(t.pl==null||t.open==null||t.current==null) return null;
+        var mv=(String(t.dir).toUpperCase()==='SELL')?(t.open-t.current):(t.current-t.open);
+        if(!mv||Math.abs(mv)<1e-9) return null; var r=(t.pl-(t.swap||0))/mv; return r>0?r:null; }
+      function level(t,which){
+        var pre=which==='tp'?t.tpMoney:t.slMoney; if(pre!=null) return pre;
+        var lvl=which==='tp'?t.tp:t.sl; if(lvl==null||t.open==null) return null;
+        var r=rate(t); if(r==null) return null;
+        return r*((String(t.dir).toUpperCase()==='SELL')?(t.open-lvl):(lvl-t.open));
+      }
       tb.innerHTML=m.open.map(function(t){
 
         var cls=t.pl==null?'':(t.pl>=0?'pl-up':'pl-down');
-        var plCell=t.pl==null?'&mdash;':(F.unitPct&&F.unitPct()&&m.balance>0?F.pctS(t.pl/m.balance*100):((t.pl>=0?'+':'')+cur(t.pl)));
-        return '<tr><td>'+t.symbol+tlab(t)+'</td><td>'+t.dir+'</td><td>'+t.lots.toFixed(2)+'</td><td>'+t.open+'</td><td>'+(t.current==null?'&mdash;':t.current)+'</td><td class="'+cls+'">'+plCell+'</td><td>'+((canClose&&t.positionRef&&window.FTM.remote&&window.FTM.remote.ready()&&window.FTM.session)?'<button type="button" class="conn-btn pos-close" data-ref="'+String(t.positionRef).replace(/"/g,'')+'">Close</button>':'')+'</td></tr>';
+        var plCell=t.pl==null?na:(F.unitPct&&F.unitPct()&&m.balance>0?F.pctS(t.pl/m.balance*100):((t.pl>=0?'+':'')+cur(t.pl)));
+        var sub=String(t.dir)+' \u00b7 '+t.lots.toFixed(2);
+        return '<tr><td><b>'+t.symbol+'</b>'+tlab(t)+'<small>'+sub+'</small></td><td class="'+cls+'">'+plCell+'</td><td>'+money(level(t,'tp'))+'</td><td>'+money(level(t,'sl'))+'</td><td>'+((canClose&&t.positionRef&&window.FTM.remote&&window.FTM.remote.ready()&&window.FTM.session)?'<button type="button" class="conn-btn pos-close" data-ref="'+String(t.positionRef).replace(/"/g,'')+'">Close</button>':'')+'</td></tr>';
       }).join('');
       var stl=m.open.stale, oN=stl?stl.n:m.open.length;
       set('mOpenHint', oN+' position'+(oN===1?'':'s')+' currently open.'+(stl?' The trade list is updating.':''));
@@ -1810,6 +1822,10 @@
                 pl:p.floating_profit!=null?num(p.floating_profit):null,
                 swap:p.swap!=null?num(p.swap):null,
                 snapshotAt:p.snapshot_at?Date.parse(p.snapshot_at):null,
+                tp:px(p.take_profit!=null?p.take_profit:(p.tp!=null?p.tp:p.tp_price)),
+                sl:px(p.stop_loss!=null?p.stop_loss:(p.sl!=null?p.sl:p.sl_price)),
+                tpMoney:p.target_profit!=null?num(p.target_profit):null,
+                slMoney:p.estimated_loss!=null?num(p.estimated_loss):null,
                 positionRef:p.position_ref||null, openTime:p.opened_at?Date.parse(p.opened_at):null, partialCloses:p.partial_closes||0 };
             });
           }).then(function(L){ return openCheck(accountId, L); });
