@@ -2301,5 +2301,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "TRON сүлжээний (TRC-20) USDT. Үнэ шууд USD ханшийг дагана.",
 "Use a real email address you can read; temporary addresses are not accepted.": "Уншиж чадах жинхэнэ имэйл хаяг ашиглана уу; түр зуурын хаягийг хүлээн авахгүй.",
 "Waiting for your payment…": "Таны төлбөрийг хүлээж байна…",
-"{} USDT received so far. Send the remaining {} USDT.": "Одоогоор {} USDT хүлээн авсан байна. Үлдсэн {} USDT-г илгээнэ үү."
+"{} USDT received so far. Send the remaining {} USDT.": "Одоогоор {} USDT хүлээн авсан байна. Үлдсэн {} USDT-г илгээнэ үү.",
+"Every year builds on the last.": "Жил бүр өмнөх жилийн үргэлжлэл юм.",
+"Profit years": "Ашигтай жилүүд"
 }

@@ -2304,5 +2304,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "TRON tarmog'ida USDT (TRC-20). Narx joriy USD kursiga mos keladi.",
 "Use a real email address you can read; temporary addresses are not accepted.": "O'qiy oladigan haqiqiy elektron pochta manzilidan foydalaning; vaqtinchalik manzillar qabul qilinmaydi.",
 "Waiting for your payment…": "To'lovingiz kutilmoqda…",
-"{} USDT received so far. Send the remaining {} USDT.": "Hozircha {} USDT qabul qilindi. Qolgan {} USDT ni yuboring."
+"{} USDT received so far. Send the remaining {} USDT.": "Hozircha {} USDT qabul qilindi. Qolgan {} USDT ni yuboring.",
+"Every year builds on the last.": "Har yil oldingi yil ustiga quriladi.",
+"Profit years": "Foydali yillar"
 }

@@ -2301,5 +2301,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "TRON 網路上的 USDT (TRC-20)。價格依即時 USD 匯率計算。",
 "Use a real email address you can read; temporary addresses are not accepted.": "請使用您能收信的真實電子郵件地址；不接受臨時信箱。",
 "Waiting for your payment…": "正在等待您的付款…",
-"{} USDT received so far. Send the remaining {} USDT.": "目前已收到 {} USDT。請傳送剩餘的 {} USDT。"
+"{} USDT received so far. Send the remaining {} USDT.": "目前已收到 {} USDT。請傳送剩餘的 {} USDT。",
+"Every year builds on the last.": "每一年都建立在上一年之上。",
+"Profit years": "獲利年份"
 }

@@ -540,11 +540,16 @@
       const end=series[Y];
       document.getElementById('cResult').textContent=eur(end);
       document.getElementById('cGain').textContent='+'+eur(end-P)+' growth';
-      document.getElementById('cPct').textContent='+'+Math.round((end-P)/P*100).toLocaleString(window.FTM_NUMLOCALE||'en-GB')+'% profit';
-      const W=300,H=120,max=Math.max(...series);
-      const pts=series.map((v,i)=>[i*(W/Y||0),H-6-(v/max)*(H-12)]);
-      document.getElementById('cLine').setAttribute('points',pts.map(p=>p.join(',')).join(' '));
-      document.getElementById('cArea').setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L ')+` L ${W} ${H} L 0 ${H} Z`);
+      document.getElementById('cPct').textContent='+'+Math.round((end-P)/P*100).toLocaleString(window.FTM_NUMLOCALE||'en-GB')+'%';
+      const bars=document.getElementById('cBars');
+      if(bars){ const step=Math.max(1,Math.ceil(Y/12)); let h='';
+        for(let i=step;i<=Y;i+=step) h+='<div class="lt-bar"><i style="height:'+Math.max(4,Math.round(series[i]/end*1000)/10)+'%"></i><span>'+i+'</span></div>';
+        if(bars.innerHTML!==h) bars.innerHTML=h; }
+      const ln=document.getElementById('cLine');
+      if(ln){ const W=300,H=120,max=Math.max(...series);
+        const pts=series.map((v,i)=>[i*(W/Y||0),H-6-(v/max)*(H-12)]);
+        ln.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+        document.getElementById('cArea').setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L ')+` L ${W} ${H} L 0 ${H} Z`); }
     };
     [st,rt,yr].forEach(i=>i.addEventListener('input',calc));calc();
   })();

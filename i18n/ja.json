@@ -2303,5 +2303,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "TRONネットワーク(TRC-20)のUSDT。価格はリアルタイムのUSDレートに従います。",
 "Use a real email address you can read; temporary addresses are not accepted.": "受信できる本物のメールアドレスをご利用ください。使い捨てアドレスは受け付けていません。",
 "Waiting for your payment…": "お支払いをお待ちしています…",
-"{} USDT received so far. Send the remaining {} USDT.": "これまでに{} USDTを受け取りました。残りの{} USDTを送金してください。"
+"{} USDT received so far. Send the remaining {} USDT.": "これまでに{} USDTを受け取りました。残りの{} USDTを送金してください。",
+"Every year builds on the last.": "毎年が前の年の上に積み上がります。",
+"Profit years": "利益の年"
 }

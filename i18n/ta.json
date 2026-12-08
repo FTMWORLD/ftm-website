@@ -2301,5 +2301,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "TRON நெட்வொர்க்கில் USDT (TRC-20). விலை நேரடி USD விகிதத்தைப் பின்பற்றுகிறது.",
 "Use a real email address you can read; temporary addresses are not accepted.": "நீங்கள் படிக்கக்கூடிய உண்மையான மின்னஞ்சல் முகவரியைப் பயன்படுத்தவும்; தற்காலிக முகவரிகள் ஏற்றுக்கொள்ளப்படாது.",
 "Waiting for your payment…": "உங்கள் கட்டணத்திற்காகக் காத்திருக்கிறோம்…",
-"{} USDT received so far. Send the remaining {} USDT.": "இதுவரை {} USDT பெறப்பட்டது. மீதமுள்ள {} USDT-ஐ அனுப்பவும்."
+"{} USDT received so far. Send the remaining {} USDT.": "இதுவரை {} USDT பெறப்பட்டது. மீதமுள்ள {} USDT-ஐ அனுப்பவும்.",
+"Every year builds on the last.": "ஒவ்வொரு ஆண்டும் முந்தைய ஆண்டின் மீது கட்டப்படுகிறது.",
+"Profit years": "லாப ஆண்டுகள்"
 }

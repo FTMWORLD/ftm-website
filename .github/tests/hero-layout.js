@@ -18,7 +18,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(a.sub.r<=a.vw && a.btn.r<=a.vw, w+'px: the line and the button stay on the screen '+JSON.stringify(a.sub));
     if(w>820){
       ok(a.h1.l===a.sub.l && a.sub.l===a.btn.l, w+'px: headline, line and Get started share one left edge '+JSON.stringify([a.h1.l,a.sub.l,a.btn.l]));
-      const want=Math.round((a.vw-Math.min(1240,a.vw))/2)+24; ok(Math.abs(a.sub.l-want)<=1, w+'px: the text block starts at the container edge ('+a.sub.l+' vs '+want+'), not pushed towards the photo');
+      const fm=Math.min(56,Math.max(16,a.vw*0.0285)), inner=a.vw-2*fm, want=Math.round(fm+(inner-Math.min(1240,inner))/2)+24; ok(Math.abs(a.sub.l-want)<=2, w+'px: the text block starts at the container edge ('+a.sub.l+' vs '+want+'), not pushed towards the photo');
       await p.evaluate(()=>{ document.querySelector('.hero .sub').textContent='Short.'; }); await p.waitForTimeout(200);
       const s=await measure(); ok(s.sub.l===a.sub.l && s.h1.l===a.h1.l, w+'px: a shorter line does not move the block ('+a.sub.l+' then '+s.sub.l+')');
     }

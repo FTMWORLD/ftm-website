@@ -2303,5 +2303,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "USDT บนเครือข่าย TRON (TRC-20) ราคาอิงตามอัตรา USD แบบเรียลไทม์",
 "Use a real email address you can read; temporary addresses are not accepted.": "กรุณาใช้อีเมลจริงที่คุณเปิดอ่านได้ ไม่รับอีเมลชั่วคราว",
 "Waiting for your payment…": "กำลังรอการชำระเงินของคุณ…",
-"{} USDT received so far. Send the remaining {} USDT.": "ได้รับแล้ว {} USDT กรุณาส่งอีก {} USDT ที่เหลือ"
+"{} USDT received so far. Send the remaining {} USDT.": "ได้รับแล้ว {} USDT กรุณาส่งอีก {} USDT ที่เหลือ",
+"Every year builds on the last.": "ทุกปีต่อยอดจากปีก่อน",
+"Profit years": "ปีที่ทำกำไร"
 }

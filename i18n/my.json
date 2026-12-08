@@ -2303,5 +2303,7 @@
 "USDT on the TRON network (TRC-20). The price follows the live USD rate.": "TRON ကွန်ရက်ပေါ်ရှိ USDT (TRC-20)။ စျေးနှုန်းသည် တိုက်ရိုက် USD ငွေလဲနှုန်းအတိုင်း ဖြစ်သည်။",
 "Use a real email address you can read; temporary addresses are not accepted.": "သင်ဖတ်နိုင်သော အစစ်အမှန် အီးမေးလ်လိပ်စာကို အသုံးပြုပါ။ ယာယီလိပ်စာများကို လက်မခံပါ။",
 "Waiting for your payment…": "သင့်ငွေပေးချေမှုကို စောင့်ဆိုင်းနေသည်…",
-"{} USDT received so far. Send the remaining {} USDT.": "ယခုအထိ {} USDT လက်ခံရရှိပါပြီ။ ကျန် {} USDT ကို ပို့ပါ။"
+"{} USDT received so far. Send the remaining {} USDT.": "ယခုအထိ {} USDT လက်ခံရရှိပါပြီ။ ကျန် {} USDT ကို ပို့ပါ။",
+"Every year builds on the last.": "နှစ်တိုင်းသည် ယခင်နှစ်အပေါ် တည်ဆောက်သည်။",
+"Profit years": "အမြတ်ရသောနှစ်များ"
 }
