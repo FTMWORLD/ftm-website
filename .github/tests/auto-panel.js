@@ -16,7 +16,14 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.route('**/api/v1/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
     await p.goto(BASE+'/'+(lang==='en'?'':'?lang='+lang),{waitUntil:'load'}); await p.waitForTimeout(1000);
-    await p.evaluate(()=>document.getElementById('lcx').scrollIntoView({block:'center'})); await p.waitForTimeout(1600);
+    await p.evaluate(()=>document.getElementById('lcx').scrollIntoView({block:'center'})); await p.waitForTimeout(600);
+    // The towers grow in. A fixed wait read 190px when four browsers shared the CPU (8 Dec 2026),
+    // so wait until their height stops changing instead of guessing how long the machine needs.
+    await p.waitForFunction(()=>{ const L=document.getElementById('lcx'); if(!L) return false;
+      const h=Math.max(...[...L.querySelectorAll('.lcx-b i')].map(i=>i.getBoundingClientRect().height));
+      const w=window; if(!(h>0)) return false;
+      const same=w.__lcxH!==undefined&&Math.abs(w.__lcxH-h)<0.5; w.__lcxH=h; return same; },null,{timeout:15000,polling:250}).catch(()=>{});
+    await p.waitForTimeout(400);
     const lap=+name>820, n=name+' '+lang+': ';
     const s=await p.evaluate(()=>{ const L=document.getElementById('lcx'), vis=e=>!!e&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none';
       const bt=[...L.querySelectorAll('.lcx-seg button')].map(x=>x.getBoundingClientRect());
