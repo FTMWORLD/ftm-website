@@ -6269,7 +6269,23 @@ tick();setInterval(tick,5000);})();
   window.FTM.isFreeView=function(){ var a=document.getElementById('appView'); return !!(a&&a.classList.contains('free')); };
 })();
 </script>
-<script>(function(){ var go=function(){ var x=document.createElement('script'); x.src='/ftm-staff.js?v=3c69528e07'; document.body.appendChild(x); }; if(document.readyState==='complete') go(); else addEventListener('load',go); })();</script>
+<script>(function(){
+  var done=false, who=null, busy=false, tries=0;
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=3c69528e07'; document.body.appendChild(x); };
+  function look(){
+    if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
+    if(!e){ who=null; tries=0; return; }
+    if(e===who&&tries>2) return;
+    if(e!==who){ who=e; tries=0; }
+    tries++; busy=true;
+    Promise.resolve(f.auth&&f.auth.getAccessToken?f.auth.getAccessToken():null).then(function(t){
+      if(!t) return null;
+      return fetch('/api/v1/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'staff',op:'check'})}).then(function(r){ return r.ok?r.json():null; });
+    }).then(function(j){ busy=false; if(j&&j.staff) go(); }).catch(function(){ busy=false; });
+  }
+  var arm=function(){ setTimeout(look,900); setInterval(look,2500); };
+  if(document.readyState==='complete') arm(); else addEventListener('load',arm);
+})();</script>
 <script>
 (function(){
   var btn=document.getElementById('fsLive'), box=document.getElementById('fsLiveChat'); if(!btn||!box) return;

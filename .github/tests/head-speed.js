@@ -1,8 +1,9 @@
 // First screen speed (sales loop 6 Dec 2026): on a slow phone network the homepage drew nothing until the 58 KB log in
 // library in <head> had downloaded and run, and every visitor also downloaded the 39 KB staff console. The log in library
 // and ftm-calc.js now load right before ftm-app.js (the only code that uses them, same order as before), and the staff
-// console loads after the page has finished loading. Checks: no blocking script file in <head>; log in, figures and the
-// staff console still load; the staff console is requested only after the load event; no script errors; phone + laptop.
+// console is no longer downloaded at all unless the person signed in is staff (sales loop 8 Dec 2026: it was 37 KB
+// gzipped of internal tooling on every visit). Checks: no blocking script file in <head>; log in and figures still load;
+// a visitor who is not staff never requests the staff console; no script errors; phone + laptop.
 // Run: node .github/tests/head-speed.js [baseUrl]
 const fs=require('fs'), path=require('path'); let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
@@ -22,7 +23,7 @@ ok(order.every(i=>i>0)&&order[0]<order[1]&&order[1]<order[2]&&idx.slice(order[0]
       return { sb:!!window.supabase, calc:!!window.FTMCalc, auth:!!(window.FTM&&FTM.auth&&FTM.auth.ready&&FTM.auth.ready()), staff:st.length, after:st.length?st[0].startTime>=n.loadEventStart:false,
         nav:getComputedStyle(document.querySelector('.nav-wrap')||document.body).visibility!=='hidden' }; });
     ok(s.sb&&s.calc&&s.auth,name+': log in library and figures code are ready, log in works in its real mode '+JSON.stringify(s));
-    ok(s.staff===1&&s.after,name+': the staff console is loaded once, after the page has loaded');
+    ok(s.staff===0,name+': a visitor who is not staff never downloads the staff console ('+s.staff+' requests)');
     ok(!errs.length,name+': no script error '+JSON.stringify(errs));
     await c.close(); }
   await b.close(); console.log(fails?fails+' failed':'all passed'); process.exit(fails?1:0); })();
