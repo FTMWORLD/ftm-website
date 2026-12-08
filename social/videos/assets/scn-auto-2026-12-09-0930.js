@@ -1,6 +1,6 @@
 window.GAP = 0.15;
 window.NOCAP = 1;
-// 4 signs of a trading scam | 
+// He messaged you first | performance.html All in one Growth: 5,003 buys + 3,569 sells = 8,572 trades, all on the trust engine
 const BG = (t, hue) => {
   const pts = []; for (let i = 0; i <= 40; i++) { const x = i * 27, y = 1500 - i * 18 - 60 * sin(i * .55 + t * 1.6) * (1 - i / 60); pts.push(x + ',' + y.toFixed(1)); }
   const sh = (t * 40) % 80;
@@ -32,11 +32,11 @@ const cta = (t, top, q, a, b, c, od) => {
   return `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="font-size:${q.length > 30 ? 40 : 46}px;font-weight:800;letter-spacing:.04em;color:#dfe4ff;margin-bottom:24px;white-space:nowrap;opacity:${ease((t - od + .2) / .3)}">${q}</div>${opt('A', a, 0)}${opt('B', b, 1)}${c ? opt('C', c, 2) : ''}
     <div style="display:inline-block;margin-top:26px;padding:30px 64px;border-radius:70px;background:#E5323E;font-weight:900;font-size:58px;white-space:nowrap;opacity:${ease((t - od - .8) / .3)};transform:scale(${1 + .04 * sin(t * 6)})">Tap the link in our bio</div></div>`; };
 const SCN = {
-  hook(t, d) { return IMG("../assets/ad-ng-1/02.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + kick(t,"⚠ SCAM ALERT",602,0) + big(t,"4 signs","#ff6b74",732,210,0.3) + line(t,"your “account manager”",976,80,"#fff",1.0) + line(t,"is a scam.",1098,100,"#E3B62F",1.5); },
-  s1(t, d) { return BG(t,"#3a1530") + big(t,"1","#ff6b74",735,220,0) + line(t,"They message you first.",989,79,"#fff",0.4); },
-  s2(t, d) { return BG(t,"#3a1530") + big(t,"2","#ff6b74",658,220,0) + line(t,"They promise a fixed",912,91,"#fff",0.4) + line(t,"profit every day.",1046,96,"#fff",0.9); },
-  s3(t, d) { return BG(t,"#3a1530") + big(t,"3","#ff6b74",656,220,0) + line(t,"Your money goes",910,96,"#fff",0.4) + line(t,"to THEIR account.",1049,96,"#fff",0.9); },
-  s4(t, d) { return BG(t,"#3a1530") + big(t,"4","#ff6b74",656,220,0) + line(t,"They ask for your",910,96,"#fff",0.4) + line(t,"password or a code.",1049,96,"#fff",0.9); },
-  safe(t, d) { return BG(t,"#1d3590") + kick(t,"THE SAFE WAY",666,0) + line(t,"Your money stays in",796,92,"#fff",0.2) + line(t,"YOUR own account.",931,100,"#E3B62F",1.2) + line(t,"Every trade is on our website.",1075,62,"#5fe39b",3.0); },
-  cta(t, d) { return BG(t,"#1d3590") + line(t,"Send this to your",524,76,"#fff",0) + line(t,"family group.",641,72,"#E3B62F",0.4) + cta(t,754,"Has a \"manager\" messaged you?","Yes","Not yet","",1.1); }
+  hook(t, d) { return IMG("../assets/2026-11-27-0930/2026-11-27-0930-03.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"He messaged you first.",859,83,"#fff",0.25); },
+  ask(t, d) { return IMG("../assets/2026-11-27-0930/2026-11-27-0930-02.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"“Send it to MY account.”",863,76,"#ff6b74",0.3); },
+  promise(t, d) { return IMG("../assets/2026-11-27-0930/2026-11-27-0930-01.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Profit every day. Guaranteed.",871,62,"#ff6b74",0.3); },
+  stop(t, d) { return IMG("../assets/2026-11-27-0930/2026-11-27-0930-04.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"He stopped.",844,110,"#E3B62F",0.3); },
+  safe(t, d) { return IMG("../assets/2026-11-27-0930/2026-11-27-0930-05.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Your money stays with YOU.",867,69,"#fff",0.3); },
+  proof(t, d) { return IMG("../assets/2026-11-27-0930/2026-11-27-0930-06.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"8,572 trades. All public.",865,72,"#5fe39b",0.3); },
+  cta(t, d) { return BG(t,"#1d3590") + line(t,"Send this to someone.",580,76,"#E3B62F",0) + cta(t,697,"Has a \"manager\" messaged you?","Yes","Not yet","",1.1); }
 };

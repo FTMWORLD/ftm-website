@@ -1,158 +1,101 @@
 {
  "id": "2026-12-09-1800",
  "slot": "18:00",
- "stage": "Trust engine fact",
- "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
- "audience": "sceptics who want proof",
- "pillar": "system",
+ "stage": "Evening story",
+ "format": "Story: the day the market fell (one figure at the end)",
+ "audience": "people who sold in fear",
+ "pillar": "emotion",
  "sound": "drive",
  "bpm": 120,
  "chord": 1,
- "title": "It can sell too",
+ "title": "He sold in fear",
  "vote": {
   "q": "When prices fall you…",
   "a": "Panic",
   "b": "See a chance"
  },
  "cover": {
-  "top": "Trust engine",
-  "big": "3,569",
-  "title": "sell trades.<br><b>It earns both ways.</b>",
-  "sub": "Watch the proof",
-  "tone": "gold"
+  "top": "True story",
+  "title": "He sold<br><b>in fear.</b>",
+  "sub": "Watch what changed",
+  "tone": "down",
+  "bg": "2026-11-24-1300/2026-11-24-1300-04.jpg"
  },
  "applause": "",
  "fact": "f38",
- "source": "social/plan/trust-facts.json f38",
+ "source": "social/plan/trust-facts.json f38 — performance.html All in one Growth: 5,003 buy trades, 3,569 sell trades",
  "scenes": [
   {
    "id": "hook",
-   "vo": "Jon: Prices falling? FTM Machine can sell too!",
-   "type": "text",
-   "hue": "#1d3590",
+   "vo": "Jon: When prices fall, do you panic?",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-01.jpg",
    "items": [
-    {
-     "t": "kick",
-     "text": "BUY AND SELL",
-     "d": 0
-    },
-    {
-     "t": "line",
-     "text": "Prices falling?",
-     "size": 110,
-     "color": "white",
-     "d": 0.1
-    },
-    {
-     "t": "line",
-     "text": "It can sell too.",
-     "size": 110,
-     "color": "gold",
-     "d": 1.0
-    }
-   ],
-   "conf": 1.0,
-   "flash": true
-  },
-  {
-   "id": "explain",
-   "vo": "Jon: Five thousand buy trades. Three thousand five hundred sell trades. It can earn when prices rise, and when they fall!",
-   "type": "text",
-   "hue": "#14506a",
-   "items": [
-    {
-     "t": "big",
-     "size": 190,
-     "color": "green",
-     "d": 0.2,
-     "count": 5003,
-     "dp": 0,
-     "pre": "",
-     "suf": "",
-     "dur": 1.0,
-     "sep": true
-    },
-    {
-     "t": "line",
-     "text": "buy trades",
-     "size": 80,
-     "color": "white",
-     "d": 0.6
-    },
-    {
-     "t": "big",
-     "size": 190,
-     "color": "gold",
-     "d": 1.6,
-     "count": 3569,
-     "dp": 0,
-     "pre": "",
-     "suf": "",
-     "dur": 1.0,
-     "sep": true
-    },
-    {
-     "t": "line",
-     "text": "sell trades",
-     "size": 80,
-     "color": "white",
-     "d": 2.0
-    },
-    {
-     "t": "line",
-     "text": "Backtest · real market ticks · 2020–2026",
-     "size": 40,
-     "color": "soft",
-     "d": 2.6
-    }
+    { "t": "line", "text": "Prices are falling.", "size": 98, "color": "white", "d": 0.25 }
    ]
   },
   {
-   "id": "proof",
-   "vo": "Jon: Every single trade is on our website!",
-   "type": "text",
+   "id": "fear",
+   "vo": "Jon: Samir sold everything. Every single time!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-02.jpg",
    "items": [
-    {
-     "t": "line",
-     "text": "Every trade.",
-     "size": 136,
-     "color": "white",
-     "d": 0
-    },
-    {
-     "t": "line",
-     "text": "On our website.",
-     "size": 136,
-     "color": "gold",
-     "d": 0.35
-    },
-    {
-     "t": "pill",
-     "text": "ftmwealthnation.com",
-     "d": 0.8
-    }
+    { "t": "line", "text": "He sold in fear.", "size": 96, "color": "red", "d": 0.3 }
+   ]
+  },
+  {
+   "id": "again",
+   "vo": "Jon: Last month the market fell again.",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-04.jpg",
+   "items": [
+    { "t": "line", "text": "It fell again.", "size": 104, "color": "red", "d": 0.3 }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: But this time his machine was already selling!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-03.jpg",
+   "items": [
+    { "t": "line", "text": "The machine was selling.", "size": 84, "color": "gold", "d": 0.3 }
+   ]
+  },
+  {
+   "id": "both",
+   "vo": "Jon: FTM Machine earns when prices rise and when they fall.",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-05.jpg",
+   "items": [
+    { "t": "line", "text": "Buys. And sells.", "size": 104, "color": "white", "d": 0.3 }
+   ]
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: Five thousand buys. Three and a half thousand sells!",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-06.jpg",
+   "conf": 0.6,
+   "items": [
+    { "t": "line", "text": "5,003 buys · 3,569 sells", "size": 80, "color": "green", "d": 0.3 }
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All taken automatically, while people live their life.",
+   "type": "photo",
+   "img": "2026-11-24-1300/2026-11-24-1300-05.jpg",
+   "items": [
+    { "t": "line", "text": "Taken automatically.", "size": 90, "color": "gold", "d": 0.3 }
    ]
   },
   {
    "id": "cta",
-   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "vo": "Jon: Every trade is on our website. Tap the link in our bio.",
    "type": "cta",
    "od": 1.1,
    "items": [
-    {
-     "t": "line",
-     "text": "All taken by FTM MACHINE.",
-     "size": 76,
-     "color": "white",
-     "d": 0
-    },
-    {
-     "t": "line",
-     "text": "No emotions. Fixed rules.",
-     "size": 72,
-     "color": "gold",
-     "d": 0.4
-    }
+    { "t": "line", "text": "Every trade is on our website.", "size": 62, "color": "white", "d": 0 }
    ]
   }
  ]

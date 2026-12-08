@@ -1703,84 +1703,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-09-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Scam alert (share-first)",
-   "audience": "families on WhatsApp",
-   "pillar": "system",
-   "sound": "news",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "4 signs of a trading scam",
-   "vote": {
-    "q": "Has a \"manager\" messaged you?",
-    "a": "Yes",
-    "b": "Not yet"
-   },
-   "open": "Jon: Scam alert! Four signs your trading account manager on WhatsApp is a scam!",
-   "scenes": [
-    [
-     "s1",
-     "Jon: One. They message you first!"
-    ],
-    [
-     "s2",
-     "Jon: Two. They promise a fixed profit every day!"
-    ],
-    [
-     "s3",
-     "Jon: Three. They want your money sent to them!"
-    ],
-    [
-     "s4",
-     "Jon: Four. They ask for your password or a code!"
-    ],
-    [
-     "safe",
-     "Jon: With FTM Machine, the money stays in your own broker account, and every trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: Send this to your family group. It could save someone! Tap the link in our bio."
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-09-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "It can sell too",
-   "vote": {
-    "q": "When prices fall you…",
-    "a": "Panic",
-    "b": "See a chance"
-   },
-   "open": "Jon: Prices falling? FTM Machine can sell too!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Five thousand buy trades. Three thousand five hundred sell trades. It can earn when prices rise, and when they fall!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f38",
-   "auto": 1
-  },
-  {
    "date": "2026-12-10-0930",
    "slot": "09:30",
    "stage": "Morning education",
@@ -2800,6 +2722,100 @@
     ]
    ],
    "source": "trust engine: 7 of 7 years in profit (All in one Growth, real ticks, Jan 2020 - Nov 2026)",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-09-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Story: the WhatsApp account manager (share-first)",
+   "audience": "families and anyone getting WhatsApp investment offers",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "He messaged you first",
+   "vote": {
+    "q": "Has a \"manager\" messaged you?",
+    "a": "Yes",
+    "b": "Not yet"
+   },
+   "open": "Jon: Did a trading manager message you first? Watch this.",
+   "scenes": [
+    [
+     "ask",
+     "Jon: He told Tunde to send the money to him."
+    ],
+    [
+     "promise",
+     "Jon: Then he promised profit every single day."
+    ],
+    [
+     "stop",
+     "Jon: Tunde stopped. Nobody can promise that!"
+    ],
+    [
+     "safe",
+     "Jon: With FTM Machine the money never leaves your own account."
+    ],
+    [
+     "proof",
+     "Jon: And every single trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Send this to your family group. Tap the link in our bio."
+    ]
+   ],
+   "source": "performance.html All in one Growth: 5,003 buys + 3,569 sells = 8,572 trades, all on the trust engine",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-09-1800",
+   "slot": "18:00",
+   "stage": "Evening story",
+   "format": "Story: the day the market fell (one figure at the end)",
+   "audience": "people who sold in fear",
+   "pillar": "emotion",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "He sold in fear",
+   "vote": {
+    "q": "When prices fall you…",
+    "a": "Panic",
+    "b": "See a chance"
+   },
+   "open": "Jon: When prices fall, do you panic?",
+   "scenes": [
+    [
+     "fear",
+     "Jon: Samir sold everything. Every single time!"
+    ],
+    [
+     "again",
+     "Jon: Last month the market fell again."
+    ],
+    [
+     "machine",
+     "Jon: But this time his machine was already selling!"
+    ],
+    [
+     "both",
+     "Jon: FTM Machine earns when prices rise and when they fall."
+    ],
+    [
+     "figure",
+     "Jon: Five thousand buys. Three and a half thousand sells!"
+    ],
+    [
+     "auto",
+     "Jon: All taken automatically, while people live their life."
+    ],
+    [
+     "cta",
+     "Jon: Every trade is on our website. Tap the link in our bio."
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f38 — performance.html All in one Growth: 5,003 buy trades, 3,569 sell trades",
    "auto": 1
   }
  ],

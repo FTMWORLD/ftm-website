@@ -1,22 +1,42 @@
 [
  {
   "id": "hook",
-  "vo": "Jon: Prices falling? FTM Machine can sell too!",
+  "vo": "Jon: When prices fall, do you panic?",
   "see": ""
  },
  {
-  "id": "explain",
-  "vo": "Jon: Five thousand buy trades. Three thousand five hundred sell trades. It can earn when prices rise, and when they fall!",
+  "id": "fear",
+  "vo": "Jon: Samir sold everything. Every single time!",
   "see": ""
  },
  {
-  "id": "proof",
-  "vo": "Jon: Every single trade is on our website!",
+  "id": "again",
+  "vo": "Jon: Last month the market fell again.",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: But this time his machine was already selling!",
+  "see": ""
+ },
+ {
+  "id": "both",
+  "vo": "Jon: FTM Machine earns when prices rise and when they fall.",
+  "see": ""
+ },
+ {
+  "id": "figure",
+  "vo": "Jon: Five thousand buys. Three and a half thousand sells!",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All taken automatically, while people live their life.",
   "see": ""
  },
  {
   "id": "cta",
-  "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+  "vo": "Jon: Every trade is on our website. Tap the link in our bio.",
   "see": ""
  },
  {
