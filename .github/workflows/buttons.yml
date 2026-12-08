@@ -87,6 +87,8 @@ jobs:
           node .github/tests/number-format.js http://localhost:8765
           node .github/tests/local-price.js http://localhost:8765
           node .github/tests/staff-gate.js http://localhost:8765
+          node .github/tests/section-space.js http://localhost:8765
+          node .github/tests/dial-labels.js http://localhost:8765
           node .github/tests/hero-layout.js http://localhost:8765
           node .github/tests/perf-data.js http://localhost:8765
           node .github/tests/app-script.js http://localhost:8765
