@@ -1,6 +1,8 @@
-# FTM video plan · 18–24 December 2026 · 09:30 and 13:00
+# FTM video plan · 18–24 December 2026 · 09:30 only
 
-The autopilot (09:30 video + 18:00 trust engine fact) runs until 17 December. From Friday 18 December the 13:00 slot comes back, so this plan has two videos a day.
+**The 13:00 slot is cancelled (owner 8 December 2026: switch it off completely, we only post morning and evening).**
+Only the 09:30 video of each day below is to be built and scheduled. The 13:00 scripts further down are kept as a
+story bank for 09:30 and for ads — never scheduled at 13:00 on any network.
 
 **09:30 — Open their eyes.** One truth about time, emotion or system, then FTM MACHINE as the answer, with FOMO and a call to action.
 **13:00 — Today's reality.** A real-life moment of Christmas week, told through one person. A different country and situation every day.
