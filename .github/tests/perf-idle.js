@@ -23,5 +23,11 @@ const m1=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.m
 const d=k=>((m1[k]-m0[k])*1000).toFixed(0)+'ms';
 const lay=m1.LayoutCount-m0.LayoutCount, sty=Math.round((m1.RecalcStyleDuration-m0.RecalcStyleDuration)*1000);
 console.log('idle 10s on a slowed phone: '+lay+' re-layouts, '+sty+'ms style work');
+const esc=await p.evaluate(()=>{ const m=document.querySelector('main#top'); if(!m) return ['no main#top'];
+  if(!document.documentElement.classList.contains('app-open')) return ['app-open is not set'];
+  return [...m.querySelectorAll('section,.hero-score')].filter(e=>getComputedStyle(e).visibility!=='hidden')
+    .map(e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className?'.'+String(e.className).split(' ')[0]:'')); });
+console.log((esc.length?'BROKEN ':'OK     ')+'behind the client area the whole marketing page is hidden and paused, so nothing animates on the phone for nothing '+JSON.stringify(esc));
+const okE=!esc.length;
 const okL=lay<80, okS=sty<1200; console.log((okL?'OK     ':'BROKEN ')+'the page does not re-lay itself out every frame ('+lay+' < 80)'); console.log((okS?'OK     ':'BROKEN ')+'animations stay light ('+sty+'ms < 1200ms)');
-await b.close(); console.log(okL&&okS?'PERF OK':'FAILED'); process.exit(okL&&okS?0:1);})();
+await b.close(); const all=okL&&okS&&okE; console.log(all?'PERF OK':'FAILED'); process.exit(all?0:1);})();

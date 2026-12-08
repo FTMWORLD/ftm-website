@@ -2715,8 +2715,8 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
 #appView .app-nav-item,#invView .app-nav-item{flex:0 0 auto;white-space:nowrap}
 .app-title-meta b{white-space:nowrap}
 @media (max-width:560px){.app-title-meta{flex-wrap:nowrap;padding:12px 12px;width:100%;justify-content:space-between}.app-title-meta>div{padding-inline:8px;min-width:0;flex:1 1 auto}.app-title-meta span{font-size:9.5px!important}.app-title-meta b{font-size:clamp(12px,3.6vw,15px)!important;display:block;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2}}
-html.app-open main#top>section,html.app-open main#top>.hero-score,html.app-open footer,html.app-open .nav-wrap{content-visibility:hidden;visibility:hidden}
-html.app-open main#top>section *,html.app-open .nav-wrap *{animation-play-state:paused!important}
+html.app-open main#top>section,html.app-open main#top>.hero-shell,html.app-open main#top>.hero-score,html.app-open footer,html.app-open .nav-wrap{content-visibility:hidden;visibility:hidden}
+html.app-open main#top>section *,html.app-open main#top>.hero-shell,html.app-open main#top>.hero-shell *,html.app-open .nav-wrap *{animation-play-state:paused!important}
 .tr-lab{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fbf3d6;color:#8a6a0e;font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
 .dx-tagrow{flex-wrap:wrap;row-gap:8px}.dx-tagrow .unit-sw{margin-left:auto}
 .dx-risk-tag{background:rgba(212,175,55,.18)!important;color:#fff}.dx-risk-tag em{font-style:normal;opacity:.75;font-weight:600}.dx-risk-tag b{color:#f3d77a}.dx-risk-tag[hidden]{display:none!important}
@@ -6326,18 +6326,19 @@ tick();setInterval(tick,5000);})();
 })();
 </script>
 <script>(function(){
-  var done=false, who=null, busy=false, tries=0;
+  var done=false, who=null, busy=false, tries=0, settled=null;
   var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=3c69528e07'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
+    if(e&&settled===e) return;
     if(!e){ who=null; tries=0; return; }
     if(e===who&&tries>2) return;
     if(e!==who){ who=e; tries=0; }
     tries++; busy=true;
     Promise.resolve(f.auth&&f.auth.getAccessToken?f.auth.getAccessToken():null).then(function(t){
       if(!t) return null;
-      return fetch('/api/v1/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'staff',op:'check'})}).then(function(r){ return r.ok?r.json():null; });
-    }).then(function(j){ busy=false; if(j&&j.staff) go(); }).catch(function(){ busy=false; });
+      return fetch('/api/v1/community',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'staff',op:'check'})}).then(function(r){ if(r.status===401||r.status===403){ settled=e; return null; } return r.ok?r.json():null; });
+    }).then(function(j){ busy=false; if(j&&j.staff) go(); else if(j) settled=e; }).catch(function(){ busy=false; });
   }
   var arm=function(){ setTimeout(look,900); setInterval(look,2500); };
   if(document.readyState==='complete') arm(); else addEventListener('load',arm);
