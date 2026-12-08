@@ -575,8 +575,6 @@
 
     var otpStage = 'email';
     if(LIVE){
-      document.getElementById('authFirstTimeHint').hidden=true;
-      var note=document.querySelector('.auth-note'); if(note) note.hidden=true;
       document.getElementById('authPassRow').hidden=true;
       document.getElementById('authSub').textContent='Log in with the email on your FTM account. We’ll send you a 6-digit code.';
     }
@@ -960,7 +958,8 @@
       });
     }
     var authResetBtn=document.getElementById('authReset');
-    if(LIVE){ authResetBtn.hidden=true; }
+    if(!LIVE){ document.getElementById('authFirstTimeHint').hidden=false; }
+    if(LIVE || !authResetBtn){ if(authResetBtn) authResetBtn.hidden=true; }
     else {
       authResetBtn.addEventListener('click',function(){
         try{ localStorage.removeItem('ftm-preview-pw'); }catch(e){} MEM={};

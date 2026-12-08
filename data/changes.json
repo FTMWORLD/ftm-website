@@ -830,5 +830,9 @@
   {
     "date": "2026-12-08",
     "text": "The word “free” is gone from the site in all 50 languages. The only place it stays is the sign-up button, “Create a free account”."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "The log in window no longer carries the old preview note. It asks for your email and sends your code, nothing else."
   }
 ]

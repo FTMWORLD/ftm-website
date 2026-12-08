@@ -13,6 +13,11 @@ for(const [nm,dev] of [['iPhone SE',devices['iPhone SE']],['iPhone 13',devices['
   await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(900);
   await p.evaluate(()=>document.querySelector('.js-start').click()); await p.waitForTimeout(400);
   await p.click('#gsOverlay .gs-card[href="#partner"]'); await p.waitForTimeout(1200);
+  // the partner cards slide in; on a loaded machine the neighbour card is still over the button when Playwright clicks
+  await p.evaluate(()=>document.querySelector('#partner a[href="#affiliate"]').scrollIntoView({block:'center'}));
+  await p.waitForFunction(()=>{const a=document.querySelector('#partner a[href="#affiliate"]'); if(!a) return false;
+    const r=a.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) return false;
+    const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return !!e&&(e===a||a.contains(e));},{timeout:15000});
   await p.click('#partner a[href="#affiliate"]'); await p.waitForTimeout(500);
   const f=await p.evaluate(()=>{const m=document.getElementById('afModal'),n=m&&m.querySelector('#afName'),W=innerWidth,H=innerHeight; if(!m||m.hidden||!n) return null; const r=n.getBoundingClientRect(),c=m.querySelector('.af-mcard').getBoundingClientRect();
     return {top:Math.round(r.top),inView:r.top>=0&&r.bottom<=H,cardFits:c.left>=-1&&c.right<=W+1,over:[...m.querySelectorAll('*')].filter(e=>{const R=e.getBoundingClientRect();return R.width&&R.right>W+1}).length,locked:document.body.style.position}});

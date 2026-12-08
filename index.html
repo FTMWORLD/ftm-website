@@ -4681,7 +4681,6 @@ body.op-lock{overflow:hidden}
     <div class="auth-form">
     <h2 id="authTitle">Client log in</h2>
     <p class="auth-sub" id="authSub">Log in with the email on your FTM account.</p>
-    <div class="auth-note"><b>Preview only.</b> This is a design mock-up, not a real account system, so do not type a password you use anywhere else. Log in with the email used to subscribe or invest: <b>ftmwebnation@gmail.com</b> (both services), <b>sam@example.com</b> (Auto Trading only) or <b>investor@example.com</b> (Investment only). The first password you enter becomes that email's password in this browser. <button type="button" class="auth-reset" id="authReset">Reset saved preview passwords</button></div>
     <form id="authForm" novalidate>
       <div id="authEmailRow">
         <label for="authEmail">Email</label>
@@ -4696,7 +4695,7 @@ body.op-lock{overflow:hidden}
         <input type="text" id="authOtp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="123456" maxlength="6">
         <p class="hint" id="authOtpSentTo" style="margin-top:6px"></p>
       </div>
-      <p class="pw-hint" id="authFirstTimeHint" style="margin-top:6px">First time logging in? Choose the password you want to use. It becomes your password, and you can change it any time from your client area.</p>
+      <p class="pw-hint" id="authFirstTimeHint" style="margin-top:6px" hidden>First time logging in? Choose the password you want to use. It becomes your password, and you can change it any time from your client area.</p>
       <p class="auth-agree-note">By using FTM you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
       <p class="auth-error" id="authError" hidden></p>
       <button type="submit" class="btn btn-red" id="authSubmit">Log in</button>
@@ -5872,7 +5871,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=bf54df9fa8"></script>
+<script src="/ftm-app.js?v=8504c6867e"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
