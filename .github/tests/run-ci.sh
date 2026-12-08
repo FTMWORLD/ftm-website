@@ -10,7 +10,13 @@ awk '/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f
 one() { local c="$1" name; name=$(basename "$(echo "$c" | awk '{print $2}')" .js)
   if timeout 300 bash -c "$c" >"$LOG/$name.log" 2>&1; then echo "ok      $name"; else echo "FAILED  $name"; echo "$name" >> "$LOG/failed"; fi; }
 export -f one; export LOG
-xargs -d '\n' -P "$JOBS" -I{} bash -c 'one "$1"' _ {} < "$LOG/cmds"
+# Tests that measure milliseconds or seconds fail when several browsers share the CPU (view-speed read
+# 935 ms next to three other tests and 532 ms alone, 8 Dec 2026). They run last, one at a time.
+TIMED='view-speed|positions-live|perf-promo|perf-idle|head-speed|first-load|connect-wait|live-recovery'
+grep -vE "tests/($TIMED)\.js" "$LOG/cmds" > "$LOG/rest"
+grep -E  "tests/($TIMED)\.js" "$LOG/cmds" > "$LOG/timed"
+xargs -d '\n' -P "$JOBS" -I{} bash -c 'one "$1"' _ {} < "$LOG/rest"
+xargs -d '\n' -P 1 -I{} bash -c 'one "$1"' _ {} < "$LOG/timed"
 python3 i18n/_tools/check_translations.py 2>&1 | tail -1 | grep -q "^0 strings missing" || { echo "FAILED  translations"; echo translations >> "$LOG/failed"; }
 [ -n "$SRV" ] && kill $SRV 2>/dev/null
 n=$(wc -l < "$LOG/cmds"); f=0; [ -f "$LOG/failed" ] && f=$(wc -l < "$LOG/failed")
