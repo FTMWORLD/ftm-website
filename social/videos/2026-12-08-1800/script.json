@@ -1,22 +1,42 @@
 [
  {
   "id": "hook",
-  "vo": "Jon: Twenty twenty-two. Stocks had their worst year since two thousand eight. FTM Machine?",
+  "vo": "Jon: If you are forty-five, this one is for you.",
   "see": ""
  },
  {
-  "id": "explain",
-  "vo": "Jon: Plus ninety-five point nine seven percent. Its weakest full year!",
+  "id": "clock",
+  "vo": "Jon: Twenty working years left. Maybe.",
+  "see": ""
+ },
+ {
+  "id": "slow",
+  "vo": "Jon: Saving alone is slow. You already know that!",
+  "see": ""
+ },
+ {
+  "id": "cant",
+  "vo": "Jon: But nobody can watch the market all day. Nobody!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: So FTM Machine does it. Fixed rules. Your own account.",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life!",
   "see": ""
  },
  {
   "id": "proof",
-  "vo": "Jon: Every single trade is on our website!",
+  "vo": "Jon: Seven years tested. Seven years in profit!",
   "see": ""
  },
  {
   "id": "cta",
-  "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+  "vo": "Jon: Every trade is on our website. Vote below, and tap the link in our bio!",
   "see": ""
  },
  {

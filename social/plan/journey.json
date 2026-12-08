@@ -1781,39 +1781,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-08-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "2022: its weakest year",
-   "vote": {
-    "q": "In a bad year you…",
-    "a": "Sell everything",
-    "b": "Follow a plan"
-   },
-   "open": "Jon: Twenty twenty-two. Stocks had their worst year since two thousand eight. FTM Machine?",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Plus ninety-five point nine seven percent. Its weakest full year!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f22",
-   "auto": 1
-  },
-  {
    "date": "2026-12-10-0930",
    "slot": "09:30",
    "stage": "Morning education",
@@ -2784,6 +2751,55 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f06",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-08-1800",
+   "slot": "18:00",
+   "stage": "Evening story",
+   "format": "Story video (person first, one idea, one figure at the end)",
+   "audience": "working people 40-55 who feel behind",
+   "pillar": "time",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "If you are 45",
+   "vote": {
+    "q": "The market moves while you…",
+    "a": "Sleep",
+    "b": "Work"
+   },
+   "open": "Jon: If you are forty-five, this one is for you.",
+   "scenes": [
+    [
+     "clock",
+     "Jon: Twenty working years left. Maybe."
+    ],
+    [
+     "slow",
+     "Jon: Saving alone is slow. You already know that!"
+    ],
+    [
+     "cant",
+     "Jon: But nobody can watch the market all day. Nobody!"
+    ],
+    [
+     "machine",
+     "Jon: So FTM Machine does it. Fixed rules. Your own account."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+    ],
+    [
+     "proof",
+     "Jon: Seven years tested. Seven years in profit!"
+    ],
+    [
+     "cta",
+     "Jon: Every trade is on our website. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "trust engine: 7 of 7 years in profit (All in one Growth, real ticks, Jan 2020 - Nov 2026)",
    "auto": 1
   }
  ],

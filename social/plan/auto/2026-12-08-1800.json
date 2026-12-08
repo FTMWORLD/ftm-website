@@ -1,144 +1,113 @@
 {
  "id": "2026-12-08-1800",
  "slot": "18:00",
- "stage": "Trust engine fact",
- "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
- "audience": "sceptics who want proof",
- "pillar": "system",
- "sound": "drive",
- "bpm": 120,
- "chord": 1,
- "title": "2022: its weakest year",
+ "stage": "Evening story",
+ "format": "Story video (person first, one idea, one figure at the end)",
+ "audience": "working people 40-55 who feel behind",
+ "pillar": "time",
+ "sound": "cinema",
+ "bpm": 118,
+ "chord": 2,
+ "title": "If you are 45",
  "vote": {
-  "q": "In a bad year you…",
-  "a": "Sell everything",
-  "b": "Follow a plan"
+  "q": "The market moves while you…",
+  "a": "Sleep",
+  "b": "Work"
  },
  "cover": {
-  "top": "Trust engine · 2022",
-  "big": "+95.97%",
-  "title": "Its <b>weakest</b> year",
-  "sub": "Watch the proof",
-  "tone": "up"
+  "top": "If you are 45",
+  "title": "You still have<br><b>20 years</b>",
+  "sub": "Use them",
+  "tone": "up",
+  "bg": "2026-11-30-0930/2026-11-30-0930-01.jpg"
  },
- "applause": "explain:1.4",
- "fact": "f22",
- "source": "social/plan/trust-facts.json f22",
+ "applause": "proof:1.1",
+ "source": "trust engine: 7 of 7 years in profit (All in one Growth, real ticks, Jan 2020 - Nov 2026)",
  "scenes": [
   {
    "id": "hook",
-   "vo": "Jon: Twenty twenty-two. Stocks had their worst year since two thousand eight. FTM Machine?",
-   "type": "text",
-   "hue": "#1d3590",
+   "vo": "Jon: If you are forty-five, this one is for you.",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-01.jpg",
    "items": [
-    {
-     "t": "kick",
-     "text": "2022",
-     "d": 0
-    },
-    {
-     "t": "line",
-     "text": "Stocks: worst year since 2008.",
-     "size": 76,
-     "color": "white",
-     "d": 0.1
-    },
-    {
-     "t": "line",
-     "text": "FTM MACHINE?",
-     "size": 110,
-     "color": "gold",
-     "d": 1.6
-    }
+    {"t": "kick", "text": "IF YOU ARE 45", "d": 0},
+    {"t": "line", "text": "This one is for you.", "size": 92, "color": "white", "d": 0.45}
+   ]
+  },
+  {
+   "id": "clock",
+   "vo": "Jon: Twenty working years left. Maybe.",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-02.jpg",
+   "items": [
+    {"t": "line", "text": "20 working years left.", "size": 100, "color": "gold", "d": 0},
+    {"t": "line", "text": "Maybe.", "size": 88, "color": "white", "d": 0.9}
+   ]
+  },
+  {
+   "id": "slow",
+   "vo": "Jon: Saving alone is slow. You already know that!",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-03.jpg",
+   "items": [
+    {"t": "line", "text": "Saving alone is slow.", "size": 96, "color": "white", "d": 0},
+    {"t": "line", "text": "You already know.", "size": 88, "color": "soft", "d": 0.8}
+   ]
+  },
+  {
+   "id": "cant",
+   "vo": "Jon: But nobody can watch the market all day. Nobody!",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-04.jpg",
+   "items": [
+    {"t": "line", "text": "Nobody watches markets", "size": 86, "color": "white", "d": 0},
+    {"t": "line", "text": "all day.", "size": 104, "color": "gold", "d": 0.7}
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: So FTM Machine does it. Fixed rules. Your own account.",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-05.jpg",
+   "items": [
+    {"t": "kick", "text": "FTM MACHINE", "d": 0},
+    {"t": "line", "text": "Fixed rules.", "size": 100, "color": "gold", "d": 0.5},
+    {"t": "line", "text": "Your own account.", "size": 92, "color": "white", "d": 1.1}
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "line", "text": "All trades taken", "size": 92, "color": "white", "d": 0},
+    {"t": "line", "text": "automatically,", "size": 92, "color": "gold", "d": 0.5},
+    {"t": "line", "text": "while they live their life.", "size": 74, "color": "white", "d": 1.1}
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Seven years tested. Seven years in profit!",
+   "type": "text",
+   "hue": "#15306f",
+   "items": [
+    {"t": "kick", "text": "BACKTEST 2020-2026", "d": 0},
+    {"t": "big", "size": 250, "color": "green", "d": 0.2, "text": "7 of 7"},
+    {"t": "line", "text": "years in profit.", "size": 96, "color": "gold", "d": 1.2},
+    {"t": "line", "text": "Real market ticks.", "size": 44, "color": "soft", "d": 1.9}
    ],
    "conf": 1.0,
    "flash": true
   },
   {
-   "id": "explain",
-   "vo": "Jon: Plus ninety-five point nine seven percent. Its weakest full year!",
-   "type": "text",
-   "hue": "#14506a",
-   "items": [
-    {
-     "t": "kick",
-     "text": "ITS WEAKEST FULL YEAR",
-     "d": 0
-    },
-    {
-     "t": "big",
-     "size": 250,
-     "color": "green",
-     "d": 0.2,
-     "count": 95.97,
-     "dp": 2,
-     "pre": "+",
-     "suf": "%",
-     "dur": 1.2,
-     "sep": false
-    },
-    {
-     "t": "line",
-     "text": "Its weakest year.",
-     "size": 96,
-     "color": "gold",
-     "d": 1.8
-    },
-    {
-     "t": "line",
-     "text": "Backtest · real market ticks · 2020–2026",
-     "size": 40,
-     "color": "soft",
-     "d": 2.3
-    }
-   ]
-  },
-  {
-   "id": "proof",
-   "vo": "Jon: Every single trade is on our website!",
-   "type": "text",
-   "items": [
-    {
-     "t": "line",
-     "text": "Every trade.",
-     "size": 136,
-     "color": "white",
-     "d": 0
-    },
-    {
-     "t": "line",
-     "text": "On our website.",
-     "size": 136,
-     "color": "gold",
-     "d": 0.35
-    },
-    {
-     "t": "pill",
-     "text": "ftmwealthnation.com",
-     "d": 0.8
-    }
-   ]
-  },
-  {
    "id": "cta",
-   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "vo": "Jon: Every trade is on our website. Vote below, and tap the link in our bio!",
    "type": "cta",
    "od": 1.1,
    "items": [
-    {
-     "t": "line",
-     "text": "All taken by FTM MACHINE.",
-     "size": 76,
-     "color": "white",
-     "d": 0
-    },
-    {
-     "t": "line",
-     "text": "No emotions. Fixed rules.",
-     "size": 72,
-     "color": "gold",
-     "d": 0.4
-    }
+    {"t": "line", "text": "Every trade is", "size": 84, "color": "white", "d": 0},
+    {"t": "line", "text": "on our website.", "size": 84, "color": "gold", "d": 0.4}
    ]
   }
  ]

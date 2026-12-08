@@ -6,7 +6,7 @@ vo=np.zeros(n)
 for i,sid in enumerate(ids):
     raw=subprocess.run(['ffmpeg','-loglevel','error','-i','vo/%s.wav'%sid,'-af','aresample=48000:resampler=soxr','-f','f32le','-ac','1','-'],capture_output=True).stdout
     d=np.frombuffer(raw,dtype=np.float32).astype(float);a=int(T['T'][i]*sr);vo[a:a+len(d)]+=d[:max(0,n-a)]
-bpm=120;beat=60/bpm;ch=[[146.83,220,293.66],[116.54,174.61,233.08],[174.61,261.63,349.23],[130.81,196,261.63]]
+bpm=118;beat=60/bpm;ch=[[164.81,246.94,329.63],[130.81,196,261.63],[196,293.66,392],[146.83,220,293.66]]
 mus=np.zeros(n);bar=beat*4
 def add(a,sig):
     a=int(a*sr);b=min(n,a+len(sig))
@@ -27,7 +27,7 @@ while k*bar<tot:
     k+=1
 for a in T['T'][1:]:
     L=int(0.6*sr);x=np.convolve(np.random.randn(L),np.ones(30)/30,'same');add(a-0.45,0.06*x*np.sin(np.pi*np.arange(L)/L)**2)
-import sys as _s;_s.path.insert(0,'/home/user/ftm-website/social/tools');from finbed import finance_bed as _fb;_L,_R=_fb(tot,seed=62,bpm=120,style='drive');mus=((_L+_R)/2)[:n] if len(_L)>=n else np.pad((_L+_R)/2,(0,n-len(_L)));mus/=np.abs(mus).max()+1e-9;mus*=0.34;mus*=np.minimum(1,t/1.5)*np.minimum(1,(tot-t)/2.5)
+import sys as _s;_s.path.insert(0,'/home/user/ftm-website/social/tools');from finbed import finance_bed as _fb;_L,_R=_fb(tot,seed=62,bpm=118,style='cinema');mus=((_L+_R)/2)[:n] if len(_L)>=n else np.pad((_L+_R)/2,(0,n-len(_L)));mus/=np.abs(mus).max()+1e-9;mus*=0.34;mus*=np.minimum(1,t/1.5)*np.minimum(1,(tot-t)/2.5)
 def duck(vo, sr, depth):  # owner 22 Nov: music dips smoothly under the voice and stays down between words (no pumping / hiccups)
     h = int(sr * .01); fr = np.array([np.abs(vo[i:i + h]).max() for i in range(0, len(vo), h)]) > .02
     held = np.convolve(fr.astype(float), np.ones(71), 'same') > 0   # bridge gaps up to 0.35 s on each side
@@ -36,7 +36,7 @@ def duck(vo, sr, depth):  # owner 22 Nov: music dips smoothly under the voice an
     return 1 - depth * np.interp(np.arange(len(vo)) / h, np.arange(len(g)), g)
 mus*=duck(vo,sr,0.4)
 import sys as _s2;_s2.path.insert(0,'/home/user/ftm-website/social/tools');from applause import applause as _ap
-for _x in 'explain:1.4'.split(','):
+for _x in 'proof:1.1'.split(','):
     _sid,_off=_x.split(':')
     if _sid in ids:
         _a=_ap(3.2,sr);_at=int((T['T'][ids.index(_sid)]+float(_off))*sr);_e=min(n,_at+len(_a));mus[_at:_e]+=_a[:_e-_at]*0.55

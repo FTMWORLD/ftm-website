@@ -25,7 +25,7 @@ const SHADE=(a,b)=>`<div class="shade" style="background:linear-gradient(180deg,
 const LOGO=(s)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}"><rect width="120" height="120" rx="35" fill="#1F3A93"/><path d="M30 85 L55 57 L72 73 L96 41" stroke="#D4AF37" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 window.GAP = 0.15;
 window.NOCAP = 1;
-// 2022: its weakest year | social/plan/trust-facts.json f22
+// If you are 45 | trust engine: 7 of 7 years in profit (All in one Growth, real ticks, Jan 2020 - Nov 2026)
 const BG = (t, hue) => {
   const pts = []; for (let i = 0; i <= 40; i++) { const x = i * 27, y = 1500 - i * 18 - 60 * sin(i * .55 + t * 1.6) * (1 - i / 60); pts.push(x + ',' + y.toFixed(1)); }
   const sh = (t * 40) % 80;
@@ -57,10 +57,14 @@ const cta = (t, top, q, a, b, c, od) => {
   return `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="font-size:${q.length > 30 ? 40 : 46}px;font-weight:800;letter-spacing:.04em;color:#dfe4ff;margin-bottom:24px;white-space:nowrap;opacity:${ease((t - od + .2) / .3)}">${q}</div>${opt('A', a, 0)}${opt('B', b, 1)}${c ? opt('C', c, 2) : ''}
     <div style="display:inline-block;margin-top:26px;padding:30px 64px;border-radius:70px;background:#E5323E;font-weight:900;font-size:58px;white-space:nowrap;opacity:${ease((t - od - .8) / .3)};transform:scale(${1 + .04 * sin(t * 6)})">Tap the link in our bio</div></div>`; };
 const SCN = {
-  hook(t, d) { return BG(t,"#1d3590") + (t>1.0?CONF(t-1.0):"") + kick(t,"2022",729,0) + line(t,"Stocks: worst year since 2008.",859,60,"#fff",0.1) + line(t,"FTM MACHINE?",959,110,"#E3B62F",1.6) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0,1-t/.3)*.45}"></div>`; },
-  explain(t, d) { return BG(t,"#14506a") + kick(t,"ITS WEAKEST FULL YEAR",618,0) + big(t,"+"+cnt(t,95.97,1.2,2,0.2,false)+"%","#5fe39b",748,226,0.2) + line(t,"Its weakest year.",1008,96,"#E3B62F",1.8) + line(t,"Backtest · real market ticks · 2020–2026",1147,40,"#dfe4ff",2.3); },
-  proof(t, d) { return BG(t,"#1d3590") + line(t,"Every trade.",674,136,"#fff",0) + line(t,"On our website.",857,123,"#E3B62F",0.35) + pill(t,"ftmwealthnation.com",1026,0.8); },
-  cta(t, d) { return BG(t,"#1d3590") + line(t,"All taken by FTM MACHINE.",528,68,"#fff",0) + line(t,"No emotions. Fixed rules.",636,72,"#E3B62F",0.4) + cta(t,749,"In a bad year you…","Sell everything","Follow a plan","",1.1); }
+  hook(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-01.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + kick(t,"IF YOU ARE 45",789,0) + line(t,"This one is for you.",919,92,"#fff",0.45); },
+  clock(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-02.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"20 working years left.",794,83,"#E3B62F",0) + line(t,"Maybe.",919,88,"#fff",0.9); },
+  slow(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-03.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Saving alone is slow.",792,88,"#fff",0) + line(t,"You already know.",922,88,"#dfe4ff",0.8); },
+  cant(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-04.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Nobody watches markets",787,80,"#fff",0) + line(t,"all day.",909,104,"#E3B62F",0.7); },
+  machine(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-05.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + kick(t,"FTM MACHINE",717,0) + line(t,"Fixed rules.",847,100,"#E3B62F",0.5) + line(t,"Your own account.",991,92,"#fff",1.1); },
+  auto(t, d) { return BG(t,"#14506a") + line(t,"All trades taken",732,92,"#fff",0) + line(t,"automatically,",867,92,"#E3B62F",0.5) + line(t,"while they live their life.",1002,69,"#fff",1.1); },
+  proof(t, d) { return BG(t,"#15306f") + (t>1.0?CONF(t-1.0):"") + kick(t,"BACKTEST 2020-2026",604,0) + big(t,"7 of 7","#5fe39b",734,250,0.2) + line(t,"years in profit.",1018,96,"#E3B62F",1.2) + line(t,"Real market ticks.",1157,44,"#dfe4ff",1.9) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0,1-t/.3)*.45}"></div>`; },
+  cta(t, d) { return BG(t,"#1d3590") + line(t,"Every trade is",513,84,"#fff",0) + line(t,"on our website.",639,84,"#E3B62F",0.4) + cta(t,765,"The market moves while you…","Sleep","Work","",1.1); }
 };
 
 if(typeof SCN!=='undefined'&&!SCN.sig)SCN.sig=function(t,d){const a=ease(t/.35),g=ease((t-.45)/.35),p=ease((t-.9)/.35);
