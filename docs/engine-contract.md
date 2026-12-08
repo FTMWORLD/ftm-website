@@ -4,6 +4,29 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-08 — THE MASTER'S STATEMENT COMES FROM ITS OWN SENDER (Sender 1.14, POST /api/v1/master/deals) — engine live 03:06 Berlin with the owner's "Yes, step 1" (API restarted, old pid 6412 since 2 Dec); the Sender install on the two master terminals follows step by step with his yes
+
+WEBSITE: nothing to change; no API field changed. The master's view-only statement (account 260) moves again: deals within a minute of
+the close, balance / equity / open positions with floating profit at least every 10 minutes, a snapshot row every hour. It stood at
+1 Dec 05:53 UTC since the rule of 2 Dec (the statistics robot never logs in on the master's own login).
+
+WHY: no second broker login is allowed on the master (it made IC Markets throttle the live master). The Sender EA that already runs on
+the master terminal sees the whole account; it now relays the statement too.
+
+- Sender 1.14 (`mql5/Experts/FTM_Master_Sender_v1_14.mq5`): every 60 s with the heartbeat, the ACTIVE sender POSTs the history deals
+  with a ticket above a high-water mark (MQL5\Files\FTM_Sender_Deals.txt, moved only on HTTP 2xx; batches of 100), every 10 min the
+  last 24 h again plus the account and every open position (even on a quiet day); the whole history once at the first start. Kill
+  switch: input `InpSendDeals=false`. Trade events, heartbeat, active/standby role: unchanged. The stale "v1.12" strings now say 1.14.
+- `src/master-event-schema.js`: `masterDealsSchema` (strict; ≤100 deals; names as FTM_AccountSnapshot.mq5).
+- `src/routes/master-events.js`: `POST /master/deals`, same Bearer token as `/master/events`; unknown master → 422 + [ALERT].
+- `src/services/master-deals.js` (new): stores the payload into the same tables the statistics sync fills (`account_deals` upsert,
+  `account_stat_snapshots` at most once per 60 min, `account_stats_sync.last_sync_at`) for every live view-only row with the master's
+  login, never a test row. `src/services/account-stats.js`: the deal upsert and the sync marker are now `upsertAccountDeals()` /
+  `markAccountSynced()` (same SQL), shared by both paths.
+- `src/services/feed-movement.js`: `STATS_MASTER_NO_LOGIN_<id>` (daily digest) now fires when that feed is older than 90 min and says
+  where to look.
+- Gate `scripts/verify-master-deals.js` (rolled back; the route in-process with a master nobody registered): 27/27. Added to regress.
+
 ## 2026-12-02 — THE STATISTICS ROBOT NEVER LOGS IN ON THE MASTER'S OWN LOGIN (live 17:17 Berlin with the owner's "Yes, switch it on"; job files live at once, no API restart)
 
 WEBSITE: nothing to change; no API field changed. The master's view-only statement (account 260) is NOT re-read for now: it stands at
