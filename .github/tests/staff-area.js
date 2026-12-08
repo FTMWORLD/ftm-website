@@ -176,8 +176,8 @@ const BASE=process.argv[2]||'http://localhost:8765';
     await tab('accounts'); await p.waitForTimeout(300);
     await p.fill('#stfAF','4701'); await p.waitForTimeout(200); ok(await p.evaluate(()=>document.querySelectorAll('.stf-acc tbody tr').length===1),'['+label+'] Accounts: search filters the list');
     { const fr=await p.evaluate(()=>{ const c=document.querySelector('.stf-free'); return c?{h:c.querySelector('h3').textContent, rows:[...c.querySelectorAll('tbody tr')].map(r=>r.innerText.replace(/\s+/g,' '))}:null; });
-      ok(fr&&/Free accounts\s*2 of 2/.test(fr.h)&&/freebie@x\.com/.test(fr.rows[0])&&/Free Person/.test(fr.rows[0])&&/quiet@x\.com Email not confirmed/.test(fr.rows[1]),'['+label+'] Accounts: Free accounts are listed under the connected accounts with email, name, joined and last login '+JSON.stringify(fr));
-      await p.fill('#stfFF','quiet'); await p.waitForTimeout(200); ok(await p.evaluate(()=>document.querySelectorAll('.stf-free tbody tr').length===1),'['+label+'] Free accounts: search filters the list'); await p.fill('#stfFF',''); await p.waitForTimeout(150); }
+      ok(fr&&/No subscriptions\s*2 of 2/.test(fr.h)&&/freebie@x\.com/.test(fr.rows[0])&&/Free Person/.test(fr.rows[0])&&/quiet@x\.com Email not confirmed/.test(fr.rows[1]),'['+label+'] Accounts: members without a plan are listed under the connected accounts with email, name, joined and last login '+JSON.stringify(fr));
+      await p.fill('#stfFF','quiet'); await p.waitForTimeout(200); ok(await p.evaluate(()=>document.querySelectorAll('.stf-free tbody tr').length===1),'['+label+'] Members without a plan: search filters the list'); await p.fill('#stfFF',''); await p.waitForTimeout(150); }
     await p.click('.stf-acc tbody tr'); await p.waitForTimeout(500);
     await openAll();
     const cv=await p.evaluate(()=>{ const c=document.querySelector('.stf-cust'); return c?{t:c.innerText.slice(0,2000),acts:c.querySelectorAll('[data-a="act"]').length}:null; });

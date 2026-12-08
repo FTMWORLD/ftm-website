@@ -1,5 +1,5 @@
 // Get started -> Affiliate marketing -> FTM affiliate programme "Apply now" opens the application form at once (owner 23 Nov 2026:
-// "Apply now does not work"), sending it confirms the review and the free account, and the email link ?open=aff lands on the Affiliate page.
+// "Apply now does not work"), sending it confirms the review and the account, and the email link ?open=aff lands on the Affiliate page.
 // Run: node .github/tests/affiliate-apply-path.js http://localhost:8765
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');} const {chromium,devices}=pw; const BASE=process.argv[2]||'http://localhost:8765';
 let bad=0; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) bad++;};
@@ -21,13 +21,13 @@ for(const [nm,dev] of [['iPhone SE',devices['iPhone SE']],['iPhone 13',devices['
   ok(f&&f.cardFits&&f.over===0,nm+': the form fits the screen');
   ok(f&&f.locked==='fixed',nm+': the page behind stays still');
   await p.fill('#afModal #afName','Ada Lovelace'); await p.fill('#afModal #afEmail','ada@gmail.com'); await p.check('#afModal #afAgree');
-  const btn=await p.textContent('#afModal button[type=submit]'); ok(/free account/i.test(btn),nm+': the button says it also creates the free account ("'+btn.trim()+'")');
+  const btn=await p.textContent('#afModal button[type=submit]'); ok(/create my account/i.test(btn),nm+': the button says it also creates the account ("'+btn.trim()+'")');
   await p.click('#afModal button[type=submit]'); await p.waitForTimeout(600);
   const done=await p.evaluate(()=>{const w=document.querySelector('#afModal .af-done');return w?{t:w.textContent,mail:!!w.querySelector('a[href*="mail.google"]'),top:Math.round(w.getBoundingClientRect().top)}:null});
-  ok(done&&/being reviewed/.test(done.t)&&/create your password/.test(done.t),nm+': after sending: being reviewed + check your email to open the free account');
+  ok(done&&/being reviewed/.test(done.t)&&/create your password/.test(done.t),nm+': after sending: being reviewed + check your email to open the account');
   ok(done&&done.mail&&done.top<innerHeightOf(dev),nm+': "Open my email" button for Gmail, shown on screen');
   ok(posted.some(x=>/affiliate/.test(x[0])&&x[1].action==='apply'&&x[1].name==='Ada Lovelace'&&x[1].agree===true),nm+': the application is sent');
-  ok(posted.some(x=>/subscribe/.test(x[0])&&x[1].source==='affiliate'),nm+': the applicant is added like a free sign-up (FTM emails)');
+  ok(posted.some(x=>/subscribe/.test(x[0])&&x[1].source==='affiliate'),nm+': the applicant is added like a sign-up without a plan (FTM emails)');
   await p.keyboard.press('Escape'); ok(await p.evaluate(()=>document.body.style.position===''),nm+': closing frees the page again');
   await p.goto(BASE+'/?open=aff',{waitUntil:'load'}); await p.waitForTimeout(700);
   ok(await p.evaluate(()=>!/open=aff/.test(location.search)),nm+': ?open=aff is taken off the address');

@@ -25,7 +25,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     { const eur=v=>parseFloat(String(v).replace(/[^0-9.]/g,'')); const T=k=>st.tiles.find(t=>t.k===k)||{}; const pr=k=>eur((T(k).txt.match(/[\d,]+€/)||[''])[0].replace(/,/g,''));
       ok(st.tiles.every(t=>t.sm&&t.smVis),n+'every tile has its short value line '+JSON.stringify(st.tiles.map(t=>t.sm)));
       ok(T('annual').sm.includes(Math.round(pr('annual')/12)+'€')&&T('5y').sm.includes(Math.round(pr('5y')/60)+'€'),n+'per-month figures match the prices (Annual /12, 5 Years /60)');
-      if(lang==='en') ok(T('annual').sm==='About 42€ a month'&&T('monthly').sm==='+1 month free'&&T('life').sm==='Never pay again',n+'English value lines'); else ok(!/About|month free|Never pay/.test(st.tiles.map(t=>t.sm).join()),n+'value lines are translated'); }
+      if(lang==='en') ok(T('annual').sm==='About 42€ a month'&&T('monthly').sm==='+1 extra month'&&T('life').sm==='Never pay again',n+'English value lines'); else ok(!/About|month free|Never pay/.test(st.tiles.map(t=>t.sm).join()),n+'value lines are translated'); }
     ok(st.sel==='annual'&&st.tiles.filter(t=>t.on==='true').map(t=>t.k).join()==='annual',n+'Annual is chosen first');
     ok(st.selBox<=1,n+'the drop-down itself is hidden (the tiles replace it)');
     for(const t of st.tiles){
