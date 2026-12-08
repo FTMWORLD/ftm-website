@@ -4,7 +4,7 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
-## 2026-12-08 — THE MASTER'S STATEMENT COMES FROM ITS OWN SENDER (Sender 1.14, POST /api/v1/master/deals) — engine live 03:06 Berlin with the owner's "Yes, step 1" (API restarted, old pid 6412 since 2 Dec); the Sender install on the two master terminals follows step by step with his yes
+## 2026-12-08 — THE MASTER'S STATEMENT COMES FROM ITS OWN SENDER (Sender 1.14, POST /api/v1/master/deals) — LIVE: engine 03:06 Berlin ("Yes, step 1", API restarted), Sender 1.14 on the standby 03:28 ("Yes, step 2") and on the master 03:44 ("Yes, step 3"); first feed accepted 03:41:49 Berlin (467 deals, 123 of them December), account 260 statement current again
 
 WEBSITE: nothing to change; no API field changed. The master's view-only statement (account 260) moves again: deals within a minute of
 the close, balance / equity / open positions with floating profit at least every 10 minutes, a snapshot row every hour. It stood at
