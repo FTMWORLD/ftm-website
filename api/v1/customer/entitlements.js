@@ -56,7 +56,8 @@ module.exports = async function handler(req, res) {
     if (have.indexOf('auto') > -1 && manual.indexOf(mail) < 0 && (process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || process.env.STRIPE_RESTRICTED_KEY)) {
       let proof = null;
       try { proof = await paidProductsFromStripe(mail); } catch (e) { console.error('entitlements: Stripe verify failed', e.message); }
-      if (proof && proof.checked && proof.products.indexOf('auto') < 0) {
+      const usdt = await require('../../_lib/usdt').paidFor(admin, mail).catch(() => ({ products: [] }));
+      if (proof && proof.checked && proof.products.indexOf('auto') < 0 && usdt.products.indexOf('auto') < 0) {
         const keep = have.filter(p => p !== 'auto');
         const w = await admin.from('profiles').upsert({ id: user.id, products: keep });
         if (!w.error) {
@@ -78,6 +79,7 @@ module.exports = async function handler(req, res) {
   // (a completed, paid checkout for this email); the engine is asked only when there is no Stripe key.
   let found = [], stripeChecked = false;
   try { const r = await paidProductsFromStripe(user.email); found = r.products; stripeChecked = r.checked; } catch (e) { console.error('entitlements: Stripe check failed', e.message); }
+  if (!found.length) { try { found = (await require('../../_lib/usdt').paidFor(admin, user.email)).products; } catch (e) { console.error('entitlements: USDT check failed', e.message); } }
   if (!found.length && !stripeChecked && !process.env.STRIPE_SECRET_KEY && await activeOnEngine(user)) found = ['auto'];
   if (!found.length) return res.status(200).json({ ok: true, products: [], repaired: false });
 

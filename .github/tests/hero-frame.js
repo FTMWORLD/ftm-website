@@ -12,7 +12,7 @@ const innerW=r=>r.cw; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); 
       const kids=[...document.querySelector('.hero-score-in').children].map(R), L=Math.min(...kids.map(k=>k.left)), Rt=Math.max(...kids.map(k=>k.right));
       const H=R(h), S=R(s), ph=R(document.querySelector('.hero-photo')), t=R(document.querySelector('.hero h1')), a=document.querySelector('.hero-score a.hs-tp');
       return {hl:H.left, hr:innerWidth-H.right, ht:H.top+scrollY, sl:S.left, sr:innerWidth-S.right, gap:S.top-H.bottom, rTop:parseFloat(hs.borderTopLeftRadius), rBot:parseFloat(ss.borderBottomRightRadius),
-        mid:Math.abs((L+Rt)/2-(S.left+S.right)/2), tp:a?a.href:'', logo:(()=>{const e=document.querySelector('.nav .logo'); if(!e) return null; const q=R(e); return [q.left,q.right];})(), btn:(()=>{const e=[...document.querySelectorAll('.nav-right .js-start,.nav-right .btn-red')].find(x=>x.offsetParent); if(!e) return null; const q=R(e); return [q.left,q.right];})(), photoGap:H.right-ph.right, textGap:t.left-H.left, sw:document.documentElement.scrollWidth, cw:innerWidth}; });
+        mid:Math.abs((L+Rt)/2-(S.left+S.right)/2), tp:a?a.href:'', logo:(()=>{const e=document.querySelector('.nav .logo'); if(!e) return null; const q=R(e); return [q.left,q.right];})(), btn:(()=>{const e=[...document.querySelectorAll('.nav-right .js-start,.nav-right .btn-red')].find(x=>x.offsetParent); if(!e) return null; const q=R(e); return [q.left,q.right];})(), photoGap:H.right-ph.right, photoW:ph.width, heroW:H.width, textGap:t.left-H.left, sw:document.documentElement.scrollWidth, cw:innerWidth}; });
     const m=w<=820?0:Math.min(56,Math.max(16,w*0.0285)), top=w<=820?0:m*0.44, near=(a,b)=>Math.abs(a-b)<=1;
     ok(near(r.hl,m) && near(r.hr,m) && near(r.ht,top), w+'px: white border around the hero like Deriv ('+r.hl.toFixed(1)+'/'+r.hr.toFixed(1)+', top '+r.ht.toFixed(1)+', wanted '+m.toFixed(1)+')');
     if(w>=821){ ok(r.logo && r.logo[0]<r.hl-4 && r.logo[1]>r.hl+4, w+'px: the FTM logo sits across the white/blue edge on the left ('+(r.logo||[]).map(x=>x.toFixed(0)).join('-')+' vs '+r.hl.toFixed(0)+')');
@@ -21,7 +21,8 @@ const innerW=r=>r.cw; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); 
     ok(r.rTop===0 && (w<=820?r.rBot===0:r.rBot>=24), w+'px: square top corners, rounded bottom only on laptops (top '+r.rTop+', bottom '+r.rBot+')');
     ok(r.mid<=2, w+'px: rating strip centred (off by '+r.mid.toFixed(1)+'px)');
     ok(/trustpilot\.com\/review\/ftmwealthnation\.com/.test(r.tp), w+'px: link to our Trustpilot reviews');
-    if(w>=1280) ok(Math.abs(r.photoGap-(r.textGap-24))<=6, w+'px: photo ends as far from the right as the text starts on the left ('+r.photoGap+' vs '+(r.textGap-24)+' + 24 gutter)');
+    if(w>=1280){ ok(r.photoGap<=2, w+'px: the people photo reaches the right edge of the frame (gap '+r.photoGap+')');
+      ok(r.photoW>=r.heroW*0.55, w+'px: the people photo fills at least 55% of the hero width ('+Math.round(r.photoW/r.heroW*100)+'%)'); }
     if(w<=820){ await p.evaluate(()=>scrollTo(0,160)); await p.waitForTimeout(600);
       const q=await p.evaluate(()=>{ const h=document.querySelector('.hero').getBoundingClientRect(), s=document.querySelector('.hero-score'); return {l:h.left, r:innerWidth-h.right, rb:parseFloat(getComputedStyle(s).borderBottomRightRadius)}; });
       ok(Math.abs(q.l-w*0.022)<=1 && Math.abs(q.r-w*0.022)<=1 && q.rb>=40, w+'px: after scrolling the white frame appears like Deriv on a phone ('+q.l.toFixed(1)+'/'+q.r.toFixed(1)+', radius '+q.rb+')');

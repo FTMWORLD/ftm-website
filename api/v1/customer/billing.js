@@ -6,6 +6,9 @@
 
 const { verifyCustomer, callEngine } = require('../../_lib/engineClient');
 
+async function fromUsdt(email) {
+  try { const u = await require('../../_lib/usdt').paidFor(null, email); return u.products.length ? (u.lifetime ? { lifetime: true, plan: 'LIFETIME' } : { period_end: u.period_end, plan: u.plan }) : null; } catch (e) { return null; }
+}
 async function fromStripe(email) {
   const key = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || process.env.STRIPE_RESTRICTED_KEY;
   if (!key || !email) return null;
@@ -49,7 +52,7 @@ async function statusFor(user, o) {
   let r = null;
   try { r = await callEngine('/api/v1/billing/status', { method: 'GET', authSubject: user.id, authEmail: user.email, timeoutMs: 8000 }); } catch (e) { r = null; }
   const body = (r && r.ok) ? Object.assign({}, r.body) : null;
-  const s = await fromStripe(user.email).catch(() => null);
+  const s = await fromStripe(user.email).catch(() => null) || await fromUsdt(user.email);
   if (!s && !body) return null;
   const out = body || { ok: true, status: 'ACTIVE' };
   if (s) {
@@ -81,7 +84,7 @@ const handler = async function handler(req, res) {
   const body = (r && r.ok) ? Object.assign({}, r.body) : null;
   // The plan name (Annual, 5 Years, Lifetime) always comes from the customer's Stripe payment; the end date
   // too when the engine has none.
-  const s = await fromStripe(user.email).catch(e => { console.error('FTM billing status: Stripe lookup failed:', e.message); return null; });
+  const s = await fromStripe(user.email).catch(e => { console.error('FTM billing status: Stripe lookup failed:', e.message); return null; }) || await fromUsdt(user.email);
   if (s) {
     const out = body || { ok: true, status: 'ACTIVE' };
     out.plan = s.plan;

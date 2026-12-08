@@ -1875,6 +1875,22 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .pp-trust li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.35;color:var(--ink)}
   .pp-trust svg{flex:none;width:16px;height:16px;margin-top:1px;padding:2px;border-radius:50%;background:#E9F8EF;color:#166534}
   .pp-safe{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0;display:flex;align-items:center;justify-content:center;gap:5px}.pp-safe svg{width:13px;height:13px;flex:none}.pp-pay{text-align:center;font-size:12px;color:var(--muted);margin:3px 0 0}
+  .pp-usdt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:12px 0 0;padding:13px 16px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#fff;border:2px solid #e3e6ef;border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}.pp-usdt:hover{border-color:#26A17B;background:#f3fbf7}.pp-usdt svg{width:22px;height:22px;flex:none}
+  .up-plan{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#f6f7fb;font-size:15px}.up-plan b{color:var(--ink)}.up-plan span{color:var(--muted);font-weight:600;text-align:end}
+  .up-f{display:block;margin:0 0 10px}.up-f span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 5px}.up-f input,.up-adrline input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #e3e6ef;border-radius:12px;background:#fff;color:var(--ink)}.up-f input:focus,.up-adrline input:focus{outline:0;border-color:var(--gold)}.up-f input[readonly]{background:#f6f7fb;color:var(--muted)}
+  .up-err{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fdecee;color:#9f1c26;font-size:13.5px;font-weight:600}
+  .up-note{margin-top:10px}
+  .up-amt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;margin:0 0 14px;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#fff,#fff8e3);box-shadow:0 0 0 2px rgba(212,175,55,.55)}.up-amt span{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.up-amt b{font-size:clamp(24px,7vw,32px);letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+  .up-copy{font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;border:1.5px solid #d9dce8;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}.up-copy:hover{border-color:var(--ink)}.up-copy.did{background:#E9F8EF;border-color:#166534;color:#166534}
+  .up-app{margin-bottom:12px}
+  .up-qr{width:180px;height:180px;margin:0 auto;padding:10px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px #e3e6ef}.up-qr svg{display:block;width:100%;height:100%}
+  .up-scan{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 12px}
+  .up-adr{margin:0 0 10px;border:1.5px solid #e3e6ef;border-radius:12px;padding:10px 14px;font-size:13.5px}.up-adr summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}.up-adr summary::-webkit-details-marker{display:none}.up-adr summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s;flex:none;margin-inline-start:10px}.up-adr[open] summary::after{transform:rotate(-135deg)}.up-adr p{margin:8px 0 0;color:var(--muted)}
+  .up-adrline{display:flex;align-items:center;gap:8px}.up-adrline code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;padding:9px 10px;border-radius:10px;background:#f6f7fb;color:var(--ink)}
+  .up-status{display:flex;align-items:center;justify-content:center;gap:9px;margin:6px 0 0;font-size:14px;font-weight:700;color:var(--ink)}.up-status i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(212,175,55,.6);animation:upPulse 1.4s infinite}.up-status.paid i{background:#166534;animation:none}.up-status.part i{background:#E5323E}
+  @keyframes upPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.6)}100%{box-shadow:0 0 0 12px rgba(212,175,55,0)}}
+  .up-done{text-align:center}.up-ok{width:64px;height:64px;margin:6px auto 14px;border-radius:50%;background:#E9F8EF;color:#166534;display:grid;place-items:center}.up-ok svg{width:30px;height:30px}.up-done h4{margin:0 0 8px;font-size:22px;color:var(--ink)}.up-done p{margin:0 0 16px;color:var(--muted);font-size:15px}
+  @media (hover:hover) and (min-width:821px){.up-app{display:none}}@media (max-width:820px),(hover:none){.up-qr,.up-scan{display:none}}
   .pricing{background:radial-gradient(900px 420px at 50% 0,rgba(212,175,55,.16),transparent 70%),var(--ink);color:#fff}
   .pricing .section-title,.pricing .perf-sub{color:#fff}
   .pricing .perf-sub{color:rgba(255,255,255,.8)}
@@ -3581,9 +3597,9 @@ body.op-lock{overflow:hidden}
   .hs-tp b{display:inline-flex;align-items:center;gap:4px;font-size:17px;letter-spacing:-.01em}
   .hs-tp svg{width:20px;height:20px}
   .hs-tp:hover b{text-decoration:underline}
-  @media (min-width:821px){.hero .hero-photo{left:auto!important;right:max(0px,calc((100% - var(--container))/2))!important;width:100%!important;
-    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%),linear-gradient(90deg,#000 0,#000 calc(100% - 90px),transparent 100%)!important;-webkit-mask-composite:source-in!important;
-    mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%),linear-gradient(90deg,#000 0,#000 calc(100% - 90px),transparent 100%)!important;mask-composite:intersect!important}}
+  @media (min-width:821px){.hero .hero-photo{left:auto!important;right:0!important;width:auto!important;max-width:100%!important;aspect-ratio:1920/1081;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0,#000 16%,#000 100%)!important;-webkit-mask-composite:source-in!important;
+    mask-image:linear-gradient(180deg,#000 0,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0,#000 16%,#000 100%)!important;mask-composite:intersect!important}}
   @media (max-width:600px){.hero-score-in{padding-block:18px 20px;font-size:15px}.hs-tp{padding-left:0;border-left:0;flex-basis:100%;justify-content:center}}
 </style>
 <script>
@@ -4033,27 +4049,6 @@ body.op-lock{overflow:hidden}
   </div>
 </section>
 
-<section class="how hw" id="how">
-  <div class="container">
-    <div class="hw-head">
-      <div class="hw-title"><p class="eyebrow hw-eyebrow">How it works</p><h2 class="section-title" data-i18n="how.title">How FTM MACHINE works</h2></div>
-      <div class="hw-intro"><p class="perf-sub">No software. Runs in the cloud.</p><a class="btn btn-red js-plans" href="#pricing">See subscription plans</a></div>
-    </div>
-    <ol class="how-steps hw-steps">
-      <li><b>Subscribe</b><p>A plan in two minutes.</p><a class="hw-go js-plans" href="#pricing">See subscription plans</a></li>
-      <li><b>Link trading account</b><p>Your MT5, or open one with FTM.</p><a class="hw-go" href="#open-account" data-i18n="btn.open">Open account</a></li>
-      <li><b>FTM starts trading</b><p>24/7, in every market.</p><a class="hw-go how-perf" href="/performance.html">See performance</a></li>
-      <li><b>Monitor your progress</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
-    </ol>
-    <div class="hw-strip"><div class="hw-track"><div class="hw-set"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div><div class="hw-set" aria-hidden="true"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div></div></div>
-    <div class="how-security hw-sec">
-      <div class="hw-sec-t"><span class="hw-shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/></svg></span><b>Your funds stay yours</b></div>
-      <ul class="sec-chips hw-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>No withdrawal access</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Encrypted MT5 password</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Stops when your plan ends</span></li></ul>
-    </div>
-  </div>
-</section>
-
-
 <section class="pricing mx" id="pricing">
   <div class="mx-media" aria-hidden="true" style="--mxp:100% 50%"><video class="mx-vid" muted playsinline preload="none" data-src="/machine-wide.mp4" data-poster="/machine-wide.jpg"></video><div class="mx-alerts" data-no-i18n></div></div>
   <div class="container mx-txt">
@@ -4083,6 +4078,38 @@ body.op-lock{overflow:hidden}
     <ul class="pp-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Your money stays in your own broker account</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Pause or stop any time</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>FTM takes 0% of your profit</span></li></ul>
     <p class="pp-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure payment by Stripe</span></p>
     <p class="pp-pay">Pay by card, Apple Pay or Google Pay</p>
+    <button class="pp-usdt" id="ppUsdt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#26A17B"/><path fill="#fff" d="M6.4 6.2h11.2v2.6h-4.2v1.6c3 .2 5.2.9 5.2 1.8s-2.2 1.6-5.2 1.8v4.6h-2.8V14c-3-.2-5.2-.9-5.2-1.8s2.2-1.6 5.2-1.8V8.8H6.4V6.2zm4.2 5.3c-2.3.1-3.8.5-3.8.9s1.5.8 3.8.9h2.8c2.3-.1 3.8-.5 3.8-.9s-1.5-.8-3.8-.9h-2.8z"/></svg><span>Pay with USDT</span></button>
+  </div>
+</div>
+<div class="pp-ov" id="usdtPay" hidden role="dialog" aria-modal="true" aria-labelledby="upTitle">
+  <div class="pp-box up-box">
+    <button class="cw-x pp-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="eyebrow" style="color:var(--gold);margin:0 0 6px">FTM Auto Trading subscription</p>
+    <h3 id="upTitle">Pay with USDT</h3>
+    <p class="up-plan"><b id="upPlan" data-no-i18n></b><span id="upPrice" data-no-i18n></span></p>
+    <form class="up-step" id="upForm" novalidate>
+      <label class="up-f"><span>Your email</span><input type="email" id="upEmail" autocomplete="email" required placeholder="name@example.com"></label>
+      <label class="up-f"><span>Affiliate code (optional)</span><input type="text" id="upCode" autocomplete="off" maxlength="24" placeholder="5% off your first payment"></label>
+      <p class="up-err" id="upErr" hidden></p>
+      <button class="btn btn-red pp-go" id="upGo" type="submit">Show my payment</button>
+      <p class="pp-safe up-note">USDT on the TRON network (TRC-20). The price follows the live USD rate.</p>
+    </form>
+    <div class="up-step" id="upPay" hidden>
+      <div class="up-amt"><span>Send exactly</span><b id="upUsdt" data-no-i18n></b><button type="button" class="up-copy" id="upCopyAmt">Copy</button></div>
+      <a class="btn btn-red pp-go up-app" id="upApp" href="#" rel="noopener">Open my wallet app</a>
+      <div class="up-qr" id="upQr" aria-hidden="true"></div>
+      <p class="up-scan" id="upScan">Scan with your wallet app</p>
+      <details class="up-adr"><summary>Pay from an exchange instead</summary><p>Send the exact amount in USDT, network TRON (TRC-20), to this address:</p><p class="up-adrline"><code id="upAdr" data-no-i18n></code><button type="button" class="up-copy" id="upCopyAdr">Copy</button></p></details>
+      <p class="up-status" id="upStatus"><i></i><span>Waiting for your payment…</span></p>
+      <details class="up-adr"><summary>Already sent it? Paste your transaction ID</summary><p class="up-adrline"><input type="text" id="upTx" placeholder="Transaction ID" autocomplete="off"><button type="button" class="up-copy" id="upClaim">Check</button></p></details>
+      <p class="pp-safe up-note">Payments in USDT are final. Send only USDT on the TRON network.</p>
+    </div>
+    <div class="up-step up-done" id="upDone" hidden>
+      <div class="up-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h4>Payment received. Welcome aboard!</h4>
+      <p>FTM MACHINE is now unlocked on your account. Check your email: it has your login and the next steps.</p>
+      <button class="btn btn-red pp-go js-login" type="button">Log in</button>
+    </div>
   </div>
 </div>
 
@@ -4127,6 +4154,39 @@ body.op-lock{overflow:hidden}
     if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(en){ if(en.isIntersecting){ arm(); o.disconnect(); } }); },{rootMargin:'900px 0px'}).observe(v); new IntersectionObserver(function(es){ es.forEach(function(en){ seen=en.isIntersecting; if(seen){ arm(); play(); } else v.pause(); }); },{rootMargin:'200px'}).observe(v); } else { arm(); seen=true; play(); }
   }
   window.FTM=window.FTM||{}; FTM.openPlans=open;
+  (function(){
+    var uo=$('usdtPay'), ub=$('ppUsdt'); if(!uo||!ub) return;
+    var cur=null, order=null, poll=null, msgs={PLAN:'Choose a plan first.',BAD_EMAIL:'Enter a valid email address.',DISPOSABLE_EMAIL:'Use a real email address you can read; temporary addresses are not accepted.',RATE_UNAVAILABLE:'The live USD rate is not available right now. Try again in a minute.',TX:'That transaction ID does not look right. Copy the full 64-character ID from your wallet.',NOT_OURS:'That transaction is not a USDT payment to FTM.',USED:'That payment already belongs to another order.',TOO_OLD:'That payment was made before this order. Contact us with your transaction ID and we will sort it out.',NOT_FOUND:'That order was not found. Start again.',NET:'Connection hiccup. Check your signal and try again.'};
+    function F2(){ return window.FTM||{}; }
+    function fmt(n){ return (Math.round(+n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function err(k){ var e=$('upErr'); if(!k){ e.hidden=true; return; } e.textContent=tr(msgs[k]||msgs.NET); e.hidden=false; }
+    function step(n){ ['upForm','upPay','upDone'].forEach(function(i){ $(i).hidden=i!==n; }); }
+    function post(b){ var h={'content-type':'application/json'}, A=F2().auth, p=(A&&A.getAccessToken)?A.getAccessToken().catch(function(){ return null; }):Promise.resolve(null);
+      return p.then(function(t){ if(t) h.authorization='Bearer '+t; return fetch('/api/v1/usdt',{method:'POST',headers:h,body:JSON.stringify(b)}); }).then(function(r){ return r.json().then(function(j){ j._s=r.status; return j; }); }); }
+    function copy(btn,text){ var done=function(){ btn.classList.add('did'); var o=btn.textContent; btn.textContent=tr('Copied'); setTimeout(function(){ btn.classList.remove('did'); btn.textContent=o; },1600); };
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done,function(){ window.prompt(tr('Copy this'),text); }); else window.prompt(tr('Copy this'),text); }
+    function openU(){ cur=PLANS.filter(function(y){ return y.k===sel.value; })[0]||PLANS[0]; var s=F2().session||{};
+      $('upPlan').textContent=tr(cur.name); $('upPrice').textContent=cur.now; var em=$('upEmail'); em.value=s.email||''; em.readOnly=!!s.email; $('upCode').value=(F2().affRef&&F2().affRef())||'';
+      err(''); step('upForm'); close(); uo.hidden=false; document.documentElement.classList.add('pp-open'); setTimeout(function(){ try{ (s.email?$('upGo'):em).focus({preventScroll:true}); }catch(e){} },60);
+      post({action:'quote',plan:cur.k,email:em.value,code:$('upCode').value}).then(function(q){ if(q.ok) $('upPrice').textContent=(q.discount?fmt(q.eur)+'€ · ':'')+fmt(q.usdt)+' USDT'; }).catch(function(){}); }
+    function closeU(){ uo.hidden=true; document.documentElement.classList.remove('pp-open'); clearTimeout(poll); poll=null; }
+    function showOrder(j){ order=j.order; var o=j.order; $('upUsdt').textContent=o.usdt+' USDT'; $('upPrice').textContent=fmt(o.eur)+'€ · '+o.usdt+' USDT'+(o.discount?' · '+tr('5% affiliate discount included'):'');
+      $('upApp').setAttribute('href',j.trust); $('upQr').innerHTML=j.qr||''; $('upAdr').textContent=j.address; $('upCopyAdr').onclick=function(){ copy($('upCopyAdr'),j.address); }; $('upCopyAmt').onclick=function(){ copy($('upCopyAmt'),o.usdt); };
+      status(o); step('upPay'); tick(); }
+    function status(o){ var st=$('upStatus'), t=st.querySelector('span'); st.className='up-status'+(o.status==='paid'?' paid':o.status==='partial'?' part':'');
+      if(o.status==='paid') t.textContent=tr('Payment received.'); else if(o.status==='partial') t.textContent=tr('{} USDT received so far. Send the remaining {} USDT.').replace('{}',fmt(o.received)).replace('{}',o.remaining); else t.textContent=tr('Waiting for your payment…'); }
+    function tick(){ clearTimeout(poll); if(!order||uo.hidden) return;
+      fetch('/api/v1/usdt?id='+order.id,{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok&&j.order){ order=j.order; status(j.order); if(j.order.status==='paid'){ step('upDone'); try{ if(F2().auth&&F2().auth.restoreSession) F2().auth.restoreSession(); }catch(e){} return; } } poll=setTimeout(tick,8000); }).catch(function(){ poll=setTimeout(tick,12000); }); }
+    ub.addEventListener('click',openU);
+    $('upForm').addEventListener('submit',function(e){ e.preventDefault(); var em=$('upEmail'); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){ err('BAD_EMAIL'); em.focus(); return; } err(''); var g=$('upGo'), o=g.textContent; g.disabled=true; g.textContent=tr('One moment…');
+      post({action:'order',plan:cur.k,email:em.value.trim(),code:$('upCode').value.trim(),lang:document.documentElement.lang||'en'}).then(function(j){ g.disabled=false; g.textContent=o; if(!j.ok){ err(j.error); return; } showOrder(j); }).catch(function(){ g.disabled=false; g.textContent=o; err('NET'); }); });
+    $('upClaim').addEventListener('click',function(){ var tx=$('upTx').value.trim(); if(!order) return; var b=$('upClaim'), o=b.textContent; b.disabled=true; b.textContent='…';
+      post({action:'claim',id:order.id,tx:tx}).then(function(j){ b.disabled=false; b.textContent=o; if(!j.ok){ window.alert(tr(msgs[j.error]||msgs.NET)); return; } order=j.order; status(j.order); if(j.order.status==='paid') step('upDone'); }).catch(function(){ b.disabled=false; b.textContent=o; window.alert(tr(msgs.NET)); }); });
+    uo.addEventListener('click',function(e){ if(e.target===uo||e.target.closest('.pp-x')) closeU(); if(e.target.closest('.js-login')) closeU(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!uo.hidden) closeU(); });
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&order&&!uo.hidden&&!$('upPay').hidden) tick(); });
+    FTM.openUsdt=function(k){ if(k) sel.value=k; openU(); };
+  })();
   if(location.hash==='#pricing') setTimeout(open,600);
 })();
 </script>
@@ -4151,6 +4211,27 @@ body.op-lock{overflow:hidden}
   });
 })();
 </script>
+<section class="how hw" id="how">
+  <div class="container">
+    <div class="hw-head">
+      <div class="hw-title"><p class="eyebrow hw-eyebrow">How it works</p><h2 class="section-title" data-i18n="how.title">How FTM MACHINE works</h2></div>
+      <div class="hw-intro"><p class="perf-sub">No software. Runs in the cloud.</p><a class="btn btn-red js-plans" href="#pricing">See subscription plans</a></div>
+    </div>
+    <ol class="how-steps hw-steps">
+      <li><b>Subscribe</b><p>A plan in two minutes.</p><a class="hw-go js-plans" href="#pricing">See subscription plans</a></li>
+      <li><b>Link trading account</b><p>Your MT5, or open one with FTM.</p><a class="hw-go" href="#open-account" data-i18n="btn.open">Open account</a></li>
+      <li><b>FTM starts trading</b><p>24/7, in every market.</p><a class="hw-go how-perf" href="/performance.html">See performance</a></li>
+      <li><b>Monitor your progress</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
+    </ol>
+    <div class="hw-strip"><div class="hw-track"><div class="hw-set"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div><div class="hw-set" aria-hidden="true"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div></div></div>
+    <div class="how-security hw-sec">
+      <div class="hw-sec-t"><span class="hw-shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/></svg></span><b>Your funds stay yours</b></div>
+      <ul class="sec-chips hw-chips"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>No withdrawal access</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Encrypted MT5 password</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Stops when your plan ends</span></li></ul>
+    </div>
+  </div>
+</section>
+
+
 <section class="longterm">
   <div class="container">
     <div class="compound">

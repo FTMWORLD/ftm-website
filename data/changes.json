@@ -798,5 +798,13 @@
   {
     "date": "2026-12-08",
     "text": "Homepage: the top of the page now sits in a framed card with rounded corners, the people photo is centred, and the rating line is centred with a link to our Trustpilot reviews."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "You can now pay for a subscription with USDT (TRON network) as well as by card: the payment opens in your own wallet app, and your account is unlocked automatically as soon as it arrives."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "Homepage: the people photo in the top section is larger and reaches the edge, and the subscription plans now come before How it works."
   }
 ]

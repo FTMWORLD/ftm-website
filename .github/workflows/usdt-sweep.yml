@@ -1,0 +1,15 @@
+name: USDT payments
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Match USDT payments to orders and unlock the accounts
+        run: |
+          code=$(curl -s -o out.json -w '%{http_code}' 'https://www.ftmwealthnation.com/api/v1/usdt?sweep=1')
+          cat out.json
+          echo
+          if [ "$code" != "200" ]; then echo "::error::USDT sweep failed (HTTP $code)"; exit 1; fi
