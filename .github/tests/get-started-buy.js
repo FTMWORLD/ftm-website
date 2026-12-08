@@ -38,6 +38,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     const s=await p.evaluate(()=>({gs:document.getElementById('gsOverlay').hidden, pick:document.getElementById('planPick').hidden, top:Math.round(document.getElementById('auto').getBoundingClientRect().top)}));
     ok(s.gs && s.pick && s.top>=0 && s.top<200, n+': "See Auto Trading" still scrolls to the Auto Trading section (top '+s.top+')');
     { await p.evaluate(()=>window.scrollTo(0,0)); await p.click('.hero .js-start'); await p.waitForTimeout(600);
+      await p.mouse.move(2,2); await p.waitForTimeout(300);  // the last click leaves the cursor on a button, and :hover lightens its blue
       const q=await p.evaluate(()=>[...document.querySelectorAll('#gsOverlay .gs-card')].map(c=>{ const x=c.querySelector('.gs-buy'); if(!x) return null; const r=x.getBoundingClientRect(); return {top:Math.round(r.top), w:Math.round(r.width), h:Math.round(r.height), bg:getComputedStyle(x).backgroundColor}; }));
       ok(q.every(Boolean), n+': every card has its own button');
       ok(q[0]&&q[0].bg==='rgb(36, 80, 214)' && q[1]&&q[1].bg==='rgb(229, 50, 62)' && q[2]&&q[2].bg==='rgb(212, 175, 55)', n+': Activate is blue, Invest now red, Become an affiliate gold '+JSON.stringify(q.map(x=>x&&x.bg)));
