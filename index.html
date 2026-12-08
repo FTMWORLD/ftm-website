@@ -1868,6 +1868,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .pp-price b{font-size:40px;color:var(--ink);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;margin-right:8px}
   .pp-price .old{font-size:20px;font-weight:700;color:#5b6378;text-decoration:line-through;text-decoration-color:#e63946;margin-right:8px}
   .pp-price span{font-size:14px;color:var(--muted)}
+  .pp-card .pp-local{margin:-2px 0 0;font-size:14.5px;font-weight:800;color:#8a6d12;font-variant-numeric:tabular-nums}
   .pp-card p{margin:0;font-size:15px;line-height:1.5;color:#3a4266}
   .pp-card .pp-sub{font-size:13px;color:var(--muted)}
   .pp-go{display:block;text-align:center;font-size:18px;padding:16px}
@@ -4107,7 +4108,7 @@ body.op-lock{overflow:hidden}
     <h3 id="ppTitle">Choose your plan</h3>
     <label class="pp-sel"><select id="ppPlan"></select></label>
     <div class="pp-pills" id="ppPills" role="radiogroup" aria-labelledby="ppTitle"></div>
-    <div class="pp-card"><div class="pp-price"><s class="old" id="ppOld" data-no-i18n></s><b id="ppNow" data-no-i18n></b><span id="ppPer"></span></div><div class="plan-bonus" id="ppBonus"></div><p id="ppText"></p><p class="pp-sub" id="ppSub"></p></div>
+    <div class="pp-card"><div class="pp-price"><s class="old" id="ppOld" data-no-i18n></s><b id="ppNow" data-no-i18n></b><span id="ppPer"></span></div><p class="pp-local" id="ppLocal" data-no-i18n hidden></p><div class="plan-bonus" id="ppBonus"></div><p id="ppText"></p><p class="pp-sub" id="ppSub"></p></div>
     <a class="btn btn-red pp-go" id="ppGo" href="#">Continue</a>
     <ul class="pp-trust"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Your money stays in your own broker account</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Pause or stop any time</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>FTM takes 0% of your profit</span></li></ul>
     <p class="pp-safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure payment by Stripe</span></p>
@@ -4165,9 +4166,24 @@ body.op-lock{overflow:hidden}
   function show(){ var x=PLANS.filter(function(y){ return y.k===sel.value; })[0]||PLANS[0];
     $('ppNow').textContent=x.now; $('ppOld').textContent=x.old; $('ppOld').hidden=!x.old; $('ppPer').textContent=tr(x.per);
     $('ppBonus').textContent=tr(x.bonus); $('ppText').textContent=tr(x.text); $('ppSub').textContent=tr(x.sub);
+    local(x);
     go.setAttribute('href',x.url); go.removeAttribute('data-base');
     [].forEach.call(document.querySelectorAll('#ppPills .pp-pill'),function(b){ var on=b.getAttribute('data-k')===x.k; b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; }); }
-  function open(){ fill(); ov.hidden=false; document.documentElement.classList.add('pp-open'); setTimeout(function(){ try{ (document.querySelector('#ppPills .pp-pill[aria-checked="true"]')||sel).focus({preventScroll:true}); }catch(e){} },60); }
+  var GEO=null, RATES=null, asked=false;
+  function money(n,c){ var L=document.documentElement.lang||undefined;
+    try{ return new Intl.NumberFormat(L,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',maximumFractionDigits:0}).format(n); }catch(e){}
+    try{ return new Intl.NumberFormat(L,{style:'currency',currency:c,maximumFractionDigits:0}).format(n); }catch(e){ return Math.round(n).toLocaleString()+' '+c; } }
+  function local(x){ var el=$('ppLocal'); if(!el) return;
+    var c=GEO&&GEO.ccy; if(!c||c==='EUR'||!RATES||!RATES.EUR||!RATES[c]){ el.hidden=true; return; }
+    var eur=parseFloat(String(x.now).replace(/[^0-9.]/g,'')); if(!(eur>0)){ el.hidden=true; return; }
+    var v=eur/RATES.EUR*RATES[c], step=v>=20000?1000:v>=2000?100:v>=200?10:1;
+    el.textContent=tr('About {} · charged in euros').replace('{}',money(Math.round(v/step)*step,c));
+    el.hidden=false; }
+  function sniff(){ if(asked) return; asked=true;
+    var done=function(){ var x=PLANS.filter(function(y){ return y.k===sel.value; })[0]; if(x) local(x); };
+    fetch('/api/v1/geo').then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.ccy&&j.ccy!=='EUR'){ GEO=j;
+      return fetch('/api/v1/fx').then(function(r){ return r.ok?r.json():null; }).then(function(f){ if(f&&f.rates) RATES=f.rates; done(); }); } }).catch(function(){}); }
+  function open(){ fill(); sniff(); ov.hidden=false; document.documentElement.classList.add('pp-open'); setTimeout(function(){ try{ (document.querySelector('#ppPills .pp-pill[aria-checked="true"]')||sel).focus({preventScroll:true}); }catch(e){} },60); }
   function close(){ ov.hidden=true; document.documentElement.classList.remove('pp-open'); }
   sel.addEventListener('change',show);
   var pills=$('ppPills'); if(pills){ pills.addEventListener('click',function(e){ var b=e.target.closest('.pp-pill'); if(!b) return; sel.value=b.getAttribute('data-k'); show(); });
