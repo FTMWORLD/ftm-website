@@ -822,5 +822,9 @@
   {
     "date": "2026-12-08",
     "text": "Open positions now show four columns: the market, the floating result, the target profit the trade is aiming for and the loss it is risking. The top menu is shorter, and the investment section opens with the offer next to the picture."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "On the 24/7 watch the four market sessions (Sydney, Tokyo, London, New York) are now written inside the ring, each on its own coloured arc. The investment section shows the offer next to the picture with nothing written over it."
   }
 ]

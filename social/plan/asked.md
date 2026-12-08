@@ -18,13 +18,15 @@ Every request you give me goes on this list the moment you say it. ✅ = done an
 | ✅ | Make better videos: clearer, faster, more convincing | New video standard in CLAUDE.md; tonight's 6 p.m. video rebuilt to it |
 | ✅ | List tasks separately so you can skip the long notes | Every reply now ends with "What I need you to do" |
 | ✅ | Keep this list, so you can see what you already told me | This file |
-| ✅ | Investment section: Design A, the split deal card | Built: offer and buttons beside the picture, 50% badge on it |
+| ✅ | Investment section: Design A, the split deal card | Live. The 50% is off the picture now, and the figure band sits tight under it |
 | ⬜ | Remove "free" everywhere except "Create a free account" | 23 texts mapped, all 49 languages prepared |
 | ✅ | Nav bar too long: remove Learning & support, tinier drop arrows | Done, in all 50 languages |
 | ✅ | Open positions: 4 columns — Market, Floating, Target profit, Estimated loss | Done, with a test; figures from the engine, dash when a trade has no target |
 | ✅ | Staff Shares: under each name show the year joined and how much invested | Done: "2021, €60,000" |
-| 🔨 | FTM shares page: show me 3 designs to choose from | Sent: A ledger, B ownership ring, C statement. Waiting for your letter |
+| ✅ | FTM shares page: show me 3 designs to choose from | You said choose the best: built the ledger board — who owns FTM as one bar, then invested, paid out, shareholders, company value |
 | ✅ | Paid reach (€5–10 a day) | Agreed; waiting for funds, not to be asked about again |
+
+| ✅ | The 24/7 watch: session names inside the ring, not under it | Sydney, Tokyo, London and New York are written on their own coloured arc |
 
 ## Still open from before
 
