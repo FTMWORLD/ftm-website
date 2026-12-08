@@ -2468,31 +2468,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-09-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Gold alone: +3,658%",
-   "vote": {
-    "q": "Gold for you is…",
-    "a": "Jewellery",
-    "b": "An investment"
-   },
-   "open": "Jon: Gold, on its own, since twenty twenty. Plus three thousand six hundred and fifty-eight percent!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years",
-   "auto": 1
-  },
-  {
    "date": "2026-12-15-2030",
    "slot": "20:30",
    "stage": "TikTok clip",
@@ -2816,6 +2791,39 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f38 — performance.html All in one Growth: 5,003 buy trades, 3,569 sell trades",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-09-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 15 s story clip (face first, figure last)",
+   "audience": "people who keep gold as jewellery",
+   "pillar": "system",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Your gold just sits there",
+   "vote": {
+    "q": "Gold for you is…",
+    "a": "Jewellery",
+    "b": "An investment"
+   },
+   "open": "Jon: Your gold is sitting in a drawer.",
+   "scenes": [
+    [
+     "ours",
+     "Jon: Ours has been working since twenty twenty!"
+    ],
+    [
+     "fig",
+     "Jon: Gold alone, plus three thousand six hundred and fifty eight percent!"
+    ],
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years",
    "auto": 1
   }
  ],

@@ -1,6 +1,6 @@
 window.GAP = 0.15;
 window.NOCAP = 1;
-// Gold alone: +3,658% | social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years
+// Your gold just sits there | social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years
 const BG = (t, hue) => {
   const pts = []; for (let i = 0; i <= 40; i++) { const x = i * 27, y = 1500 - i * 18 - 60 * sin(i * .55 + t * 1.6) * (1 - i / 60); pts.push(x + ',' + y.toFixed(1)); }
   const sh = (t * 40) % 80;
@@ -32,6 +32,8 @@ const cta = (t, top, q, a, b, c, od) => {
   return `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="font-size:${q.length > 30 ? 40 : 46}px;font-weight:800;letter-spacing:.04em;color:#dfe4ff;margin-bottom:24px;white-space:nowrap;opacity:${ease((t - od + .2) / .3)}">${q}</div>${opt('A', a, 0)}${opt('B', b, 1)}${c ? opt('C', c, 2) : ''}
     <div style="display:inline-block;margin-top:26px;padding:30px 64px;border-radius:70px;background:#E5323E;font-weight:900;font-size:58px;white-space:nowrap;opacity:${ease((t - od - .8) / .3)};transform:scale(${1 + .04 * sin(t * 6)})">Tap the link in our bio</div></div>`; };
 const SCN = {
-  hook(t, d) { return BG(t,"#1d3590") + (t>1.3?CONF(t-1.3):"") + kick(t,"GOLD, ON ITS OWN",631,0) + line(t,"Since 2020",761,80,"#fff",0.3) + big(t,"+"+cnt(t,3658,1.0,0,1.4,true)+"%","#E3B62F",883,220,1.4) + line(t,"Backtest · real market ticks · 2020–2026",1137,38,"#dfe4ff",2.2) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0,1-t/.3)*.45}"></div>`; },
-  cta(t, d) { return BG(t,"#1d3590") + line(t,"Fixed rules.",504,96,"#fff",0) + line(t,"Your own account.",643,88,"#E3B62F",0.4) + cta(t,773,"Gold for you is…","Jewellery","An investment","",0.9); }
+  hook(t, d) { return IMG("../assets/2026-11-28-1300/2026-11-28-1300-06.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Gold just sits there.",857,88,"#fff",0.25); },
+  ours(t, d) { return IMG("../assets/2026-11-28-1300/2026-11-28-1300-01.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Ours has been working.",859,83,"#E3B62F",0.3); },
+  fig(t, d) { return IMG("../assets/2026-11-28-1300/2026-11-28-1300-05.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + (t>0.5?CONF(t-0.5):"") + big(t,"+"+cnt(t,3658,1.1,0,0.2,false)+"%","#5fe39b",761,190,0.2) + line(t,"Gold alone · 2020 to 2026",985,58,"#fff",1.4); },
+  cta(t, d) { return BG(t,"#1d3590") + line(t,"Fixed rules. Your own account.",588,61,"#fff",0) + cta(t,689,"Gold for you is…","Jewellery","An investment","",1.0); }
 };

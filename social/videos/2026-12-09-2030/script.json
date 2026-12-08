@@ -1,12 +1,22 @@
 [
  {
   "id": "hook",
-  "vo": "Jon: Gold, on its own, since twenty twenty. Plus three thousand six hundred and fifty-eight percent!",
+  "vo": "Jon: Your gold is sitting in a drawer.",
+  "see": ""
+ },
+ {
+  "id": "ours",
+  "vo": "Jon: Ours has been working since twenty twenty!",
+  "see": ""
+ },
+ {
+  "id": "fig",
+  "vo": "Jon: Gold alone, plus three thousand six hundred and fifty eight percent!",
   "see": ""
  },
  {
   "id": "cta",
-  "vo": "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!",
+  "vo": "Jon: Fixed rules, on your own account. Tap the link in our bio!",
   "see": ""
  },
  {
