@@ -2752,6 +2752,39 @@
    ],
    "source": "social/plan/trust-facts.json f47 76 of 78 six-month stretches",
    "auto": 1
+  },
+  {
+   "date": "2026-12-08-1800b",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "people who think it is too late to start",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Every month of 2026 in profit",
+   "vote": {
+    "q": "Your 2026 so far…",
+    "a": "Up",
+    "b": "Down"
+   },
+   "open": "Jon: Twenty twenty-six. Eleven months so far. How many ended in profit?",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Eleven out of eleven! Every single month of this year, in profit!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f06",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

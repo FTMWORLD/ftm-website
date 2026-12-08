@@ -1,0 +1,145 @@
+{
+ "id": "2026-12-08-1800b",
+ "slot": "18:00",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "people who think it is too late to start",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 1,
+ "title": "Every month of 2026 in profit",
+ "vote": {
+  "q": "Your 2026 so far…",
+  "a": "Up",
+  "b": "Down"
+ },
+ "cover": {
+  "top": "Trust engine · 2026",
+  "big": "11 of 11",
+  "title": "Every month of 2026<br><b>In profit</b>",
+  "sub": "Watch the proof",
+  "tone": "up"
+ },
+ "applause": "explain:1.4",
+ "fact": "f06",
+ "source": "social/plan/trust-facts.json f06",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Twenty twenty-six. Eleven months so far. How many ended in profit?",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {
+     "t": "kick",
+     "text": "2026",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "11 months so far.",
+     "size": 84,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "How many in profit?",
+     "size": 96,
+     "color": "gold",
+     "d": 1.6
+    }
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "explain",
+   "vo": "Jon: Eleven out of eleven! Every single month of this year, in profit!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "JANUARY TO NOVEMBER 2026",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "size": 230,
+     "color": "green",
+     "d": 0.2,
+     "count": 11,
+     "dp": 0,
+     "pre": "",
+     "suf": " of 11",
+     "dur": 1.0,
+     "sep": false
+    },
+    {
+     "t": "line",
+     "text": "Every month in profit.",
+     "size": 92,
+     "color": "gold",
+     "d": 1.8
+    },
+    {
+     "t": "line",
+     "text": "All in one · Growth · backtest on real market ticks",
+     "size": 38,
+     "color": "soft",
+     "d": 2.3
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every single trade is on our website!",
+   "type": "text",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade.",
+     "size": 136,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "On our website.",
+     "size": 136,
+     "color": "gold",
+     "d": 0.35
+    },
+    {
+     "t": "pill",
+     "text": "ftmwealthnation.com",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "All taken by FTM MACHINE.",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions. Fixed rules.",
+     "size": 72,
+     "color": "gold",
+     "d": 0.4
+    }
+   ]
+  }
+ ]
+}
