@@ -12,7 +12,6 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
   ok(!has(/-poster\.jpg/),'the two video posters are not downloaded on arrival');
   await p.waitForTimeout(7000);
   ok(has(/hero-bg-2-m\.webp/) && await p.evaluate(()=>!!document.querySelector('.hero-photo .hp-alt.on')),'the hero slideshow still changes picture after a few seconds');
-  await p.evaluate(()=>document.querySelector('.busy-vid').scrollIntoView({block:'center'})); await p.waitForTimeout(1500);
-  const v=await p.evaluate(()=>{ const x=document.querySelector('.busy-vid'); return {src:x.getAttribute('src'),poster:x.getAttribute('poster')}; });
-  ok(/busy-people\.(mp4|webm)/.test(v.src||'') && /busy-people-poster/.test(v.poster||''),'near the busy-people section its video and poster load '+JSON.stringify(v));
+  await p.evaluate(()=>document.querySelector('.busy-band').scrollIntoView({block:'center'})); await p.waitForTimeout(1500);
+  ok(has(/busy-phone\.webp/) && has(/busy-lady\.webp/) && !has(/busy-people\.(mp4|webm)/),'near the busy-people section its photo, FTM phone and lady load, and no video');
   await b.close(); console.log(fails?'FAILED: '+fails:'FIRST LOAD OK'); process.exit(fails?1:0); })();

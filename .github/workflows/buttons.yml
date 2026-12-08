@@ -28,6 +28,7 @@ jobs:
           node .github/tests/buttons.js http://localhost:8765
           node .github/tests/plan-chooser.js http://localhost:8765
           node .github/tests/figures.js http://localhost:8765
+          node .github/tests/busy-hero.js http://localhost:8765
           node .github/tests/compare-markets.js http://localhost:8765
           node .github/tests/menu-avatar.js http://localhost:8765
           node .github/tests/discover-cards.js http://localhost:8765

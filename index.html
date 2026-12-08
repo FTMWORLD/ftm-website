@@ -1447,12 +1447,13 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .hw .how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 0;counter-reset:step}
   .hw .how-steps li{background:none;border-radius:0;padding:0 26px;border-left:1px solid var(--line);gap:10px;min-width:0}
   .hw .how-steps li:first-child{padding-left:0;border-left:0}
-  .hw .how-steps li::before{content:counter(step,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;display:block;margin:0 0 12px;font-size:clamp(80px,8.4vw,124px);line-height:.9;font-weight:900;letter-spacing:-.05em;color:#F2E3AE;animation:hwNum 6s ease-in-out infinite}
+  .hw .how-steps li::before{content:counter(step,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;display:block;margin:0 0 14px;font-size:clamp(44px,4.2vw,60px);line-height:.9;font-weight:900;letter-spacing:-.03em;color:#152a7a;animation:hwNum 6s ease-in-out infinite}
   .hw .how-steps li:nth-child(2)::before{animation-delay:.8s}
   .hw .how-steps li:nth-child(3)::before{animation-delay:1.6s}
   .hw .how-steps li:nth-child(4)::before{animation-delay:2.4s}
-  @keyframes hwNum{0%,100%{color:#F2E3AE}40%,60%{color:#E3B62F}}
-  .hw .how-steps b{font-size:21px;line-height:1.22}
+  @keyframes hwNum{0%,100%{color:#b9c6ee}40%,60%{color:#152a7a}}
+  .hw .how-steps b{font-size:clamp(17px,1.65vw,22px);line-height:1.22;font-weight:800}
+  @media (min-width:1001px){.hw-intro{padding-left:clamp(24px,3vw,48px)}}
   .hw .how-steps p{margin:0;font-size:16px;color:var(--muted)}
   .hw-go{margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:#8A6A10;text-decoration:none;cursor:pointer}
   .hw-go::after{content:" \2192"}
@@ -1470,7 +1471,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .hw .hw-chips{margin:0;gap:10px 28px}
   .hw .hw-chips li{padding:0;background:none;border:0;border-radius:0;color:var(--ink);font-size:15px}
   .hw .hw-chips svg{stroke:#D4AF37;stroke-width:2.6}
-  @media (prefers-reduced-motion:reduce){.pv-g,.pv-g .pv-ret,.pv-bar i::after,.hw .how-steps li::before,.hw-track{animation:none}.hw .how-steps li::before{color:#E3B62F}}
+  @media (prefers-reduced-motion:reduce){.pv-g,.pv-g .pv-ret,.pv-bar i::after,.hw .how-steps li::before,.hw-track{animation:none}.hw .how-steps li::before{color:#152a7a}}
   @media (max-width:1000px){
     .pv-cards{grid-template-columns:1fr 1fr;align-items:stretch}
     .pv-g{grid-column:1/-1;order:-1;animation:none}
@@ -1494,8 +1495,8 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
     .hw .hw-title .section-title{white-space:normal;font-size:clamp(38px,11.4vw,46px);line-height:1.02}
     .hw-intro .perf-sub{font-size:17px}
     .hw .how-steps{grid-template-columns:1fr;gap:0}
-    .hw .how-steps li,.hw .how-steps li:first-child,.hw .how-steps li:nth-child(3){display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start;padding:18px 0;border-left:0;border-top:1px solid var(--line)}
-    .hw .how-steps li::before{grid-row:1/span 3;margin:0;font-size:66px}
+    .hw .how-steps li,.hw .how-steps li:first-child,.hw .how-steps li:nth-child(3){display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start;padding:18px 0;border-left:0;border-top:1px solid var(--line)}
+    .hw .how-steps li::before{grid-row:1/span 3;margin:0;font-size:40px}
     .pv-c .pv-meta span+span,.pv-b .pv-meta span+span{display:none}
     #performance .perf-tile{padding:16px 14px}
     #performance .perf-tile>*{min-width:0}
@@ -1672,7 +1673,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .trust-card h3{font-size:22px}
   .tc-icon{width:44px;height:44px;border-radius:12px;background:var(--blue);color:var(--gold);display:grid;place-items:center}
   .tc-icon svg{width:22px;height:22px}
-  .stats-marquee{padding:32px 0}
+  .stats-marquee{padding:32px 0}.stats.stats-marquee{background:none;box-shadow:none;border-radius:0}
   .marquee-track.stats-track{gap:0;animation:marquee 34s linear infinite}
   .stats-vision{margin:14px 0 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.95}
   .stats-track .stat{flex:0 0 260px}
@@ -2573,33 +2574,45 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     .hero-photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%);
       mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%)}
   }
-  .busy-band{position:relative;padding:0;min-height:min(56vw,620px);display:flex;align-items:center;overflow:hidden;background:#dfe6f1}
-  .busy-img{position:absolute;inset:0}
-  .busy-img img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;display:block;animation:busyZoom 24s ease-in-out infinite alternate}
+  .busy-band{position:relative;padding:0;min-height:min(47.2vw,680px);display:flex;align-items:center;overflow:hidden;background:#dfe6f1}
+  .busy-img{position:absolute;inset:0;overflow:hidden}
+  .busy-stage{position:absolute;left:0;top:30%;width:100%;aspect-ratio:1600/885;translate:0 -30%;transform-origin:64% 45%;animation:busyStage 24s ease-in-out infinite alternate}
+  @keyframes busyStage{from{scale:1}to{scale:1.05}}
   @keyframes busyZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
-  .busy-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 30%,rgba(255,255,255,0) 55%)}
+  .busy-stage picture,.busy-stage .bs-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .busy-stage>img,.busy-stage>i{position:absolute;display:block}.busy-stage>img{height:auto}
+  .bs-fade{inset:0;background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.8) 34%,rgba(255,255,255,0) 58%)}
+  .bs-glow{left:45.14%;top:23.2%;width:20.83%;height:40.18%;border-radius:50%;filter:blur(40px);background:rgba(21,42,122,.25)}
+  .bs-phone{left:39.444%;top:10.9%;width:28.194%;animation:bsFloat 7s ease-in-out infinite}
+  @keyframes bsFloat{0%,100%{translate:0 0}50%{translate:0 -1.1%}}
+  .bs-lady{left:57.875%;top:1.921%;width:42.125%}
+  .busy-strip{position:absolute;left:0;right:0;bottom:0;z-index:3;margin:0;padding:12px 16px;list-style:none;min-height:62px;box-sizing:border-box;background:#0b1640;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 46px;color:#fff;font-size:16px;font-weight:600}
+  .busy-strip li{display:flex;align-items:center;gap:10px}
+  .busy-strip li::before{content:"";width:8px;height:8px;border-radius:50%;background:#E3B62F;flex:none}
   .busy-txt{position:relative;z-index:2;width:100%}
-  .busy-txt h2{max-width:min(760px,56vw);font-size:clamp(30px,3.4vw,48px);line-height:1.08;color:var(--ink);letter-spacing:-.02em;margin:0 0 14px}
-  .busy-txt p{max-width:440px;font-size:18px;color:#3a4266;margin:0}
+  .busy-txt h2{max-width:min(760px,56vw);font-size:clamp(28px,3.2vw,46px);line-height:1.08;color:var(--ink);letter-spacing:-.02em;margin:0 0 14px}
+  .busy-txt p{max-width:min(440px,36vw);font-size:18px;color:#3a4266;margin:0}
   .busy-txt{display:flex;flex-direction:column;align-self:stretch;padding-top:inherit}.busy-cta{align-self:flex-start;margin-top:auto;margin-bottom:clamp(28px,5vw,64px)}
-  @media (min-width:821px){.busy-band{align-items:flex-start}.busy-txt.container{max-width:none;padding-left:max(28px,5vw);padding-top:clamp(36px,5vw,80px)}.busy-txt h2{max-width:none}}
+  @media (min-width:821px){.busy-band{align-items:flex-start}.busy-txt.container{max-width:none;padding-left:max(28px,5vw);padding-top:clamp(36px,5vw,80px)}.busy-txt h2{max-width:none}.busy-cta{margin-bottom:calc(62px + clamp(24px,3.9vw,56px))}}
   .busy-txt h2::before{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--gold);margin-bottom:18px}
   .inv-banner{position:relative;border-radius:28px;overflow:hidden;min-height:min(46vw,520px);display:flex;align-items:center;margin-bottom:40px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
-  .inv-banner-img{position:absolute;inset:0}.busy-img .busy-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;display:block;opacity:0;transition:opacity .8s}.busy-img .busy-vid.on{opacity:1}@media (max-width:820px){.busy-img .busy-vid{object-position:84% 30%}}@media (prefers-reduced-motion:reduce){.busy-img .busy-vid{display:none}}.inv-banner-img .inv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block;opacity:0;transition:opacity .8s}.inv-banner-img .inv-vid.on{opacity:1}@media (prefers-reduced-motion:reduce){.inv-banner-img .inv-vid{display:none}}
+  .inv-banner-img{position:absolute;inset:0}.inv-banner-img .inv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block;opacity:0;transition:opacity .8s}.inv-banner-img .inv-vid.on{opacity:1}@media (prefers-reduced-motion:reduce){.inv-banner-img .inv-vid{display:none}}
   .inv-banner-img img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block;animation:busyZoom 26s ease-in-out infinite alternate}
   .inv-banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#152a7a 0%,#152a7a 36%,rgba(21,42,122,.85) 44%,rgba(21,42,122,0) 62%)}
   .inv-banner-txt{position:relative;z-index:2;max-width:46%;padding:48px}
   .inv-banner-txt .inv-title{font-size:clamp(30px,3.4vw,50px);margin-bottom:14px}
   .inv-banner-txt .inv-lead{margin-bottom:0;font-size:17px}
-  @media (prefers-reduced-motion:reduce){.busy-img img,.inv-banner-img img{animation:none}}
+  @media (prefers-reduced-motion:reduce){.busy-stage,.bs-phone,.inv-banner-img img{animation:none}}
   @media (max-width:820px){
     .busy-band{flex-direction:column;align-items:stretch;min-height:0;background:#fff}
-    .busy-img{position:relative;height:300px}
-    .busy-img img{object-position:84% 30%}
+    .busy-img{position:relative;aspect-ratio:1/.921}
+    .busy-stage{width:166.7%;left:auto;right:0;top:0;translate:none}
+    .bs-fade{display:none}
+    .busy-strip{position:relative;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 20px;font-size:15px}
     .busy-band::before{display:none}
     .busy-txt{padding-block:26px 34px}
     .busy-txt h2{font-size:clamp(22px,6.6vw,28px);max-width:none}
-    .busy-txt p{font-size:16px}
+    .busy-txt p{font-size:16px;max-width:none}
     .inv-banner{flex-direction:column;align-items:stretch;min-height:0;border-radius:22px;background:#152a7a}
     .inv-banner-img{position:relative;height:250px}
     .inv-banner-img img{object-position:78% 40%}
@@ -3925,12 +3938,13 @@ body.op-lock{overflow:hidden}
 
 
 <section class="busy-band">
-  <picture class="busy-img"><source srcset="/busy-people.webp" type="image/webp"><img src="/busy-people.jpg" alt="" width="1600" height="886" loading="lazy" decoding="async"><video class="inv-vid busy-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="/busy-people.mp4?v=2" data-poster="/busy-people-poster.jpg?v=2"></video></picture>
+  <div class="busy-img" aria-hidden="true"><div class="busy-stage"><picture><source srcset="/busy-photo.webp" type="image/webp"><img class="bs-photo" src="/busy-photo.jpg" alt="" width="1600" height="885" loading="lazy" decoding="async"></picture><i class="bs-fade"></i><i class="bs-glow"></i><img class="bs-phone" src="/busy-phone.webp" alt="" width="812" height="1404" loading="lazy" decoding="async"><img class="bs-lady" src="/busy-lady.webp" alt="" width="674" height="868" loading="lazy" decoding="async"></div></div>
   <div class="container busy-txt">
     <h2>Made for busy people:<br>doctors, pilots,<br>professionals</h2>
     <p>No 4 a.m. signals to chase, unlike copy trading</p>
     <a class="btn btn-red js-start busy-cta" href="#get-started" data-i18n="btn.start">Get started</a>
   </div>
+  <ul class="busy-strip"><li>Every trade on our website</li><li>Every year in profit (backtest)</li><li>24/7, nothing to install</li></ul>
   <div class="busy-chart auto" hidden><div class="container"></div></div>
 </section>
 <script>
@@ -3992,10 +4006,10 @@ body.op-lock{overflow:hidden}
       <div class="hw-intro"><p class="perf-sub">No software. FTM MACHINE runs in the cloud.</p><a class="btn btn-red js-plans" href="#pricing">See subscription plans</a></div>
     </div>
     <ol class="how-steps hw-steps">
-      <li><b>Subscribe to FTM MACHINE</b><p>A plan in two minutes.</p><a class="hw-go js-plans" href="#pricing">See subscription plans</a></li>
-      <li><b>Link a trading account</b><p>Your MT5, or open one with FTM.</p><a class="hw-go" href="#open-account" data-i18n="btn.open">Open account</a></li>
-      <li><b>Trading starts automatically</b><p>24/7, in every market.</p><a class="hw-go how-perf" href="/performance.html">See performance</a></li>
-      <li><b>Monitor from your dashboard</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
+      <li><b>Subscribe</b><p>A plan in two minutes.</p><a class="hw-go js-plans" href="#pricing">See subscription plans</a></li>
+      <li><b>Link trading account</b><p>Your MT5, or open one with FTM.</p><a class="hw-go" href="#open-account" data-i18n="btn.open">Open account</a></li>
+      <li><b>FTM starts trading</b><p>24/7, in every market.</p><a class="hw-go how-perf" href="/performance.html">See performance</a></li>
+      <li><b>Monitor your account</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
     </ol>
     <div class="hw-strip"><div class="hw-track"><div class="hw-set"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div><div class="hw-set" aria-hidden="true"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div></div></div>
     <div class="how-security hw-sec">
