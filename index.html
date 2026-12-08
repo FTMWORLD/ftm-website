@@ -4079,6 +4079,7 @@ body.op-lock{overflow:hidden}
     if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(en){ if(en.isIntersecting){ arm(); o.disconnect(); } }); },{rootMargin:'900px 0px'}).observe(v); new IntersectionObserver(function(es){ es.forEach(function(en){ seen=en.isIntersecting; if(seen){ arm(); play(); } else v.pause(); }); },{rootMargin:'200px'}).observe(v); } else { arm(); seen=true; play(); }
   }
   window.FTM=window.FTM||{}; FTM.openPlans=open;
+  if(location.hash==='#pricing') setTimeout(open,600);
 })();
 </script>
 <script>

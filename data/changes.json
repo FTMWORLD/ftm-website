@@ -786,5 +786,9 @@
   {
     "date": "2026-12-07",
     "text": "Privacy page: the lawyer's draft notes are gone in every language; it now names our server provider and no longer mentions Google Fonts, since the site serves its own font."
+  },
+  {
+    "date": "2026-12-08",
+    "text": "Start auto trading on the trust engine, and the plan buttons in our emails, now open the plan choice straight away instead of the middle of the homepage."
   }
 ]

@@ -88,6 +88,7 @@ jobs:
           node .github/tests/app-script.js http://localhost:8765
           node .github/tests/self-hosted-font.js http://localhost:8765
           node .github/tests/login-hash.js http://localhost:8765
+          node .github/tests/pricing-hash.js http://localhost:8765
           node .github/tests/signup-proof.js http://localhost:8765
           node .github/tests/plan-tiles.js http://localhost:8765
           node .github/tests/trust-dial.js http://localhost:8765
