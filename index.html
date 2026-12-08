@@ -1447,6 +1447,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .hw .how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 0;counter-reset:step}
   .hw .how-steps li{background:none;border-radius:0;padding:0 26px;border-left:1px solid var(--line);gap:10px;min-width:0}
   .hw .how-steps li:first-child{padding-left:0;border-left:0}
+  .hw .how-steps li>.hw-go{margin-top:auto;padding-top:4px}
   .hw .how-steps li::before{content:counter(step,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;display:block;margin:0 0 14px;font-size:clamp(44px,4.2vw,60px);line-height:.9;font-weight:900;letter-spacing:-.03em;color:#152a7a;animation:hwNum 6s ease-in-out infinite}
   .hw .how-steps li:nth-child(2)::before{animation-delay:.8s}
   .hw .how-steps li:nth-child(3)::before{animation-delay:1.6s}
@@ -4003,13 +4004,13 @@ body.op-lock{overflow:hidden}
   <div class="container">
     <div class="hw-head">
       <div class="hw-title"><p class="eyebrow hw-eyebrow">How it works</p><h2 class="section-title" data-i18n="how.title">How FTM MACHINE works</h2></div>
-      <div class="hw-intro"><p class="perf-sub">No software. FTM MACHINE runs in the cloud.</p><a class="btn btn-red js-plans" href="#pricing">See subscription plans</a></div>
+      <div class="hw-intro"><p class="perf-sub">No software. Runs in the cloud.</p><a class="btn btn-red js-plans" href="#pricing">See subscription plans</a></div>
     </div>
     <ol class="how-steps hw-steps">
       <li><b>Subscribe</b><p>A plan in two minutes.</p><a class="hw-go js-plans" href="#pricing">See subscription plans</a></li>
       <li><b>Link trading account</b><p>Your MT5, or open one with FTM.</p><a class="hw-go" href="#open-account" data-i18n="btn.open">Open account</a></li>
       <li><b>FTM starts trading</b><p>24/7, in every market.</p><a class="hw-go how-perf" href="/performance.html">See performance</a></li>
-      <li><b>Monitor your account</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
+      <li><b>Monitor your progress</b><p>Pause or withdraw any time.</p><button class="hw-go js-login" type="button" data-i18n="btn.login">Log in</button></li>
     </ol>
     <div class="hw-strip"><div class="hw-track"><div class="hw-set"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div><div class="hw-set" aria-hidden="true"><span>24/7, nothing to install</span><span class="hw-star">✦</span><span>No emotions, fixed rules</span><span class="hw-star">✦</span><span>7 of 7 years in profit</span><span class="hw-star">✦</span><span class="hw-mk"><span>Gold</span> · <span>Forex</span> · <span>Crypto</span> · <span>Stocks</span> · <span>Indices</span></span><span class="hw-star">✦</span></div></div></div>
     <div class="how-security hw-sec">
