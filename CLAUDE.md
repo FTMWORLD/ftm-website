@@ -41,6 +41,11 @@ Every customer-facing text must be live in all 50 languages at the same moment i
 - Never name the broker a test ran on (FundedNext, Deriv etc.) on the trust engine or in results. Deriv stays only where it is FTM's own partner/affiliate product.
 
 ## Replies to the owner (owner instruction, 3 November 2026)
+- ALWAYS END WITH "WHAT I NEED YOU TO DO" (owner instruction, 8 December 2026: "these long notes you write... they are
+  too much for me to read. When there are important things or tasks you want me to do, list them separately"). Every
+  reply that needs anything from the owner ends with a short numbered list under that heading, one action per line, each
+  one thing he can do without reading anything above it (where to tap, what to send). Nothing else goes in that list:
+  no explanation, no findings, no "for information". If there is nothing for him to do, write "Nothing for you to do."
 - Always answer in 5 to 6 short sentences at most. No long notes, no long tables unless asked.
 - Format replies as short bullet points, one point per line, with space between them. Never one dense paragraph.
 
@@ -80,6 +85,34 @@ Every customer-facing text must be live in all 50 languages at the same moment i
 ## Country flag (owner instruction, 10 November 2026)
 - The country flag always comes after the name, never before (leaderboard, community, chat, profiles).
 - The leaderboard (and every official place) uses the Know Your Customer country. The Community country is the member's own free choice and is never overwritten by KYC, and KYC is never overwritten by Community.
+
+## Hashtags on every post (owner instruction, 8 December 2026)
+- Every post on every network carries **#FTMWealthNation** (the brand tag; the owner said "FTM World Nation", the brand is
+  FTM Wealth Nation). It goes last, after the topic tags, so the brand is the name people end on.
+- Plus topic tags that make the post findable, chosen to fit THAT video, never one fixed block copied every day. Draw from:
+  investing (#Investing #InvestingTips #PassiveIncome #WealthBuilding #FinancialFreedom #MoneyTips #CompoundInterest),
+  trading (#Trading #AlgoTrading #AutomatedTrading #TradingBot #DayTrading #TradingPsychology #RiskManagement),
+  forex and markets (#Forex #ForexTrading #Gold #XAUUSD #Crypto #Bitcoin #StockMarket #SP500 #Nasdaq).
+- Per platform: Instagram at most 5 tags (3 topic + #FTMWealthNation, 5 maximum). TikTok 4-5, in the caption after the
+  search phrase, lower case. YouTube Shorts 3 plus #shorts. Facebook 0-2 plus the brand. LinkedIn 2-3 professional only
+  (#FinTech #Investing #FTMWealthNation). Telegram none.
+- No tag block is repeated two days running, and no tag is used that does not describe the video (the platforms demote
+  irrelevant tags). Log each day's tags in social/plan/journey.json next to the audience and angle.
+
+## Making videos people actually watch (owner instruction, 8 December 2026: "I just make better videos. I'm tired, man.")
+Measured 8 Dec (social/plan/views.md): 11 TikTok followers, Instagram skip rate inside 3 seconds averaging 65% (up to
+90%), TikTok views per video down from 100-230 to 0. The new-account boost ran out while the videos were not holding
+anyone. So every video now obeys these, and a video that fails one is rebuilt, not posted:
+- **The first 3 seconds decide everything.** Frame 1 is a person, a face or a real scene with ONE short spoken line that
+  names who it is for or asks a question they cannot not answer. Never a figure on a navy slide as the opening frame.
+- **No percentage-slide videos.** A video whose whole content is a backtest figure is finished as a format: both the
+  09:30 and the evening post are story videos (a person, a situation, one figure at the end as proof). This replaces the
+  "18:12 = one trust engine statistic" rule above.
+- **Faster and clearer.** Jon at VOICE speed 1.15+ (VO_TEMPO 1.12), no line longer than about 9 words, a new picture or
+  movement at least every 1.5 seconds, music clearly under the voice, mastered loud (loudnorm I=-11 TP=-1).
+- **Searchable.** The caption opens with the phrase a person would actually type ("how to grow money while working",
+  "automated trading nigeria"), because search is where an account this small gets found.
+- **One idea per video.** If it needs two sentences of setup, it is two videos.
 
 ## Posting times (owner instruction, 22 November 2026; replaces 21 Nov)
 - TWO POSTS A DAY ONLY (owner 8 December 2026: "the 13 o'clock video, you can switch it off completely. So we only post morning and evening"). The 13:00 slot is off for good: never schedule a 13:00 post on any network, never bring it back in a content plan, and the 13:00 job (trig_01ByBvCPLWje9n7PA3WCyVwZ) stays disabled. Morning 09:30 and evening 18:12 only, plus the Saturday weekly, the monthly results on the 1st and the 20:30 TikTok-only clip.

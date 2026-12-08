@@ -55,6 +55,22 @@ Average ≈ **65%**. Two out of three people leave before the third second. Aver
 4–13 s on videos 21–40 s long. Instagram reads that as "nobody wants this" and cuts reach. That is
 exactly the curve in section 2.
 
+## 5b. The decisive number: 11 followers (read 8 Dec, TikTok account metrics)
+
+TikTok followers: 9 on 28–30 Nov, **11 from 1 Dec, flat ever since**. The account was created 19 November.
+Likes per day: 2, 6, 5, 8, 5, 2, 1, 2, then **0 on 7 Dec**. On 8 Dec, account views 0 and profile views 0.
+
+This reframes everything. A new TikTok account is given trial distribution on the For You page for a few
+weeks. That is what the 100–230 views a video in late November were — not an audience, a trial. The trial
+closes if the videos do not hold people, and ours were losing two of three viewers inside three seconds.
+So the most likely cause of the zero views is not a ban: **the new-account boost ran out while retention
+was bad.** A restriction is still possible and only the owner can see a notice in the app, but we do not
+need to know which it is: both are fixed by the same thing.
+
+And it means no amount of posting cadence matters yet. With 11 followers and 2–80 views a video, this is a
+cold-start problem, and the only lever a cold start responds to is whether a stranger watches past second
+three.
+
 ## 6. What changed on 4–5 December
 
 Three platforms cut distribution in the same 48 hours. The one thing that changed in those 48 hours
