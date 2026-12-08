@@ -15,8 +15,8 @@ const DAY = 864e5, LATE = 10;
 
 /* Each step: words (English, translated per language), the button and its link. Plain facts, no promises. */
 const STEPS = {
-  F0: { day: 0, free: true, subject: 'Welcome to FTM: your free account is ready', title: 'Welcome to FTM',
-    p: ['Your free FTM account is ready. Here is what you can do with it today.', 'Watch the FTM master account live: every trade FTM MACHINE takes, as it happens.', 'Every evening at 11 p.m. (Berlin time) we post the day\'s result: good days and bad days.', 'Meet other people running FTM MACHINE in the FTM Community.'],
+  F0: { day: 0, free: true, subject: 'Welcome to FTM: your account is ready', title: 'Welcome to FTM',
+    p: ['Your FTM account is ready. Here is what you can do with it today.', 'Watch the FTM master account live: every trade FTM MACHINE takes, as it happens.', 'Every evening at 11 p.m. (Berlin time) we post the day\'s result: good days and bad days.', 'Meet other people running FTM MACHINE in the FTM Community.'],
     btn: 'Open my client area', href: '/?open=metrics' },
   F2: { day: 2, free: true, subject: 'How FTM MACHINE works, in two minutes', title: 'How FTM MACHINE works',
     p: ['FTM MACHINE is software that trades for you by fixed rules, around the clock, five days a week.', 'Your money stays in your own trading account, with your own broker, in your name. FTM never holds it, and the access FTM MACHINE gets cannot withdraw money.', 'It trades five markets on one account: gold, Bitcoin, US Tech 100, USD/JPY and Hang Seng 50. You choose the risk profile: Conservative, Balanced or Growth.', 'You can pause it at any time with one tap.'],
@@ -25,7 +25,7 @@ const STEPS = {
     p: ['Most trading offers show you their best days. FTM shows you every day.', 'The FTM master account\'s result is posted every evening at 11 p.m.: every trade, its size and its result, losing days included.', 'In your client area you can see the calendar of every day, the statistics and the full history.'],
     btn: 'See the results', href: '/?open=community' },
   F9: { day: 9, free: true, subject: 'Ready when you are', title: 'Start FTM MACHINE on your account',
-    p: ['When you are ready, starting takes three steps and about two minutes.', 'One: choose your plan: Annual, 5 Years or Lifetime. Two: connect your MT5 trading account. Three: choose your risk profile, and FTM MACHINE starts trading.', 'Your free account stays as it is until then.'],
+    p: ['When you are ready, starting takes three steps and about two minutes.', 'One: choose your plan: Annual, 5 Years or Lifetime. Two: connect your MT5 trading account. Three: choose your risk profile, and FTM MACHINE starts trading.', 'Your account stays as it is until then.'],
     btn: 'See the plans', href: '/#pricing' },
   P0: { day: 0, paid: true, subject: 'Welcome aboard: let\'s start FTM MACHINE', title: 'Welcome aboard',
     p: ['Thank you for joining FTM. One step is left: connect your MT5 trading account.', 'In your client area, choose Connect account and enter your broker\'s server, your account number and your master trading password. Then choose your risk profile.', 'FTM MACHINE starts trading from the next signal. Your figures appear in your client area from the first trade.'],

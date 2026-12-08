@@ -16,7 +16,7 @@ const Mail=require(path.join(__dirname,'../../api/_lib/mail.js')); const mails=[
 const J=require(path.join(__dirname,'../../api/_lib/journeyMail.js')), admin=fake.createClient();
 (async()=>{
   let r=await J.run(admin,{now:NOW}); const to=x=>mails.filter(m=>m.to===x);
-  ok(to('new@x.com').length===1&&/Welcome to FTM: your free account is ready/.test(to('new@x.com')[0].subject),'new free member: F0 welcome '+JSON.stringify(r.log));
+  ok(to('new@x.com').length===1&&/Welcome to FTM: your account is ready/.test(to('new@x.com')[0].subject),'new free member: F0 welcome '+JSON.stringify(r.log));
   ok(/Invest today, secure tomorrow\./.test(to('new@x.com')[0].html)&&/email-logo\.png/.test(to('new@x.com')[0].html)&&/Unsubscribe/.test(to('new@x.com')[0].html),'FTM footer: tagline, logo, unsubscribe');
   ok(to('old@x.com').length===1&&/Ready when you are/.test(to('old@x.com')[0].subject),'free member from 2 months ago: only the last step (plans), not the whole series');
   ok(to('payer@x.com').length===1&&/Welcome aboard/.test(to('payer@x.com')[0].subject)&&/Hello Ada,/.test(to('payer@x.com')[0].html)&&/open=accounts/.test(to('payer@x.com')[0].html),'new paying member: Welcome aboard with the connect button, by first name');

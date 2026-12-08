@@ -785,7 +785,7 @@
       document.querySelector('#pwModal .hint').textContent = (invited && !paidWelcome && r.products && r.products.length)
         ? 'Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.'
         : (invited && !paidWelcome)
-        ? 'Your free FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.'
+        ? 'Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.'
         : invited
         ? 'Your payment went through and your account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.'
         : 'You logged in with an emailed code. Set a password now so you can skip that step next time — or keep using the code, entirely up to you.';
@@ -2159,7 +2159,7 @@
     F.resetPlan = function(){
       F.planName=null; F.planEnd=null; F.planLifetime=false; F.planStatus=null; F.planOn=false;
       F.planFree=!!(F.session && F.session.email);
-      F.planLabel=F.planFree?((typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t('Free account'):'Free account'):null;
+      F.planLabel=F.planFree?((typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t('No subscription'):'No subscription'):null;
       var h=document.getElementById('hdrPlan'); if(h){ h.textContent=F.planLabel||'—'; h.classList.remove('plan-on'); h.classList.toggle('plan-free',F.planFree); }
       var line=document.getElementById('ivPlanLine'); if(line) line.textContent=((typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t('Subscription details will appear here once your plan is linked to your account.'):'Subscription details will appear here once your plan is linked to your account.');
       F.planStatus=null; if(F.planBar) F.planBar();
@@ -2168,7 +2168,7 @@
     F.subRing = function(){
       var arc=document.getElementById('subArc'); if(!arc) return;
       var tr=function(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; };
-      var C=314.16, frac=0, left='\u2014', leftL=tr('days left'), plan=F.planFree?tr('Free account'):(F.planName?tr(F.planName):tr('Auto Trading')), endT='', usedT='';
+      var C=314.16, frac=0, left='\u2014', leftL=tr('days left'), plan=F.planFree?tr('No subscription'):(F.planName?tr(F.planName):tr('Auto Trading')), endT='', usedT='';
       var ren=document.getElementById('subRenew'), up=document.getElementById('subUp');
       if(F.planLifetime){ frac=1; left='\u221E'; leftL=tr('Lifetime'); endT=tr('Never expires'); }
       else if(F.planEnd && !F.planFree){ var end=Date.parse(F.planEnd), months=F.planName==='5 Years'?64:13, st=new Date(end); st.setMonth(st.getMonth()-months); var s0=st.getTime(), now=Date.now();
@@ -3405,7 +3405,7 @@
     function tr2(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
     function LIVE(){ return !!(F.remote&&F.remote.ready&&F.remote.ready()&&F.session); }
     function capi(action, body){ return Promise.resolve(F.auth&&F.auth.getAccessToken?F.auth.getAccessToken():null).then(function(tok){ var ac=window.AbortController?new AbortController():null; if(ac) setTimeout(function(){ ac.abort(); },15000); return fetch('/api/v1/community',{signal:ac?ac.signal:undefined,method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(tok||'')},body:JSON.stringify(Object.assign({action:action},body||{}))}).then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||!j.ok){ var e=new Error((j&&j.error)||'FAILED'); e.code=(j&&j.error)||('HTTP_'+r.status); e.detail=j&&j.detail; throw e; } return j; }); }).catch(function(e){ if(e&&e.name==='AbortError'){ var t=new Error('TIMEOUT'); t.code='TIMEOUT'; throw t; } if(e&&e.code) throw e; var n=new Error('NETWORK'); n.code='NETWORK'; throw n; }); }); }
-    var CERR={NICKNAME_INVALID:'Choose a nickname of 3 to 24 letters, digits, _ or -.',NICKNAME_TAKEN:'That name is already taken. Please choose another.',NICKNAME_RESERVED:'Names with FTM, admin or support are reserved. Please choose another.',NO_LINKS:'Selling signals or account management is not allowed in FTM Community.',NO_SELLING:'Selling signals or account management is not allowed in FTM Community.',READ_ONLY:'Messaging is for subscribers. With a free account you can browse.',PROFILE_FIRST:'Save your community profile first (My profile).',RATE_LIMIT:'You have sent a lot of messages today. Please try again tomorrow.'};
+    var CERR={NICKNAME_INVALID:'Choose a nickname of 3 to 24 letters, digits, _ or -.',NICKNAME_TAKEN:'That name is already taken. Please choose another.',NICKNAME_RESERVED:'Names with FTM, admin or support are reserved. Please choose another.',NO_LINKS:'Selling signals or account management is not allowed in FTM Community.',NO_SELLING:'Selling signals or account management is not allowed in FTM Community.',READ_ONLY:'Messaging is for subscribers. You can browse for now.',PROFILE_FIRST:'Save your community profile first (My profile).',RATE_LIMIT:'You have sent a lot of messages today. Please try again tomorrow.'};
     function cerr(e){ var c=(e&&e.code)||'FAILED'; if(!CERR[c]){ try{ navigator.sendBeacon('/api/v1/client-log', JSON.stringify({ev:'community_error', reason:String(c)+' '+String((e&&e.detail)||'').slice(0,40), live:true, at:new Date().toISOString()})); }catch(x){} } return CERR[c]?tr2(CERR[c]):tr2('Something went wrong. Please try again.')+' ('+c+')'; }
     function flagOf(cc){ cc=String(cc||'').toUpperCase(); return /^[A-Z]{2}$/.test(cc)?String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-65,0x1F1E6+cc.charCodeAt(1)-65):''; }
     var CM={paid:false,poll:null,last:0,loaded:false};

@@ -19,7 +19,7 @@ Every request you give me goes on this list the moment you say it. ✅ = done an
 | ✅ | List tasks separately so you can skip the long notes | Every reply now ends with "What I need you to do" |
 | ✅ | Keep this list, so you can see what you already told me | This file |
 | ✅ | Investment section: Design A, the split deal card | Live. The 50% is off the picture now, and the figure band sits tight under it |
-| ⬜ | Remove "free" everywhere except "Create a free account" | 23 texts mapped, all 49 languages prepared |
+| ✅ | Remove "free" everywhere except "Create a free account" | Done: 23 texts on the site, Ask here and both welcome emails, all 50 languages, with a test so it cannot come back |
 | ✅ | Nav bar too long: remove Learning & support, tinier drop arrows | Done, in all 50 languages |
 | ✅ | Open positions: 4 columns — Market, Floating, Target profit, Estimated loss | Done, with a test; figures from the engine, dash when a trade has no target |
 | ✅ | Staff Shares: under each name show the year joined and how much invested | Done: "2021, €60,000" |

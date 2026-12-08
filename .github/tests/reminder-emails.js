@@ -7,7 +7,7 @@ ok(/hours/.test(r1.lead) && /3 days/.test(r2.subject+r2.lead) && /7 days/.test(r
 const h=E.remindHtml(r2,{link:'https://x/link',name:'Ama Mensah',mtd:10.45});
 ok(/What you are missing/.test(h) && /every trade shown/.test(h) && /6 p\.m\./.test(h), 'the reminder lists what they are missing');
 ok(/\+10\.45%/.test(h) && !/[$€]\s?\d/.test(h), 'the month is shown in percent, never as a money amount');
-ok(/https:\/\/x\/link/.test(h) && /Activate my free account/.test(h), 'the reminder carries the one-tap activation link');
+ok(/https:\/\/x\/link/.test(h) && /Activate my account/.test(h), 'the reminder carries the one-tap activation link');
 const n=E.remindHtml(r2,{link:'https://x',mtd:-2}); ok(/7 of 7 years profitable/.test(n) && !/-2/.test(n), 'a losing month falls back to the trust engine line');
 const src=require('fs').readFileSync(path.join(__dirname,'../../api/_lib/journeyMail.js'),'utf8');
 ok(/age > 7 \* DAY \? 'r3'/.test(src) && /sendReminderEmail/.test(src), 'journeyMail sends r3 after 7 days through sendReminderEmail');

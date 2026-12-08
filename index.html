@@ -4228,9 +4228,9 @@ body.op-lock{overflow:hidden}
 (function(){
   var tr=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; };
   var PLANS=[
-    {k:'monthly',name:'Monthly',now:'99€',old:'',per:'1 month',bonus:'+1 month free',text:'Trading is a long-term journey: one year is the best way to see FTM MACHINE at work. Not sure yet? Start with one month and see how it goes.',sub:'2 months for the price of 1',tl:'+1 month free',url:'https://buy.stripe.com/dRm8wOeunfbS3t80Be7wA0m'},
-    {k:'annual',name:'Annual',now:'499€',old:'999€',per:'per year',bonus:'+1 month free',text:'The plan most people choose: a full year of FTM MACHINE working for you, every day.',sub:'13 months for the price of 12',pm:'42€',url:'https://buy.stripe.com/fZubJ00Dx6Fm8Nsfw87wA0j',def:true},
-    {k:'5y',name:'5 Years',now:'1,999€',old:'3,999€',per:'one payment',bonus:'+4 months free',text:'64 months, you pay for 60',sub:'Price locked, about 33€ a month',pm:'33€',url:'https://buy.stripe.com/5kQ4gy1HB2p6aVA97K7wA0k'},
+    {k:'monthly',name:'Monthly',now:'99€',old:'',per:'1 month',bonus:'+1 extra month',text:'Trading is a long-term journey: one year is the best way to see FTM MACHINE at work. Not sure yet? Start with one month and see how it goes.',sub:'2 months for the price of 1',tl:'+1 extra month',url:'https://buy.stripe.com/dRm8wOeunfbS3t80Be7wA0m'},
+    {k:'annual',name:'Annual',now:'499€',old:'999€',per:'per year',bonus:'+1 extra month',text:'The plan most people choose: a full year of FTM MACHINE working for you, every day.',sub:'13 months for the price of 12',pm:'42€',url:'https://buy.stripe.com/fZubJ00Dx6Fm8Nsfw87wA0j',def:true},
+    {k:'5y',name:'5 Years',now:'1,999€',old:'3,999€',per:'one payment',bonus:'+4 extra months',text:'64 months, you pay for 60',sub:'Price locked, about 33€ a month',pm:'33€',url:'https://buy.stripe.com/5kQ4gy1HB2p6aVA97K7wA0k'},
     {k:'life',name:'Lifetime',now:'4,999€',old:'9,999€',per:'once, forever',bonus:'Never pay again',text:'FTM MACHINE for life',sub:'Every future market included',tl:'Never pay again',url:'https://buy.stripe.com/dRmdR81HBfbS3t8es47wA0l'}
   ].filter(function(x){ return x.url; });
   var ov=document.getElementById('planPick'), sel=document.getElementById('ppPlan'), go=document.getElementById('ppGo'); if(!ov||!sel) return;
@@ -4660,7 +4660,7 @@ body.op-lock{overflow:hidden}
     </table></div>
     <p class="faq-note">Many managed-account and copy-trading services take a share of your profits. FTM Auto Trading takes 0%.</p>
     <h2>Questions and answers</h2>
-    <details class="faq-q"><summary>What does FTM Auto Trading cost?</summary><p>One payment for your plan. Sale prices until 1 January 2028: 499€ a year, 1,999€ for 5 years, or 4,999€ for life (normally 999€, 3,999€ and 9,999€). Nothing else is charged by FTM. You can also start with one month for 99€.</p></details><details class="faq-q"><summary>Does FTM take a share of my Auto Trading profit?</summary><p>No. FTM takes 0% of your profit. Everything FTM MACHINE makes on your account is yours.</p></details><details class="faq-q"><summary>Are there monthly or hidden fees?</summary><p>No. The only other costs are your broker’s normal spreads and swap, which go to the broker, not to FTM.</p></details><details class="faq-q"><summary>Where is my money?</summary><p>In your own broker account. FTM only places trades and never has withdrawal access. Your MT5 password is stored encrypted.</p></details><details class="faq-q"><summary>Can I pause or stop any time?</summary><p>Yes. Pause, withdraw or stop trading from your dashboard at any time. Trading also stops automatically if your subscription ends.</p></details><details class="faq-q"><summary>Do I need to install anything?</summary><p>No. FTM MACHINE runs on FTM’s cloud servers. You only link your MT5 account, or open one through FTM.</p></details><details class="faq-q"><summary>Which risk profile should I choose?</summary><p>Conservative trades smaller, Balanced is our default, and Growth trades the largest positions for experienced clients. You can change profile any time. The choice is yours; FTM does not give personal investment advice.</p></details><details class="faq-q"><summary>Are the results guaranteed?</summary><p>No. Published results come from a historical backtest since 2020 and are shown with their drawdowns. Trading carries risk and you can lose money.</p></details><details class="faq-q"><summary>How does FTM Investment work?</summary><p>You deposit into the FTM account, with no broker account needed. Over a 5-year contract you receive half of what the account makes, applied to your investment. The minimum is 1,000€.</p></details><details class="faq-q"><summary>When can I withdraw from FTM Investment?</summary><p>From the 1st of the month after 13 full months, up to 20% of your investment each year. The rest of your share and your deposit are paid at the end of the 5 years.</p></details><details class="faq-q"><summary>Can I get a refund?</summary><p>Auto Trading subscriptions are not refundable. For FTM Investment you can ask for your capital back after 1 year; you receive its value at that time, so any loss is borne by you. See section 6.5 of the Terms.</p></details><details class="faq-q"><summary>Is there a free account?</summary><p>Yes. Create one from Log in, then Create a free account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.</p></details>
+    <details class="faq-q"><summary>What does FTM Auto Trading cost?</summary><p>One payment for your plan. Sale prices until 1 January 2028: 499€ a year, 1,999€ for 5 years, or 4,999€ for life (normally 999€, 3,999€ and 9,999€). Nothing else is charged by FTM. You can also start with one month for 99€.</p></details><details class="faq-q"><summary>Does FTM take a share of my Auto Trading profit?</summary><p>No. FTM takes 0% of your profit. Everything FTM MACHINE makes on your account is yours.</p></details><details class="faq-q"><summary>Are there monthly or hidden fees?</summary><p>No. The only other costs are your broker’s normal spreads and swap, which go to the broker, not to FTM.</p></details><details class="faq-q"><summary>Where is my money?</summary><p>In your own broker account. FTM only places trades and never has withdrawal access. Your MT5 password is stored encrypted.</p></details><details class="faq-q"><summary>Can I pause or stop any time?</summary><p>Yes. Pause, withdraw or stop trading from your dashboard at any time. Trading also stops automatically if your subscription ends.</p></details><details class="faq-q"><summary>Do I need to install anything?</summary><p>No. FTM MACHINE runs on FTM’s cloud servers. You only link your MT5 account, or open one through FTM.</p></details><details class="faq-q"><summary>Which risk profile should I choose?</summary><p>Conservative trades smaller, Balanced is our default, and Growth trades the largest positions for experienced clients. You can change profile any time. The choice is yours; FTM does not give personal investment advice.</p></details><details class="faq-q"><summary>Are the results guaranteed?</summary><p>No. Published results come from a historical backtest since 2020 and are shown with their drawdowns. Trading carries risk and you can lose money.</p></details><details class="faq-q"><summary>How does FTM Investment work?</summary><p>You deposit into the FTM account, with no broker account needed. Over a 5-year contract you receive half of what the account makes, applied to your investment. The minimum is 1,000€.</p></details><details class="faq-q"><summary>When can I withdraw from FTM Investment?</summary><p>From the 1st of the month after 13 full months, up to 20% of your investment each year. The rest of your share and your deposit are paid at the end of the 5 years.</p></details><details class="faq-q"><summary>Can I get a refund?</summary><p>Auto Trading subscriptions are not refundable. For FTM Investment you can ask for your capital back after 1 year; you receive its value at that time, so any loss is borne by you. See section 6.5 of the Terms.</p></details><details class="faq-q"><summary>Can I see FTM before I pay?</summary><p>Yes. Create one from Log in, then Create a free account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.</p></details>
     <div class="faq-end"><p>Still have a question? Ask here in the chat button, or email <a href="mailto:ftmwebnation@gmail.com">ftmwebnation@gmail.com</a>.</p><a class="btn btn-red" href="#pricing" id="faqPlans">See the plans</a></div>
   </div>
 </div>
@@ -4710,7 +4710,7 @@ body.op-lock{overflow:hidden}
     <div class="auth-form" id="signupPane" hidden>
     <div class="su-proof"><p class="su-proof-top"><b class="su-proof-big">+132,410%</b><span>FTM MACHINE Portfolio, Growth, backtest since 2020</span></p><p class="su-proof-safe"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Your money stays with your broker. FTM only places the trades.</span></p></div>
     <h2>Create a free account</h2>
-    <p class="auth-sub">Free, no card needed. Get FTM updates by email and auto trade or invest whenever you are ready.</p>
+    <p class="auth-sub">No card needed. Get FTM updates by email and auto trade or invest whenever you are ready.</p>
     <form class="js-news" data-source="signup" novalidate>
       <label for="suEmail">Email</label>
       <input type="email" id="suEmail" placeholder="you@example.com" required><input type="text" name="website" class="hp-f" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -4758,7 +4758,7 @@ body.op-lock{overflow:hidden}
     </nav>
     <div class="app-content">
       <div class="plan-bar" id="planBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p id="planBarTxt"></p><a class="btn btn-sm js-free-plans" href="#pricing">See the plans</a></div>
-      <div class="free-bar" id="freeBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p><b>Free account.</b> You are viewing the FTM master. Subscribe to run it on your own account.</p><a class="btn btn-red btn-sm js-free-plans" href="#pricing">Upgrade</a></div>
+      <div class="free-bar" id="freeBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p><b>Not subscribed.</b> You are viewing the FTM master. Subscribe to run it on your own account.</p><a class="btn btn-red btn-sm js-free-plans" href="#pricing">Upgrade</a></div>
       <div class="nodata-bar" id="noDataBar" hidden><b>Trade history for this account is still loading.</b> FTM is reading it from your broker. The statistics appear here as soon as it arrives.</div>
       <div class="np-panel" id="noprodA" hidden>
         <span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
@@ -5780,7 +5780,7 @@ body.op-lock{overflow:hidden}
       </div>
     </div>
     <div class="news">
-      <div><h4>Get FTM updates</h4><p>FTM MACHINE results and market news by email. Free.</p></div>
+      <div><h4>Get FTM updates</h4><p>FTM MACHINE results and market news by email.</p></div>
       <form class="js-news" data-source="footer" novalidate>
         <div class="nrow"><input type="email" placeholder="you@example.com" aria-label="Email" required><button class="btn btn-red" type="submit">Subscribe</button></div>
         <label class="ck"><input type="checkbox" required> <span>I agree to receive FTM emails. I can unsubscribe at any time.</span></label>
@@ -5872,7 +5872,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=c96e03e618"></script>
+<script src="/ftm-app.js?v=bf54df9fa8"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -5925,7 +5925,7 @@ tick();setInterval(tick,5000);})();
         sub.then(function(ok){ b.disabled=false; b.classList.remove('is-busy');
             if(ok){f.reset();
               if(isSignup){ show(false); var em=document.getElementById('authEmail'); if(em){em.value=mail;} var ae=document.getElementById('authError');
-                if(ae){ae.textContent=T('Your free account is ready. Log in to open your client area.');ae.hidden=false;ae.classList.add('ok');} }
+                if(ae){ae.textContent=T('Your account is ready. Log in to open your client area.');ae.hidden=false;ae.classList.add('ok');} }
               else msg(f,T('You are subscribed. Thank you.'),true); }
             else msg(f,T('Something went wrong. Please try again later.'),false);});
       });
@@ -5958,7 +5958,7 @@ tick();setInterval(tick,5000);})();
     else if(h.indexOf('deriv')!==-1)n='Broker link';
     else if(h.indexOf('performance')!==-1)n='Performance';
     else if(h==='#pricing'||h.indexOf('#pricing')!==-1)n='See plans';
-    else if(a.id==='authToSignup')n='Free account';
+    else if(a.id==='authToSignup')n='No subscription';
     if(n)try{window.va('event',{name:n,data:d});}catch(x){}
   },true);
 </script>
@@ -6347,7 +6347,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=33df55d3a0'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=c21c0e2953'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -6568,7 +6568,7 @@ tick();setInterval(tick,5000);})();
     $('billEnd').textContent=F.planLifetime?tr('Lifetime'):F.planEnd?new Date(F.planEnd).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'long',year:'numeric'}):'—';
     var L=F.accountLimit; $('billSlots').textContent=(L&&L.max)?tr('{} of {} accounts used').replace('{}',L.used).replace('{}',L.max):(paid?'3':'—');
     $('billWho').textContent=s.email||'—';
-    $('billPlan').textContent=!hasAuto?tr('Free account'):F.planName?tr(F.planName)+' · '+tr('Auto Trading'):tr('Auto Trading');
+    $('billPlan').textContent=!hasAuto?tr('No subscription'):F.planName?tr(F.planName)+' · '+tr('Auto Trading'):tr('Auto Trading');
     $('billPlan').classList.toggle('bill-free-plan',!hasAuto);
   }
   F.renderActivate=render;
@@ -7503,7 +7503,7 @@ tick();setInterval(tick,5000);})();
     var rA=F.pdRange?F.pdRange(F.pdGet('caff')):null, inA=function(t){ t=Date.parse(t); return !rA||(t>=rA[0]&&(rA[1]==null||t<rA[1])); }, LA=rA?L.filter(function(r){ return inA(r.at); }):L, sA=function(st){ return LA.filter(function(r){ return r.status===st; }).reduce(function(t,r){ return t+(+r.commission||0); },0); };
     var kp=rA?[[Object.keys(s.clickDays||{}).filter(function(k){ return inA(k); }).reduce(function(t,k){ return t+s.clickDays[k]; },0),'Link visits'],[(s.signupDates||[]).filter(inA).length,'Customers'],[money(sA('pending'),c),'Pending'],[money(sA('payable'),c),'Payable now'],[money(sA('paid'),c),'Paid to you']]
       :[[s.clicks||0,'Link visits'],[s.signups||0,'Customers'],[money(s.pending,c),'Pending'],[money(s.payable,c),'Payable now'],[money(s.paid,c),'Paid to you']]; L=LA;
-    var wa='https://wa.me/?text='+encodeURIComponent(tr('I use FTM. Open a free account and watch it trade live:')+' '+a.link);
+    var wa='https://wa.me/?text='+encodeURIComponent(tr('I use FTM. Create an account and watch it trade live:')+' '+a.link);
     v.innerHTML='<div class="af-wrap">'+h
       +'<div class="af-grid2"><div class="app-card"><h3>'+esc(tr('Your link'))+'</h3><div class="af-copy"><code>'+esc(a.link)+'</code><button type="button" class="btn btn-sm btn-dark" data-copy="'+esc(a.link)+'">'+esc(tr('Copy'))+'</button></div><p style="margin:12px 0 0"><a class="btn btn-sm btn-red" href="'+esc(wa)+'" target="_blank" rel="noopener">'+esc(tr('Share on WhatsApp'))+'</a></p></div>'
       +'<div class="app-card"><h3>'+esc(tr('Your code'))+'</h3><div class="af-copy"><code>'+esc(a.code)+'</code><button type="button" class="btn btn-sm btn-dark" data-copy="'+esc(a.code)+'">'+esc(tr('Copy'))+'</button></div><p class="af-note">'+esc(tr('Customers can also type your code when they pay. It gives them 5% off their first payment.'))+'</p></div></div>'
@@ -7540,11 +7540,11 @@ tick();setInterval(tick,5000);})();
     var m=document.getElementById('afModal'); if(!m){ m=document.createElement('div'); m.id='afModal'; m.className='af-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-labelledby','afMT'); document.body.appendChild(m);
       m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.af-x')) closePublic(); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePublic(); }); }
     m.innerHTML='<div class="af-mcard"><button type="button" class="af-x" aria-label="'+esc(tr('Close'))+'">&times;</button><div class="af-wrap"><div class="af-mh"><h3 id="afMT">'+esc(tr('Apply to become an FTM affiliate'))+'</h3><div class="af-chips"><span><b>10%</b> '+esc(tr('of every payment, the first and every renewal'))+'</span><span><b>5%</b> '+esc(tr('off the first payment for your customers with your code'))+'</span><span><b>USDT</b> '+esc(tr('paid in crypto every month from €50, 30 days after each payment'))+'</span></div></div>'
-      +form('').replace('>'+esc(tr('Apply now'))+'</button>','>'+esc(tr('Apply and create my free account'))+'</button><p class="af-note">'+esc(tr('We create your free FTM account with this email. You get an email to set your password, and your Affiliate page is in your client area.'))+'</p>')
+      +form('').replace('>'+esc(tr('Apply now'))+'</button>','>'+esc(tr('Apply and create my account'))+'</button><p class="af-note">'+esc(tr('We create your FTM account with this email. You get an email to set your password, and your Affiliate page is in your client area.'))+'</p>')
       +'<ul class="af-rules"><li>'+esc(tr('Never promise profits, income or guaranteed results.'))+'</li><li>'+esc(tr('Always say that you are an FTM affiliate.'))+'</li><li>'+esc(tr('No paid ads on the FTM name, and no buying through your own link.'))+'</li><li>'+esc(tr('FTM may end the partnership if these rules are broken.'))+'</li></ul></div></div>';
     m.hidden=false; lock(true); m.querySelector('.af-mcard').scrollTop=0; setTimeout(function(){ var n=m.querySelector('#afName'); if(n&&matchMedia('(hover:hover)').matches) n.focus(); },60);
     bindForm(m,function(mail){ try{ fetch('/api/v1/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,consent:true,source:'affiliate'})}).catch(function(){}); }catch(e){}
-      var web=mailWeb(mail); m.querySelector('.af-wrap').innerHTML='<div class="af-done"><i>✓</i><h3>'+esc(tr('Your application is being reviewed'))+'</h3><p>'+esc(tr(SENT))+'</p><p class="af-box">'+esc(tr('Check your email and tap the button to create your password and open your free FTM account. Your Affiliate page shows when your application is approved.'))+'</p>'+(web?'<a class="btn btn-red" href="'+esc(web)+'" target="_blank" rel="noopener">'+esc(tr('Open my email'))+'</a>':'')+'</div>'; m.querySelector('.af-mcard').scrollTop=0; }); }
+      var web=mailWeb(mail); m.querySelector('.af-wrap').innerHTML='<div class="af-done"><i>✓</i><h3>'+esc(tr('Your application is being reviewed'))+'</h3><p>'+esc(tr(SENT))+'</p><p class="af-box">'+esc(tr('Check your email and tap the button to create your password and open your FTM account. Your Affiliate page shows when your application is approved.'))+'</p>'+(web?'<a class="btn btn-red" href="'+esc(web)+'" target="_blank" rel="noopener">'+esc(tr('Open my email'))+'</a>':'')+'</div>'; m.querySelector('.af-mcard').scrollTop=0; }); }
   F.affApply=openPublic;
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#affiliate"],.js-aff-apply'); if(!a) return; e.preventDefault(); document.querySelectorAll('.um-btn[aria-expanded="true"]').forEach(function(x){ x.click(); }); openPublic(); });
   if(location.hash==='#affiliate') setTimeout(openPublic,700);
@@ -7583,8 +7583,8 @@ tick();setInterval(tick,5000);})();
     if(!m){ m=document.createElement('div'); m.id='bkModal'; m.className='bkm'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); document.body.appendChild(m);
       m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.bkm-x')) m.hidden=true; });
       document.addEventListener('keydown',function(e){ if(e.key==='Escape') m.hidden=true; }); }
-    m.innerHTML='<div class="bkm-card"><button type="button" class="bkm-x" aria-label="'+esc(tr('Close'))+'">&times;</button><h3>'+esc(tr('Choose your broker'))+'</h3><p class="bkm-sub">'+esc(tr('Open a free MT5 account with one of our partner brokers, then come back and connect it in your client area.'))+'</p><div class="bkm-grid">'
-      +B.map(function(b){ return '<div class="bkm-b"><span class="bkm-tag">'+esc(tr('Partner broker'))+'</span><div class="bkm-n '+b.k+'" translate="no">'+(b.k==='ex'?'<i>Exness</i>':'Deriv')+'</div><ul><li>'+esc(tr('Free MT5 account'))+'</li><li>'+esc(tr('Opens in a few minutes'))+'</li><li>'+esc(tr('Works with FTM MACHINE'))+'</li></ul><a class="btn btn-red" href="'+b.url+'" target="_blank" rel="noopener" data-broker="'+b.k+'">'+esc(tr(b.cta))+'</a></div>'; }).join('')
+    m.innerHTML='<div class="bkm-card"><button type="button" class="bkm-x" aria-label="'+esc(tr('Close'))+'">&times;</button><h3>'+esc(tr('Choose your broker'))+'</h3><p class="bkm-sub">'+esc(tr('Open an MT5 account with one of our partner brokers, then come back and connect it in your client area.'))+'</p><div class="bkm-grid">'
+      +B.map(function(b){ return '<div class="bkm-b"><span class="bkm-tag">'+esc(tr('Partner broker'))+'</span><div class="bkm-n '+b.k+'" translate="no">'+(b.k==='ex'?'<i>Exness</i>':'Deriv')+'</div><ul><li>'+esc(tr('MT5 account'))+'</li><li>'+esc(tr('Opens in a few minutes'))+'</li><li>'+esc(tr('Works with FTM MACHINE'))+'</li></ul><a class="btn btn-red" href="'+b.url+'" target="_blank" rel="noopener" data-broker="'+b.k+'">'+esc(tr(b.cta))+'</a></div>'; }).join('')
       +'</div><p class="bkm-note">'+esc(tr('Deriv and Exness are separate companies. FTM works with both as a partner.'))+'</p></div>';
     m.hidden=false; }
   window.FTM=window.FTM||{}; window.FTM.brokerPick=open;

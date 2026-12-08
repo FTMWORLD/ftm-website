@@ -107,7 +107,7 @@ function html(kind, o) {
   const free = kind === 'free' || (kind === 'fresh' && o.free);
   const lead = kind === 'fresh'
     ? 'Here is your new link to create your FTM password.'
-    : free ? 'Your free FTM account is ready. Create your password to open your client area.'
+    : free ? 'Your FTM account is ready. Create your password to open your client area.'
     : 'Your payment went through and your FTM account is ready. Create your password to open your client area.';
   const next = free
     ? 'After you create your password you go straight into your client area. Look around the leaderboard, charts and community, and subscribe whenever you want FTM MACHINE to trade for you.'
@@ -145,7 +145,7 @@ async function sendPasswordEmail(admin, email, opts) {
   const m = await makeLink(admin, email, free);
   if (!m.link) throw new Error('no link from Supabase');
   const kind = opts.fresh ? 'fresh' : (free ? 'free' : 'paid');
-  const subject = opts.reminder ? 'Reminder: your free FTM account is one tap away' : opts.fresh ? 'Your new FTM password link' : free ? 'Welcome to FTM: create your password' : 'Welcome to FTM: create your password';
+  const subject = opts.reminder ? 'Reminder: your FTM account is one tap away' : opts.fresh ? 'Your new FTM password link' : free ? 'Welcome to FTM: create your password' : 'Welcome to FTM: create your password';
   const redirectTo = SITE() + '/?setpw=1' + (free ? '&free=1' : '') + '&e=' + encodeURIComponent(email);
   const via = await sendOrFallback(admin, email, subject, html(kind, { link: m.link, name: opts.name, product: opts.product, free }),
     () => admin.auth.resetPasswordForEmail(email, { redirectTo }));
@@ -177,13 +177,13 @@ async function sendResetEmail(admin, email, opts) {
 /* Owner 23 Nov 2026: reminders to people who signed up but never clicked the link: after 3 hours (r1), 3 days (r2) and
    7 days (r3, the last one). Each says how long it has been and what they are missing. w = translated words (journeyMail). */
 const REMIND_WORDS = {
-  r1: { subject: 'Your free FTM account is waiting', lead: 'You started your free FTM account a few hours ago, but it is not active yet. One tap on the button below and it is ready.' },
-  r2: { subject: '3 days ago you started your free FTM account', lead: 'It has been 3 days since you started your free FTM account, and it is still waiting for you. It takes one tap to finish.' },
-  r3: { subject: '7 days on: your free FTM account is still waiting', lead: 'It has been 7 days since you started your free FTM account. It is still waiting for you, and this is the last reminder we will send.' },
+  r1: { subject: 'Your FTM account is waiting', lead: 'You started your FTM account a few hours ago, but it is not active yet. One tap on the button below and it is ready.' },
+  r2: { subject: '3 days ago you started your FTM account', lead: 'It has been 3 days since you started your FTM account, and it is still waiting for you. It takes one tap to finish.' },
+  r3: { subject: '7 days on: your FTM account is still waiting', lead: 'It has been 7 days since you started your FTM account. It is still waiting for you, and this is the last reminder we will send.' },
   all: { hello: 'Hello', hello_name: 'Hello {},', miss: 'What you are missing:', b1: "FTM's live account, with every trade shown: profit days and loss days.",
     b2: "Yesterday's real result, every day at 6 p.m.", b3: 'The FTM community and leaderboard: meet other people running FTM MACHINE.',
     b4: 'When you are ready: FTM MACHINE trades on your own account, with fixed rules and no emotions.', fig: 'This month so far on our live account: {}',
-    fig2: 'Our trust engine: 7 of 7 years profitable (2020 to 2026), every trade published.', free: 'It is free. No card needed.', btn: 'Activate my free account',
+    fig2: 'Our trust engine: 7 of 7 years profitable (2020 to 2026), every trade published.', free: 'No card needed.', btn: 'Activate my account',
     tip: 'Tip: so you never miss an FTM email, add ftm@ftmwealthnation.com to your contacts or move this email to your main inbox.',
     ignore: 'If you did not sign up for FTM, you can ignore this email.' }
 };

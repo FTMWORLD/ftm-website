@@ -39,6 +39,7 @@ jobs:
           node .github/tests/month-popup-card.js http://localhost:8765
           node .github/tests/headline-figures.js
           node .github/tests/no-comments.js
+          node .github/tests/no-free.js
           node .github/tests/hero-phone.js http://localhost:8765
           node .github/tests/first-load.js http://localhost:8765
           node .github/tests/price-line.js http://localhost:8765
