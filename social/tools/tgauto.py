@@ -1,6 +1,6 @@
 """Telegram on autopilot (owner 3 Dec 2026: "everything should run automatically without me"). Run by .github/workflows/telegram-auto.yml.
   python3 social/tools/tgauto.py sched     posts every entry of social/plan/telegram-schedule.json that is due and not posted yet
-  python3 social/tools/tgauto.py results   18:00 Berlin: the last 24 hours when in profit; Saturday: the week when in profit; 1st: the month when in profit
+  python3 social/tools/tgauto.py results   Saturday 18:00: the week when in profit; 1st: the month when in profit (owner 9 Dec 2026: no daily results)
 DRY=1 prints instead of posting. The bot token comes only from the GitHub secret TELEGRAM_BOT_TOKEN (env TOKEN)."""
 import os, sys, json, time, datetime, subprocess, urllib.request, urllib.parse
 from zoneinfo import ZoneInfo
@@ -86,7 +86,6 @@ def results():
                         (' Best day: %s, %s.' % (datetime.date.fromisoformat(best['date']).strftime('%-d %B'), pc(best['pct']))) if best else '', AUTO, LINK))
     d = get('/api/v1/community?dayresult=%s&preview=1&last24=1' % today.isoformat())
     l24 = (d.get('last24') or {}).get('pct')
-    fl = d.get('floating') or {}
     if today.weekday() == 5:  # Saturday 18:00 = the week (owner 22 Nov), chained from the seven 18:00-to-18:00 days
         g, n = 1.0, 0
         for k in range(7):
@@ -98,16 +97,11 @@ def results():
         wk = (g - 1) * 100
         if n and wk > 0:
             msgs.append('📈 This week on FTM: %s.\n\n%s\n\nCreate your account: %s' % (pc(wk), AUTO, LINK))
-    elif l24 is not None and l24 > 0:  # profit days get the 6 p.m. result (owner 3 Dec)
-        opn = ('\nOpen trades right now: %s (%d trades).' % (pc(fl['pct']), fl.get('n', 0))) if fl.get('pct') and fl['pct'] > 0 else ''
-        msgs.append('📈 Last 24 hours on FTM: %s closed in profit.%s\n\n%s\n\nCreate your account: %s' % (pc(l24), opn, AUTO, LINK))
     if not msgs: print('no profit result to post today (last 24 hours: %s)' % l24); return
     key = 'results-' + today.isoformat()
     if key in sent(): print('results already posted for', today); return
     mark(key)
     for m in msgs: api('sendMessage', {'chat_id': CHAT, 'text': m}); print('posted:', m.replace('\n', ' ')[:160])
-    if today.weekday() != 5 and l24 and l24 > 0:
-        poll('Tomorrow at 6 p.m. you are…', ['Still watching', 'In with FTM'])
 
 if __name__ == '__main__':
     {'sched': sched, 'results': results}[sys.argv[1]]()

@@ -68,3 +68,5 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ Comments in the first hour: TikTok and Instagram weigh early replies heavily, and at 0–3 views every reply counts. You or a staff member reply to every comment within an hour of 09:30 and 18:12 (Metricool cannot reply for us).
 - ⬜ **Comments in the first hour (8 Dec 2026).** Reply to every comment within an hour of the 09:30 and 18:12 posts. At our size each reply counts: TikTok and Instagram weigh early replies heavily, and Metricool cannot reply for us.
 - ✅ **Paid reach: agreed, waiting for funds (owner 8 Dec 2026: "We are going to do this... when money comes for this, I will let you know").** Not to be asked about again. Say the word and I set up TikTok Promote / Instagram Boost at €5–10 a day the same day. Until then we keep posting and work on making the videos hold people.
+
+- ⬜ **Add the missing investment years (9 Dec 2026).** In FTM staff → FTM shares → "+ Add an investment": 2021, 2022 and 2025. The date box is now a MONTH box (month and year only) and it tells you in words if something is missing.

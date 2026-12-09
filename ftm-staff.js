@@ -479,8 +479,8 @@
   var SH=null, SHO={};
   var SHF={
     holders:[['name','Name','text'],['group','Group','sel',[['principal','Principal'],['public','Public']]],['share','Share (%)','num'],['since','Since (month)','month'],['serial','S/N','text'],['email','Email','email'],['birthday','Birthday','date'],['role','Role','text'],['unit','Family or group (e.g. The Ubakas)','text'],['note','Note','text']],
-    investments:[['holder','Shareholder','holder'],['date','Date','date'],['amount','Amount','num'],['cur','Currency','sel',[['EUR','EUR'],['USD','USD'],['GBP','GBP'],['NGN','NGN']]],['note','Note','text']],
-    payouts:[['holder','Shareholder','holder'],['date','Date','date'],['amount','Amount','num'],['cur','Currency','sel',[['EUR','EUR'],['USD','USD'],['GBP','GBP'],['NGN','NGN']]],['kind','Kind','sel',[['dividend','Dividend'],['birthday bonus','Birthday bonus'],['payout','Payout']]],['note','Note','text']],
+    investments:[['holder','Shareholder','holder'],['date','Month','month'],['amount','Amount','num'],['cur','Currency','sel',[['EUR','EUR'],['USD','USD'],['GBP','GBP'],['NGN','NGN']]],['note','Note','text']],
+    payouts:[['holder','Shareholder','holder'],['date','Month','month'],['amount','Amount','num'],['cur','Currency','sel',[['EUR','EUR'],['USD','USD'],['GBP','GBP'],['NGN','NGN']]],['kind','Kind','sel',[['dividend','Dividend'],['birthday bonus','Birthday bonus'],['payout','Payout']]],['note','Note','text']],
     prices:[['year','Year','text'],['price','Price of 1%','num'],['cur','Currency','sel',[['EUR','EUR'],['USD','USD']]],['note','Note','text']],
     rules:[['text','Rule','text']],
     events:[['title','Event','text'],['date','Date (or empty)','date'],['rule','Repeats','sel',[['','No'],['last-saturday-december','Last Saturday of December']]],['status','Status','sel',[['planned','Planned'],['decided','Decided'],['not yet decided','Not yet decided'],['done','Done']]],['note','Note','text']]
@@ -504,9 +504,24 @@
     return '<div class="stf-sh-f" data-col="'+col+'" data-i="'+(i==null?'':i)+'">'+SHF[col].map(function(f){ var k=f[0], t=f[2], inp;
       if(t==='sel') inp='<select data-k="'+k+'">'+f[3].map(function(o){ return '<option value="'+o[0]+'"'+(String(x[k]==null?'':x[k])===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>';
       else if(t==='holder') inp='<select data-k="'+k+'">'+(SH.holders||[]).map(function(h){ return '<option value="'+h.id+'"'+(x[k]===h.id?' selected':'')+'>'+esc(h.name)+'</option>'; }).join('')+'</select>';
-      else inp='<input data-k="'+k+'" type="'+(t==='num'?'number':t==='date'?'date':t==='month'?'month':t==='email'?'email':'text')+'"'+(t==='num'?' step="0.01" inputmode="decimal"':'')+' value="'+(t==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(x[k]||'')?(/^\d{4}-\d{2}$/.test(x[k]||'')?esc(x[k])+'-01':''):v(k))+'" maxlength="300">';
+      else inp='<input data-k="'+k+'" type="'+(t==='num'?'number':t==='date'?'date':t==='month'?'month':t==='email'?'email':'text')+'"'+(t==='num'?' step="0.01" inputmode="decimal"':'')+' value="'+(t==='month'?esc(String(x[k]==null?'':x[k]).slice(0,7)):t==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(x[k]||'')?(/^\d{4}-\d{2}$/.test(x[k]||'')?esc(x[k])+'-01':''):v(k))+'" maxlength="300">';
       return '<label'+(k==='note'||k==='text'?' class="w"':'')+'>'+f[1]+inp+'</label>'; }).join('')
-      +(ed?'<div class="stf-sh-b"><button type="button" class="btn btn-sm btn-gold" data-sh="save">Save</button>'+(i!=null?'<button type="button" class="btn btn-sm btn-outline" data-sh="del">Remove</button>':'<button type="button" class="btn btn-sm btn-outline" data-sh="cancel">Cancel</button>')+'</div>':'')+'</div>'; }
+      +'<p class="stf-note bad stf-sh-e" data-err hidden></p>'+(ed?'<div class="stf-sh-b"><button type="button" class="btn btn-sm btn-gold" data-sh="save">Save</button>'+(i!=null?'<button type="button" class="btn btn-sm btn-outline" data-sh="del">Remove</button>':'<button type="button" class="btn btn-sm btn-outline" data-sh="cancel">Cancel</button>')+'</div>':'')+'</div>'; }
+  function shBad(f,msg,k){ var e=f.querySelector('[data-err]'); if(e){ e.textContent=msg||''; e.hidden=!msg; } if(msg&&k){ var q=f.querySelector('[data-k="'+k+'"]'); if(q){ try{ q.focus(); }catch(err){} } } }
+  function shCheck(col,x){ var yr=new Date().getFullYear(), m=String(x.date||'').slice(0,7), a=x.amount===''?null:+x.amount;
+    if(col==='holders'&&!x.name) return ['Give the shareholder a name.','name'];
+    if(col==='investments'||col==='payouts'){
+      if(!x.holder) return ['Choose the shareholder.','holder'];
+      if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) return ['Choose the month, for example 03/2025.','date'];
+      if(+m.slice(0,4)<2000||+m.slice(0,4)>yr+1) return ['The year must be between 2000 and '+(yr+1)+'.','date'];
+      if(a==null||!isFinite(a)||a<=0) return ['Write the amount, for example 850.','amount'];
+      x.date=m; }
+    if(col==='prices'){
+      if(!/^\d{4}$/.test(String(x.year||''))||+x.year<2000||+x.year>yr+5) return ['Write the year as four digits, for example 2025.','year'];
+      if(x.price===''||!isFinite(+x.price)||+x.price<=0) return ['Write the price of 1%.','price']; }
+    if(col==='events'&&!x.title) return ['Give the event a name.','title'];
+    if(col==='rules'&&!x.text) return ['Write the rule.','text'];
+    return null; }
   function shAdd(col,label){ return CAN('shares')?'<button type="button" class="btn btn-sm btn-gold stf-sh-add" data-shadd="'+col+'">+ '+label+'</button><div class="stf-sh-new" data-new="'+col+'"></div>':''; }
   function shRender(){ var p=pane('shareholders'), D=SH, H=D.holders||[], I=D.investments||[], PO=D.payouts||[], PR=(D.prices||[]).slice().sort(function(a,b){ return a.year<b.year?-1:1; });
     var pri=H.filter(function(h){ return h.group!=='public'; }), pub=H.filter(function(h){ return h.group==='public'; });
@@ -526,6 +541,8 @@
     var invYears=Object.keys(years).sort().reverse().map(function(y){ var L=years[y], ids=[]; L.forEach(function(x){ if(ids.indexOf(x.holder)===-1) ids.push(x.holder); });
       var rows=['01','02','03','04','05','06','07','08','09','10','11','12'].map(function(m){ var M=L.filter(function(x){ return (x.date||'').slice(5,7)===m; }); if(!M.length) return ''; return '<tr><td>'+new Date(2000,+m-1,1).toLocaleDateString([], {month:'short'})+'</td>'+ids.map(function(h){ return '<td>'+shSum(M.filter(function(x){ return x.holder===h; }))+'</td>'; }).join('')+'<td><b>'+shSum(M)+'</b></td></tr>'; }).join('');
       return fold('Investments '+y+' · '+shSum(L),L.length,'<div class="app-scroll"><table class="stf-tbl stf-shtbl"><thead><tr><th>Month</th>'+ids.map(function(h){ return '<th>'+esc(shName(h))+'</th>'; }).join('')+'<th>Total</th></tr></thead><tbody>'+rows+'<tr class="tot"><td>Total</td>'+ids.map(function(h){ return '<td>'+shSum(L.filter(function(x){ return x.holder===h; }))+'</td>'; }).join('')+'<td><b>'+shSum(L)+'</b></td></tr></tbody></table></div>',false); }).join('');
+    var noDate=I.filter(function(x){ return !/^\d{4}-\d{2}/.test(String(x.date||'')); });
+    if(noDate.length) invYears+=fold('Investments without a month · '+shSum(noDate),noDate.length,'<p class="stf-note">Open each one below and give it a month, so it joins its year.</p>'+noDate.map(function(x){ return '<div class="stf-shpl"><b>'+esc(shName(x.holder))+'</b><em>'+shMoney(x.amount,x.cur)+'</em></div>'; }).join(''),false);
     var nextMeet=ev.filter(function(e){ return e.rule==='last-saturday-december'; })[0];
     var shP=sum(pri), shPu=sum(pub), shFree=Math.round(Math.max(0,100-shP-shPu)*100)/100;
     var shSeg=function(c,v){ return v<=0?'':'<i class="'+c+'" style="width:'+v+'%" title="'+v+'%">'+(v>=12?'<em>'+v+'%</em>':'')+'</i>'; };
@@ -565,7 +582,7 @@
         var b=e.target.closest('[data-sh]'); if(!b) return; var f=b.closest('.stf-sh-f'), col=f.dataset.col, i=f.dataset.i===''?-1:+f.dataset.i, doc={}; Object.keys(SHF).forEach(function(k){ doc[k]=(SH[k]||[]).slice(); });
         if(b.dataset.sh==='cancel'){ f.parentNode.innerHTML=''; return; }
         if(b.dataset.sh==='del'){ if(!window.confirm('Remove this entry?')) return; doc[col].splice(i,1); }
-        else { var x={}; f.querySelectorAll('[data-k]').forEach(function(q){ x[q.dataset.k]=q.value.trim(); }); if(col==='holders'&&!x.name){ f.querySelector('[data-k="name"]').focus(); return; } if(i>-1){ x.id=doc[col][i].id; doc[col][i]=x; } else doc[col].push(x); }
+        else { var x={}; f.querySelectorAll('[data-k]').forEach(function(q){ x[q.dataset.k]=q.value.trim(); }); var bad=shCheck(col,x); if(bad){ shBad(f,bad[0],bad[1]); return; } shBad(f,''); if(i>-1){ x.id=doc[col][i].id; doc[col][i]=x; } else doc[col].push(x); }
         b.disabled=true; S({op:'board_save',doc:doc}).then(function(r){ SH=r; shRender(); var o=pane('shareholders').querySelector('#shOut'); if(o){ o.textContent='Saved.'; o.className='stf-out ok'; } }).catch(function(er){ b.disabled=false; var o=p.querySelector('#shOut'); if(o){ o.textContent='Could not save ('+(er.code||er.message)+').'; o.className='stf-out bad'; } }); }); }
   }
   function finSvc(L){ if(!L.length) return ''; var lv={critical:['mandatory','Critical'],important:['important','Important'],optional:['optional','Optional']};

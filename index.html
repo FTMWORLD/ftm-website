@@ -838,7 +838,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
 .stf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 18px}.stf-head h2{margin:0 0 4px;font-size:26px;color:var(--ink)}.stf-head p{margin:0;color:var(--muted);font-size:14px}
 .stf-badge{flex:none;background:linear-gradient(135deg,#0B1440,#152a7a);color:#E3B62F;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}
 .stf-card{margin:0 0 18px}.stf-ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}.stf-ttl h3{margin:0;font-size:18px;color:var(--ink)}
-.stf-note{color:var(--muted);font-size:13px;margin:0 0 14px}.stf-note.bad,.stf-out.bad,.stf-out li.bad{color:var(--red-dark,#b4232c)}.stf-out li.ok{color:#15803d}
+.stf-note{color:var(--muted);font-size:13px;margin:0 0 14px}.stf-sh-e{grid-column:1/-1;margin:0 0 6px;font-weight:600}.stf-note.bad,.stf-out.bad,.stf-out li.bad{color:var(--red-dark,#b4232c)}.stf-out li.ok{color:#15803d}
 .stf label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 12px}.stf input:not([type=checkbox]),.stf select,.stf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:500;font-size:15px;background:#fff;color:var(--ink)}
 .stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}
 .stf-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stf-tiles>div{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line)}.stf-tiles b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}.stf-tiles span{font-size:12px;color:var(--muted)}.stf-tiles b span,.stf-hero b span,.shb-fig b span{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0;padding:0}
@@ -6346,7 +6346,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=c21c0e2953'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=b4fe85742c'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
