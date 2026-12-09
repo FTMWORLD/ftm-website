@@ -850,5 +850,9 @@
   {
     "date": "2026-12-09",
     "text": "On phones the plan chooser shows what the yearly plan costs a month, and the plan names now appear in your own language."
+  },
+  {
+    "date": "2026-12-09",
+    "text": "The site music no longer downloads before you ask for it, so pages open faster on a phone."
   }
 ]

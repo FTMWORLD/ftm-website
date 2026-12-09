@@ -64,6 +64,17 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
     ok(mp3===0 && !w.on && w.wait, 'first visit, sound blocked: the song is not downloaded before the first tap and the button shows it is waiting ('+JSON.stringify(w)+', files '+mp3+')');
     await p.mouse.click(195,200); await p.waitForTimeout(1500);
     ok(mp3>0 && await p.evaluate(()=>FTMSound.state().on), 'first visit, sound blocked: the first tap downloads and plays the song (files '+mp3+')'); await c.close(); }
+  // 9 Dec 2026: a visitor from a social link (?start=tt) has the sign-up window opened for them by script, and that
+  // synthetic click looked like their first tap, so the 626 KB song was downloaded on the slowest part of the visit
+  // and the browser blocked it anyway. Only a real tap counts now.
+  { const c=await b.newContext({viewport:{width:390,height:844}}); await c.addInitScript(BLOCK); const p=await c.newPage(); let mp3=0; const errs=[];
+    p.on('pageerror',e=>errs.push(String(e).slice(0,90)));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); p.on('request',r=>{ if(/\/sound\/site\.mp3/.test(r.url())) mp3++; });
+    await p.goto(BASE+'/?start=tt',{waitUntil:'load'}); await p.waitForTimeout(3000);
+    ok(mp3===0 && !(await p.evaluate(()=>FTMSound.state().on)), 'visitor from a social link: the sign-up window opening does not download the song (files '+mp3+')');
+    await p.mouse.click(195,760); await p.waitForTimeout(2000);
+    ok(mp3>0 && await p.evaluate(()=>FTMSound.state().on), 'visitor from a social link: their own first tap still starts the song (files '+mp3+')');
+    ok(!errs.length, 'visitor from a social link: no script errors '+(errs[0]||'')); await c.close(); }
   // on by default (owner 1 Dec, late): where the browser allows sound without a tap, the song starts by itself, no tap needed
   { const b2=await pw.chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}); const c=await b2.newContext({viewport:{width:390,height:844}}); const p=await c.newPage();
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{}); await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(2500);

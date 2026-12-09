@@ -43,7 +43,10 @@
   function tick(){ timer=0; place(); }
   function soon(){ if(!timer) timer=setTimeout(tick,250); }
   b.addEventListener('click',function(e){ e.stopPropagation(); if(on&&el&&!el.paused){ want=false; try{ localStorage.setItem('ftm_snd','off'); }catch(x){} stop(); } else { want=true; try{ localStorage.removeItem('ftm_snd'); }catch(x){} start(); } });
-  function first(e){ if(e && e.target && e.target.closest && e.target.closest('.snd-btn')) return; if(!want || slow()) return; if(on&&el&&!el.paused){ off(); return; } start(); }
+  // Only a real tap counts. A social visitor (?start=ig/tt/...) has the sign-up window opened for them by
+  // script, and that synthetic click used to look like their first tap: the 626 KB song was downloaded on
+  // the slowest part of the visit and the browser then blocked it anyway, so nobody heard it (9 Dec 2026).
+  function first(e){ if(e && e.isTrusted===false) return; if(e && e.target && e.target.closest && e.target.closest('.snd-btn')) return; if(!want || slow()) return; if(on&&el&&!el.paused){ off(); return; } start(); }
   EV.forEach(function(k){ document.addEventListener(k,first,true); });
   addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon);
   document.addEventListener('visibilitychange',function(){ if(!on||!el) return; if(document.hidden) el.pause(); else { var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
