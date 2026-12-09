@@ -834,5 +834,9 @@
   {
     "date": "2026-12-08",
     "text": "The log in window no longer carries the old preview note. It asks for your email and sends your code, nothing else."
+  },
+  {
+    "date": "2026-12-09",
+    "text": "The home page has a deeper navy, the \"Your money, working 24/7\" section now carries the same navy, and on the phone the company figures are shown large on one card."
   }
 ]

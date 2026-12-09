@@ -25,6 +25,8 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       return {run:d.classList.contains('td-run'), w:f.width, h:f.height, core:d.querySelector('.td-core b').textContent.trim(),
         pill:[...sec.querySelectorAll('.td-p')].filter(vis).length, stats:sec.querySelectorAll('.stats-track .stat:not([aria-hidden])').length,
         anim:getComputedStyle(sec.querySelector('.stats-track')).animationName, vision:vis(sec.querySelector('.stats-vision'))?sec.querySelector('.stats-vision').textContent.trim():'',
+        bg:getComputedStyle(sec).backgroundImage, tcol:getComputedStyle(sec.querySelector('.trust-title')).color,
+        big:(function(){ var f=[...sec.querySelectorAll('.stats-track .stat:not([aria-hidden]) b')].map(function(b){ return parseFloat(getComputedStyle(b).fontSize); }); return f.length===3&&f[1]>f[0]*1.3&&f[1]>f[2]*1.3; })(),
         title:sec.querySelector('.trust-title').textContent.trim(), sub:sec.querySelector('.trust-head p').textContent.trim(), around:[...sec.querySelectorAll('.td-mk li')].every(e=>{const r=e.getBoundingClientRect();return r.top>=f.top-14&&r.bottom<=f.bottom+14&&r.left>=-1&&r.right<=innerWidth+1;}),
         mk:[...sec.querySelectorAll('.td-mk li')].filter(vis).map(e=>e.textContent.trim()), proof:vis(sec.querySelector('.td-proof'))?sec.querySelector('.td-proof').textContent.trim():'',
         h3:[...sec.querySelectorAll('.td-p h3')].map(e=>e.textContent.trim()), auto:d.querySelector('.td-auto').textContent.trim(),
@@ -34,7 +36,12 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(s.w>=(name==='laptop'?440:280)&&Math.abs(s.w-s.h)<2,n+'the dial is big and round ('+Math.round(s.w)+'x'+Math.round(s.h)+')');
     ok(s.core==='24/7',n+'24/7 in the centre');
     ok(s.pill===3&&s.stats===3,n+'3 promises and the 3 figures are shown ('+s.pill+','+s.stats+')');
-    ok(s.anim===(name==='laptop'?'marquee':'marquee-vertical')&&/2030/.test(s.vision),n+'the figures move ('+s.anim+') with Vision 2030 under them (owner 7 Dec)');
+    // owner 9 Dec 2026 (the Deriv screenshot): on phones the three figures are one big still card, the middle one much larger; on laptop they still move
+    ok(name==='laptop'?s.anim==='marquee':(s.anim==='none'&&s.big),n+'the figures: moving on laptop, one big still card on the phone ('+s.anim+', middle bigger: '+s.big+')');
+    ok(/2030/.test(s.vision),n+'Vision 2030 under them');
+    // owner 9 Dec 2026: this section carries the navy of the homepage frame, laptop and phone, with white text on it
+    ok(/11,\s*20,\s*64/.test(s.bg)&&/21,\s*42,\s*122/.test(s.bg),n+'the section has the homepage frame navy ('+s.bg.slice(0,70)+')');
+    ok(/rgb\(255,\s*255,\s*255\)/.test(s.tcol),n+'the title is white on it ('+s.tcol+')');
     ok(s.around,n+'the five markets sit around the dial (owner 7 Dec: on phones too)');
     if(lang==='en') ok(s.title==='Your money, working 24/7'&&s.sub==='Automate your trading and investments with proven strategies.'&&s.proof==='7 of 7 years in profit',n+'title says working 24/7, subtitle Automate your trading and investments; proof line without (backtest)');
     ok(s.mk.length===5&&s.proof.length>5,n+'5 markets and the proof line are shown '+JSON.stringify(s.mk));
