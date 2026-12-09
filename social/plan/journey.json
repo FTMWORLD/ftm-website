@@ -2493,31 +2493,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-10-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Bitcoin alone: +570%",
-   "vote": {
-    "q": "Bitcoin makes you…",
-    "a": "Nervous",
-    "b": "Curious"
-   },
-   "open": "Jon: Bitcoin, on its own, since twenty twenty. Plus five hundred and seventy percent! Up or down, fixed rules.",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f34 Bitcoin +570.4% Growth Jan 2020–Oct 2026",
-   "auto": 1
-  },
-  {
    "date": "2026-12-16-2030",
    "slot": "20:30",
    "stage": "TikTok clip",
@@ -2824,6 +2799,31 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-10-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only 10 s clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Bitcoin alone: +570%",
+   "vote": {
+    "q": "Bitcoin makes you…",
+    "a": "Nervous",
+    "b": "Curious"
+   },
+   "open": "Jon: Bitcoin, on its own, since twenty twenty. Plus five hundred and seventy percent! Up or down, fixed rules.",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f34 Bitcoin +570.4% Growth Jan 2020–Oct 2026",
    "auto": 1
   }
  ],
