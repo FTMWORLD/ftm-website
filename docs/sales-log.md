@@ -89,3 +89,4 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - The subscription clips are framed to the left on the phone, so the people are clear of the profit alerts.
 - "Your money, working 24/7" now carries the homepage frame navy on laptop and phone.
 - Tests: price-line.js rewritten (the section must carry no price and no return figure, the chooser must still carry every price, the clips framed left), trust-dial.js extended (navy section, white title, still card on the phone).
+- Owner 9 Dec (night): the "Your money, working 24/7" section now carries the homepage frame texture (grid + gold/red glow), not only the navy. The white spark when scrolling into it is gone: the section no longer fades in from the white page, only its contents do (the reveal class moved from the section to its container). On the phone the plan chooser is one drop-down again (no four boxes), so price, promise, Continue, the three lines and USDT all fit on one screen.
