@@ -2311,5 +2311,6 @@
   "Monthly · {}": "Bulanan · {}",
   "Annual · {}": "Tahunan · {}",
   "5 Years · {}": "5 Tahun · {}",
-  "Lifetime · {}": "Seumur hidup · {}"
+  "Lifetime · {}": "Seumur hidup · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Angka anda tidak dapat dimuatkan sekarang.</b> FTM sedang menyambung semula. Tiada apa yang hilang."
 }

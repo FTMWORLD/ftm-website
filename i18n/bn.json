@@ -2309,5 +2309,6 @@
   "Monthly · {}": "মাসিক · {}",
   "Annual · {}": "বার্ষিক · {}",
   "5 Years · {}": "৫ বছর · {}",
-  "Lifetime · {}": "আজীবন · {}"
+  "Lifetime · {}": "আজীবন · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>আপনার হিসাব এখন লোড করা যাচ্ছে না।</b> FTM আবার সংযোগ করছে। কিছুই হারায়নি।"
 }

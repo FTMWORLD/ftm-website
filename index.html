@@ -2970,6 +2970,13 @@ h3.has-tip{cursor:help}
 #appView .plan-bar .btn{background:#fff;color:#E5323E;border:0}
 #appView .plan-bar.soon{background:linear-gradient(90deg,#0b1440,#152a7a);border:1px solid rgba(212,175,55,.6)}
 #appView .plan-bar.soon .btn{background:#D4AF37;color:#0b1440}
+#appView .live-bar{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,#0b1440,#152a7a);border:1px solid rgba(212,175,55,.6);color:#fff;box-shadow:0 12px 30px -16px rgba(11,20,64,.8)}
+#appView .live-bar[hidden]{display:none!important}
+#appView .live-bar p{margin:0;flex:1;font-size:14.5px;line-height:1.45;color:#fff}
+#appView .live-bar p b{color:#F0D27A}
+#appView .live-bar .fb-ic{width:36px;height:36px;border-radius:10px;background:rgba(212,175,55,.18);display:grid;place-items:center;flex:none}#appView .live-bar .fb-ic svg{width:20px;height:20px;color:#F0D27A}
+#appView .live-bar .btn{background:#D4AF37;color:#0b1440;border:0;flex:none}
+@media (max-width:640px){#appView .live-bar{flex-wrap:wrap;gap:10px;padding:13px 14px}#appView .live-bar p{flex:1 1 100%;order:2;font-size:14px}#appView .live-bar .btn{order:3;width:100%}}
 #appView.lapsed .cx-card .app-form,#appView.lapsed .cx-card>.hint,#appView.lapsed .cx-open-btn{display:none!important}
 #appView.lapsed .cx-lock{display:flex}
 
@@ -4762,6 +4769,7 @@ body.op-lock{overflow:hidden}
       </div>
     </nav>
     <div class="app-content">
+      <div class="live-bar" id="liveBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></span><p><b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.</p><button type="button" class="btn btn-sm js-status">Service status</button></div>
       <div class="plan-bar" id="planBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p id="planBarTxt"></p><a class="btn btn-sm js-free-plans" href="#pricing">See the plans</a></div>
       <div class="free-bar" id="freeBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p><b>Not subscribed.</b> You are viewing the FTM master. Subscribe to run it on your own account.</p><a class="btn btn-red btn-sm js-free-plans" href="#pricing">Upgrade</a></div>
       <div class="nodata-bar" id="noDataBar" hidden><b>Trade history for this account is still loading.</b> FTM is reading it from your broker. The statistics appear here as soon as it arrives.</div>
@@ -5877,7 +5885,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=8504c6867e"></script>
+<script src="/ftm-app.js?v=b17ea38e31"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -6060,7 +6068,7 @@ tick();setInterval(tick,5000);})();
   new MutationObserver(function(){ if(!app.hidden && window.FTM && FTM.viewNum && FTM.viewAccount && !app._viewed){ app._viewed=true; setTimeout(function(){ FTM.viewAccount(FTM.viewNum); },300); } if(app.hidden) app._viewed=false; }).observe(app,{attributes:true,attributeFilter:['hidden']});
   sync();
   var t0=Date.now();
-  function stamp(){ var base=(window.FTM&&FTM._dataAt)||t0, m=Math.floor((Date.now()-base)/60000); $('dxUpd').textContent=m<1?'Updated just now':'Updated {} min ago'.replace('{}',m); $('dxUpd').classList.toggle('is-stale',!!(window.FTM&&FTM._fromSnap)); }
+  function stamp(){ var base=(window.FTM&&FTM._dataAt)||t0, m=Math.floor((Date.now()-base)/60000); var nl=!!(window.FTM&&FTM._noLive); $('dxUpd').textContent=nl?'':(m<1?'Updated just now':'Updated {} min ago'.replace('{}',m)); $('dxUpd').classList.toggle('is-stale',nl||!!(window.FTM&&FTM._fromSnap)); }
   if(window.FTM) FTM.updStamp=stamp;
   setInterval(stamp,15000);
   $('dxRef').addEventListener('click',function(){var b=this;b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');sync();t0=Date.now();stamp();});
@@ -6796,7 +6804,7 @@ tick();setInterval(tick,5000);})();
   if(document.readyState==='complete') setTimeout(start,300); else window.addEventListener('load',function(){ setTimeout(start,300); });
 })();
 </script>
-<script src="/ftm-dash.js?v=9358d2820d"></script>
+<script src="/ftm-dash.js?v=2f04f78c25"></script>
 <script>
 (function(){
   var tag=null, last=0;

@@ -2310,5 +2310,6 @@
   "Monthly · {}": "Месячный · {}",
   "Annual · {}": "Годовой · {}",
   "5 Years · {}": "5 лет · {}",
-  "Lifetime · {}": "Пожизненный · {}"
+  "Lifetime · {}": "Пожизненный · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваши показатели сейчас не загружаются.</b> FTM переподключается. Ничего не потеряно."
 }

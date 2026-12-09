@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Měsíční · {}",
   "Annual · {}": "Roční · {}",
   "5 Years · {}": "5 let · {}",
-  "Lifetime · {}": "Doživotní · {}"
+  "Lifetime · {}": "Doživotní · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Vaše čísla teď nelze načíst.</b> FTM se znovu připojuje. Nic není ztraceno."
 }

@@ -110,7 +110,7 @@
       h+='<div class="fsp-ch"><h4>'+tr('Daily results')+'</h4><div class="fsp-bars">'+S.map(function(x){ var hh=x.n?Math.max(2,Math.abs(x.pl)/mx*46):0; return '<i tabindex="0" data-tip="'+dF(x.k)+' · '+(x.n?sgn(x.pl,2)+' · '+pc(x.pct)+' · '+tr('{} trades').replace('{}',x.n):tr('No trades'))+'"><b class="'+(x.pl<0?'dn':'')+'" style="height:'+hh+'%;'+(x.pl<0?'top:50%':'bottom:50%')+';transform-origin:'+(x.pl<0?'top':'bottom')+'"></b></i>'; }).join('')+'</div></div>';
     }
     var upm=Math.floor((Date.now()-(F._dataAt||Date.now()))/60000);
-    h+='<p class="fsp-how">'+tr('Time-weighted: deposits and withdrawals never count as profit or loss.')+' <span class="fsp-upd">'+(upm<1?tr('Updated just now'):tr('Updated {} min ago').replace('{}',upm))+'</span></p></div>';
+    h+='<p class="fsp-how">'+tr('Time-weighted: deposits and withdrawals never count as profit or loss.')+' <span class="fsp-upd">'+(F._noLive?'':(upm<1?tr('Updated just now'):tr('Updated {} min ago').replace('{}',upm)))+'</span></p></div>';
     var sh=$('fsPop'); if(!sh){ sh=document.createElement('div'); sh.className='pk-sheet op-sheet'; sh.id='fsPop'; sh.hidden=true; sh.innerHTML='<div class="pk-card fsp-card" role="dialog" aria-modal="true"></div>'; document.body.appendChild(sh); sh.addEventListener('click',function(e){ if(e.target===sh||e.target.closest('#fspX')){ sh.hidden=true; document.body.classList.remove('op-lock'); } }); document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sh.hidden){ sh.hidden=true; document.body.classList.remove('op-lock'); } }); }
     sh.firstChild.innerHTML=h; sh.firstChild.setAttribute('aria-label',tr(c.l)); sh.hidden=false; document.body.classList.add('op-lock'); var x=$('fspX'); if(x) x.focus();
   }

@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Lunar · {}",
   "Annual · {}": "Anual · {}",
   "5 Years · {}": "5 ani · {}",
-  "Lifetime · {}": "Pe viață · {}"
+  "Lifetime · {}": "Pe viață · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Cifrele dumneavoastră nu pot fi încărcate acum.</b> FTM se reconectează. Nimic nu este pierdut."
 }

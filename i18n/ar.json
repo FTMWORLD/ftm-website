@@ -2309,5 +2309,6 @@
   "Monthly · {}": "شهري · {}",
   "Annual · {}": "سنوي · {}",
   "5 Years · {}": "5 سنوات · {}",
-  "Lifetime · {}": "مدى الحياة · {}"
+  "Lifetime · {}": "مدى الحياة · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>لا يمكن تحميل أرقامك في الوقت الحالي.</b> يقوم FTM بإعادة الاتصال. لم يُفقد شيء."
 }

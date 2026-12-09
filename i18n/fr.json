@@ -2310,5 +2310,6 @@
   "Monthly · {}": "Mensuelle · {}",
   "Annual · {}": "Annuelle · {}",
   "5 Years · {}": "5 ans · {}",
-  "Lifetime · {}": "À vie · {}"
+  "Lifetime · {}": "À vie · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Vos chiffres ne peuvent pas être chargés pour le moment.</b> FTM se reconnecte. Rien n'est perdu."
 }

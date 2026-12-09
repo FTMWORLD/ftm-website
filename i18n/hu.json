@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Havi · {}",
   "Annual · {}": "Éves · {}",
   "5 Years · {}": "5 év · {}",
-  "Lifetime · {}": "Élethosszig · {}"
+  "Lifetime · {}": "Élethosszig · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A számai most nem tölthetők be.</b> Az FTM újra kapcsolódik. Semmi sem veszett el."
 }

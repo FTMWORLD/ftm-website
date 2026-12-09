@@ -2311,5 +2311,6 @@
   "Monthly · {}": "လစဉ် · {}",
   "Annual · {}": "နှစ်စဉ် · {}",
   "5 Years · {}": "၅ နှစ် · {}",
-  "Lifetime · {}": "တစ်သက်တာ · {}"
+  "Lifetime · {}": "တစ်သက်တာ · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>သင့်ကိန်းဂဏန်းများကို ယခု ဖွင့်မရပာ။</b> FTM ပြန်ချိတ်ဆက်နေသည်။ ဘာမှ ဆုံးရှုံးမှမရှိပာ။"
 }

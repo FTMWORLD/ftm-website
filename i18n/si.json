@@ -2309,5 +2309,6 @@
   "Monthly · {}": "මාසික · {}",
   "Annual · {}": "වාර්ෂික · {}",
   "5 Years · {}": "අවුරුදු 5 · {}",
-  "Lifetime · {}": "ජීවිත කාලය · {}"
+  "Lifetime · {}": "ජීවිත කාලය · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ඔංයෙ සංක්‍යා දැන් පූරණය කළ නොහැක.</b> FTM නැවත සම්බන්ධ වෙමින් සිටී. කිසිවක් නැති වී නැත."
 }

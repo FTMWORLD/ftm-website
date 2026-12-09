@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Місячний · {}",
   "Annual · {}": "Річний · {}",
   "5 Years · {}": "5 років · {}",
-  "Lifetime · {}": "Довічний · {}"
+  "Lifetime · {}": "Довічний · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваші показники зараз не завантажуються.</b> FTM перепідключається. Нічого не втрачено."
 }

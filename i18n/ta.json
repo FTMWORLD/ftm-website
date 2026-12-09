@@ -2309,5 +2309,6 @@
   "Monthly · {}": "மாதாந்திர · {}",
   "Annual · {}": "ஆண்டு · {}",
   "5 Years · {}": "5 ஆண்டுகள் · {}",
-  "Lifetime · {}": "வாழ்நாள் · {}"
+  "Lifetime · {}": "வாழ்நாள் · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>உங்கள் எண்கள் இப்போது ஏற்ற முடியவில்லை.</b> FTM மீண்டும் இணைகிறது. எதுவும் இழக்கப்படவில்லை."
 }

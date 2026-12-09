@@ -2311,5 +2311,6 @@
   "Monthly · {}": "Buwanan · {}",
   "Annual · {}": "Taunan · {}",
   "5 Years · {}": "5 Taon · {}",
-  "Lifetime · {}": "Panghabambuhay · {}"
+  "Lifetime · {}": "Panghabambuhay · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hindi ma-load ang iyong mga numero ngayon.</b> Muling kumokonekta ang FTM. Walang nawawala."
 }

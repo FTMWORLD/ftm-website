@@ -2311,5 +2311,6 @@
   "Monthly · {}": "ਮਾਸਿਕ · {}",
   "Annual · {}": "ਸਾਲਾਨਾ · {}",
   "5 Years · {}": "5 ਸਾਲ · {}",
-  "Lifetime · {}": "ਉਮਰ ਭਰ · {}"
+  "Lifetime · {}": "ਉਮਰ ਭਰ · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ਤੁਹਾਡੇ ਅੰਕੜੇ ਹੁਣ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦੇ।</b> FTM ਦੁਬਾਰਾ ਜੁੜ ਰਿਹਾ ਹੈ। ਕੁਝ ਵੀ ਗੁਆਚਿਆ ਨਹੀਂ।"
 }

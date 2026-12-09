@@ -2311,5 +2311,6 @@
   "Monthly · {}": "പ്രതിമാസം · {}",
   "Annual · {}": "വാർഷികം · {}",
   "5 Years · {}": "5 വർഷം · {}",
-  "Lifetime · {}": "ആജീവനാന്തം · {}"
+  "Lifetime · {}": "ആജീവനാന്തം · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>നിങ്ങളുടെ കണക്കുകൾ ഇപ്പോൾ ലോഡ് ചെയ്യാൻ കഴിയുന്നില്ല.</b> FTM വീണ്ടും ബന്ധിപ്പിക്കുന്നു. ഒന്നും നഷ്ടപ്പെട്ടിട്ടില്ല."
 }

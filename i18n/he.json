@@ -2311,5 +2311,6 @@
   "Monthly · {}": "חודשי · {}",
   "Annual · {}": "שנתי · {}",
   "5 Years · {}": "5 שנים · {}",
-  "Lifetime · {}": "לכל החיים · {}"
+  "Lifetime · {}": "לכל החיים · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>לא ניתן לטעון את הנתונים שלך כרגע.</b> FTM מתחבר מחדש. שום דבר לא אבד."
 }

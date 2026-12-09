@@ -12,6 +12,20 @@ const ROUTES = [['GET', 'me'], ['GET', 'entitlements'], ['GET', 'accounts'], ['G
 const fails = [];
 const ok = (cond, msg) => { console.log((cond ? 'OK     ' : 'BROKEN ') + msg); if (!cond) fails.push(msg); };
 
+// An outside service that is simply not answering (a 5xx, a timeout, a paused project) is an incident on their
+// side, not a fault in the website, and /api/v1/status already emails the support inbox with the service name
+// and the reason. Failing this run as well only sent the owner a second, empty "Run failed" mail (9 Dec 2026),
+// so such a service is reported here as an OUTAGE and does not fail the run. Anything that is ours to fix -- a
+// missing key in Vercel, a rejected key, a key without the right access, the homepage or the trust engine page
+// itself -- still fails loudly.
+const OURS = ['Website homepage', 'Trust engine page'];
+const notAnswering = d => /answered (?:0|5\d\d)\b|Not reachable|cannot be reached/.test(String(d || ''));
+const service = s => {
+  if (s.ok) return ok(true, 'service ' + s.name);
+  if (!OURS.includes(s.name) && notAnswering(s.detail)) return console.log('OUTAGE ' + s.name + ': ' + s.detail + ' (their side; the watchdog email covers it)');
+  ok(false, 'service ' + s.name + ': ' + s.detail);
+};
+
 (async () => {
   for (const [m, r] of ROUTES) {
     const res = await fetch(BASE + '/api/v1/customer/' + r, { method: m, headers: { 'content-type': 'application/json' }, body: m === 'GET' ? undefined : '{}' }).catch(e => ({ status: 0, text: async () => e.message }));
@@ -20,7 +34,7 @@ const ok = (cond, msg) => { console.log((cond ? 'OK     ' : 'BROKEN ') + msg); i
   }
   const st = await fetch(BASE + '/api/v1/status').then(r => r.json()).catch(() => null);
   ok(!!st, 'status page answers');
-  if (st) st.services.forEach(s => ok(s.ok, 'service ' + s.name + (s.ok ? '' : ': ' + s.detail)));
+  if (st) st.services.forEach(service);
 
   const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
   for (const [name, opts] of [['laptop', { viewport: { width: 1280, height: 900 } }], ['phone', devices['iPhone 13']]]) {

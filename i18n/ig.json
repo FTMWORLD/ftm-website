@@ -2311,5 +2311,6 @@
   "Monthly · {}": "Kwa ọnwa · {}",
   "Annual · {}": "Kwa afọ · {}",
   "5 Years · {}": "Afọ 5 · {}",
-  "Lifetime · {}": "Ndụ niile · {}"
+  "Lifetime · {}": "Ndụ niile · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Enweghị ike ibu ọnụọgụ gị ugbu a.</b> FTM na-ejikọ ọzọ. Ọdighị ihe furu efu."
 }

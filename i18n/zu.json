@@ -2311,5 +2311,6 @@
   "Monthly · {}": "Ngenyanga · {}",
   "Annual · {}": "Konyaka · {}",
   "5 Years · {}": "Iminyaka emi-5 · {}",
-  "Lifetime · {}": "Impilo yonke · {}"
+  "Lifetime · {}": "Impilo yonke · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Izinombolo zakho azikwazi ukulayishwa manje.</b> I-FTM iyaxhumeka kabusha. Akukho lutho olulahlekile."
 }

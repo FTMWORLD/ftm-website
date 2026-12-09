@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Maandelijks · {}",
   "Annual · {}": "Jaarlijks · {}",
   "5 Years · {}": "5 jaar · {}",
-  "Lifetime · {}": "Levenslang · {}"
+  "Lifetime · {}": "Levenslang · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Uw cijfers kunnen nu niet worden geladen.</b> FTM maakt opnieuw verbinding. Niets is verloren."
 }

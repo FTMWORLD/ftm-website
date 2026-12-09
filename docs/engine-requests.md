@@ -3,6 +3,30 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-018 (open) 2026-12-09
+**The engine was unreachable from the website for about five hours (9 Dec 2026)**
+From roughly 07:00 to at least 13:00 UTC on 9 December, `GET /api/v1/health` answered **530** (Cloudflare: the tunnel
+reached no origin). Not a timeout and not a 5xx from the engine itself: the request never arrived. Every customer call
+(`/customer/accounts`, `/customer/accounts/:id/stats`, `/history`, `/positions`) failed the same way, so the client area
+could show no figure at all. First red check 09:30 UTC, green at 06:39 UTC.
+
+Please check and tell us:
+1. Was the engine itself running during that window, or did it stop as well?
+2. What broke the tunnel (`cloudflared` restart, origin port, host reboot, certificate)?
+3. Can `cloudflared` be set to restart by itself on that host, and can the engine answer `/api/v1/health` on a second
+   route the website can fall back to?
+4. Does the engine keep a record of the trades taken in that window, so nothing is missing once it answers again?
+
+What the website did on its side, today, so no customer meets this again:
+- The client area now says plainly "Your figures cannot be loaded right now. FTM is reconnecting. Nothing is lost."
+  from the second failed attempt, in all 50 languages, with a Service status button.
+- No unconfirmed figure is ever printed as 0.00 any more: every amount and every percentage shows a dash until the
+  engine answers (one gate in the two shared formatters, `F.moneyIn` and `F.pctS`), and the "Updated just now" stamp
+  is hidden while nothing is confirmed. Test: `.github/tests/engine-outage.js`.
+- The hourly live check now reports an outside service that is not answering as an OUTAGE instead of failing the run;
+  the watchdog email (`/api/v1/status?alert=1`) stays the alarm, so the owner gets one real alert, not two.
+Applies to all accounts, past and future: yes
+
 ## REQ-017 (open) 2026-12-08
 **Open positions: take profit, stop loss and what each is worth (owner 8 Dec 2026)**
 The client area's Open positions list now has four columns: Market, Floating, Target profit, Estimated loss.

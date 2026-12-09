@@ -2311,5 +2311,6 @@
   "Monthly · {}": "ماهانه · {}",
   "Annual · {}": "سالانه · {}",
   "5 Years · {}": "۵ سال · {}",
-  "Lifetime · {}": "مادام‌العمر · {}"
+  "Lifetime · {}": "مادام‌العمر · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>اعداد شما در این لحطه بارگذاری نمی‌شوند.</b> FTM در حال اتصال مجدد است. چیزی از دست نرفته است."
 }

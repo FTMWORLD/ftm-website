@@ -2311,5 +2311,6 @@
   "Monthly · {}": "月額 · {}",
   "Annual · {}": "年間 · {}",
   "5 Years · {}": "5年 · {}",
-  "Lifetime · {}": "永久 · {}"
+  "Lifetime · {}": "永久 · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>現在、数値を読み込めません。</b>FTM が再接続しています。失われたものはありません。"
 }

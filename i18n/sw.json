@@ -2309,5 +2309,6 @@
   "Monthly · {}": "Kila mwezi · {}",
   "Annual · {}": "Mwaka · {}",
   "5 Years · {}": "Miaka 5 · {}",
-  "Lifetime · {}": "Maisha yote · {}"
+  "Lifetime · {}": "Maisha yote · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Takwimu zako haziwezi kupakiwa sasa.</b> FTM inaunganisha tena. Hakuna kilichopotea."
 }

@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Månadsvis · {}",
   "Annual · {}": "Årlig · {}",
   "5 Years · {}": "5 år · {}",
-  "Lifetime · {}": "Livstid · {}"
+  "Lifetime · {}": "Livstid · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Dina siffror kan inte laddas just nu.</b> FTM återansluter. Ingenting är förlorat."
 }

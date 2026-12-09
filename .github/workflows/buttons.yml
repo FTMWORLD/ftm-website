@@ -80,6 +80,7 @@ jobs:
           node .github/tests/realized-rows.js
           node .github/tests/disposable-email.js
           node .github/tests/unit-switch.js http://localhost:8765
+          node .github/tests/engine-outage.js http://localhost:8765
           node .github/tests/lb-unranked.js http://localhost:8765
           node .github/tests/why-card.js http://localhost:8765
           node .github/tests/why-no-trade.js http://localhost:8765

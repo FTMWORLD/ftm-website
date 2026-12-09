@@ -324,3 +324,34 @@ Sources (search summaries; interactivebrokers.com and robinhood.com are not read
 - FTM does better, and should say so louder: their agents are new, personal and untested, built by the member from a chat prompt, with no public record. FTM MACHINE is one fixed set of rules with seven years of real-tick history where every trade is public, the member's money stays in their own broker account, and FTM takes 0% of profit. "An agent you invented last night" against "rules tested on seven years, every trade public" is the comparison to make.
 - Ideas: (1) a short line on the homepage and in the 09:30 videos that answers the new competition head on, without naming them: tested rules with a public record, not a chat prompt that trades your money; (2) the already-listed "Ask here answers from the member's own figures" (28 Nov idea 1), which is IBKR's best idea and still unbuilt; (3) a "verified results" tick in Community when figures come from a connected account (7 Dec idea 1).
 - Built today: the staff console is no longer downloaded by visitors (see the sales log). Idea (1) is wording on sections the owner is redesigning himself this week, so it waits for him.
+
+### 9 Dec 2026 (daily review): eToro and Charles Schwab, round four — how the best admit a problem
+Chosen on purpose: our own engine was unreachable (Cloudflare 530) from about 07:00 UTC today, so the honest question was
+how the biggest names behave when a customer's figures cannot load. Sources: search summaries of each company's own
+releases and help pages plus news coverage (etoro.com and schwab.com refuse fetches from the review machine).
+- **eToro has the machinery.** A real public status page (status.etoro.com) with a component breakdown — platform, login,
+  charts, deposits — and a machine-readable incident history (history.rss) with a page per incident. The wording is
+  specific, not corporate: "users may be unable to open new positions, while closing existing positions work after
+  refreshing the page" (9 Oct 2026); "Login on web is currently unavailable for some clients" (26 Oct). In our window
+  one ~10-minute login incident on 25 Nov. They also publish monthly metrics including the ugly ones: 7 Dec said AUA
+  −6%, crypto trades −24%, interest-earning assets −18% next to funded accounts +18%, all labelled preliminary.
+- **Schwab has the discipline but no status page.** Their site went down in market hours on 17 Nov 2026 showing
+  customers an "Internal Server Error" page; >1,400 Downdetector reports by 10:20 ET, back by 10:38. Schwab called it a
+  "brief loading issue", said trading was uninterrupted, and pointed people at the mobile app — fast, specific, with a
+  working route out. But no cause, no incident record afterwards and, as far as can be confirmed, no public status page
+  at all: customers depended on Downdetector and the press. Separately they do publish execution-quality statistics on a
+  permanent URL (price improvement, average saving, execution speed) — though only for S&P 500 stocks, which is the
+  lesson in itself: selective scope undercuts a transparency claim.
+- **What FTM already does better.** We have an hourly public Service status with 90 days of history, uptime per service
+  and the incident list, open to members, with no Downdetector needed — Schwab, 500 times our size, does not. And from
+  today the client area answers the question neither of them documents anywhere: what the customer actually sees while
+  the figures cannot load. Both firms' research turned up no public documentation of stale-vs-zero-vs-error behaviour.
+  That is an empty space in the industry, not a solved problem — and showing 0.00 is what the industry quietly does.
+- **Ideas, in order of value.** (1) **Built today:** never print an unconfirmed figure as zero; dash plus a plain bar
+  plus the Service status button. (2) A risk figure next to every performance figure, computed by us and refreshed
+  daily, the way eToro's 1–10 Risk Score sits on every copyable investor — we have max_drawdown_closed_balance_pct and
+  the profile bands already, so this is mostly presentation. (3) A permanent page of our own operating numbers on a
+  fixed monthly cadence, published whether the month is up or down (eToro's and Schwab's one shared habit, and the
+  cheapest trust they own); the Letter from FTM is already automatic on the 2nd, so this is a page, not a new process.
+- Built today: idea (1), plus the hourly live check no longer mails the owner an empty "Run failed" for an outage on
+  someone else's side. Ideas (2) and (3) go on the list.

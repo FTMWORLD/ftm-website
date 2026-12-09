@@ -2309,5 +2309,6 @@
   "Monthly · {}": "Сарын · {}",
   "Annual · {}": "Жилийн · {}",
   "5 Years · {}": "5 жил · {}",
-  "Lifetime · {}": "Насан туршийн · {}"
+  "Lifetime · {}": "Насан туршийн · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Таны тоонуудыг одоогоор ачаалж болохгүй байна.</b> FTM дахин холбогдож байна. Юу ч алдагдаагүй."
 }

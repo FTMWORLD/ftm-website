@@ -2311,5 +2311,6 @@
   "Monthly · {}": "నెలవారీ · {}",
   "Annual · {}": "వార్షిక · {}",
   "5 Years · {}": "5 సంవత్సరాలు · {}",
-  "Lifetime · {}": "జీవితకాలం · {}"
+  "Lifetime · {}": "జీవితకాలం · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>మీ అంకెలు ఇప్పుడు లోడ్ కావడం లేదు.</b> FTM తిరిగి కనెక్ట్ అవుతోంది. ఏదీ పోలేదు."
 }

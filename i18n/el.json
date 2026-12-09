@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Μηνιαίο · {}",
   "Annual · {}": "Ετήσιο · {}",
   "5 Years · {}": "5 έτη · {}",
-  "Lifetime · {}": "Εφ' όρου ζωής · {}"
+  "Lifetime · {}": "Εφ' όρου ζωής · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Τα στοιχεία σας δεν μπορούν να φορτωθούν τώρα.</b> Το FTM επανασυνδέεται. Τίποτα δεν χάθηκε."
 }

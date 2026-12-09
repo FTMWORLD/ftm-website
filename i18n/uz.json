@@ -2312,5 +2312,6 @@
   "Monthly · {}": "Oylik · {}",
   "Annual · {}": "Yillik · {}",
   "5 Years · {}": "5 yil · {}",
-  "Lifetime · {}": "Umrbod · {}"
+  "Lifetime · {}": "Umrbod · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Raqamlaringizni hozir yuklab bo'lmaydi.</b> FTM qayta ulanmoqda. Hech narsa yo'qolmadi."
 }

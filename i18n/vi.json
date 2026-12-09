@@ -2310,5 +2310,6 @@
   "Monthly · {}": "Hàng tháng · {}",
   "Annual · {}": "Hằng năm · {}",
   "5 Years · {}": "5 năm · {}",
-  "Lifetime · {}": "Trọn đời · {}"
+  "Lifetime · {}": "Trọn đời · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hiện không thể tải các con số của bạn.</b> FTM đang kết nối lại. Không có gì bị mất."
 }

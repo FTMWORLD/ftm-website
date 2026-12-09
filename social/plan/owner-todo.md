@@ -86,3 +86,12 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    running FTM MACHINE to record 10 seconds on their phone saying what it did
    for them, in their own words. It beats every backtest figure we own, and it
    is the only thing a sceptic will pass on.
+
+⬜ **The FTM MACHINE engine has been unreachable since this morning (9 Dec 2026).**
+   Our engine health check has answered 530 (the Cloudflare tunnel reaches no
+   machine) since about 07:00 UTC — it was fine at 06:39. Customers' figures
+   cannot load. Ask Gospel / FTM ENGINE to check the engine host and restart
+   `cloudflared` on it, and to say whether the engine itself kept trading in
+   that window. The full question list is in docs/engine-requests.md (REQ-018).
+   The website side is already handled: the client area now says so plainly
+   instead of showing zeros.

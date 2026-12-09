@@ -2309,5 +2309,6 @@
   "Monthly · {}": "月繳 · {}",
   "Annual · {}": "年度 · {}",
   "5 Years · {}": "5 年 · {}",
-  "Lifetime · {}": "終身 · {}"
+  "Lifetime · {}": "終身 · {}",
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>目前無法載入您的數據。</b>FTM 正在重新連線。沒有任何遺失。"
 }

@@ -8,6 +8,9 @@ const BASE = process.argv[2] || 'http://localhost:8765';
   for (const vp of [{ w: 390, h: 844, n: 'phone' }, { w: 320, h: 640, n: 'small phone' }]) {
     const p = await b.newPage({ viewport: { width: vp.w, height: vp.h } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + '/index.html'); await p.waitForTimeout(800);
+    // The label's width is measured, so wait for the self-hosted font to be in use: with six browsers sharing the
+    // CPU the fallback font was still showing and the label read as wrapped (9 Dec 2026).
+    await p.evaluate(() => document.fonts.ready).catch(() => {}); await p.waitForTimeout(200);
     const on = () => p.evaluate(() => { const e = document.getElementById('mCta'); const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return e.classList.contains('on') && cs.opacity === '1' && r.width > 0; });
     ok(!(await on()), vp.n + ': hidden on the first screen');
     await p.evaluate(() => window.scrollTo({top:innerHeight * 1.6,behavior:'instant'})); await p.waitForTimeout(500);
