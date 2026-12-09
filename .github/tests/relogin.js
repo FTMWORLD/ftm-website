@@ -20,7 +20,11 @@ const stats={ok:true,history:hist.slice().reverse(),history_total:hist.length,de
       if(u.includes('/community')&&/"op":"check"/.test(pd)) return J({ok:true,staff:true,role:'owner'});
       if(u.includes('/staff')) return J({ok:true,stats:{},problems:[],at:new Date().toISOString()});
       return J({ok:true}); });
-    await p.goto(BASE+'/'); await p.waitForTimeout(700);
+    await p.goto(BASE+'/',{waitUntil:'load'});
+    // waitForFunction re-attaches after a navigation, so a redirect landing late on a loaded CI runner no longer
+    // destroys the context under the first evaluate (9 Dec 2026).
+    await p.waitForFunction(()=>window.FTM&&FTM.auth&&FTM.loadLive,null,{timeout:20000}).catch(()=>{});
+    await p.waitForTimeout(400);
     await p.evaluate(()=>{ const A=FTM.auth; A.getAccessToken=()=>Promise.resolve('tok'); A.signOut=()=>Promise.resolve(); A.signInWithPassword=(e)=>Promise.resolve({email:e,products:['auto'],name:'G'}); FTM.session={email:'ftmwebnation@gmail.com',products:['auto'],name:'G'}; });
     await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto'))); await p.waitForTimeout(3200);
     if(last==='staff'){ await p.waitForSelector('.nav-staff',{timeout:8000}).catch(()=>{}); await p.evaluate(()=>{ const n=document.querySelector('.nav-staff'); if(n) n.click(); }); }

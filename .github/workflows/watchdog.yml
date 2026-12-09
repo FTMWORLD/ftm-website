@@ -12,4 +12,13 @@ jobs:
           code=$(curl -s -o status.json -w '%{http_code}' 'https://www.ftmwealthnation.com/api/v1/status?alert=1')
           cat status.json
           echo
-          if [ "$code" != "200" ]; then echo "::error::FTM watchdog found a problem (HTTP $code)"; exit 1; fi
+          # 503 means the watchdog RAN and found a service down: it has already emailed the support inbox with the
+          # service name and the reason, so failing this run too would only add a second, empty "Run failed" mail
+          # (owner 1 Dec 2026: "I don't want to be receiving that emails"). Those are listed here as a warning.
+          if [ "$code" = "503" ]; then
+            echo "::warning::FTM watchdog found a service down — the alert email has the detail"
+            exit 0
+          fi
+          # Anything else (no answer, 500, 404, a redirect) means the watchdog itself could not run, so nobody was
+          # warned at all. That is a real failure and must be loud.
+          if [ "$code" != "200" ]; then echo "::error::FTM watchdog could not run (HTTP $code) — nobody was alerted"; exit 1; fi
