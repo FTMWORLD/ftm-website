@@ -861,3 +861,29 @@ api/v1/passkey.js (@simplewebauthn/server). Passkeys are stored in the Supabase 
 - ftm-calc.js M.range(a,b): the trade statistics of any period from the same history as the all-time figures (count, wins, win rate, profit factor, streaks, markets, % and money via seg, drawdown measured at closes like the engine). Test: .github/tests/period-range.js (all time = all-time figures exactly).
 - index.html F.pdRange / F.pdGet / F.pdFill / F.pdChanged: <select class="pd-sel" data-pd="<box>" [data-def="year"]>, options all, today, this week, last week, this month, last month, this year, last year; remembered per box on the device (localStorage ftm-pd-<box>). "All time" keeps the engine figures; other periods use range().
 - Boxes: dashboard Profit (default this year), Max drawdown, Win rate, By market, Trade count, Best win streak, Risk level; Performance By market, weekly boxes, trade results, time in trade, best/worst periods, Trade statistics; Calendar trades by hour; Sessions (both boxes share one period). Year/month tables and the calendar already show every period. Test: .github/tests/period-boxes.js (laptop, phone, small phone).
+
+## 00f. The autopilot batch and the brand tag (9 December 2026, evening batch)
+
+Two things were fixed in the 4-17 December autopilot batch.
+
+**The 10 December 20:30 TikTok clip had a tick at the end of the signature.** audiocheck.py
+reported "click at 15.290 s". Measured at 48 kHz: a 0.12 single-sample step with smooth sound on
+both sides, and the voice fell from rms 0.30 (peak 0.86) to the music floor inside one 10 ms
+frame. A spoken word decays over 50-150 ms, so the last word was cut, not finished. Rebuilt from
+the same spec file, so the words, figures, cover and vote are unchanged: audiocheck clean,
+COVER OK, -11.0 LUFS, true peak -1.23 dB, sig.wav 3.868 s (9 Dec: 3.866 s).
+
+Two measurement traps worth remembering. ffmpeg's `-ac 1` downmix sums the two channels and can
+read above 1.0 on a file that does not clip: astats on the real file said max level 0.868. And
+audiocheck loads at 48 kHz, so a 16 kHz extraction hides the single-sample steps it reports.
+
+**No post in the batch carried #FTMWealthNation.** The captions in social/plan/auto/posts.json
+were written on 3 and 8 December, before the 8 December order that every post on every network
+ends with the brand tag, last. 140 captions in that file and all 88 posts still scheduled in
+Metricool for 10-17 December were corrected, per platform: Instagram 5 tags with the brand last
+(#FTMMachine dropped to stay inside 5), TikTok lower case in place of #ftmmachine, YouTube 3 plus
+#shorts, LinkedIn 3 professional, Facebook the brand alone.
+
+Still open from this: the batch repeats the same tag block on consecutive days, which the
+8 December order also forbids ("no tag block is repeated two days running"). The tags now differ
+only by platform, not by day.
