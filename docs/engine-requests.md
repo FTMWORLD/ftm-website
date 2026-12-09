@@ -10,12 +10,19 @@ reached no origin). Not a timeout and not a 5xx from the engine itself: the requ
 (`/customer/accounts`, `/customer/accounts/:id/stats`, `/history`, `/positions`) failed the same way, so the client area
 could show no figure at all. First red check 09:30 UTC, green at 06:39 UTC.
 
-Please check and tell us:
-1. Was the engine itself running during that window, or did it stop as well?
-2. What broke the tunnel (`cloudflared` restart, origin port, host reboot, certificate)?
-3. Can `cloudflared` be set to restart by itself on that host, and can the engine answer `/api/v1/health` on a second
-   route the website can fall back to?
-4. Does the engine keep a record of the trades taken in that window, so nothing is missing once it answers again?
+**Cause found (owner's inbox, 9 Dec): the server was suspended for an unpaid invoice.** Contabo's card charge failed
+at 09:01 Berlin ("The credit card has insufficient funds"), their Payment Reminder the same minute says access to all
+subscriptions is suspended over an outstanding **31.30 EUR**, and Healthchecks.io recorded "FTM server" DOWN at 09:13
+Berlin. So this is not a `cloudflared` fault: the machine itself was switched off. It comes back when the 31.30 EUR is
+paid (my.contabo.com, Payment Method; customer ID in the owner's mail).
+
+Still to check once it is back:
+1. Did the engine stop cleanly, and are any trades or history rows missing for the window?
+2. Were positions left open at the broker while the engine could not watch them, and does it reconcile them on start?
+3. Can a second, cheap health route exist that does not depend on this one host, so an outage like this is visible as
+   "the host is off" rather than a Cloudflare error?
+4. Contabo pays by card on the 1st of the month: a standing balance or a second card would stop a late payment from
+   switching off the engine again. That is the owner's decision, not ours.
 
 What the website did on its side, today, so no customer meets this again:
 - The client area now says plainly "Your figures cannot be loaded right now. FTM is reconnecting. Nothing is lost."

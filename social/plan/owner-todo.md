@@ -87,11 +87,12 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    for them, in their own words. It beats every backtest figure we own, and it
    is the only thing a sceptic will pass on.
 
-⬜ **The FTM MACHINE engine has been unreachable since this morning (9 Dec 2026).**
-   Our engine health check has answered 530 (the Cloudflare tunnel reaches no
-   machine) since about 07:00 UTC — it was fine at 06:39. Customers' figures
-   cannot load. Ask Gospel / FTM ENGINE to check the engine host and restart
-   `cloudflared` on it, and to say whether the engine itself kept trading in
-   that window. The full question list is in docs/engine-requests.md (REQ-018).
-   The website side is already handled: the client area now says so plainly
-   instead of showing zeros.
+⬜ **PAY CONTABO 31.30 EUR — the FTM engine is switched off until you do (9 Dec 2026).**
+   Your card was declined at 09:01 this morning ("insufficient funds"), Contabo
+   suspended all your subscriptions, and the FTM server went down at 09:13. That
+   is why no customer's figures load. Go to my.contabo.com → Payment Method →
+   pay 31.30 EUR (PayPal paypal@contabo.com also works, subject "Payment for
+   Gospel Ubaka, Customer ID 292746"), then re-enable automatic card billing.
+   Tell me when it is paid and I will confirm the engine is answering again.
+   The website side is already handled: the client area says so plainly instead
+   of showing zeros. Questions for FTM ENGINE once it is back: docs/engine-requests.md (REQ-018).
