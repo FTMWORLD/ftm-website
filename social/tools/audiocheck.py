@@ -6,7 +6,8 @@ Finds what people hear as hiccups or glitches in a finished video:
   jumps     - the background level jumps by more than 12 dB from one 50 ms step to the next while nobody speaks
 python3 social/tools/audiocheck.py video.mp4 [MAXPAUSE=0.9]   -> prints findings, exit 1 if any
 For a video without a voice (stories, the 6 p.m. slides), check it before social/tools/signature.py appends the signature:
-Jon's line raises the voice threshold, so a music-only part before it can be reported as a "pause" that nobody hears."""
+Jon's line raises the voice threshold, so a music-only part before it can be reported as a "pause" that nobody hears:
+pass --music for a clip whose only speech is the signature (the daily stories), which skips the pause rule alone."""
 import sys, subprocess, numpy as np
 
 def load(path, sr=48000):
@@ -16,7 +17,7 @@ def load(path, sr=48000):
 
 def db(x): return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 
-def check(path, maxpause=0.9):
+def check(path, maxpause=0.9, music=False):
     a, sr = load(path); out = []
     n = len(a) / sr; hop = int(sr * .01)
     lv = np.array([db(a[i:i + hop]) for i in range(0, len(a) - hop, hop)])
@@ -40,7 +41,7 @@ def check(path, maxpause=0.9):
         vb.append(20 * np.log10(np.sqrt(np.mean(X[(f > 300) & (f < 3400)] ** 2)) + 1e-9))
     vb = np.array(vb); speech = vb > np.percentile(vb, 85) - 14
     idx = np.where(speech)[0]
-    if len(idx):
+    if len(idx) and not music:
         for p, q in zip(idx[:-1], idx[1:]):
             if (q - p) * .05 > maxpause: out.append('pause %.1f s at %.2f s' % ((q - p) * .05, p * .05))
     # level jumps: compare 250 ms blocks (a drum hit is short, a noise switching on or off lasts)
@@ -52,6 +53,9 @@ def check(path, maxpause=0.9):
     return out
 
 if __name__ == '__main__':
-    r = check(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else .9)
+    args = [a for a in sys.argv[2:] if a != '--music']
+    # --music: the clip carries music and only the signature is spoken, so gaps between spoken
+    # lines mean nothing there (9 Dec 2026). Dropouts, clicks and level jumps are still checked.
+    r = check(sys.argv[1], float(args[0]) if args else .9, music='--music' in sys.argv[2:])
     print('\n'.join(r) if r else 'clean: no dropouts, clicks, long pauses or level jumps')
     sys.exit(1 if r else 0)
