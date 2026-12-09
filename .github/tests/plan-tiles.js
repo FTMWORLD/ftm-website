@@ -28,6 +28,9 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(!st.pillsShown&&st.tiles.every(t=>!t.vis),n+'no plan boxes on the phone');
       ok(st.selBox>=120,n+'the drop-down is shown instead ('+Math.round(st.selBox)+'px wide)');
       ok(st.opts.length===4&&st.opts.every(o=>/\d/.test(o.txt)),n+'it lists every plan with its price '+JSON.stringify(st.opts.map(o=>o.txt)));
+      // 9 Dec 2026: with the drop-down visible again its plan names must be translated too (they are one
+      // string with the price, so they need the 'Monthly \u00b7 {}' pattern keys, not the bare plan name).
+      if(lang==='de') ok(st.opts.every(o=>!/^(Monthly|Annual|5 Years|Lifetime) /.test(o.txt)),n+'the plan names in the drop-down are translated '+JSON.stringify(st.opts.map(o=>o.txt)));
       const hrefs=new Set();
       for(const o of st.opts){
         await p.selectOption('#ppPlan',o.k); await p.waitForTimeout(150);
@@ -36,6 +39,17 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
         ok(r.now===r.price&&/^https:\/\/buy\.stripe\.com\//.test(r.href),n+o.k+' shows '+r.now+' and links to its Stripe page');
       }
       ok(hrefs.size===st.opts.length,n+'every plan has its own payment link');
+      // 9 Dec 2026: with the boxes gone the phone lost Annual's per-month figure, the one line that makes 499 euro readable.
+      const pm={};
+      for(const o of st.opts){
+        await p.selectOption('#ppPlan',o.k); await p.waitForTimeout(150);
+        pm[o.k]=await p.evaluate(()=>{ const e=document.getElementById('ppPm');
+          return (e&&!e.hidden&&getComputedStyle(e).display!=='none'&&e.offsetHeight)?e.textContent.trim():''; });
+      }
+      ok(/42/.test(pm.annual)&&pm.annual.length>4,n+'Annual still shows its per-month figure: '+JSON.stringify(pm.annual));
+      if(lang==='de') ok(!/a month/.test(pm.annual),n+'and it is translated: '+JSON.stringify(pm.annual));
+      ok(!pm['5y'],n+'5 Years does not repeat it (its own line already says about 33 euro a month)');
+      ok(!pm.monthly&&!pm.life,n+'Monthly and Lifetime show no per-month line');
       await p.selectOption('#ppPlan','annual'); await p.waitForTimeout(150);
     } else {
       ok(st.tiles.length===4&&st.tiles.every(t=>t.vis),n+'4 plan tiles are shown');
@@ -46,6 +60,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
         if(lang==='en') ok(T('annual').sm==='About 42€ a month'&&T('monthly').sm==='+1 extra month'&&T('life').sm==='Never pay again',n+'English value lines'); else ok(!/About|month free|Never pay/.test(st.tiles.map(t=>t.sm).join()),n+'value lines are translated'); }
       ok(st.tiles.filter(t=>t.on==='true').map(t=>t.k).join()==='annual',n+'Annual tile is the chosen one');
       ok(st.selBox<=1,n+'the drop-down itself is hidden (the tiles replace it)');
+      ok(await p.evaluate(()=>{ const e=document.getElementById('ppPm'); return !e||getComputedStyle(e).display==='none'; }),n+'the card repeats no per-month line (the tiles carry it)');
       for(const t of st.tiles){
         await p.click('#ppPills .pp-pill[data-k="'+t.k+'"]'); await p.waitForTimeout(120);
         const r=await p.evaluate(k=>{ const opt=[...document.querySelectorAll('#ppPlan option')].find(o=>o.value===k); return {sel:document.getElementById('ppPlan').value, now:document.getElementById('ppNow').textContent, price:(opt.textContent.split('·')[1]||'').trim(), href:document.getElementById('ppGo').getAttribute('href'), on:[...document.querySelectorAll('#ppPills .pp-pill')].filter(x=>x.getAttribute('aria-checked')==='true').map(x=>x.dataset.k)}; },t.k);
