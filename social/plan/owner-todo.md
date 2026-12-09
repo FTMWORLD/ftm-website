@@ -70,3 +70,19 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ✅ **Paid reach: agreed, waiting for funds (owner 8 Dec 2026: "We are going to do this... when money comes for this, I will let you know").** Not to be asked about again. Say the word and I set up TikTok Promote / Instagram Boost at €5–10 a day the same day. Until then we keep posting and work on making the videos hold people.
 
 - ⬜ **Add the missing investment years (9 Dec 2026).** In FTM staff → FTM shares → "+ Add an investment": 2021, 2022 and 2025. The date box is now a MONTH box (month and year only) and it tells you in words if something is missing.
+### 9 December 2026 — from the numbers (Metricool, our own data)
+
+⬜ **TikTok: open the app and look for a notice.** On 5 December our TikTok views
+   fell from about 129 a video to 1 a video and stayed there for four days. Tap
+   Profile > the three lines > Settings > Account, and also open each video from
+   5-8 December and look under it for a line like "This video is not eligible for
+   the For You feed" or "unoriginal content". Send me a screenshot of whatever
+   you see, even if it says nothing is wrong.
+⬜ **TikTok: tell me if the account is Personal or Business.** Settings >
+   Account. If it says Personal, switch it to Business (Settings > Account >
+   Switch to Business Account). We get no retention data at all on Personal, so
+   we are posting blind.
+⬜ **One real customer on camera, one true sentence.** Ask one person who is
+   running FTM MACHINE to record 10 seconds on their phone saying what it did
+   for them, in their own words. It beats every backtest figure we own, and it
+   is the only thing a sceptic will pass on.

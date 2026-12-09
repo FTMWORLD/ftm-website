@@ -54,3 +54,21 @@ Five a day, each with its own look (theme navy, paper, night, gold), format (new
 
 ## Weekly
 Every Monday: pull Metricool analytics for the last 7 days and update "What our own numbers say" with what worked and what did not.
+
+## What our own numbers proved (9 December 2026)
+
+Full working: social/plan/views-9dec.md. Three rules it adds:
+
+1. **A figure is not shareable.** 36 Instagram reels over 20 days earned 1 save
+   and 2 shares. People do not pass on a percentage. Before a video is built, it
+   must pass the share test: would a person send this to someone by name? If not,
+   it is a proof video, and proof videos do not travel. At least one video a week
+   is built for the share, not for the proof.
+2. **Skip rate is the only number that moves views.** Our reels with a 28-41%
+   three-second skip rate got 59-85 views; those at 58-90% got 8-17. Every reel
+   that opens on a human situation is in the first group, every one that opens on
+   a statement or a slide is in the second. This is why frame 1 is a person.
+3. **Shorten until completion is real.** Average watch time is 2.7-18.4 seconds
+   on videos of 23-36 seconds. A 25s video watched for 7s reads as a 28% video;
+   the same 7 seconds in a 15s video reads as 47%. Cut length before adding
+   content.
