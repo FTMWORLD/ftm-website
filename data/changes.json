@@ -858,5 +858,9 @@
   {
     "date": "2026-12-09",
     "text": "Your client area never shows an unconfirmed figure as zero. If FTM cannot reach the engine for a moment, a bar says so plainly, every amount shows a dash until the real figure arrives, and it clears by itself."
+  },
+  {
+    "date": "2026-12-09",
+    "text": "Community chat: messages sent at the same moment are now told apart properly, so a reaction, a reply or a deleted message always lands on the message you picked."
   }
 ]

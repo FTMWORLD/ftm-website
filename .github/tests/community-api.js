@@ -47,6 +47,14 @@ let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails+
     r=await call('tokB',{action:'unsend',mid:mA,t:t0}); ok(r[0]===200&&r[1].message.removed,'Marine removes her own message');
     r=await call('tokA',{action:'messages',mid:mB}); const rm=r[1].messages.find(x=>x.t===t0); ok(rm.removed&&rm.text===''&&!rm.reactions,'the removed message is gone for both');
     r=await call('tokA',{action:'profile',mid:mB}); ok(r[0]===200&&r[1].member.nickname==='Marine'&&'followers' in r[1].member,'tapping Marine in the chat opens her profile'); }
+  { // 9 Dec 2026: a message's t is its identity for reply, react and unsend. Messages sent in the same millisecond
+    // used to share one t, so the wrong one was found -- on a fast machine this removed someone else's message.
+    const ts=[]; for(let i=0;i<12;i++){ const q=await call('tokB',{action:'send',mid:mA,text:'burst '+i}); ts.push(q[1].message.t); }
+    ok(new Set(ts).size===12,'twelve messages sent back to back all get their own id ('+new Set(ts).size+' of 12)');
+    let r2=await call('tokB',{action:'unsend',mid:mA,t:ts[5]}); ok(r2[0]===200&&r2[1].message.removed,'the sender removes exactly one of them');
+    r2=await call('tokA',{action:'messages',mid:mB}); const left=r2[1].messages.filter(x=>/^burst /.test(x.text)).map(x=>x.text);
+    ok(left.length===11&&left.indexOf('burst 5')===-1,'only that one is gone, the other eleven are untouched ('+left.length+' left)');
+    r2=await call('tokA',{action:'unsend',mid:mB,t:ts[6]}); ok(r2[1].error==='NOT_YOURS','and the other person still cannot remove any of them'); }
   { // social feed
     const jpg='data:image/jpeg;base64,'+Buffer.from([0xFF,0xD8,0xFF,0xE0,1,2,3,4,0xFF,0xD9]).toString('base64');
     r=await call('tokA',{action:'post',text:'Gold closed strong today 📈',image:jpg}); ok(r[0]===200&&r[1].post.img&&r[1].post.author.nickname==='Tanaya','Tanaya posts a photo with text');

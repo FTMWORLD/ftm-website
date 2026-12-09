@@ -333,7 +333,13 @@ module.exports = async function handler(req, res) {
       if (!paidNow) return res.status(403).json({ ok: false, error: 'READ_ONLY' });
       const now = Date.now(), hits = (sent.get(me) || []).filter(t => now - t < 864e5); if (hits.length >= 200) return res.status(429).json({ ok: false, error: 'RATE_LIMIT' });
       hits.push(now); sent.set(me, hits);
-      const at = new Date().toISOString(), nm = { f: me, x: text, t: at };
+      // A message's t IS its identity: reply, react and unsend all find it with msgs.filter(z => z.t === t)[0].
+      // Two messages sent in the same millisecond shared one t, so the wrong message could be reacted to, quoted
+      // or removed -- whoever's message came first in the thread won. t stays an ISO time (the client shows it as
+      // one); it is only nudged forward until it is free in this thread. Found 9 Dec 2026 by community-api.js.
+      let at = new Date().toISOString();
+      while (th.msgs.some(z => z.t === at)) at = new Date(Date.parse(at) + 1).toISOString();
+      const nm = { f: me, x: text, t: at };
       const q = body.reply ? th.msgs.filter(x => x.t === String(body.reply) && !x.d)[0] : null; if (q) nm.q = { f: q.f, x: Array.from(q.x).slice(0, 90).join(''), t: q.t };
       th.msgs.push(nm); if (th.msgs.length > 500) th.msgs = th.msgs.slice(-500);
       const inbox = async (a, b) => { const ib = await S.read('inbox/' + a + '.json', { threads: {} }); ib.threads[b] = Object.assign({}, ib.threads[b], { last: text.slice(0, 120), from: me, t: at }, a === me ? { read: at } : {}); await S.write('inbox/' + a + '.json', ib); };
