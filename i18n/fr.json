@@ -2312,5 +2312,7 @@
   "5 Years · {}": "5 ans · {}",
   "Lifetime · {}": "À vie · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Vos chiffres ne peuvent pas être chargés pour le moment.</b> FTM se reconnecte. Rien n'est perdu.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Les prix en direct n'arrivent pas en ce moment.</b> Votre solde et vos trades clôturés sont exacts. Les chiffres de marché ne sont pas à jour."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Les prix en direct n'arrivent pas en ce moment.</b> Votre solde et vos trades clôturés sont exacts. Les chiffres de marché ne sont pas à jour.",
+  "Create your account": "Créez votre compte",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Oui. Créez-en un depuis Connexion, puis Créez votre compte. Vous recevez les actualités FTM par e-mail et l'accès à l'espace client. Relier un compte de trading nécessite un plan."
 }

@@ -883,5 +883,6 @@
   "date": "2026-12-10",
   "text": "The service status page now also shows whether FTM MACHINE is receiving live market prices, not only whether the engine answers, so a silent price feed is visible straight away."
  },
-  {"date": "2026-12-10", "text": "When live market prices are not arriving, the client area now says so and stops showing the open-trade figure as current. Your balance and your closed trades stay exact."}
+  {"date": "2026-12-10", "text": "When live market prices are not arriving, the client area now says so and stops showing the open-trade figure as current. Your balance and your closed trades stay exact."},
+  {"date": "2026-12-10", "text": "The sign-up window now says “Create your account” instead of “Create a free account”. Nothing about opening an account changed: it still needs no card."}
 ]

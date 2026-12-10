@@ -2313,5 +2313,7 @@
   "5 Years · {}": "៥ ឆ្នាំ · {}",
   "Lifetime · {}": "ពេញមួយជីវិត · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>មិនអាច​ផ្ទុក​លេខរបស់អ្នកបានទេ​នៅពេលនេះ។</b> FTM កំពុងភ្ជាប់ញើងវិញ។ គ្មានអ្វីបាត់បង់ទេ។",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>តម្លៃផ្សាយបន្តផ្ទាល់មិនមកដល់ទេនៅពេលនេះ។</b> សមតុល្យ និងការជួញដូរដែលបានបិទរបស់អ្នកត្រឹមត្រូវ។ លេខទីផ្សារមិនទាន់សម័យទេ។"
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>តម្លៃផ្សាយបន្តផ្ទាល់មិនមកដល់ទេនៅពេលនេះ។</b> សមតុល្យ និងការជួញដូរដែលបានបិទរបស់អ្នកត្រឹមត្រូវ។ លេខទីផ្សារមិនទាន់សម័យទេ។",
+  "Create your account": "បង្កើតគណនីរបស់អ្នក",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "បាទ/ចាស។ បង្កើតមួយពីការចូល បន្ទាប់មកបង្កើតគណនីរបស់អ្នក។ អ្នកទទួលបានព័ត៌មានថ្មី FTM តាមអ៊ីមែល និងការចូលទៅកន្លែងអតិថិជន។ ការភ្ជាប់គណនីជួញដូរត្រូវការគម្រោង។"
 }

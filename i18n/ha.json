@@ -2313,5 +2313,7 @@
   "5 Years · {}": "Shekaru 5 · {}",
   "Lifetime · {}": "Na rayuwa · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ba za a iya loda lambobinku a yanzu ba.</b> FTM na sake haɕawa. Ba a rasa kome ba.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Farashin kai tsaye ba ya zuwa yanzu.</b> Ma'aunin ku da cinikin da aka rufe daidai ne. Alkaluman kasuwa ba na yanzu ba ne."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Farashin kai tsaye ba ya zuwa yanzu.</b> Ma'aunin ku da cinikin da aka rufe daidai ne. Alkaluman kasuwa ba na yanzu ba ne.",
+  "Create your account": "Ƙirƙiri asusunka",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Haka ne. Ƙirƙiri ɗaya daga Shiga, sannan Ƙirƙiri asusunka. Kana samun sabuntawar FTM ta imel da damar shiga yankin abokin ciniki. Haɗa asusun ciniki yana buƙatar shiri."
 }

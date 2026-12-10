@@ -2314,5 +2314,7 @@
   "5 Years · {}": "5 év · {}",
   "Lifetime · {}": "Élethosszig · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A számai most nem tölthetők be.</b> Az FTM újra kapcsolódik. Semmi sem veszett el.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Az élő árak jelenleg nem érkeznek meg.</b> Az egyenlege és a lezárt kötései pontosak. A piaci adatok nem aktuálisak."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Az élő árak jelenleg nem érkeznek meg.</b> Az egyenlege és a lezárt kötései pontosak. A piaci adatok nem aktuálisak.",
+  "Create your account": "Hozza létre a fiókját",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Igen. Hozzon létre egyet a Bejelentkezésből, majd Hozza létre a fiókját. E-mailben megkapja az FTM híreit, és hozzáférést kap az ügyfélzónához. Kereskedési fiók összekapcsolásához előfizetés kell."
 }

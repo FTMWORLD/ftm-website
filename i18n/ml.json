@@ -2313,5 +2313,7 @@
   "5 Years · {}": "5 വർഷം · {}",
   "Lifetime · {}": "ആജീവനാന്തം · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>നിങ്ങളുടെ കണക്കുകൾ ഇപ്പോൾ ലോഡ് ചെയ്യാൻ കഴിയുന്നില്ല.</b> FTM വീണ്ടും ബന്ധിപ്പിക്കുന്നു. ഒന്നും നഷ്ടപ്പെട്ടിട്ടില്ല.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ലൈവ് വിലകൾ ഇപ്പോൾ എത്തുന്നില്ല.</b> നിങ്ങളുടെ ബാലൻസും ക്ലോസ് ചെയ്ത ട്രേഡുകളും കൃത്യമാണ്. വിപണി കണക്കുകൾ നിലവിലുള്ളതല്ല."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ലൈവ് വിലകൾ ഇപ്പോൾ എത്തുന്നില്ല.</b> നിങ്ങളുടെ ബാലൻസും ക്ലോസ് ചെയ്ത ട്രേഡുകളും കൃത്യമാണ്. വിപണി കണക്കുകൾ നിലവിലുള്ളതല്ല.",
+  "Create your account": "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "അതെ. ലോഗ് ഇൻ എന്നതിൽ നിന്ന് ഒന്ന് സൃഷ്ടിക്കുക, തുടർന്ന് നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക. ഇമെയിലിൽ FTM വാർത്തകളും ക്ലയന്റ് ഏരിയയിലേക്കുള്ള പ്രവേശനവും ലഭിക്കും. ട്രേഡിംഗ് അക്കൗണ്ട് ബന്ധിപ്പിക്കാൻ ഒരു പ്ലാൻ വേണം."
 }

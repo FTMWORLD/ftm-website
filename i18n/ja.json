@@ -2313,5 +2313,7 @@
   "5 Years · {}": "5年 · {}",
   "Lifetime · {}": "永久 · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>現在、数値を読み込めません。</b>FTM が再接続しています。失われたものはありません。",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ライブ価格が現在届いていません。</b> 残高と決済済み取引は正確です。市場の数値は最新ではありません。"
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ライブ価格が現在届いていません。</b> 残高と決済済み取引は正確です。市場の数値は最新ではありません。",
+  "Create your account": "アカウントを作成",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "はい。ログインから作成し、次にアカウントを作成してください。FTMの最新情報がメールで届き、クライアントエリアにアクセスできます。取引口座の連携にはプランが必要です。"
 }

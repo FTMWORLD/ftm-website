@@ -2314,5 +2314,7 @@
   "5 Years · {}": "5 jaar · {}",
   "Lifetime · {}": "Levenslang · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Uw cijfers kunnen nu niet worden geladen.</b> FTM maakt opnieuw verbinding. Niets is verloren.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Live koersen komen op dit moment niet binnen.</b> Uw saldo en gesloten trades zijn exact. Marktcijfers zijn niet actueel."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Live koersen komen op dit moment niet binnen.</b> Uw saldo en gesloten trades zijn exact. Marktcijfers zijn niet actueel.",
+  "Create your account": "Maak uw account aan",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ja. Maak er een aan via Inloggen en daarna Maak uw account aan. U ontvangt FTM-nieuws per e-mail en toegang tot het klantgedeelte. Een handelsaccount koppelen vereist een abonnement."
 }

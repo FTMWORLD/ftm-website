@@ -2314,5 +2314,7 @@
   "5 Years · {}": "5 yil · {}",
   "Lifetime · {}": "Umrbod · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Raqamlaringizni hozir yuklab bo'lmaydi.</b> FTM qayta ulanmoqda. Hech narsa yo'qolmadi.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Jonli narxlar hozir kelmayapti.</b> Balansingiz va yopilgan savdolaringiz aniq. Bozor raqamlari joriy emas."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Jonli narxlar hozir kelmayapti.</b> Balansingiz va yopilgan savdolaringiz aniq. Bozor raqamlari joriy emas.",
+  "Create your account": "Hisobingizni yarating",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ha. Kirishdan bittasini yarating, so'ng Hisobingizni yarating. FTM yangiliklarini elektron pochta orqali olasiz va mijozlar bo'limiga kirasiz. Savdo hisobini bog'lash uchun reja kerak."
 }

@@ -2313,5 +2313,7 @@
   "5 Years · {}": "5 שנים · {}",
   "Lifetime · {}": "לכל החיים · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>לא ניתן לטעון את הנתונים שלך כרגע.</b> FTM מתחבר מחדש. שום דבר לא אבד.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>מחירים בזמן אמת אינם מתקבלים כרגע.</b> היתרה שלך והעסקאות הסגורות מדויקות. נתוני השוק אינם מעודכנים."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>מחירים בזמן אמת אינם מתקבלים כרגע.</b> היתרה שלך והעסקאות הסגורות מדויקות. נתוני השוק אינם מעודכנים.",
+  "Create your account": "צור את החשבון שלך",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "כן. צור אחד מתוך התחברות, ואז צור את החשבון שלך. תקבל עדכוני FTM במייל וגישה לאזור הלקוחות. חיבור חשבון מסחר דורש מסלול."
 }

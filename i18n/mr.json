@@ -2313,5 +2313,7 @@
   "5 Years · {}": "5 वर्षे · {}",
   "Lifetime · {}": "आजीवन · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>तुमचे आकडे सध्या लोड होऊ शकत नाहीत.</b> FTM पुन्हा जोडत आहे. काहीही हरवले नाही.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>लाइव्ह किंमती आत्ता येत नाहीत.</b> तुमची शिल्लक आणि बंद झालेले ट्रेड अचूक आहेत. बाजाराचे आकडे चालू नाहीत."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>लाइव्ह किंमती आत्ता येत नाहीत.</b> तुमची शिल्लक आणि बंद झालेले ट्रेड अचूक आहेत. बाजाराचे आकडे चालू नाहीत.",
+  "Create your account": "तुमचे खाते तयार करा",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "होय. लॉग इनमधून एक तयार करा, नंतर तुमचे खाते तयार करा. तुम्हाला ईमेलवर FTM अपडेट्स आणि क्लायंट एरियामध्ये प्रवेश मिळतो. ट्रेडिंग खाते जोडण्यासाठी प्लॅन आवश्यक आहे."
 }

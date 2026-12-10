@@ -2311,5 +2311,7 @@
   "5 Years · {}": "5 ஆண்டுகள் · {}",
   "Lifetime · {}": "வாழ்நாள் · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>உங்கள் எண்கள் இப்போது ஏற்ற முடியவில்லை.</b> FTM மீண்டும் இணைகிறது. எதுவும் இழக்கப்படவில்லை.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>நேரடி விலைகள் இப்போது வரவில்லை.</b> உங்கள் இருப்பு மற்றும் மூடப்பட்ட வர்த்தகங்கள் துல்லியமானவை. சந்தை எண்கள் தற்போதையவை அல்ல."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>நேரடி விலைகள் இப்போது வரவில்லை.</b> உங்கள் இருப்பு மற்றும் மூடப்பட்ட வர்த்தகங்கள் துல்லியமானவை. சந்தை எண்கள் தற்போதையவை அல்ல.",
+  "Create your account": "உங்கள் கணக்கை உருவாக்குங்கள்",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ஆம். உள்நுழைவில் ஒன்றை உருவாக்கி, பிறகு உங்கள் கணக்கை உருவாக்குங்கள். மின்னஞ்சலில் FTM புதுப்பிப்புகளும் வாடிக்கையாளர் பகுதிக்கான அணுகலும் கிடைக்கும். வர்த்தகக் கணக்கை இணைக்க ஒரு திட்டம் தேவை."
 }

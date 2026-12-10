@@ -2314,5 +2314,7 @@
   "5 Years · {}": "5 ani · {}",
   "Lifetime · {}": "Pe viață · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Cifrele dumneavoastră nu pot fi încărcate acum.</b> FTM se reconectează. Nimic nu este pierdut.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Prețurile în timp real nu ajung în acest moment.</b> Soldul și tranzacțiile închise sunt exacte. Cifrele de piață nu sunt actuale."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Prețurile în timp real nu ajung în acest moment.</b> Soldul și tranzacțiile închise sunt exacte. Cifrele de piață nu sunt actuale.",
+  "Create your account": "Creați-vă contul",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Da. Creați unul din Conectare, apoi Creați-vă contul. Primiți noutăți FTM prin e-mail și acces la zona de client. Conectarea unui cont de tranzacționare necesită un plan."
 }

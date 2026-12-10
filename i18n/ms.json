@@ -2313,5 +2313,7 @@
   "5 Years · {}": "5 Tahun · {}",
   "Lifetime · {}": "Seumur hidup · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Angka anda tidak dapat dimuatkan sekarang.</b> FTM sedang menyambung semula. Tiada apa yang hilang.",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Harga langsung tidak diterima sekarang.</b> Baki dan dagangan tertutup anda adalah tepat. Angka pasaran bukan terkini."
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Harga langsung tidak diterima sekarang.</b> Baki dan dagangan tertutup anda adalah tepat. Angka pasaran bukan terkini.",
+  "Create your account": "Buat akaun anda",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ya. Buat satu dari Log masuk, kemudian Buat akaun anda. Anda menerima berita FTM melalui e-mel dan akses ke kawasan pelanggan. Memaut akaun dagangan memerlukan pelan."
 }

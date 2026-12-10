@@ -2311,5 +2311,7 @@
   "5 Years · {}": "5 年 · {}",
   "Lifetime · {}": "終身 · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>目前無法載入您的數據。</b>FTM 正在重新連線。沒有任何遺失。",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>即時價格目前沒有傳入。</b>您的餘額與已平倉交易是準確的。市場數據不是最新的。"
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>即時價格目前沒有傳入。</b>您的餘額與已平倉交易是準確的。市場數據不是最新的。",
+  "Create your account": "建立您的帳戶",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "是的。從登入處建立一個，然後建立您的帳戶。您會透過電子郵件收到 FTM 的最新消息，並可進入客戶專區。連結交易帳戶需要方案。"
 }

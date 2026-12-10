@@ -2313,5 +2313,7 @@
   "5 Years · {}": "၅ နှစ် · {}",
   "Lifetime · {}": "တစ်သက်တာ · {}",
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>သင့်ကိန်းဂဏန်းများကို ယခု ဖွင့်မရပာ။</b> FTM ပြန်ချိတ်ဆက်နေသည်။ ဘာမှ ဆုံးရှုံးမှမရှိပာ။",
-  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>တိုက်ရိုက်စျေးနှုန်းများ ယခု မရောက်ရှိပါ။</b> သင့်လက်ကျန်နှင့် ပိတ်ပြီးသော အရောင်းအဝယ်များ တိကျပါသည်။ စျေးကွက်ကိန်းဂဏန်းများ လက်ရှိအချိန် မဟုတ်ပါ။"
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>တိုက်ရိုက်စျေးနှုန်းများ ယခု မရောက်ရှိပါ။</b> သင့်လက်ကျန်နှင့် ပိတ်ပြီးသော အရောင်းအဝယ်များ တိကျပါသည်။ စျေးကွက်ကိန်းဂဏန်းများ လက်ရှိအချိန် မဟုတ်ပါ။",
+  "Create your account": "သင့်အကောင့်ကို ဖန်တီးပါ",
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ဟုတ်ကဲ့။ လော့ဂ်အင်မှ တစ်ခုဖန်တီးပြီး၊ ထို့နောက် သင့်အကောင့်ကို ဖန်တီးပါ။ FTM အပ်ဒိတ်များကို အီးမေးလ်ဖြင့် ရရှိပြီး ဝယ်ယူသူနေရာကို ဝင်ရောက်နိုင်ပါသည်။ ကုန်သွယ်မှုအကောင့် ချိတ်ဆက်ရန် အစီအစဉ်တစ်ခု လိုအပ်ပါသည်။"
 }
