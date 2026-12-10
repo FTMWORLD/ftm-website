@@ -166,12 +166,15 @@ module.exports = async function handler(req, res) {
       const R0 = require('../_lib/results'), DC = require('../_lib/dayCache'), [y0, m0, d0] = day.split('-').map(Number);
       if (!c && req.query.preview !== '1' && R0.midnight(y0, m0, d0, R0.TZ) + 864e5 > Date.now()) return res.status(404).json({ ok: false, error: 'NOT_POSTED_YET' });
       // one shared cache of the master's day results (api/_lib/dayCache.js, 1 Dec 2026): the master's statistics are loaded at most once an hour
-      let D = null;
+      let D = null, offline = false;
       try { const got = await DC.get(S, async () => { const mm = await within(20000, R0.master(admin), 'master'); dayMemo = { at: Date.now(), h: mm.h, reader: mm.reader }; return mm; }, day, { preview: req.query.preview === '1' });
-        D = got.data; if (got.reader) dayMemo.reader = got.reader; } catch (e) { D = null; }
+        D = got.data; offline = got.from === 'offline'; if (got.reader) dayMemo.reader = got.reader; } catch (e) { D = null; }
       if (!c) c = D && D.c; if (!c) throw new Error('NO_DAY');
       const rows = c.rows || [], wins = rows.filter(r => r.pl > 0).length, losses = rows.filter(r => r.pl < 0).length;
       let mtd = D ? D.mtd : null, balance = D ? D.balance : null, cal = D ? D.cal : null, last24 = req.query.last24 === '1' && D ? D.last24 : null;
+      // the engine unreachable (10 Dec 2026): the dated day results we already hold are still true and keep the homepage's live
+      // cards alive, but the figures that claim "right now" are not served from before the outage, so nothing posts a stale month or last-24-hours
+      if (offline) { mtd = null; balance = null; last24 = null; }
       // open trades right now (owner 20 Nov: the 23:00 post shows the floating P/L, money and % of the balance), straight from the engine
       let floating = null;
       try {

@@ -862,5 +862,9 @@
   {
     "date": "2026-12-09",
     "text": "Community chat: messages sent at the same moment are now told apart properly, so a reaction, a reply or a deleted message always lands on the message you picked."
+  },
+  {
+    "date": "2026-12-10",
+    "text": "If our results server cannot be reached for a while, the live figures on the website now stay on screen with the last ones we loaded, instead of disappearing. Nothing is ever estimated, and the result posts still wait for the real numbers."
   }
 ]

@@ -44,9 +44,16 @@ async function get(S, master, day, o) {
   const has = W && W.days && W.days[day];
   if (has && now - W.at < TTL && !(o && o.preview && previewRefresh(W, now))) return { data: W.days[day], from: 'cache' };
   let lock = null; try { lock = await S.read(LOCKF, null); } catch (e) { lock = null; }
-  if (has && lock && now - lock.at < LOCK) return { data: W.days[day], from: 'stale' };
+  if (has && lock && now - lock.at < LOCK) return { data: W.days[day], from: lock.failed ? 'offline' : 'stale', at: W.at };
   try { await S.write(LOCKF, { at: now }); } catch (e) { /* no lock: still only this instance's one load */ }
-  const mm = await master();
+  /* the engine unreachable (10 Dec 2026): serve the day we already hold rather than nothing, so the homepage's live
+     results and the social day reads stay up through an outage. Not for preview reads: the 6 p.m. and Saturday posts
+     must fail loudly rather than publish figures from before the outage. */
+  let mm; try { mm = await master(); } catch (e) {
+    try { await S.write(LOCKF, { at: now, failed: true }); } catch (e2) { /* the next instance simply tries again */ }
+    if (has && !(o && o.preview)) return { data: W.days[day], from: 'offline', at: W.at };
+    throw e;
+  }
   const N = build(mm.h, day, now);
   try { await S.write(FILE, N); } catch (e) { /* the result is still served */ }
   return { data: N.days[day] || null, from: 'fresh', h: mm.h, reader: mm.reader };

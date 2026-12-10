@@ -32,6 +32,19 @@ const master=async()=>{ loads++; return { h, reader:{id:'r'} }; };
   const r7=await DC.get(S,master,day,{now:six+2000e3}); ok(r7.from==='cache'&&loads===before+1,'a normal read after it is served from the cache ('+r7.from+')');
   // the engine down and nothing cached: the error reaches the caller (the API answers UNAVAILABLE), no loop
   const S2={ async read(){ return null; }, async write(){} }; let threw=false; try{ await DC.get(S2,async()=>{ throw new Error('ENGINE_DOWN'); },day,{now:T0}); }catch(e){ threw=true; } ok(threw,'engine down with an empty cache: the error is reported, nothing invented');
+  // the engine down with the day in the cache (10 Dec 2026): the homepage's live results and the social day reads keep
+  // the figures we already hold, instead of going blank, for as long as the outage lasts
+  const down=async()=>{ throw new Error('ENGINE_DOWN'); }; await S.write(DC.LOCKF,{at:0}); const far=T0+40*864e5;
+  const r8=await DC.get(S,down,day,{now:far});
+  ok(r8.from==='offline'&&r8.data&&r8.data.cal&&r8.data.cal.length===1,'engine down, day in the cache: the dated figures we hold are served, not nothing ('+r8.from+')');
+  // the instance right behind it is held off by the lock, and must know the refresh failed too, or it would hand out the
+  // month-to-date and balance from before the outage as if they were current
+  const r8b=await DC.get(S,down,day,{now:far+1000}); ok(r8b.from==='offline','an instance held off by the lock after a failed refresh also reports the outage ('+r8b.from+')');
+  await S.write(DC.LOCKF,{at:0});
+  const r9=await DC.get(S,down,'2026-11-20',{now:far}); ok(r9.data&&r9.from==='offline','every day of the window keeps its figures through the outage ('+r9.from+')');
+  // but a preview read (the 6 p.m. and Saturday posts) still fails, so no post goes out with figures from before the outage
+  await S.write(DC.LOCKF,{at:0});
+  let pThrew=false; try{ await DC.get(S,down,day,{now:far,preview:true}); }catch(e){ pThrew=true; } ok(pThrew,'engine down: a preview read still fails, so no post publishes figures from before the outage');
   // the file holds the window: 45 days plus the requested day
   const W=JSON.parse(bucket[DC.FILE]); ok(Object.keys(W.days).length>=46,'the shared file holds the last 45 days ('+Object.keys(W.days).length+')');
   console.log(fails?'FAILED: '+fails:'DAY CACHE OK'); process.exit(fails?1:0);
