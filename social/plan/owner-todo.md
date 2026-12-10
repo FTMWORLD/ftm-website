@@ -88,12 +88,19 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    is the only thing a sceptic will pass on.
 
 ✅ **PAY CONTABO 31.30 EUR — the FTM engine is switched off until you do (9 Dec 2026).** Paid; the server is back.
-⬜ **Tell FTM ENGINE to restart the market data feed (10 Dec 2026).** The server is back and the engine answers, but
-   it is receiving no prices on any market, Bitcoin included, so FTM MACHINE is not trading and the 2 trades still
-   open are not being managed. Nothing else on the site can fix this.
+✅ **Tell FTM ENGINE to restart the market data feed (10 Dec 2026).** Nothing for you to do: FTM ENGINE found it and
+   fixed it at 12:37 Berlin (the feed terminal had not logged back in after MT5 updated itself), and they added an
+   alert to your phone if it ever goes silent for 10 minutes again. Checked live: all 5 markets ticking, the 2 open
+   trades are being managed.
 ⬜ **Send the outage email to every account (10 Dec 2026).** The text is ready in docs/outage-email-10-dec.md. Staff
    console > Broadcast > segment "everyone" > email. Choose the first paragraph you prefer before sending (the file
    gives two: one that keeps the unpaid bill private, one that says it plainly).
+⬜ **One decision: should visitors (not just members) see that FTM MACHINE is trading right now?** A small live strip
+   near the top of the homepage, no account needed: "trading now, 5 markets open". It is the one thing a backtest
+   cannot fake, and it is what a sceptic is looking for. The catch: on a day like today it would have to say
+   something honest, so visitors would see our outages too. Reply "yes, show it" or "no" — and if yes, whether an
+   outage says "prices are not arriving" or the strip just goes quiet.
+
 ⬜ **Put the hosting on automatic payment with a second card behind it (10 Dec 2026).** This outage cost the master
    account 6.29% in a day; automatic payment is what stops it repeating.
    Your card was declined at 09:01 this morning ("insufficient funds"), Contabo

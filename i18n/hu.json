@@ -2313,5 +2313,6 @@
   "Annual · {}": "Éves · {}",
   "5 Years · {}": "5 év · {}",
   "Lifetime · {}": "Élethosszig · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A számai most nem tölthetők be.</b> Az FTM újra kapcsolódik. Semmi sem veszett el."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A számai most nem tölthetők be.</b> Az FTM újra kapcsolódik. Semmi sem veszett el.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Az élő árak jelenleg nem érkeznek meg.</b> Az egyenlege és a lezárt kötései pontosak. A piaci adatok nem aktuálisak."
 }

@@ -2313,5 +2313,6 @@
   "Annual · {}": "Årlig · {}",
   "5 Years · {}": "5 år · {}",
   "Lifetime · {}": "Livstid · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Dina siffror kan inte laddas just nu.</b> FTM återansluter. Ingenting är förlorat."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Dina siffror kan inte laddas just nu.</b> FTM återansluter. Ingenting är förlorat.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Live-priser kommer inte in just nu.</b> Ditt saldo och dina stängda affärer är exakta. Marknadssiffror är inte aktuella."
 }

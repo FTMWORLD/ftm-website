@@ -2312,5 +2312,6 @@
   "Annual · {}": "שנתי · {}",
   "5 Years · {}": "5 שנים · {}",
   "Lifetime · {}": "לכל החיים · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>לא ניתן לטעון את הנתונים שלך כרגע.</b> FTM מתחבר מחדש. שום דבר לא אבד."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>לא ניתן לטעון את הנתונים שלך כרגע.</b> FTM מתחבר מחדש. שום דבר לא אבד.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>מחירים בזמן אמת אינם מתקבלים כרגע.</b> היתרה שלך והעסקאות הסגורות מדויקות. נתוני השוק אינם מעודכנים."
 }

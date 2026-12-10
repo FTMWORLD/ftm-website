@@ -2312,5 +2312,6 @@
   "Annual · {}": "ዓመታዊ · {}",
   "5 Years · {}": "5 ዓመት · {}",
   "Lifetime · {}": "የዕድሜ ልክ · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>አኃዝዎች በአሆኑ ጊዜ መጻን አልተቸለም።</b> FTM እንደገና በመገናኛት ላይ ነው፡ ምንም አልጠፈም።"
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>አኃዝዎች በአሆኑ ጊዜ መጻን አልተቸለም።</b> FTM እንደገና በመገናኛት ላይ ነው፡ ምንም አልጠፈም።",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>የቀጥታ ዋጋዎች በአሁኑ ጊዜ አይደርሱም።</b> ቀሪ ሂሳብዎ እና የተዘጉ ግብይቶችዎ ትክክል ናቸው። የገበያ አኃዞች የአሁኑ አይደሉም።"
 }

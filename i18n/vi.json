@@ -2311,5 +2311,6 @@
   "Annual · {}": "Hằng năm · {}",
   "5 Years · {}": "5 năm · {}",
   "Lifetime · {}": "Trọn đời · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hiện không thể tải các con số của bạn.</b> FTM đang kết nối lại. Không có gì bị mất."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hiện không thể tải các con số của bạn.</b> FTM đang kết nối lại. Không có gì bị mất.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Giá trực tiếp hiện không về.</b> Số dư và các giao dịch đã đóng của bạn là chính xác. Các số liệu thị trường không phải hiện tại."
 }

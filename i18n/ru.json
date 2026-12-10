@@ -2311,5 +2311,6 @@
   "Annual · {}": "Годовой · {}",
   "5 Years · {}": "5 лет · {}",
   "Lifetime · {}": "Пожизненный · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваши показатели сейчас не загружаются.</b> FTM переподключается. Ничего не потеряно."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваши показатели сейчас не загружаются.</b> FTM переподключается. Ничего не потеряно.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Текущие цены сейчас не поступают.</b> Ваш баланс и закрытые сделки точны. Рыночные показатели не актуальны."
 }

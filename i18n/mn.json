@@ -2310,5 +2310,6 @@
   "Annual · {}": "Жилийн · {}",
   "5 Years · {}": "5 жил · {}",
   "Lifetime · {}": "Насан туршийн · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Таны тоонуудыг одоогоор ачаалж болохгүй байна.</b> FTM дахин холбогдож байна. Юу ч алдагдаагүй."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Таны тоонуудыг одоогоор ачаалж болохгүй байна.</b> FTM дахин холбогдож байна. Юу ч алдагдаагүй.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Шууд үнэ одоогоор ирэхгүй байна.</b> Таны үлдэгдэл болон хаагдсан хэлцлүүд бүрэн зөв. Зах зээлийн тоо одоогийн биш."
 }

@@ -2312,5 +2312,6 @@
   "Annual · {}": "Konyaka · {}",
   "5 Years · {}": "Iminyaka emi-5 · {}",
   "Lifetime · {}": "Impilo yonke · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Izinombolo zakho azikwazi ukulayishwa manje.</b> I-FTM iyaxhumeka kabusha. Akukho lutho olulahlekile."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Izinombolo zakho azikwazi ukulayishwa manje.</b> I-FTM iyaxhumeka kabusha. Akukho lutho olulahlekile.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Amanani abukhoma awangeni njengamanje.</b> Ibhalansi yakho nokuhweba okuvalwe kunembile. Izibalo zemakethe azikho zamanje."
 }

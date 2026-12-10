@@ -2310,5 +2310,6 @@
   "Annual · {}": "年度 · {}",
   "5 Years · {}": "5 年 · {}",
   "Lifetime · {}": "终身 · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>目前无法加载您的数据。</b>FTM 正在重新连接。没有任何丢失。"
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>目前无法加载您的数据。</b>FTM 正在重新连接。没有任何丢失。",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>实时价格目前没有传入。</b>您的余额和已平仓交易是准确的。市场数据不是最新的。"
 }

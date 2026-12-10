@@ -3,6 +3,41 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-019 (open) 2026-12-10
+**The master's `floating` and its `equity` disagree by a constant 695.07 — does `floating` leave out swap and commission?**
+Measured twice today on the master account, hours apart, after the price feed came back (`/customer/accounts` via the
+website's reader, the same call the client area and `/api/v1/community?dayresult=…&preview=1` use):
+
+| sample | balance | equity | floating | equity − balance | gap vs floating |
+|---|---|---|---|---|---|
+| midday | 98,812.82 | 98,120.10 | +2.35 | −692.72 | 695.07 |
+| afternoon | 98,812.82 | 98,209.12 | +91.37 | −603.70 | 695.07 |
+
+The offset is **exactly 695.07 in both samples** while `floating` itself moved by 89.02, so it is not a rounding or a
+timing artefact: `equity` is carrying about 695.07 of cost that `floating` does not report. The likeliest reading is
+that `floating` sums `floating_profit` per position and leaves out accumulated **swap** (and possibly commission) on
+positions that have been open for several days, while `equity` includes them.
+
+**Why it matters on the website.** The client area shows the member `floating` as the profit or loss of their open
+trades, and the 6 p.m. and Saturday posts take the same field. If it excludes swap, every member with a position open
+overnight is shown an open-trade figure that is too favourable, and the website cannot tell by how much. By the owner's
+rule (CLAUDE.md: every customer figure comes from the engine, the website never estimates) we are not going to patch
+this with `equity − balance` on our side and guess at the difference.
+
+**What the website needs.**
+1. Confirm what `floating` contains: unrealised price P/L only, or price P/L + swap + commission?
+2. If it excludes them, either add swap and commission into `floating`, or send them as their own fields
+   (`swap_total`, `commission_total`) per account and per position, so the client area can show the true open result
+   and name the costs separately.
+3. Confirm the same for `floating_profit` on each row of `/positions`, since the open-trades list adds those up.
+4. If `equity` is the only field that already includes everything, say so plainly and we will label the dashboard
+   accordingly in the same release.
+
+Not urgent for safety: balance and closed-trade history are unaffected and reconciled (REQ-018's history check passed).
+It is an exactness fault in a figure members read every day.
+
+Applies to all accounts, past and future: yes
+
 ## REQ-018 (open) 2026-12-09
 **The engine was unreachable from the website for about five hours (9 Dec 2026)**
 From roughly 07:00 to at least 13:00 UTC on 9 December, `GET /api/v1/health` answered **530** (Cloudflare: the tunnel

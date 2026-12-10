@@ -2313,5 +2313,6 @@
   "Annual · {}": "Tahunan · {}",
   "5 Years · {}": "5 Tahun · {}",
   "Lifetime · {}": "Seumur hidup · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Angka Anda tidak dapat dimuat saat ini.</b> FTM sedang menyambung ulang. Tidak ada yang hilang."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Angka Anda tidak dapat dimuat saat ini.</b> FTM sedang menyambung ulang. Tidak ada yang hilang.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Harga langsung tidak masuk saat ini.</b> Saldo dan transaksi tertutup Anda akurat. Angka pasar tidak terkini."
 }

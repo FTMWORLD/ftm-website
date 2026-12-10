@@ -2313,5 +2313,6 @@
   "Annual · {}": "Roční · {}",
   "5 Years · {}": "5 let · {}",
   "Lifetime · {}": "Doživotní · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Vaše čísla teď nelze načíst.</b> FTM se znovu připojuje. Nic není ztraceno."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Vaše čísla teď nelze načíst.</b> FTM se znovu připojuje. Nic není ztraceno.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Živé ceny právě nepřicházejí.</b> Váš zůstatek a uzavřené obchody jsou přesné. Tržní údaje nejsou aktuální."
 }

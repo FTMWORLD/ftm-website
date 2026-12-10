@@ -2312,5 +2312,6 @@
   "Annual · {}": "Ọdọọdún · {}",
   "5 Years · {}": "Ọdún 5 · {}",
   "Lifetime · {}": "Ayérayé · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A kò lè ṣe àwọn nọ́mbà rẹ lọ́wọlọ́wọ́.</b> FTM ń tún so pọ̀. Kò sí ohun tí ó sọnù."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A kò lè ṣe àwọn nọ́mbà rẹ lọ́wọlọ́wọ́.</b> FTM ń tún so pọ̀. Kò sí ohun tí ó sọnù.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Àwọn idiyele tààrà kò ń dé lọ́wọ́lọ́wọ́.</b> Iye owó rẹ àti àwọn iṣẹ́ tí ó ti parí jẹ́ pípé. Àwọn nọ́mbà ọjà kò jẹ́ ti ìsinsìnyí."
 }

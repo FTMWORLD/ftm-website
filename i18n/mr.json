@@ -2312,5 +2312,6 @@
   "Annual · {}": "वार्षिक · {}",
   "5 Years · {}": "5 वर्षे · {}",
   "Lifetime · {}": "आजीवन · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>तुमचे आकडे सध्या लोड होऊ शकत नाहीत.</b> FTM पुन्हा जोडत आहे. काहीही हरवले नाही."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>तुमचे आकडे सध्या लोड होऊ शकत नाहीत.</b> FTM पुन्हा जोडत आहे. काहीही हरवले नाही.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>लाइव्ह किंमती आत्ता येत नाहीत.</b> तुमची शिल्लक आणि बंद झालेले ट्रेड अचूक आहेत. बाजाराचे आकडे चालू नाहीत."
 }

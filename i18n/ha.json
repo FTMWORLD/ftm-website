@@ -2312,5 +2312,6 @@
   "Annual · {}": "Na shekara · {}",
   "5 Years · {}": "Shekaru 5 · {}",
   "Lifetime · {}": "Na rayuwa · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ba za a iya loda lambobinku a yanzu ba.</b> FTM na sake haɕawa. Ba a rasa kome ba."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ba za a iya loda lambobinku a yanzu ba.</b> FTM na sake haɕawa. Ba a rasa kome ba.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Farashin kai tsaye ba ya zuwa yanzu.</b> Ma'aunin ku da cinikin da aka rufe daidai ne. Alkaluman kasuwa ba na yanzu ba ne."
 }

@@ -2310,5 +2310,6 @@
   "Annual · {}": "বার্ষিক · {}",
   "5 Years · {}": "৫ বছর · {}",
   "Lifetime · {}": "আজীবন · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>আপনার হিসাব এখন লোড করা যাচ্ছে না।</b> FTM আবার সংযোগ করছে। কিছুই হারায়নি।"
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>আপনার হিসাব এখন লোড করা যাচ্ছে না।</b> FTM আবার সংযোগ করছে। কিছুই হারায়নি।",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>লাইভ দাম এখন আসছে না।</b> আপনার ব্যালেন্স ও বন্ধ হওয়া ট্রেড নির্ভুল। বাজারের সংখ্যাগুলি হালনাগাদ নয়।"
 }

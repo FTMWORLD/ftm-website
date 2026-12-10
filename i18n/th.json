@@ -2312,5 +2312,6 @@
   "Annual · {}": "รายปี · {}",
   "5 Years · {}": "5 ปี · {}",
   "Lifetime · {}": "ตลอดชีพ · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ไม่สามารถโหลดตัวเลขของคุณได้ในขณะนี้</b> FTM กำลังเชื่อมต่อใหม่ ไม่มีอะไรสูยหาย"
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ไม่สามารถโหลดตัวเลขของคุณได้ในขณะนี้</b> FTM กำลังเชื่อมต่อใหม่ ไม่มีอะไรสูยหาย",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ราคาสดยังไม่เข้ามาในขณะนี้</b> ยอดเงินและการเทรดที่ปิดแล้วของคุณถูกต้องแม่นยำ ตัวเลขตลาดไม่เป็นปัจจุบัน"
 }

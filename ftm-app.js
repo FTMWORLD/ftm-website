@@ -1592,7 +1592,7 @@
       var m=F.metrics();
       set('mBalance', cur(m.balance));
       set('mEquity', cur(m.equity));
-      set('mFloat', F._noLive ? '\u2014 floating' : (F.unit==='percent'&&m.balance>0?((m.floating>=0?'+':'')+(m.floating/m.balance*100).toFixed(2)+'%'):((m.floating>=0?'+':'')+cur(m.floating)))+' floating', F._noLive ? '' : tone(m.floating));
+      set('mFloat', (F._noLive||F._feedDown) ? '\u2014 floating' : (F.unit==='percent'&&m.balance>0?((m.floating>=0?'+':'')+(m.floating/m.balance*100).toFixed(2)+'%'):((m.floating>=0?'+':'')+cur(m.floating)))+' floating', (F._noLive||F._feedDown) ? '' : tone(m.floating));
       set('mYear', pct(m.yearPct), tone(m.yearPL));
       set('mDDtile', '\u2014');
 
@@ -2028,6 +2028,24 @@
         if(F.header){ var onI=document.querySelector('.app-nav-item.is-on'); F.header(onI?onI.dataset.view:'metrics'); }
         if(F.updStamp) F.updStamp(); }catch(e){} }
     F.liveBar=liveBar;
+    function feedDown(down){
+      var b=document.getElementById('feedBar'), was=!!F._feedDown; F._feedDown=!!down;
+      if(b) b.hidden=!down;
+      try{ document.documentElement.classList.toggle('feed-off', !!down); }catch(e){}
+      if(was===!!F._feedDown) return;
+      try{ if(F.render) F.render(); if(F.updStamp) F.updStamp(); }catch(e){}
+    }
+    F.feedDown=feedDown;
+    F.feedCheck=function(){
+      return fetch('/api/v1/health',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
+        .then(function(j){ var st=j&&j.feed_state; feedDown(!!(st&&st.ok===false)); return !!F._feedDown; })
+        .catch(function(){ feedDown(false); return false; });
+    };
+    (function(){ var t=null;
+      function run(){ var app=document.getElementById('appView'); if(!app||app.hidden||document.hidden) return; F.feedCheck(); }
+      F.feedWatch=function(){ if(t) return; run(); t=setInterval(run,60000); };
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden) run(); });
+    })();
     function loadLive(){
       if(!F.remote || !F.remote.ready()) return Promise.resolve(false);
       if(F.session && !F._commReal){ F._commReal=true; if(F.data.members) F.data.members.length=0; if(F.data.threads) F.data.threads.length=0;
@@ -2040,6 +2058,7 @@
         if(!accounts.length && (F.data.accounts||[]).length && !F._emptyOk){ F._emptyOk=true; liveLog('accounts_empty','had '+F.data.accounts.length); return new Promise(function(r){ setTimeout(r,2500); }).then(function(){ return seq===F._loadSeq ? loadLive() : true; }); }
         F._emptyOk=false; F._liveFails=0; F._liveEnded=false; clearTimeout(F._liveRetryT); F._liveRetryT=null;
         liveBar(false);
+        try{ if(F.feedWatch) F.feedWatch(); }catch(eF){}
         F._acctsKnown=true;
         try{ if(F.celebrateCheck) F.celebrateCheck(accounts); }catch(eC){}
         if(!accounts.length){ F.data = emptyLiveData(); setTimeout(function(){ try{ F.render(); }catch(e){} },0); return true; }
@@ -2212,7 +2231,7 @@
         F.data.open.forEach(function(t){ t.pl = Math.round((t.pl + (Math.random()-0.47)*14)*100)/100; });
         var m=F.metrics(), el=document.getElementById('mEquity');
         set('mEquity', cur(m.equity));
-        set('mFloat', F._noLive ? '\u2014 floating' : (F.unit==='percent'&&m.balance>0?((m.floating>=0?'+':'')+(m.floating/m.balance*100).toFixed(2)+'%'):((m.floating>=0?'+':'')+cur(m.floating)))+' floating', F._noLive ? '' : tone(m.floating));
+        set('mFloat', (F._noLive||F._feedDown) ? '\u2014 floating' : (F.unit==='percent'&&m.balance>0?((m.floating>=0?'+':'')+(m.floating/m.balance*100).toFixed(2)+'%'):((m.floating>=0?'+':'')+cur(m.floating)))+' floating', (F._noLive||F._feedDown) ? '' : tone(m.floating));
         el.classList.remove('up','down'); void el.offsetWidth;
         el.classList.add(m.floating>=0?'up':'down');
         setTimeout(function(){ el.classList.remove('up','down'); },600);

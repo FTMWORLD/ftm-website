@@ -2312,5 +2312,6 @@
   "Annual · {}": "Taunan · {}",
   "5 Years · {}": "5 Taon · {}",
   "Lifetime · {}": "Panghabambuhay · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hindi ma-load ang iyong mga numero ngayon.</b> Muling kumokonekta ang FTM. Walang nawawala."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hindi ma-load ang iyong mga numero ngayon.</b> Muling kumokonekta ang FTM. Walang nawawala.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Walang dumarating na live na presyo ngayon.</b> Tumpak ang iyong balanse at mga saradong trade. Hindi kasalukuyan ang mga bilang ng merkado."
 }

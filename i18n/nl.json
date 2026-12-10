@@ -2313,5 +2313,6 @@
   "Annual · {}": "Jaarlijks · {}",
   "5 Years · {}": "5 jaar · {}",
   "Lifetime · {}": "Levenslang · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Uw cijfers kunnen nu niet worden geladen.</b> FTM maakt opnieuw verbinding. Niets is verloren."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Uw cijfers kunnen nu niet worden geladen.</b> FTM maakt opnieuw verbinding. Niets is verloren.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Live koersen komen op dit moment niet binnen.</b> Uw saldo en gesloten trades zijn exact. Marktcijfers zijn niet actueel."
 }

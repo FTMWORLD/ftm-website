@@ -355,3 +355,34 @@ releases and help pages plus news coverage (etoro.com and schwab.com refuse fetc
   cheapest trust they own); the Letter from FTM is already automatic on the 2nd, so this is a page, not a new process.
 - Built today: idea (1), plus the hourly live check no longer mails the owner an empty "Run failed" for an outage on
   someone else's side. Ideas (2) and (3) go on the list.
+
+### 10 Dec 2026 (daily review): Fidelity and Deriv, round four — what you are allowed to see before you sign up
+Rotation positions 7 and 8. Sources: search summaries of each company's own release notes, product pages and press
+coverage; neither site serves the review machine directly. Honest note first: for Fidelity there is nothing newer than
+October 2026 to study, so this round is thinner on their side than the last three.
+- **Fidelity: the boring thing done properly — one place for every document.** The October 2026 app release folded
+  statements, confirmations and tax forms into a single Documents area inside the app, tax forms included, instead of
+  sending people to a separate portal; May 2026 added search and filters to Positions. Nothing in 2026 touched
+  consumer-facing performance reporting at all — their reporting work went to advisers (Wealthscape Intelligence,
+  Sept 2025: assets, trades, orders and billing consolidated into one report). The pattern across four rounds is
+  consistent: Fidelity ships plumbing, not persuasion, and does it for the adviser before the member.
+- **Deriv: real value handed over before registration.** TradersView (mid-2026) is a full market-intelligence site —
+  trade signals, price analysis, an economic calendar, news — with **no account and no registration**, worldwide except
+  the EU and UAE. January 2026 added 400 global stock CFDs on MT5 and extended hours on 21 US equities, and they were
+  explicit that pricing and account structures did not change. They also retire things cleanly: Deriv X was
+  discontinued in August 2025 and said so. (Deriv is named here as a benchmark subject only; by the 20 Oct rule it
+  appears publicly on FTM only as our own partner product, never as a broker a test ran on.)
+- **What FTM already does better.** Our whole proof is public with no account: every trade on the trust engine, five
+  account sizes, seven years on real ticks, and since today a public Service status that names the price feed as its own
+  component. Deriv gives away analysis; we give away the audited result, which is the harder thing to show. And
+  Fidelity's Documents idea is largely answered already — the client area downloads a statement for any period, with
+  the FTM document standard on every page.
+- **Ideas, in order of value.** (1) **The gap today's outage exposed:** a visitor cannot see that FTM MACHINE is
+  trading *right now* without an account. The public day-result API refuses today's date until the day card is posted
+  after 18:00, and it exits before the open-trades block is computed, so the one figure that proves "this is live, not a
+  backtest" is unreachable to the public all day. That is Deriv's lesson aimed at our strongest asset. (2) Fidelity's
+  Positions search and filters, for members holding several accounts. (3) A one-line "what changed" note on the
+  statement download, so a member can see which period they already pulled.
+- Built today: the correctness half of idea (1) — the client area no longer presents a frozen open-trades figure as
+  live when prices are not arriving. The public-facing half of idea (1) is a proposal for the owner, not a decision I
+  take alone, because it makes an outage visible to visitors.

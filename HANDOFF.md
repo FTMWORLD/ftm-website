@@ -877,6 +877,14 @@ Two measurement traps worth remembering. ffmpeg's `-ac 1` downmix sums the two c
 read above 1.0 on a file that does not clip: astats on the real file said max level 0.868. And
 audiocheck loads at 48 kHz, so a 16 kHz extraction hides the single-sample steps it reports.
 
+**Two different "the figures are not live" states, do not merge them.** `F._noLive` (ftm-app.js, `liveBar`) means the
+engine did not answer: everything is dashed and the reconnecting bar shows. `F._feedDown` (`feedBar`) means the engine
+answered but its price feed is silent, which is what happened on 10 Dec between the reboot and 12:37 Berlin: balance and
+closed trades are exact and must NOT be dashed, only the figures that move with the market. The verdict is in
+`api/_lib/feed.js` and nowhere else; `api/v1/status.js` requires it and `/api/v1/health` serves it as `feed_state`.
+Both fail open: a check that cannot be made claims nothing, so a blocked request never invents an outage. Test:
+`.github/tests/feed-down.js`.
+
 **The daily stories need `audiocheck.py <file> --music`.** They are music plus the signature clip
 and carry no other speech, so Jon's one line in the signature raises the voice threshold and a
 quiet bar of the music bed before it is reported as a "pause" nobody hears. On 10 December that

@@ -2312,5 +2312,6 @@
   "Annual · {}": "年間 · {}",
   "5 Years · {}": "5年 · {}",
   "Lifetime · {}": "永久 · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>現在、数値を読み込めません。</b>FTM が再接続しています。失われたものはありません。"
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>現在、数値を読み込めません。</b>FTM が再接続しています。失われたものはありません。",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ライブ価格が現在届いていません。</b> 残高と決済済み取引は正確です。市場の数値は最新ではありません。"
 }

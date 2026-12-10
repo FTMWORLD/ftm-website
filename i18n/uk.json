@@ -2313,5 +2313,6 @@
   "Annual · {}": "Річний · {}",
   "5 Years · {}": "5 років · {}",
   "Lifetime · {}": "Довічний · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваші показники зараз не завантажуються.</b> FTM перепідключається. Нічого не втрачено."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваші показники зараз не завантажуються.</b> FTM перепідключається. Нічого не втрачено.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Поточні ціни зараз не надходять.</b> Ваш баланс і закриті угоди точні. Ринкові показники не актуальні."
 }

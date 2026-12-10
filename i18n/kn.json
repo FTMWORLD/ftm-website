@@ -2312,5 +2312,6 @@
   "Annual · {}": "ವಾರ್ಷಿಕ · {}",
   "5 Years · {}": "5 ವರ್ಷಗಳು · {}",
   "Lifetime · {}": "ಜೀವಮಾನ · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ನಿಮ್ಮ ಅಂಕಿಅಂಶಗಳನ್ನು ಈಗ ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</b> FTM ಮತ್ತೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ. ಏನೂ ಕಳೆದುಹೋಗಿಲ್ಲ."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ನಿಮ್ಮ ಅಂಕಿಅಂಶಗಳನ್ನು ಈಗ ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</b> FTM ಮತ್ತೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ. ಏನೂ ಕಳೆದುಹೋಗಿಲ್ಲ.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ಲೈವ್ ಬೆಲೆಗಳು ಸದ್ಯ ಬರುತ್ತಿಲ್ಲ.</b> ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ ಮತ್ತು ಮುಚ್ಚಿದ ವಹಿವಾಟುಗಳು ನಿಖರವಾಗಿವೆ. ಮಾರುಕಟ್ಟೆ ಅಂಕಿಗಳು ಪ್ರಸ್ತುತವಲ್ಲ."
 }

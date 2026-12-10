@@ -2311,5 +2311,6 @@
   "Annual · {}": "Anual · {}",
   "5 Years · {}": "5 años · {}",
   "Lifetime · {}": "De por vida · {}",
-  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Tus cifras no se pueden cargar ahora mismo.</b> FTM se está reconectando. No se ha perdido nada."
+  "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Tus cifras no se pueden cargar ahora mismo.</b> FTM se está reconectando. No se ha perdido nada.",
+  "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Los precios en directo no están llegando ahora mismo.</b> Su saldo y sus operaciones cerradas son exactos. Las cifras de mercado no están actualizadas."
 }
