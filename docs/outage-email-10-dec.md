@@ -1,7 +1,7 @@
 # Customer email: the 9 December server outage
 
 **SENT AUTOMATICALLY — nothing for the owner to do** (owner 10 Dec 2026: "Post them, send them the emails
-yourself... I don't have the time"). The exact words below are in `data/announcements/2026-12-10-outage.json` and go
+yourself... I don't have the time"). The exact words below are in `data/announcements.json` and go
 out to every confirmed account from the daily news-cron (16:05 UTC and its hops), once per account and never twice
 (`api/_lib/announce.js`, test `.github/tests/announce-once.js`). The first paragraph is the version that does not
 volunteer the unpaid invoice, with "on our side" added so it does not read as blaming the hosting company.

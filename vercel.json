@@ -36,6 +36,11 @@
       "permanent": false
     },
     {
+      "source": "/data/announcements.json",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/data/changes.json",
       "destination": "/",
       "permanent": false

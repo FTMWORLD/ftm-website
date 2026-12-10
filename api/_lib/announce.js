@@ -5,25 +5,18 @@
    It is sent at most once per confirmed account, ever: the ids already served are kept in Supabase storage and
    written after every single send, so a crash, a timeout or a second cron hop can only resume, never repeat. A lock
    keeps two hops from overlapping. Same email design as every other FTM notice (navy footer, logo, unsubscribe). */
-const fs = require('fs');
-const path = require('path');
 const P = require('./push');
 const Notices = require('./notices');
 
-const DIR = path.join(__dirname, '..', '..', 'data', 'announcements');
+/* Required statically, like data/community-schedule.json: Vercel only bundles a data file it can see at build time,
+   so reading the directory at runtime would leave the function with nothing to send. */
+let ALL = []; try { ALL = require('../../data/announcements.json'); } catch (e) { ALL = []; }
+
 const keyOf = id => 'notices/announce-' + String(id).replace(/[^a-z0-9_-]/gi, '').slice(0, 48) + '.json';
 
-/* Every announcement file that is complete enough to send. A half-written file is skipped, never sent. */
-function queued(dir) {
-  let names = [];
-  try { names = fs.readdirSync(dir || DIR).filter(f => /\.json$/.test(f)).sort(); } catch (e) { return []; }
-  const out = [];
-  for (const f of names) {
-    let a = null;
-    try { a = JSON.parse(fs.readFileSync(path.join(dir || DIR, f), 'utf8')); } catch (e) { continue; }
-    if (a && a.id && a.subject && a.title && a.text) out.push(a);
-  }
-  return out;
+/* Every announcement that is complete enough to send. A half-written one is skipped, never sent. */
+function queued(list) {
+  return (Array.isArray(list) ? list : ALL).filter(a => a && a.id && a.subject && a.title && a.text);
 }
 
 async function confirmed(admin) {
@@ -42,7 +35,7 @@ async function send(admin, o) {
   // o.now lets the test drive the clock, so "stopped by its deadline and resumed" is checked without relying on timing
   const now = o.now || Date.now;
   const deadline = o.deadline || (now() + 25000), log = [];
-  const list = queued(o.dir);
+  const list = queued(o.list);
   if (!list.length) return { more: false, log };
   let more = false, users = null;
   for (const a of list) {
@@ -72,4 +65,4 @@ async function send(admin, o) {
   return { more, log };
 }
 
-module.exports = { send, queued, keyOf, DIR };
+module.exports = { send, queued, keyOf };
