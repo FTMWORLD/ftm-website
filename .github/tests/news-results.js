@@ -78,7 +78,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
     ok(HOLD0.length===1&&HOLD0[0].until==='2026-12-01','the owner\'s hold runs until 1 December');
     R.HOLD.splice(0); files['posts.json']=keepP; files['results/posted.json']=keepD; }
   { const fr=JSON.parse(fs.readFileSync(path.join(__dirname,'../../i18n/fr.json'),'utf8'));
-    let mm=await R.mail(admin,{deadline:Date.now()+30000}), calls=1; while(mm.more&&calls<6){ mm=await R.mail(admin,{deadline:Date.now()+30000,chain:true}); calls++; }
+    let mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000}), calls=1; while(mm.more&&calls<6){ mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000,chain:true}); calls++; }
     const mem=()=>mails.filter(m=>!/^Copy of /.test(m.subject)), to=x=>mem().filter(m=>m.to===x), one=x=>to(x)[0]||{}, copies=mails.filter(m=>/^Copy of /.test(m.subject));
     ok(!mm.more&&calls===3,'an engine read that fails is retried, then skipped after 3 tries ('+calls+' calls) '+JSON.stringify(mm.log));
     ok(mem().length===5&&to('amelie@x.com').length===1&&to('ben@x.com').length===1&&to('free@x.com').length===1,'emails: members get their own account; a free member gets the FTM master account ('+mem().map(m=>m.to).join(', ')+')');
@@ -99,22 +99,31 @@ const BASE=process.argv[2]||'http://localhost:8765';
     ok(!/Next to the FTM master account/.test(ah),'same % as the master account: no comparison box');
     { let f=1,b=5000; [120.5,-40.25].forEach(v=>{ f*=1+v/b; b+=v; }); const pc='+'+((f-1)*100).toFixed(2)+'%';
       ok(am.subject.indexOf(fr['Last 24 hours'])!==-1&&am.subject.indexOf('51234567')!==-1&&am.subject.indexOf(pc)!==-1&&ah.indexOf(fr['Your account'])!==-1&&ah.indexOf(fr['{} trades closed this day.'].replace('{}','2'))!==-1&&/mardi/i.test(ah)&&/EURUSD/.test(ah)&&!/HK50/.test(ah),'the French member gets her own account in French, time-weighted '+pc+': '+am.subject); }
-    const nAll=mails.length; mm=await R.mail(admin,{deadline:Date.now()+30000}); ok(mails.length===nAll,'nobody gets the same result email twice'); }
+    const nAll=mails.length; mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000}); ok(mails.length===nAll,'nobody gets the same result email twice'); }
   r=await R.run(admin,{now:Date.UTC(2026,10,18,0,30)}); ok(posts().length===1,'a late run after midnight does not post the next day early');
-  r=await R.run(admin,{now:Date.UTC(2026,10,20,22,0)}); { const n0=mails.length; let mm=await R.mail(admin,{deadline:Date.now()-1}); ok(mm.more&&mails.length===n0,'out of time: emails continue on the next call');
-    let m2=await R.mail(admin,{deadline:Date.now()+30000}); ok(/already being sent/.test(m2.log.join())&&mails.length===n0,'a second job while emails are going out sends nothing');
-    for(let k=0;k<5&&mm.more;k++) mm=await R.mail(admin,{deadline:Date.now()+30000,chain:true});
+  r=await R.run(admin,{now:Date.UTC(2026,10,20,22,0)}); r=await R.run(admin,{now:Date.UTC(2026,10,21,22,0)}); { const n0=mails.length; let mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()-1}); ok(mm.more&&mails.length===n0,'out of time: emails continue on the next call');
+    let m2=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000}); ok(/already being sent/.test(m2.log.join())&&mails.length===n0,'a second job while emails are going out sends nothing');
+    for(let k=0;k<5&&mm.more;k++) mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000,chain:true});
     const nw=mails.slice(n0), am=nw.filter(m=>m.to==='amelie@x.com'), bn=nw.filter(m=>m.to==='ben@x.com');
-    ok(!mm.more&&nw.length===10&&nw.filter(m=>m.to==='ftmwebnation@gmail.com').length===4&&nw.filter(m=>m.to==='free@x.com'&&/FTM master account/.test(m.html)).length===2&&am.length===2&&bn.length===2&&am.some(m=>m.subject.indexOf('51234567')!==-1&&/Résultat hebdomadaire/.test(m.subject)),'Friday: each member gets their own day and week, a free member the master\'s ('+nw.map(m=>m.to.split('@')[0]+':'+m.subject.slice(6,30)).join(' | ')+')'); }
+    ok(!mm.more&&nw.length===15&&nw.filter(m=>m.to==='ftmwebnation@gmail.com').length===6&&nw.filter(m=>m.to==='free@x.com'&&/FTM master account/.test(m.html)).length===3&&am.length===3&&bn.length===3&&am.some(m=>m.subject.indexOf('51234567')!==-1&&/Résultat hebdomadaire/.test(m.subject)),'Friday and Saturday (day emails asked for here): each member gets their own days and the week, a free member the master\'s ('+nw.map(m=>m.to.split('@')[0]+':'+m.subject.slice(6,30)).join(' | ')+')'); }
     { const bw=mails.filter(m=>m.to==='ben@x.com'&&/Weekly result/.test(m.subject)).slice(-1)[0]||{}, h=bw.html||'';
       ok(/By market/.test(h)&&/Winning trades/.test(h)&&/Markets traded/.test(h)&&/NVDA/.test(h)&&/Won/.test(h)&&!/<td[^>]*>Monday/.test(h)&&!/Opened/.test(h),'Friday: the weekly email is a summary (result, trades, winning trades, markets traded, by market), not every trade'); }
-  P=posts(); const wk=(P.find(x=>x.res==='week-2026-11-20')||{}).card||{};
-  ok(P.length===3&&P.some(x=>x.res==='day-2026-11-20')&&wk.k==='week'&&wk.from==='2026-11-14'&&wk.to==='2026-11-20','Friday: the day and the week (Saturday 14 to Friday 20)');
-  ok(wk.n===7&&wk.days.length===5&&wk.days[0].date==='2026-11-14'&&wk.days.find(x=>x.date==='2026-11-18').n===1,'the week lists every day with trades ('+wk.days.map(x=>x.date.slice(8)+':'+x.n).join(' ')+')');
+  // owner 10 Dec 2026, after the server outage: "no more daily reports". day-2026-11-20 has trades and was emailed
+  // above only because this test asked for it, so re-arm that day: under the default rule nothing goes out for it,
+  // while asking for the day kind still works, so the daily template stays ready if the owner brings it back.
+  { delete files['results/own-day-2026-11-20.json']; const n0=mails.length;
+    let m4=await R.mail(admin,{deadline:Date.now()+30000,chain:true}); for(let k=0;k<5&&m4.more;k++) m4=await R.mail(admin,{deadline:Date.now()+30000,chain:true});
+    ok(mails.length===n0,'no daily result email goes out any more ('+(mails.length-n0)+' sent)');
+    delete files['results/own-day-2026-11-20.json'];
+    let m5=await R.mail(admin,{kinds:/^day-/,deadline:Date.now()+30000,chain:true}); for(let k=0;k<5&&m5.more;k++) m5=await R.mail(admin,{kinds:/^day-/,deadline:Date.now()+30000,chain:true});
+    ok(mails.length>n0,'the daily template still works when it is asked for ('+(mails.length-n0)+' sent)'); }
+  P=posts(); const wk=(P.find(x=>x.res==='week-2026-11-21')||{}).card||{};
+  ok(P.length===4&&P.some(x=>x.res==='day-2026-11-20')&&wk.k==='week'&&wk.from==='2026-11-15'&&wk.to==='2026-11-21','Saturday: the week runs Sunday 15 to Saturday 21 on the 18:00 edges, the week we post');
+  ok(wk.n===6&&wk.days.length===4&&wk.days[0].date==='2026-11-16'&&wk.days.find(x=>x.date==='2026-11-18').n===1,'the week lists every day with trades ('+wk.days.map(x=>x.date.slice(8)+':'+x.n).join(' ')+')');
   r=await R.run(admin,{now:Date.UTC(2026,10,29,22,0)}); ok(!posts().some(x=>x.res==='month-2026-11'),'29 November: no month yet');
   r=await R.run(admin,{now:Date.UTC(2026,10,30,22,0)}); P=posts(); const mo=(P.find(x=>x.res==='month-2026-11')||{}).card||{};
   ok(mo.k==='month'&&mo.n===7&&mo.from==='2026-11-01'&&mo.to==='2026-11-30'&&mo.best&&mo.worst&&mo.win!=null,'30 November 18:00 (last day of the month): the month is posted '+JSON.stringify({n:mo.n,win:mo.win,best:mo.best&&mo.best.date,worst:mo.worst&&mo.worst.date}));
-  { const n0=mails.length; let mm=await R.mail(admin,{deadline:Date.now()+30000,chain:true}); for(let k=0;k<5&&mm.more;k++) mm=await R.mail(admin,{deadline:Date.now()+30000,chain:true});
+  { const n0=mails.length; let mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000,chain:true}); for(let k=0;k<5&&mm.more;k++) mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000,chain:true});
     const ms=mails.slice(n0).filter(m=>/Monthly statement|Relevé mensuel/.test(m.subject)), b=ms.find(m=>m.to==='ben@x.com')||{}, h=b.html||'';
     ok(ms.some(m=>m.to==='free@x.com'&&/FTM master account/.test(m.html)),'a free member also gets the FTM master account\'s monthly statement');
     ok(ms.length>=3&&ms.some(m=>m.to==='amelie@x.com'&&/Relevé mensuel/.test(m.subject))&&/Monthly statement: November 2026 · 70011/.test(b.subject||''),'every member with an account gets the monthly statement in their language ('+ms.map(m=>m.to.split('@')[0]).join(', ')+')');
@@ -140,7 +149,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
   { const n0=mails.length; let sm=await R.samples(admin); const S2=mails.slice(n0);
     ok(S2.length===4&&S2.every(m=>m.to==='ftmwebnation@gmail.com'&&/^SAMPLE · /.test(m.subject))&&S2.filter(m=>/Weekly result/.test(m.subject)).length===2&&S2.filter(m=>/Monthly statement|Monthly result/.test(m.subject)).length===2,'samples: the owner gets the weekly summary and the monthly statement of the master and his own account, nobody else ('+S2.map(m=>m.subject.slice(9,40)).join(' | ')+')');
     sm=await R.samples(admin); ok(mails.length===n0+4&&/less than 10 minutes/.test(sm.log.join()),'samples are sent at most once per 10 minutes'); }
-  r=await R.run(admin,{now:Date.UTC(2027,6,2,16,5)}); ok(posts().some(x=>x.res==='day-2027-07-02')&&posts().some(x=>x.res==='week-2027-07-02'),'summer time: posted at 16:05 UTC = 18:05 Berlin');
+  r=await R.run(admin,{now:Date.UTC(2027,6,3,16,5)}); ok(posts().some(x=>x.res==='day-2027-07-03')&&posts().some(x=>x.res==='week-2027-07-03'),'summer time: posted at 16:05 UTC = 18:05 Berlin');
   // Community: the result posts show in For you, Following and FTM news, with the card
   const CH=require(path.join(__dirname,'../../api/v1/community.js')); if(CH._sched) CH._sched().length=0;
   const call=(tok,body)=>new Promise(res=>{ const r={s:0,setHeader(){},status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,null]);}}; CH({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });

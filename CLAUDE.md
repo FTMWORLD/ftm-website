@@ -135,7 +135,7 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Trades slide (owner 24 Nov): no time and no lot size. One line per market and direction ("US Tech 100 · BUY", no trade count) with the combined result (each trade's % chained within the group), then the 24-hour total.
 - Loss days (owner 24 Nov): after the trades slide comes the context slide (render.js lossContext): "Loss days are part of the plan. Profit years: 7 of 7." with real backtest figures (share of loss days, backtest days worse than today) and the month so far; the month slide then says "One day down. The month is up." when the month is in profit. Short, catchy words; we show every loss day and amplify the profit days.
 - Loss-day statistics (owner 24 Nov): 24 Nov used the agreed design (share of loss days · days worse than today · +183% average yearly profit; "The real profit is in the long term, not in one day."). Every later loss day keeps the same idea but changes ALL THREE tiles (9 real backtest statistics in rotation), the headline and the bottom line (render.js lossContext, by date); nothing is fixed.
-- Customer result emails go out at 18:00 Berlin (owner 24 Nov), covering 18:00 the day before to 18:00, like the 6 p.m. posts (api/_lib/results.js edge(); crons 16:05/17:05 UTC plus an 18:05 UTC catch-up). Weeks and months use the same 18:00 edges; the client-area Calendar keeps calendar days.
+- Customer result emails go out at 18:00 Berlin (owner 24 Nov; WEEKLY ONLY since 10 Dec 2026, see the standing order below), covering 18:00 the day before to 18:00, like the 6 p.m. posts (api/_lib/results.js edge(); crons 16:05/17:05 UTC plus an 18:05 UTC catch-up). Weeks and months use the same 18:00 edges; the client-area Calendar keeps calendar days.
 - Customer result emails (owner 24 Nov): no entry times or lot sizes; one row per market and Buy/Sell with the combined result, plus a short loss-day line. No-trade emails for accounts below the recommended size say they trade about 60% of the time.
 - Unusual days (24 Nov daily review): last24.py flags a result far outside the month's normal range; the 6 p.m. slide then explains it in one calm line and the caption says the same in plain words (what happened, same fixed rules). Never hide or soften the figure.
 - Open (floating) trades are shown ONLY when they are in profit (owner 23 Nov): never on a slide, story, video or caption while they are in loss (last24.py, render.js and stories.py drop them).
@@ -158,12 +158,24 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - There is NO daily result post on social media any more, on a profit day or any other day. This replaces the 3 Dec profit-day rule and is final until the owner changes it.
 - SATURDAY 18:00 is the only result post: the week from LAST SATURDAY 18:00 to THIS SATURDAY 18:00 (Berlin, the site's shared seg), carrying the week %, profit days and loss days, the best day, the strongest markets and the trade count. The data is taken only after 18:00; the post goes out about 18:05-18:12. Job: trig_011VpKJHSauRkmJ1yLbo9KxT.
 - Every other day at 18:12 the post is ONE trust engine statistic from the 7 years (Jan 2020 to Nov 2026): a real figure, a new fact and a new angle every day, logged in social/plan/trust-facts.json so nothing repeats. "Every trade is on our website" and the call to action stay. Job: trig_012RnMZcMx9xWioXnGotih8Z.
-- The monthly results on the 1st are unchanged. Customer result emails are unchanged: they still go out daily at 18:00 Berlin.
+- The monthly results on the 1st are unchanged. Customer result emails: see the 10 December standing order below - they are now weekly, not daily.
 - Telegram follows the same rule: the week when it is in profit on Saturday, the month on the 1st, never a day result.
 - Partly closed trades count: the day result lists every position that realised a result in the window (api/_lib/results.js realized(), test .github/tests/realized-rows.js).
 - Slides fill the screen (owner 3 Dec 2026: "they were looking so tiny in the screen with a lot of space left"): slide videos are made with social/tools/factslides.js (drawn at the safe-zone size 840x1150, text grows to fill it) and social/tools/slidevideo.py, which stops with SLIDES TOO SMALL when a slide would be shrunk or leaves the screen mostly empty. Never bypass it.
 - Videos (owner 3 Dec: "boring... add sound in the background, speak faster, make them move"): music clearly under the voice (buildvid.py MUSIC 0.34, it dips only 40% under the voice), Jon sped up (VO_TEMPO 1.12), something moves in every frame (counters, confetti, bars, moving background), applause on the main profit figure (APPLAUSE=scene:seconds). The owner liked the 3 Dec 6 p.m. video (scn-2026-12-03-18.js): use it as the model. Owner 3 Dec, evening: "How you was very sharp... the words were coming and going fast... this should be the foundation of how you make videos, with respect to sound and feeling and speed": that sound, feel and speed (Jon via eleven_v3, VO_TEMPO 1.12, music under the voice, moving figures) is the FOUNDATION of every video; improve on it, never go slower or calmer.
 - Older rules below about the 6 p.m. day result (last24.py, trades slide, loss-day slides, unusual days) apply only if the owner brings daily results back.
+
+## STANDING ORDER: customer reports are weekly too (owner 10 December 2026)
+- After the 9 December server outage: "henceforth, we only send out reports of tradings at the end of the week, just like
+  how we post. No more daily reports. Stop that." Final until the owner changes it.
+- Members (paying and free) are emailed the WEEK and the MONTH only. There is NO daily result email to anyone.
+- The week emailed is the week we post: Saturday 18:00 to Saturday 18:00 Berlin (api/_lib/results.js, the weekly card is
+  built on Saturday, not Friday as before). The monthly statement on the 1st is unchanged.
+- The day card is still POSTED (the website, the day-result API and the homepage's live figures read it); only the email
+  stops. The rule lives in one place, EMAIL_KINDS in api/_lib/results.js; a caller can still ask for the day kind, so the
+  daily template stays covered by tests and works at once if the owner brings daily reports back.
+- Test: .github/tests/news-results.js (no daily email goes out; the week runs Sunday to Saturday; the daily template
+  still works when it is asked for).
 
 ## Loss streaks and weekly focus (owner 27 Nov 2026)
 - Sales texts (plans, chooser, ads, website offers) never mention losses or loss months (owner 27 Nov); they speak positively about what FTM MACHINE does, without promising results.

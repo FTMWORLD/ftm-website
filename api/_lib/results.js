@@ -1,12 +1,16 @@
 /* FTM news: the FTM master account's results, posted automatically (daily job /api/v1/news-cron, see vercel.json).
    Every day at 18:00 (FTM time, Europe/Berlin; owner 24 Nov 2026) the closed trades and result of the last 24 hours (18:00 the day
-   before to 18:00), like the 6 p.m. social posts; on Fridays also the week (Saturday to Friday, a summary: result, trades, winning trades, markets); on the last day of
+   before to 18:00), like the 6 p.m. social posts; on Saturdays also the week (Sunday to Saturday on the 18:00 edges, so last
+   Saturday 18:00 to this Saturday 18:00, the week we post: result, trades, winning trades, markets); on the last day of
    the month at 18:00 also that month (the email is the member's monthly statement: balances, deposits, withdrawals, return,
    highest and lowest balance, a day-by-day balance chart, markets, and a button that opens the PDF statement). Figures from the FTM engine through
    ftm-calc.js (the dashboards' own calculation). Each post appears in Community (For you, Following and FTM news).
    Posts carry a `card` the feed draws in the FTM design, in each member's language and local time; `x` is a short text
    for share links. Never posts the same period twice.
-   Emails: each member gets the same day/week/month result for THEIR OWN accounts (read from the engine as that member),
+   Emails (owner 10 Dec 2026, after the server outage): members are emailed the WEEK and the MONTH only, never a single day -
+   "henceforth we only send out reports of tradings at the end of the week, just like how we post. No more daily reports."
+   The day card is still posted here, because the website, the day-result API and the homepage's live figures read it.
+   Each member gets the same week/month result for THEIR OWN accounts (read from the engine as that member),
    never the master account's or another member's; members with no account of their own get no result email (FTM news has
    the master). The FTM owner logins get the master account and their own accounts. */
 const crypto = require('crypto');
@@ -154,7 +158,7 @@ async function run(admin, o) {
   const ref = parts(now - 3 * 3600e3, TZ), y = ref.y, m = ref.m, d = ref.d, wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
   const done = await P.read(admin, 'results/posted.json', { keys: [] }), want = [];
   want.push({ key: 'day-' + ymd(y, m, d) });
-  if (wd === 5) want.push({ key: 'week-' + ymd(y, m, d) });
+  if (wd === 6) want.push({ key: 'week-' + ymd(y, m, d) });  // owner 10 Dec 2026: the week customers are sent is the week we post, Saturday 18:00 to Saturday 18:00
   if (addDays(y, m, d, 1)[2] === 1) want.push({ key: 'month-' + y + '-' + String(m).padStart(2, '0') });
   const todo = want.filter(w => done.keys.indexOf(w.key) === -1);
   if (!todo.length) return { log: ['already posted ' + want.map(w => w.key).join(', ')] };
@@ -310,6 +314,9 @@ async function statementAttachment(rnd, u, h, acct, cur, key, lang, cid) {
 async function clientIdOf(u) { try { const me = await H.eng(u, '/api/v1/customer/me', 8000); return me && typeof me.client_id === 'string' && /^FTM-[0-9A-Z-]{6,20}$/.test(me.client_id) ? me.client_id : ''; } catch (e) { return ''; } }
 /* Own-account emails started on 17 Nov 2026; earlier posts were emailed (with the master's figures) and are not sent again. */
 const OWN_SINCE = Date.parse('2026-11-17T12:00:00Z');
+/* Which results are emailed to members. Owner 10 Dec 2026: the week and the month, never a single day. */
+const EMAIL_KINDS = /^(week|month)-/;
+
 async function mail(admin, o) {
   o = o || {}; const deadline = o.deadline || (Date.now() + 30000), log = []; let more = false;
   const done = await P.read(admin, 'results/posted.json', { keys: [] }), keys = done.keys.slice(-6);
@@ -317,6 +324,11 @@ async function mail(admin, o) {
   const posts = (await P.read(admin, 'posts.json', { posts: [] })).posts;
   const due = [];
   for (const key of keys) {
+    // owner 10 Dec 2026, after the server outage: "henceforth we only send out reports of tradings at the end of the
+    // week, just like how we post. No more daily reports." The day card is still posted (the website, the day-result
+    // API and the homepage's live figures read it); only the daily email to members stops. o.kinds lets a caller ask
+    // for the day email again (the tests keep the daily template covered, so it still works if the owner brings it back).
+    if (!(o.kinds || EMAIL_KINDS).test(key)) continue;
     const st = await P.read(admin, 'results/own-' + key + '.json', null); if (st && st.finished) continue;
     const post = posts.find(x => x.res === key); if (!post || !post.card || Date.now() - Date.parse(post.t) > 3 * 864e5 || Date.parse(post.t) < OWN_SINCE) continue;
     const S = Object.assign({ done: [], sent: 0, failed: 0, none: 0 }, st || {}); S.tries = S.tries || {};
@@ -388,7 +400,7 @@ async function samples(admin, which, so) {
   await P.write(admin, 'results/sample-lock.json', { at: new Date().toISOString() });
   const owners = StaffLib.owners(), log = [], Letter = require('./letter'), mpc = {}; let RND = null; const rnd = () => RND || (RND = SP.Renderer());
   const users = []; for (let page = 1; page <= 50; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); users.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; }
-  const now = Date.now(), lp = parts(now, TZ); let fri = [lp.y, lp.m, lp.d]; for (let i = 0; i < 7 && new Date(Date.UTC(fri[0], fri[1] - 1, fri[2])).getUTCDay() !== 5; i++) fri = addDays(fri[0], fri[1], fri[2], -1);
+  const now = Date.now(), lp = parts(now, TZ); let fri = [lp.y, lp.m, lp.d]; for (let i = 0; i < 7 && new Date(Date.UTC(fri[0], fri[1] - 1, fri[2])).getUTCDay() !== 6; i++) fri = addDays(fri[0], fri[1], fri[2], -1);
   const wk = 'week-' + ymd(fri[0], fri[1], fri[2]), mo = 'month-' + lp.y + '-' + String(lp.m).padStart(2, '0');
   for (const u of users.filter(x => x.email && x.email_confirmed_at && owners.indexOf(String(x.email).toLowerCase()) !== -1)) {
     const A = mailAccounts((await H.accounts(u)).mapped, true), lang = Letter.langOf(u, await P.getBox(admin, P.midOf(u.id)).catch(() => null));
