@@ -885,6 +885,19 @@ closed trades are exact and must NOT be dashed, only the figures that move with 
 Both fail open: a check that cannot be made claims nothing, so a blocked request never invents an outage. Test:
 `.github/tests/feed-down.js`.
 
+**The sign-up window is width-driven, not text-driven: shortening the title changed the proof card.** `.auth-split
+.auth-form` is a one-column grid, so the auto column takes the widest child's max-content. On a 360 px phone the German
+title "Erstellen Sie ein kostenloses Konto" was 266 px wide, 14 px wider than the 252 px content box, and the whole
+column (the dark proof card included) overflowed the pane's padding. Replacing it with the shorter "Create your account"
+removed the overflow, the card snapped back to 252 px, the caption beside the gold figure lost 14 px and wrapped one line
+further, and the Create button fell 2 px below the first screen of a 360x640 phone - which is what `signup-proof` caught.
+The fix is structural, in the `max-width:520px` block of index.html: the gold figure and its caption stack (the caption
+gets the full card width instead of 94 px), the grid gap and pane padding are tighter, and `.auth-sub` /
+`.auth-agree-note` are a step smaller. Those last two need the `.auth-split .auth-form` prefix: their base rules sit
+further down the stylesheet, so a bare class selector in an earlier media query loses on source order. Worst language of
+the 49 (Telugu) now ends 30 px above the fold. If you touch this pane, re-measure every language at 360x640, not just
+English and German.
+
 **The daily stories need `audiocheck.py <file> --music`.** They are music plus the signature clip
 and carry no other speech, so Jon's one line in the signature raises the voice threshold and a
 quiet bar of the music bed before it is reported as a "pause" nobody hears. On 10 December that

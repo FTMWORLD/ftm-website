@@ -1,8 +1,10 @@
-// Sign-up window on phones (sales loop 6 Dec 2026): people from social posts land straight in "Create a free account"
+// Sign-up window on phones (sales loop 6 Dec 2026): people from social posts land straight in "Create your account"
 // (?start=ig, tg, li...). Laptops show the proof panel beside the form; phones hid it, so the first screen was a bare
 // email form. Phones now show a compact proof card above the title (the trust engine headline figure and "Your money
 // stays with your broker"), the same figure as the laptop panel. The card, the close button and the Create button stay
 // on the first screen of a 360x640 phone, nothing runs off the screen, and laptops keep the side panel only.
+// 10 Dec 2026: this test only ever measured English and German, and eleven other languages had the red Create button
+// at or below the fold of a 360 px phone without anyone noticing. Every language the site ships is measured now.
 // Run: node .github/tests/signup-proof.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
@@ -30,7 +32,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(!!r.media,n+'the side panel with the figure is shown');
     } else {
       ok(!!r.proof,n+'the proof card is shown above the title');
-      ok(r.proof&&r.title&&r.proof.b<=r.title.t,n+'the card sits above "Create a free account"');
+      ok(r.proof&&r.title&&r.proof.b<=r.title.t,n+'the card sits above the title');
       ok(r.big===r.side&&/^\+[\d,]+%$/.test(r.big||''),n+'the card shows the same headline figure as the laptop panel ('+r.big+' / '+r.side+')');
       ok(r.safe.length>10,n+'the card says where the money stays');
       ok(r.kids.every(k=>k[0]>=0&&k[1]<=r.iw),n+'nothing in the card runs off the screen');
@@ -40,4 +42,22 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     }
     ok(r.sw<=r.iw,n+'no sideways scroll');
     await c.close(); }
+  // Every language, on the smallest phone we design for: the Create button has to be reachable without scrolling,
+  // whatever the translation does to the height of the title, the sub-line and the agreement note.
+  const fs=require('fs');
+  const codes=fs.readdirSync(__dirname+'/../../i18n').filter(f=>/^[a-z]{2}(-[a-z]{2})?\.json$/.test(f)).map(f=>f.replace('.json',''));
+  const worst=[];
+  for(const lang of codes){
+    const c=await b.newContext({viewport:{width:360,height:640},isMobile:true,hasTouch:true});
+    await c.addInitScript(()=>{ try{ localStorage.setItem('ftm-sound','off'); }catch(e){} });
+    const p=await c.newPage();
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.route('**/api/v1/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
+    await p.goto(BASE+'/?start=ig&lang='+lang,{waitUntil:'load'}); await p.waitForTimeout(1200);
+    const r=await p.evaluate(()=>{ const q=s=>{ const e=document.querySelector(s); if(!e||!e.offsetParent) return null; const x=e.getBoundingClientRect(); return {t:Math.round(x.top),b:Math.round(x.bottom)}; };
+      return {btn:q('#signupPane button[type=submit]'), proof:q('.su-proof'), sw:document.documentElement.scrollWidth, iw:innerWidth, ih:innerHeight}; });
+    const bad=!r.btn||r.btn.b>r.ih||!r.proof||r.proof.t<0||r.sw>r.iw;
+    if(bad) worst.push(lang+' (button ends at '+(r.btn?r.btn.b:'hidden')+' of '+r.ih+', page width '+r.sw+')');
+    await c.close(); }
+  ok(!worst.length,codes.length+' languages: the Create button and the proof card are on the first screen of a 360x640 phone '+(worst.length?'- NOT in '+worst.join(', '):''));
   await b.close(); console.log(fails?fails+' failed':'all passed'); process.exit(fails?1:0); })();
