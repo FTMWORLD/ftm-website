@@ -31,7 +31,11 @@ const SIZES=process.env.ONLY?SIZES0.filter(s=>process.env.ONLY.split(',').includ
     await p.addInitScript(c=>{ try{ localStorage.setItem('ftm_ccy',c); }catch(e){} }, process.env.FIT_CCY||'NGN');
     await p.goto(BASE+'/');await p.waitForTimeout(800);
     await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()});F.session={email:'layout.check@ftm.com',products:['auto'],name:'Layout Check'};});
-    await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(2000);
+    // openArea can navigate, which destroyed the context while playwright was still waiting on the chained promise
+    // (red run on 6157c133, 10 Dec 2026, and nothing wrong with the page). Kick each step off on its own instead.
+    await p.evaluate(()=>FTM.loadLive()).catch(()=>{});
+    await p.evaluate(()=>{ FTM.openArea('auto'); }).catch(()=>{});
+    await p.waitForTimeout(2000);
     for(const v of VIEWS){
       await p.evaluate(v=>{ FTM.showView&&FTM.showView(v); const mo=document.getElementById('mtMore'); if(v==='metrics'&&mo&&mo.offsetParent) mo.click(); },v); await p.waitForTimeout(700);
       if(process.env.ONLY) console.log(await p.evaluate(()=>{window.__DBG=1; const e=document.getElementById(window.__ID||'mEq2'); if(e&&e.offsetParent){ e.style.removeProperty('font-size'); const rg=document.createRange(); rg.selectNodeContents(e); const r=rg.getBoundingClientRect(), c=e.closest('.app-card'), q=c.getBoundingClientRect(), cs=getComputedStyle(c); const o=JSON.stringify({sw:e.scrollWidth,cw:e.clientWidth,disp:getComputedStyle(e).display,r:[r.left,r.right],card:[q.left+parseFloat(cs.paddingLeft),q.right-parseFloat(cs.paddingRight)],W:document.documentElement.clientWidth}); FTM.fitNums(); return o+' after='+e.style.fontSize; } return ''; }));
