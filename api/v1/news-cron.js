@@ -4,6 +4,7 @@
    If CRON_SECRET is set in Vercel, only the cron can call it. */
 const { createClient } = require('@supabase/supabase-js');
 const R = require('../_lib/results');
+const Announce = require('../_lib/announce');
 
 module.exports = async function handler(req, res) {
   const secret = process.env.CRON_SECRET;
@@ -13,13 +14,18 @@ module.exports = async function handler(req, res) {
     const t0 = Date.now(), hop0 = +req.query.hop || 0;
     const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
     let rc = { log: [] }; if (!hop0) { try { rc = await R.recheck(admin, {}); } catch (e) { rc = { log: ['recheck failed: ' + e.message] }; } }
-    const r = await R.run(admin, {}), m = await R.mail(admin, { deadline: t0 + 30000, chain: hop0 > 0 }), log = rc.log.concat(r.log, m.log);
-    if (m.more) {
+    const r = await R.run(admin, {}), m = await R.mail(admin, { deadline: t0 + 30000, chain: hop0 > 0 });
+    /* One-off announcements to every member (data/announcements), sent here so they do not wait for someone to
+       press Send in the staff console. Once per account, never twice; it resumes on the next hop or run. */
+    let an = { more: false, log: [] };
+    try { an = await Announce.send(admin, { deadline: t0 + 45000, chain: hop0 > 0 }); } catch (e) { an = { more: true, log: ['announce failed: ' + e.message] }; }
+    const log = rc.log.concat(r.log, m.log, an.log);
+    if (m.more || an.more) {
       const hop = hop0 + 1;
       if (hop <= 300) { const base = (process.env.SITE_URL || 'https://www.ftmwealthnation.com').replace(/\/$/, '');
         await Promise.race([fetch(base + '/api/v1/news-cron?hop=' + hop, { headers: secret ? { authorization: 'Bearer ' + secret } : {} }).catch(() => null), new Promise(r2 => setTimeout(r2, 2500))]); }
     }
     console.log('news-cron', JSON.stringify(log));
-    return res.status(200).json({ ok: true, more: m.more, log });
+    return res.status(200).json({ ok: true, more: m.more || an.more, log });
   } catch (e) { console.error('news-cron', e.message); return res.status(500).json({ ok: false, error: String(e.message || '').slice(0, 120) }); }
 };

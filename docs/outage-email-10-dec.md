@@ -1,11 +1,11 @@
 # Customer email: the 9 December server outage
 
-**How to send it:** staff console → Broadcast → segment **everyone** (this includes the free accounts that
-used to get the daily report) → channel **email** → paste the three fields below → press the count button first
-(it tells you how many people will get it), then send. It sends in batches and resumes by itself.
-
-The FTM email design, the navy footer with "Invest today, secure tomorrow.", the logo, the risk note and the
-unsubscribe link are added automatically.
+**SENT AUTOMATICALLY — nothing for the owner to do** (owner 10 Dec 2026: "Post them, send them the emails
+yourself... I don't have the time"). The exact words below are in `data/announcements/2026-12-10-outage.json` and go
+out to every confirmed account from the daily news-cron (16:05 UTC and its hops), once per account and never twice
+(`api/_lib/announce.js`, test `.github/tests/announce-once.js`). The first paragraph is the version that does not
+volunteer the unpaid invoice, with "on our side" added so it does not read as blaming the hosting company.
+The FTM email design, the navy footer, the logo, the risk note and the unsubscribe link are added automatically.
 
 ---
 

@@ -92,9 +92,9 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    fixed it at 12:37 Berlin (the feed terminal had not logged back in after MT5 updated itself), and they added an
    alert to your phone if it ever goes silent for 10 minutes again. Checked live: all 5 markets ticking, the 2 open
    trades are being managed.
-⬜ **Send the outage email to every account (10 Dec 2026).** The text is ready in docs/outage-email-10-dec.md. Staff
-   console > Broadcast > segment "everyone" > email. Choose the first paragraph you prefer before sending (the file
-   gives two: one that keeps the unpaid bill private, one that says it plainly).
+✅ **Send the outage email to every account (10 Dec 2026).** Nothing for you to do: you told me to send it myself, so
+   the site now sends it. It goes to every confirmed account from the daily job, once each and never twice. I used the
+   wording that does not mention the unpaid invoice.
 ⬜ **One decision: should visitors (not just members) see that FTM MACHINE is trading right now?** A small live strip
    near the top of the homepage, no account needed: "trading now, 5 markets open". It is the one thing a backtest
    cannot fake, and it is what a sceptic is looking for. The catch: on a day like today it would have to say

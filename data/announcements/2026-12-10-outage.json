@@ -1,0 +1,9 @@
+{
+ "id": "2026-12-10-outage",
+ "segment": "everyone",
+ "subject": "What happened on 9 December, and a change to your reports",
+ "title": "The server outage on 9 December",
+ "text": "On Tuesday 9 December our trading server went offline for about a day, after an administrative problem on our side with the company that hosts it.\n\nWhile the server was down, FTM MACHINE could not watch or close the positions that were already open. They stayed open with no rules managing them, and the FTM master account ended that day 6.29% down.\n\nWe want to be plain about the cause. This was not the strategy. FTM MACHINE's rules did not change, and they did not fail. The loss happened because the machine was switched off at the wrong moment, and that is ours to carry, not yours to wonder about.\n\nWhat we are putting in place so it cannot happen again: the hosting is moving to automatic payment with a second card behind it, and our own monitoring now watches the trading server itself, not only the website, so we are told the moment it stops receiving market prices.\n\nOne more change. From now on we will send you a report at the end of each week instead of every day, the same rhythm as the results we post publicly. Nothing is hidden by this: every trade stays on our website, and you can look at any day whenever you want.\n\nThank you for your patience.",
+ "button": "See every trade",
+ "link": "https://www.ftmwealthnation.com/performance.html"
+}
