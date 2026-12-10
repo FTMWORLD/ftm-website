@@ -44,9 +44,12 @@ async function remember(admin, u, fields) {
 }
 
 /* The full name for this person, '' when we have none. The engine is asked only when the account has no name,
-   and at most once a month per person, so a weekly mail-out does not call it for everyone. */
-async function nameFor(admin, u) {
+   and at most once a month per person, so a weekly mail-out does not call it for everyone.
+   { guess: false } uses only names the person gave us (account, Know Your Customer), never the email address:
+   for a label such as the account line in a result email, where "Your account" is better than a guess. */
+async function nameFor(admin, u, o) {
   if (!u) return '';
+  const guess = !o || o.guess !== false;
   const meta = fromMeta(u);
   if (meta) return meta;
   const seen = Date.parse(((u.user_metadata || {}).greet_checked) || '');
@@ -54,7 +57,7 @@ async function nameFor(admin, u) {
   const now = new Date().toISOString();
   const kyc = await fromEngine(u);
   if (kyc) { await remember(admin, u, { greet_name: kyc, greet_checked: now }); return kyc; }
-  const mail = fromEmail(u.email);
+  const mail = guess ? fromEmail(u.email) : '';
   await remember(admin, u, mail ? { greet_name: mail, greet_checked: now } : { greet_checked: now });
   return mail;
 }

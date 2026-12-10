@@ -303,10 +303,10 @@ function within(ms, p) { return Promise.race([p, new Promise((_, rej) => setTime
 /* owner 1 Dec 2026: the monthly statement email carries the statement PDF (every trade of the month), the same statement as
    "Download statement (PDF)" in the client area, for the same window as the email (month-YYYY-MM, FTM time). Never blocks the
    email: if the PDF cannot be made, the email goes out without it (and without the "attached" line). */
-async function statementAttachment(rnd, u, h, acct, cur, key, lang, cid) {
+async function statementAttachment(rnd, u, h, acct, cur, key, lang, cid, who) {
   try {
     const q = key.split('-'), y = +q[1], m = +q[2], nm = m === 12 ? [y + 1, 1, 1] : [y, m + 1, 1];
-    const st = await SP.build(h, { lang, t: x => P.tr(lang, x), a: edge(y, m, 1), b: edge(nm[0], nm[1], nm[2]), from: ymd(y, m, 1), to: ymd(...addDays(nm[0], nm[1], nm[2], -1)), tz: TZ, cur, acct, name: await Person.nameFor(admin, u) || u.email, cid });
+    const st = await SP.build(h, { lang, t: x => P.tr(lang, x), a: edge(y, m, 1), b: edge(nm[0], nm[1], nm[2]), from: ymd(y, m, 1), to: ymd(...addDays(nm[0], nm[1], nm[2], -1)), tz: TZ, cur, acct, name: who || u.email, cid });
     const content = await within(25000, rnd.pdf(st.html));
     return content && content.length > 1000 ? { filename: st.file, content, contentType: 'application/pdf' } : null;
   } catch (e) { console.error('statement pdf', String(e && e.message || e).slice(0, 160)); return null; }
@@ -362,8 +362,9 @@ async function mail(admin, o) {
             if (card.k === 'day' && !card.n && !mst) card.why = whyNone(w.mn, acct);
             if (!mst) card.vs = vsMaster(card, acct, w.mp);
             if (!(mst || card.n || acct.active || moved)) continue;
-            let att = null; if (card.st && !mst) { if (cid == null) cid = await clientIdOf(u); att = await statementAttachment(rnd(), u, h, acct, cur, w.key, lang, cid); if (att) card.att = true; }
-            list.push({ w, att, m: await emailFor(card, lang, mst ? null : acct, await Person.nameFor(admin, u)) }); }
+            const who = await Person.nameFor(admin, u, { guess: false });
+            let att = null; if (card.st && !mst) { if (cid == null) cid = await clientIdOf(u); att = await statementAttachment(rnd(), u, h, acct, cur, w.key, lang, cid, who); if (att) card.att = true; }
+            list.push({ w, att, m: await emailFor(card, lang, mst ? null : acct, who) }); }
         }
         return list;
       })());
@@ -410,8 +411,9 @@ async function samples(admin, which, so) {
         const card = cardFor(key, h, cur); if (/^month-/.test(key)) card.st = statementFor(h, lp.y, lp.m);
         if (mst) mpc[key] = card.pct; else if (card.k === 'day' && !card.n) card.why = whyNone(mpc[key] ? 1 : 0, acct);
         if (!mst) card.vs = vsMaster(card, acct, mpc[key]) || (so.vs && mpc[key] != null && mpc[key] > card.pct ? { mp: mpc[key], bal: +acct.balance || 0 } : null);
-        let att = null; if (card.st && !mst) { att = await statementAttachment(rnd(), u, h, acct, cur, key, lang, await clientIdOf(u)); if (att) card.att = true; }
-        const m = await emailFor(card, lang, mst ? null : acct, await Person.nameFor(admin, u));
+        const who = await Person.nameFor(admin, u, { guess: false });
+        let att = null; if (card.st && !mst) { att = await statementAttachment(rnd(), u, h, acct, cur, key, lang, await clientIdOf(u), who); if (att) card.att = true; }
+        const m = await emailFor(card, lang, mst ? null : acct, who);
         await Mail.sendMail({ to: u.email, subject: 'SAMPLE · ' + m.subject, html: m.html, attachments: att ? [att] : undefined }); log.push('sample ' + key + ' ' + (mst ? 'master' : acct.number || acct.accountId) + ' -> ' + u.email);
       }
     }
