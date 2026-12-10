@@ -6,6 +6,7 @@
 const P = require('./push');
 const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
+const Person = require('./person');
 const DAY = 864e5, LEAD = 30 * DAY, GRACE = 30 * DAY, EVERY = 7 * DAY - 3600e3;
 const LOCALE = { zh: 'zh-CN', 'zh-tw': 'zh-TW', en: 'en-GB' };
 const SITE = 'https://www.ftmwealthnation.com';
@@ -27,7 +28,7 @@ function phase(b, now) {
   return null;
 }
 
-async function emailFor(kind, b, lang, gain) {
+async function emailFor(kind, b, lang, gain, who) {
   const t = x => P.tr(lang, x), end = Date.parse(b.period_end), plan = { MONTHLY: 'Monthly', ANNUAL: 'Annual', FIVE_YEARS: '5 Years' }[b.plan] || '';
   const title = await t(kind === 'ending' ? 'Your FTM plan ends soon' : 'Your FTM plan has ended');
   const first = kind === 'ending'
@@ -36,7 +37,9 @@ async function emailFor(kind, b, lang, gain) {
   const stops = [await t('FTM MACHINE stops trading on your accounts.'), await t('No new results are added to your statistics, calendar and statements.'), await t('One month after your plan ends you are logged out until you renew.')];
   const g = gain ? '<table cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 18px;"><tr><td bgcolor="#0b1640" style="' + Tpl.NAVY + 'border-radius:14px;padding:16px 18px;color:#ffffff;font-size:15px;line-height:1.5;">'
     + Tpl.keep('<span style="color:#ffffff;">' + esc((await t('Since you joined, FTM MACHINE has made {} ({}) on your account.')).replace('{}', money(gain.pl, gain.cur)).replace('{}', (gain.pct >= 0 ? '+' : '') + gain.pct.toFixed(2) + '%')) + '</span>') + '</td></tr></table>' : '';
-  const body = '<p style="margin:0 0 16px;font-size:15.5px;line-height:1.6;color:#0b1640;">' + esc(first) + '</p>' + g
+  const greet = who ? (await t('Hello {},')).replace('{}', who) : await t('Hello,');
+  const body = '<p style="margin:0 0 14px;font-size:15.5px;line-height:1.6;color:#0b1640;">' + esc(greet) + '</p>'
+    + '<p style="margin:0 0 16px;font-size:15.5px;line-height:1.6;color:#0b1640;">' + esc(first) + '</p>' + g
     + '<p style="margin:0 0 8px;font-weight:bold;color:#0b1640;">' + esc(await t('If you do not renew:')) + '</p>'
     + '<ul style="margin:0 0 18px;padding-left:20px;color:#3d4566;line-height:1.7;">' + stops.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
     + '<p style="margin:0 0 20px;color:#3d4566;line-height:1.6;">' + esc(await t('Renew with the same email address and everything continues where it stopped: your accounts, history and settings stay as they are.')) + '</p>'
@@ -69,7 +72,7 @@ async function run(admin, o) {
     if (rec.end === b.period_end && rec.last && now - Date.parse(rec.last) < EVERY) return;
     let gain = null; try { gain = o.gainOf ? await o.gainOf(u) : await gainOf(u); } catch (e) { gain = null; }
     const lang = Letter.langOf(u, await P.getBox(admin, P.midOf(u.id)).catch(() => null));
-    const m = await emailFor(k, b, lang, gain && gain.pl > 0 ? gain : null);
+    const m = await emailFor(k, b, lang, gain && gain.pl > 0 ? gain : null, await Person.firstFor(admin, u));
     S.users[u.id] = { end: b.period_end, last: new Date(now).toISOString(), kind: k, n: (rec.end === b.period_end ? (rec.n || 0) : 0) + 1 };
     try { await send({ to: u.email, subject: m.subject, html: m.html }); sent++; log.push(k + ' ' + u.email); } catch (e) { S.users[u.id] = rec; log.push('failed ' + u.email); }
   }

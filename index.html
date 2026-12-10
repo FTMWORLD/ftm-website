@@ -2992,13 +2992,6 @@ h3.has-tip{cursor:help}
 #appView.free .bill-up{display:inline-flex!important}
 #appView.free #billSt,#billPlan.bill-free-plan{color:#E5323E}
 #appView.free #acctLimit{display:none!important}
-.soc-lock{display:none!important;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid rgba(229,50,62,.2);background:linear-gradient(135deg,#fff,#fff5f6)}
-.soc-lock h3{margin:0 0 4px}.soc-lock>div:nth-child(2){flex:1;min-width:220px}
-.soc-lock-act{display:flex;gap:10px;flex-wrap:wrap}
-#appView.free .soc-lock{display:flex!important}
-#appView.free .app-view[data-view="board"] .soc-lock{display:none!important}
-#appView.free .app-view[data-view="community"] .app-main>*:not(.soc-lock),#appView.free .app-view[data-view="community"]>.mdl{display:none!important}
-#appView.free .lb-cm,#appView.free .lb-card{cursor:default}
 #hdrPlan.plan-free,#dxPlan.plan-free{color:#E5323E}
 #appView .free-bar{background:linear-gradient(90deg,#E5323E,#b81d2a);border:0;color:#fff;box-shadow:0 12px 30px -16px rgba(229,50,62,.7)}
 #appView .free-bar p{color:#fff}
@@ -3161,10 +3154,15 @@ h3.has-tip{cursor:help}
 .fd-empty{text-align:center;padding:40px 16px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:20px}.fd-empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
 .fd-more{display:block;margin:16px auto 0;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 22px;font:inherit;font-weight:700;color:#152a7a;cursor:pointer}.fd-more[hidden]{display:none}
 .fd-ro{font-size:13px;color:#8a6d12;background:#fff6dc;border-radius:12px;padding:8px 12px;margin:10px 0 0 54px}
+.fd-compose.ro .fdc-top,.fd-compose.ro .fdc-bar,.fd-compose.ro .fdc-prev,.fd-compose.ro .fdc-poll,.fd-compose.ro .fd-emo{display:none}
+.fd-compose.ro{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fd-compose.ro .fd-ro{margin:0;flex:1;min-width:200px;font-size:14px}
+.fd-ro-cta{white-space:nowrap}
+.fd-list.ro .fd-cform{display:none}
 .nt-list{display:grid;gap:2px;margin-top:8px}.nt-row{display:flex;gap:12px;align-items:center;padding:12px 10px;border-radius:14px;cursor:pointer}.nt-row:hover{background:#f6f7fb}.nt-row.unread{background:#f3f6ff}
 .nt-row .avatar{width:44px;height:44px;font-size:15px;flex:none;position:relative}.nt-ic{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:2px solid #fff;background:#E5323E;color:#fff}
 .nt-txt{flex:1;min-width:0;font-size:14.5px;color:#1d2442;line-height:1.4}.nt-txt small{display:block;color:#8a90a6;font-size:12px;font-weight:600;margin-top:2px}.nt-dot{width:9px;height:9px;border-radius:50%;background:#152a7a;flex:none}
-@media (max-width:560px){.fdc-bar,.fdc-prev,.fd-ro{margin-left:0}.fd-post{padding:14px 14px;border-radius:18px}.fd-img{margin:12px -14px 0}.fd-emo{left:0}}
+@media (max-width:560px){.fdc-bar,.fdc-prev,.fd-ro{margin-left:0}.fd-compose.ro{gap:10px}.fd-post{padding:14px 14px;border-radius:18px}.fd-img{margin:12px -14px 0}.fd-emo{left:0}}
 .fdc-prev{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.fdc-prev.n1{grid-template-columns:1fr}.fdc-prev span{position:relative;display:block;border-radius:12px;overflow:hidden}.fdc-prev span img{height:160px}.fdc-prev.n1 span img{height:auto;max-height:320px}.fdc-prev span button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(11,20,64,.75);color:#fff;font-size:17px;cursor:pointer}
 .fdc-poll{margin:10px 0 0 54px;display:grid;gap:6px}.fdc-poll[hidden]{display:none}.fdc-poll input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f6f7fb}.fdc-poll input:focus{outline:none;border-color:#D4AF37;background:#fff}#fdPollOpts{display:grid;gap:6px}.fdc-pf{display:flex;justify-content:space-between}
 .fd-trend{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:-4px 0 12px;scrollbar-width:none}.fd-trend[hidden]{display:none}.fd-trend span{font-size:12px;font-weight:800;color:#8a6d12;text-transform:uppercase;letter-spacing:.06em;margin-inline-end:4px;white-space:nowrap}.fd-trend button{border:0;background:#fff6dc;color:#8a6d12;border-radius:99px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -5159,7 +5157,6 @@ body.op-lock{overflow:hidden}
 
       <section class="app-view" data-view="board" hidden>
         <div class="app-main">
-          <div class="app-card soc-lock"><span class="cx-lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3>For subscribers and investors</h3><p class="hint">The FTM community and leaderboard are for subscribers and investors. Subscribe or invest to join them.</p></div><div class="soc-lock-act"><a class="btn btn-red btn-sm js-free-plans" href="#pricing">See the plans</a><a class="btn btn-outline btn-sm" href="#invest" data-go-invest>Invest now</a></div></div>
           <div class="app-card">
             <div class="lb-head">
               <span class="lb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M10 17h4M9 21h6M12 13v4"/></svg></span>
@@ -5176,7 +5173,6 @@ body.op-lock{overflow:hidden}
 
       <section class="app-view" data-view="community" hidden>
         <div class="app-main">
-          <div class="app-card soc-lock"><span class="cx-lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h3>For subscribers and investors</h3><p class="hint">The FTM community and leaderboard are for subscribers and investors. Subscribe or invest to join them.</p></div><div class="soc-lock-act"><a class="btn btn-red btn-sm js-free-plans" href="#pricing">See the plans</a><a class="btn btn-outline btn-sm" href="#invest" data-go-invest>Invest now</a></div></div>
           <div class="app-card">
             <div class="lb-head"><span class="lb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/></svg></span>
               <div><h3>FTM Community</h3><p class="hint">Meet other people running FTM MACHINE, follow them and talk.</p></div>
@@ -5205,6 +5201,7 @@ body.op-lock{overflow:hidden}
               </div>
               <div class="emo-pop fd-emo" id="fdEmoPop" hidden></div>
               <p class="cw-err" id="fdErr" hidden></p>
+              <a class="btn btn-red btn-sm js-free-plans fd-ro-cta" id="fdRoCta" href="#pricing" hidden>See the plans</a>
             </div>
             <div class="fd-filters" id="fdFilters"><button type="button" class="on" data-sc="all">For you</button><button type="button" data-sc="following">Following</button><button type="button" data-sc="ftm">FTM news</button><button type="button" data-sc="saved">Saved</button></div>
             <div class="fd-trend" id="fdTrend" hidden></div>
@@ -6302,12 +6299,12 @@ tick();setInterval(tick,5000);})();
     var mb=function(){ return ''; };
     var fl=function(e){ var cc=String(e.country||e.country_code||(e.is_you&&F().myCountry?F().myCountry():'')||'').toUpperCase(); return /^[A-Z]{2}$/.test(cc)?'<span class="lb-flag" title="'+esc(cc)+'">'+String.fromCodePoint(0x1F1E6+cc.charCodeAt(0)-65,0x1F1E6+cc.charCodeAt(1)-65)+'</span>':''; };
     h+='<div class="lb-podium">'+rows.filter(function(e){ return e.rank!=null; }).slice(0,3).map(function(e,i){
-      var ck=!e.is_you&&!e.is_master&&!F().isFreeView(); return '<div class="lb-card r'+(i+1)+(e.is_you?' you':'')+(ck?' lb-click':'')+'"'+(ck?' data-cm="'+esc(e.nickname)+'" role="button" tabindex="0" title="'+esc(t('Open profile in Community'))+'"':'')+'><div class="lb-top"><span class="lb-medal">'+medals[i]+'</span><div><div class="lb-name'+(e.is_master?' lb-is-master':'')+'">'+esc(e.nickname)+fl(e)+mb(e)+'</div><div class="lb-country">'+esc(e.risk_tier?t(TIER[e.risk_tier]||e.risk_tier):'')+'</div></div><span class="lb-rank">'+esc(e.rank)+'</span></div>'+
+      var ck=!e.is_you&&!e.is_master; return '<div class="lb-card r'+(i+1)+(e.is_you?' you':'')+(ck?' lb-click':'')+'"'+(ck?' data-cm="'+esc(e.nickname)+'" role="button" tabindex="0" title="'+esc(t('Open profile in Community'))+'"':'')+'><div class="lb-top"><span class="lb-medal">'+medals[i]+'</span><div><div class="lb-name'+(e.is_master?' lb-is-master':'')+'">'+esc(e.nickname)+fl(e)+mb(e)+'</div><div class="lb-country">'+esc(e.risk_tier?t(TIER[e.risk_tier]||e.risk_tier):'')+'</div></div><span class="lb-rank">'+esc(e.rank)+'</span></div>'+
         '<div class="lb-stats"><div'+(parseFloat(e.return_pct)>=0?' class="g"':'')+'><span>'+esc(t('Return'))+'</span><b'+(parseFloat(e.return_pct)<0?' style="color:var(--red-dark)"':'')+'>'+esc(pct(e.return_pct))+'</b></div><div><span>'+esc(t('Trades'))+'</span><b>'+esc(e.closed_copies)+'</b></div><div><span>'+esc(t('Wins'))+'</span><b>'+esc(e.wins)+'</b></div></div></div>';
     }).join('')+'</div>';
     h+='<div class="app-scroll"><table class="app-trades lb-table"><thead><tr><th>#</th><th>'+esc(t('Nickname'))+'</th><th>'+esc(t('Return'))+'</th><th>'+esc(t('Trades'))+'</th><th>'+esc(t('Wins'))+'</th><th>'+esc(t('Risk profile'))+'</th><th>'+esc(t('Months on FTM'))+'</th></tr></thead><tbody>'+
       rows.map(function(e){ var r=parseFloat(e.return_pct);
-        return '<tr class="'+(e.is_you?'you':'')+'"><td>'+(e.rank==null?'':esc(e.rank)+'.')+'</td><td><b'+(e.is_master?' class="lb-is-master"':((!e.is_you&&!F().isFreeView())?' class="lb-cm" data-cm="'+esc(e.nickname)+'" role="button" tabindex="0" title="'+esc(t('Open profile in Community'))+'"':''))+'>'+esc(e.nickname)+'</b>'+fl(e)+mb(e)+since(e)+(e.is_you?'<span class="lb-you-tag">'+esc(t('YOU'))+'</span>':'')+(e.unranked?'<small class="lb-unr">'+esc(t(board==='MONTH'?'Ranked after 3 trades this month':'Ranked after 3 trades in the month'))+'</small>':'')+'</td><td class="'+(e.unranked?'':(r>=0?'pl-up':'pl-down'))+'">'+(e.unranked?'—':esc(pct(e.return_pct)))+'</td><td>'+(e.unranked?'—':esc(e.closed_copies))+'</td><td>'+(e.unranked?'—':esc(e.wins))+'</td><td>'+esc(e.risk_tier?t(TIER[e.risk_tier]||e.risk_tier):'—')+'</td><td>'+esc(e.months_on_ftm==null?'—':e.months_on_ftm)+'</td></tr>';
+        return '<tr class="'+(e.is_you?'you':'')+'"><td>'+(e.rank==null?'':esc(e.rank)+'.')+'</td><td><b'+(e.is_master?' class="lb-is-master"':((!e.is_you)?' class="lb-cm" data-cm="'+esc(e.nickname)+'" role="button" tabindex="0" title="'+esc(t('Open profile in Community'))+'"':''))+'>'+esc(e.nickname)+'</b>'+fl(e)+mb(e)+since(e)+(e.is_you?'<span class="lb-you-tag">'+esc(t('YOU'))+'</span>':'')+(e.unranked?'<small class="lb-unr">'+esc(t(board==='MONTH'?'Ranked after 3 trades this month':'Ranked after 3 trades in the month'))+'</small>':'')+'</td><td class="'+(e.unranked?'':(r>=0?'pl-up':'pl-down'))+'">'+(e.unranked?'—':esc(pct(e.return_pct)))+'</td><td>'+(e.unranked?'—':esc(e.closed_copies))+'</td><td>'+(e.unranked?'—':esc(e.wins))+'</td><td>'+esc(e.risk_tier?t(TIER[e.risk_tier]||e.risk_tier):'—')+'</td><td>'+esc(e.months_on_ftm==null?'—':e.months_on_ftm)+'</td></tr>';
       }).join('')+'</tbody></table></div>';
     host.innerHTML=h;
   }
@@ -6329,7 +6326,7 @@ tick();setInterval(tick,5000);})();
   }
   host.addEventListener('click',function(e){
     var b=e.target.closest('#lblTabs button'); if(b){ board=b.dataset.b; last=null; load(); return; }
-    var cm=e.target.closest('[data-cm]'); if(cm&&F().openMemberByNick&&!F().isFreeView()){ F().openMemberByNick(cm.getAttribute('data-cm')); return; }
+    var cm=e.target.closest('[data-cm]'); if(cm&&F().openMemberByNick){ F().openMemberByNick(cm.getAttribute('data-cm')); return; }
     if(e.target.id==='lblSave'||e.target.id==='lblOpt') save();
     if(e.target.closest('#lblYou>summary')) setTimeout(function(){ var d=document.getElementById('lblYou'); F()._lbYouOpen=!!(d&&d.open); },0);
   });
@@ -6347,7 +6344,7 @@ tick();setInterval(tick,5000);})();
       msg.textContent=why(e,'Your choice could not be saved. Please try again.'); });
   }
   document.addEventListener('click',function(e){ if(e.target.closest('.app-nav-item[data-view="board"]')) setTimeout(load,30); });
-  host.addEventListener('keydown',function(e){ if(e.key!=='Enter'&&e.key!==' ') return; var cm=e.target.closest&&e.target.closest('[data-cm]'); if(cm&&F().openMemberByNick&&!F().isFreeView()){ e.preventDefault(); F().openMemberByNick(cm.getAttribute('data-cm')); } });
+  host.addEventListener('keydown',function(e){ if(e.key!=='Enter'&&e.key!==' ') return; var cm=e.target.closest&&e.target.closest('[data-cm]'); if(cm&&F().openMemberByNick){ e.preventDefault(); F().openMemberByNick(cm.getAttribute('data-cm')); } });
   var synced=false;
   function sync(){ if(synced||!live()||!F().communitySync) return; synced=true; var k='ftm_cmsync_'+String((F().session&&F().session.email)||'').toLowerCase(), d=new Date().toISOString().slice(0,10); try{ if(localStorage.getItem(k)===d) return; localStorage.setItem(k,d); }catch(x){} F().communitySync(); }
   setInterval(function(){
@@ -6357,7 +6354,6 @@ tick();setInterval(tick,5000);})();
     if(Date.now()-(window.__lblT||0)>(last?300000:30000)) load();
   },5000);
   window.FTM=window.FTM||{}; window.FTM.loadBoard=load;
-  window.FTM.isFreeView=function(){ var a=document.getElementById('appView'); return !!(a&&a.classList.contains('free')); };
 })();
 </script>
 <script>(function(){

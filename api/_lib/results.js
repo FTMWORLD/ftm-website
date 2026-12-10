@@ -19,6 +19,7 @@ const StaffLib = require('./staff');
 const H = require('./accountHistory');
 const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
+const Person = require('./person');
 const SP = require('./statementPdf');
 
 const TZ = process.env.FTM_TZ || 'Europe/Berlin';
@@ -136,7 +137,6 @@ function vsMaster(card, acct, mp) {
   if (bal == null || bal >= 2000 || mp == null || !isFinite(+mp) || +mp <= 0 || +mp - (+card.pct || 0) < 0.01) return null;
   return { mp: +mp, bal };
 }
-function nameOf(u) { const m = (u && u.user_metadata) || {}; return String(m.full_name || m.name || [m.first_name, m.last_name].filter(Boolean).join(' ') || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
 /* A member's own accounts: never the FTM master account or the master preview free accounts see. */
 function ownAccounts(A) { return (A || []).filter(a => a && a.accountId && !a.isMaster && !a.isPreview); }
 /* What a login is emailed: its own accounts; the FTM owner logins also get the master account (first), never anyone else's.
@@ -306,7 +306,7 @@ function within(ms, p) { return Promise.race([p, new Promise((_, rej) => setTime
 async function statementAttachment(rnd, u, h, acct, cur, key, lang, cid) {
   try {
     const q = key.split('-'), y = +q[1], m = +q[2], nm = m === 12 ? [y + 1, 1, 1] : [y, m + 1, 1];
-    const st = await SP.build(h, { lang, t: x => P.tr(lang, x), a: edge(y, m, 1), b: edge(nm[0], nm[1], nm[2]), from: ymd(y, m, 1), to: ymd(...addDays(nm[0], nm[1], nm[2], -1)), tz: TZ, cur, acct, name: nameOf(u) || u.email, cid });
+    const st = await SP.build(h, { lang, t: x => P.tr(lang, x), a: edge(y, m, 1), b: edge(nm[0], nm[1], nm[2]), from: ymd(y, m, 1), to: ymd(...addDays(nm[0], nm[1], nm[2], -1)), tz: TZ, cur, acct, name: await Person.nameFor(admin, u) || u.email, cid });
     const content = await within(25000, rnd.pdf(st.html));
     return content && content.length > 1000 ? { filename: st.file, content, contentType: 'application/pdf' } : null;
   } catch (e) { console.error('statement pdf', String(e && e.message || e).slice(0, 160)); return null; }
@@ -363,7 +363,7 @@ async function mail(admin, o) {
             if (!mst) card.vs = vsMaster(card, acct, w.mp);
             if (!(mst || card.n || acct.active || moved)) continue;
             let att = null; if (card.st && !mst) { if (cid == null) cid = await clientIdOf(u); att = await statementAttachment(rnd(), u, h, acct, cur, w.key, lang, cid); if (att) card.att = true; }
-            list.push({ w, att, m: await emailFor(card, lang, mst ? null : acct, nameOf(u)) }); }
+            list.push({ w, att, m: await emailFor(card, lang, mst ? null : acct, await Person.nameFor(admin, u)) }); }
         }
         return list;
       })());
@@ -411,7 +411,7 @@ async function samples(admin, which, so) {
         if (mst) mpc[key] = card.pct; else if (card.k === 'day' && !card.n) card.why = whyNone(mpc[key] ? 1 : 0, acct);
         if (!mst) card.vs = vsMaster(card, acct, mpc[key]) || (so.vs && mpc[key] != null && mpc[key] > card.pct ? { mp: mpc[key], bal: +acct.balance || 0 } : null);
         let att = null; if (card.st && !mst) { att = await statementAttachment(rnd(), u, h, acct, cur, key, lang, await clientIdOf(u)); if (att) card.att = true; }
-        const m = await emailFor(card, lang, mst ? null : acct, nameOf(u));
+        const m = await emailFor(card, lang, mst ? null : acct, await Person.nameFor(admin, u));
         await Mail.sendMail({ to: u.email, subject: 'SAMPLE · ' + m.subject, html: m.html, attachments: att ? [att] : undefined }); log.push('sample ' + key + ' ' + (mst ? 'master' : acct.number || acct.accountId) + ' -> ' + u.email);
       }
     }

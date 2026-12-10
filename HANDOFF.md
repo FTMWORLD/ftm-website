@@ -907,6 +907,30 @@ further down the stylesheet, so a bare class selector in an earlier media query 
 the 49 (Telugu) now ends 30 px above the fold. If you touch this pane, re-measure every language at 360x640, not just
 English and German.
 
+**The Community is open to members without a plan (owner, 10 Dec 2026: "anybody who has a free account can be able
+to access the community as well").** The engine was already built for it: in `api/v1/community.js` only `post`,
+`comment` and `send` (direct messages) ask `isPaid`; feed, members, profile, follow, like, vote, bookmark and
+notifications never did. What blocked it was one CSS line in index.html (`#appView.free .app-view[data-view="community"]
+.app-main>*:not(.soc-lock){display:none}`) plus the two `.soc-lock` cards and `window.FTM.isFreeView()`, which also made
+leaderboard names unclickable. All of that is gone, and the `find` action (open a member by nickname) no longer asks
+`isPaid` either, because it only looks a visible member up. For a member without a plan the composer is replaced by one
+line and a "See the plans" button (`.fd-compose.ro`), and the comment box is hidden (`.fd-list.ro .fd-cform`), so nobody
+meets a form the engine will refuse. Posting, commenting and messaging are still subscriber-only on the engine; opening
+them is a product decision for the owner, not a code change here. Test: .github/tests/free-board.js (both account kinds,
+laptop and phone). chat.js line 17 had promised this access since long before: the site now does what it said.
+
+**Emails greet the person by name (owner, 10 Dec 2026: "it would be nicer if you say, hello gospel").** One resolver,
+`api/_lib/person.js`: the name on the Supabase account (full_name / name / first+last / greet_name), else the Know Your
+Customer name from the engine (`/api/v1/customer/kyc-profile`), else the name inside the email address, and `''` when
+none of those is safe. A name found on the engine or in the address is written back to `user_metadata.greet_name`, and
+`greet_checked` stops the engine being asked more than once a month per person, so the weekly mail-out does not fan out
+engine calls. The address is only read when it really looks like a name: letters only, 3-12 characters (14 with a dot or
+underscore), not a word like info/trading/support, so "famouzthefirst@" and "jd@" stay nameless rather than produce a
+wrong greeting. `Person.first()` is the only first-name function left (passwordEmail, letter, journeyMail, birthdays): it
+tidies case ("GOSPEL OKEKE" -> "Gospel"), keeps double names ("Jean-Luc") and leaves other alphabets untouched. Wired
+into notices, results, letter, journey, birthdays, renewals (which had no greeting at all before) and the staff console.
+Test: .github/tests/greet-name.js.
+
 **The daily stories need `audiocheck.py <file> --music`.** They are music plus the signature clip
 and carry no other speech, so Jon's one line in the signature raises the voice threshold and a
 quiet bar of the music bed before it is reported as a "pause" nobody hears. On 10 December that

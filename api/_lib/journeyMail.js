@@ -9,6 +9,7 @@
 const P = require('./push');
 const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
+const Person = require('./person');
 const StaffLib = require('./staff');
 const SITE = () => (process.env.SITE_URL || 'https://www.ftmwealthnation.com').replace(/\/$/, '');
 const DAY = 864e5, LATE = 10;
@@ -51,14 +52,13 @@ async function wordsIn(admin, step, lang) {
 }
 function html(step, w, name, lang) {
   const s = STEPS[step], P2 = t => '<p style="font-size:16px;line-height:1.55;color:#333;margin:0 0 14px;">' + t + '</p>';
-  const first = String(name || '').split(' ')[0];
+  const first = Person.first(name);
   const body = '<div' + (['ar', 'he', 'fa', 'ur'].indexOf(lang) !== -1 ? ' dir="rtl"' : '') + '>' + P2(first ? e(w.hello_name.replace('{}', first)) : e(w.hello) + ',')
     + s.p.map((x, i) => P2(e(w['p' + i]))).join('')
     + '<table cellpadding="0" cellspacing="0" style="margin:22px 0 26px;"><tr><td bgcolor="#E5323E" style="border-radius:999px;"><a href="' + e(SITE() + s.href) + '" style="display:inline-block;padding:15px 30px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:999px;">' + e(w.btn) + ' &rarr;</a></td></tr></table>'
     + (s.safe ? '<p style="font-size:14px;line-height:1.55;color:#555;margin:0 0 14px;">' + e(w.safe) + '</p>' : '') + '</div>';
   return { subject: w.subject, html: Tpl.shell(w.title, body) };
 }
-function nameOf(u) { const m = (u && u.user_metadata) || {}; return String(m.full_name || m.name || [m.first_name, m.last_name].filter(Boolean).join(' ') || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
 
 /* Which step a member is due for now (or null), and the steps to mark skipped. st = their journey file. */
 function due(st, paid, connected, now, since, since0) {
@@ -97,7 +97,7 @@ async function run(admin, o) {
     if (isPaid) { try { const A = (await H.accounts(u)).mapped || []; connected = A.some(a => a && a.accountId && !a.isMaster && !a.isPreview); } catch (x) { connected = false; } }
     const d = due(st, isPaid, connected, now, since, created); d.skip.forEach(k => { st.skip[k] = new Date(now).toISOString(); });
     if (d.step) {
-      const lang = Letter.langOf(u, await P.getBox(admin, mid).catch(() => null)), w = await wordsIn(admin, d.step, lang), m = html(d.step, w, nameOf(u), lang);
+      const lang = Letter.langOf(u, await P.getBox(admin, mid).catch(() => null)), w = await wordsIn(admin, d.step, lang), m = html(d.step, w, await Person.nameFor(admin, u), lang);
       let via = null; if (!o.dry) { try { via = await Mail.sendMail({ to: u.email, subject: m.subject, html: m.html }); } catch (x) { via = null; } }
       if (via || o.dry) { st.sent[d.step] = new Date(now).toISOString(); st.last = st.sent[d.step]; sent++; sentLog.push(d.step + ' ' + lang); }
     }
@@ -119,7 +119,7 @@ async function run(admin, o) {
       const W = PE.remindWords(step); let w = W;
       if (lang !== 'en') { const ck = 'journey/i18n-' + lang + '-rem' + step + '.json', have = await P.read(admin, ck, null);
         if (have && have.src === JSON.stringify(W)) w = have.w; else { try { w = await Letter.translate(W, lang); await P.write(admin, ck, { src: JSON.stringify(W), w }); } catch (x) { w = W; } } }
-      let ok = !!o.dry; if (!o.dry) { try { await PE.sendReminderEmail(admin, u.email, { step, words: w, lang, name: nameOf(u), mtd }); ok = true; } catch (x) { ok = false; } }
+      let ok = !!o.dry; if (!o.dry) { try { await PE.sendReminderEmail(admin, u.email, { step, words: w, lang, name: await Person.nameFor(admin, u), mtd }); ok = true; } catch (x) { ok = false; } }
       if (ok) { st[step] = new Date(now).toISOString(); if (step === 'r3') { st.r1 = st.r1 || st.r3; st.r2 = st.r2 || st.r3; } else if (step === 'r2') st.r1 = st.r1 || st.r2; rem++; await P.write(admin, key, st); }
     }
   }

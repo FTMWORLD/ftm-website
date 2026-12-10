@@ -53,7 +53,8 @@ function shell(title, body, o) {
 const P = (t, small) => '<p style="font-size:' + (small ? '14px' : '16px') + ';line-height:1.55;color:' + (small ? '#555' : '#333') + ';margin:0 0 14px;">' + t + '</p>';
 const BTN = (href, label) => '<table cellpadding="0" cellspacing="0" style="margin:22px 0 26px;"><tr><td bgcolor="#E5323E" style="border-radius:999px;"><a href="' + esc(href) + '" style="display:inline-block;padding:15px 30px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:999px;">' + esc(label) + '</a></td></tr></table>';
 const SAFE = P('<b>Safety first:</b> FTM only asks for your MT5 password inside the Connect account form. We never ask for it by email, chat or phone.', true);
-const hello = name => P(name ? 'Hello ' + esc(String(name).split(' ')[0]) + ',' : 'Hello,');
+const Person = require('./person');
+const hello = name => { const f = Person.first(name); return P(f ? 'Hello ' + esc(f) + ',' : 'Hello,'); };
 
 function html(kind, o) {
   if (kind === 'login') return shell('Your FTM login code', hello(o.name)

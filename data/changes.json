@@ -886,5 +886,7 @@
   {"date": "2026-12-10", "text": "When live market prices are not arriving, the client area now says so and stops showing the open-trade figure as current. Your balance and your closed trades stay exact."},
   {"date": "2026-12-10", "text": "The sign-up window now says “Create your account” instead of “Create a free account”. Nothing about opening an account changed: it still needs no card."},
   {"date": "2026-12-10", "text": "On small phones the create-account window fits on one screen again, in every language: the headline figure and its line now use the full width of the card."},
-  {"date": "2026-12-10", "text": "Buttons and cards no longer flicker on phones when a finger rests on them."}
+  {"date": "2026-12-10", "text": "Buttons and cards no longer flicker on phones when a finger rests on them."},
+  {"date": "2026-12-10", "text": "The FTM Community is now open to every member: without a plan you see the whole feed and the leaderboard, like, vote, follow people and open their profiles. Writing posts, comments and messages stays with a subscription."},
+  {"date": "2026-12-10", "text": "FTM emails now greet you by your name, taken from your account or your Know Your Customer details."}
 ]

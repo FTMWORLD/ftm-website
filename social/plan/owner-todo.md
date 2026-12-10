@@ -111,3 +111,13 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    Tell me when it is paid and I will confirm the engine is answering again.
    The website side is already handled: the client area says so plainly instead
    of showing zeros. Questions for FTM ENGINE once it is back: docs/engine-requests.md (REQ-018).
+
+⬜ **Metricool: switch every tool to "Always allow" (10 Dec 2026).** You tapped Allow again tonight because the
+   permission is stored per tool, not per connector: "update a scheduled post" was the one tool we had never needed
+   before, so it was never on your allowed list. Open claude.ai → Settings → Connectors → Metricool and set every tool
+   in the list to Always allow. Then I never need you for posting again.
+
+⬜ **One decision: may members without a plan also WRITE in the Community (10 Dec 2026)?** From today anybody with an
+   FTM account can open the Community, read every post, like, vote, follow people and open profiles from the
+   leaderboard. Writing posts, comments and direct messages is still for subscribers, and they see one line saying so
+   with a "See the plans" button. Say "open writing too" if you want them to post as well, and I will do it.

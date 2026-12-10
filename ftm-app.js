@@ -3741,7 +3741,9 @@
       el('fdMore').hidden=!FD.more;
       var me=el('fdMe'), asF=FD.owner&&FD.as==='ftm'; if(me){ setH(me,asF?FTMAV.replace(/^<span[^>]*>|<\/span>$/g,''):avatarIn({id:CM.mid,av:P.av,name:P.handle||'?'})); me.classList.toggle('has-img',!asF&&!!P.av); me.classList.toggle('ftm-av',asF); }
       var asB=el('fdAs'); if(asB){ asB.hidden=!FD.owner; if(FD.owner){ var aa=el('fdAsAv'); setH(aa,avatarIn({id:CM.mid,av:P.av,name:P.handle||'?'})); aa.classList.toggle('has-img',!!P.av); el('fdAsNm').textContent=P.handle||''; [].forEach.call(asB.querySelectorAll('[data-as]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.as===FD.as)); }); } }
-      var ro=el('fdRo'), can=FD.staff||CM.paid; if(!can&&LIVE()){ if(!ro){ ro=document.createElement('p'); ro.className='fd-ro'; ro.id='fdRo'; el('fdCompose').appendChild(ro); } ro.textContent=tr2('Posting is for subscribers. You can read, like and follow.'); } else if(ro) ro.remove();
+      var ro=el('fdRo'), can=FD.staff||CM.paid, cta=el('fdRoCta'); el('fdCompose').classList.toggle('ro',!can&&LIVE()); if(el('fdList')) el('fdList').classList.toggle('ro',!can&&LIVE());
+      if(!can&&LIVE()){ if(!ro){ ro=document.createElement('p'); ro.className='fd-ro'; ro.id='fdRo'; el('fdCompose').insertBefore(ro,cta||null); } ro.textContent=tr2('Posting is for subscribers. You can read, like and follow.'); if(cta){ cta.hidden=false; cta.textContent=tr2('See the plans'); } }
+      else { if(ro) ro.remove(); if(cta) cta.hidden=true; }
       el('fdText').disabled=LIVE()&&!can; }
     function feedLoad(force,append){ if(!LIVE()){ renderFeed(); return Promise.resolve(); } if(FD.busy&&!force) return Promise.resolve(); FD.busy=true;
       var before=append&&FD.posts.length?FD.posts[FD.posts.length-1].t:undefined;
@@ -3905,7 +3907,7 @@
         var gal=p.imgs&&p.imgs.length?'<div class="fd-gal n'+Math.min(4,p.imgs.length)+'">'+p.imgs.slice(0,4).map(function(u){ return '<span class="fd-gi"><img src="'+esc(u)+'" alt=""></span>'; }).join('')+'</div>':'';
         el('ppBody').innerHTML='<article class="fd-post'+(p.ftm?' ftm':'')+'"><div class="fd-h">'+(p.ftm?FTMAV:'<span class="avatar">'+esc(initials(p.author))+'</span>')+'<div class="who"><b>'+esc(p.author)+'</b>'+(p.ftm?'<i class="ftm-tick"></i>':'')+'<small>'+esc(ago(p.t))+'</small></div></div>'+(p.text?'<div class="fd-text">'+tagify(p.text)+'</div>':'')+gal+'<div class="fd-stats">'+(p.likes?'<span>&#10084;&#65039; '+p.likes+'</span>':'')+(p.comments?'<span>&#128172; '+p.comments+'</span>':'')+'</div></article>';
         var live=!!(F.session&&F.remote&&F.remote.ready&&F.remote.ready());
-        el('ppJoin').textContent=tr2(live?'Open in the Community':'Create a free account'); el('ppLogin').hidden=live;
+        el('ppJoin').textContent=tr2(live?'Open in the Community':'Create your account'); el('ppLogin').hidden=live;
         el('ppModal').hidden=false; try{ history.replaceState(null,'',location.pathname); }catch(e){}
       }).catch(function(){});
       function close(){ el('ppModal').hidden=true; }

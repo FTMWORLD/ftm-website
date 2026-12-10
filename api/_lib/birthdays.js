@@ -5,6 +5,7 @@
 const P = require('./push');
 const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
+const Person = require('./person');
 const SITE = 'https://www.ftmwealthnation.com';
 const STATE = 'birthdays/state.json';
 
@@ -18,12 +19,12 @@ function isToday(bd, today) {
   if (md === t) return true;
   return md === '02-29' && !leap(y) && t === '02-28';
 }
-function firstName(n, email) { const s = String(n || '').trim().split(/\s+/)[0]; return s || String(email || '').split('@')[0]; }
+function firstName(n, email) { return Person.first(n) || Person.fromEmail(email); }
 
 async function emailFor(name, lang) {
   const t = x => P.tr(lang, x);
   const title = await t('Happy birthday from FTM');
-  const body = '<p style="margin:0 0 14px;font-size:22px;line-height:1.35;font-weight:bold;color:#0b1640;">' + esc((await t('Happy birthday, {}!')).replace('{}', name)) + ' &#x1F382;</p>'
+  const body = '<p style="margin:0 0 14px;font-size:22px;line-height:1.35;font-weight:bold;color:#0b1640;">' + esc(name ? (await t('Happy birthday, {}!')).replace('{}', name) : await t('Happy birthday!')) + ' &#x1F382;</p>'
     + '<p style="margin:0 0 14px;font-size:15.5px;line-height:1.6;color:#3d4566;">' + esc(await t('Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.')) + '</p>'
     + '<p style="margin:0 0 22px;font-size:15.5px;line-height:1.6;color:#3d4566;">' + esc(await t('Thank you for being part of FTM Wealth Nation.')) + '</p>'
     + '<a href="' + SITE + '/?app=1" style="display:inline-block;background:#E5323E;color:#ffffff;font-weight:bold;text-decoration:none;padding:13px 26px;border-radius:99px;">' + esc(await t('Open your FTM account')) + '</a>';
@@ -42,7 +43,7 @@ async function run(admin, o) {
   if (S.year !== year) { S.year = year; S.sent = []; }
   const sent = new Set(S.sent || []); let n = 0;
   const people = [];
-  users.forEach(u => { const md = u.user_metadata || {}; if (u.email && u.email_confirmed_at && isToday(md.birthday, today)) people.push({ key: 'u:' + u.id, email: u.email, name: firstName(md.full_name || md.name, u.email), u }); });
+  for (const u of users) { const md = u.user_metadata || {}; if (u.email && u.email_confirmed_at && isToday(md.birthday, today)) people.push({ key: 'u:' + u.id, email: u.email, name: await Person.firstFor(admin, u), u }); }
   (board.people || []).forEach(x => { if (x.email && isToday(x.birthday, today) && !people.some(p => p.email === x.email)) people.push({ key: 'sh:' + x.email, email: x.email, name: firstName(x.name, x.email) }); });
   for (const p of people) {
     if (sent.has(p.key)) continue;

@@ -26,6 +26,7 @@ const Engine = require('../_lib/engineClient');
 const P = require('../_lib/push');
 const Notices = require('../_lib/notices');
 const Tpl = require('../_lib/passwordEmail');
+const Person = require('../_lib/person');
 const Letter = require('../_lib/letter');
 
 const CRAWL = 'staff/crawl.json', LOG = 'staff/log.json';
@@ -145,7 +146,7 @@ async function customer360(admin, u) {
   const [acc, bill, me, lb, kyc, pay] = await Promise.all([eng(u, '/api/v1/customer/accounts'), eng(u, '/api/v1/billing/status'), eng(u, '/api/v1/customer/me'), eng(u, '/api/v1/customer/leaderboard/profile'), eng(u, '/api/v1/customer/kyc-profile'), stripeFor(u.email)]);
   const mid = P.midOf(u.id), idx = await P.read(admin, 'index.json', { members: {} }), cm = idx.members[mid] || null, box = await P.getBox(admin, mid);
   const meta = u.app_metadata || {}, um = u.user_metadata || {};
-  return { uid: u.id, email: u.email, name: um.full_name || um.name || '', created: u.created_at, last_login: u.last_sign_in_at || null, confirmed: !!u.email_confirmed_at, products,
+  return { uid: u.id, email: u.email, name: Person.fromMeta(u), created: u.created_at, last_login: u.last_sign_in_at || null, confirmed: !!u.email_confirmed_at, products,
     client_id: me.client_id || null, kyc: kyc._error ? null : (kyc.profile || kyc), billing: bill._error ? { error: bill._error } : { status: bill.status || null, period_end: bill.period_end || null, lifetime: !!bill.lifetime },
     accounts: acc._error ? { error: acc._error } : (acc.accounts || []).map(slimAccount), leaderboard: lb._error ? null : (lb.profile || null),
     community: cm ? { mid, nickname: cm.nickname, visible: !!cm.visible, sub: !!cm.sub, since: cm.since, lb: cm.lb || null } : null,
@@ -311,7 +312,7 @@ module.exports = async function handler(req, res) {
 
     if (op === 'act') {
       const r = await admin.auth.admin.getUserById(String(body.uid || '')); const u = r.data && r.data.user; if (!u) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
-      const what = String(body.do || ''), um = u.user_metadata || {}, name = um.full_name || um.name || '';
+      const what = String(body.do || ''), name = await Person.nameFor(admin, u);
       const prof = await admin.from('profiles').select('products').eq('id', u.id).maybeSingle(); const products = (prof && prof.data && prof.data.products) || [];
       let msg = '';
       if (what === 'reset_email') { await Tpl.sendResetEmail(admin, u.email, { name }); msg = 'Password reset email sent.'; }

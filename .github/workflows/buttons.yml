@@ -162,5 +162,6 @@ jobs:
           node .github/tests/feed-down.js
           node .github/tests/announce-once.js
           node .github/tests/no-free-word.js
+          node .github/tests/greet-name.js
           Z=(Europe/Berlin America/New_York Asia/Kolkata Pacific/Auckland Africa/Lagos Asia/Tokyo); FUZZ_TZ=${Z[$(( $(date +%H) % 6 ))]} node .github/tests/stats-fuzz.js 30 $(( $(date +%j) % 97 + 1 ))
           node .github/tests/stats-fuzz.js 4 5

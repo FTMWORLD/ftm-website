@@ -3,6 +3,7 @@
 const P = require('./push');
 const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
+const Person = require('./person');
 
 const LANG_EN = { en: 'English', ar: 'Arabic', fr: 'French', es: 'Spanish', pt: 'Portuguese', ru: 'Russian', it: 'Italian', vi: 'Vietnamese', de: 'German', bn: 'Bengali', sw: 'Swahili', ko: 'Korean', pl: 'Polish', si: 'Sinhala', zh: 'Chinese (Simplified, Mandarin)', 'zh-tw': 'Chinese (Traditional, Taiwan)', mn: 'Mongolian', ta: 'Tamil', hi: 'Hindi', id: 'Indonesian', ur: 'Urdu', ja: 'Japanese', tr: 'Turkish', nl: 'Dutch', uk: 'Ukrainian', ro: 'Romanian', th: 'Thai', he: 'Hebrew', el: 'Greek', cs: 'Czech', sv: 'Swedish', hu: 'Hungarian', ms: 'Malay', fil: 'Filipino (Tagalog)', fa: 'Persian (Farsi)', mr: 'Marathi', te: 'Telugu', gu: 'Gujarati', kn: 'Kannada', ml: 'Malayalam', pa: 'Punjabi', ne: 'Nepali', my: 'Burmese (Myanmar)', km: 'Khmer', uz: 'Uzbek', ha: 'Hausa', yo: 'Yoruba', ig: 'Igbo', am: 'Amharic', zu: 'Zulu' };
 const RTL = new Set(['ar', 'he', 'fa', 'ur']);
@@ -60,7 +61,7 @@ function html(L, W, name, lang) {
   const figs = hasFigs ? '<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#0b1640" style="' + Tpl.NAVY + 'border-radius:14px;margin:8px 0 6px;"><tr>'
     + cell(W.f_month, pct(f.month_pct), +f.month_pct > 0) + cell(W.f_ytd, pct(f.ytd_pct), +f.ytd_pct > 0) + cell(W.f_trades, f.trades != null ? String(f.trades) : '—') + cell(W.f_win, f.win_pct != null ? Math.round(f.win_pct) + '%' : '—')
     + '</tr></table><p style="font-size:12px;line-height:1.5;color:#777;margin:0 0 6px;">' + esc(W.f_src) + '</p>' : '';
-  const first = name ? String(name).split(' ')[0] : '';
+  const first = Person.first(name);
   const body = '<div' + dir + ' style="text-align:' + al + ';">'
     + '<p style="margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B8902A;font-weight:bold;">' + esc(W.kicker) + ' · ' + esc(W.month) + '</p>'
     + '<p style="font-size:16px;line-height:1.6;color:#333;margin:14px 0 14px;">' + esc(W.hello) + (first ? ' ' + esc(first) : '') + ',</p>'
@@ -96,8 +97,7 @@ async function prepare(admin, L, lang) {
 async function sendTo(admin, L, u) {
   const mid = P.midOf(u.id), box = await P.getBox(admin, mid), lang = langOf(u, box);
   const hit = await wordsFor(admin, L, lang), W = hit || words(L), used = hit ? lang : 'en';
-  const meta = u.user_metadata || {};
-  const via = await Mail.sendMail({ to: u.email, subject: W.subject, html: html(L, W, meta.full_name || meta.name || '', used) });
+  const via = await Mail.sendMail({ to: u.email, subject: W.subject, html: html(L, W, await Person.nameFor(admin, u), used) });
   return { via, lang: used };
 }
 
