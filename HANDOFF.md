@@ -877,6 +877,13 @@ Two measurement traps worth remembering. ffmpeg's `-ac 1` downmix sums the two c
 read above 1.0 on a file that does not clip: astats on the real file said max level 0.868. And
 audiocheck loads at 48 kHz, so a 16 kHz extraction hides the single-sample steps it reports.
 
+**The daily stories need `audiocheck.py <file> --music`.** They are music plus the signature clip
+and carry no other speech, so Jon's one line in the signature raises the voice threshold and a
+quiet bar of the music bed before it is reported as a "pause" nobody hears. On 10 December that
+false positive cost a rebuild and a trim attempt on two clean stories before the flag was used;
+the trim produced a real click, because the music runs continuously and there is no silence to cut.
+Any clip whose only speech is the signature gets --music; a video with its own voice lines never does.
+
 **No post in the batch carried #FTMWealthNation.** The captions in social/plan/auto/posts.json
 were written on 3 and 8 December, before the 8 December order that every post on every network
 ends with the brand tag, last. 140 captions in that file and all 88 posts still scheduled in
