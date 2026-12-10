@@ -25,7 +25,7 @@ const SHADE=(a,b)=>`<div class="shade" style="background:linear-gradient(180deg,
 const LOGO=(s)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}"><rect width="120" height="120" rx="35" fill="#1F3A93"/><path d="M30 85 L55 57 L72 73 L96 41" stroke="#D4AF37" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 window.GAP = 0.15;
 window.NOCAP = 1;
-// A typical year: +171.9% | social/plan/trust-facts.json f13
+// He checked every trade | social/plan/trust-facts.json f13
 const BG = (t, hue) => {
   const pts = []; for (let i = 0; i <= 40; i++) { const x = i * 27, y = 1500 - i * 18 - 60 * sin(i * .55 + t * 1.6) * (1 - i / 60); pts.push(x + ',' + y.toFixed(1)); }
   const sh = (t * 40) % 80;
@@ -57,9 +57,12 @@ const cta = (t, top, q, a, b, c, od) => {
   return `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="font-size:${q.length > 30 ? 40 : 46}px;font-weight:800;letter-spacing:.04em;color:#dfe4ff;margin-bottom:24px;white-space:nowrap;opacity:${ease((t - od + .2) / .3)}">${q}</div>${opt('A', a, 0)}${opt('B', b, 1)}${c ? opt('C', c, 2) : ''}
     <div style="display:inline-block;margin-top:26px;padding:30px 64px;border-radius:70px;background:#E5323E;font-weight:900;font-size:58px;white-space:nowrap;opacity:${ease((t - od - .8) / .3)};transform:scale(${1 + .04 * sin(t * 6)})">Tap the link in our bio</div></div>`; };
 const SCN = {
-  hook(t, d) { return BG(t,"#1d3590") + (t>1.0?CONF(t-1.0):"") + kick(t,"A TYPICAL 12 MONTHS",662,0) + line(t,"The middle of all 72",792,88,"#fff",0.1) + big(t,"+"+cnt(t,171.9,1.2,1,1.6,false)+"%","#5fe39b",922,226,1.6) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0,1-t/.3)*.45}"></div>`; },
+  hook(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-02.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Do you believe",769,104,"#fff",0.1) + line(t,"the numbers?",917,112,"#E3B62F",0.7); },
+  check(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-01.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Daniel did not.",780,96,"#fff",0) + line(t,"So he checked.",919,100,"#E3B62F",0.9); },
+  site(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-05.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"7 years of trades.",795,96,"#fff",0) + line(t,"Every one on our website.",934,74,"#E3B62F",0.9); },
+  figure(t, d) { return BG(t,"#1d3590") + (t>1.0?CONF(t-1.0):"") + kick(t,"A TYPICAL 12 MONTHS",662,0) + line(t,"The middle of all 72",792,88,"#fff",0.1) + big(t,"+"+cnt(t,171.9,1.2,1,1.6,false)+"%","#5fe39b",922,226,1.6) + `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0,1-t/.3)*.45}"></div>`; },
   explain(t, d) { return BG(t,"#14506a") + line(t,"Not the best year.",666,96,"#fff",0) + line(t,"Not the worst.",805,96,"#fff",0.8) + line(t,"The typical one.",944,110,"#E3B62F",1.5) + line(t,"Backtest · real market ticks · 2020–2026",1099,40,"#dfe4ff",2.2); },
-  proof(t, d) { return BG(t,"#1d3590") + line(t,"Every trade.",674,136,"#fff",0) + line(t,"On our website.",857,123,"#E3B62F",0.35) + pill(t,"ftmwealthnation.com",1026,0.8); },
+  auto(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-04.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Taken automatically.",803,88,"#fff",0) + line(t,"While they live their life.",933,68,"#E3B62F",0.9); },
   cta(t, d) { return BG(t,"#1d3590") + line(t,"All taken by FTM MACHINE.",528,68,"#fff",0) + line(t,"No emotions. Fixed rules.",636,72,"#E3B62F",0.4) + cta(t,749,"A good year for you is…","+10%","More than that","",1.1); }
 };
 

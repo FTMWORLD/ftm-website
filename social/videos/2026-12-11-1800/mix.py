@@ -36,7 +36,7 @@ def duck(vo, sr, depth):  # owner 22 Nov: music dips smoothly under the voice an
     return 1 - depth * np.interp(np.arange(len(vo)) / h, np.arange(len(g)), g)
 mus*=duck(vo,sr,0.4)
 import sys as _s2;_s2.path.insert(0,'/home/user/ftm-website/social/tools');from applause import applause as _ap
-for _x in 'hook:3.0'.split(','):
+for _x in 'figure:1.6'.split(','):
     _sid,_off=_x.split(':')
     if _sid in ids:
         _a=_ap(3.2,sr);_at=int((T['T'][ids.index(_sid)]+float(_off))*sr);_e=min(n,_at+len(_a));mus[_at:_e]+=_a[:_e-_at]*0.55

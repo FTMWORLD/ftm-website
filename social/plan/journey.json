@@ -1810,39 +1810,6 @@
    "auto": 1
   },
   {
-   "date": "2026-12-11-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "A typical year: +171.9%",
-   "vote": {
-    "q": "A good year for you is…",
-    "a": "+10%",
-    "b": "More than that"
-   },
-   "open": "Jon: What does a typical year of FTM Machine look like? Plus one hundred seventy-one percent!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Not the best year. Not the worst. The typical one!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f13",
-   "auto": 1
-  },
-  {
    "date": "2026-12-08-0930",
    "slot": "09:30",
    "stage": "Morning education",
@@ -2824,6 +2791,51 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f34 Bitcoin +570.4% Growth Jan 2020–Oct 2026",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-11-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "Story: the sceptic who checked (one figure at the end)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "He checked every trade",
+   "vote": {
+    "q": "A good year for you is…",
+    "a": "+10%",
+    "b": "More than that"
+   },
+   "open": "Jon: Do you believe any trading numbers you see online?",
+   "scenes": [
+    [
+     "check",
+     "Jon: Daniel did not. So he checked ours himself!"
+    ],
+    [
+     "site",
+     "Jon: Seven years of trades. Every one on our website."
+    ],
+    [
+     "figure",
+     "Jon: A typical twelve months? Plus one hundred seventy-one point nine percent!"
+    ],
+    [
+     "explain",
+     "Jon: Not the best year. Not the worst. The typical one!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken automatically, while our customers live their life."
+    ],
+    [
+     "cta",
+     "Jon: Would that be a good year for you? Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f13",
    "auto": 1
   }
  ],

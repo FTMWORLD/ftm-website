@@ -1,7 +1,22 @@
 [
  {
   "id": "hook",
-  "vo": "Jon: What does a typical year of FTM Machine look like? Plus one hundred seventy-one percent!",
+  "vo": "Jon: Do you believe any trading numbers you see online?",
+  "see": ""
+ },
+ {
+  "id": "check",
+  "vo": "Jon: Daniel did not. So he checked ours himself!",
+  "see": ""
+ },
+ {
+  "id": "site",
+  "vo": "Jon: Seven years of trades. Every one on our website.",
+  "see": ""
+ },
+ {
+  "id": "figure",
+  "vo": "Jon: A typical twelve months? Plus one hundred seventy-one point nine percent!",
   "see": ""
  },
  {
@@ -10,13 +25,13 @@
   "see": ""
  },
  {
-  "id": "proof",
-  "vo": "Jon: Every single trade is on our website!",
+  "id": "auto",
+  "vo": "Jon: All trades taken automatically, while our customers live their life.",
   "see": ""
  },
  {
   "id": "cta",
-  "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+  "vo": "Jon: Would that be a good year for you? Vote below, and tap the link in our bio!",
   "see": ""
  },
  {

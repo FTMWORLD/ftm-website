@@ -2,34 +2,103 @@
  "id": "2026-12-11-1800",
  "slot": "18:00",
  "stage": "Trust engine fact",
- "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "format": "Story: the sceptic who checked (one figure at the end)",
  "audience": "sceptics who want proof",
  "pillar": "system",
  "sound": "drive",
  "bpm": 120,
  "chord": 1,
- "title": "A typical year: +171.9%",
+ "title": "He checked every trade",
  "vote": {
   "q": "A good year for you is…",
   "a": "+10%",
   "b": "More than that"
  },
  "cover": {
-  "top": "Trust engine",
-  "big": "+171.9%",
-  "title": "A <b>typical</b> year",
+  "top": "Seven years of trades",
+  "title": "He did not believe it.<br><b>So he checked.</b>",
   "sub": "Watch the proof",
-  "tone": "up"
+  "tone": "up",
+  "bg": "2026-11-30-0930/2026-11-30-0930-02.jpg",
+  "bgy": -260
  },
- "applause": "hook:3.0",
+ "applause": "figure:1.6",
  "fact": "f13",
  "source": "social/plan/trust-facts.json f13",
  "scenes": [
   {
    "id": "hook",
-   "vo": "Jon: What does a typical year of FTM Machine look like? Plus one hundred seventy-one percent!",
+   "vo": "Jon: Do you believe any trading numbers you see online?",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-02.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Do you believe",
+     "size": 104,
+     "color": "white",
+     "d": 0.1
+    },
+    {
+     "t": "line",
+     "text": "the numbers?",
+     "size": 112,
+     "color": "gold",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "vo": "Jon: Daniel did not. So he checked ours himself!",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-01.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Daniel did not.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "So he checked.",
+     "size": 100,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "vo": "Jon: Seven years of trades. Every one on our website.",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-05.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "7 years of trades.",
+     "size": 96,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Every one on our website.",
+     "size": 80,
+     "color": "gold",
+     "d": 0.9
+    }
+   ]
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: A typical twelve months? Plus one hundred seventy-one point nine percent!",
    "type": "text",
    "hue": "#1d3590",
+   "conf": 1.0,
+   "flash": true,
    "items": [
     {
      "t": "kick",
@@ -55,9 +124,7 @@
      "dur": 1.2,
      "sep": false
     }
-   ],
-   "conf": 1.0,
-   "flash": true
+   ]
   },
   {
    "id": "explain",
@@ -96,34 +163,30 @@
    ]
   },
   {
-   "id": "proof",
-   "vo": "Jon: Every single trade is on our website!",
-   "type": "text",
+   "id": "auto",
+   "vo": "Jon: All trades taken automatically, while our customers live their life.",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-04.jpg",
    "items": [
     {
      "t": "line",
-     "text": "Every trade.",
-     "size": 136,
+     "text": "Taken automatically.",
+     "size": 92,
      "color": "white",
      "d": 0
     },
     {
      "t": "line",
-     "text": "On our website.",
-     "size": 136,
+     "text": "While they live their life.",
+     "size": 78,
      "color": "gold",
-     "d": 0.35
-    },
-    {
-     "t": "pill",
-     "text": "ftmwealthnation.com",
-     "d": 0.8
+     "d": 0.9
     }
    ]
   },
   {
    "id": "cta",
-   "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+   "vo": "Jon: Would that be a good year for you? Vote below, and tap the link in our bio!",
    "type": "cta",
    "od": 1.1,
    "items": [
