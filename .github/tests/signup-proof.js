@@ -39,6 +39,14 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(r.close&&r.close.t>=0,n+'the close button is on the screen');
       ok(r.proof&&r.proof.t>=0,n+'the card is not cut off at the top');
       ok(r.btn&&r.btn.b<=r.ih,n+'the Create button is on the first screen ('+(r.btn&&Math.round(r.btn.b))+' of '+r.ih+')');
+      // A hover lift on a touch screen makes a button move out from under a resting finger, un-hover, drop back and
+      // hover again, for ever. It cost a red CI run on 10 Dec 2026 and it flickers for a real person too.
+      const bb=await p.evaluate(()=>{ const e=document.querySelector('#signupPane button[type=submit]'); const q=e.getBoundingClientRect();
+        return {x:q.left+q.width/2,y:q.top+q.height/2,t:Math.round(q.top*100)/100,l:Math.round(q.left*100)/100}; });
+      await p.mouse.move(bb.x,bb.y); await p.waitForTimeout(350);
+      const bb2=await p.evaluate(()=>{ const e=document.querySelector('#signupPane button[type=submit]'); const q=e.getBoundingClientRect();
+        return {t:Math.round(q.top*100)/100,l:Math.round(q.left*100)/100,tr:getComputedStyle(e).transform}; });
+      ok(bb.t===bb2.t&&bb.l===bb2.l&&bb2.tr==='none',n+'the Create button stays still under a finger (no hover lift on a touch screen, transform '+bb2.tr+')');
     }
     ok(r.sw<=r.iw,n+'no sideways scroll');
     await c.close(); }

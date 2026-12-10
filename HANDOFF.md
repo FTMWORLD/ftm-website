@@ -885,6 +885,15 @@ closed trades are exact and must NOT be dashed, only the figures that move with 
 Both fail open: a check that cannot be made claims nothing, so a blocked request never invents an outage. Test:
 `.github/tests/feed-down.js`.
 
+**Hover lifts are for devices that have hover.** `.btn:hover{transform:translateY(-2px)}` and the five other hover
+lifts (`.app-tile`, `.dx-card`, `.lb-card.lb-click`, `.tp-btn`, `.pp-t`, and `.calc-cta a` on performance.html) now sit
+inside `@media (hover:hover)`. On a touch screen a hover lift is a trap: the pointer rests on the button, the button
+lifts 2 px out from under it, un-hovers, drops back under it and hovers again - for ever. On 10 Dec it turned CI red
+(`signup-e2e` timed out for 30 s on "element is not stable" clicking `#suResend`, after the pane's new phone spacing put
+the submit button's centre exactly on the resend button's edge), and a real person sees the same flicker. Laptops keep
+the lift; a touch device gets none. Guarded by `.github/tests/signup-proof.js` (the Create button must not move when the
+pointer rests on it).
+
 **The sign-up window is width-driven, not text-driven: shortening the title changed the proof card.** `.auth-split
 .auth-form` is a one-column grid, so the auto column takes the widest child's max-content. On a 360 px phone the German
 title "Erstellen Sie ein kostenloses Konto" was 266 px wide, 14 px wider than the 252 px content box, and the whole
