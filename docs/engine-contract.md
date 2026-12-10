@@ -4,6 +4,15 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-10 — MASTER SENDER 1.15 ON THE BACKUP MASTER TERMINAL — LIVE 16:05 Berlin ("Yes, install it"; no API restart)
+
+WEBSITE: nothing to change; no API field changed. After the 9-10 Dec outage the backup master terminal started before its
+login, and its Sender 1.14 refused to start (it read the account as "not hedging" before the login), so the backup copy path
+was off from 10 Dec 07:52 (copying ran through the active Sender the whole time). Sender 1.15 waits for the account to log in
+before it checks or starts anything, no longer empties its unsent-event file on a refused start, and writes
+MQL5\Files\FTM_Sender_Alive.txt every 60 s in both roles. Installed on the backup terminal only (role STANDBY); the active
+Sender stays 1.14 for now. Events, heartbeat and statement feed are unchanged.
+
 ## 2026-12-10 — AFTER THE 9-10 DEC SERVER OUTAGE: PRICE FEED ALERT + RE-LOGIN BY FOLDER — LIVE 12:53 Berlin ("Yes, fix both"; no API restart)
 
 WEBSITE: nothing to change; no API field changed. The live prices (/customer/market/candles, /quotes) were frozen from the
