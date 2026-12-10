@@ -4,6 +4,15 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-10 — AFTER THE 9-10 DEC SERVER OUTAGE: PRICE FEED ALERT + RE-LOGIN BY FOLDER — LIVE 12:53 Berlin ("Yes, fix both"; no API restart)
+
+WEBSITE: nothing to change; no API field changed. The live prices (/customer/market/candles, /quotes) were frozen from the
+reboot (10 Dec 07:47 Berlin) to 12:37 Berlin: the price-feed terminal never logged in after MT5 updated itself and restarted
+under a new process id, so the re-login check skipped it. Fixed twice over: the re-login check now finds each terminal by its
+folder (ops/terminal-login-check.ps1 Find-TerminalPid), and the alerter raises PRICE_FEED_SILENT (critical, to the phone) when
+the price feed sends nothing for 10 minutes while the API answers (basic-alerts 0.12.0, alert-tiers.js). Gates:
+verify-price-feed-silent 16/16 (with a replay of 10 Dec: alert at 07:58 instead of none), ops/verify-relogin-folder.ps1 15/15.
+
 ## 2026-12-08 — THE MASTER'S STATEMENT COMES FROM ITS OWN SENDER (Sender 1.14, POST /api/v1/master/deals) — LIVE: engine 03:06 Berlin ("Yes, step 1", API restarted), Sender 1.14 on the standby 03:28 ("Yes, step 2") and on the master 03:44 ("Yes, step 3"); first feed accepted 03:41:49 Berlin (467 deals, 123 of them December), account 260 statement current again
 
 WEBSITE: nothing to change; no API field changed. The master's view-only statement (account 260) moves again: deals within a minute of
