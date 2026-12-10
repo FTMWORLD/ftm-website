@@ -46,7 +46,7 @@ function health(engine){
   const b=await pw.chromium.launch();
   for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}],['small phone',{width:360,height:740}]]){
     const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    const HOST=new URL(BASE).host; await p.route('**/*',r=>{ try{ return new URL(r.request().url()).host===HOST ? r.continue() : r.abort(); }catch(e){ return r.abort(); } }).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(600);
     ok(await p.evaluate(()=>typeof FTM.feedDown==='function' && typeof FTM.feedCheck==='function'), n+': the client area has the shared feed switch');
     ok(await p.evaluate(()=>{ const e=document.getElementById('feedBar'); return !!e && e.hidden; }), n+': the bar is there and hidden while prices arrive');
