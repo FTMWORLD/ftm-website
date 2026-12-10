@@ -1,874 +1,878 @@
 [
-  {
-    "date": "2026-11-13",
-    "text": "Phone notifications: messages, new followers, likes and comments, trades closed in profit and leaderboard moves. A new device that logs in to your account sends you a security email."
-  },
-  {
-    "date": "2026-11-15",
-    "text": "Community: tap a name on the leaderboard to open that member's profile, then follow or message them."
-  },
-  {
-    "date": "2026-11-15",
-    "text": "When a broker's servers are down for maintenance, FTM keeps managing open trades and restarts copying by itself as soon as the broker is back. Members get an email and a phone notification when copying runs again."
-  },
-  {
-    "date": "2026-11-15",
-    "text": "Comments in Community now take emoji and stickers."
-  },
-  {
-    "date": "2026-11-16",
-    "text": "Free accounts can now see the leaderboard."
-  },
-  {
-    "date": "2026-11-16",
-    "text": "Every figure on the dashboard has a small i that explains exactly how it is calculated. Profit this year is time-weighted, so deposits and withdrawals do not change it; drawdown is measured on the closed balance."
-  },
-  {
-    "date": "2026-11-16",
-    "text": "The Year by year table on Performance is simpler: start, net deposits, profit, end and return for each year, with every month in the table below it."
-  },
-  {
-    "date": "2026-11-16",
-    "text": "The monthly Letter from FTM: every member gets the month's figures and what changed, in their own language."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Every evening FTM news in Community shows the FTM master account's result of the day, trade by trade, and members get it by email. On Fridays also the week, and on the 1st the month before."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Community posts now fit small phone screens exactly."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Service status: one page shows whether every FTM service is running now, with 90 days of hourly checks. Find it at the bottom of the homepage and in Customer support."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Calendar: a day's pop-up now carries the FTM logo, the account's balance and its risk profile. Closing a trade's details takes you back to that day, not to the calendar."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Performance has a new Trade statistics section: winning, losing, long and short trades, trades per day, week and month, the busiest day, streaks, time in a trade and the most traded market."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Trade statistics now also show when FTM started trading on the account, its last trade, days without trading, the longest pause, open trades, trades this week and month, markets traded and lots traded."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage on phones: the FTM MACHINE chart now sits under \"Made for busy people\", and the FTM Investment timeline rises from Day 1 at the bottom to Year 5 at the top."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage on phones: the Performance section now shows the two key figures, average yearly return and profitable years."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the Markets section now shows the five markets FTM trades: forex, stocks, commodities, crypto and stock indices."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: smiling faces of FTM members now surround \"Join 50K+ people worldwide\", and the support example shows how to set up FTM MACHINE."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Phone menu: Get started and Create a free account now sit at the bottom of the menu; Log in stays at the top of the screen."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the \"Power of MT5\" block is removed; \"Trade the way you want\" now leads with defined risk on every trade."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the closing headline now reads \"Join other people worldwide\"."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the FTM score line now reads \"4.5 out of 5 based on Performance\"."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the \"Trade the way you want\" heading is removed."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the \"Defined risk on every trade\" card now shows a gold trade with its take profit, current price, entry and stop loss, the take profit twice as far as the stop loss."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the figures strip now shows 1M+ customers worldwide, monthly volume and the year FTM was established, with \"Vision 2030\" underneath."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: the figures strip now shows 10M+ customers worldwide and $1T+ monthly volume."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Terms and Conditions and the Privacy Policy can now be read in all 50 languages, with a language picker at the top of each page."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Homepage: \"All your markets in one place\" now shows FTM MACHINE trading each market live on a phone, with the open trade in profit and the Portfolio since 2020."
-  },
-  {
-    "date": "2026-11-17",
-    "text": "Daily, weekly and monthly result emails now show each member's own account. The FTM master account's results stay on FTM news in Community."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Homepage: the investment timeline (Day 1 to End of year 5) was removed; the four key facts above it stay."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Homepage: the faces around \"Join other people worldwide\" now show each person's whole face."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Account statements: besides All time, a year or a month, you can now choose your own dates (Custom dates: From and To)."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Performance: the year table no longer shows a \"Dividends, tax & adjustments\" note under End."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Change password now emails you a link; you choose the new password from that link, so nobody who learns your password can lock you out."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Logging in again always opens the Dashboard with your figures (it could show an empty page before)."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "New in the account menu: Your devices. See every device your account is logged in on and sign all the others out with one tap."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Account statements now include a Performance chart: your balance through the period you choose, deposits and withdrawals marked, the period's return and the highest and lowest balance."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Account statements show the exact dates they cover (from and to) at the top and on the chart, also for All time, a year or a month."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Your monthly statement now arrives by email on the last day of every month at 23:00, with a button to download the PDF. The Friday email is now a short weekly summary: result, trades, winning trades and markets."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Statements show the full FTM logo, and when trades are open, the open trades, floating P/L and equity."
-  },
-  {
-    "date": "2026-11-18",
-    "text": "Community: each post shows its two most liked comments with a View all button, and adding an emoji or sticker to a comment keeps your text until you press Send."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Account progress chart: 'Compare with' now lists all five FTM markets plus the S&P 500, Silver and five top stocks (Nvidia, Apple, Microsoft, Amazon, Google)."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Risk level card: under the drawdown it now says Very healthy (green), Healthy or Risky, depending on where the drop sits against your profile's normal range."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Client-area menu: the round picture beside your name now shows your Community photo (or the first letter of your name if you have no photo yet)."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Community Discover: each member card now shows their FTM profit % (green or red) next to followers and following, and the Follows you label is a neat pill beside the country."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Community photos: when you choose a profile photo or a photo for a post, an editor opens first so you can move, zoom and rotate it, and choose the shape (round for the profile photo; Original, Square, Portrait or Wide for posts)."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Community messages now appear in the chat the moment you press Send; if the connection drops, the message says 'Not sent' and one tap sends it again."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Community: when someone you follow, or someone who follows you, changes their profile photo or profile, you get a notification."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Client area speed: sections open two to four times faster on phones and the site no longer does background work while you are just looking."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Compare with: ten more big markets (Dow Jones, DAX, crude oil, EUR/USD, Ethereum, Tesla, Meta, Berkshire Hathaway, TSMC, JPMorgan). The account chart now says 'FTM MACHINE is trading for you'."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Free members now also get the result emails: the FTM master account's daily result, Friday weekly summary and end-of-month statement."
-  },
-  {
-    "date": "2026-11-20",
-    "text": "New sign-in email: clearer wording; 'This wasn't me' now reads 'FTM logs you out on every device and sends you a link to choose a new password.'"
-  },
-  {
-    "date": "2026-11-20",
-    "text": "Plan reminders: from one month before a plan ends (5 Years, or an Annual whose automatic renewal was cancelled) you get a weekly email until you renew. After a plan ends there is a one-month grace period with weekly reminders; after it you are logged out until you renew with the same email."
-  },
-  {
-    "date": "2026-11-19",
-    "text": "Daily results: on busy days (more than 6 trades) the email and the FTM news card show one line per market (trades, buys and sells, net P/L) instead of every trade, so it fits on a phone."
-  },
-  {
-    "date": "2026-11-20",
-    "text": "Daily result email: on a day your account closed no trade, a short note now explains why (no trade met the rules, trades still open, or on small accounts the broker's minimum trade size)."
-  },
-  {
-    "date": "2026-11-20",
-    "text": "Welcome emails are back: new free members and new customers get a short series of emails from FTM (how it works, how to connect your account, your client area), in their own language."
-  },
-  {
-    "date": "2026-11-20",
-    "text": "Open positions on the dashboard now move gently from right to left and show every open trade, not only the first four."
-  },
-  {
-    "date": "2026-11-20",
-    "text": "New visitors see the free sign-up once, after 20 seconds on the site, with a close button; customers and anyone who has already seen it are never asked again."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "The Service status page now lists any problem from the last 14 days: the day, the service and how many hourly checks found it."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "New FTM affiliate programme: apply on the site, get your own link and code, and earn 10% of every subscription payment of the people you bring; they get 5% off their first payment."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "Partner with FTM now leads with FTM's own affiliate programme, then Deriv affiliate via FTM and Introducing broker. The affiliate page is also in the account menu, so it is one tap away on phones."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "On iPhones, balances, account numbers and codes no longer turn into phone-number links on the site and in FTM emails."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "Community: you can now share links and phone numbers in messages, posts, comments and your profile. Tap a link to open it or a number to call it."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "The YouTube button on the website now opens FTM's new YouTube channel."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "If you sign up and don't click the email link, FTM now reminds you with a fresh link after 3 hours and once more after 3 days."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "Opening a broker account: you can now choose Deriv or Exness. \"Open account\" and the new \"No broker account yet? Create one\" link in the client area take you to the choice."
-  },
-  {
-    "date": "2026-11-21",
-    "text": "Buttons in rows of cards now line up exactly, and refreshing the page always starts at the top."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "If you signed up but have not activated your free account yet, we now remind you after 3 hours, 3 days and 7 days, in your language."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "New \"Is it really FTM?\" check (footer > Fraud prevention, and Customer support in the client area): FTM's official website, email addresses and social media accounts in one place, with two simple safety rules, so you can spot fake FTM pages and messages."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Trust engine: the month window now fits every phone screen and stays still, and lists every trade week by week (tap a week to jump to its trades)."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Homepage: a new FTM MACHINE card with the real Portfolio growth curve for Growth and Balanced, smoothly rolling figures, and the % and date when you touch the chart."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Homepage markets: every Learn more now opens that market on the trust engine (Forex: USD/JPY, Stocks: US Tech 100, Commodities: Gold, Crypto: Bitcoin, Stock indices: HK50)."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Client area: open positions refresh every 5 seconds, and a trade that opens or closes updates your closed trades, balance and statistics at once."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Affiliates: Master affiliate earns 20% of every subscription payment. You become one automatically at 10 paying customers, and your Affiliate page shows your progress."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Affiliates: Apply now opens the application form at once on every phone. Applying also opens your free FTM account; one email confirms the review and lets you set your password straight into your Affiliate page."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Affiliates: applications are answered within 24 hours, and approval emails now open with congratulations."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Affiliate commissions and investment withdrawals are paid in USDT (cryptocurrency) to your own wallet; add your USDT network and address on the Affiliate or Withdraw page."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Affiliates can tap \"Invest in FTM\" to put their payable commission straight into their FTM investment instead of a payout."
-  },
-  {
-    "date": "2026-11-23",
-    "text": "Investment withdrawals: a missing or wrong USDT address or amount is marked in red, and a request above what is available says \"Insufficient funds\" before anything is sent."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "Daily result emails now show one line per market and direction (Buy or Sell) with its combined result, and a short note on loss days."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "No-trade emails for smaller accounts now explain that an account below the recommended size takes part in about 60% of trades."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "The Facebook button at the bottom of the homepage now opens FTM's current Facebook page."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "A Telegram button now sits with the other social buttons at the bottom of the homepage."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "A LinkedIn button now sits with the other social buttons at the bottom of the homepage."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "FTM emails now come from ftm@ftmwealthnation.com, our own address, so they reach the inbox more reliably and replies reach our team."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "Daily result emails now arrive at 18:00 (Berlin) and cover the last 24 hours, 18:00 to 18:00, the same as our 6 p.m. posts."
-  },
-  {
-    "date": "2026-11-24",
-    "text": "A \"Rate us on Trustpilot\" button now sits under \"What our customers say\" on the homepage."
-  },
-  {
-    "date": "2026-11-25",
-    "text": "Tap any period in Performance (this week, this month, the year…) to see which markets drove the result, best to worst, losses included."
-  },
-  {
-    "date": "2026-11-25",
-    "text": "On phones, Auto Trading on the \"How would you like to join?\" page now has the same gold frame as on laptops."
-  },
-  {
-    "date": "2026-11-25",
-    "text": "Result emails for accounts below 2,000 now show the FTM master account's % next to yours when it did better in the same period."
-  },
-  {
-    "date": "2026-11-26",
-    "text": "The statistics pop-up for each period now shows when its figures were last updated."
-  },
-  {
-    "date": "2026-11-27",
-    "text": "One clear FTM MACHINE section with a video, and one Activate button: choose your plan from a list and pay in one step."
-  },
-  {
-    "date": "2026-11-27",
-    "text": "The FTM MACHINE section shows the live account's real daily results as alerts next to the video."
-  },
-  {
-    "date": "2026-11-27",
-    "text": "The FTM MACHINE videos are reframed so the people are clearly visible next to the live results, and the laptops now carry the FTM logo."
-  },
-  {
-    "date": "2026-11-27",
-    "text": "The FTM MACHINE chart on the homepage is now a bar chart of each year's result, with the Conservative profile next to Growth and Balanced."
-  },
-  {
-    "date": "2026-11-27",
-    "text": "The risk profiles are now called simply Growth, Balanced and Conservative everywhere."
-  },
-  {
-    "date": "2026-11-29",
-    "text": "The homepage loads faster on phones: the FTM MACHINE video now loads only when you scroll to it."
-  },
-  {
-    "date": "2026-11-30",
-    "text": "FTM news results now re-check themselves against the full trade history, so a trade the broker reports late is always included."
-  },
-  {
-    "date": "2026-11-30",
-    "text": "On phones, an \"Activate FTM MACHINE\" button now stays at hand while you read, so the plans are always one tap away."
-  },
-  {
-    "date": "2026-11-30",
-    "text": "The risk profiles are now explained more simply: Conservative trades smaller, Balanced is the default and Growth trades the largest positions."
-  },
-  {
-    "date": "2026-11-30",
-    "text": "When you choose a plan, the window now reminds you of three things: your money stays in your own broker account, you can pause or stop any time, and FTM takes 0% of your profit."
-  },
-  {
-    "date": "2026-11-30",
-    "text": "The price question in the FAQ now also mentions that you can start with one month for 99€."
-  },
-  {
-    "date": "2026-11-30",
-    "text": "On smaller phones the homepage now shows what FTM MACHINE does and the Get started button straight away, without scrolling."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Your monthly statement email now has the full statement attached as a PDF, with every trade of the month, so you can open and save it straight from the email."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "FTM's videos now also appear in the Community feed, and you can play them right there."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "In your dashboard, Performance, Calendar and Sessions pages, every statistics box (profit, max drawdown, win rate, markets, trade count, win streaks, weekly figures, trade results, time in trade, best and worst periods, trade statistics, risk level, trades by hour, sessions) now has a period choice: all time, today, this week, last week, this month, last month, this year or last year."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "On the trust engine, the All in one portfolio (all five markets on one account) now comes first, before gold, Bitcoin and the other markets."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Phones: the Activate FTM MACHINE button now sits on a clean bottom bar, so the page text no longer runs behind it."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Trust engine: the All in one results now come from FTM MACHINE on real tick data, January 2020 to November 2026, for five account sizes ($500 to $1M) and three profiles, sized exactly as the live copy engine. New block: every 12-month window, months in profit, best and worst day, and where the profit came from by market and by strategy."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Homepage and trust engine now say it under every result: all trades are taken in our customers' accounts automatically, while they live their life."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Dashboard: a new card shows what moved your result for any period: the result, the market that added and the one that took away the most, your profit days and loss days, and your largest closed trade."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Community: liking, commenting or voting on a post no longer jumps the feed back to the top, and a playing video keeps playing."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Community: every FTM video and photo has a save button (arrow) that saves it straight to your phone's Photos."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Dashboard: long lists such as By market show the first two lines, with See more to open the rest."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Homepage: a Get started button in the Made for busy people section, and the counter now says Users worldwide."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Trust engine: the top menu now marks All in one when you open it, the month window's balance chart shows the balance at every point (hover for the amount and the month's %), and the year chart's scale is easier to read and runs to November 2026."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Log in: on a device with Face ID or fingerprint turned on, tapping Log in now starts it at once; the extra button is gone."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Homepage on phones: the photos at the top are centred on the people."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Homepage and performance page now have their own calm music, which starts at your first tap; the speaker button at the bottom right, above the chat button, turns it off."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Homepage: the FTM Investment and Made for busy people pictures are now short videos (the FTM chart rising on the tablet, an FTM notification on her phone)."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Website on slow or data-saver connections: the music and the homepage videos no longer load by themselves, to save your mobile data; the speaker button still plays the music."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Website music: one calm, quiet song now plays across the whole site (instead of a different track per section)."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Client area: the Calendar's Daily win rate, Avg day win / loss and Net daily P&L, and the Statistics and Trade stats cards, now have a period choice (today to last year, or all time)."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Homepage: the Made for busy people picture moves gently without the notification pop-up on the phone."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Client area: every card with money figures (Yearly performance, By market, Year by year, Statistics, Trade stats, the Calendar side cards, Session performance) now has a money / % switch; one tap changes them all."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Client area: new Largest profits card under Largest drawdowns: the five best days or the five best trades, for any period, in money or %."
-  },
-  {
-    "date": "2026-12-01",
-    "text": "Website music is on by default: it starts by itself where the browser allows it, otherwise at the first tap; the speaker button turns it off."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Leaderboard: This month and Last month now list every account; those with fewer than 3 closed trades in the month say \"Ranked after 3 trades this month\" instead of being left out."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Client area: the money / % switch now also covers Profit by period, Trade distribution by hour, Account activity, Best and Worst periods and Weekly figures."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Phone: every card header looks the same (title and arrow on top, choices underneath) and the Yearly performance grid lines up on small phones."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Sessions: new By weekday card shows the result, trades and win rate for each day of the week, in money or %, for any period."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Performance: Largest drawdowns now shows how many days each fall took to recover."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Homepage loads faster on phones: pictures that are not on the screen yet (later hero slides, video posters) now load only when needed, about 420 KB less on the first visit."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Homepage: the FTM MACHINE section now shows the price right away: from 99€ for one month, or 499€ for a full year."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "On phones the music button now sits in the bottom Activate bar instead of floating over the page, and it always responds to a tap."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Client area: smoother scrolling and less work while it sits open, most noticeable on phones."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "The FTM MACHINE section now shows the full price range: from 99€ for one month to 4,999€ for lifetime."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "On phones the sale flag is one slim line, and the site song now also plays on iPhones that are set to silent."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Add your birthday on the KYC page and FTM sends you a birthday greeting on the day."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "The privacy page now names our company registration number and privacy contact email."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "FTM shares: the investment section and the client area now have an FTM shares button. One share is 1% of FTM for 5,000€; you need an FTM account to buy."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "The song now plays in the client area too, with its button at the bottom right."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Investment section: \"Invest with FTM or own FTM shares\", with a blue FTM shares button; one share is 1% of FTM public shares for 5,000€."
-  },
-  {
-    "date": "2026-12-02",
-    "text": "Every figure box in the client area now has a period choice (today, this week, this month, this year, last year or all time), including Risk, Capital flows, Recently closed trades, Year by year, Month by month, Largest drawdowns and your affiliate figures."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Change the language inside the client area with the new globe button next to your name; the language search now also finds a language by its code or its own name (DE, Deutsch, Deutschland)."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Every password field has an eye to show or hide what you type."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "The dashboard shows your Largest profits in gold: best day, best month and best trade, for any period."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Affiliate application: the country is now chosen from a list, and affiliates can no longer earn on their own payments, also not under another email."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "The plan chooser now says how you can pay: by card, Apple Pay or Google Pay."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "The trust engine now shows, under each market and strategy, its number of trades, win rate and average trade, also on phones."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Client area: the period choice and the money/percent switch now sit on the same line as each card title, at the right; Open positions shows two trades and a See all button; Largest profits lives on the Performance page next to Largest drawdowns; the leaderboard offers This week, Last 7 days, This year and All time."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Result emails and the day results now list every trade FTM MACHINE partly closed, by market, not only the trades closed in full."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Shareholders now see their own FTM shares page in the client area: their share, value today, investments, payouts and dividends."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Sign-up now refuses throwaway email addresses, so every FTM account belongs to a real person."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "The FTM Telegram channel now gets every video and every profit result automatically."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "The payment page now opens in the language you chose on the FTM website (every language Stripe offers)."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Terms and Privacy: choosing a section now shows its heading clearly below the top bar, on phone, tablet and laptop."
-  },
-  {
-    "date": "2026-12-03",
-    "text": "Amounts and percentages now follow your language everywhere, statements included: 10,000€ in English, 10.000€ in German, 10 000€ in French."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Homepage: right under the headline, a short line now shows why people trust FTM: 7 of 7 years profitable (tap it to open the trust engine) and no emotions, every trade follows the rules."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Get started: the Auto Trading choice now has an Activate FTM MACHINE button that opens the plans straight away."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Client area on phones: the top bar now fits on one line on most phones, so your figures start higher on the screen."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "The leaderboard now opens on All time; you can still choose another period."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Dashboard on laptops: the Best win streak card keeps your current streak on one clean line."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Staff console on phones: tables scroll sideways instead of being cut off, and range figures fit their box."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Homepage on phones: about 70% less to download on a first visit; the site music now loads when it starts playing."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Homepage: the line under the headline now reads \"Automated trading and investment profitable across Gold, Crypto, Stocks, Forex, and Indices since 2020.\""
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Homepage: the headline block keeps its usual place with the new line, and the short line under Get started was removed."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Get started: Investment and Affiliate Marketing now have their own buttons (Invest now, Become an affiliate) next to Activate FTM MACHINE."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Trust engine page: opens much faster, especially on phones (about 95% less to download)."
-  },
-  {
-    "date": "2026-12-04",
-    "text": "Homepage and client area: open faster on every visit after the first (the app is now kept by your browser)."
-  },
-  {
-    "date": "2026-12-05",
-    "text": "Website: the lettering now loads from our own site, so pages appear sooner on phones and no visitor data goes to Google for it."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Log in: the Log in link on the Terms and Privacy pages now opens a log in window that works fully (before, Continue reloaded the page)."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Phones: the Create account window now shows FTM MACHINE's results and that your money stays with your broker, as on laptops."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Plan choice: all four plans (month, year, 5 years, lifetime) are now shown side by side with their prices; tap one to choose it."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "On phones, the \"Complete your KYC\" note on the dashboard now reads as two clean lines (the title, then 1 minute) instead of breaking after a dot."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "The homepage shows its first screen sooner on slow phone networks: the log in code and the staff tools no longer hold up the page."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Trust engine: every section (account growth, year by year, month by month, week by week, trades, risk, any 12 months) has its own risk profile drop-down, so you can see that section for Conservative, Balanced or Growth without changing the rest."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Homepage: the background behind the headline now appears together with the first screen on phones, instead of a few seconds later."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Trust engine: the figures and charts appear much sooner on phones and slow connections."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Homepage: the first real customer review from Trustpilot now shows in \"What our customers say\", with a link to it."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Phones: the sound button now sits beside the support button instead of on top of it."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Client area: open positions never show trades that have already closed. If the trade list is behind the account, it shows the live number of open trades and says the list is updating."
-  },
-  {
-    "date": "2026-12-06",
-    "text": "Homepage: the line under \"Your money, working around the clock\" now reads \"FTM automates your participation in the financial market with profitable proven strategies.\""
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage: shorter and clearer. Each card now says it in one line, key points became icon chips (partner cards included, now also on phones), and the four steps are joined by arrows. Every fact and step stays."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Invest calculator: when you can take money out is now shown as a simple timeline (month 13, 25, 37, 49, then capital and the rest at the end)."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Trust engine: shorter notes under the charts, and the month grid now has a simple loss/gain colour key. All figures unchanged."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Connect account: the password step now shows its four safety facts as short check marks (places trades, cannot withdraw money, change it in MT5 to stop access, not the investor password)."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Free members: the banner on the dashboard is shorter: \"Free account. You are viewing the FTM master. Subscribe to run it on your own account.\""
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Plan chooser: each plan now shows what it comes to per month (Annual about 42€ a month, 5 Years about 33€ a month), next to its price."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage: \"Your money, working around the clock\" is now a live 24-hour dial with the world's market sessions, the five markets and FTM MACHINE's profit line, on laptop and phone."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage: Auto Trading has a new wide FTM MACHINE panel on laptop, with the three profiles and their totals side by side and one tall bar for each year since 2020."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Phones: the red Activate FTM MACHINE button now steps aside in the Partner section, so Apply now for the affiliate programme is never hidden."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage: the 24/7 dial section has a new subtitle, the markets now sit around the dial on phones too, and the moving figures with Vision 2030 under them are back."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage: the dial section now reads \"Your money, working 24/7\" with \"Automate your trading and investments with proven strategies.\""
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage Auto Trading: \"plan\" now shines in gold and \"mood\" is crossed out in gold."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Homepage: Performance now comes before How it works, with the three profiles side by side, and How FTM MACHINE works has a new white design with big step numbers."
-  },
-  {
-    "date": "2026-12-07",
-    "text": "Privacy page: the lawyer's draft notes are gone in every language; it now names our server provider and no longer mentions Google Fonts, since the site serves its own font."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Start auto trading on the trust engine, and the plan buttons in our emails, now open the plan choice straight away instead of the middle of the homepage."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Homepage: Made for busy people now shows the FTM client area on a phone right beside the lady, the Vision 2030 figures move without a box, and How it works has small blue numbers with short titles."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Homepage: the top of the page now sits in a framed card with rounded corners, the people photo is centred, and the rating line is centred with a link to our Trustpilot reviews."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "You can now pay for a subscription with USDT (TRON network) as well as by card: the payment opens in your own wallet app, and your account is unlocked automatically as soon as it arrives."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Homepage: the people photo in the top section is larger and reaches the edge, and the subscription plans now come before How it works."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Homepage: the long-term section is new — the seven profit years and the Portfolio figure next to a calculator that shows year by year how a balance could grow."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Subscription plans: the price is now also shown in the money of your own country, next to the euro price, so you can see what a plan costs you."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Homepage: a navy frame with the FTM MACHINE code and the market names now runs around the hero, every section has far more space around it, and on the 24/7 dial the markets are written inside the watch in gold."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "Open positions now show four columns: the market, the floating result, the target profit the trade is aiming for and the loss it is risking. The top menu is shorter, and the investment section opens with the offer next to the picture."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "On the 24/7 watch the four market sessions (Sydney, Tokyo, London, New York) are now written inside the ring, each on its own coloured arc. The investment section shows the offer next to the picture with nothing written over it."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "The word “free” is gone from the site in all 50 languages. The only place it stays is the sign-up button, “Create a free account”."
-  },
-  {
-    "date": "2026-12-08",
-    "text": "The log in window no longer carries the old preview note. It asks for your email and sends your code, nothing else."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "The home page has a deeper navy, the \"Your money, working 24/7\" section now carries the same navy, and on the phone the company figures are shown large on one card."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "\"All your markets in one place\" now comes earlier on the home page, before the 24-hour clock section."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "On the phone the plan chooser shows one plan in a drop-down again, so the price, the promise and Continue all fit on one screen."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "On phones the plan chooser shows what the yearly plan costs a month, and the plan names now appear in your own language."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "The site music no longer downloads before you ask for it, so pages open faster on a phone."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "Your client area never shows an unconfirmed figure as zero. If FTM cannot reach the engine for a moment, a bar says so plainly, every amount shows a dash until the real figure arrives, and it clears by itself."
-  },
-  {
-    "date": "2026-12-09",
-    "text": "Community chat: messages sent at the same moment are now told apart properly, so a reaction, a reply or a deleted message always lands on the message you picked."
-  },
-  {
-    "date": "2026-12-10",
-    "text": "If our results server cannot be reached for a while, the live figures on the website now stay on screen with the last ones we loaded, instead of disappearing. Nothing is ever estimated, and the result posts still wait for the real numbers."
-  },
-  {
-    "date": "2026-12-10",
-    "text": "When you share an FTM link, the preview card now says what FTM actually does: FTM MACHINE trades on your own account around the clock, your money stays with your broker. It used to describe FTM as a platform to trade on, which it is not."
-  }
+ {
+  "date": "2026-11-13",
+  "text": "Phone notifications: messages, new followers, likes and comments, trades closed in profit and leaderboard moves. A new device that logs in to your account sends you a security email."
+ },
+ {
+  "date": "2026-11-15",
+  "text": "Community: tap a name on the leaderboard to open that member's profile, then follow or message them."
+ },
+ {
+  "date": "2026-11-15",
+  "text": "When a broker's servers are down for maintenance, FTM keeps managing open trades and restarts copying by itself as soon as the broker is back. Members get an email and a phone notification when copying runs again."
+ },
+ {
+  "date": "2026-11-15",
+  "text": "Comments in Community now take emoji and stickers."
+ },
+ {
+  "date": "2026-11-16",
+  "text": "Free accounts can now see the leaderboard."
+ },
+ {
+  "date": "2026-11-16",
+  "text": "Every figure on the dashboard has a small i that explains exactly how it is calculated. Profit this year is time-weighted, so deposits and withdrawals do not change it; drawdown is measured on the closed balance."
+ },
+ {
+  "date": "2026-11-16",
+  "text": "The Year by year table on Performance is simpler: start, net deposits, profit, end and return for each year, with every month in the table below it."
+ },
+ {
+  "date": "2026-11-16",
+  "text": "The monthly Letter from FTM: every member gets the month's figures and what changed, in their own language."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Every evening FTM news in Community shows the FTM master account's result of the day, trade by trade, and members get it by email. On Fridays also the week, and on the 1st the month before."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Community posts now fit small phone screens exactly."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Service status: one page shows whether every FTM service is running now, with 90 days of hourly checks. Find it at the bottom of the homepage and in Customer support."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Calendar: a day's pop-up now carries the FTM logo, the account's balance and its risk profile. Closing a trade's details takes you back to that day, not to the calendar."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Performance has a new Trade statistics section: winning, losing, long and short trades, trades per day, week and month, the busiest day, streaks, time in a trade and the most traded market."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Trade statistics now also show when FTM started trading on the account, its last trade, days without trading, the longest pause, open trades, trades this week and month, markets traded and lots traded."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage on phones: the FTM MACHINE chart now sits under \"Made for busy people\", and the FTM Investment timeline rises from Day 1 at the bottom to Year 5 at the top."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage on phones: the Performance section now shows the two key figures, average yearly return and profitable years."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the Markets section now shows the five markets FTM trades: forex, stocks, commodities, crypto and stock indices."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: smiling faces of FTM members now surround \"Join 50K+ people worldwide\", and the support example shows how to set up FTM MACHINE."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Phone menu: Get started and Create a free account now sit at the bottom of the menu; Log in stays at the top of the screen."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the \"Power of MT5\" block is removed; \"Trade the way you want\" now leads with defined risk on every trade."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the closing headline now reads \"Join other people worldwide\"."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the FTM score line now reads \"4.5 out of 5 based on Performance\"."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the \"Trade the way you want\" heading is removed."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the \"Defined risk on every trade\" card now shows a gold trade with its take profit, current price, entry and stop loss, the take profit twice as far as the stop loss."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the figures strip now shows 1M+ customers worldwide, monthly volume and the year FTM was established, with \"Vision 2030\" underneath."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: the figures strip now shows 10M+ customers worldwide and $1T+ monthly volume."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Terms and Conditions and the Privacy Policy can now be read in all 50 languages, with a language picker at the top of each page."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Homepage: \"All your markets in one place\" now shows FTM MACHINE trading each market live on a phone, with the open trade in profit and the Portfolio since 2020."
+ },
+ {
+  "date": "2026-11-17",
+  "text": "Daily, weekly and monthly result emails now show each member's own account. The FTM master account's results stay on FTM news in Community."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Homepage: the investment timeline (Day 1 to End of year 5) was removed; the four key facts above it stay."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Homepage: the faces around \"Join other people worldwide\" now show each person's whole face."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Account statements: besides All time, a year or a month, you can now choose your own dates (Custom dates: From and To)."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Performance: the year table no longer shows a \"Dividends, tax & adjustments\" note under End."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Change password now emails you a link; you choose the new password from that link, so nobody who learns your password can lock you out."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Logging in again always opens the Dashboard with your figures (it could show an empty page before)."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "New in the account menu: Your devices. See every device your account is logged in on and sign all the others out with one tap."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Account statements now include a Performance chart: your balance through the period you choose, deposits and withdrawals marked, the period's return and the highest and lowest balance."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Account statements show the exact dates they cover (from and to) at the top and on the chart, also for All time, a year or a month."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Your monthly statement now arrives by email on the last day of every month at 23:00, with a button to download the PDF. The Friday email is now a short weekly summary: result, trades, winning trades and markets."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Statements show the full FTM logo, and when trades are open, the open trades, floating P/L and equity."
+ },
+ {
+  "date": "2026-11-18",
+  "text": "Community: each post shows its two most liked comments with a View all button, and adding an emoji or sticker to a comment keeps your text until you press Send."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Account progress chart: 'Compare with' now lists all five FTM markets plus the S&P 500, Silver and five top stocks (Nvidia, Apple, Microsoft, Amazon, Google)."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Risk level card: under the drawdown it now says Very healthy (green), Healthy or Risky, depending on where the drop sits against your profile's normal range."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Client-area menu: the round picture beside your name now shows your Community photo (or the first letter of your name if you have no photo yet)."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Community Discover: each member card now shows their FTM profit % (green or red) next to followers and following, and the Follows you label is a neat pill beside the country."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Community photos: when you choose a profile photo or a photo for a post, an editor opens first so you can move, zoom and rotate it, and choose the shape (round for the profile photo; Original, Square, Portrait or Wide for posts)."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Community messages now appear in the chat the moment you press Send; if the connection drops, the message says 'Not sent' and one tap sends it again."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Community: when someone you follow, or someone who follows you, changes their profile photo or profile, you get a notification."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Client area speed: sections open two to four times faster on phones and the site no longer does background work while you are just looking."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Compare with: ten more big markets (Dow Jones, DAX, crude oil, EUR/USD, Ethereum, Tesla, Meta, Berkshire Hathaway, TSMC, JPMorgan). The account chart now says 'FTM MACHINE is trading for you'."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Free members now also get the result emails: the FTM master account's daily result, Friday weekly summary and end-of-month statement."
+ },
+ {
+  "date": "2026-11-20",
+  "text": "New sign-in email: clearer wording; 'This wasn't me' now reads 'FTM logs you out on every device and sends you a link to choose a new password.'"
+ },
+ {
+  "date": "2026-11-20",
+  "text": "Plan reminders: from one month before a plan ends (5 Years, or an Annual whose automatic renewal was cancelled) you get a weekly email until you renew. After a plan ends there is a one-month grace period with weekly reminders; after it you are logged out until you renew with the same email."
+ },
+ {
+  "date": "2026-11-19",
+  "text": "Daily results: on busy days (more than 6 trades) the email and the FTM news card show one line per market (trades, buys and sells, net P/L) instead of every trade, so it fits on a phone."
+ },
+ {
+  "date": "2026-11-20",
+  "text": "Daily result email: on a day your account closed no trade, a short note now explains why (no trade met the rules, trades still open, or on small accounts the broker's minimum trade size)."
+ },
+ {
+  "date": "2026-11-20",
+  "text": "Welcome emails are back: new free members and new customers get a short series of emails from FTM (how it works, how to connect your account, your client area), in their own language."
+ },
+ {
+  "date": "2026-11-20",
+  "text": "Open positions on the dashboard now move gently from right to left and show every open trade, not only the first four."
+ },
+ {
+  "date": "2026-11-20",
+  "text": "New visitors see the free sign-up once, after 20 seconds on the site, with a close button; customers and anyone who has already seen it are never asked again."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "The Service status page now lists any problem from the last 14 days: the day, the service and how many hourly checks found it."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "New FTM affiliate programme: apply on the site, get your own link and code, and earn 10% of every subscription payment of the people you bring; they get 5% off their first payment."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "Partner with FTM now leads with FTM's own affiliate programme, then Deriv affiliate via FTM and Introducing broker. The affiliate page is also in the account menu, so it is one tap away on phones."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "On iPhones, balances, account numbers and codes no longer turn into phone-number links on the site and in FTM emails."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "Community: you can now share links and phone numbers in messages, posts, comments and your profile. Tap a link to open it or a number to call it."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "The YouTube button on the website now opens FTM's new YouTube channel."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "If you sign up and don't click the email link, FTM now reminds you with a fresh link after 3 hours and once more after 3 days."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "Opening a broker account: you can now choose Deriv or Exness. \"Open account\" and the new \"No broker account yet? Create one\" link in the client area take you to the choice."
+ },
+ {
+  "date": "2026-11-21",
+  "text": "Buttons in rows of cards now line up exactly, and refreshing the page always starts at the top."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "If you signed up but have not activated your free account yet, we now remind you after 3 hours, 3 days and 7 days, in your language."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "New \"Is it really FTM?\" check (footer > Fraud prevention, and Customer support in the client area): FTM's official website, email addresses and social media accounts in one place, with two simple safety rules, so you can spot fake FTM pages and messages."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Trust engine: the month window now fits every phone screen and stays still, and lists every trade week by week (tap a week to jump to its trades)."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Homepage: a new FTM MACHINE card with the real Portfolio growth curve for Growth and Balanced, smoothly rolling figures, and the % and date when you touch the chart."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Homepage markets: every Learn more now opens that market on the trust engine (Forex: USD/JPY, Stocks: US Tech 100, Commodities: Gold, Crypto: Bitcoin, Stock indices: HK50)."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Client area: open positions refresh every 5 seconds, and a trade that opens or closes updates your closed trades, balance and statistics at once."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Affiliates: Master affiliate earns 20% of every subscription payment. You become one automatically at 10 paying customers, and your Affiliate page shows your progress."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Affiliates: Apply now opens the application form at once on every phone. Applying also opens your free FTM account; one email confirms the review and lets you set your password straight into your Affiliate page."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Affiliates: applications are answered within 24 hours, and approval emails now open with congratulations."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Affiliate commissions and investment withdrawals are paid in USDT (cryptocurrency) to your own wallet; add your USDT network and address on the Affiliate or Withdraw page."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Affiliates can tap \"Invest in FTM\" to put their payable commission straight into their FTM investment instead of a payout."
+ },
+ {
+  "date": "2026-11-23",
+  "text": "Investment withdrawals: a missing or wrong USDT address or amount is marked in red, and a request above what is available says \"Insufficient funds\" before anything is sent."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "Daily result emails now show one line per market and direction (Buy or Sell) with its combined result, and a short note on loss days."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "No-trade emails for smaller accounts now explain that an account below the recommended size takes part in about 60% of trades."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "The Facebook button at the bottom of the homepage now opens FTM's current Facebook page."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "A Telegram button now sits with the other social buttons at the bottom of the homepage."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "A LinkedIn button now sits with the other social buttons at the bottom of the homepage."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "FTM emails now come from ftm@ftmwealthnation.com, our own address, so they reach the inbox more reliably and replies reach our team."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "Daily result emails now arrive at 18:00 (Berlin) and cover the last 24 hours, 18:00 to 18:00, the same as our 6 p.m. posts."
+ },
+ {
+  "date": "2026-11-24",
+  "text": "A \"Rate us on Trustpilot\" button now sits under \"What our customers say\" on the homepage."
+ },
+ {
+  "date": "2026-11-25",
+  "text": "Tap any period in Performance (this week, this month, the year…) to see which markets drove the result, best to worst, losses included."
+ },
+ {
+  "date": "2026-11-25",
+  "text": "On phones, Auto Trading on the \"How would you like to join?\" page now has the same gold frame as on laptops."
+ },
+ {
+  "date": "2026-11-25",
+  "text": "Result emails for accounts below 2,000 now show the FTM master account's % next to yours when it did better in the same period."
+ },
+ {
+  "date": "2026-11-26",
+  "text": "The statistics pop-up for each period now shows when its figures were last updated."
+ },
+ {
+  "date": "2026-11-27",
+  "text": "One clear FTM MACHINE section with a video, and one Activate button: choose your plan from a list and pay in one step."
+ },
+ {
+  "date": "2026-11-27",
+  "text": "The FTM MACHINE section shows the live account's real daily results as alerts next to the video."
+ },
+ {
+  "date": "2026-11-27",
+  "text": "The FTM MACHINE videos are reframed so the people are clearly visible next to the live results, and the laptops now carry the FTM logo."
+ },
+ {
+  "date": "2026-11-27",
+  "text": "The FTM MACHINE chart on the homepage is now a bar chart of each year's result, with the Conservative profile next to Growth and Balanced."
+ },
+ {
+  "date": "2026-11-27",
+  "text": "The risk profiles are now called simply Growth, Balanced and Conservative everywhere."
+ },
+ {
+  "date": "2026-11-29",
+  "text": "The homepage loads faster on phones: the FTM MACHINE video now loads only when you scroll to it."
+ },
+ {
+  "date": "2026-11-30",
+  "text": "FTM news results now re-check themselves against the full trade history, so a trade the broker reports late is always included."
+ },
+ {
+  "date": "2026-11-30",
+  "text": "On phones, an \"Activate FTM MACHINE\" button now stays at hand while you read, so the plans are always one tap away."
+ },
+ {
+  "date": "2026-11-30",
+  "text": "The risk profiles are now explained more simply: Conservative trades smaller, Balanced is the default and Growth trades the largest positions."
+ },
+ {
+  "date": "2026-11-30",
+  "text": "When you choose a plan, the window now reminds you of three things: your money stays in your own broker account, you can pause or stop any time, and FTM takes 0% of your profit."
+ },
+ {
+  "date": "2026-11-30",
+  "text": "The price question in the FAQ now also mentions that you can start with one month for 99€."
+ },
+ {
+  "date": "2026-11-30",
+  "text": "On smaller phones the homepage now shows what FTM MACHINE does and the Get started button straight away, without scrolling."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Your monthly statement email now has the full statement attached as a PDF, with every trade of the month, so you can open and save it straight from the email."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "FTM's videos now also appear in the Community feed, and you can play them right there."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "In your dashboard, Performance, Calendar and Sessions pages, every statistics box (profit, max drawdown, win rate, markets, trade count, win streaks, weekly figures, trade results, time in trade, best and worst periods, trade statistics, risk level, trades by hour, sessions) now has a period choice: all time, today, this week, last week, this month, last month, this year or last year."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "On the trust engine, the All in one portfolio (all five markets on one account) now comes first, before gold, Bitcoin and the other markets."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Phones: the Activate FTM MACHINE button now sits on a clean bottom bar, so the page text no longer runs behind it."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Trust engine: the All in one results now come from FTM MACHINE on real tick data, January 2020 to November 2026, for five account sizes ($500 to $1M) and three profiles, sized exactly as the live copy engine. New block: every 12-month window, months in profit, best and worst day, and where the profit came from by market and by strategy."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Homepage and trust engine now say it under every result: all trades are taken in our customers' accounts automatically, while they live their life."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Dashboard: a new card shows what moved your result for any period: the result, the market that added and the one that took away the most, your profit days and loss days, and your largest closed trade."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Community: liking, commenting or voting on a post no longer jumps the feed back to the top, and a playing video keeps playing."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Community: every FTM video and photo has a save button (arrow) that saves it straight to your phone's Photos."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Dashboard: long lists such as By market show the first two lines, with See more to open the rest."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Homepage: a Get started button in the Made for busy people section, and the counter now says Users worldwide."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Trust engine: the top menu now marks All in one when you open it, the month window's balance chart shows the balance at every point (hover for the amount and the month's %), and the year chart's scale is easier to read and runs to November 2026."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Log in: on a device with Face ID or fingerprint turned on, tapping Log in now starts it at once; the extra button is gone."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Homepage on phones: the photos at the top are centred on the people."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Homepage and performance page now have their own calm music, which starts at your first tap; the speaker button at the bottom right, above the chat button, turns it off."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Homepage: the FTM Investment and Made for busy people pictures are now short videos (the FTM chart rising on the tablet, an FTM notification on her phone)."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Website on slow or data-saver connections: the music and the homepage videos no longer load by themselves, to save your mobile data; the speaker button still plays the music."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Website music: one calm, quiet song now plays across the whole site (instead of a different track per section)."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Client area: the Calendar's Daily win rate, Avg day win / loss and Net daily P&L, and the Statistics and Trade stats cards, now have a period choice (today to last year, or all time)."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Homepage: the Made for busy people picture moves gently without the notification pop-up on the phone."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Client area: every card with money figures (Yearly performance, By market, Year by year, Statistics, Trade stats, the Calendar side cards, Session performance) now has a money / % switch; one tap changes them all."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Client area: new Largest profits card under Largest drawdowns: the five best days or the five best trades, for any period, in money or %."
+ },
+ {
+  "date": "2026-12-01",
+  "text": "Website music is on by default: it starts by itself where the browser allows it, otherwise at the first tap; the speaker button turns it off."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Leaderboard: This month and Last month now list every account; those with fewer than 3 closed trades in the month say \"Ranked after 3 trades this month\" instead of being left out."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Client area: the money / % switch now also covers Profit by period, Trade distribution by hour, Account activity, Best and Worst periods and Weekly figures."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Phone: every card header looks the same (title and arrow on top, choices underneath) and the Yearly performance grid lines up on small phones."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Sessions: new By weekday card shows the result, trades and win rate for each day of the week, in money or %, for any period."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Performance: Largest drawdowns now shows how many days each fall took to recover."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Homepage loads faster on phones: pictures that are not on the screen yet (later hero slides, video posters) now load only when needed, about 420 KB less on the first visit."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Homepage: the FTM MACHINE section now shows the price right away: from 99€ for one month, or 499€ for a full year."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "On phones the music button now sits in the bottom Activate bar instead of floating over the page, and it always responds to a tap."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Client area: smoother scrolling and less work while it sits open, most noticeable on phones."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "The FTM MACHINE section now shows the full price range: from 99€ for one month to 4,999€ for lifetime."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "On phones the sale flag is one slim line, and the site song now also plays on iPhones that are set to silent."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Add your birthday on the KYC page and FTM sends you a birthday greeting on the day."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "The privacy page now names our company registration number and privacy contact email."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "FTM shares: the investment section and the client area now have an FTM shares button. One share is 1% of FTM for 5,000€; you need an FTM account to buy."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "The song now plays in the client area too, with its button at the bottom right."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Investment section: \"Invest with FTM or own FTM shares\", with a blue FTM shares button; one share is 1% of FTM public shares for 5,000€."
+ },
+ {
+  "date": "2026-12-02",
+  "text": "Every figure box in the client area now has a period choice (today, this week, this month, this year, last year or all time), including Risk, Capital flows, Recently closed trades, Year by year, Month by month, Largest drawdowns and your affiliate figures."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Change the language inside the client area with the new globe button next to your name; the language search now also finds a language by its code or its own name (DE, Deutsch, Deutschland)."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Every password field has an eye to show or hide what you type."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "The dashboard shows your Largest profits in gold: best day, best month and best trade, for any period."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Affiliate application: the country is now chosen from a list, and affiliates can no longer earn on their own payments, also not under another email."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "The plan chooser now says how you can pay: by card, Apple Pay or Google Pay."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "The trust engine now shows, under each market and strategy, its number of trades, win rate and average trade, also on phones."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Client area: the period choice and the money/percent switch now sit on the same line as each card title, at the right; Open positions shows two trades and a See all button; Largest profits lives on the Performance page next to Largest drawdowns; the leaderboard offers This week, Last 7 days, This year and All time."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Result emails and the day results now list every trade FTM MACHINE partly closed, by market, not only the trades closed in full."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Shareholders now see their own FTM shares page in the client area: their share, value today, investments, payouts and dividends."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Sign-up now refuses throwaway email addresses, so every FTM account belongs to a real person."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "The FTM Telegram channel now gets every video and every profit result automatically."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "The payment page now opens in the language you chose on the FTM website (every language Stripe offers)."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Terms and Privacy: choosing a section now shows its heading clearly below the top bar, on phone, tablet and laptop."
+ },
+ {
+  "date": "2026-12-03",
+  "text": "Amounts and percentages now follow your language everywhere, statements included: 10,000€ in English, 10.000€ in German, 10 000€ in French."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Homepage: right under the headline, a short line now shows why people trust FTM: 7 of 7 years profitable (tap it to open the trust engine) and no emotions, every trade follows the rules."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Get started: the Auto Trading choice now has an Activate FTM MACHINE button that opens the plans straight away."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Client area on phones: the top bar now fits on one line on most phones, so your figures start higher on the screen."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "The leaderboard now opens on All time; you can still choose another period."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Dashboard on laptops: the Best win streak card keeps your current streak on one clean line."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Staff console on phones: tables scroll sideways instead of being cut off, and range figures fit their box."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Homepage on phones: about 70% less to download on a first visit; the site music now loads when it starts playing."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Homepage: the line under the headline now reads \"Automated trading and investment profitable across Gold, Crypto, Stocks, Forex, and Indices since 2020.\""
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Homepage: the headline block keeps its usual place with the new line, and the short line under Get started was removed."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Get started: Investment and Affiliate Marketing now have their own buttons (Invest now, Become an affiliate) next to Activate FTM MACHINE."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Trust engine page: opens much faster, especially on phones (about 95% less to download)."
+ },
+ {
+  "date": "2026-12-04",
+  "text": "Homepage and client area: open faster on every visit after the first (the app is now kept by your browser)."
+ },
+ {
+  "date": "2026-12-05",
+  "text": "Website: the lettering now loads from our own site, so pages appear sooner on phones and no visitor data goes to Google for it."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Log in: the Log in link on the Terms and Privacy pages now opens a log in window that works fully (before, Continue reloaded the page)."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Phones: the Create account window now shows FTM MACHINE's results and that your money stays with your broker, as on laptops."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Plan choice: all four plans (month, year, 5 years, lifetime) are now shown side by side with their prices; tap one to choose it."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "On phones, the \"Complete your KYC\" note on the dashboard now reads as two clean lines (the title, then 1 minute) instead of breaking after a dot."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "The homepage shows its first screen sooner on slow phone networks: the log in code and the staff tools no longer hold up the page."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Trust engine: every section (account growth, year by year, month by month, week by week, trades, risk, any 12 months) has its own risk profile drop-down, so you can see that section for Conservative, Balanced or Growth without changing the rest."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Homepage: the background behind the headline now appears together with the first screen on phones, instead of a few seconds later."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Trust engine: the figures and charts appear much sooner on phones and slow connections."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Homepage: the first real customer review from Trustpilot now shows in \"What our customers say\", with a link to it."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Phones: the sound button now sits beside the support button instead of on top of it."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Client area: open positions never show trades that have already closed. If the trade list is behind the account, it shows the live number of open trades and says the list is updating."
+ },
+ {
+  "date": "2026-12-06",
+  "text": "Homepage: the line under \"Your money, working around the clock\" now reads \"FTM automates your participation in the financial market with profitable proven strategies.\""
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage: shorter and clearer. Each card now says it in one line, key points became icon chips (partner cards included, now also on phones), and the four steps are joined by arrows. Every fact and step stays."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Invest calculator: when you can take money out is now shown as a simple timeline (month 13, 25, 37, 49, then capital and the rest at the end)."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Trust engine: shorter notes under the charts, and the month grid now has a simple loss/gain colour key. All figures unchanged."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Connect account: the password step now shows its four safety facts as short check marks (places trades, cannot withdraw money, change it in MT5 to stop access, not the investor password)."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Free members: the banner on the dashboard is shorter: \"Free account. You are viewing the FTM master. Subscribe to run it on your own account.\""
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Plan chooser: each plan now shows what it comes to per month (Annual about 42€ a month, 5 Years about 33€ a month), next to its price."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage: \"Your money, working around the clock\" is now a live 24-hour dial with the world's market sessions, the five markets and FTM MACHINE's profit line, on laptop and phone."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage: Auto Trading has a new wide FTM MACHINE panel on laptop, with the three profiles and their totals side by side and one tall bar for each year since 2020."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Phones: the red Activate FTM MACHINE button now steps aside in the Partner section, so Apply now for the affiliate programme is never hidden."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage: the 24/7 dial section has a new subtitle, the markets now sit around the dial on phones too, and the moving figures with Vision 2030 under them are back."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage: the dial section now reads \"Your money, working 24/7\" with \"Automate your trading and investments with proven strategies.\""
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage Auto Trading: \"plan\" now shines in gold and \"mood\" is crossed out in gold."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Homepage: Performance now comes before How it works, with the three profiles side by side, and How FTM MACHINE works has a new white design with big step numbers."
+ },
+ {
+  "date": "2026-12-07",
+  "text": "Privacy page: the lawyer's draft notes are gone in every language; it now names our server provider and no longer mentions Google Fonts, since the site serves its own font."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Start auto trading on the trust engine, and the plan buttons in our emails, now open the plan choice straight away instead of the middle of the homepage."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Homepage: Made for busy people now shows the FTM client area on a phone right beside the lady, the Vision 2030 figures move without a box, and How it works has small blue numbers with short titles."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Homepage: the top of the page now sits in a framed card with rounded corners, the people photo is centred, and the rating line is centred with a link to our Trustpilot reviews."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "You can now pay for a subscription with USDT (TRON network) as well as by card: the payment opens in your own wallet app, and your account is unlocked automatically as soon as it arrives."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Homepage: the people photo in the top section is larger and reaches the edge, and the subscription plans now come before How it works."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Homepage: the long-term section is new — the seven profit years and the Portfolio figure next to a calculator that shows year by year how a balance could grow."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Subscription plans: the price is now also shown in the money of your own country, next to the euro price, so you can see what a plan costs you."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Homepage: a navy frame with the FTM MACHINE code and the market names now runs around the hero, every section has far more space around it, and on the 24/7 dial the markets are written inside the watch in gold."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "Open positions now show four columns: the market, the floating result, the target profit the trade is aiming for and the loss it is risking. The top menu is shorter, and the investment section opens with the offer next to the picture."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "On the 24/7 watch the four market sessions (Sydney, Tokyo, London, New York) are now written inside the ring, each on its own coloured arc. The investment section shows the offer next to the picture with nothing written over it."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "The word “free” is gone from the site in all 50 languages. The only place it stays is the sign-up button, “Create a free account”."
+ },
+ {
+  "date": "2026-12-08",
+  "text": "The log in window no longer carries the old preview note. It asks for your email and sends your code, nothing else."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "The home page has a deeper navy, the \"Your money, working 24/7\" section now carries the same navy, and on the phone the company figures are shown large on one card."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "\"All your markets in one place\" now comes earlier on the home page, before the 24-hour clock section."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "On the phone the plan chooser shows one plan in a drop-down again, so the price, the promise and Continue all fit on one screen."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "On phones the plan chooser shows what the yearly plan costs a month, and the plan names now appear in your own language."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "The site music no longer downloads before you ask for it, so pages open faster on a phone."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "Your client area never shows an unconfirmed figure as zero. If FTM cannot reach the engine for a moment, a bar says so plainly, every amount shows a dash until the real figure arrives, and it clears by itself."
+ },
+ {
+  "date": "2026-12-09",
+  "text": "Community chat: messages sent at the same moment are now told apart properly, so a reaction, a reply or a deleted message always lands on the message you picked."
+ },
+ {
+  "date": "2026-12-10",
+  "text": "If our results server cannot be reached for a while, the live figures on the website now stay on screen with the last ones we loaded, instead of disappearing. Nothing is ever estimated, and the result posts still wait for the real numbers."
+ },
+ {
+  "date": "2026-12-10",
+  "text": "When you share an FTM link, the preview card now says what FTM actually does: FTM MACHINE trades on your own account around the clock, your money stays with your broker. It used to describe FTM as a platform to trade on, which it is not."
+ },
+ {
+  "date": "2026-12-10",
+  "text": "On the Create account window your phone now offers the email address you already use, instead of making you type it out. The subscribe box at the bottom of the page does the same."
+ }
 ]

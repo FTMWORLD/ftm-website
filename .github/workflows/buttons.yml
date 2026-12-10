@@ -157,5 +157,6 @@ jobs:
           node .github/tests/perf-idle.js http://localhost:8765
           node .github/tests/legal-pages.js http://localhost:8765
           node .github/tests/share-preview.js
+          node .github/tests/email-autofill.js
           Z=(Europe/Berlin America/New_York Asia/Kolkata Pacific/Auckland Africa/Lagos Asia/Tokyo); FUZZ_TZ=${Z[$(( $(date +%H) % 6 ))]} node .github/tests/stats-fuzz.js 30 $(( $(date +%j) % 97 + 1 ))
           node .github/tests/stats-fuzz.js 4 5
