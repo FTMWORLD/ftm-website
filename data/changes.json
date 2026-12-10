@@ -874,5 +874,13 @@
  {
   "date": "2026-12-10",
   "text": "On the Create account window your phone now offers the email address you already use, instead of making you type it out. The subscribe box at the bottom of the page does the same."
+ },
+ {
+  "date": "2026-12-10",
+  "text": "Result emails now come once a week, at the end of the week, instead of every day. The monthly statement is unchanged, and every trade is still on the website to look at any time."
+ },
+ {
+  "date": "2026-12-10",
+  "text": "The service status page now also shows whether FTM MACHINE is receiving live market prices, not only whether the engine answers, so a silent price feed is visible straight away."
  }
 ]

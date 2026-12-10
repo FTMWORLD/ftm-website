@@ -45,8 +45,22 @@ function must(r, what) {
 /* Public service status (?history=1): what members see on the Service status page. The hourly watchdog run (?alert=1)
    records each check per day in the private community bucket (status/history.json, 90 days); the page reads that record,
    so opening it never runs the checks again. Only component names and ok/not ok are public, never details. */
-const COMPONENTS = [['web', ['Website homepage', 'Trust engine page']], ['login', ['Login service (Supabase)', 'Customer database (Supabase)']], ['engine', ['FTM MACHINE engine']], ['email', ['Emails']], ['pay', ['Payments (Stripe webhook)', 'Payment backup check (Stripe key)']], ['ask', ['Ask here chat (Anthropic)']]];
+const COMPONENTS = [['web', ['Website homepage', 'Trust engine page']], ['login', ['Login service (Supabase)', 'Customer database (Supabase)']], ['engine', ['FTM MACHINE engine', 'FTM MACHINE price feed']], ['email', ['Emails']], ['pay', ['Payments (Stripe webhook)', 'Payment backup check (Stripe key)']], ['ask', ['Ask here chat (Anthropic)']]];
 const HIST = 'status/history.json';
+// A market the engine says is open may still be quiet for a moment; only silence longer than this counts as a dead feed.
+const FEED_MAX_AGE = 900;
+/* Is the engine actually receiving prices? Given the `feed` of the engine's /api/v1/health. A market the engine
+   reports as closed is never a fault (at a weekend almost all of them are), so only markets it says are open count. */
+function feedState(f) {
+  if (!f || !f.markets) return { ok: true, detail: 'the engine sends no feed information' };
+  const open = Object.keys(f.markets).filter(k => !(f.markets[k] || {}).market_closed);
+  if (!open.length) return { ok: true, detail: 'every market is closed right now' };
+  const silent = open.filter(k => { const a = f.markets[k].tick_age_sec; return a == null || +a > FEED_MAX_AGE; });
+  // every open market silent is a dead feed whatever the engine's own stale flag says; one quiet market counts only
+  // when the engine also reports the feed stale, so a single slow symbol never raises a false alarm.
+  if (silent.length && (f.stale || silent.length === open.length)) return { ok: false, detail: 'No prices on ' + silent.join(', ') + ' while ' + (silent.length === open.length ? 'every market is' : 'they are') + ' open. FTM MACHINE cannot trade or close a position until the feed is running again.' };
+  return { ok: true, detail: open.length + ' market' + (open.length === 1 ? '' : 's') + ' open, prices arriving' };
+}
 function admin() { const { createClient } = require('@supabase/supabase-js'); return createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY); }
 function compOf(results) { const c = {}; COMPONENTS.forEach(([k, names]) => { c[k] = names.every(n => { const r = results.find(x => x.name === n); return !r || r.ok; }); }); return c; }
 async function record(results) {
@@ -112,6 +126,22 @@ module.exports = async function handler(req, res) {
       if (env.CF_ACCESS_CLIENT_ID) { headers['CF-Access-Client-Id'] = env.CF_ACCESS_CLIENT_ID; headers['CF-Access-Client-Secret'] = env.CF_ACCESS_CLIENT_SECRET || ''; }
       const r = await get(env.FTM_ENGINE_URL.replace(/\/$/, '') + '/api/v1/health', { headers });
       must(r, 'Engine');
+    }),
+    // The engine answering is not the engine working. On 10 Dec 2026, after the server came back from the outage, its
+    // health endpoint answered 200 for hours while every market, Bitcoin included, carried no tick at all: FTM MACHINE
+    // could not price or close a position, and nothing told anyone, because this page only asked whether it replied.
+    // A market the engine reports as closed is not a fault (at a weekend almost all of them are), so only a market the
+    // engine itself says is open counts, and the feed must also be stale before this is called down.
+    check('FTM MACHINE price feed', async () => {
+      if (!env.FTM_ENGINE_URL) return 'not configured yet';
+      const headers = {};
+      if (env.CF_ACCESS_CLIENT_ID) { headers['CF-Access-Client-Id'] = env.CF_ACCESS_CLIENT_ID; headers['CF-Access-Client-Secret'] = env.CF_ACCESS_CLIENT_SECRET || ''; }
+      const r = await get(env.FTM_ENGINE_URL.replace(/\/$/, '') + '/api/v1/health', { headers });
+      must(r, 'Engine');
+      const j = await r.json().catch(() => null);
+      const v = feedState(j && j.feed);
+      if (!v.ok) throw new Error(v.detail);
+      return v.detail;
     })
   ]);
 
@@ -140,3 +170,6 @@ module.exports = async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   res.status(down.length ? 503 : 200).json(body);
 };
+
+module.exports._feedState = feedState;
+module.exports._FEED_MAX_AGE = FEED_MAX_AGE;

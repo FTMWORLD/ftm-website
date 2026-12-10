@@ -87,7 +87,15 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    for them, in their own words. It beats every backtest figure we own, and it
    is the only thing a sceptic will pass on.
 
-⬜ **PAY CONTABO 31.30 EUR — the FTM engine is switched off until you do (9 Dec 2026).**
+✅ **PAY CONTABO 31.30 EUR — the FTM engine is switched off until you do (9 Dec 2026).** Paid; the server is back.
+⬜ **Tell FTM ENGINE to restart the market data feed (10 Dec 2026).** The server is back and the engine answers, but
+   it is receiving no prices on any market, Bitcoin included, so FTM MACHINE is not trading and the 2 trades still
+   open are not being managed. Nothing else on the site can fix this.
+⬜ **Send the outage email to every account (10 Dec 2026).** The text is ready in docs/outage-email-10-dec.md. Staff
+   console > Broadcast > segment "everyone" > email. Choose the first paragraph you prefer before sending (the file
+   gives two: one that keeps the unpaid bill private, one that says it plainly).
+⬜ **Put the hosting on automatic payment with a second card behind it (10 Dec 2026).** This outage cost the master
+   account 6.29% in a day; automatic payment is what stops it repeating.
    Your card was declined at 09:01 this morning ("insufficient funds"), Contabo
    suspended all your subscriptions, and the FTM server went down at 09:13. That
    is why no customer's figures load. Go to my.contabo.com → Payment Method →
