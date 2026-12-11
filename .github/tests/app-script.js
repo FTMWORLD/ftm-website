@@ -29,10 +29,12 @@ for(const [f,mark] of [['ftm-staff.js',/var MAINT=/],['ftm-dash.js',/riskCard/]]
 }
 (async()=>{ const b=await pw.chromium.launch();
   for(const [name,vp] of [['phone',{width:390,height:844}],['laptop',{width:1366,height:850}]]){
-    const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[], logs=[]; p.on('pageerror',e=>errs.push(e.message));
+    p.on('request',r=>{ if(/\/api\/v1\/client-log/.test(r.url())) logs.push((r.postData()||'').slice(0,120)); });
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(1200);
     const s=await p.evaluate(()=>({auth:!!(window.FTM&&window.FTM.auth), render:!!(window.FTM&&window.FTM.render), gs:!!document.getElementById('gsOverlay')}));
     ok(s.auth && s.render && s.gs && !errs.length, name+': homepage runs the client area from the file, no script errors '+JSON.stringify(s)+' '+(errs[0]||''));
+    ok(!logs.length, name+': a visitor who is not logged in reports no fault (the error log keeps only real ones) '+logs.join(' | '));
     await c.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'APP SCRIPT OK'); process.exit(fails?1:0); })();

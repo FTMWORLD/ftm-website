@@ -2099,7 +2099,8 @@
         console.warn('FTM live data fetch failed:', err);
         if(seq!==F._loadSeq) return false;
         var st=err&&err.status, hard=err && (st===403 || err.code==='EMAIL_ALREADY_REGISTERED');
-        liveLog('live_fail', String(st||'net')+' '+String((err&&err.code)||'').slice(0,30));
+        var anon=!(F.session && F.session.email);
+        if(!(st===401 && anon)) liveLog('live_fail', String(st||'net')+' '+String((err&&err.code)||'').slice(0,30));
         if(st===401){ if(F.session && F.session.email) liveExpired(); return false; }
         if(F.session && (hard || !(F.data.accounts||[]).length)) F.data = emptyLiveData();
         if(hard && F.session && F.session.email){ try{ localStorage.removeItem('ftm_snap_'+String(F.session.email).toLowerCase()); }catch(e){} }

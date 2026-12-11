@@ -888,5 +888,6 @@
   {"date": "2026-12-10", "text": "On small phones the create-account window fits on one screen again, in every language: the headline figure and its line now use the full width of the card."},
   {"date": "2026-12-10", "text": "Buttons and cards no longer flicker on phones when a finger rests on them."},
   {"date": "2026-12-10", "text": "The FTM Community is now open to every member: without a plan you see the whole feed and the leaderboard, like, vote, follow people and open their profiles. Writing posts, comments and messages stays with a subscription."},
-  {"date": "2026-12-10", "text": "FTM emails now greet you by your name, taken from your account or your Know Your Customer details."}
+  {"date": "2026-12-10", "text": "FTM emails now greet you by your name, taken from your account or your Know Your Customer details."},
+  {"date": "2026-12-11", "text": "The create-account window now says what an account gives you: every FTM trade, the leaderboard and the FTM Community."}
 ]
