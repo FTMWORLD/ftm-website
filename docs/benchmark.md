@@ -386,3 +386,11 @@ October 2026 to study, so this round is thinner on their side than the last thre
 - Built today: the correctness half of idea (1) — the client area no longer presents a frozen open-trades figure as
   live when prices are not arriving. The public-facing half of idea (1) is a proposal for the owner, not a decision I
   take alone, because it makes an outage visible to visitors.
+
+### 11 Dec 2026 (daily review): IG and Revolut, round four - NOT DONE, both hosts blocked
+This container's network policy refused www.ig.com and www.revolut.com (proxy: "this session's network
+settings don't allow this host"), so there is nothing honest to write about what they do today. Deriv was
+allowed for the 10 Dec review because the owner had allowed it; these two are not on the list.
+Nothing is written here from memory: a benchmark that is not freshly read is worth less than none.
+Asked the owner to allow ig.com and revolut.com (social/plan/owner-todo.md). Until then the rotation skips
+them rather than inventing a verdict; the review time went to the client area and to the red CI run instead.
