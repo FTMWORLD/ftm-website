@@ -77,11 +77,8 @@
   function bars(obj,total){ var k=Object.keys(obj||{}).sort(function(a,b){ return obj[b]-obj[a]; }); if(!k.length) return '<p class="stf-note">No data yet.</p>';
     var mx=Math.max.apply(null,k.map(function(x){ return obj[x]; }));
     return '<div class="stf-bars">'+k.map(function(x){ var pc=total?Math.round(obj[x]/total*100):0; return '<div class="stf-bar" data-tip="'+esc(x+': '+obj[x]+(total?' ('+pc+'%)':''))+'"><span>'+esc(x)+'</span><i style="--w:'+(obj[x]/mx*100).toFixed(1)+'%"></i><b>'+n0(obj[x])+'</b></div>'; }).join('')+'</div>'; }
-  // The flag always comes after the name (owner 10 Nov 2026).
   function flagOf(cc){ return /^[A-Z]{2}$/.test(cc)?cc.replace(/./g,function(c){ return String.fromCodePoint(127397+c.charCodeAt(0)); }):''; }
   function cName(cc){ try{ return new Intl.DisplayNames([],{type:'region'}).of(cc)||cc; }catch(e){ return cc; } }
-  // Where the people of FTM are (owner 11 Dec 2026: "where are the people in FTM coming from? which countries?").
-  // Members and affiliates in one table, for whatever period is chosen, newest arrivals named underneath.
   var SRC={ig:'Instagram',fb:'Facebook',tt:'TikTok',yt:'YouTube',li:'LinkedIn',tg:'Telegram',wa:'WhatsApp',x:'X',aff:'Affiliate link',direct:'Came straight to the site'};
   function geoCard(){
     var EV=D.ev, G=D.geo; if(!EV||!G) return '';
@@ -94,8 +91,6 @@
     var tot=L.reduce(function(t,r){ return t+r.people+r.affiliates; },0), top=L[0];
     var known=seen+(EV.affs||[]).filter(function(a){ return inP(P,a[0])&&a[1]; }).length;
     var src=G.by_source||{};
-    // owner 11 Dec 2026: "Where can we find them?" - for each country, the links the people there came in on,
-    // so the next video or ad goes where those people already are.
     var ch={};
     EV.users.forEach(function(u){ if(!inP(P,u[0])||!u[4]) return; (ch[u[4]]=ch[u[4]]||{})[u[2]||'direct']=((ch[u[4]]||{})[u[2]||'direct']||0)+1; });
     (EV.affs||[]).forEach(function(a){ if(!inP(P,a[0])||!a[1]) return; (ch[a[1]]=ch[a[1]]||{}).aff=((ch[a[1]]||{}).aff||0)+1; });
@@ -115,9 +110,6 @@
         'Taken from: '+([['kyc','Know Your Customer'],['community','their Community profile'],['signup','where they signed up']].filter(function(x){ return src[x[0]]; }).map(function(x){ return n0(src[x[0]])+' '+x[1]; }).join(', ')||'nothing yet')+
         '. The country of the person who signed up is only kept from 11 December 2026, so members from before it show one only if they gave us one.</p></div>';
   }
-  // Do they stay, and do they come good? (owner 11 Dec 2026: "more to tell me deeper things about FTM".)
-  // Every month of sign-ups is followed forward: how many of that month's people pay today, and how many
-  // of them still open FTM. A month that brings many people and keeps none is worth knowing about.
   function stayCard(){
     var EV=D.ev; if(!EV||!EV.users.length) return '';
     var now=Date.now(), day=864e5, M={}, mk=function(t){ var d=new Date(t); return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2); };
@@ -138,7 +130,6 @@
       '</tbody></table></div>'+
       '<p class="stf-note">Each month follows the people who joined then, up to today. "Pay today" counts them on a plan or investing now, whenever they started paying.</p></div>';
   }
-  // How they found us: the ?start= link they arrived on (owner 24 Nov 2026: judge every change by sign-ups).
   function foundCard(){
     var EV=D.ev; if(!EV) return '';
     var P=PR('sfound'), NAME=SRC;

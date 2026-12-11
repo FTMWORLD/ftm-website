@@ -156,6 +156,32 @@ this section wins.
 
 ---
 
+## 00f. Where the staff console gets a country from (11 December 2026)
+
+The board's "Where FTM is growing", "Where to find them" and "Do they stay?" cards (ftm-staff.js geoCard,
+stayCard; api/v1/staff.js op dashboard) are built from `ev.users` rows `[joined, lastLogin, source, kind, country]`
+and `ev.affs` rows `[applied, country]` — dated numbers only, never a name or an email.
+
+A member's country is taken from three places, best first, in `ccOf()`:
+1. the Know Your Customer country from the engine (`/api/v1/customer/kyc-profile`), read in `crawl()`;
+2. the country they chose themselves in their Community profile (`index.json` keyed by `community.js _midOf`);
+3. the country they signed up from, saved as `user_metadata.ftm_cc` by `api/v1/auth-email.js` from Vercel's
+   `x-vercel-ip-country` header. Kept once, never overwritten, only ever a fallback. It starts on 11 Dec 2026,
+   so members from before that date show a country only if they gave one. The card prints how many have one.
+
+An affiliate's country is the one typed on the application form, matched by name in `cc2()`; the connection
+country is stored as `cc` in `aff/index.json` as well, so a blank field still places them.
+
+`cc2()` resolves names and codes with the browser's own `Intl` data instead of a hand-kept list, so historic
+codes answer for the country they became (DD→DE, SU→RU, ZR→CD) and non-countries (ZZ, QO, EU) are dropped.
+Three bugs that caught out a hand-rolled version first: "United Kingdom" matched UK before GB, "Germany"
+matched DD before DE, and ZZ came back as "Unknown Region". `ALIAS` holds the one case Intl does not canonicalise
+(EL→GR) and `also` the spellings people actually type.
+
+ftm-staff.js is covered by .github/tests/no-comments.js, so none of this can live as a comment in that file.
+Its fingerprint in index.html (`x.src='/ftm-staff.js?v=<sha1 of the file, 10 chars>'`) must be recomputed after
+every edit or .github/tests/app-script.js fails.
+
 ## 00d. No 13:00 video during the autopilot weeks, 4 to 17 December 2026 (decided 4 Dec)
 - The autopilot plan (social/plan/auto/posts.json) posts two videos a day (09:30 and 18:00) and already uses the 13:00 ideas of social/plan/december-plan.md in later 09:30 slots (e.g. "Night shift" = 7 Dec 09:30, "December vs January" = 12 Dec 09:30). A 13:00 post built from the plan would repeat a video a few days later, so the 13:00 job stays silent until 17 Dec. On 4 Dec the night-shift video was built at 11:40 and dropped for this reason. From 18 Dec the 13:00 slot returns unless the owner says otherwise. The 18–24 Dec scripts (09:30 + 13:00, Jon only, signature) are in social/plan/december-plan-2.md with one brief per post in social/briefs/; sent to the owner on 7 Dec for the ChatGPT images. Beats 2–3 of 23 Dec 09:30 are filled on the day with two confirmed 2026 market moments. TikTok-only clip at 20:30 every day (owner 7 Dec: yes to the viral-research idea): a 15 s autovid clip (one trust engine fact counted up, vote, signature), TikTok only, separate from the 09:30/13:00/18:00 posts; 8–17 Dec are built (social/plan/auto/<date>-2030.json) and scheduled in Metricool; from 18 Dec the evening batch builds the next day's clip from an unused fact in social/plan/trust-facts.json.
 
