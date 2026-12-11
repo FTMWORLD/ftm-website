@@ -578,3 +578,5 @@ module.exports = async function handler(req, res) {
   }
 };
 module.exports._scheduled = scheduled; module.exports._sched = () => SCHED;
+// the staff console needs the member id for a user id, to read the country a member chose for themselves
+module.exports._midOf = midOf;

@@ -56,8 +56,16 @@ module.exports = async function handler(req, res) {
         // where the sign-up came from (?start=ig|fb|tt|yt|wa... links in bios and posts), kept once, never overwritten
         const src = String(body.src || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
         const uid = (user && user.id) || (r && r.userId);
-        if (src && uid && !(user && user.user_metadata && user.user_metadata.ftm_src)) {
-          try { await admin.auth.admin.updateUserById(uid, { user_metadata: Object.assign({}, (user && user.user_metadata) || {}, { ftm_src: src, ftm_src_at: new Date().toISOString() }) }); } catch (e) { console.error('auth-email: source not saved', e.message); }
+        // and the country they signed up from (owner 11 Dec 2026: "where are the people in FTM coming from?").
+        // Vercel reads it from the connection, so it costs nothing and needs nothing from the person. It is kept
+        // once, never overwritten, and only ever used as a fallback: the Know Your Customer country wins.
+        const cc = String(req.headers['x-vercel-ip-country'] || '').toUpperCase().slice(0, 2);
+        const had = (user && user.user_metadata) || {};
+        const add = {};
+        if (src && !had.ftm_src) { add.ftm_src = src; add.ftm_src_at = new Date().toISOString(); }
+        if (/^[A-Z]{2}$/.test(cc) && !had.ftm_cc) add.ftm_cc = cc;
+        if (uid && Object.keys(add).length) {
+          try { await admin.auth.admin.updateUserById(uid, { user_metadata: Object.assign({}, had, add) }); } catch (e) { console.error('auth-email: sign-up details not saved', e.message); }
         }
         // FTM affiliate link (?ref=CODE): the new member belongs to that affiliate (first affiliate wins, never themselves)
         const ref = String(body.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);

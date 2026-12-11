@@ -77,6 +77,80 @@
   function bars(obj,total){ var k=Object.keys(obj||{}).sort(function(a,b){ return obj[b]-obj[a]; }); if(!k.length) return '<p class="stf-note">No data yet.</p>';
     var mx=Math.max.apply(null,k.map(function(x){ return obj[x]; }));
     return '<div class="stf-bars">'+k.map(function(x){ var pc=total?Math.round(obj[x]/total*100):0; return '<div class="stf-bar" data-tip="'+esc(x+': '+obj[x]+(total?' ('+pc+'%)':''))+'"><span>'+esc(x)+'</span><i style="--w:'+(obj[x]/mx*100).toFixed(1)+'%"></i><b>'+n0(obj[x])+'</b></div>'; }).join('')+'</div>'; }
+  // The flag always comes after the name (owner 10 Nov 2026).
+  function flagOf(cc){ return /^[A-Z]{2}$/.test(cc)?cc.replace(/./g,function(c){ return String.fromCodePoint(127397+c.charCodeAt(0)); }):''; }
+  function cName(cc){ try{ return new Intl.DisplayNames([],{type:'region'}).of(cc)||cc; }catch(e){ return cc; } }
+  // Where the people of FTM are (owner 11 Dec 2026: "where are the people in FTM coming from? which countries?").
+  // Members and affiliates in one table, for whatever period is chosen, newest arrivals named underneath.
+  var SRC={ig:'Instagram',fb:'Facebook',tt:'TikTok',yt:'YouTube',li:'LinkedIn',tg:'Telegram',wa:'WhatsApp',x:'X',aff:'Affiliate link',direct:'Came straight to the site'};
+  function geoCard(){
+    var EV=D.ev, G=D.geo; if(!EV||!G) return '';
+    var P=PR('sgeo'), rows={}, seen=0;
+    var row=function(cc){ return rows[cc]=rows[cc]||{cc:cc,people:0,paying:0,investors:0,affiliates:0}; };
+    EV.users.forEach(function(u){ if(!inP(P,u[0])) return; if(!u[4]) return; seen++; var r=row(u[4]); r.people++; if(u[3]==='p') r.paying++; if(u[3]==='i') r.investors++; });
+    (EV.affs||[]).forEach(function(a){ if(!inP(P,a[0])||!a[1]) return; row(a[1]).affiliates++; });
+    var inPer=EV.users.filter(function(u){ return inP(P,u[0]); }).length+(EV.affs||[]).filter(function(a){ return inP(P,a[0]); }).length;
+    var L=Object.keys(rows).map(function(cc){ return rows[cc]; }).sort(function(a,b){ return (b.people+b.affiliates)-(a.people+a.affiliates)||cName(a.cc).localeCompare(cName(b.cc)); });
+    var tot=L.reduce(function(t,r){ return t+r.people+r.affiliates; },0), top=L[0];
+    var known=seen+(EV.affs||[]).filter(function(a){ return inP(P,a[0])&&a[1]; }).length;
+    var src=G.by_source||{};
+    // owner 11 Dec 2026: "Where can we find them?" - for each country, the links the people there came in on,
+    // so the next video or ad goes where those people already are.
+    var ch={};
+    EV.users.forEach(function(u){ if(!inP(P,u[0])||!u[4]) return; (ch[u[4]]=ch[u[4]]||{})[u[2]||'direct']=((ch[u[4]]||{})[u[2]||'direct']||0)+1; });
+    (EV.affs||[]).forEach(function(a){ if(!inP(P,a[0])||!a[1]) return; (ch[a[1]]=ch[a[1]]||{}).aff=((ch[a[1]]||{}).aff||0)+1; });
+    var find=L.length?'<h4 class="stf-sub">Where to find them</h4><ul class="stf-find">'+L.slice(0,8).map(function(r){
+      var c=ch[r.cc]||{}, k=Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).slice(0,4);
+      return '<li><b>'+esc(cName(r.cc))+' '+flagOf(r.cc)+'</b><span>'+(k.length?k.map(function(x){ return esc(SRC[x]||x)+' '+n0(c[x]); }).join(' · '):'no link recorded')+'</span></li>'; }).join('')+'</ul>':'';
+    return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Where FTM is growing</h3>'+PDS('sgeo')+'</div>'+
+      '<div class="stf-tiles stf-t3"><div><b>'+n0(L.length)+'</b><span>Countries</span></div>'+
+        '<div><b class="fz-nw">'+(top?esc(cName(top.cc)+' '+flagOf(top.cc)):'—')+'</b><span>Largest</span></div>'+
+        '<div><b>'+n0(L.reduce(function(t,r){ return t+r.affiliates; },0))+'</b><span>Affiliates placed</span></div></div>'+
+      (L.length?'<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Country</th><th>People</th><th>Paying</th><th class="hp">Investors</th><th>Affiliates</th><th class="hp">Share</th></tr></thead><tbody>'+
+        L.map(function(r){ var sh=tot?Math.round((r.people+r.affiliates)/tot*100):0;
+          return '<tr><td><b>'+esc(cName(r.cc))+'</b> '+flagOf(r.cc)+'</td><td>'+n0(r.people)+'</td><td>'+n0(r.paying)+'</td><td class="hp">'+n0(r.investors)+'</td><td>'+n0(r.affiliates)+'</td><td class="hp">'+sh+'%</td></tr>'; }).join('')+
+        '</tbody></table></div>'+find:'<p class="stf-note">Nobody in this period has a country on record yet.</p>')+
+      '<p class="stf-note">'+n0(known)+' of '+n0(inPer)+' people who joined in this period have a country on record'+
+        (G.total?' · all time '+n0(G.known)+' of '+n0(G.total)+' members and '+n0(G.affiliates_known)+' of '+n0(G.affiliates_total)+' affiliates':'')+'. '+
+        'Taken from: '+([['kyc','Know Your Customer'],['community','their Community profile'],['signup','where they signed up']].filter(function(x){ return src[x[0]]; }).map(function(x){ return n0(src[x[0]])+' '+x[1]; }).join(', ')||'nothing yet')+
+        '. The country of the person who signed up is only kept from 11 December 2026, so members from before it show one only if they gave us one.</p></div>';
+  }
+  // Do they stay, and do they come good? (owner 11 Dec 2026: "more to tell me deeper things about FTM".)
+  // Every month of sign-ups is followed forward: how many of that month's people pay today, and how many
+  // of them still open FTM. A month that brings many people and keeps none is worth knowing about.
+  function stayCard(){
+    var EV=D.ev; if(!EV||!EV.users.length) return '';
+    var now=Date.now(), day=864e5, M={}, mk=function(t){ var d=new Date(t); return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2); };
+    EV.users.forEach(function(u){ if(!u[0]) return; var k=mk(u[0]), m=M[k]=M[k]||{k:k,n:0,pay:0,back:0,never:0};
+      m.n++; if(u[3]==='p'||u[3]==='i') m.pay++; if(u[1]&&now-u[1]<30*day) m.back++; if(!u[1]||u[1]-u[0]<60e3) m.never++; });
+    var K=Object.keys(M).sort().slice(-12).reverse();
+    var old=EV.users.filter(function(u){ return u[0]&&now-u[0]>30*day; }), back=old.filter(function(u){ return u[1]&&now-u[1]<30*day; });
+    var never=EV.users.filter(function(u){ return !u[1]||u[1]-u[0]<60e3; }), pay=EV.users.filter(function(u){ return u[3]==='p'||u[3]==='i'; });
+    var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var mName=function(k){ var a=k.split('-'); return MN[+a[1]-1]+' '+a[0]; };
+    return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Do they stay?</h3></div>'+
+      '<div class="stf-tiles stf-t3"><div><b>'+(old.length?Math.round(back.length/old.length*100):0)+'%</b><span>Still open FTM a month after joining</span></div>'+
+        '<div><b>'+(EV.users.length?Math.round(pay.length/EV.users.length*100):0)+'%</b><span>Of everyone who joined now pay</span></div>'+
+        '<div><b>'+n0(never.length)+'</b><span>Never came back after signing up</span></div></div>'+
+      '<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Joined in</th><th>People</th><th>Pay today</th><th class="hp">Pay rate</th><th>Opened FTM in 30 days</th><th class="hp">Never returned</th></tr></thead><tbody>'+
+      K.map(function(k){ var m=M[k];
+        return '<tr><td><b>'+esc(mName(k))+'</b></td><td>'+n0(m.n)+'</td><td>'+n0(m.pay)+'</td><td class="hp">'+(m.n?Math.round(m.pay/m.n*100):0)+'%</td><td>'+n0(m.back)+'</td><td class="hp">'+n0(m.never)+'</td></tr>'; }).join('')+
+      '</tbody></table></div>'+
+      '<p class="stf-note">Each month follows the people who joined then, up to today. "Pay today" counts them on a plan or investing now, whenever they started paying.</p></div>';
+  }
+  // How they found us: the ?start= link they arrived on (owner 24 Nov 2026: judge every change by sign-ups).
+  function foundCard(){
+    var EV=D.ev; if(!EV) return '';
+    var P=PR('sfound'), NAME=SRC;
+    var U=EV.users.filter(function(u){ return inP(P,u[0]); }), o={}, pay={};
+    U.forEach(function(u){ var k=NAME[u[2]]||u[2]; o[k]=(o[k]||0)+1; if(u[3]==='p'||u[3]==='i') pay[k]=(pay[k]||0)+1; });
+    var K=Object.keys(o).sort(function(a,b){ return o[b]-o[a]; });
+    return '<div class="app-card stf-card"><div class="stf-ttl"><h3>How they found us</h3>'+PDS('sfound')+'</div>'+
+      (K.length?bars(o,U.length)+
+        '<h4 class="stf-sub">Of them, how many pay</h4><div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Came from</th><th>Sign-ups</th><th>Paying</th><th>Of them</th></tr></thead><tbody>'+
+        K.map(function(k){ var p=pay[k]||0; return '<tr><td><b>'+esc(k)+'</b></td><td>'+n0(o[k])+'</td><td>'+n0(p)+'</td><td>'+(o[k]?Math.round(p/o[k]*1000)/10:0)+'%</td></tr>'; }).join('')+
+        '</tbody></table></div>':'<p class="stf-note">No sign-ups in this period.</p>')+'</div>';
+  }
   function render(){
     if(!D||!view) return; var s=D.stats, pb=D.problems||[];
     var n=$('#stfPbN'); if(n){ n.hidden=!pb.length; n.textContent=pb.length; }
@@ -105,6 +179,7 @@
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>'+(EV?'Sign-ups <small>'+n0(sigN)+'</small>':'Sign-ups, last 30 days')+'</h3>'+(EV?PDS('ssig','month'):'')+'</div>'+chart+'</div>'+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Company figures</h3>'+(EV?PDS('sfig'):'')+'</div><div class="stf-tiles">'+(tilesP||tiles).map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>'+
         (tilesP?'<h4 class="stf-sub">Right now</h4><div class="stf-tiles">'+tilesN.map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>':'')+'</div>'+
+      geoCard()+foundCard()+stayCard()+
       '<div class="stf-3"><div class="app-card stf-card"><h3>Account status</h3>'+bars(D.by_status,s.accounts)+'</div><div class="app-card stf-card"><h3>Risk profile</h3>'+bars(D.by_tier,s.accounts)+'</div><div class="app-card stf-card"><h3>Broker</h3>'+bars(D.by_broker,s.accounts)+'</div></div>'+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Money under copy by currency</h3></div><div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Currency</th><th>Accounts</th><th>Balance</th><th>Equity</th><th>Floating</th></tr></thead><tbody>'+
         (ccy.length?ccy.map(function(c){ var m=D.money[c]; return '<tr><td><b>'+esc(c)+'</b></td><td>'+n0(m.accounts)+'</td><td>'+m2(m.balance)+'</td><td>'+m2(m.equity)+'</td><td class="'+(m.floating>=0?'pl-up':'pl-down')+'">'+m2(m.floating)+'</td></tr>'; }).join(''):'<tr><td colspan="5">No connected accounts yet.</td></tr>')+'</tbody></table></div></div>'+
@@ -114,7 +189,7 @@
       (rev&&!payL?'<div class="app-card stf-card"><div class="stf-ttl"><h3>Payments</h3></div><div class="stf-tiles stf-t3"><div><b>'+esc(revM)+'</b><span>This month</span></div><div><b>'+esc(Object.keys(rev.d30).map(function(c){ return m2(rev.d30[c],c); }).join(' + ')||'0')+'</b><span>Last 30 days</span></div><div><b>'+esc(Object.keys(rev.d90).map(function(c){ return m2(rev.d90[c],c); }).join(' + ')||'0')+'</b><span>Last 90 days</span></div></div>'+
         '<h4 class="stf-sub">Plans sold (90 days)</h4>'+bars(rev.plans,0)+
         '<h4 class="stf-sub">Latest payments</h4><div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Date</th><th>Customer</th><th>Plan</th><th>Amount</th></tr></thead><tbody>'+rev.recent.map(function(p){ return '<tr><td>'+esc(when(p.at))+'</td><td><button type="button" class="stf-lnk" data-a="open" data-q="'+esc(p.email)+'">'+esc(p.email)+'</button></td><td>'+esc(p.plan)+'</td><td>'+m2(p.amount,p.currency)+'</td></tr>'; }).join('')+'</tbody></table></div></div>':'');
-    pdWire(pane('board'),['ssig','sfig','spay'],render);
+    pdWire(pane('board'),['ssig','sfig','sgeo','sfound','spay'],render);
     renderProblems(); renderAccounts();
     if(F().fitNums) try{ F().fitNums(view); }catch(e){}
   }

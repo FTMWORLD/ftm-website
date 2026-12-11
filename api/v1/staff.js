@@ -51,6 +51,53 @@ async function eng(u, path, ms) {
   catch (e) { return { _error: e.message }; }
 }
 async function pool(items, n, fn) { const out = new Array(items.length); let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } })); return out; }
+// A country as two letters. The Know Your Customer country and the Community country are already codes;
+// an affiliate types their country by hand ("Cote d'Ivoire", "ivory coast", "CI"), so those are matched by name.
+const CC_NAME = {};
+function ccName(cc) {
+  if (CC_NAME[cc] !== undefined) return CC_NAME[cc];
+  let n = cc; try { n = new Intl.DisplayNames(['en'], { type: 'region' }).of(cc) || cc; } catch (e) {}
+  CC_NAME[cc] = n; return n;
+}
+// Old codes are still answered to: DD is named "Germany", UK "United Kingdom", SU "Russia", ZR "Congo".
+// The browser itself knows which country they became, so it decides, not a list kept by hand here.
+const ALIAS = { EL: 'GR' }, NOT_A_COUNTRY = { ZZ: 1, QO: 1, XA: 1, XB: 1, EU: 1, UN: 1, QQ: 1 };
+const CANON = {};
+function canon(cc) {
+  if (CANON[cc] !== undefined) return CANON[cc];
+  let out = ALIAS[cc] || cc;
+  try { const m = /-([A-Z]{2})$/.exec(Intl.getCanonicalLocales('und-' + out)[0] || ''); if (m) out = m[1]; } catch (e) {}
+  if (NOT_A_COUNTRY[out]) out = '';
+  CANON[cc] = out; return out;
+}
+let NAME_CC = null;
+function nameIndex() {
+  if (NAME_CC) return NAME_CC;
+  NAME_CC = {};
+  const key = s => String(s).toLowerCase().replace(/[^a-z]/g, '');
+  for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
+    const raw = String.fromCharCode(a, b), cc = canon(raw); if (!cc) continue;
+    const n = ccName(cc);
+    // what the browser answers for codes that are not a country: "Unknown Region", "Pseudo-Accents"…
+    if (!n || n === cc || /unknown|pseudo|outlying/i.test(n)) continue;
+    // the country's own code wins over an old one that leads to it (DD -> DE, so "Germany" is DE)
+    if (NAME_CC[key(n)] === undefined || raw === cc) NAME_CC[key(n)] = cc;
+  }
+  // the spellings people actually type that Intl does not return
+  const also = { ivorycoast: 'CI', cotedivoire: 'CI', uk: 'GB', unitedkingdomofgreatbritainandnorthernireland: 'GB', england: 'GB', scotland: 'GB', wales: 'GB',
+    usa: 'US', unitedstatesofamerica: 'US', america: 'US', uae: 'AE', drc: 'CD', congokinshasa: 'CD', congobrazzaville: 'CG', southkorea: 'KR', northkorea: 'KP',
+    russia: 'RU', vietnam: 'VN', iran: 'IR', syria: 'SY', tanzania: 'TZ', bolivia: 'BO', venezuela: 'VE', moldova: 'MD', czechia: 'CZ', czechrepublic: 'CZ',
+    holland: 'NL', thenetherlands: 'NL', capeverde: 'CV', swaziland: 'SZ', eswatini: 'SZ', burma: 'MM', macedonia: 'MK', northmacedonia: 'MK', turkiye: 'TR' };
+  Object.keys(also).forEach(k => { NAME_CC[k] = also[k]; });
+  return NAME_CC;
+}
+function cc2(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  if (/^[A-Za-z]{2}$/.test(s)) { const cc = canon(s.toUpperCase()); if (!cc) return ''; const n = ccName(cc); return (!n || n === cc || /unknown/i.test(n)) ? '' : cc; }
+  const hit = nameIndex()[s.toLowerCase().replace(/[^a-z]/g, '')];
+  return hit || '';
+}
 function slimAccount(a) {
   return { id: a.account_id, number: a.account_number || null, broker: a.name || null, server: a.server || null, currency: a.currency || null, balance: num(a.balance), equity: num(a.equity),
     floating: num(a.floating_profit), open: parseInt(a.open_positions, 10) || 0, status: a.display_status || null, reason: a.status_reason || null, text: a.status_text || null, trading: !!a.is_trading,
@@ -82,9 +129,11 @@ async function crawl(admin, force) {
   const t0 = Date.now(), users = await allUsers(admin), prof = await allProfiles(admin);
   const paid = users.filter(u => (prof[u.id] || []).indexOf('auto') !== -1);
   const rows = await pool(paid, 8, async u => {
-    const [acc, bill, me] = await Promise.all([eng(u, '/api/v1/customer/accounts'), eng(u, '/api/v1/billing/status'), eng(u, '/api/v1/customer/me')]);
+    const [acc, bill, me, kyc] = await Promise.all([eng(u, '/api/v1/customer/accounts'), eng(u, '/api/v1/billing/status'), eng(u, '/api/v1/customer/me'), eng(u, '/api/v1/customer/kyc-profile')]);
+    const kp = (kyc && !kyc._error && (kyc.profile || kyc)) || {};
     return { uid: u.id, email: u.email, accounts: acc._error ? null : (acc.accounts || []).map(slimAccount).filter(a => !a.view_only), err: acc._error || null,
-      billing: bill._error ? null : { status: bill.status || null, period_end: bill.period_end || null, lifetime: !!bill.lifetime }, client_id: (me && me.client_id) || null };
+      billing: bill._error ? null : { status: bill.status || null, period_end: bill.period_end || null, lifetime: !!bill.lifetime }, client_id: (me && me.client_id) || null,
+      cc: cc2(kp.country) };
   });
   const out = { at: new Date().toISOString(), ms: Date.now() - t0, customers: rows };
   try { await P.write(admin, CRAWL, out); } catch (e) { console.error('staff crawl write', e.message); }
@@ -272,10 +321,33 @@ module.exports = async function handler(req, res) {
       stats.conversion = stats.customers ? Math.round(stats.paying / stats.customers * 1000) / 10 : 0;
       // sign-ups by link (?start=ig|fb|tt|yt|wa...), last 30 days and all time
       stats.sources_30d = users.filter(u => now - Date.parse(u.created_at) < 30 * day).reduce((o, u) => { const k = (u.user_metadata && u.user_metadata.ftm_src) || 'direct'; o[k] = (o[k] || 0) + 1; return o; }, {});
-      // dated rows (no names or emails) so the board can show any period: [joined, last login, source, kind p/i/f]
-      const ev = { users: users.map(u => [Date.parse(u.created_at) || 0, Date.parse(u.last_sign_in_at || 0) || 0, (u.user_metadata && u.user_metadata.ftm_src) || 'direct', paidIds.has(u.id) ? 'p' : invIds.has(u.id) ? 'i' : (prof[u.id] || []).length ? 'o' : 'f']), posts: posts.map(x => Date.parse(x.t) || 0) };
+      // Where each person is (owner 11 Dec 2026: "where are the people in FTM coming from?"). Three sources,
+      // best first: the Know Your Customer country they gave us, the country they chose in the Community, and
+      // the country they signed up from. The last one is new, so older members only have one if they gave it.
+      let midOf = null; try { midOf = require('./community.js')._midOf; } catch (e) {}
+      const kycCc = {}; (cr.customers || []).forEach(c => { if (c.cc) kycCc[c.uid] = c.cc; });
+      const ccOf = u => {
+        if (kycCc[u.id]) return kycCc[u.id];
+        if (midOf) { const m = idx.members[midOf(u.id)]; const c = m && cc2(m.country); if (c) return c; }
+        return cc2(u.user_metadata && u.user_metadata.ftm_cc) || '';
+      };
+      const ccWhere = u => kycCc[u.id] ? 'kyc' : (midOf && idx.members[midOf(u.id)] && cc2(idx.members[midOf(u.id)].country)) ? 'community' : (u.user_metadata && u.user_metadata.ftm_cc) ? 'signup' : '';
+      // affiliates: the country they typed when applying, else the one they applied from
+      const affAll = Object.values((await require('../_lib/affiliate').idx(admin)).affs || {});
+      const countries = {};
+      const bump = (cc, k) => { if (!cc) return; (countries[cc] = countries[cc] || { people: 0, paying: 0, investors: 0, affiliates: 0 })[k]++; };
+      users.forEach(u => { const cc = ccOf(u); bump(cc, 'people'); if (paidIds.has(u.id)) bump(cc, 'paying'); if (invIds.has(u.id)) bump(cc, 'investors'); });
+      affAll.forEach(a => { if (a.status === 'rejected') return; bump(cc2(a.cc) || cc2(a.country), 'affiliates'); });
+      const geo = { countries: Object.keys(countries).map(cc => Object.assign({ cc, name: ccName(cc) }, countries[cc])).sort((a, b) => (b.people + b.affiliates) - (a.people + a.affiliates) || a.name.localeCompare(b.name)),
+        known: users.filter(u => ccOf(u)).length, total: users.length,
+        by_source: users.reduce((o, u) => { const w = ccWhere(u); if (w) o[w] = (o[w] || 0) + 1; return o; }, {}),
+        affiliates_known: affAll.filter(a => a.status !== 'rejected' && (cc2(a.cc) || cc2(a.country))).length,
+        affiliates_total: affAll.filter(a => a.status !== 'rejected').length };
+      // dated rows (no names or emails) so the board can show any period: [joined, last login, source, kind p/i/f, country]
+      const ev = { users: users.map(u => [Date.parse(u.created_at) || 0, Date.parse(u.last_sign_in_at || 0) || 0, (u.user_metadata && u.user_metadata.ftm_src) || 'direct', paidIds.has(u.id) ? 'p' : invIds.has(u.id) ? 'i' : (prof[u.id] || []).length ? 'o' : 'f', ccOf(u)]), posts: posts.map(x => Date.parse(x.t) || 0),
+        affs: affAll.filter(a => a.status !== 'rejected').map(a => [Date.parse(a.applied || a.approved || 0) || 0, cc2(a.cc) || cc2(a.country)]) };
       if (role === 'support') pay = null;
-      return res.status(200).json({ ok: true, role, at: cr.at, crawl_ms: cr.ms, stats, days, ev, money, by_status: count(a => a.status), by_tier: count(a => a.tier), by_broker: count(a => a.broker), payments: pay,
+      return res.status(200).json({ ok: true, role, at: cr.at, crawl_ms: cr.ms, stats, days, ev, geo, money, by_status: count(a => a.status), by_tier: count(a => a.tier), by_broker: count(a => a.broker), payments: pay,
         accounts: accounts.sort((a, b) => b.equity - a.equity), problems: problems(users, prof, cr),
         free: users.filter(u => !(prof[u.id] || []).length).map(u => { const m = u.user_metadata || {}; return { uid: u.id, email: u.email || '', name: String(m.full_name || m.name || [m.first_name, m.last_name].filter(Boolean).join(' ') || '').slice(0, 60), joined: u.created_at || null, last: u.last_sign_in_at || null, confirmed: !!u.email_confirmed_at }; }).sort((a, b) => String(b.joined || '').localeCompare(String(a.joined || ''))) });
     }

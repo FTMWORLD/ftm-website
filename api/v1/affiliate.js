@@ -53,7 +53,10 @@ module.exports = async function handler(req, res) {
     const act = String(b.action || '');
     if (act === 'apply') {
       if (limited(req)) return res.status(429).json({ ok: false, error: 'TOO_MANY' });
-      const r = await A.apply(admin, b);
+      // the country the application came from, read from the connection by Vercel (owner 11 Dec 2026: an
+      // affiliate registered from Cote d'Ivoire and nothing on the console said so). The typed country stays
+      // as it was written; this one is a clean two-letter code we can count.
+      const r = await A.apply(admin, b, String(req.headers['x-vercel-ip-country'] || '').toUpperCase().slice(0, 2));
       if (r.ok && !r.already && r.aff) {
         let acct = null; try { acct = await freeAccount(admin, r.aff.email, r.aff.name); } catch (e) { console.error('aff free account', e.message); }
         r.account = acct ? (acct.existing ? 'existing' : 'created') : 'failed';

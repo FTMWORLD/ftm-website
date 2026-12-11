@@ -41,7 +41,7 @@ function newCode(I, name, email) {
   return c;
 }
 
-async function apply(admin, b) {
+async function apply(admin, b, ipCc) {
   const email = normEmail(b.email), name = clean(b.name, 80);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 200) return { ok: false, error: 'BAD_EMAIL' };
   if (name.length < 2) return { ok: false, error: 'NAME' };
@@ -49,7 +49,8 @@ async function apply(admin, b) {
   const I = await idx(admin), old = byEmail(I, email);
   if (old && old.status !== 'rejected') return { ok: true, already: true, status: old.status, code: old.status === 'approved' ? old.code : undefined };
   const code = old ? old.code : newCode(I, name, email);
-  I.affs[code] = Object.assign(old || {}, { code, email, name, country: clean(b.country, 60), channel: clean(b.channel, 300), audience: clean(b.audience, 60), message: clean(b.message, 800),
+  const cc = /^[A-Z]{2}$/.test(String(ipCc || '')) ? String(ipCc) : ((old && old.cc) || '');
+  I.affs[code] = Object.assign(old || {}, { code, email, name, country: clean(b.country, 60), cc, channel: clean(b.channel, 300), audience: clean(b.audience, 60), message: clean(b.message, 800),
     lang: clean(b.lang, 8) || 'en', status: 'pending', applied: new Date().toISOString(), rejected: undefined });
   await P.write(admin, IDX, I);
   return { ok: true, status: 'pending', code, aff: I.affs[code] };
@@ -232,7 +233,7 @@ async function staffList(admin) {
   const [I, L, C, K] = await Promise.all([idx(admin), P.read(admin, COM, { list: [] }), P.read(admin, CUS, {}), P.read(admin, CLK, {})]), now = Date.now();
   await catchUp(admin, I, L);
   const rows = Object.values(I.affs).map(a => { const mine = ((L && L.list) || []).filter(r => r.code === a.code), s = st => Math.round(mine.filter(r => st === 'invested' ? r.paidHow === 'invested' : statusOf(r, now) === st && !(st === 'paid' && r.paidHow === 'invested')).reduce((t, r) => t + r.commission, 0) * 100) / 100;
-    return { code: a.code, name: a.name, email: a.email, country: a.country, channel: a.channel, audience: a.audience, message: a.message, status: a.status, applied: a.applied, approved: a.approved || null, promoError: a.promoError || null,
+    return { code: a.code, name: a.name, email: a.email, country: a.country, cc: a.cc || '', channel: a.channel, audience: a.audience, message: a.message, status: a.status, applied: a.applied, approved: a.approved || null, promoError: a.promoError || null,
       payout: a.payout || null, master: !!a.master, masterBy: a.masterBy || null, masterAt: a.masterAt || null, rate: rateOf(a) * 100, paying: payingOf(L, a.code), clicks: (K && K[a.code] && K[a.code].n) || 0, signups: Object.keys(C || {}).filter(e => C[e].code === a.code).length,
       clickDays: (K && K[a.code] && K[a.code].days) || {}, signupDates: Object.keys(C || {}).filter(e => C[e].code === a.code).map(e => C[e].at).filter(Boolean),
       com: mine.map(r => ({ at: r.at, c: r.commission, st: r.paidHow === 'invested' ? 'invested' : statusOf(r, now), paidOut: r.paidOut || null, customer: r.customer })), pending: s('pending'), payable: s('payable'), paid: s('paid'), invested: s('invested'), revoked: a.revoked || null }; });
