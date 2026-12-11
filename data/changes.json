@@ -892,5 +892,9 @@
   {"date": "2026-12-11", "text": "The create-account window now says what an account gives you: every FTM trade, the leaderboard and the FTM Community."},
   {"date": "2026-12-11", "text": "A login or password link that has expired or was already used now opens the log in window with your email filled in and one tap to get a new 6-digit code, instead of leaving you on the homepage with no message."},
   {"date": "2026-12-11", "text": "The first screen of the homepage no longer comes up empty on some phones: the picture and the headline are painted in a way that cannot fail, and on phones the three figures (users, monthly volume, established since) now take turns coming up big."},
-  {"date": "2026-12-11", "text": "The speaker button now stops the music the moment you tap it. Before, the song faded out for about a second, so people tapped again and that second tap started it playing again."}
+  {"date": "2026-12-11", "text": "The speaker button now stops the music the moment you tap it. Before, the song faded out for about a second, so people tapped again and that second tap started it playing again."},
+  {
+    "date": "2026-12-11",
+    "text": "The create-account window now opens almost at once on a phone, instead of after a long wait on a slow connection."
+  }
 ]
