@@ -29,9 +29,11 @@
     if(innerWidth<=520&&!barOn){ var tg=chat?fs.querySelector('.fs-btn'):(!fs?document.querySelector('.fs-help'):null);
       if(tg&&getComputedStyle(tg).display!=='none'&&tg.offsetWidth){ var cs=getComputedStyle(chat?fs:tg); nr=(parseFloat(cs.right)+tg.offsetWidth+10)+'px'; nb=(parseFloat(cs.bottom)+(tg.offsetHeight-b.offsetHeight)/2)+'px'; } }
     if(nb!==lastB){ lastB=nb; b.style.bottom=nb; } if(nr!==lastR){ lastR=nr; b.style.right=nr; } }
-  var el=null, fadeT=0;
+  var el=null, fadeT=0, stopT=0;
   function audio(){ if(el) return el; el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline',''); el.setAttribute('x-webkit-airplay','deny'); try{ el.volume=0; }catch(e){} el.src='/sound/site.mp3'+V; return el; }
-  function fade(to){ clearInterval(fadeT); var a=audio(); fadeT=setInterval(function(){ var v=a.volume, up=to>v, n=up?Math.min(to,v+.04):Math.max(to,v-.06); try{ a.volume=n; }catch(e){} if(n===to||a.volume===v){ clearInterval(fadeT); if(to===0) a.pause(); } },60); }
+  function fade(to){ clearInterval(fadeT); clearTimeout(stopT); var a=audio(), dn=to===0, step=dn?.25:.04;
+    fadeT=setInterval(function(){ var v=a.volume, n=dn?Math.max(to,v-step):Math.min(to,v+step); try{ a.volume=n; }catch(e){} if(n===to||a.volume===v){ clearInterval(fadeT); if(dn) a.pause(); } },dn?40:60);
+    if(dn) stopT=setTimeout(function(){ clearInterval(fadeT); try{ a.pause(); }catch(e){} },200); }
   function session(){ try{ if(navigator.audioSession && navigator.audioSession.type!=='playback') navigator.audioSession.type='playback'; }catch(e){} }
   function show(ok){ on=ok; if(ok) started=true; b.classList.toggle('playing',ok); b.classList.toggle('muted',!ok&&!want); b.classList.toggle('snd-wait',!ok&&want); label(); }
   var EV=['pointerdown','mousedown','click','keydown','touchend'];
@@ -39,14 +41,15 @@
   function start(){ session(); var a=audio(), pr=null; try{ pr=a.play(); }catch(e){}
     var ok=function(){ show(true); off(); fade(VOL.site); };
     if(pr&&pr.then) pr.then(ok).catch(function(){ show(false); }); else if(!a.paused) ok(); }
+  function live(){ return !!(el && !el.paused); }
   function stop(){ show(false); fade(0); }
   function tick(){ timer=0; place(); }
   function soon(){ if(!timer) timer=setTimeout(tick,250); }
-  b.addEventListener('click',function(e){ e.stopPropagation(); if(on&&el&&!el.paused){ want=false; try{ localStorage.setItem('ftm_snd','off'); }catch(x){} stop(); } else { want=true; try{ localStorage.removeItem('ftm_snd'); }catch(x){} start(); } });
+  b.addEventListener('click',function(e){ e.stopPropagation(); if(live()){ want=false; try{ localStorage.setItem('ftm_snd','off'); }catch(x){} stop(); } else { want=true; try{ localStorage.removeItem('ftm_snd'); }catch(x){} start(); } });
   // Only a real tap counts. A social visitor (?start=ig/tt/...) has the sign-up window opened for them by
   // script, and that synthetic click used to look like their first tap: the 626 KB song was downloaded on
   // the slowest part of the visit and the browser then blocked it anyway, so nobody heard it (9 Dec 2026).
-  function first(e){ if(e && e.isTrusted===false) return; if(e && e.target && e.target.closest && e.target.closest('.snd-btn')) return; if(!want || slow()) return; if(on&&el&&!el.paused){ off(); return; } start(); }
+  function first(e){ if(e && e.isTrusted===false) return; if(e && e.target && e.target.closest && e.target.closest('.snd-btn')) return; if(!want || slow()) return; if(live()){ off(); return; } start(); }
   EV.forEach(function(k){ document.addEventListener(k,first,true); });
   addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon);
   document.addEventListener('visibilitychange',function(){ if(!on||!el) return; if(document.hidden) el.pause(); else { var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){}); } });

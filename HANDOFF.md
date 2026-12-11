@@ -962,3 +962,5 @@ Metricool for 10-17 December were corrected, per platform: Instagram 5 tags with
 Still open from this: the batch repeats the same tag block on consecutive days, which the
 8 December order also forbids ("no tag block is repeated two days running"). The tags now differ
 only by platform, not by day.
+
+**A control must read the real state, not the flag (11 Dec 2026, the speaker button).** Stopping the site music faded it out over about a second while the button already showed muted, and the toggle asked `on` instead of "is the element still playing". People tapped again and started it. Anything that turns something off must take effect at once and stay off when tapped twice.

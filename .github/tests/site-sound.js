@@ -48,6 +48,20 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
     await p.click('.snd-btn'); await p.waitForTimeout(400);
     s=await p.evaluate(()=>({st:FTMSound.state(), ls:localStorage.getItem('ftm_snd'), label:document.querySelector('.snd-btn').getAttribute('aria-label')}));
     ok(!s.st.on && s.ls==='off' && s.label==='Turn sound on', n+': the button turns the sound off and remembers it ('+JSON.stringify(s)+')');
+    // owner 11 Dec 2026 ("on the phone, when I click the button for the sound to stop, it doesn't stop"): the song used to
+    // fade out for about a second after the tap, so the person still heard it, tapped again, and that second tap started it
+    // again. The sound must be gone almost at once, and a second tap while it is still dying must never bring it back.
+    { await p.evaluate(()=>{ localStorage.removeItem('ftm_snd'); }); await p.click('.snd-btn'); await p.waitForTimeout(900);
+      ok(await p.evaluate(()=>FTMSound.state().session), n+': (sound back on for the stop test)');
+      await p.click('.snd-btn'); await p.waitForTimeout(260);
+      const quiet=await p.evaluate(()=>FTMSound.state().session);
+      ok(!quiet, n+': tapping the button makes the sound stop straight away, not a second later');
+      await p.evaluate(()=>{ localStorage.removeItem('ftm_snd'); }); await p.click('.snd-btn'); await p.waitForTimeout(900);
+      ok(await p.evaluate(()=>FTMSound.state().session), n+': (sound back on for the two-tap test)');
+      await p.click('.snd-btn'); await p.click('.snd-btn'); await p.waitForTimeout(900);
+      const after=await p.evaluate(()=>({st:FTMSound.state(), ls:localStorage.getItem('ftm_snd')}));
+      ok(!after.st.session && !after.st.on && after.ls==='off', n+': tapping twice because it still sounds leaves it off, the second tap never starts it again ('+JSON.stringify(after)+')');
+      await p.evaluate(()=>{ localStorage.setItem('ftm_snd','off'); }); }
     await p.reload({waitUntil:'load'}); await p.waitForTimeout(600); await p.mouse.click(vp.width/2,200); await p.waitForTimeout(800);
     ok(await p.evaluate(()=>!FTMSound.state().on), n+': after a reload a visitor who turned it off hears nothing');
     await p.evaluate(()=>localStorage.removeItem('ftm_snd'));
