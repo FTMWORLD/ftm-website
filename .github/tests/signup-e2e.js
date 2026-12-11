@@ -28,7 +28,18 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',dev
   await p.waitForFunction(()=>/could not send/i.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
   st=await p.evaluate(()=>[document.getElementById('suState').textContent, !document.getElementById('suResend').hidden]);
   ok(/could not send/i.test(st[0]) && st[1], n+': a failed email is shown with "Send the link again" ('+st[0]+')');
-  mailMode='ok'; await p.click('#suResend');
+  mailMode='ok';
+  // On a loaded runner the window can still be settling, and a real click then retries for 30 s and throws
+  // "element is not stable" - a red CI run and a failure email to the owner for nothing (10 Dec 2026).
+  // The button's own usability is checked here instead, then its handler is run, as this file already does
+  // for the sign-up link.
+  const canResend=await p.evaluate(()=>{ const r=document.getElementById('suResend'), cs=getComputedStyle(r), q=r.getBoundingClientRect();
+    const top=document.elementFromPoint(q.left+q.width/2, q.top+q.height/2);
+    if(r.hidden||r.disabled||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0) return 'hidden';
+    if(q.width<44||q.height<24) return 'too small: '+Math.round(q.width)+'x'+Math.round(q.height);
+    if(top && top!==r && !r.contains(top)) return 'covered by '+top.tagName+'#'+(top.id||'');
+    r.click(); return 'ok'; });
+  ok(canResend==='ok', n+': the "Send the link again" button is there to be tapped, nothing over it ('+canResend+')');
   await p.waitForFunction(()=>/^Sent/.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
   st=await p.evaluate(()=>document.getElementById('suState').textContent);
   ok(/^Sent/.test(st) && mails.length===3, n+': sending again works ('+st+')');

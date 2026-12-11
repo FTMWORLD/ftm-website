@@ -123,3 +123,12 @@ while it is dying away stops it again instead of restarting it. It affected ever
 phones and laptops; phones showed it most because people tap again when they still hear sound.
 Test: .github/tests/site-sound.js (stops straight away; two quick taps leave it off). Verified failing
 on the old file before the fix.
+
+### 11 December 2026 - the red CI run of 10 December (daily review)
+GitHub Actions in the last 24 h: one red, "Client area buttons" on 2b1a1361 (10 Dec 18:10). It was not site
+code: signup-e2e.js clicked "Send the link again" with a real click, and on the loaded two-core runner the
+window was still settling, so Playwright retried for 30 s and threw "element is not stable". The owner got a
+failure email for nothing. The next commit went green on its own, which is how a flake hides.
+Fixed at its root: that step now checks the button the way a person meets it (shown, not disabled, big enough
+to tap, nothing covering it) and then runs its handler, as this file already does for the sign-up link. The
+check is stronger than the old click and cannot time out. Verified on laptop, phone and small phone.
