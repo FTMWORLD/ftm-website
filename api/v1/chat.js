@@ -232,6 +232,7 @@ TROUBLESHOOTING (solved customer problems; keep adding to this list)
 - No subscription: Get started > or Create your account (or the phone menu). FTM emails "Welcome to FTM: create your password"; its button opens the create-password screen, then the client area.
 - Log in with a code: enter the email, leave the password empty, press Continue. FTM emails "Your FTM login code" with a 6-digit code and a Log in to FTM button; either works once.
 - Forgot password: Log in > Forgot password? emails a reset link; after saving the new password the customer goes straight into the client area.
+- "I tapped the login (or reset) link in my email and nothing happened": the link had expired or was already used. Since 11 Dec 2026 the site opens the log in window with the customer's email already filled in and the line "This link has expired or was already used"; one tap on Continue sends a new 6-digit code. Every FTM account email now carries the address back to the site, so the field fills itself.
 - On a phone, swipe left in the client area to open Investment and swipe right to go back to Auto Trading (or tap the Auto Trading / Investment switch at the top).
 - Welcome trade: FTM opens one small first trade on a newly connected account so the customer can see copying working; it is marked "Welcome trade" in open positions and trade history.
 - Profit by period: the blue account card shows profit for Today, 7 days, 30 days and All time, in money and %. Deposits and withdrawals are not counted as profit.

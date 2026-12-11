@@ -156,22 +156,24 @@ async function sendPasswordEmail(admin, email, opts) {
 // 6-digit login code + one-tap link. Creates a free account first when the email is new (as before).
 async function sendLoginEmail(admin, email, opts) {
   opts = opts || {};
-  let r = await link(admin, 'magiclink', email, SITE() + '/?login=1');
+  const backTo = SITE() + '/?login=1&e=' + encodeURIComponent(email);
+  let r = await link(admin, 'magiclink', email, backTo);
   if (r.error && /not.*found|no user|does not exist/i.test(r.error.message || '')) {
     await makeLink(admin, email, true);
-    r = await link(admin, 'magiclink', email, SITE() + '/?login=1');
+    r = await link(admin, 'magiclink', email, backTo);
   }
   if (r.error) throw new Error(r.error.message);
   await sendOrFallback(admin, email, 'Your FTM login code: ' + r.otp, html('login', { link: r.link, otp: r.otp, name: opts.name }),
-    () => admin.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: SITE() + '/?login=1' } }));
+    () => admin.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: backTo } }));
 }
 
 async function sendResetEmail(admin, email, opts) {
   opts = opts || {};
-  const r = await link(admin, 'recovery', email, SITE() + '/');
+  const backTo = SITE() + '/?e=' + encodeURIComponent(email);
+  const r = await link(admin, 'recovery', email, backTo);
   if (r.error) throw new Error(r.error.message);
   await sendOrFallback(admin, email, 'Reset your FTM password', html('reset', { link: r.link, name: opts.name }),
-    () => admin.auth.resetPasswordForEmail(email, { redirectTo: SITE() + '/' }));
+    () => admin.auth.resetPasswordForEmail(email, { redirectTo: backTo }));
 }
 
 

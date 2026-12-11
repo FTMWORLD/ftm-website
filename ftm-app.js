@@ -932,13 +932,17 @@
 
       (function(){
         var q=location.search||'', h=location.hash||'';
-        if(!/[?&]setpw=1(&|$)/.test(q) || !/(^#|&)error/.test(h)) return;
+        if(!/(^#|&)error/.test(h)) return;
+        var setpw=/[?&]setpw=1(&|$)/.test(q);
         var m=q.match(/[?&]e=([^&#]+)/), mail=m?decodeURIComponent(m[1]):'';
         if(history.replaceState) history.replaceState(null,'',location.pathname);
-        if(mail) fetch('/api/v1/password-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,free:/[?&]free=1(&|$)/.test(q)})}).catch(function(){});
+        if(setpw && mail) fetch('/api/v1/password-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,free:/[?&]free=1(&|$)/.test(q)})}).catch(function(){});
         lift(); open();
         if(mail) emailEl.value=mail;
-        var msg='This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a 6-digit code.';
+        if(!setpw){ passEl.value=''; document.getElementById('authPassRow').hidden=true; var tg=document.getElementById('authPwToggleRow'); if(tg) tg.hidden=true; }
+        var msg=setpw
+          ? 'This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a 6-digit code.'
+          : 'This link has expired or was already used. Enter your email below and tap Continue: we will send you a new 6-digit code to log in.';
         document.getElementById('authSub').textContent=(typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(msg):msg;
       })();
     } else {

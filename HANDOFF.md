@@ -931,6 +931,18 @@ tidies case ("GOSPEL OKEKE" -> "Gospel"), keeps double names ("Jean-Luc") and le
 into notices, results, letter, journey, birthdays, renewals (which had no greeting at all before) and the staff console.
 Test: .github/tests/greet-name.js.
 
+**An expired email link no longer lands on a silent homepage (11 Dec 2026).** Supabase sends a dead link back to the
+`redirect_to` URL with `#error=access_denied&error_code=otp_expired`, and until now ftm-app.js only answered that when the
+URL also carried `?setpw=1` (the sign-up and reminder links). The one-tap button in every login email comes back to
+`/?login=1` and the reset link came back to a bare `/`, so an expired or already-used one showed nothing at all: no window,
+no message, no fresh email. The guard is now the error alone, and the message branches: `setpw` keeps its old text (we have
+emailed you a new one), everything else gets "This link has expired or was already used. Enter your email below and tap
+Continue..." with the password row hidden, so Continue on an empty password sends a 6-digit code (that is what the live
+submit handler already does). `sendLoginEmail` and `sendResetEmail` now put `&e=<address>` on their redirect, as the
+sign-up link always did, so the field fills itself; links already sitting in people's inboxes carry no address and simply
+open the window empty. Only the setpw branch auto-sends a new email - the others wait for the tap, so a forwarded URL
+cannot make us email a stranger. Test: .github/tests/expired-link.js.
+
 **The daily stories need `audiocheck.py <file> --music`.** They are music plus the signature clip
 and carry no other speech, so Jon's one line in the signature raises the voice threshold and a
 quiet bar of the music bed before it is reported as a "pause" nobody hears. On 10 December that
