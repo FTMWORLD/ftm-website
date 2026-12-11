@@ -1,6 +1,8 @@
 # Owner's list (always show it to the owner after a round of work; owner 24 Nov 2026)
 Tick an item only when the owner says it is done.
 
+- ⬜ **ChatGPT images for 18–24 December** — 7 videos, 2–3 images each. The prompts are at the bottom of each brief in `social/briefs/<date>-0930.md`; the list is in `social/plan/december-18-24.md`. Without them those videos fall back to our own animation.
+
 ## Done
 - [x] Metricool connector set to Always allow: posting needs no Allow taps (owner confirmed, 29 Nov)
 - [x] Posting moved to this session (owner said yes, 29 Nov)
