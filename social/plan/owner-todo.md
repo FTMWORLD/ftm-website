@@ -121,3 +121,4 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    FTM account can open the Community, read every post, like, vote, follow people and open profiles from the
    leaderboard. Writing posts, comments and direct messages is still for subscribers, and they see one line saying so
    with a "See the plans" button. Say "open writing too" if you want them to post as well, and I will do it.
+- ⬜ Trust engine headline says "Five years with FTM" but the page shows January 2020 to November 2026, and everywhere else we say 7 of 7 years. Shall I change it to seven years? (claim about results, your call)

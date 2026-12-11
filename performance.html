@@ -53,8 +53,8 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:800;color:#fff}
 header{grid-template-columns:minmax(0,1fr)}
 header>.eyebrow{white-space:normal;overflow-wrap:anywhere}
 .hero-h{font-size:clamp(34px,5.4vw,64px);line-height:1.05;letter-spacing:-.035em;color:#fff;margin:4px 0 0;max-width:16ch}
-.hero-h span{background:linear-gradient(90deg,#E3B62F,#ffe08a 45%,#E3B62F);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:hhShine 6s ease-in-out infinite}
-@keyframes hhShine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hero-h span{color:#E3B62F;animation:hhShine 6s ease-in-out infinite}
+@keyframes hhShine{0%,100%{color:#E3B62F}50%{color:#ffe08a}}
 .tk{min-width:0;max-width:calc(100% + 2 * clamp(20px,4vw,48px));display:flex;align-items:center;gap:14px;margin-inline:calc(-1 * clamp(20px,4vw,48px));padding:10px clamp(20px,4vw,48px);border-block:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.18)}
 .tk-live{flex:none;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .tk-live i{width:7px;height:7px;border-radius:50%;background:#3CC98A;box-shadow:0 0 0 0 rgba(60,201,138,.6);animation:tkPulse 1.8s infinite}

@@ -69,6 +69,7 @@ jobs:
           node .github/tests/devices.js http://localhost:8765
           node .github/tests/free-board.js http://localhost:8765
           node .github/tests/expired-link.js http://localhost:8765
+          node .github/tests/hero-paint.js http://localhost:8765
           node .github/tests/letter.js http://localhost:8765
           node .github/tests/letter-auto.js
           node .github/tests/news-results.js http://localhost:8765

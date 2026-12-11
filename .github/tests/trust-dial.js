@@ -37,8 +37,19 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(s.w>=(name==='laptop'?440:280)&&Math.abs(s.w-s.h)<2,n+'the dial is big and round ('+Math.round(s.w)+'x'+Math.round(s.h)+')');
     ok(s.core==='24/7',n+'24/7 in the centre');
     ok(s.pill===3&&s.stats===3,n+'3 promises and the 3 figures are shown ('+s.pill+','+s.stats+')');
-    // owner 9 Dec 2026 (the Deriv screenshot): on phones the three figures are one big still card, the middle one much larger; on laptop they still move
-    ok(name==='laptop'?s.anim==='marquee':(s.anim==='none'&&s.big),n+'the figures: moving on laptop, one big still card on the phone ('+s.anim+', middle bigger: '+s.big+')');
+    // owner 11 Dec 2026: on phones the three figures take turns - each one comes up big, then the next; on laptop the strip still moves sideways
+    if(name==='laptop') ok(s.anim==='marquee',n+'the figures move sideways on laptop ('+s.anim+')');
+    else {
+      const turns=await p.evaluate(()=>new Promise(res=>{
+        const items=[...document.querySelectorAll('.stats-track .stat:not([aria-hidden])')]; const seen=[]; let n=0;
+        const tick=function(){ const w=items.map(e=>e.getBoundingClientRect().width); const mx=Math.max.apply(null,w), mn=Math.min.apply(null,w);
+          seen.push({i:w.indexOf(mx),r:mx/(mn||1)}); if(++n>=11) res(seen); else setTimeout(tick,900); };
+        tick();
+      }));
+      const which=new Set(turns.map(t=>t.i)), grew=turns.some(t=>t.r>1.3);
+      ok(which.size>=3,n+'each of the three figures comes up big in turn (saw '+[...which].join(',')+')');
+      ok(grew,n+'the one in front is clearly bigger than the others ('+Math.max.apply(null,turns.map(t=>t.r)).toFixed(2)+'x)');
+    }
     ok(/2030/.test(s.vision),n+'Vision 2030 under them');
     // owner 9 Dec 2026: this section carries the navy of the homepage frame, laptop and phone, with white text on it
     ok(/11,\s*20,\s*64/.test(s.bg)&&/21,\s*42,\s*122/.test(s.bg),n+'the section has the homepage frame navy ('+s.bg.slice(0,70)+')');
