@@ -4128,7 +4128,7 @@ body.op-lock{overflow:hidden}
 
 
 <section class="busy-band">
-  <div class="busy-img" aria-hidden="true"><div class="busy-stage"><picture><source srcset="/busy-photo.webp" type="image/webp"><img class="bs-photo" src="/busy-photo.jpg" alt="" width="1600" height="885" loading="lazy" decoding="async"></picture><i class="bs-fade"></i><i class="bs-glow"></i><img class="bs-phone" src="/busy-phone.webp" alt="" width="812" height="1404" loading="lazy" decoding="async"><img class="bs-lady" src="/busy-lady.webp" alt="" width="674" height="868" loading="lazy" decoding="async"></div></div>
+  <div class="busy-img" aria-hidden="true"><div class="busy-stage"><picture><source data-srcset="/busy-photo.webp" type="image/webp"><img class="bs-photo df-img" data-src="/busy-photo.jpg" alt="" width="1600" height="885" decoding="async"></picture><i class="bs-fade"></i><i class="bs-glow"></i><img class="bs-phone df-img" data-src="/busy-phone.webp" alt="" width="812" height="1404" decoding="async"><img class="bs-lady df-img" data-src="/busy-lady.webp" alt="" width="674" height="868" decoding="async"></div></div>
   <div class="container busy-txt">
     <h2>Made for busy people:<br>doctors, pilots,<br>professionals</h2>
     <p>No 4 a.m. signals to chase, unlike copy trading</p>
@@ -7640,6 +7640,21 @@ tick();setInterval(tick,5000);})();
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||(cn&&(cn.saveData||/(^|-)2g$|^3g$/.test(cn.effectiveType||'')))) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(en){ var v=en.target; if(en.isIntersecting){ if(!v.getAttribute('src')){ var u=v.getAttribute('data-src'), po=v.getAttribute('data-poster'); if(po) v.poster=po; if(!v.canPlayType('video/mp4; codecs="avc1.42E01E"')) u=u.replace('.mp4','.webm'); v.preload='auto'; v.src=u; } var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } else v.pause(); }); },{rootMargin:'300px 0px'});
   [].forEach.call(document.querySelectorAll('.inv-vid'),function(v){ v.addEventListener('playing',function(){ v.classList.add('on'); }); io.observe(v); });
+})();
+</script>
+<script>
+(function(){ var done=false;
+  function load(){ if(done) return; done=true;
+    [].forEach.call(document.querySelectorAll('.df-img'),function(im){
+      var pic=im.parentNode;
+      if(pic&&pic.tagName==='PICTURE') [].forEach.call(pic.querySelectorAll('source[data-srcset]'),function(so){ so.srcset=so.getAttribute('data-srcset'); so.removeAttribute('data-srcset'); });
+      var u=im.getAttribute('data-src'); if(u&&!im.getAttribute('src')){ im.src=u; im.removeAttribute('data-src'); } }); }
+  var box=document.querySelector('.busy-img');
+  if(box&&window.IntersectionObserver){
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); } },{rootMargin:'400px'});
+    io.observe(box);
+  }
+  if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });
 })();
 </script>
 <script src="/sound.js?v=13" defer data-page="home"></script>
