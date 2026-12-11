@@ -43,6 +43,8 @@ function ftmIdleExpired(){ try{ var t=+(localStorage.getItem('ftm_app_seen')||0)
 var ftmFromEmailLink=/access_token=|[?&]code=|type=(signup|magiclink|invite|recovery)/.test(location.hash+location.search);
 var ftmIdleExpiredAtLoad=ftmIdleExpired() && !ftmFromEmailLink;
 (function(){ try{ var o=/[?&]open=(aff|invest)(&|$)/.exec(location.search); if(o) sessionStorage.setItem('ftm_open',o[1]); }catch(e){} })();
+(function(){ try{ var st=String(new URLSearchParams(location.search).get('start')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20); if(!st) return; window.FTM_START=st;
+  try{ localStorage.setItem('ftm_src',JSON.stringify({s:st,t:Date.now()})); localStorage.setItem('ftm_nudge',String(Date.now())); }catch(e){} }catch(e){} })();
 (function(){ try{ var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0], rl=n?n.type==='reload':(performance.navigation&&performance.navigation.type===1); if(rl&&!ftmFromEmailLink&&/^#[a-z][\w-]*$/i.test(location.hash||'')&&history.replaceState){ history.replaceState(null,'',location.pathname+location.search); if('scrollRestoration' in history) history.scrollRestoration='manual'; window.scrollTo(0,0); } }catch(e){} })();
 function ftmStamp(){ try{ if(document.visibilityState!=='hidden' && ftmAppOpen()) localStorage.setItem('ftm_app_seen',String(Date.now())); }catch(e){} }
 setInterval(ftmStamp,10000);
@@ -4755,6 +4757,31 @@ body.op-lock{overflow:hidden}
     </div>
   </div>
 </div>
+<script>
+(function(){ var W=window;
+  function parts(){ return { ao:document.getElementById('authOverlay'), sp:document.getElementById('signupPane'),
+    lp:document.querySelector('#authOverlay .auth-form:not(#signupPane)')||document.querySelectorAll('.auth-form')[0] }; }
+  W.FTM_authShow=function(signup){ var q=parts(); if(!q.lp||!q.sp) return; q.lp.hidden=signup; q.sp.hidden=!signup; };
+  W.FTM_authReset=function(){ var q=parts(); var sf=q.sp&&q.sp.querySelector('form.js-news'); if(sf) sf.hidden=false;
+    var ss=document.getElementById('suSent'); if(ss) ss.hidden=true; };
+  W.FTM_openSignup=function(){ var q=parts(); if(!q.ao) return;
+    var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('open');
+    q.ao.hidden=false; document.body.style.overflow='hidden';
+    var er=document.getElementById('authError'); if(er) er.hidden=true;
+    W.FTM_authReset(); W.FTM_authShow(true);
+    setTimeout(function(){ var i=document.getElementById('suEmail'); if(i) i.focus(); },60); };
+})();
+(function(){ var st=window.FTM_START; if(!st) return;
+  var trace=function(){ try{ if(window.FTM&&FTM.session&&FTM.session.email) return true;
+    if(localStorage.getItem('ftm_customer')||localStorage.getItem('ftm_pk_id')) return true;
+    for(var i=0;i<localStorage.length;i++){ if(/^sb-.*auth-token/.test(localStorage.key(i)||'')) return true; } }catch(e){} return false; };
+  var go=function(){ try{ if(history.replaceState){ var q=new URLSearchParams(location.search); q.delete('start'); var r=q.toString();
+      history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash); } }catch(e){}
+    if(window.FTM&&FTM.session&&FTM.session.email) return; window.FTM_openSignup(); };
+  if(!trace()){ go(); return; }
+  var later=function(){ setTimeout(go,900); };
+  if(document.readyState==='complete') later(); else window.addEventListener('load',later); })();
+</script>
 
 
 <div class="app" id="appView" hidden>
@@ -5955,18 +5982,10 @@ tick();setInterval(tick,5000);})();
             else msg(f,T('Something went wrong. Please try again later.'),false);});
       });
     });
-    var lp=document.querySelector('#authOverlay .auth-form:not(#signupPane)')||document.querySelectorAll('.auth-form')[0], sp=document.getElementById('signupPane');
-    function show(signup){if(!lp||!sp)return;lp.hidden=signup;sp.hidden=!signup;}
-    function resetSignup(){var sf=sp&&sp.querySelector('form.js-news');if(sf)sf.hidden=false;var ss=document.getElementById('suSent');if(ss)ss.hidden=true;}
+    var show=window.FTM_authShow, resetSignup=window.FTM_authReset;
     document.getElementById('authToSignup').addEventListener('click',function(e){e.preventDefault();resetSignup();show(true);});
     document.querySelectorAll('.js-signup').forEach(function(a){a.addEventListener('click',function(e){
-      e.preventDefault();
-      var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('open');
-      var ao=document.getElementById('authOverlay'); if(!ao) return;
-      ao.hidden=false; document.body.style.overflow='hidden';
-      var er=document.getElementById('authError'); if(er) er.hidden=true;
-      resetSignup(); show(true);
-      setTimeout(function(){ var i=document.getElementById('suEmail'); if(i) i.focus(); },60);
+      e.preventDefault(); window.FTM_openSignup();
     });});
     document.getElementById('signupToLogin').addEventListener('click',function(e){e.preventDefault();show(false);});
     document.querySelectorAll('.js-login').forEach(function(a){a.addEventListener('click',function(){show(false);});});
@@ -7302,7 +7321,6 @@ tick();setInterval(tick,5000);})();
       fetch('/api/v1/nudge',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ if(!j||!j.show||LS('ftm_nudge')||customer()||!ao.hidden) return;
         try{ localStorage.setItem('ftm_nudge',String(Date.now())); }catch(e){} var b=document.querySelector('.js-signup'); if(b) b.click();
         fetch('/api/v1/nudge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act:'shown'})}).catch(function(){}); }).catch(function(){}); },20000); })();
-  try{ var qs=new URLSearchParams(location.search), st=String(qs.get('start')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20); if(st){ try{ localStorage.setItem('ftm_src',JSON.stringify({s:st,t:Date.now()})); localStorage.setItem('ftm_nudge',String(Date.now())); }catch(e){} if(history.replaceState) history.replaceState(null,'',location.pathname+location.hash); setTimeout(function(){ if(F.session&&F.session.email) return; var b=document.querySelector('.js-signup'); if(b) b.click(); },900); } }catch(e){}
   try{ var q0=new URLSearchParams(location.search); if(q0.get('open')){ route(q0); if(history.replaceState) history.replaceState(null,'',location.pathname); } }catch(e){}
   var app0=$('appView'); if(app0) new MutationObserver(function(){ if(!app0.hidden) setTimeout(invite,1500); }).observe(app0,{attributes:true,attributeFilter:['hidden']});
   F.pushSync=invite;

@@ -71,6 +71,7 @@ jobs:
           node .github/tests/expired-link.js http://localhost:8765
           node .github/tests/hero-paint.js http://localhost:8765
           node .github/tests/staff-geo.js http://localhost:8765
+          node .github/tests/social-landing.js http://localhost:8765
           node .github/tests/letter.js http://localhost:8765
           node .github/tests/letter-auto.js
           node .github/tests/news-results.js http://localhost:8765
