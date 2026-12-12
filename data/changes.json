@@ -897,5 +897,6 @@
     "date": "2026-12-11",
     "text": "The create-account window now opens almost at once on a phone, instead of after a long wait on a slow connection."
   },
-  { "date": "2026-12-12", "text": "Creating an account is now finished on the page itself: the email brings a 6-digit code, you type it where you are, and you never have to leave the site." }
+  { "date": "2026-12-12", "text": "Creating an account is now finished on the page itself: the email brings a 6-digit code, you type it where you are, and you never have to leave the site." },
+  { "date": "2026-12-12", "text": "Members without a subscription now open their client area on what FTM MACHINE actually did, with the \"If you had joined\" figure on the first screen, instead of a red notice." }
 ]

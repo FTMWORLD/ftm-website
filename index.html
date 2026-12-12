@@ -3010,10 +3010,11 @@ h3.has-tip{cursor:help}
 #appView.free #billSt,#billPlan.bill-free-plan{color:#E5323E}
 #appView.free #acctLimit{display:none!important}
 #hdrPlan.plan-free,#dxPlan.plan-free{color:#E5323E}
-#appView .free-bar{background:linear-gradient(90deg,#E5323E,#b81d2a);border:0;color:#fff;box-shadow:0 12px 30px -16px rgba(229,50,62,.7)}
+#appView .free-bar{background:linear-gradient(120deg,#0B1440 0%,#152a7a 100%);border:1px solid rgba(212,175,55,.5);color:#fff;box-shadow:0 14px 34px -18px rgba(11,20,64,.75)}
 #appView .free-bar p{color:#fff}
-#appView .free-bar .fb-ic{background:rgba(255,255,255,.18)}
-#appView .free-bar .btn{background:#fff!important;color:#E5323E!important;border-color:#fff!important}
+#appView .free-bar p b{color:#F0D27A}
+#appView .free-bar .fb-ic{background:rgba(212,175,55,.22);color:#F0D27A}
+#appView .free-bar .btn{background:linear-gradient(135deg,#E3B62F,#D4AF37)!important;color:#0B1440!important;border-color:transparent!important;font-weight:700}
 .master-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:linear-gradient(90deg,#0b1440,#152a7a);color:#fff;border:1px solid rgba(212,175,55,.5)}
 .master-note[hidden]{display:none!important}
 .master-note p{margin:0;flex:1;min-width:220px;font-weight:700;font-size:14.5px}
@@ -4821,7 +4822,14 @@ body.op-lock{overflow:hidden}
       <div class="live-bar" id="liveBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></span><p><b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.</p><button type="button" class="btn btn-sm js-status">Service status</button></div>
       <div class="live-bar" id="feedBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></span><p><b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.</p><button type="button" class="btn btn-sm js-status">Service status</button></div>
       <div class="plan-bar" id="planBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p id="planBarTxt"></p><a class="btn btn-sm js-free-plans" href="#pricing">See the plans</a></div>
-      <div class="free-bar" id="freeBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p><b>Not subscribed.</b> You are viewing the FTM master. Subscribe to run it on your own account.</p><a class="btn btn-red btn-sm js-free-plans" href="#pricing">Upgrade</a></div>
+      <div class="free-bar" id="freeBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 10l4 4 6-8"/><path d="M15 6h5v5"/></svg></span><p><b>You are watching the real FTM MACHINE account.</b> Every trade on it is real and shown here. Run it on your own account.</p><a class="btn btn-red btn-sm js-free-plans" href="#pricing">Upgrade</a></div>
+      <div class="app-card wi-card" id="wiCard" hidden>
+        <div class="wi-head"><span class="wi-badge">What if</span><h3>If you had joined FTM MACHINE…</h3><p class="hint">Calculated from the FTM master account's real closed trades, time-weighted.</p></div>
+        <div class="wi-row"><label class="wi-amt"><span>Starting with</span><input type="number" id="wiAmt" min="10" step="10" value="1000" inputmode="decimal"><b id="wiCcy"></b></label>
+          <div class="tf wi-tf" id="wiTf"><button type="button" data-m="1">1M</button><button type="button" data-m="3">3M</button><button type="button" data-m="6">6M</button><button type="button" data-m="12">1Y</button><button type="button" data-m="0" class="is-on">Start</button></div></div>
+        <div class="wi-out"><div><span id="wiSince">—</span><b id="wiVal">—</b><em id="wiPct"></em></div><a class="btn btn-red js-free-plans wi-go" href="#pricing">Start FTM MACHINE</a></div>
+      </div>
+
       <div class="nodata-bar" id="noDataBar" hidden><b>Trade history for this account is still loading.</b> FTM is reading it from your broker. The statistics appear here as soon as it arrives.</div>
       <div class="np-panel" id="noprodA" hidden>
         <span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
@@ -4879,12 +4887,6 @@ body.op-lock{overflow:hidden}
           <i class="hx-sep" aria-hidden="true"></i>
           <div class="dx-cash"><a class="dx-cbtn hx-dep" id="dxDeposit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Deposit</a><a class="dx-cbtn" id="dxWithdraw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Withdraw</a><button type="button" class="dx-cbtn" id="dxPause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span id="dxPauseT">Pause trading</span></button></div>
         </div>
-      </div>
-      <div class="app-card wi-card" id="wiCard" hidden>
-        <div class="wi-head"><span class="wi-badge">What if</span><h3>If you had joined FTM MACHINE…</h3><p class="hint">Calculated from the FTM master account's real closed trades, time-weighted.</p></div>
-        <div class="wi-row"><label class="wi-amt"><span>Starting with</span><input type="number" id="wiAmt" min="10" step="10" value="1000" inputmode="decimal"><b id="wiCcy"></b></label>
-          <div class="tf wi-tf" id="wiTf"><button type="button" data-m="1">1M</button><button type="button" data-m="3">3M</button><button type="button" data-m="6">6M</button><button type="button" data-m="12">1Y</button><button type="button" data-m="0" class="is-on">Start</button></div></div>
-        <div class="wi-out"><div><span id="wiSince">—</span><b id="wiVal">—</b><em id="wiPct"></em></div><a class="btn btn-red js-free-plans wi-go" href="#pricing">Start FTM MACHINE</a></div>
       </div>
       <div class="dx-acc">
         <div class="dx-acc-h"><h3>My accounts</h3><button type="button" class="dx-link" data-go="accounts">View all</button></div>

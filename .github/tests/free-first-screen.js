@@ -1,0 +1,62 @@
+// The first screen a member without a subscription sees (sales loop 12 Dec 2026).
+// Before: a red bar with a padlock saying "Not subscribed" was the first thing in the client area, and the one card
+// that makes the case - "If you had joined FTM MACHINE…", with a real figure from the master's own closed trades -
+// sat below the fold on a phone. A brand-new member met an alarm, not the proof.
+// Now the bar is the FTM navy-and-gold invitation and the proof card sits directly under it, on the first screen.
+// Nothing changes for a subscriber: both are hidden for them, exactly as before.
+// Run: node .github/tests/free-first-screen.js [baseUrl]
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
+const {chromium,devices}=pw; const BASE=process.argv[2]||'http://localhost:8765';
+let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+const now=Date.now(), D=864e5;
+// the shape the repo's own fixtures use for the FTM master preview (audit-master.js, year-table.js)
+const master={account_id:'f7a00000-0000-4000-8000-0000000000a5',account_number:null,preview:true,view_only:true,currency:'USD',
+  balance:'24318.44',equity:'24502.10',display_status:'ACTIVE',deposits:'10000',withdrawals:'0'};
+const own={account_id:'f7a00000-0000-4000-8000-0000000000e1',account_number:'5739503',name:'DERIV',server:'Deriv-Demo',
+  currency:'USD',balance:'1200',equity:'1200',deposits:'1000',display_status:'ACTIVE',status_reason:'OK',is_trading:true};
+const trades=[...Array(140)].map((_,i)=>({symbol:['XAUUSD','US100','EURUSD','BTCUSD'][i%4],market:['XAUUSD','US100','EURUSD','BTCUSD'][i%4],
+  side:i%3?'BUY':'SELL',volume:'0.10',net_profit:String((i%4?1:-1)*(18+i*2)),open_price:'1900',close_price:'1920',
+  closed_at:new Date(now-(140-i)*8*36e5).toISOString(),opened_at:new Date(now-(140-i)*8*36e5-36e5).toISOString()}));
+
+(async()=>{ const b=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{});
+for(const [n,opt] of [['laptop',{viewport:{width:1366,height:900}}],['phone',devices['iPhone 13']],['small phone',{viewport:{width:360,height:640},isMobile:true,hasTouch:true}]])
+for(const who of ['no subscription','subscriber']){
+  const paid=who==='subscriber';
+  const c=await b.newContext(opt), p=await c.newPage(), errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+  await p.route('**/api/v1/**',r=>{ const u=r.request().url(), J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
+    if(u.includes('/stats')) return J({ok:true,history:trades,history_total:trades.length,trades_closed:trades.length,
+      peak_balance:'24800',peak_balance_at:new Date(now-3*D).toISOString(),max_drawdown_closed_balance_pct:'41.2'});
+    if(u.includes('/history')) return J({ok:true,trades:trades,page:{offset:0,limit:200,total:trades.length}});
+    if(u.includes('/positions')) return J({ok:true,positions:[]});
+    if(/\/customer\/accounts(\?|$)/.test(u)) return J({ok:true,account_limit:{max:3,used:paid?1:0},accounts:paid?[own]:[master]});
+    if(u.includes('/billing')) return J(paid?{status:'ACTIVE',plan:'ANNUAL',period_end:new Date(now+300*D).toISOString()}:{status:'NONE'});
+    return J({ok:true}); });
+  await p.goto(BASE+'/'); await p.waitForTimeout(900);
+  await p.evaluate(paid=>{ const F=window.FTM; F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('t'),signOut:()=>Promise.resolve()});
+    F.session={email:'new.person@example.com',products:paid?['auto']:[],name:''}; },paid);
+  await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto'))); await p.waitForTimeout(3000);
+
+  const r=await p.evaluate(()=>{ const V=e=>!!(e&&e.offsetParent), q=id=>document.getElementById(id);
+    const bar=q('freeBar'), wi=q('wiCard');
+    const bg=bar?getComputedStyle(bar).backgroundImage||'':'';
+    const wiTop=(wi&&V(wi))?wi.getBoundingClientRect().top+scrollY:null;
+    return { bar:V(bar), wi:V(wi), bg, barText:bar?(bar.innerText||'').replace(/\s+/g,' ').trim():'',
+      cta:bar?!!bar.querySelector('.js-free-plans'):false,
+      wiTop, vh:innerHeight, pct:(q('wiPct')||{}).textContent||'', since:(q('wiSince')||{}).textContent||'',
+      hero:V(document.querySelector('.dx-hero')), wide:document.documentElement.scrollWidth>innerWidth }; });
+
+  if(!paid){
+    ok(r.bar && r.cta, n+' no subscription: the invitation bar is there with its way in');
+    ok(!/rgb\(229, 50, 62\)/.test(r.bg) && /rgb\(11, 20, 64\)/.test(r.bg), n+' no subscription: it is FTM navy, not a red alarm');
+    ok(!/not subscribed/i.test(r.barText) && /real/i.test(r.barText), n+' no subscription: it says what they are watching, not that something is missing ('+r.barText.slice(0,60)+')');
+    ok(r.wi && r.wiTop!=null && r.wiTop < r.vh, n+' no subscription: "If you had joined FTM MACHINE…" is on the first screen (top '+Math.round(r.wiTop)+' of '+r.vh+')');
+    ok(/%/.test(r.pct) && !/invalid/i.test(r.since) && r.since.length>4, n+' no subscription: it shows a real figure from a real date ('+r.since+' '+r.pct+')');
+  } else {
+    ok(!r.bar && !r.wi, n+' subscriber: neither the invitation bar nor the what-if card appears');
+    ok(r.hero, n+' subscriber: their own figures are the first thing, as before');
+  }
+  ok(!r.wide && !errs.length, n+' '+who+': fits the screen, no script errors '+(errs[0]||''));
+  await c.close();
+}
+await b.close(); console.log(fails?'FAILED: '+fails:'FREE FIRST SCREEN OK'); process.exit(fails?1:0); })();

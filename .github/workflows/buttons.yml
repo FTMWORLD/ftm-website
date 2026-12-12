@@ -74,6 +74,7 @@ jobs:
           node .github/tests/social-landing.js http://localhost:8765
           node .github/tests/lazy-images.js http://localhost:8765
           node .github/tests/signup-code.js http://localhost:8765
+          node .github/tests/free-first-screen.js http://localhost:8765
           node .github/tests/letter.js http://localhost:8765
           node .github/tests/letter-auto.js
           node .github/tests/news-results.js http://localhost:8765
