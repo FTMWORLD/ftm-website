@@ -43,6 +43,7 @@ jobs:
           node .github/tests/no-mockup.js
           node .github/tests/hero-phone.js http://localhost:8765
           node .github/tests/first-load.js http://localhost:8765
+          node .github/tests/hero-weight.js http://localhost:8765
           node .github/tests/price-line.js http://localhost:8765
           node .github/tests/birthdays.js http://localhost:8765
           node .github/tests/shares-popup.js http://localhost:8765
