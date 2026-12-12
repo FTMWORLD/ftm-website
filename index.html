@@ -183,6 +183,9 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
 
   @media (max-width:640px){
     .nav-right .js-start{display:none}
+    .js-start.is-busy{opacity:.82;animation:startWait 1s ease-in-out infinite}
+    @keyframes startWait{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.28)}}
+    @media (prefers-reduced-motion:reduce){.js-start.is-busy{animation:none}}
     .nav-right .btn-outline.js-login{display:inline-flex;background:var(--red);color:var(--white);border-color:var(--red)}
     .nav-right .btn-outline.js-login:hover{background:var(--red-dark);border-color:var(--red-dark)}
     .nav-right .lang-wrap{display:block}
@@ -3786,6 +3789,45 @@ body.op-lock{overflow:hidden}
   };
   window.addEventListener('error',function(e){ rows.push('PAGE ERROR '+e.message); draw(); });
   document.addEventListener('DOMContentLoaded',draw);
+})();
+</script>
+<script>
+(function(){
+  var want=0, timer=null, tries=0;
+  function ov(){ return document.getElementById('gsOverlay'); }
+  function busy(on){
+    var bs=document.querySelectorAll('.js-start'), i;
+    for(i=0;i<bs.length;i++) bs[i].classList[on?'add':'remove']('is-busy');
+  }
+  function show(){
+    var o=ov();
+    if(!o){
+      want=1; busy(true);
+      if(!timer) timer=setInterval(function(){ if(++tries>400){ clearInterval(timer); timer=null; busy(false); return; } if(ov()) show(); },60);
+      return;
+    }
+    if(timer){ clearInterval(timer); timer=null; }
+    want=0; busy(false);
+    var m=document.getElementById('mobileMenu'); if(m) m.classList.remove('open');
+    o.hidden=false; o.scrollTop=0; if(document.body) document.body.style.overflow='hidden';
+  }
+  function hide(){
+    var o=ov(); if(o) o.hidden=true; if(document.body) document.body.style.overflow='';
+    want=0; busy(false); if(timer){ clearInterval(timer); timer=null; }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('.js-start')){ e.preventDefault(); show(); return; }
+    if(t.closest('#gsClose')) hide();
+  },true);
+  document.addEventListener('keydown',function(e){
+    var o=ov(); if(e.key==='Escape'&&o&&!o.hidden) hide();
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){ if(want) show(); });
+  if(location.hash==='#get-started'){
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    show();
+  }
 })();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>

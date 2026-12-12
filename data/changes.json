@@ -908,5 +908,6 @@
   {
     "date": "2026-12-12",
     "text": "The homepage is lighter again on a phone: the three large pictures further down the page are now fetched only when you scroll towards them, so someone who reads the first screen and leaves no longer downloads 190 KB they never see."
-  }
+  },
+  { "date": "2026-12-12", "text": "The Get started button now opens straight away. On a slow phone it used to look ready for a few seconds before it would actually do anything; now it answers the moment you tap it, and shows you it has heard you if the panel needs another moment to arrive." }
 ]

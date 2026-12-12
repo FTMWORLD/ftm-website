@@ -16,6 +16,47 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 12 December 2026 (sales loop, evening) - the Get started button was dead for the first seconds of every visit
+
+The one button the whole site is built around did nothing for the first seconds of every visit. Its click
+handler lives in ftm-app.js (228 KB), and nothing else answered the tap: href="#get-started" points at an id
+that exists nowhere in index.html, so the tap only put "#get-started" in the address bar.
+
+Measured on an iPhone 13 on a slow connection (700 kbps, 300 ms latency), live site: the button was on screen
+at 3.0 s and first worked at 7.1 s. A 4.1 second hole in which a first-time visitor can tap the one thing we
+want them to tap, as often as they like, and get nothing back. On the local page, where the whole document is
+parsed, the same measurement put ftm-app.js even later: the button was in the page at 6.6 s and the handler was
+only bound at 21.0 s.
+
+The sign-up panel (#gsOverlay) is plain HTML that is already in the page: three cards, real figures, real
+links. It needs nothing from the network to be shown. So the page itself now answers the tap: a small handler
+near the top of index.html opens the panel, closes it on the close button and on Escape, and keeps the page
+from scrolling behind it. ftm-app.js still binds exactly as before and takes over when it arrives; both paths
+only set hidden on the same element, so they cannot fight.
+
+Two things were needed to make it real:
+
+- The first attempt fell back to DOMContentLoaded when the panel's markup had not been parsed yet. That gained
+  nothing, because the ftm-app.js tag blocks parsing, so DOMContentLoaded is roughly when ftm-app.js is ready.
+  It now watches for the panel markup instead and opens the moment it exists.
+- A tap that cannot be answered this instant must still look answered. The tapped button gets a gold pulse
+  (no words, so no translation), which stops when the panel opens.
+
+Measured after, one single tap like a real person, same throttled phone: the panel opens at 9.2 s instead of
+21.0 s, and the button shows it heard the tap at the moment of the tap. The remaining 2.5 s is the HTML
+between the hero and the panel markup arriving; closing that would mean moving the panel higher up the
+document, which is a layout change for another run.
+
+The same button on terms.html and privacy.html links to /#get-started, so it was dead there as well: it put a
+visitor on the homepage with nothing open and nothing explained. Arriving with that hash now opens the panel,
+and the hash is cleared so a refresh still starts at the top of the page.
+
+Test .github/tests/start-button.js (32 checks, laptop and phone): with ftm-app.js blocked entirely the button
+still opens the panel, the close button and Escape still close it, and the page scrolls again afterwards; with
+the panel markup held back, one tap shows the waiting state and still opens the panel the moment the markup
+arrives; arriving from the terms page opens it with a clean address bar; and on an ordinary visit all seven Get started
+buttons open it with no script errors.
+
 ## 12 December 2026 (daily review run) - the busy pictures are now really deferred
 
 Measured what a first-time visitor on a phone actually reads, screen by screen (iPhone 13, 29 screens):
