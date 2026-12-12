@@ -2672,68 +2672,6 @@
    }
   },
   {
-   "date": "2026-12-13-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "In and out within a day",
-   "vote": {
-    "q": "You hold a losing trade…",
-    "a": "Hours",
-    "b": "Weeks"
-   },
-   "open": "Jon: How long does FTM Machine hold a trade? Three out of four are finished within a day!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f44",
-   "auto": 1,
-   "tags": {
-    "ig": [
-     "#DayTrading",
-     "#AlgoTrading",
-     "#TradingBot",
-     "#FTMWealthNation"
-    ],
-    "tt": [
-     "#daytrading",
-     "#algotrading",
-     "#tradingbot",
-     "#ftmwealthnation"
-    ],
-    "yt": [
-     "#DayTrading",
-     "#AlgoTrading",
-     "#FTMWealthNation",
-     "#shorts"
-    ],
-    "fb": [
-     "#DayTrading",
-     "#FTMWealthNation"
-    ],
-    "li": [
-     "#AlgoTrading",
-     "#Investing",
-     "#FTMWealthNation"
-    ]
-   }
-  },
-  {
    "date": "2026-12-17-1800",
    "slot": "18:00",
    "stage": "Trust engine fact",
@@ -3667,6 +3605,39 @@
      "#FTMWealthNation"
     ]
    }
+  },
+  {
+   "date": "2026-12-13-1800",
+   "slot": "18:00",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "sceptics who want proof",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "In and out within a day",
+   "vote": {
+    "q": "You hold a losing trade…",
+    "a": "Hours",
+    "b": "Weeks"
+   },
+   "open": "Jon: How long does FTM Machine hold a trade? Three out of four are finished within a day!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f44",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
