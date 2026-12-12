@@ -235,6 +235,15 @@ env = dict(os.environ, NODE_PATH='/opt/node-tools/node_modules')
 if os.environ.get('TEST'):
     subprocess.run(['node', 'frames.js', 'test', os.environ['TEST']], cwd=D, env=env, check=True); print('test frames in', D); sys.exit()
 subprocess.run(['node', 'frames.js', 'full'], cwd=D, env=dict(env, OUT='video.mp4'), check=True, capture_output=True)
+# 12 Dec 2026: the 13 Dec evening video was rendered on 8 Dec with only two of its five scenes (12.8 s instead of
+# 24.5 s). The call to action, the vote and the signature were missing, mix.py's -shortest then cut the voice to
+# match, and nothing said a word. A finished video must be long enough to hold every line the voice recorded.
+_t = json.load(open(os.path.join(D, 'video.mp4.timing.json')))
+_want, _got = sum(durs), float(_t.get('TOTAL') or 0)
+_missing = [a for a, b in lines if a not in (_t.get('ids') or [])]
+if _missing or _got < _want:
+    raise SystemExit('RENDER SHORT: %.1f s rendered, %.1f s of voice recorded%s. The video lost scenes; build it again.'
+                     % (_got, _want, '; scenes missing: ' + ' '.join(_missing) if _missing else ''))
 out = os.path.join(root, 'posts', 'v2', 'vid-%s.mp4' % date)
 subprocess.run(['python3', 'mix.py', 'video.mp4', out], cwd=D, check=True)
 if os.environ.get('VO_AD', '1') == '1':  # owner 1 Dec: advert loudness; the mix's single-pass loudnorm landed at -13.5 LUFS
