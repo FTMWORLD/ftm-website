@@ -27,7 +27,7 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',dev
   await open(); await p.fill('#suEmail','second@example.com'); await p.click('#signupPane button[type=submit]');
   await p.waitForFunction(()=>/could not send/i.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
   st=await p.evaluate(()=>[document.getElementById('suState').textContent, !document.getElementById('suResend').hidden]);
-  ok(/could not send/i.test(st[0]) && st[1], n+': a failed email is shown with "Send the link again" ('+st[0]+')');
+  ok(/could not send/i.test(st[0]) && st[1], n+': a failed email is shown with "Send the code again" ('+st[0]+')');
   mailMode='ok';
   // On a loaded runner the window can still be settling, and a real click then retries for 30 s and throws
   // "element is not stable" - a red CI run and a failure email to the owner for nothing (10 Dec 2026).
@@ -39,7 +39,7 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',dev
     if(q.width<44||q.height<24) return 'too small: '+Math.round(q.width)+'x'+Math.round(q.height);
     if(top && top!==r && !r.contains(top)) return 'covered by '+top.tagName+'#'+(top.id||'');
     r.click(); return 'ok'; });
-  ok(canResend==='ok', n+': the "Send the link again" button is there to be tapped, nothing over it ('+canResend+')');
+  ok(canResend==='ok', n+': the "Send the code again" button is there to be tapped, nothing over it ('+canResend+')');
   await p.waitForFunction(()=>/^Sent/.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
   st=await p.evaluate(()=>document.getElementById('suState').textContent);
   ok(/^Sent/.test(st) && mails.length===3, n+': sending again works ('+st+')');

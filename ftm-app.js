@@ -5,9 +5,6 @@
     var inviteLink = false;
     var setpwLink = false, setpwFired = false, paidLink = false, loginLink = false;
     var pendingKind = null;
-    // A code typed into the page belongs to the part of the page that asked for it. Verifying a sign-up code of the
-    // recovery kind makes Supabase announce PASSWORD_RECOVERY, which would otherwise open the "Reset your password"
-    // window on top of the welcome one. While a typed code is being checked, that announcement is ignored.
     var codeVerifyUntil = 0;
 
     function ready(){ return !!client; }
