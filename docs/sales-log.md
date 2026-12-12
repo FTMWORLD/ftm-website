@@ -16,6 +16,44 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 12 December 2026 (daily review run) - the busy pictures are now really deferred
+
+Measured what a first-time visitor on a phone actually reads, screen by screen (iPhone 13, 29 screens):
+median 83 words a screen, and the two apparent spikes were not text at all - the first screen's 163 counted
+words are 140 words of decorative background code (the real copy is 21 words: headline, one line, one button),
+and the 219-word screen is the odometer digit reels (0-9 columns) in the figures band. So the phone copy is
+already lean; the rating line fixed earlier today was the one genuine case. Recorded so no later run "reduces
+wording" that no one is reading.
+
+What was wrong instead: the three busy-section pictures (busy-photo, busy-phone, busy-lady, 190 KB) carry
+data-src and an IntersectionObserver, but the script then called the loader unconditionally on window load as
+well, so the observer never decided anything and every visitor downloaded all 190 KB. The section is 4.3 phone
+screens down (2862 px, viewport 664). The 11 December change had moved the bytes past the load event, which is
+where the 2.2 s ftm-app.js gain came from, but it never stopped them being spent.
+
+Fixed: the load-event fallback now runs only where there is no IntersectionObserver, and the observer margin is
+1200 px (about 1.8 phone screens ahead), chosen from the measured offset so it fires at roughly 1000 px of
+scroll. Measured on an iPhone 13: a visitor who does not scroll downloads 0 KB of the three instead of 190 KB;
+a visitor who scrolls steadily has all three fully loaded (1600/812/674) by the time the section reaches the top
+of the screen; with IntersectionObserver deleted the page load still fills them, so they can never stay blank.
+Test .github/tests/lazy-images.js now asserts all three of those (it previously asserted the opposite of the
+first, which is why the waste was invisible).
+
+### Checked and NOT done this run, with the reason
+
+- The performance band repeats the same three profile figures nine times in its track. It looks wasteful in the
+  DOM but it is a ticker: one line is on screen at a time, and the duplicate half is what makes the loop
+  seamless on a wide screen. Left alone.
+- The markets cards describe Forex as "Major currency pairs with tight spreads." Spreads are a broker's offer
+  and FTM is not a broker - this is the same wrongness the owner ordered removed from the sample reviews on
+  6 December ("broker, spreads, deposits, demo account, learning material"). It is two places in index.html and
+  a key in all 49 language files. Not changed in this run because it is positioning copy about what FTM is, and
+  the owner has strong views on that wording; it is on his list to confirm, and it is the first item for the
+  next run if he says go.
+- Client area reviewed on laptop 1440, iPhone 13 and a 360 px Android across all eight views with realistic
+  engine data: no script errors, scrollWidth equal to the viewport everywhere, no empty views, no overflow
+  outside the sideways-scrolling strips that are meant to scroll.
+
 ## Done
 
 ### 12 Dec 2026 - 65 KB taken off the first screen, and nothing at all for the slowest visitors

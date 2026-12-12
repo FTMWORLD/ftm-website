@@ -59,7 +59,11 @@ products, and there is nothing in their shop window for FTM to learn from.
   figures, and publishing it publicly is a decision about claims.
 - **Idea 2:** nothing to take from Bridgewater. Recorded so the next round does not spend time looking again.
 
-Built this round: no - see the review section; the client-area work took priority.
+Built this round: nothing from these two names. Bridgewater publishes nothing to learn from, and the one
+Citadel idea (a public dated page for the monthly Letter) carries figures, so it is the owner's call and is on
+his list. What was built instead came from the review itself: the three busy-section pictures (190 KB) were
+being downloaded by every visitor even though they sit 4.3 phone screens down, because a load-event fallback
+overrode the observer that was meant to defer them. Details and measurements in docs/sales-log.md.
 
 
 (Each entry: date, name, what they do better, what FTM does better, ideas for FTM, built yes/no.)

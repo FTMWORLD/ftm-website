@@ -7705,8 +7705,9 @@ tick();setInterval(tick,5000);})();
       var u=im.getAttribute('data-src'); if(u&&!im.getAttribute('src')){ im.src=u; im.removeAttribute('data-src'); } }); }
   var box=document.querySelector('.busy-img');
   if(box&&window.IntersectionObserver){
-    var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); } },{rootMargin:'400px'});
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); load(); } },{rootMargin:'1200px 0px'});
     io.observe(box);
+    return;
   }
   if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });
 })();

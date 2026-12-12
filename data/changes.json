@@ -904,5 +904,9 @@
   { "date": "2026-12-12", "text": "The moving code and market tickers in the top banner now fade away behind the headline, so \"Invest today, secure tomorrow\" and the line under it stay clean and easy to read on phone and laptop." },
   { "date": "2026-12-12", "text": "On the phone the rating line under the headline now shows only the stars and Trustpilot, so there is less writing to read on a small screen." },
   { "date": "2026-12-12", "text": "The site now scrolls more smoothly on phones: sections appear before you reach them, and the moving parts of a page stop moving once you have scrolled past them." },
-  { "date": "2026-12-12", "text": "The homepage is lighter to open on a slow connection: the changing photos at the top now wait until the page is ready, and on Save-Data or a 2G connection they are not downloaded at all." }
+  { "date": "2026-12-12", "text": "The homepage is lighter to open on a slow connection: the changing photos at the top now wait until the page is ready, and on Save-Data or a 2G connection they are not downloaded at all." },
+  {
+    "date": "2026-12-12",
+    "text": "The homepage is lighter again on a phone: the three large pictures further down the page are now fetched only when you scroll towards them, so someone who reads the first screen and leaves no longer downloads 190 KB they never see."
+  }
 ]
