@@ -1,2865 +1,2873 @@
 {
- "note": "Morning story videos, 06:00 Berlin. Each day a DIFFERENT format and design (owner + customer view: no repetition). Every video opens with its \"open\" hook (2-4 s, big centred text, own scene), then the story, then a call to action. 30-45 s, voice Kokoro af_heart, FTM music varied each day. Scene ids are names for the day's own anim.html. Owner 20 Nov: every video must also work ON MUTE (most people scroll without sound): the idea has to be understood from the pictures and on-screen words alone; reference reel the owner liked: https://www.instagram.com/reel/Df40JzjxzUk/ (not reachable from this machine; ask the owner for a screen recording).",
- "days": [
-  {
-   "date": "2026-11-20",
-   "stage": "1 · The problem",
-   "title": "Too busy for the markets? Meet Ada and Tom",
-   "hook": "Busy is not a reason to stay out of the markets.",
-   "scenes": [
-    [
-     "ada",
-     "Meet Ada. She's a nurse, and her day starts before sunrise."
-    ],
-    [
-     "tom",
-     "This is Tom. He works at a bank. Meetings, from morning to night."
-    ],
-    [
-     "time",
-     "Both know the markets could grow their savings. But neither of them has time to watch charts."
-    ],
-    [
-     "meet",
-     "That's why there's FTM MACHINE."
-    ],
-    [
-     "what",
-     "It takes part in the markets for you. Fixed rules, around the clock, on your own account."
-    ],
-    [
-     "life",
-     "So Ada stays with her patients. Tom stays in his meetings. And FTM MACHINE follows the markets."
-    ],
-    [
-     "cta",
-     "The markets moved today. Did your money? Start free at ftm wealth nation dot com."
-    ]
-   ],
-   "open": "Most people miss the markets for one reason. And it's not money.",
-   "format": "City story (sunrise to night)"
-  },
-  {
-   "date": "2026-11-21",
-   "stage": "1 · Learn",
-   "format": "Myth buster (quick-fire, big MYTH / FACT stamps)",
-   "title": "3 myths about automated trading",
-   "open": "Three things people believe about trading software. All three are wrong.",
-   "hook": "Myth or fact?",
-   "scenes": [
-    [
-     "m1",
-     "Myth one: you need to be an expert. Fact: FTM MACHINE does the work, you just connect your account."
-    ],
-    [
-     "m2",
-     "Myth two: the software holds your money. Fact: your money stays in your own account, in your name."
-    ],
-    [
-     "m3",
-     "Myth three: you can't stop it. Fact: you can pause any time, with one tap."
-    ],
-    [
-     "cta",
-     "Now you know. Start free at ftm wealth nation dot com."
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-22",
-   "stage": "1 · Learn",
-   "format": "Weekend story (party, friends, play, cook, clean, rest) + real statistics",
-   "title": "Does FTM rest at the weekend?",
-   "open": "Stop scrolling if you work Monday to Friday. This one is for you.",
-   "hook": "Stop scrolling if you work Monday to Friday.",
-   "scenes": [
-    [
-     "week",
-     "Five days a week, you give your time to work. Then the weekend comes, and it's finally yours."
-    ],
-    [
-     "party",
-     "Saturday night: music, friends, a party."
-    ],
-    [
-     "friends",
-     "Sunday: brunch with friends, then a game in the park with the kids."
-    ],
-    [
-     "home",
-     "Then cooking, a little cleaning, and a lazy nap on the sofa."
-    ],
-    [
-     "clock",
-     "You are busy living your weekend. FTM MACHINE is still in the market, working for you."
-    ],
-    [
-     "stats",
-     "In our portfolio backtest, 577 trades stayed open over a weekend. 56 percent won, and on average they made almost twice a normal trade."
-    ],
-    [
-     "best",
-     "The best weekend: the thirtieth of January, twenty twenty six. Gold fell, and FTM was already short. Plus eighteen percent by Monday morning."
-    ],
-    [
-     "live",
-     "And Bitcoin never closes. Saturday the fourteenth, live account: plus zero point six four percent."
-    ],
-    [
-     "cta",
-     "Live your weekend. FTM keeps working. Start free at ftm wealth nation dot com."
-    ]
-   ],
-   "note": "Figures: Portfolio backtest data/trades/all/100000/g2, trades open across a Saturday (577 of 6209, win rate 56.2% vs 48.7% overall, avg +0.248% vs +0.132%; best weekend Fri 30 Jan - Mon 2 Feb 2026 = +18.35% summed, gold + HK50 shorts). Live: /api/v1/community?dayresult=2026-11-14 = +0.64% (BTCUSD). Owner 21 Nov: replaces the weekly recap (recaps only on Saturdays or the last day of a month)."
-  },
-  {
-   "date": "2026-11-23",
-   "stage": "Retirement · build wealth for later",
-   "format": "Handwritten letter from the viewer's 65-year-old self, ChatGPT photos of one man at 30, 45 and 65, no voiceover",
-   "title": "A letter from you at 65",
-   "open": "A letter from you, at sixty-five.",
-   "hook": "A letter from you. Age 65.",
-   "scenes": [
-    [
-     "d1",
-     "Dear me. I'm writing to you from the year twenty sixty-one."
-    ],
-    [
-     "d2",
-     "You're thirty. You think there's still time. There is, but only if you start."
-    ],
-    [
-     "d3",
-     "Saving alone wasn't enough. Prices grew faster than my savings."
-    ],
-    [
-     "d4",
-     "What worked was a plan with fixed rules. No panic on loss days. No greed on profit days."
-    ],
-    [
-     "d5",
-     "A little every month. Every trade shown. Years, not days."
-    ],
-    [
-     "d6",
-     "Thank you for starting. Love, you, at sixty-five."
-    ],
-    [
-     "cta",
-     "FTM MACHINE. Fixed rules, tested on over six thousand trades. Start your plan for later. Link below."
-    ]
-   ],
-   "audience": "25–45, worried about their pension",
-   "brief": "social/briefs/2026-11-23-0930.md"
-  },
-  {
-   "date": "2026-11-27",
-   "stage": "Pillar · Emotion",
-   "format": "Things nobody tells you (countdown) with Runway moving shots",
-   "title": "Black Friday: the sale nobody tells you about",
-   "open": "Jessa: Black Friday. Three things nobody tells you.",
-   "hook": "You were right. You still took the small profit. Sound familiar?",
-   "scenes": [
-    [
-     "one",
-     "Jessa: One. Sixty-four percent of shoppers plan to buy most of their gifts this one weekend."
-    ],
-    [
-     "two",
-     "Jessa: Two. A fifty percent discount still means money leaving your account."
-    ],
-    [
-     "three",
-     "Ayinde: Three. My future self doesn't get a sale. Only what I start today."
-    ],
-    [
-     "machine",
-     "Ayinde: So this year, FTM MACHINE works for my future. Fixed rules, every day of the year."
-    ],
-    [
-     "watch",
-     "Charlotte: Before you buy anything, watch the live account. Every trade is shown."
-    ],
-    [
-     "cta",
-     "Charlotte: Black Friday. Did you buy on impulse, or keep your money? Tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "Owner 22 Nov: 09:30 education built on FTM's three reasons (time, emotion, system). Real figures only. Stats: NRF, 64% of US shoppers plan most holiday shopping over Thanksgiving weekend (brief, verified 23 Nov). ChatGPT images + Runway moving shots 1,2,4,6.",
-   "slot": "09:30",
-   "audience": "young workers who spend on sales",
-   "sound": "drive",
-   "voice": "ElevenLabs mixed: Jessa (American), Ayinde (British Nigerian), Charlotte (South African)",
-   "vote": {
-    "q": "Black Friday: you…",
-    "a": "Bought on impulse",
-    "b": "Kept my money"
-   }
-  },
-  {
-   "date": "week-2026-11-20",
-   "stage": "2 · Proof",
-   "format": "Weekly recap (newsroom, real figures)",
-   "title": "This week on the FTM master account",
-   "open": "Seven days, Saturday to Friday. Here is every result, good and bad.",
-   "hook": "Our week, in numbers.",
-   "scenes": [
-    [
-     "week",
-     "Here is this week on the FTM master account, day by day. Real numbers from the account."
-    ],
-    [
-     "best",
-     "The best day was Tuesday, plus 2.55 percent. The lowest day was Friday, minus 0.99 percent. We show every single one."
-    ],
-    [
-     "total",
-     "The week in total: plus 5.35 percent, from 38 closed trades."
-    ],
-    [
-     "cta",
-     "See every trade live. Start free at ftm wealth nation dot com, and follow us for every result at 11 p.m."
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-22-couple",
-   "slot": "13:00",
-   "stage": "Couple · Emotion",
-   "format": "Couple dialogue with ChatGPT photos",
-   "title": "How many times did you check?",
-   "open": "HER: Be honest. How many times did you check the markets this week?",
-   "hook": "How many times did you check the markets this week?",
-   "scenes": [
-    [
-     "confess",
-     "HIM: Mmm… maybe fifty?"
-    ],
-    [
-     "ask",
-     "HER: And how did that go?"
-    ],
-    [
-     "fear",
-     "HIM: I closed one too early because I was scared,"
-    ],
-    [
-     "anger",
-     "HIM: and jumped back in too late because I was angry."
-    ],
-    [
-     "machine",
-     "HER: FTM MACHINE took 94 trades this month. No fear. No anger. The same rules, every single time."
-    ],
-    [
-     "andq",
-     "HIM: And?"
-    ],
-    [
-     "proof",
-     "HER: November so far: plus 10.45 percent. 8 profit days, 7 loss days. Every one shown."
-    ],
-    [
-     "what",
-     "HIM: So what should I do now?"
-    ],
-    [
-     "twist",
-     "HER: You put the phone down, and come to lunch."
-    ],
-    [
-     "cta1",
-     "HIM: Free account, link in our bio."
-    ],
-    [
-     "cta2",
-     "HER: We check the results together, every evening at six. See you!"
-    ]
-   ],
-   "note": "Live account 1-21 Nov 2026: 94 closed trades, mtd +10.45%, 8 profit days, 7 loss days (dayresult 2026-11-21).",
-   "voice": "own recording (owner and his wife), social/videos/assets/2026-11-22-couple/vo/"
-  },
-  {
-   "date": "2026-11-24",
-   "slot": "09:30",
-   "stage": "Education · Time",
-   "format": "Day in the life of the machine (clock stamps)",
-   "audience": "people with a full life and no screen time",
-   "sound": "news",
-   "voice": "bf_emma",
-   "title": "The market never sleeps. You do.",
-   "vote": {
-    "q": "When do you check the markets?",
-    "a": "Every hour",
-    "b": "Only after work"
-   },
-   "open": "Three twelve a.m. You're asleep. The market isn't.",
-   "scenes": [
-    [
-     "btc",
-     "Bitcoin moves while the world sleeps. Nobody is watching."
-    ],
-    [
-     "tokyo",
-     "Eight forty. Tokyo is trading the yen, while you're stuck in traffic."
-    ],
-    [
-     "ny",
-     "Three thirty. New York opens. You're in a meeting."
-    ],
-    [
-     "gold",
-     "Seven p.m. Dinner with friends. Gold is still moving."
-    ],
-    [
-     "machine",
-     "FTM MACHINE trades five markets, twenty-four seven, with fixed rules."
-    ],
-    [
-     "proof",
-     "And every trade is public. You can watch every single one."
-    ],
-    [
-     "cta",
-     "When do you check the markets? A, every hour. B, only after work. Vote in the comments, then tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "ChatGPT images 2026-11-24-0930-01..06."
-  },
-  {
-   "date": "2026-11-24-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · Emotion",
-   "format": "News reaction (headline cards)",
-   "audience": "people who buy stocks themselves",
-   "sound": "drive",
-   "voice": "am_adam",
-   "title": "Nvidia's boss is back. Who caught the move?",
-   "news": "Nvidia reinstated Jensen Huang as CEO on 23 Nov 2026; stock nearly +30% in morning trading (CNN, CNBC, Yahoo Finance). Week to 20 Nov: Nvidia -23%, Nasdaq worst week since March 2020 (Reuters).",
-   "vote": {
-    "q": "Nvidia this month: what did you do?",
-    "a": "Sold in fear",
-    "b": "Held on",
-    "c": "Wasn't in the market"
-   },
-   "open": "Nearly thirty percent. In one morning.",
-   "scenes": [
-    [
-     "back",
-     "Yesterday, Nvidia brought its CEO back, and the stock jumped."
-    ],
-    [
-     "fear",
-     "The week before, Nvidia fell twenty-three percent. The Nasdaq had its worst week since twenty twenty. Many people sold in fear."
-    ],
-    [
-     "work",
-     "Then the move came. Fast. If you were at work, you missed it."
-    ],
-    [
-     "rules",
-     "Fear makes people sell. Fixed rules don't feel fear."
-    ],
-    [
-     "machine",
-     "FTM MACHINE trades the US Tech 100, home of Nvidia, with rules, not headlines."
-    ],
-    [
-     "cta",
-     "Nvidia this month. A, sold in fear. B, held on. C, you weren't in the market. Vote in the comments, and tap the link in our bio to watch every FTM trade."
-    ]
-   ],
-   "note": "ChatGPT images 2026-11-24-1300-01..06."
-  },
-  {
-   "date": "2026-11-25",
-   "slot": "09:30",
-   "stage": "Education · Time",
-   "format": "Statistic hook, then POV",
-   "audience": "mothers and parents at home",
-   "sound": "lofi",
-   "voice": "af_heart",
-   "title": "Mum's second shift",
-   "vote": {
-    "q": "Mums: when do you get time for money?",
-    "a": "Never",
-    "b": "Late at night"
-   },
-   "open": "Women do seventy-six percent of all unpaid care work. More than three times as much as men.",
-   "scenes": [
-    [
-     "pov",
-     "P O V: you're a mum, and your day has no break."
-    ],
-    [
-     "shift",
-     "School run. Laundry. Cooking. Cleaning. Again."
-    ],
-    [
-     "rice",
-     "And all day long, the markets kept moving."
-    ],
-    [
-     "machine",
-     "FTM MACHINE trades for you, with fixed rules, while you take care of everyone else."
-    ],
-    [
-     "yours",
-     "Your money stays in your own account. One tap pauses it."
-    ],
-    [
-     "cta",
-     "Mums, when do you get time for money? A, never. B, late at night. Vote in the comments, then tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "ILO: women do 76.2% of unpaid care work. ChatGPT images 2026-11-25-0930-01..06."
-  },
-  {
-   "date": "2026-11-26",
-   "slot": "09:30",
-   "stage": "Education · System",
-   "format": "Myth vs fact, statistic hook",
-   "audience": "students and young people",
-   "sound": "bright",
-   "voice": "am_michael",
-   "title": "Myth or fact?",
-   "vote": {
-    "q": "Which myth did you believe?",
-    "a": "Only for the rich",
-    "b": "Charts all day",
-    "c": "Give my money away"
-   },
-   "open": "Ninety-seven percent of people who day-traded for more than three hundred days lost money.",
-   "scenes": [
-    [
-     "quiz",
-     "Students, myth or fact? Investing is only for rich people."
-    ],
-    [
-     "rich",
-     "Myth. It is about rules, not riches."
-    ],
-    [
-     "charts",
-     "Myth: you must watch charts all day. FTM MACHINE does it for you, twenty-four seven, with fixed rules."
-    ],
-    [
-     "yours",
-     "Myth: you must hand your money over. It stays in your own account, in your name."
-    ],
-    [
-     "fact",
-     "Fact: loss days happen. We show every single one, and every trade."
-    ],
-    [
-     "cta",
-     "Which myth did you believe? A, only for the rich. B, charts all day. C, give my money away. Vote in the comments, then tap the link in our bio."
-    ]
-   ],
-   "note": "Chague, De-Losso & Giovannetti (2019), Day Trading for a Living?: 97% of people who day-traded Brazilian futures for more than 300 days lost money. ChatGPT images 2026-11-26-0930-01..06."
-  },
-  {
-   "date": "2026-11-25-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · website feature",
-   "format": "Race chart (compare chart)",
-   "audience": "sceptics who want proof",
-   "sound": "cinema",
-   "voice": "bm_george",
-   "title": "FTM vs Nvidia, same chart",
-   "vote": {
-    "q": "Who should we race next?",
-    "a": "Tesla",
-    "b": "Amazon",
-    "c": "Bitcoin"
-   },
-   "open": "FTM versus Nvidia. Same chart. Same days.",
-   "scenes": [
-    [
-     "built",
-     "We built a chart that puts FTM's real account next to the biggest names."
-    ],
-    [
-     "names",
-     "Apple. Microsoft. Tesla. The S and P five hundred. Gold. Bitcoin. Pick any giant, and race FTM against it."
-    ],
-    [
-     "figures",
-     "This November, FTM is up twelve point four percent. Nvidia is down twenty-four. The S and P five hundred, down five."
-    ],
-    [
-     "pub",
-     "And behind our line, every single trade is public."
-    ],
-    [
-     "pick",
-     "Pick any rival yourself, inside your account."
-    ],
-    [
-     "cta",
-     "Who should we race next? A, Tesla. B, Amazon. C, Bitcoin. Vote in the comments, then tap the link in our bio."
-    ]
-   ],
-   "note": "Compare chart data /api/v1/bench and dayresult mtd, closes to 24 Nov: FTM +12.36%, NVDA -24.07%, S&P 500 -5.00%. ChatGPT images 2026-11-25-1300-01..04."
-  },
-  {
-   "date": "2026-11-26b",
-   "slot": "09:30",
-   "stage": "Education · students",
-   "format": "Two-student story (POV dialogue) with Runway moving shots",
-   "audience": "students who work and study",
-   "sound": "lofi",
-   "voice": "ElevenLabs mixed: Dayo (Nigerian), Monika as Priya (Indian), Jon (American)",
-   "title": "Two students, one system",
-   "vote": {
-    "q": "Student life right now?",
-    "a": "Studying and working",
-    "b": "Tried trading, lost",
-    "c": "Ready for a system"
-   },
-   "open": "Jon: Almost half of students have thought about quitting because of money.",
-   "scenes": [
-    [
-     "shift",
-     "Dayo: Lectures till four. Shifts till midnight. And still, nothing left at the end of the month."
-    ],
-    [
-     "lost",
-     "Dayo: I tried trading once. I lost in two days. Never again."
-    ],
-    [
-     "friend",
-     "Monika: Same here. That's why I stopped trading myself. FTM MACHINE trades for me, around the clock, with fixed rules."
-    ],
-    [
-     "risk",
-     "Monika: Our yearly profit target is fifty-four to one hundred seventy-six percent. I chose Balanced. The biggest dip is around thirty percent."
-    ],
-    [
-     "cta",
-     "Jon: Study. Work. Rest. Let FTM MACHINE watch the market. Tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "Hook: Save the Student, National Student Money Survey 2026 (UK, 1,419 students): 46% considered dropping out over money; also reported by studentloancalculator.uk. Conservative normal drawdown range 10-20% (FTM risk profiles). Runway gen4_image + gen4_turbo shots in social/videos/assets/2026-11-26-0930s. Risk scene (owner 25 Nov): backtest 54-176% a year since 2020 (site figure, Conservative to Growth); Balanced profile, maximum dip about 30% on the newest FTM MACHINE version (owner's figure)."
-  },
-  {
-   "date": "2026-11-26-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · Thanksgiving news",
-   "format": "Family story: grandfather and grandson",
-   "audience": "families and retired people",
-   "sound": "cinema",
-   "voice": "ElevenLabs mixed: Mwika (African), Ayinde (British Nigerian), Wanjiku (Kenyan)",
-   "title": "Thankful for time",
-   "vote": {
-    "q": "Thankful for more…",
-    "a": "Time",
-    "b": "Money"
-   },
-   "open": "Ayinde: What are you thankful for, Grandpa?",
-   "scenes": [
-    [
-     "time",
-     "Mwika: Time. I spent forty years trading my time for money."
-    ],
-    [
-     "work",
-     "Mwika: Every market move happened while I was at work."
-    ],
-    [
-     "shut",
-     "Ayinde: Today Wall Street is shut for Thanksgiving. But gold, Bitcoin and Asia still move."
-    ],
-    [
-     "machine",
-     "Ayinde: That's why I use FTM MACHINE. Five markets, fixed rules, and I keep my time."
-    ],
-    [
-     "waste",
-     "Mwika: Then don't waste the one thing I didn't have."
-    ],
-    [
-     "cta",
-     "Wanjiku: Thankful for more time, or more money? Vote in the comments, then tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "Owner 23 Nov: 13:00 = today's reality through people. News: US stock markets closed 26 Nov for Thanksgiving (Fidelity, The Motley Fool holiday calendars). ChatGPT images 2026-11-26-1300-01..06."
-  },
-  {
-   "date": "2026-11-27-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · statistic",
-   "format": "Hospital story, text-led, Runway moving shots",
-   "audience": "working people who fear losing income",
-   "sound": "cinema",
-   "voice": "ElevenLabs mixed: George (British), Lia (Japanese), Ranbir (Indian)",
-   "title": "When you can't work",
-   "vote": {
-    "q": "How many incomes do you have?",
-    "a": "Just one",
-    "b": "More than one"
-   },
-   "open": "George: Day one in hospital. Day one without income.",
-   "scenes": [
-    [
-     "salary",
-     "George: Your salary needs you to show up."
-    ],
-    [
-     "stat",
-     "Lia: More than one in three adults couldn't pay a small surprise bill in cash."
-    ],
-    [
-     "hands",
-     "Lia: Most people have one income. Their own two hands."
-    ],
-    [
-     "whatif",
-     "Ranbir: What if something kept working, even on the days you can't?"
-    ],
-    [
-     "machine",
-     "Ranbir: FTM MACHINE trades with fixed rules, on your own account, every day."
-    ],
-    [
-     "proof",
-     "George: No promises. Every trade shown. Profit days and loss days."
-    ],
-    [
-     "cta",
-     "Lia: How many incomes do you have? Just one, or more than one? Vote in the comments, then tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "Statistic: Federal Reserve SHED 2025, 63% would cover a small emergency expense with cash or equivalent, so 37% could not (brief, confirmed). ChatGPT images 2026-11-27-1300-01..06 + Runway shots 1,3,5,6."
-  },
-  {
-   "date": "ad-ng-1",
-   "slot": "paid ad",
-   "stage": "Paid ad · Nigeria",
-   "format": "18 s Reels/Stories ad, Runway moving shots",
-   "audience": "working people in Nigeria",
-   "sound": "drive",
-   "voice": "ElevenLabs: Dayo (Nigerian), Ify (Nigerian), fast",
-   "title": "Stuck in traffic",
-   "vote": null,
-   "open": "Dayo: Stuck in Lagos traffic again?",
-   "scenes": [
-    [
-     "missed",
-     "Ify: The market moved. You missed it."
-    ],
-    [
-     "machine",
-     "Dayo: Now FTM Machine trades for me. Fixed rules. No emotions."
-    ],
-    [
-     "own",
-     "Ify: On your own account. In your name. Pause any time."
-    ],
-    [
-     "cta",
-     "Dayo: Watch the live account first. Tap Learn more."
-    ]
-   ],
-   "note": "Owner 27 Nov: first paid ad, Nigeria (India excluded: Meta requires SEBI registration since 31 Jul 2025). Meta finance rules: no return figures or promises, software framing, risk line on screen."
-  },
-  {
-   "date": "ad-ng-2",
-   "slot": "paid ad",
-   "stage": "Paid ad · Nigeria",
-   "format": "14 s Reels/Stories ad, fast cuts: Lagos traffic, fuel queue, market stall",
-   "audience": "working people in Nigeria",
-   "sound": "drive",
-   "voice": "ElevenLabs: Dayo, Ayinde, Ngozi, Ify (Nigerian), speed 1.2",
-   "title": "Traffic, fuel queue, shop all day",
-   "vote": null,
-   "open": "Dayo: Stuck in Lagos traffic?",
-   "scenes": [
-    [
-     "fuel",
-     "Ayinde: Hours in a fuel queue?"
-    ],
-    [
-     "shop",
-     "Ngozi: Busy at your shop all day?"
-    ],
-    [
-     "missed",
-     "Ify: Gold moves. You miss it."
-    ],
-    [
-     "machine",
-     "Dayo: FTM Machine trades for you. Fixed rules. No emotions."
-    ],
-    [
-     "cta",
-     "Ify: See every trade. Tap Learn more."
-    ]
-   ],
-   "note": "Owner 27 Nov: replaces ad-ng-1 for the first Meta ad; more Nigerian everyday scenes, faster voices, still 14 s. Meta finance rules: no return figures or promises, software framing, risk line on screen. Link ftmwealthnation.com/?start=adng"
-  },
-  {
-   "date": "2026-11-28",
-   "slot": "09:30",
-   "stage": "Education · system",
-   "format": "Honest worst day, then the comeback (figures-led, animated stills)",
-   "audience": "sceptics who want proof",
-   "sound": "bright",
-   "voice": "ElevenLabs mixed: Charlotte (South African), Andy Lin (Chinese), Dayo (Nigerian)",
-   "title": "Our worst day this month",
-   "vote": {
-    "q": "After 2 loss days, you…",
-    "a": "Quit",
-    "b": "Stay with the rules"
-   },
-   "open": "Charlotte: Minus three point four three percent. Our worst day this month.",
-   "scenes": [
-    [
-     "again",
-     "Andy Lin: Three days later? Minus three point three eight. Again."
-    ],
-    [
-     "quit",
-     "Dayo: Most people quit right there. Or trade harder to win it back."
-    ],
-    [
-     "rules",
-     "Charlotte: FTM Machine did neither. Same rules. Next day."
-    ],
-    [
-     "best",
-     "Andy Lin: Three days after that second drop? Plus ten point one six percent. In one day."
-    ],
-    [
-     "month",
-     "Dayo: November so far, by Friday: plus seven point six percent."
-    ],
-    [
-     "cta",
-     "Charlotte: After two loss days, would you quit, or stay with the rules? Vote below, then tap the link in our bio."
-    ]
-   ],
-   "note": "Live figures from the community dayresult API on 27 Nov 21:40 Berlin (mtd +7.6%, 6 Nov -3.43%, 9 Nov -3.38%, 12 Nov +10.16%). Day counts left out (owner 27 Nov: amplify the winning side). Runway credits empty (2 left): stills with slow zoom."
-  },
-  {
-   "date": "2026-11-28-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · statistic",
-   "format": "Mother and daughter at a Lagos market (inflation story)",
-   "audience": "people in high-inflation countries and anyone saving cash",
-   "sound": "drive",
-   "voice": "ElevenLabs mixed: Ngozi (Nigerian), Ify (Nigerian), Sarah (American)",
-   "title": "Inflation is eating your savings",
-   "vote": {
-    "q": "What hurts most right now?",
-    "a": "Food prices",
-    "b": "Rent"
-   },
-   "open": "Ngozi: My savings are shrinking. Quietly. Every single day.",
-   "scenes": [
-    [
-     "rates",
-     "Sarah: Inflation in Nigeria: fourteen percent. On food: nineteen. Even Europe: four percent."
-    ],
-    [
-     "less",
-     "Ngozi: Same money, less bread, less fuel. And saving alone is not growing."
-    ],
-    [
-     "daughter",
-     "Ify: Mama, FTM Machine trades with fixed rules, and every single trade is public."
-    ],
-    [
-     "backtest",
-     "Sarah: Backtest, 2020 to 2026: seven of seven years in profit."
-    ],
-    [
-     "cta",
-     "Ify: What hurts most right now? Food prices, or rent? Vote below, then tap the link in our bio to create your account."
-    ]
-   ],
-   "note": "Nigeria Oct 2026 14.06%, food 19.13% (NBS via Nairametrics, Economic Confidential); euro area Oct 4.0% flash (Eurostat via Trading Economics, investingLive). US 10-year cash line dropped (not re-verified). Runway credits empty: stills with slow zoom."
-  },
-  {
-   "date": "week-2026-11-27",
-   "stage": "2 · Proof",
-   "format": "Weekly recap (newsroom, real figures)",
-   "title": "This week on FTM",
-   "open": "Seven days, Saturday to Friday. Here is the week, day by day.",
-   "hook": "Our week, in numbers.",
-   "scenes": [
-    [
-     "week",
-     "Here is this week on FTM, day by day. Real numbers from the account."
-    ],
-    [
-     "best",
-     "The best day was Wednesday, plus 2.61 percent, and the lowest was Thursday, minus 2.60 percent."
-    ],
-    [
-     "total",
-     "The week in total: minus 3.40 percent, from 59 closed trades, and November so far: plus 7.59 percent."
-    ],
-    [
-     "cta",
-     "Every trade is on our website. Tap the link in our bio to create your account, and follow for the last 24 hours on FTM at 6 p.m."
-    ]
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "slot": "09:30",
-   "stage": "Education · system",
-   "format": "Year-by-year time-lapse of the backtest (animated bars over calm stills)",
-   "audience": "everyone, a calm Sunday watch",
-   "sound": "cinema",
-   "voice": "ElevenLabs mixed: Lee (Malaysian Chinese), Mwika (African), Jon (American)",
-   "title": "7 years. 7 profitable years.",
-   "vote": {
-    "q": "Which year would you start?",
-    "a": "2020",
-    "b": "Today"
-   },
-   "open": "Lee: Seven years, seven profitable years.",
-   "scenes": [
-    [
-     "y2020",
-     "Mwika: Twenty twenty, a pandemic, and still over one hundred percent."
-    ],
-    [
-     "y2022",
-     "Jon: Twenty twenty-two, markets fell all year, plus two hundred and eighty percent."
-    ],
-    [
-     "y2025",
-     "Lee: Twenty twenty-five, the best year, plus three hundred and seventeen percent."
-    ],
-    [
-     "bars",
-     "Mwika: Every year from 2020 to 2026 ended in profit, in our backtest."
-    ],
-    [
-     "dip",
-     "Jon: The deepest fall along the way, minus thirty-seven percent, and we show that too."
-    ],
-    [
-     "trades",
-     "Lee: Six thousand two hundred and nine trades, every one on our trust engine."
-    ],
-    [
-     "cta",
-     "Mwika: Which year would you have started, 2020 or today? Vote below, then tap the link in our bio."
-    ]
-   ],
-   "note": "Backtest Portfolio Growth by year from the homepage data (PR in index.html): 2020 +103.84, 2021 +56.35, 2022 +280.94, 2023 +210.65, 2024 +98.74, 2025 +317.94, 2026 +215.21 (so far); max drawdown -36.91%; 6,209 trades. Runway credits empty (2): stills with slow zoom."
-  },
-  {
-   "date": "2026-11-29-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · website feature",
-   "format": "Texting story between two friends (affiliate programme)",
-   "audience": "young people with a following, side income",
-   "sound": "lofi",
-   "voice": "ElevenLabs mixed: Ify (Nigerian), Jessa (American), Ran (Filipino)",
-   "title": "She earns when her friends subscribe",
-   "vote": {
-    "q": "Your first referral?",
-    "a": "A friend",
-    "b": "Family"
-   },
-   "open": "Jessa: Wait, seriously, you get paid every time I subscribe?",
-   "scenes": [
-    [
-     "ten",
-     "Ify: Yep, ten percent of every single subscription payment you make."
-    ],
-    [
-     "renew",
-     "Jessa: And when I renew?"
-    ],
-    [
-     "renew2",
-     "Ify: Every renewal too, for as long as you stay."
-    ],
-    [
-     "master",
-     "Ify: At ten paying customers I become a Master affiliate, so twenty percent."
-    ],
-    [
-     "usdt",
-     "Ify: Paid every month in USDT, or I put it straight into FTM."
-    ],
-    [
-     "code",
-     "Ify: And you get five percent off your first payment with my code."
-    ],
-    [
-     "cta",
-     "Ran: Your first referral, a friend or family? Vote below, then tap the link in our bio to apply."
-    ]
-   ],
-   "note": "Affiliate terms as on the site: 10% of every subscription payment, Master affiliates 20% (automatic at 10 paying customers), paid monthly in USDT or invested in FTM, 5% off the first payment with the code. Runway credits empty: stills with slow zoom."
-  },
-  {
-   "date": "2026-11-29-1800",
-   "slot": "18:00",
-   "format": "Last 24 hours (small profit day)",
-   "pct": 0.36,
-   "vote": {
-    "q": "What builds wealth?",
-    "a": "Small wins that add up",
-    "b": "One big bet"
-   }
-  },
-  {
-   "date": "2026-11-30",
-   "slot": "09:30",
-   "stage": "Pillar · Time",
-   "format": "Did you catch this? Pension letter eye-opener (one family, emotional)",
-   "audience": "30–55, working people with a pension",
-   "sound": "house",
-   "voice": "ElevenLabs mixed: Monika (Indian), George (British), Wanjiku (Kenyan), Ranbir (Indian); natural pace 1.05, energetic",
-   "title": "Have you opened your pension letter?",
-   "vote": {
-    "q": "In 2040 you'll be…",
-    "a": "Under 50",
-    "b": "Over 50"
-   },
-   "open": "Monika: Have you actually opened your pension letter?",
-   "scenes": [
-    [
-     "quiet",
-     "George: That number at the bottom. Most people go quiet."
-    ],
-    [
-     "stat",
-     "Wanjiku: Only thirty-five percent of working adults think their retirement is on track."
-    ],
-    [
-     "kids",
-     "George: The kids keep growing. Time keeps moving."
-    ],
-    [
-     "machine",
-     "Ranbir: FTM Machine trades by fixed rules, on your own account, day and night. Pause it any time."
-    ],
-    [
-     "cta",
-     "Monika: How old will you be in twenty forty? Vote below, and tap the link in our bio."
-    ]
-   ],
-   "source": "US Federal Reserve, SHED 2025 (35% of non-retired adults think their retirement savings are on track)"
-  },
-  {
-   "date": "2026-11-30-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · Cyber Monday",
-   "format": "Cyber Monday contrast: things you buy vs time you buy back (own animation over two images)",
-   "audience": "working people shopping today",
-   "sound": "bright",
-   "voice": "ElevenLabs mixed: Sarah (American), Ayinde (British Nigerian), Charlotte (South African); natural pace, energetic",
-   "title": "This Cyber Monday, buy back your time",
-   "vote": {
-    "q": "Your Cyber Monday buy?",
-    "a": "Another gadget",
-    "b": "My time back"
-   },
-   "open": "Sarah: It's Cyber Monday. Everyone is buying something today.",
-   "scenes": [
-    [
-     "gadget",
-     "Ayinde: A new phone. New shoes. Forgotten by January."
-    ],
-    [
-     "time",
-     "Charlotte: What if this year, you bought back your time?"
-    ],
-    [
-     "machine",
-     "Ayinde: FTM Machine trades five markets around the clock, while you get on with your day."
-    ],
-    [
-     "sale",
-     "Sarah: And right now, every plan is up to fifty percent off."
-    ],
-    [
-     "cta",
-     "Charlotte: Another gadget, or your time back? Vote below, and tap the link in our bio."
-    ]
-   ],
-   "note": "Owner 29 Nov: no results posts until the 1 Dec month summary, so the brief's November recap is replaced by Cyber Monday. Sale = site banner: up to 50% off every plan until 1 January 2028."
-  },
-  {
-   "date": "ad-ng-3",
-   "slot": "paid ad",
-   "stage": "Paid ad · Nigeria",
-   "format": "14 s emotional arc: the daily grind (traffic, fuel queue, shop till night) → the market moves without you → relief: FTM MACHINE works for you → more time for family",
-   "audience": "working people in Nigeria",
-   "sound": "cinema",
-   "voice": "ElevenLabs: Ifeoma (bright Nigerian, ads) + Tolu (energetic Nigerian); natural pace 1.0, style 0.75",
-   "title": "More time for family",
-   "vote": null,
-   "open": "Ifeoma: Up at five every morning.",
-   "scenes": [
-    [
-     "fuel",
-     "Ifeoma: Hours in fuel queues."
-    ],
-    [
-     "shop",
-     "Ifeoma: On your feet till night."
-    ],
-    [
-     "missed",
-     "Ifeoma: And the market moves without you."
-    ],
-    [
-     "machine",
-     "Ifeoma: Now FTM Machine works for you."
-    ],
-    [
-     "cta",
-     "Tolu: More time for family. Start today."
-    ]
-   ],
-   "note": "Owner 28-29 Nov: the old ad was too fast, had no emotion, the voices sounded low and tired, and said 'gold moves'. This one: slower natural pace, brighter voices, an emotional arc (grind → missing out → relief → family), 'the market moves', sharper picture, still about 14 s. Paid-ad risk line on the end card."
-  },
-  {
-   "date": "2026-12-01",
-   "slot": "09:30",
-   "stage": "Pillar · Time",
-   "format": "Countdown: 744 hours in December",
-   "audience": "people with a full-time job",
-   "sound": "drive",
-   "voice": "ElevenLabs mixed: Jon (American), Lia (Japanese)",
-   "title": "744 hours",
-   "vote": {
-    "q": "Where do your hours go?",
-    "a": "Work",
-    "b": "Family"
-   },
-   "open": "Jon: December has seven hundred and forty-four hours.",
-   "scenes": [
-    [
-     "work",
-     "Lia: You work about a hundred and seventy of them."
-    ],
-    [
-     "sleep",
-     "Jon: You sleep around two hundred and thirty."
-    ],
-    [
-     "rest",
-     "Lia: The markets keep moving through most of the rest."
-    ],
-    [
-     "who",
-     "Jon: So who is watching for you?"
-    ],
-    [
-     "machine",
-     "Lia: FTM Machine. Fixed rules, day and night, on your own account."
-    ],
-    [
-     "cta",
-     "Jon: Where do your hours go? Vote below, and tap the link in our bio."
-    ]
-   ],
-   "note": "December plan; no ChatGPT images in by the evening, so earlier FTM pictures are used (plan rule)."
-  },
-  {
-   "date": "2026-12-01-1300",
-   "slot": "13:00",
-   "stage": "Today's reality · Giving Tuesday",
-   "format": "Text-on-screen story: a mother's evenings, the gift of time",
-   "audience": "parents",
-   "sound": "lofi",
-   "voice": "ElevenLabs mixed: Wanjiku (Kenyan), George (British)",
-   "title": "The gift of time",
-   "vote": {
-    "q": "Best gift this year?",
-    "a": "Time together",
-    "b": "Something new"
-   },
-   "open": "Wanjiku: Today is Giving Tuesday.",
-   "scenes": [
-    [
-     "overtime",
-     "Wanjiku: Every evening, Mum gives her time to overtime."
-    ],
-    [
-     "asleep",
-     "Wanjiku: The kids want to play. She is already asleep."
-    ],
-    [
-     "night",
-     "George: What if the market worked the night shift instead?"
-    ],
-    [
-     "machine",
-     "George: FTM Machine trades on her own account. She can pause it any time."
-    ],
-    [
-     "gift",
-     "George: The best gift this year? Time back."
-    ],
-    [
-     "cta",
-     "George: Time together, or something new? Vote below, and tap the link in our bio."
-    ]
-   ],
-   "note": "Giving Tuesday = 1 Dec 2026 (Tuesday after US Thanksgiving, 26 Nov). Earlier FTM pictures used (no ChatGPT images in)."
-  },
-  {
-   "date": "2026-12-01-nov",
-   "slot": "09:30",
-   "stage": "Monthly results · November",
-   "format": "Month in numbers: own animation, counters, calendar, profit factor (owner 1 Dec: every month the 9:30 post on the 1st is last month's results)",
-   "audience": "everyone: sceptics who want proof first",
-   "sound": "drive",
-   "voice": "ElevenLabs v3, one voice all through: Jon (American), owner 1 Dec: \"use that voice all through the video\"; amplified ad mix",
-   "title": "November: closed in profit",
-   "vote": {
-    "q": "Your December?",
-    "a": "Keep watching",
-    "b": "Start with FTM today"
-   },
-   "open": "Jon: November is done... and FTM Machine closed it in PROFIT!",
-   "scenes": [
-    [
-     "result",
-     "Jon: Plus five point three six percent. In ONE month!"
-    ],
-    [
-     "auto",
-     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
-    ],
-    [
-     "best",
-     "Jon: The best day? Plus ten point one six percent. In a single day!"
-    ],
-    [
-     "pf",
-     "Jon: Profit factor: one point one eight. The wins were bigger than the losses!"
-    ],
-    [
-     "gold",
-     "Jon: Gold, Bitcoin, Hang Seng, all in profit. No fear. No greed. Fixed rules, around the clock!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website. And the backtest? Seven out of seven years in profit!"
-    ],
-    [
-     "cta",
-     "Jon: Everyone who waited missed November. Don't miss December! Keep watching from the side, or start with FTM today? Tap the link in our bio, now!"
-    ]
-   ],
-   "source": "Live: /api/v1/community?dayresult=2026-11-30&preview=1 (mtd +5.36%, cal best day 12 Nov +10.16%); profit factor 1.18 and avg win/avg loss 1.17 from November's closed trades (calendar month, Berlin); backtest 7 of 7 years (Portfolio 2020-2026).",
-   "note_auto": "Owner 1 Dec 07:40: every video says that every trade and profit was made automatically: \"All trades taken in our customers' accounts automatically, while they live their life\" (right after the result)."
-  },
-  {
-   "date": "2026-12-02",
-   "slot": "09:30",
-   "stage": "Pillar · Emotion",
-   "format": "POV: Detty December, then January",
-   "audience": "young Nigerians in Lagos",
-   "sound": "bright",
-   "voice": "Jon only",
-   "title": "Detty December",
-   "vote": {
-    "q": "Your December plan?",
-    "a": "Enjoy it all",
-    "b": "Enjoy + build"
-   },
-   "open": "POV: it's Detty December!",
-   "scenes": [
-    [
-     "party",
-     "Owambe on Saturday. Beach on Sunday. Repeat!"
-    ],
-    [
-     "january",
-     "Then January walks in."
-    ],
-    [
-     "bills",
-     "Rent. School fees. And the account says hello."
-    ],
-    [
-     "work",
-     "This year, let something work while you enjoy!"
-    ],
-    [
-     "machine",
-     "FTM Machine. Your own account, fixed rules, day and night."
-    ],
-    [
-     "cta",
-     "Your December plan? Vote below, and tap the link in our bio."
-    ]
-   ],
-   "note": "December plan; no ChatGPT images in by the evening, so earlier FTM pictures are used (plan rule). Jon only (owner 1 Dec)."
-  },
-  {
-   "date": "2026-12-02-1300",
-   "slot": "13:00",
-   "stage": "Website feature · Compare chart",
-   "format": "Proof: don't believe us, compare us",
-   "audience": "sceptics who want proof",
-   "sound": "news",
-   "voice": "Jon only",
-   "title": "Compare us",
-   "vote": {
-    "q": "What do you compare?",
-    "a": "Stocks",
-    "b": "Bitcoin"
-   },
-   "open": "Don't believe us. Compare us!",
-   "scenes": [
-    [
-     "chart",
-     "Inside your FTM account there's a compare chart."
-    ],
-    [
-     "names",
-     "FTM next to Nvidia, Apple, Bitcoin and gold."
-    ],
-    [
-     "scale",
-     "Same period. Same scale. You decide."
-    ],
-    [
-     "public",
-     "And every trade behind it is public."
-    ],
-    [
-     "cta",
-     "What would you compare? Vote below, and tap the link in our bio."
-    ]
-   ],
-   "note": "Shows the compare tool only (market names, no figures or lines that cannot be checked). Earlier FTM pictures (plan rule). Jon only."
-  },
-  {
-   "date": "2026-12-03",
-   "slot": "09:30",
-   "stage": "Pillar · Time",
-   "format": "Day in the life of the machine: world clock",
-   "audience": "people in different time zones, busy people",
-   "sound": "news",
-   "voice": "Jon only",
-   "title": "While you sleep",
-   "vote": {
-    "q": "When do you check?",
-    "a": "Morning",
-    "b": "Night"
-   },
-   "open": "Two in the morning in Lagos. You're asleep!",
-   "scenes": [
-    [
-     "mumbai",
-     "Sunrise in Mumbai. The markets are already moving!"
-    ],
-    [
-     "london",
-     "Nine o'clock in London. Gold wakes up!"
-    ],
-    [
-     "machine",
-     "FTM Machine follows all of it, on your own account!"
-    ],
-    [
-     "rules",
-     "Fixed rules. No sleep needed!"
-    ],
-    [
-     "cta",
-     "When do you check? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "note": "No ChatGPT images for 3 Dec by the evening, so earlier FTM pictures are used (plan rule). Jon only."
-  },
-  {
-   "date": "2026-12-03-1300",
-   "slot": "13:00",
-   "stage": "Reality · Mothers",
-   "format": "Text-on-screen story",
-   "audience": "mothers who do it all",
-   "sound": "cinema",
-   "voice": "Jon only",
-   "title": "January school fees",
-   "vote": {
-    "q": "January is…",
-    "a": "Ready",
-    "b": "Not yet"
-   },
-   "open": "Every January, the same list!",
-   "scenes": [
-    [
-     "fees",
-     "School fees. Uniforms. Books."
-    ],
-    [
-     "jobs",
-     "She works two jobs. No time for charts!"
-    ],
-    [
-     "machine",
-     "So she let FTM Machine do the watching!"
-    ],
-    [
-     "own",
-     "It's her own account, in her name. And she can pause it whenever she wants!"
-    ],
-    [
-     "plan",
-     "Plan for January in December!"
-    ],
-    [
-     "cta",
-     "Is your January ready? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "note": "Earlier FTM pictures of one mother (25 Nov set), no ChatGPT images in. Jon only."
-  },
-  {
-   "date": "2026-12-04",
-   "slot": "09:30",
-   "stage": "Share-first · copied skeleton",
-   "format": "Two friends, one decision (skeleton of a 3.2M-view TikTok: same job, same raises, years later only one has a house)",
-   "audience": "Nigerians saving in naira; sent to the friend who still does",
-   "sound": "drive",
-   "voice": "Jon only",
-   "title": "Two friends, same salary, January 2020",
-   "vote": {
-    "q": "Your savings are in…",
-    "a": "Naira",
-    "b": "Dollars"
-   },
-   "news": "CBN official rate: ₦307/$ in January 2020 (FMDQ, CBN monthly table) vs about ₦1,350/$ in November 2026 (abokiforex, techeconomy.ng): naira savings buy 77% fewer dollars.",
-   "open": "Two friends. Same job. Same salary. January 2020!",
-   "scenes": [
-    [
-     "split",
-     "One saved in naira. One saved in dollars!"
-    ],
-    [
-     "naira",
-     "Today, the naira savings have lost most of their dollar value!"
-    ],
-    [
-     "dollars",
-     "The dollar savings? Still dollars!"
-    ],
-    [
-     "reveal",
-     "And the same fixed rules, tested on real market ticks since January 2020? Plus one hundred and thirty-two thousand percent. Seven of seven years in profit. FTM Machine!"
-    ],
-    [
-     "turn",
-     "Same job. Same salary. Different decision!"
-    ],
-    [
-     "cta",
-     "Where are your savings? Vote below, and send this to the friend still saving in naira!"
-    ]
-   ],
-   "note": "Viral research 3 Dec: FTM named only in the last 20%; the payoff is at the end; the first 80% is the viewer's own money. Figures: CBN rate verified in two sources; +132,410% = trust engine Growth, All in one."
-  },
-  {
-   "date": "2026-12-03-18",
-   "slot": "18:00",
-   "stage": "Profit day · last 24 hours",
-   "format": "6 p.m. result on a profit day (owner 3 Dec: every profit day gets the 6 p.m. result, floating included)",
-   "audience": "everyone: sceptics who want proof",
-   "sound": "drive",
-   "voice": "Jon only, faster (VO_TEMPO 1.12), music clearly under the voice",
-   "title": "Last 24 hours: profit",
-   "vote": {
-    "q": "Tomorrow at 6 p.m. you are…",
-    "a": "Still watching",
-    "b": "In with FTM"
-   },
-   "open": "Jon: The last twenty-four hours on FTM? PROFIT!",
-   "scenes": [
-    [
-     "result",
-     "Jon: Plus two point three four percent. Closed, in profit!"
-    ],
-    [
-     "auto",
-     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
-    ],
-    [
-     "live",
-     "Jon: And it's not over! Eleven trades still open, plus three point nine two percent, running in profit right now!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Tomorrow at six, are you still watching, or in with us? Tap the link in our bio!"
-    ]
-   ],
-   "source": "Live 3 Dec 18:20 Berlin: /api/v1/community?dayresult=2026-12-03&preview=1&last24=1 -> last24 pct +2.34 (Wed 2 Dec 18:00 to Thu 3 Dec 18:00, shared seg); floating +3.92% of balance, 11 open trades (engine)."
-  },
-  {
-   "date": "2026-12-04-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Two identical people, one difference (share-first)",
-   "audience": "Nigerians saving in naira",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Two friends. Same salary.",
-   "vote": {
-    "q": "Your savings are in…",
-    "a": "Naira",
-    "b": "Dollars"
-   },
-   "open": "Jon: Two friends. Same job. Same salary. January twenty twenty!",
-   "scenes": [
-    [
-     "split",
-     "Jon: One saved in naira. One saved in dollars. Today?"
-    ],
-    [
-     "naira",
-     "Jon: The naira savings buy seventy-seven percent fewer dollars!"
-    ],
-    [
-     "reveal",
-     "Jon: And the same fixed rules, tested on real market ticks since twenty twenty? Plus one hundred thirty-two thousand percent!"
-    ],
-    [
-     "turn",
-     "Jon: Same job. Same salary. Different decision!"
-    ],
-    [
-     "cta",
-     "Jon: Where are your savings? Vote below, and send this to the friend still saving in naira!"
-    ]
-   ],
-   "source": "₦307/$ CBN official Jan 2020 (FMDQ, CBN monthly table 306.96) vs about ₦1,350/$ Nov 2026 (abokiforex 10 Nov, techeconomy.ng): 307/1350 = 0.227 -> 77% fewer dollars. +132,410% trust-facts f01.",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-05-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Unpopular opinion",
-   "audience": "people who trade on emotion",
-   "pillar": "emotion",
-   "sound": "news",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Your feelings are a bad broker",
-   "vote": {
-    "q": "Your weak spot?",
-    "a": "Fear",
-    "b": "Greed",
-    "c": "Revenge"
-   },
-   "open": "Jon: Unpopular opinion. Your feelings are a bad broker!",
-   "scenes": [
-    [
-     "fear",
-     "Jon: Fear sells too early!"
-    ],
-    [
-     "greed",
-     "Jon: Greed holds too long!"
-    ],
-    [
-     "revenge",
-     "Jon: And revenge trades at two in the morning!"
-    ],
-    [
-     "turn",
-     "Jon: FTM Machine has no feelings. Just fixed rules, in your own account!"
-    ],
-    [
-     "cta",
-     "Jon: What is your weak spot? Fear, greed, or revenge? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-05-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Profit weeks since 2020",
-   "vote": {
-    "q": "Your best week was…",
-    "a": "This year",
-    "b": "Still coming"
-   },
-   "open": "Jon: It's Saturday. So how many weeks did FTM Machine end in profit since twenty twenty?",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Not every week wins. But the profit weeks add up, year after year!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f28",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-06-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Explain like I am 12 (dialogue)",
-   "audience": "older people and their families",
-   "pillar": "system",
-   "sound": "lofi",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Grandpa asks",
-   "vote": {
-    "q": "Who asks you about money?",
-    "a": "Parents",
-    "b": "Friends"
-   },
-   "open": "Jon: Grandpa asked me. So what is this robot trader of yours?",
-   "scenes": [
-    [
-     "rules",
-     "Jon: It follows fixed rules, Grandpa. Like your recipes!"
-    ],
-    [
-     "money",
-     "Jon: And who holds the money? You do. It is your own broker account!"
-    ],
-    [
-     "stop",
-     "Jon: And if I want to stop? One tap!"
-    ],
-    [
-     "proof",
-     "Jon: And every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: Send this to someone who asks you about money. Tap the link in our bio!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-06-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "2020: +218.05%",
-   "vote": {
-    "q": "In 2020 you were…",
-    "a": "Scared",
-    "b": "Ready"
-   },
-   "open": "Jon: Twenty twenty. The world stopped. FTM Machine kept going. Plus two hundred eighteen percent!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Its first tested year. Every trade by fixed rules, while people stayed at home!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f12",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-04-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Any 2 years since 2020: profit",
-   "vote": {
-    "q": "You invest for…",
-    "a": "A few months",
-    "b": "Years"
-   },
-   "open": "Jon: Pick any two years since twenty twenty. All sixty of them? Profit!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Even the weakest two-year stretch still made plus three hundred twenty-two percent!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f19",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-07-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "POV",
-   "audience": "night-shift workers",
-   "pillar": "time",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "POV: 12-hour night shift",
-   "vote": {
-    "q": "You work…",
-    "a": "Days",
-    "b": "Nights"
-   },
-   "open": "Jon: P O V. Twelve-hour night shift!",
-   "scenes": [
-    [
-     "locker",
-     "Jon: Three in the morning. Your phone is in the locker!"
-    ],
-    [
-     "market",
-     "Jon: The market moves. You never see it!"
-    ],
-    [
-     "machine",
-     "Jon: FTM Machine does. By fixed rules, in your own account!"
-    ],
-    [
-     "morning",
-     "Jon: You finish your shift. Every trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: Do you work days or nights? Vote below, and tag someone on nights this week!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-07-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Not luck: discipline",
-   "vote": {
-    "q": "You cut losses…",
-    "a": "Fast",
-    "b": "Too late"
-   },
-   "open": "Jon: The secret of FTM Machine is not luck. It is this!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Small losses, bigger wins, eight thousand five hundred times. That is discipline!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f21",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-10-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "News: gold fell from its record",
-   "audience": "people who buy on hype",
-   "pillar": "emotion",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Gold fell a third from its record",
-   "vote": {
-    "q": "You buy when…",
-    "a": "Everyone talks",
-    "b": "Rules say so"
-   },
-   "open": "Jon: January. Gold hits a record. Everyone is buying!",
-   "scenes": [
-    [
-     "fall",
-     "Jon: December? About a third lower!"
-    ],
-    [
-     "fomo",
-     "Jon: The people who bought because everyone was talking? They bought the top!"
-    ],
-    [
-     "sell",
-     "Jon: FTM Machine does not follow the crowd. It can buy, and it can sell. Three and a half thousand sell trades in its seven-year test!"
-    ],
-    [
-     "cta",
-     "Jon: Do you buy when everyone talks, or when the rules say so? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "Gold record high late January 2026 about $5,600/oz (Trading Economics 5,608; WiseVoter 5,595); 3 Dec 2026 spot about $3,740 (AOL, BigGo Finance) = about one third lower (WiseVoter: about 33% below). FTM sells: 3,569 sell trades (trust-facts f38).",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-10-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "55 days to a new high",
-   "vote": {
-    "q": "After a drop you…",
-    "a": "Give up",
-    "b": "Stay the course"
-   },
-   "open": "Jon: The deepest drop in seven years. How long until a new high? Fifty-five days!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: The rules did not change. They never do. And every drop since then recovered too!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f33",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-11-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Money then vs now",
-   "audience": "Nigerian savers",
-   "pillar": "system",
-   "sound": "news",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Your money is melting",
-   "vote": {
-    "q": "Your money is…",
-    "a": "Sitting still",
-    "b": "Working"
-   },
-   "open": "Jon: Your money is melting, and you cannot even see it!",
-   "scenes": [
-    [
-     "cpi",
-     "Jon: Prices in Nigeria rose fourteen percent in one year. Food, nineteen percent!"
-    ],
-    [
-     "still",
-     "Jon: Money that sits still buys less every single year!"
-    ],
-    [
-     "work",
-     "Jon: Put it to work. FTM Machine trades five markets by fixed rules, in your own account!"
-    ],
-    [
-     "cta",
-     "Jon: Is your money sitting still, or working? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "NBS: headline inflation 14.06% year on year in October 2026 (Ecofin Agency, P.M. News, Rio Times, 16 Nov 2026); food inflation 19.13%.",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-08-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "News reaction: recession fears (FTM as the light)",
-   "audience": "working people worried about a recession",
-   "pillar": "emotion",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Recession fears? Be the lighthouse",
-   "vote": {
-    "q": "Recession news makes you…",
-    "a": "Panic",
-    "b": "Plan"
-   },
-   "open": "Jon: Recession. The word everyone is searching right now!",
-   "scenes": [
-    [
-     "imf",
-     "Jon: Even the International Monetary Fund warned the world could slip to the edge of one!"
-    ],
-    [
-     "panic",
-     "Jon: In a storm, most people panic. They sell at the bottom!"
-    ],
-    [
-     "year",
-     "Jon: Twenty twenty-two. Stocks fell almost twenty percent. FTM Machine, tested on real ticks?"
-    ],
-    [
-     "light",
-     "Jon: Rules do not panic. When the storm comes, be the lighthouse!"
-    ],
-    [
-     "cta",
-     "Jon: Does recession news make you panic, or plan? Vote below. Tap the link in our bio!"
-    ]
-   ],
-   "source": "IMF April 2026 outlook: warned the world could be pushed to the edge of recession if the oil shock lasts (CommBank newsroom, Gulf News). S&P 500 2022: -19.4% (price). FTM 2022 backtest +95.97% (trust-facts f22).",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-12-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "\"This is us\" money joke",
-   "audience": "families and young workers",
-   "pillar": "time",
-   "sound": "bright",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Me in December vs me in January",
-   "vote": {
-    "q": "January hits you with…",
-    "a": "Rent",
-    "b": "School fees",
-    "c": "Both"
-   },
-   "open": "Jon: Me in December!",
-   "scenes": [
-    [
-     "jan",
-     "Jon: Me in January. Rent. School fees. Empty account!"
-    ],
-    [
-     "machine",
-     "Jon: FTM Machine has no December mood. It follows the same fixed rules in December and in January!"
-    ],
-    [
-     "proof",
-     "Jon: In its seven-year test, every single month of twenty twenty-six ended in profit!"
-    ],
-    [
-     "cta",
-     "Jon: What hits you in January? Rent, school fees, or both? Tag the friend who needs this!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-12-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "The best single week",
-   "vote": {
-    "q": "This week you…",
-    "a": "Watched charts",
-    "b": "Lived your life"
-   },
-   "open": "Jon: It's Saturday. The best single week FTM Machine ever had? Plus thirty-five percent!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: One week. Every trade automatic. And the rules were the same as every other week!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f42",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-13-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Count the hours",
-   "audience": "busy people",
-   "pillar": "time",
-   "sound": "lofi",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "168 hours a week",
-   "vote": {
-    "q": "Hours you watch markets?",
-    "a": "Under 5",
-    "b": "Over 20"
-   },
-   "open": "Jon: There are one hundred sixty-eight hours in a week!",
-   "scenes": [
-    [
-     "sleep",
-     "Jon: You sleep fifty-six of them!"
-    ],
-    [
-     "work",
-     "Jon: You work forty or more!"
-    ],
-    [
-     "market",
-     "Jon: But the markets? Open twenty-four hours, five days a week. Bitcoin never closes!"
-    ],
-    [
-     "machine",
-     "Jon: You cannot watch all of it. FTM Machine does. Every hour, by fixed rules!"
-    ],
-    [
-     "cta",
-     "Jon: How many hours do you watch the markets? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "168 hours a week; 8 h sleep a night = 56 h; forex trades 24 hours, 5 days (120 h); Bitcoin trades 24/7.",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-14-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Myth vs fact",
-   "audience": "students and beginners",
-   "pillar": "time",
-   "sound": "bright",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Myth: you must watch charts all day",
-   "vote": {
-    "q": "You thought trading meant…",
-    "a": "Charts all day",
-    "b": "Fixed rules"
-   },
-   "open": "Jon: Myth! To make money in the markets, you must watch charts all day!",
-   "scenes": [
-    [
-     "fact",
-     "Jon: Fact! FTM Machine took eight thousand five hundred trades in its seven-year test!"
-    ],
-    [
-     "nobody",
-     "Jon: Not one of them needed a person at the screen!"
-    ],
-    [
-     "you",
-     "Jon: So go to class. Go to work. Live your day. The rules keep working!"
-    ],
-    [
-     "cta",
-     "Jon: What did you think trading meant? Vote below, and send this to a friend who stares at charts!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-14-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "15 of 15 setups",
-   "vote": {
-    "q": "Your style is…",
-    "a": "Calm",
-    "b": "Bold"
-   },
-   "open": "Jon: Five account sizes. Three risk profiles. Fifteen setups. How many made profit every year?",
-   "scenes": [
-    [
-     "explain",
-     "Jon: All fifteen. Every year, and every twelve-month stretch!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f32",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-16-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "12 profit months in a row",
-   "vote": {
-    "q": "Your savings this year…",
-    "a": "Grew",
-    "b": "Shrank"
-   },
-   "open": "Jon: Twelve months in a row. All in profit. The longest run yet!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: December twenty twenty-five to November twenty twenty-six. Every single month in profit!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f11",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-17-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Day in the life",
-   "audience": "busy mothers",
-   "pillar": "time",
-   "sound": "lofi",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "When would she watch a chart?",
-   "vote": {
-    "q": "Your day is…",
-    "a": "Busy",
-    "b": "Very busy"
-   },
-   "open": "Jon: Six in the morning. School run!",
-   "scenes": [
-    [
-     "work",
-     "Jon: Then work. Then the market. Then cooking!"
-    ],
-    [
-     "night",
-     "Jon: Homework, bath time, bedtime stories!"
-    ],
-    [
-     "question",
-     "Jon: So when would she watch a chart?"
-    ],
-    [
-     "machine",
-     "Jon: She does not have to. FTM Machine trades for her, by fixed rules, in her own account!"
-    ],
-    [
-     "cta",
-     "Jon: Send this to the busiest mum you know. Tap the link in our bio!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-13-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "In and out within a day",
-   "vote": {
-    "q": "You hold a losing trade…",
-    "a": "Hours",
-    "b": "Weeks"
-   },
-   "open": "Jon: How long does FTM Machine hold a trade? Three out of four are finished within a day!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f44",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-17-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Any 3 years: profit",
-   "vote": {
-    "q": "You think in…",
-    "a": "Days",
-    "b": "Years"
-   },
-   "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Even the weakest three-year stretch made plus fifteen hundred and twenty-five percent!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f27",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-15-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "1,654 days, all automatic",
-   "vote": {
-    "q": "Screen time a day?",
-    "a": "Under an hour",
-    "b": "Way too much"
-   },
-   "open": "Jon: How many days has FTM Machine traded since January twenty twenty? Sixteen hundred and fifty-four days!",
-   "scenes": [
-    [
-     "explain",
-     "Jon: That is around one hundred trades every month. Not one of them needed a person at the screen!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f40",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-15-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "One-line money rule",
-   "audience": "salary earners",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Pay yourself first",
-   "vote": {
-    "q": "Payday, you first pay…",
-    "a": "Everyone else",
-    "b": "Yourself"
-   },
-   "open": "Jon: One money rule that changes everything!",
-   "scenes": [
-    [
-     "rule",
-     "Jon: Pay yourself first. The day your salary lands, not what is left at the end of the month!"
-    ],
-    [
-     "why",
-     "Jon: Because willpower runs out. Automatic does not!"
-    ],
-    [
-     "machine",
-     "Jon: That is the idea behind FTM Machine. Automatic trades, fixed rules, in your own account!"
-    ],
-    [
-     "cta",
-     "Jon: On payday, who do you pay first? Vote below, and save this for your next payday!"
-    ]
-   ],
-   "source": "",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-16-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Guess the winner (quiz)",
-   "audience": "curious viewers",
-   "pillar": "system",
-   "sound": "bright",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Which market made the most?",
-   "vote": {
-    "q": "Your guess was…",
-    "a": "Right",
-    "b": "Wrong"
-   },
-   "open": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
-   "scenes": [
-    [
-     "options",
-     "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!"
-    ],
-    [
-     "count",
-     "Jon: Three. Two. One!"
-    ],
-    [
-     "reveal",
-     "Jon: Gold! Fifty-one percent of all the profit!"
-    ],
-    [
-     "second",
-     "Jon: Second place went to the big American tech stocks. All traded automatically, by fixed rules!"
-    ],
-    [
-     "cta",
-     "Jon: Did you guess right? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-04-18",
-   "slot": "18:00",
-   "stage": "Profit day · last 24 hours",
-   "format": "6 p.m. result on a profit day (model: 3 Dec 6 p.m.), small profit day: small wins add up",
-   "audience": "everyone: sceptics who want proof",
-   "sound": "drive",
-   "voice": "Jon only, VO_TEMPO 1.12, music under the voice",
-   "title": "Last 24 hours: profit",
-   "vote": {
-    "q": "Tomorrow at 6 p.m. you are…",
-    "a": "Still watching",
-    "b": "In with FTM"
-   },
-   "open": "Jon: The last twenty-four hours on FTM? PROFIT!",
-   "scenes": [
-    [
-     "result",
-     "Jon: Plus zero point five two percent. Closed, in profit! Small wins add up!"
-    ],
-    [
-     "auto",
-     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
-    ],
-    [
-     "live",
-     "Jon: And it's not over! Five trades still open, plus one point one one percent, running in profit right now!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Tomorrow at six, are you still watching, or in with us? Tap the link in our bio!"
-    ]
-   ],
-   "source": "Live 4 Dec 18:02 Berlin: /api/v1/community?dayresult=2026-12-04&preview=1&last24=1 -> last24 pct +0.52 (Thu 3 Dec 18:00 to Fri 4 Dec 18:00, shared seg, 10 trades); floating +1.11% of balance, 5 open trades (engine). The 18:00 fact posts (60 of 60 two-year windows) went out on Facebook and LinkedIn before they could be held; Instagram, TikTok and YouTube fact posts were moved to drafts (18 Dec)."
-  },
-  {
-   "date": "2026-12-05-week",
-   "slot": "18:00",
-   "stage": "Weekly result (Saturday 18:00)",
-   "format": "Weekly result, 3 Dec style",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "This week on FTM",
-   "vote": {
-    "q": "Your week was…",
-    "a": "In profit",
-    "b": "Still building"
-   },
-   "open": "Jon: This week on FTM? Plus one point seven six percent!",
-   "scenes": [
-    [
-     "days",
-     "Jon: A slow start. Then three profit days in a row!"
-    ],
-    [
-     "auto",
-     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "/api/v1/community dayresult last24, 7 days chained (site seg), 29 Nov-5 Dec 2026",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-13-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "23 drops, 23 comebacks",
-   "vote": {
-    "q": "After a drop you…",
-    "a": "Panic",
-    "b": "Wait for the rules"
-   },
-   "open": "Jon: Twenty-three drops of ten percent or more. Twenty-three comebacks to a new high!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f10 23 of 23 drops recovered",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-08-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "The best month was a December",
-   "vote": {
-    "q": "This December, your money is…",
-    "a": "Sleeping",
-    "b": "Working"
-   },
-   "open": "Jon: The best month in seven years? A December! Plus eighty-eight percent, in one month!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f18 +88.38% Dec 2023",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-14-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "lofi",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Balanced: never below +60% a year",
-   "vote": {
-    "q": "You are more…",
-    "a": "Balanced",
-    "b": "Growth"
-   },
-   "open": "Jon: The Balanced profile. Its weakest year? Still plus sixty percent!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f50 Balanced never below +60.17% a year",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-15-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Its worst 12 months: +22.4%",
-   "vote": {
-    "q": "Your worst year was…",
-    "a": "A loss",
-    "b": "Still a gain"
-   },
-   "open": "Jon: The worst twelve months since twenty twenty? Still plus twenty-two percent!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f08 weakest 12-month stretch +22.4%",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-16-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "bright",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "2026: the smallest dip yet",
-   "vote": {
-    "q": "Small dips make you…",
-    "a": "Calm",
-    "b": "Still nervous"
-   },
-   "open": "Jon: The deepest dip of twenty twenty-six so far? Just eight percent. The smallest of any year!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f29 deepest dip in 2026 so far 8%",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-11-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "news",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Hong Kong 50: +1,638%",
-   "vote": {
-    "q": "At 3 a.m. you are…",
-    "a": "Asleep",
-    "b": "Checking charts"
-   },
-   "open": "Jon: Hong Kong opens while you sleep. FTM Machine trades it anyway. Plus one thousand six hundred and thirty-eight percent!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f39 HK50 +1,638.2% Growth Aug 2022–Oct 2026",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-17-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "news",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "+183% a year, on average",
-   "vote": {
-    "q": "Your savings grew…",
-    "a": "Under 5%",
-    "b": "Over 5%"
-   },
-   "open": "Jon: Since twenty twenty, on average, every single year. Plus one hundred and eighty-three percent!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f04 +183.4% a year compounded over 6.9 years",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-12-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "bright",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "76 of 78 half-years in profit",
-   "vote": {
-    "q": "Six months feels…",
-    "a": "Too long",
-    "b": "Short"
-   },
-   "open": "Jon: Take any six months in a row since twenty twenty. Seventy-six out of seventy-eight ended in profit!",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f47 76 of 78 six-month stretches",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-08-1800b",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
-   "audience": "people who think it is too late to start",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Every month of 2026 in profit",
-   "vote": {
-    "q": "Your 2026 so far…",
-    "a": "Up",
-    "b": "Down"
-   },
-   "open": "Jon: Twenty twenty-six. Eleven months so far. How many ended in profit?",
-   "scenes": [
-    [
-     "explain",
-     "Jon: Eleven out of eleven! Every single month of this year, in profit!"
-    ],
-    [
-     "proof",
-     "Jon: Every single trade is on our website!"
-    ],
-    [
-     "cta",
-     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f06",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-08-1800",
-   "slot": "18:00",
-   "stage": "Evening story",
-   "format": "Story video (person first, one idea, one figure at the end)",
-   "audience": "working people 40-55 who feel behind",
-   "pillar": "time",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "If you are 45",
-   "vote": {
-    "q": "The market moves while you…",
-    "a": "Sleep",
-    "b": "Work"
-   },
-   "open": "Jon: If you are forty-five, this one is for you.",
-   "scenes": [
-    [
-     "clock",
-     "Jon: Twenty working years left. Maybe."
-    ],
-    [
-     "slow",
-     "Jon: Saving alone is slow. You already know that!"
-    ],
-    [
-     "cant",
-     "Jon: But nobody can watch the market all day. Nobody!"
-    ],
-    [
-     "machine",
-     "Jon: So FTM Machine does it. Fixed rules. Your own account."
-    ],
-    [
-     "auto",
-     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
-    ],
-    [
-     "proof",
-     "Jon: Seven years tested. Seven years in profit!"
-    ],
-    [
-     "cta",
-     "Jon: Every trade is on our website. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "trust engine: 7 of 7 years in profit (All in one Growth, real ticks, Jan 2020 - Nov 2026)",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-09-0930",
-   "slot": "09:30",
-   "stage": "Morning education",
-   "format": "Story: the WhatsApp account manager (share-first)",
-   "audience": "families and anyone getting WhatsApp investment offers",
-   "pillar": "system",
-   "sound": "news",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "He messaged you first",
-   "vote": {
-    "q": "Has a \"manager\" messaged you?",
-    "a": "Yes",
-    "b": "Not yet"
-   },
-   "open": "Jon: Did a trading manager message you first? Watch this.",
-   "scenes": [
-    [
-     "ask",
-     "Jon: He told Tunde to send the money to him."
-    ],
-    [
-     "promise",
-     "Jon: Then he promised profit every single day."
-    ],
-    [
-     "stop",
-     "Jon: Tunde stopped. Nobody can promise that!"
-    ],
-    [
-     "safe",
-     "Jon: With FTM Machine the money never leaves your own account."
-    ],
-    [
-     "proof",
-     "Jon: And every single trade is on our website."
-    ],
-    [
-     "cta",
-     "Jon: Send this to your family group. Tap the link in our bio."
-    ]
-   ],
-   "source": "performance.html All in one Growth: 5,003 buys + 3,569 sells = 8,572 trades, all on the trust engine",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-09-1800",
-   "slot": "18:00",
-   "stage": "Evening story",
-   "format": "Story: the day the market fell (one figure at the end)",
-   "audience": "people who sold in fear",
-   "pillar": "emotion",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "He sold in fear",
-   "vote": {
-    "q": "When prices fall you…",
-    "a": "Panic",
-    "b": "See a chance"
-   },
-   "open": "Jon: When prices fall, do you panic?",
-   "scenes": [
-    [
-     "fear",
-     "Jon: Samir sold everything. Every single time!"
-    ],
-    [
-     "again",
-     "Jon: Last month the market fell again."
-    ],
-    [
-     "machine",
-     "Jon: But this time his machine was already selling!"
-    ],
-    [
-     "both",
-     "Jon: FTM Machine earns when prices rise and when they fall."
-    ],
-    [
-     "figure",
-     "Jon: Five thousand buys. Three and a half thousand sells!"
-    ],
-    [
-     "auto",
-     "Jon: All taken automatically, while people live their life."
-    ],
-    [
-     "cta",
-     "Jon: Every trade is on our website. Tap the link in our bio."
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f38 — performance.html All in one Growth: 5,003 buy trades, 3,569 sell trades",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-09-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 15 s story clip (face first, figure last)",
-   "audience": "people who keep gold as jewellery",
-   "pillar": "system",
-   "sound": "cinema",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Your gold just sits there",
-   "vote": {
-    "q": "Gold for you is…",
-    "a": "Jewellery",
-    "b": "An investment"
-   },
-   "open": "Jon: Your gold is sitting in a drawer.",
-   "scenes": [
-    [
-     "ours",
-     "Jon: Ours has been working since twenty twenty!"
-    ],
-    [
-     "fig",
-     "Jon: Gold alone, plus three thousand six hundred and fifty eight percent!"
-    ],
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-10-2030",
-   "slot": "20:30",
-   "stage": "TikTok clip",
-   "format": "TikTok-only 10 s clip (owner 7 Dec)",
-   "audience": "TikTok viewers who scroll fast",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "Bitcoin alone: +570%",
-   "vote": {
-    "q": "Bitcoin makes you…",
-    "a": "Nervous",
-    "b": "Curious"
-   },
-   "open": "Jon: Bitcoin, on its own, since twenty twenty. Plus five hundred and seventy percent! Up or down, fixed rules.",
-   "scenes": [
-    [
-     "cta",
-     "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f34 Bitcoin +570.4% Growth Jan 2020–Oct 2026",
-   "auto": 1
-  },
-  {
-   "date": "2026-12-11-1800",
-   "slot": "18:00",
-   "stage": "Trust engine fact",
-   "format": "Story: the sceptic who checked (one figure at the end)",
-   "audience": "sceptics who want proof",
-   "pillar": "system",
-   "sound": "drive",
-   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
-   "title": "He checked every trade",
-   "vote": {
-    "q": "A good year for you is…",
-    "a": "+10%",
-    "b": "More than that"
-   },
-   "open": "Jon: Do you believe any trading numbers you see online?",
-   "scenes": [
-    [
-     "check",
-     "Jon: Daniel did not. So he checked ours himself!"
-    ],
-    [
-     "site",
-     "Jon: Seven years of trades. Every one on our website."
-    ],
-    [
-     "figure",
-     "Jon: A typical twelve months? Plus one hundred seventy-one point nine percent!"
-    ],
-    [
-     "explain",
-     "Jon: Not the best year. Not the worst. The typical one!"
-    ],
-    [
-     "auto",
-     "Jon: All trades taken automatically, while our customers live their life."
-    ],
-    [
-     "cta",
-     "Jon: Would that be a good year for you? Vote below, and tap the link in our bio!"
-    ]
-   ],
-   "source": "social/plan/trust-facts.json f13",
-   "auto": 1
+  "note": "Morning story videos, 06:00 Berlin. Each day a DIFFERENT format and design (owner + customer view: no repetition). Every video opens with its \"open\" hook (2-4 s, big centred text, own scene), then the story, then a call to action. 30-45 s, voice Kokoro af_heart, FTM music varied each day. Scene ids are names for the day's own anim.html. Owner 20 Nov: every video must also work ON MUTE (most people scroll without sound): the idea has to be understood from the pictures and on-screen words alone; reference reel the owner liked: https://www.instagram.com/reel/Df40JzjxzUk/ (not reachable from this machine; ask the owner for a screen recording).",
+  "days": [
+    {
+      "date": "2026-11-20",
+      "stage": "1 · The problem",
+      "title": "Too busy for the markets? Meet Ada and Tom",
+      "hook": "Busy is not a reason to stay out of the markets.",
+      "scenes": [
+        [
+          "ada",
+          "Meet Ada. She's a nurse, and her day starts before sunrise."
+        ],
+        [
+          "tom",
+          "This is Tom. He works at a bank. Meetings, from morning to night."
+        ],
+        [
+          "time",
+          "Both know the markets could grow their savings. But neither of them has time to watch charts."
+        ],
+        [
+          "meet",
+          "That's why there's FTM MACHINE."
+        ],
+        [
+          "what",
+          "It takes part in the markets for you. Fixed rules, around the clock, on your own account."
+        ],
+        [
+          "life",
+          "So Ada stays with her patients. Tom stays in his meetings. And FTM MACHINE follows the markets."
+        ],
+        [
+          "cta",
+          "The markets moved today. Did your money? Start free at ftm wealth nation dot com."
+        ]
+      ],
+      "open": "Most people miss the markets for one reason. And it's not money.",
+      "format": "City story (sunrise to night)"
+    },
+    {
+      "date": "2026-11-21",
+      "stage": "1 · Learn",
+      "format": "Myth buster (quick-fire, big MYTH / FACT stamps)",
+      "title": "3 myths about automated trading",
+      "open": "Three things people believe about trading software. All three are wrong.",
+      "hook": "Myth or fact?",
+      "scenes": [
+        [
+          "m1",
+          "Myth one: you need to be an expert. Fact: FTM MACHINE does the work, you just connect your account."
+        ],
+        [
+          "m2",
+          "Myth two: the software holds your money. Fact: your money stays in your own account, in your name."
+        ],
+        [
+          "m3",
+          "Myth three: you can't stop it. Fact: you can pause any time, with one tap."
+        ],
+        [
+          "cta",
+          "Now you know. Start free at ftm wealth nation dot com."
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "stage": "1 · Learn",
+      "format": "Weekend story (party, friends, play, cook, clean, rest) + real statistics",
+      "title": "Does FTM rest at the weekend?",
+      "open": "Stop scrolling if you work Monday to Friday. This one is for you.",
+      "hook": "Stop scrolling if you work Monday to Friday.",
+      "scenes": [
+        [
+          "week",
+          "Five days a week, you give your time to work. Then the weekend comes, and it's finally yours."
+        ],
+        [
+          "party",
+          "Saturday night: music, friends, a party."
+        ],
+        [
+          "friends",
+          "Sunday: brunch with friends, then a game in the park with the kids."
+        ],
+        [
+          "home",
+          "Then cooking, a little cleaning, and a lazy nap on the sofa."
+        ],
+        [
+          "clock",
+          "You are busy living your weekend. FTM MACHINE is still in the market, working for you."
+        ],
+        [
+          "stats",
+          "In our portfolio backtest, 577 trades stayed open over a weekend. 56 percent won, and on average they made almost twice a normal trade."
+        ],
+        [
+          "best",
+          "The best weekend: the thirtieth of January, twenty twenty six. Gold fell, and FTM was already short. Plus eighteen percent by Monday morning."
+        ],
+        [
+          "live",
+          "And Bitcoin never closes. Saturday the fourteenth, live account: plus zero point six four percent."
+        ],
+        [
+          "cta",
+          "Live your weekend. FTM keeps working. Start free at ftm wealth nation dot com."
+        ]
+      ],
+      "note": "Figures: Portfolio backtest data/trades/all/100000/g2, trades open across a Saturday (577 of 6209, win rate 56.2% vs 48.7% overall, avg +0.248% vs +0.132%; best weekend Fri 30 Jan - Mon 2 Feb 2026 = +18.35% summed, gold + HK50 shorts). Live: /api/v1/community?dayresult=2026-11-14 = +0.64% (BTCUSD). Owner 21 Nov: replaces the weekly recap (recaps only on Saturdays or the last day of a month)."
+    },
+    {
+      "date": "2026-11-23",
+      "stage": "Retirement · build wealth for later",
+      "format": "Handwritten letter from the viewer's 65-year-old self, ChatGPT photos of one man at 30, 45 and 65, no voiceover",
+      "title": "A letter from you at 65",
+      "open": "A letter from you, at sixty-five.",
+      "hook": "A letter from you. Age 65.",
+      "scenes": [
+        [
+          "d1",
+          "Dear me. I'm writing to you from the year twenty sixty-one."
+        ],
+        [
+          "d2",
+          "You're thirty. You think there's still time. There is, but only if you start."
+        ],
+        [
+          "d3",
+          "Saving alone wasn't enough. Prices grew faster than my savings."
+        ],
+        [
+          "d4",
+          "What worked was a plan with fixed rules. No panic on loss days. No greed on profit days."
+        ],
+        [
+          "d5",
+          "A little every month. Every trade shown. Years, not days."
+        ],
+        [
+          "d6",
+          "Thank you for starting. Love, you, at sixty-five."
+        ],
+        [
+          "cta",
+          "FTM MACHINE. Fixed rules, tested on over six thousand trades. Start your plan for later. Link below."
+        ]
+      ],
+      "audience": "25–45, worried about their pension",
+      "brief": "social/briefs/2026-11-23-0930.md"
+    },
+    {
+      "date": "2026-11-27",
+      "stage": "Pillar · Emotion",
+      "format": "Things nobody tells you (countdown) with Runway moving shots",
+      "title": "Black Friday: the sale nobody tells you about",
+      "open": "Jessa: Black Friday. Three things nobody tells you.",
+      "hook": "You were right. You still took the small profit. Sound familiar?",
+      "scenes": [
+        [
+          "one",
+          "Jessa: One. Sixty-four percent of shoppers plan to buy most of their gifts this one weekend."
+        ],
+        [
+          "two",
+          "Jessa: Two. A fifty percent discount still means money leaving your account."
+        ],
+        [
+          "three",
+          "Ayinde: Three. My future self doesn't get a sale. Only what I start today."
+        ],
+        [
+          "machine",
+          "Ayinde: So this year, FTM MACHINE works for my future. Fixed rules, every day of the year."
+        ],
+        [
+          "watch",
+          "Charlotte: Before you buy anything, watch the live account. Every trade is shown."
+        ],
+        [
+          "cta",
+          "Charlotte: Black Friday. Did you buy on impulse, or keep your money? Tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "Owner 22 Nov: 09:30 education built on FTM's three reasons (time, emotion, system). Real figures only. Stats: NRF, 64% of US shoppers plan most holiday shopping over Thanksgiving weekend (brief, verified 23 Nov). ChatGPT images + Runway moving shots 1,2,4,6.",
+      "slot": "09:30",
+      "audience": "young workers who spend on sales",
+      "sound": "drive",
+      "voice": "ElevenLabs mixed: Jessa (American), Ayinde (British Nigerian), Charlotte (South African)",
+      "vote": {
+        "q": "Black Friday: you…",
+        "a": "Bought on impulse",
+        "b": "Kept my money"
+      }
+    },
+    {
+      "date": "week-2026-11-20",
+      "stage": "2 · Proof",
+      "format": "Weekly recap (newsroom, real figures)",
+      "title": "This week on the FTM master account",
+      "open": "Seven days, Saturday to Friday. Here is every result, good and bad.",
+      "hook": "Our week, in numbers.",
+      "scenes": [
+        [
+          "week",
+          "Here is this week on the FTM master account, day by day. Real numbers from the account."
+        ],
+        [
+          "best",
+          "The best day was Tuesday, plus 2.55 percent. The lowest day was Friday, minus 0.99 percent. We show every single one."
+        ],
+        [
+          "total",
+          "The week in total: plus 5.35 percent, from 38 closed trades."
+        ],
+        [
+          "cta",
+          "See every trade live. Start free at ftm wealth nation dot com, and follow us for every result at 11 p.m."
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-22-couple",
+      "slot": "13:00",
+      "stage": "Couple · Emotion",
+      "format": "Couple dialogue with ChatGPT photos",
+      "title": "How many times did you check?",
+      "open": "HER: Be honest. How many times did you check the markets this week?",
+      "hook": "How many times did you check the markets this week?",
+      "scenes": [
+        [
+          "confess",
+          "HIM: Mmm… maybe fifty?"
+        ],
+        [
+          "ask",
+          "HER: And how did that go?"
+        ],
+        [
+          "fear",
+          "HIM: I closed one too early because I was scared,"
+        ],
+        [
+          "anger",
+          "HIM: and jumped back in too late because I was angry."
+        ],
+        [
+          "machine",
+          "HER: FTM MACHINE took 94 trades this month. No fear. No anger. The same rules, every single time."
+        ],
+        [
+          "andq",
+          "HIM: And?"
+        ],
+        [
+          "proof",
+          "HER: November so far: plus 10.45 percent. 8 profit days, 7 loss days. Every one shown."
+        ],
+        [
+          "what",
+          "HIM: So what should I do now?"
+        ],
+        [
+          "twist",
+          "HER: You put the phone down, and come to lunch."
+        ],
+        [
+          "cta1",
+          "HIM: Free account, link in our bio."
+        ],
+        [
+          "cta2",
+          "HER: We check the results together, every evening at six. See you!"
+        ]
+      ],
+      "note": "Live account 1-21 Nov 2026: 94 closed trades, mtd +10.45%, 8 profit days, 7 loss days (dayresult 2026-11-21).",
+      "voice": "own recording (owner and his wife), social/videos/assets/2026-11-22-couple/vo/"
+    },
+    {
+      "date": "2026-11-24",
+      "slot": "09:30",
+      "stage": "Education · Time",
+      "format": "Day in the life of the machine (clock stamps)",
+      "audience": "people with a full life and no screen time",
+      "sound": "news",
+      "voice": "bf_emma",
+      "title": "The market never sleeps. You do.",
+      "vote": {
+        "q": "When do you check the markets?",
+        "a": "Every hour",
+        "b": "Only after work"
+      },
+      "open": "Three twelve a.m. You're asleep. The market isn't.",
+      "scenes": [
+        [
+          "btc",
+          "Bitcoin moves while the world sleeps. Nobody is watching."
+        ],
+        [
+          "tokyo",
+          "Eight forty. Tokyo is trading the yen, while you're stuck in traffic."
+        ],
+        [
+          "ny",
+          "Three thirty. New York opens. You're in a meeting."
+        ],
+        [
+          "gold",
+          "Seven p.m. Dinner with friends. Gold is still moving."
+        ],
+        [
+          "machine",
+          "FTM MACHINE trades five markets, twenty-four seven, with fixed rules."
+        ],
+        [
+          "proof",
+          "And every trade is public. You can watch every single one."
+        ],
+        [
+          "cta",
+          "When do you check the markets? A, every hour. B, only after work. Vote in the comments, then tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "ChatGPT images 2026-11-24-0930-01..06."
+    },
+    {
+      "date": "2026-11-24-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · Emotion",
+      "format": "News reaction (headline cards)",
+      "audience": "people who buy stocks themselves",
+      "sound": "drive",
+      "voice": "am_adam",
+      "title": "Nvidia's boss is back. Who caught the move?",
+      "news": "Nvidia reinstated Jensen Huang as CEO on 23 Nov 2026; stock nearly +30% in morning trading (CNN, CNBC, Yahoo Finance). Week to 20 Nov: Nvidia -23%, Nasdaq worst week since March 2020 (Reuters).",
+      "vote": {
+        "q": "Nvidia this month: what did you do?",
+        "a": "Sold in fear",
+        "b": "Held on",
+        "c": "Wasn't in the market"
+      },
+      "open": "Nearly thirty percent. In one morning.",
+      "scenes": [
+        [
+          "back",
+          "Yesterday, Nvidia brought its CEO back, and the stock jumped."
+        ],
+        [
+          "fear",
+          "The week before, Nvidia fell twenty-three percent. The Nasdaq had its worst week since twenty twenty. Many people sold in fear."
+        ],
+        [
+          "work",
+          "Then the move came. Fast. If you were at work, you missed it."
+        ],
+        [
+          "rules",
+          "Fear makes people sell. Fixed rules don't feel fear."
+        ],
+        [
+          "machine",
+          "FTM MACHINE trades the US Tech 100, home of Nvidia, with rules, not headlines."
+        ],
+        [
+          "cta",
+          "Nvidia this month. A, sold in fear. B, held on. C, you weren't in the market. Vote in the comments, and tap the link in our bio to watch every FTM trade."
+        ]
+      ],
+      "note": "ChatGPT images 2026-11-24-1300-01..06."
+    },
+    {
+      "date": "2026-11-25",
+      "slot": "09:30",
+      "stage": "Education · Time",
+      "format": "Statistic hook, then POV",
+      "audience": "mothers and parents at home",
+      "sound": "lofi",
+      "voice": "af_heart",
+      "title": "Mum's second shift",
+      "vote": {
+        "q": "Mums: when do you get time for money?",
+        "a": "Never",
+        "b": "Late at night"
+      },
+      "open": "Women do seventy-six percent of all unpaid care work. More than three times as much as men.",
+      "scenes": [
+        [
+          "pov",
+          "P O V: you're a mum, and your day has no break."
+        ],
+        [
+          "shift",
+          "School run. Laundry. Cooking. Cleaning. Again."
+        ],
+        [
+          "rice",
+          "And all day long, the markets kept moving."
+        ],
+        [
+          "machine",
+          "FTM MACHINE trades for you, with fixed rules, while you take care of everyone else."
+        ],
+        [
+          "yours",
+          "Your money stays in your own account. One tap pauses it."
+        ],
+        [
+          "cta",
+          "Mums, when do you get time for money? A, never. B, late at night. Vote in the comments, then tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "ILO: women do 76.2% of unpaid care work. ChatGPT images 2026-11-25-0930-01..06."
+    },
+    {
+      "date": "2026-11-26",
+      "slot": "09:30",
+      "stage": "Education · System",
+      "format": "Myth vs fact, statistic hook",
+      "audience": "students and young people",
+      "sound": "bright",
+      "voice": "am_michael",
+      "title": "Myth or fact?",
+      "vote": {
+        "q": "Which myth did you believe?",
+        "a": "Only for the rich",
+        "b": "Charts all day",
+        "c": "Give my money away"
+      },
+      "open": "Ninety-seven percent of people who day-traded for more than three hundred days lost money.",
+      "scenes": [
+        [
+          "quiz",
+          "Students, myth or fact? Investing is only for rich people."
+        ],
+        [
+          "rich",
+          "Myth. It is about rules, not riches."
+        ],
+        [
+          "charts",
+          "Myth: you must watch charts all day. FTM MACHINE does it for you, twenty-four seven, with fixed rules."
+        ],
+        [
+          "yours",
+          "Myth: you must hand your money over. It stays in your own account, in your name."
+        ],
+        [
+          "fact",
+          "Fact: loss days happen. We show every single one, and every trade."
+        ],
+        [
+          "cta",
+          "Which myth did you believe? A, only for the rich. B, charts all day. C, give my money away. Vote in the comments, then tap the link in our bio."
+        ]
+      ],
+      "note": "Chague, De-Losso & Giovannetti (2019), Day Trading for a Living?: 97% of people who day-traded Brazilian futures for more than 300 days lost money. ChatGPT images 2026-11-26-0930-01..06."
+    },
+    {
+      "date": "2026-11-25-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · website feature",
+      "format": "Race chart (compare chart)",
+      "audience": "sceptics who want proof",
+      "sound": "cinema",
+      "voice": "bm_george",
+      "title": "FTM vs Nvidia, same chart",
+      "vote": {
+        "q": "Who should we race next?",
+        "a": "Tesla",
+        "b": "Amazon",
+        "c": "Bitcoin"
+      },
+      "open": "FTM versus Nvidia. Same chart. Same days.",
+      "scenes": [
+        [
+          "built",
+          "We built a chart that puts FTM's real account next to the biggest names."
+        ],
+        [
+          "names",
+          "Apple. Microsoft. Tesla. The S and P five hundred. Gold. Bitcoin. Pick any giant, and race FTM against it."
+        ],
+        [
+          "figures",
+          "This November, FTM is up twelve point four percent. Nvidia is down twenty-four. The S and P five hundred, down five."
+        ],
+        [
+          "pub",
+          "And behind our line, every single trade is public."
+        ],
+        [
+          "pick",
+          "Pick any rival yourself, inside your account."
+        ],
+        [
+          "cta",
+          "Who should we race next? A, Tesla. B, Amazon. C, Bitcoin. Vote in the comments, then tap the link in our bio."
+        ]
+      ],
+      "note": "Compare chart data /api/v1/bench and dayresult mtd, closes to 24 Nov: FTM +12.36%, NVDA -24.07%, S&P 500 -5.00%. ChatGPT images 2026-11-25-1300-01..04."
+    },
+    {
+      "date": "2026-11-26b",
+      "slot": "09:30",
+      "stage": "Education · students",
+      "format": "Two-student story (POV dialogue) with Runway moving shots",
+      "audience": "students who work and study",
+      "sound": "lofi",
+      "voice": "ElevenLabs mixed: Dayo (Nigerian), Monika as Priya (Indian), Jon (American)",
+      "title": "Two students, one system",
+      "vote": {
+        "q": "Student life right now?",
+        "a": "Studying and working",
+        "b": "Tried trading, lost",
+        "c": "Ready for a system"
+      },
+      "open": "Jon: Almost half of students have thought about quitting because of money.",
+      "scenes": [
+        [
+          "shift",
+          "Dayo: Lectures till four. Shifts till midnight. And still, nothing left at the end of the month."
+        ],
+        [
+          "lost",
+          "Dayo: I tried trading once. I lost in two days. Never again."
+        ],
+        [
+          "friend",
+          "Monika: Same here. That's why I stopped trading myself. FTM MACHINE trades for me, around the clock, with fixed rules."
+        ],
+        [
+          "risk",
+          "Monika: Our yearly profit target is fifty-four to one hundred seventy-six percent. I chose Balanced. The biggest dip is around thirty percent."
+        ],
+        [
+          "cta",
+          "Jon: Study. Work. Rest. Let FTM MACHINE watch the market. Tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "Hook: Save the Student, National Student Money Survey 2026 (UK, 1,419 students): 46% considered dropping out over money; also reported by studentloancalculator.uk. Conservative normal drawdown range 10-20% (FTM risk profiles). Runway gen4_image + gen4_turbo shots in social/videos/assets/2026-11-26-0930s. Risk scene (owner 25 Nov): backtest 54-176% a year since 2020 (site figure, Conservative to Growth); Balanced profile, maximum dip about 30% on the newest FTM MACHINE version (owner's figure)."
+    },
+    {
+      "date": "2026-11-26-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · Thanksgiving news",
+      "format": "Family story: grandfather and grandson",
+      "audience": "families and retired people",
+      "sound": "cinema",
+      "voice": "ElevenLabs mixed: Mwika (African), Ayinde (British Nigerian), Wanjiku (Kenyan)",
+      "title": "Thankful for time",
+      "vote": {
+        "q": "Thankful for more…",
+        "a": "Time",
+        "b": "Money"
+      },
+      "open": "Ayinde: What are you thankful for, Grandpa?",
+      "scenes": [
+        [
+          "time",
+          "Mwika: Time. I spent forty years trading my time for money."
+        ],
+        [
+          "work",
+          "Mwika: Every market move happened while I was at work."
+        ],
+        [
+          "shut",
+          "Ayinde: Today Wall Street is shut for Thanksgiving. But gold, Bitcoin and Asia still move."
+        ],
+        [
+          "machine",
+          "Ayinde: That's why I use FTM MACHINE. Five markets, fixed rules, and I keep my time."
+        ],
+        [
+          "waste",
+          "Mwika: Then don't waste the one thing I didn't have."
+        ],
+        [
+          "cta",
+          "Wanjiku: Thankful for more time, or more money? Vote in the comments, then tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "Owner 23 Nov: 13:00 = today's reality through people. News: US stock markets closed 26 Nov for Thanksgiving (Fidelity, The Motley Fool holiday calendars). ChatGPT images 2026-11-26-1300-01..06."
+    },
+    {
+      "date": "2026-11-27-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · statistic",
+      "format": "Hospital story, text-led, Runway moving shots",
+      "audience": "working people who fear losing income",
+      "sound": "cinema",
+      "voice": "ElevenLabs mixed: George (British), Lia (Japanese), Ranbir (Indian)",
+      "title": "When you can't work",
+      "vote": {
+        "q": "How many incomes do you have?",
+        "a": "Just one",
+        "b": "More than one"
+      },
+      "open": "George: Day one in hospital. Day one without income.",
+      "scenes": [
+        [
+          "salary",
+          "George: Your salary needs you to show up."
+        ],
+        [
+          "stat",
+          "Lia: More than one in three adults couldn't pay a small surprise bill in cash."
+        ],
+        [
+          "hands",
+          "Lia: Most people have one income. Their own two hands."
+        ],
+        [
+          "whatif",
+          "Ranbir: What if something kept working, even on the days you can't?"
+        ],
+        [
+          "machine",
+          "Ranbir: FTM MACHINE trades with fixed rules, on your own account, every day."
+        ],
+        [
+          "proof",
+          "George: No promises. Every trade shown. Profit days and loss days."
+        ],
+        [
+          "cta",
+          "Lia: How many incomes do you have? Just one, or more than one? Vote in the comments, then tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "Statistic: Federal Reserve SHED 2025, 63% would cover a small emergency expense with cash or equivalent, so 37% could not (brief, confirmed). ChatGPT images 2026-11-27-1300-01..06 + Runway shots 1,3,5,6."
+    },
+    {
+      "date": "ad-ng-1",
+      "slot": "paid ad",
+      "stage": "Paid ad · Nigeria",
+      "format": "18 s Reels/Stories ad, Runway moving shots",
+      "audience": "working people in Nigeria",
+      "sound": "drive",
+      "voice": "ElevenLabs: Dayo (Nigerian), Ify (Nigerian), fast",
+      "title": "Stuck in traffic",
+      "vote": null,
+      "open": "Dayo: Stuck in Lagos traffic again?",
+      "scenes": [
+        [
+          "missed",
+          "Ify: The market moved. You missed it."
+        ],
+        [
+          "machine",
+          "Dayo: Now FTM Machine trades for me. Fixed rules. No emotions."
+        ],
+        [
+          "own",
+          "Ify: On your own account. In your name. Pause any time."
+        ],
+        [
+          "cta",
+          "Dayo: Watch the live account first. Tap Learn more."
+        ]
+      ],
+      "note": "Owner 27 Nov: first paid ad, Nigeria (India excluded: Meta requires SEBI registration since 31 Jul 2025). Meta finance rules: no return figures or promises, software framing, risk line on screen."
+    },
+    {
+      "date": "ad-ng-2",
+      "slot": "paid ad",
+      "stage": "Paid ad · Nigeria",
+      "format": "14 s Reels/Stories ad, fast cuts: Lagos traffic, fuel queue, market stall",
+      "audience": "working people in Nigeria",
+      "sound": "drive",
+      "voice": "ElevenLabs: Dayo, Ayinde, Ngozi, Ify (Nigerian), speed 1.2",
+      "title": "Traffic, fuel queue, shop all day",
+      "vote": null,
+      "open": "Dayo: Stuck in Lagos traffic?",
+      "scenes": [
+        [
+          "fuel",
+          "Ayinde: Hours in a fuel queue?"
+        ],
+        [
+          "shop",
+          "Ngozi: Busy at your shop all day?"
+        ],
+        [
+          "missed",
+          "Ify: Gold moves. You miss it."
+        ],
+        [
+          "machine",
+          "Dayo: FTM Machine trades for you. Fixed rules. No emotions."
+        ],
+        [
+          "cta",
+          "Ify: See every trade. Tap Learn more."
+        ]
+      ],
+      "note": "Owner 27 Nov: replaces ad-ng-1 for the first Meta ad; more Nigerian everyday scenes, faster voices, still 14 s. Meta finance rules: no return figures or promises, software framing, risk line on screen. Link ftmwealthnation.com/?start=adng"
+    },
+    {
+      "date": "2026-11-28",
+      "slot": "09:30",
+      "stage": "Education · system",
+      "format": "Honest worst day, then the comeback (figures-led, animated stills)",
+      "audience": "sceptics who want proof",
+      "sound": "bright",
+      "voice": "ElevenLabs mixed: Charlotte (South African), Andy Lin (Chinese), Dayo (Nigerian)",
+      "title": "Our worst day this month",
+      "vote": {
+        "q": "After 2 loss days, you…",
+        "a": "Quit",
+        "b": "Stay with the rules"
+      },
+      "open": "Charlotte: Minus three point four three percent. Our worst day this month.",
+      "scenes": [
+        [
+          "again",
+          "Andy Lin: Three days later? Minus three point three eight. Again."
+        ],
+        [
+          "quit",
+          "Dayo: Most people quit right there. Or trade harder to win it back."
+        ],
+        [
+          "rules",
+          "Charlotte: FTM Machine did neither. Same rules. Next day."
+        ],
+        [
+          "best",
+          "Andy Lin: Three days after that second drop? Plus ten point one six percent. In one day."
+        ],
+        [
+          "month",
+          "Dayo: November so far, by Friday: plus seven point six percent."
+        ],
+        [
+          "cta",
+          "Charlotte: After two loss days, would you quit, or stay with the rules? Vote below, then tap the link in our bio."
+        ]
+      ],
+      "note": "Live figures from the community dayresult API on 27 Nov 21:40 Berlin (mtd +7.6%, 6 Nov -3.43%, 9 Nov -3.38%, 12 Nov +10.16%). Day counts left out (owner 27 Nov: amplify the winning side). Runway credits empty (2 left): stills with slow zoom."
+    },
+    {
+      "date": "2026-11-28-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · statistic",
+      "format": "Mother and daughter at a Lagos market (inflation story)",
+      "audience": "people in high-inflation countries and anyone saving cash",
+      "sound": "drive",
+      "voice": "ElevenLabs mixed: Ngozi (Nigerian), Ify (Nigerian), Sarah (American)",
+      "title": "Inflation is eating your savings",
+      "vote": {
+        "q": "What hurts most right now?",
+        "a": "Food prices",
+        "b": "Rent"
+      },
+      "open": "Ngozi: My savings are shrinking. Quietly. Every single day.",
+      "scenes": [
+        [
+          "rates",
+          "Sarah: Inflation in Nigeria: fourteen percent. On food: nineteen. Even Europe: four percent."
+        ],
+        [
+          "less",
+          "Ngozi: Same money, less bread, less fuel. And saving alone is not growing."
+        ],
+        [
+          "daughter",
+          "Ify: Mama, FTM Machine trades with fixed rules, and every single trade is public."
+        ],
+        [
+          "backtest",
+          "Sarah: Backtest, 2020 to 2026: seven of seven years in profit."
+        ],
+        [
+          "cta",
+          "Ify: What hurts most right now? Food prices, or rent? Vote below, then tap the link in our bio to create your account."
+        ]
+      ],
+      "note": "Nigeria Oct 2026 14.06%, food 19.13% (NBS via Nairametrics, Economic Confidential); euro area Oct 4.0% flash (Eurostat via Trading Economics, investingLive). US 10-year cash line dropped (not re-verified). Runway credits empty: stills with slow zoom."
+    },
+    {
+      "date": "week-2026-11-27",
+      "stage": "2 · Proof",
+      "format": "Weekly recap (newsroom, real figures)",
+      "title": "This week on FTM",
+      "open": "Seven days, Saturday to Friday. Here is the week, day by day.",
+      "hook": "Our week, in numbers.",
+      "scenes": [
+        [
+          "week",
+          "Here is this week on FTM, day by day. Real numbers from the account."
+        ],
+        [
+          "best",
+          "The best day was Wednesday, plus 2.61 percent, and the lowest was Thursday, minus 2.60 percent."
+        ],
+        [
+          "total",
+          "The week in total: minus 3.40 percent, from 59 closed trades, and November so far: plus 7.59 percent."
+        ],
+        [
+          "cta",
+          "Every trade is on our website. Tap the link in our bio to create your account, and follow for the last 24 hours on FTM at 6 p.m."
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "slot": "09:30",
+      "stage": "Education · system",
+      "format": "Year-by-year time-lapse of the backtest (animated bars over calm stills)",
+      "audience": "everyone, a calm Sunday watch",
+      "sound": "cinema",
+      "voice": "ElevenLabs mixed: Lee (Malaysian Chinese), Mwika (African), Jon (American)",
+      "title": "7 years. 7 profitable years.",
+      "vote": {
+        "q": "Which year would you start?",
+        "a": "2020",
+        "b": "Today"
+      },
+      "open": "Lee: Seven years, seven profitable years.",
+      "scenes": [
+        [
+          "y2020",
+          "Mwika: Twenty twenty, a pandemic, and still over one hundred percent."
+        ],
+        [
+          "y2022",
+          "Jon: Twenty twenty-two, markets fell all year, plus two hundred and eighty percent."
+        ],
+        [
+          "y2025",
+          "Lee: Twenty twenty-five, the best year, plus three hundred and seventeen percent."
+        ],
+        [
+          "bars",
+          "Mwika: Every year from 2020 to 2026 ended in profit, in our backtest."
+        ],
+        [
+          "dip",
+          "Jon: The deepest fall along the way, minus thirty-seven percent, and we show that too."
+        ],
+        [
+          "trades",
+          "Lee: Six thousand two hundred and nine trades, every one on our trust engine."
+        ],
+        [
+          "cta",
+          "Mwika: Which year would you have started, 2020 or today? Vote below, then tap the link in our bio."
+        ]
+      ],
+      "note": "Backtest Portfolio Growth by year from the homepage data (PR in index.html): 2020 +103.84, 2021 +56.35, 2022 +280.94, 2023 +210.65, 2024 +98.74, 2025 +317.94, 2026 +215.21 (so far); max drawdown -36.91%; 6,209 trades. Runway credits empty (2): stills with slow zoom."
+    },
+    {
+      "date": "2026-11-29-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · website feature",
+      "format": "Texting story between two friends (affiliate programme)",
+      "audience": "young people with a following, side income",
+      "sound": "lofi",
+      "voice": "ElevenLabs mixed: Ify (Nigerian), Jessa (American), Ran (Filipino)",
+      "title": "She earns when her friends subscribe",
+      "vote": {
+        "q": "Your first referral?",
+        "a": "A friend",
+        "b": "Family"
+      },
+      "open": "Jessa: Wait, seriously, you get paid every time I subscribe?",
+      "scenes": [
+        [
+          "ten",
+          "Ify: Yep, ten percent of every single subscription payment you make."
+        ],
+        [
+          "renew",
+          "Jessa: And when I renew?"
+        ],
+        [
+          "renew2",
+          "Ify: Every renewal too, for as long as you stay."
+        ],
+        [
+          "master",
+          "Ify: At ten paying customers I become a Master affiliate, so twenty percent."
+        ],
+        [
+          "usdt",
+          "Ify: Paid every month in USDT, or I put it straight into FTM."
+        ],
+        [
+          "code",
+          "Ify: And you get five percent off your first payment with my code."
+        ],
+        [
+          "cta",
+          "Ran: Your first referral, a friend or family? Vote below, then tap the link in our bio to apply."
+        ]
+      ],
+      "note": "Affiliate terms as on the site: 10% of every subscription payment, Master affiliates 20% (automatic at 10 paying customers), paid monthly in USDT or invested in FTM, 5% off the first payment with the code. Runway credits empty: stills with slow zoom."
+    },
+    {
+      "date": "2026-11-29-1800",
+      "slot": "18:00",
+      "format": "Last 24 hours (small profit day)",
+      "pct": 0.36,
+      "vote": {
+        "q": "What builds wealth?",
+        "a": "Small wins that add up",
+        "b": "One big bet"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "slot": "09:30",
+      "stage": "Pillar · Time",
+      "format": "Did you catch this? Pension letter eye-opener (one family, emotional)",
+      "audience": "30–55, working people with a pension",
+      "sound": "house",
+      "voice": "ElevenLabs mixed: Monika (Indian), George (British), Wanjiku (Kenyan), Ranbir (Indian); natural pace 1.05, energetic",
+      "title": "Have you opened your pension letter?",
+      "vote": {
+        "q": "In 2040 you'll be…",
+        "a": "Under 50",
+        "b": "Over 50"
+      },
+      "open": "Monika: Have you actually opened your pension letter?",
+      "scenes": [
+        [
+          "quiet",
+          "George: That number at the bottom. Most people go quiet."
+        ],
+        [
+          "stat",
+          "Wanjiku: Only thirty-five percent of working adults think their retirement is on track."
+        ],
+        [
+          "kids",
+          "George: The kids keep growing. Time keeps moving."
+        ],
+        [
+          "machine",
+          "Ranbir: FTM Machine trades by fixed rules, on your own account, day and night. Pause it any time."
+        ],
+        [
+          "cta",
+          "Monika: How old will you be in twenty forty? Vote below, and tap the link in our bio."
+        ]
+      ],
+      "source": "US Federal Reserve, SHED 2025 (35% of non-retired adults think their retirement savings are on track)"
+    },
+    {
+      "date": "2026-11-30-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · Cyber Monday",
+      "format": "Cyber Monday contrast: things you buy vs time you buy back (own animation over two images)",
+      "audience": "working people shopping today",
+      "sound": "bright",
+      "voice": "ElevenLabs mixed: Sarah (American), Ayinde (British Nigerian), Charlotte (South African); natural pace, energetic",
+      "title": "This Cyber Monday, buy back your time",
+      "vote": {
+        "q": "Your Cyber Monday buy?",
+        "a": "Another gadget",
+        "b": "My time back"
+      },
+      "open": "Sarah: It's Cyber Monday. Everyone is buying something today.",
+      "scenes": [
+        [
+          "gadget",
+          "Ayinde: A new phone. New shoes. Forgotten by January."
+        ],
+        [
+          "time",
+          "Charlotte: What if this year, you bought back your time?"
+        ],
+        [
+          "machine",
+          "Ayinde: FTM Machine trades five markets around the clock, while you get on with your day."
+        ],
+        [
+          "sale",
+          "Sarah: And right now, every plan is up to fifty percent off."
+        ],
+        [
+          "cta",
+          "Charlotte: Another gadget, or your time back? Vote below, and tap the link in our bio."
+        ]
+      ],
+      "note": "Owner 29 Nov: no results posts until the 1 Dec month summary, so the brief's November recap is replaced by Cyber Monday. Sale = site banner: up to 50% off every plan until 1 January 2028."
+    },
+    {
+      "date": "ad-ng-3",
+      "slot": "paid ad",
+      "stage": "Paid ad · Nigeria",
+      "format": "14 s emotional arc: the daily grind (traffic, fuel queue, shop till night) → the market moves without you → relief: FTM MACHINE works for you → more time for family",
+      "audience": "working people in Nigeria",
+      "sound": "cinema",
+      "voice": "ElevenLabs: Ifeoma (bright Nigerian, ads) + Tolu (energetic Nigerian); natural pace 1.0, style 0.75",
+      "title": "More time for family",
+      "vote": null,
+      "open": "Ifeoma: Up at five every morning.",
+      "scenes": [
+        [
+          "fuel",
+          "Ifeoma: Hours in fuel queues."
+        ],
+        [
+          "shop",
+          "Ifeoma: On your feet till night."
+        ],
+        [
+          "missed",
+          "Ifeoma: And the market moves without you."
+        ],
+        [
+          "machine",
+          "Ifeoma: Now FTM Machine works for you."
+        ],
+        [
+          "cta",
+          "Tolu: More time for family. Start today."
+        ]
+      ],
+      "note": "Owner 28-29 Nov: the old ad was too fast, had no emotion, the voices sounded low and tired, and said 'gold moves'. This one: slower natural pace, brighter voices, an emotional arc (grind → missing out → relief → family), 'the market moves', sharper picture, still about 14 s. Paid-ad risk line on the end card."
+    },
+    {
+      "date": "2026-12-01",
+      "slot": "09:30",
+      "stage": "Pillar · Time",
+      "format": "Countdown: 744 hours in December",
+      "audience": "people with a full-time job",
+      "sound": "drive",
+      "voice": "ElevenLabs mixed: Jon (American), Lia (Japanese)",
+      "title": "744 hours",
+      "vote": {
+        "q": "Where do your hours go?",
+        "a": "Work",
+        "b": "Family"
+      },
+      "open": "Jon: December has seven hundred and forty-four hours.",
+      "scenes": [
+        [
+          "work",
+          "Lia: You work about a hundred and seventy of them."
+        ],
+        [
+          "sleep",
+          "Jon: You sleep around two hundred and thirty."
+        ],
+        [
+          "rest",
+          "Lia: The markets keep moving through most of the rest."
+        ],
+        [
+          "who",
+          "Jon: So who is watching for you?"
+        ],
+        [
+          "machine",
+          "Lia: FTM Machine. Fixed rules, day and night, on your own account."
+        ],
+        [
+          "cta",
+          "Jon: Where do your hours go? Vote below, and tap the link in our bio."
+        ]
+      ],
+      "note": "December plan; no ChatGPT images in by the evening, so earlier FTM pictures are used (plan rule)."
+    },
+    {
+      "date": "2026-12-01-1300",
+      "slot": "13:00",
+      "stage": "Today's reality · Giving Tuesday",
+      "format": "Text-on-screen story: a mother's evenings, the gift of time",
+      "audience": "parents",
+      "sound": "lofi",
+      "voice": "ElevenLabs mixed: Wanjiku (Kenyan), George (British)",
+      "title": "The gift of time",
+      "vote": {
+        "q": "Best gift this year?",
+        "a": "Time together",
+        "b": "Something new"
+      },
+      "open": "Wanjiku: Today is Giving Tuesday.",
+      "scenes": [
+        [
+          "overtime",
+          "Wanjiku: Every evening, Mum gives her time to overtime."
+        ],
+        [
+          "asleep",
+          "Wanjiku: The kids want to play. She is already asleep."
+        ],
+        [
+          "night",
+          "George: What if the market worked the night shift instead?"
+        ],
+        [
+          "machine",
+          "George: FTM Machine trades on her own account. She can pause it any time."
+        ],
+        [
+          "gift",
+          "George: The best gift this year? Time back."
+        ],
+        [
+          "cta",
+          "George: Time together, or something new? Vote below, and tap the link in our bio."
+        ]
+      ],
+      "note": "Giving Tuesday = 1 Dec 2026 (Tuesday after US Thanksgiving, 26 Nov). Earlier FTM pictures used (no ChatGPT images in)."
+    },
+    {
+      "date": "2026-12-01-nov",
+      "slot": "09:30",
+      "stage": "Monthly results · November",
+      "format": "Month in numbers: own animation, counters, calendar, profit factor (owner 1 Dec: every month the 9:30 post on the 1st is last month's results)",
+      "audience": "everyone: sceptics who want proof first",
+      "sound": "drive",
+      "voice": "ElevenLabs v3, one voice all through: Jon (American), owner 1 Dec: \"use that voice all through the video\"; amplified ad mix",
+      "title": "November: closed in profit",
+      "vote": {
+        "q": "Your December?",
+        "a": "Keep watching",
+        "b": "Start with FTM today"
+      },
+      "open": "Jon: November is done... and FTM Machine closed it in PROFIT!",
+      "scenes": [
+        [
+          "result",
+          "Jon: Plus five point three six percent. In ONE month!"
+        ],
+        [
+          "auto",
+          "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+        ],
+        [
+          "best",
+          "Jon: The best day? Plus ten point one six percent. In a single day!"
+        ],
+        [
+          "pf",
+          "Jon: Profit factor: one point one eight. The wins were bigger than the losses!"
+        ],
+        [
+          "gold",
+          "Jon: Gold, Bitcoin, Hang Seng, all in profit. No fear. No greed. Fixed rules, around the clock!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website. And the backtest? Seven out of seven years in profit!"
+        ],
+        [
+          "cta",
+          "Jon: Everyone who waited missed November. Don't miss December! Keep watching from the side, or start with FTM today? Tap the link in our bio, now!"
+        ]
+      ],
+      "source": "Live: /api/v1/community?dayresult=2026-11-30&preview=1 (mtd +5.36%, cal best day 12 Nov +10.16%); profit factor 1.18 and avg win/avg loss 1.17 from November's closed trades (calendar month, Berlin); backtest 7 of 7 years (Portfolio 2020-2026).",
+      "note_auto": "Owner 1 Dec 07:40: every video says that every trade and profit was made automatically: \"All trades taken in our customers' accounts automatically, while they live their life\" (right after the result)."
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "09:30",
+      "stage": "Pillar · Emotion",
+      "format": "POV: Detty December, then January",
+      "audience": "young Nigerians in Lagos",
+      "sound": "bright",
+      "voice": "Jon only",
+      "title": "Detty December",
+      "vote": {
+        "q": "Your December plan?",
+        "a": "Enjoy it all",
+        "b": "Enjoy + build"
+      },
+      "open": "POV: it's Detty December!",
+      "scenes": [
+        [
+          "party",
+          "Owambe on Saturday. Beach on Sunday. Repeat!"
+        ],
+        [
+          "january",
+          "Then January walks in."
+        ],
+        [
+          "bills",
+          "Rent. School fees. And the account says hello."
+        ],
+        [
+          "work",
+          "This year, let something work while you enjoy!"
+        ],
+        [
+          "machine",
+          "FTM Machine. Your own account, fixed rules, day and night."
+        ],
+        [
+          "cta",
+          "Your December plan? Vote below, and tap the link in our bio."
+        ]
+      ],
+      "note": "December plan; no ChatGPT images in by the evening, so earlier FTM pictures are used (plan rule). Jon only (owner 1 Dec)."
+    },
+    {
+      "date": "2026-12-02-1300",
+      "slot": "13:00",
+      "stage": "Website feature · Compare chart",
+      "format": "Proof: don't believe us, compare us",
+      "audience": "sceptics who want proof",
+      "sound": "news",
+      "voice": "Jon only",
+      "title": "Compare us",
+      "vote": {
+        "q": "What do you compare?",
+        "a": "Stocks",
+        "b": "Bitcoin"
+      },
+      "open": "Don't believe us. Compare us!",
+      "scenes": [
+        [
+          "chart",
+          "Inside your FTM account there's a compare chart."
+        ],
+        [
+          "names",
+          "FTM next to Nvidia, Apple, Bitcoin and gold."
+        ],
+        [
+          "scale",
+          "Same period. Same scale. You decide."
+        ],
+        [
+          "public",
+          "And every trade behind it is public."
+        ],
+        [
+          "cta",
+          "What would you compare? Vote below, and tap the link in our bio."
+        ]
+      ],
+      "note": "Shows the compare tool only (market names, no figures or lines that cannot be checked). Earlier FTM pictures (plan rule). Jon only."
+    },
+    {
+      "date": "2026-12-03",
+      "slot": "09:30",
+      "stage": "Pillar · Time",
+      "format": "Day in the life of the machine: world clock",
+      "audience": "people in different time zones, busy people",
+      "sound": "news",
+      "voice": "Jon only",
+      "title": "While you sleep",
+      "vote": {
+        "q": "When do you check?",
+        "a": "Morning",
+        "b": "Night"
+      },
+      "open": "Two in the morning in Lagos. You're asleep!",
+      "scenes": [
+        [
+          "mumbai",
+          "Sunrise in Mumbai. The markets are already moving!"
+        ],
+        [
+          "london",
+          "Nine o'clock in London. Gold wakes up!"
+        ],
+        [
+          "machine",
+          "FTM Machine follows all of it, on your own account!"
+        ],
+        [
+          "rules",
+          "Fixed rules. No sleep needed!"
+        ],
+        [
+          "cta",
+          "When do you check? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "note": "No ChatGPT images for 3 Dec by the evening, so earlier FTM pictures are used (plan rule). Jon only."
+    },
+    {
+      "date": "2026-12-03-1300",
+      "slot": "13:00",
+      "stage": "Reality · Mothers",
+      "format": "Text-on-screen story",
+      "audience": "mothers who do it all",
+      "sound": "cinema",
+      "voice": "Jon only",
+      "title": "January school fees",
+      "vote": {
+        "q": "January is…",
+        "a": "Ready",
+        "b": "Not yet"
+      },
+      "open": "Every January, the same list!",
+      "scenes": [
+        [
+          "fees",
+          "School fees. Uniforms. Books."
+        ],
+        [
+          "jobs",
+          "She works two jobs. No time for charts!"
+        ],
+        [
+          "machine",
+          "So she let FTM Machine do the watching!"
+        ],
+        [
+          "own",
+          "It's her own account, in her name. And she can pause it whenever she wants!"
+        ],
+        [
+          "plan",
+          "Plan for January in December!"
+        ],
+        [
+          "cta",
+          "Is your January ready? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "note": "Earlier FTM pictures of one mother (25 Nov set), no ChatGPT images in. Jon only."
+    },
+    {
+      "date": "2026-12-04",
+      "slot": "09:30",
+      "stage": "Share-first · copied skeleton",
+      "format": "Two friends, one decision (skeleton of a 3.2M-view TikTok: same job, same raises, years later only one has a house)",
+      "audience": "Nigerians saving in naira; sent to the friend who still does",
+      "sound": "drive",
+      "voice": "Jon only",
+      "title": "Two friends, same salary, January 2020",
+      "vote": {
+        "q": "Your savings are in…",
+        "a": "Naira",
+        "b": "Dollars"
+      },
+      "news": "CBN official rate: ₦307/$ in January 2020 (FMDQ, CBN monthly table) vs about ₦1,350/$ in November 2026 (abokiforex, techeconomy.ng): naira savings buy 77% fewer dollars.",
+      "open": "Two friends. Same job. Same salary. January 2020!",
+      "scenes": [
+        [
+          "split",
+          "One saved in naira. One saved in dollars!"
+        ],
+        [
+          "naira",
+          "Today, the naira savings have lost most of their dollar value!"
+        ],
+        [
+          "dollars",
+          "The dollar savings? Still dollars!"
+        ],
+        [
+          "reveal",
+          "And the same fixed rules, tested on real market ticks since January 2020? Plus one hundred and thirty-two thousand percent. Seven of seven years in profit. FTM Machine!"
+        ],
+        [
+          "turn",
+          "Same job. Same salary. Different decision!"
+        ],
+        [
+          "cta",
+          "Where are your savings? Vote below, and send this to the friend still saving in naira!"
+        ]
+      ],
+      "note": "Viral research 3 Dec: FTM named only in the last 20%; the payoff is at the end; the first 80% is the viewer's own money. Figures: CBN rate verified in two sources; +132,410% = trust engine Growth, All in one."
+    },
+    {
+      "date": "2026-12-03-18",
+      "slot": "18:00",
+      "stage": "Profit day · last 24 hours",
+      "format": "6 p.m. result on a profit day (owner 3 Dec: every profit day gets the 6 p.m. result, floating included)",
+      "audience": "everyone: sceptics who want proof",
+      "sound": "drive",
+      "voice": "Jon only, faster (VO_TEMPO 1.12), music clearly under the voice",
+      "title": "Last 24 hours: profit",
+      "vote": {
+        "q": "Tomorrow at 6 p.m. you are…",
+        "a": "Still watching",
+        "b": "In with FTM"
+      },
+      "open": "Jon: The last twenty-four hours on FTM? PROFIT!",
+      "scenes": [
+        [
+          "result",
+          "Jon: Plus two point three four percent. Closed, in profit!"
+        ],
+        [
+          "auto",
+          "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+        ],
+        [
+          "live",
+          "Jon: And it's not over! Eleven trades still open, plus three point nine two percent, running in profit right now!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Tomorrow at six, are you still watching, or in with us? Tap the link in our bio!"
+        ]
+      ],
+      "source": "Live 3 Dec 18:20 Berlin: /api/v1/community?dayresult=2026-12-03&preview=1&last24=1 -> last24 pct +2.34 (Wed 2 Dec 18:00 to Thu 3 Dec 18:00, shared seg); floating +3.92% of balance, 11 open trades (engine)."
+    },
+    {
+      "date": "2026-12-04-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Two identical people, one difference (share-first)",
+      "audience": "Nigerians saving in naira",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Two friends. Same salary.",
+      "vote": {
+        "q": "Your savings are in…",
+        "a": "Naira",
+        "b": "Dollars"
+      },
+      "open": "Jon: Two friends. Same job. Same salary. January twenty twenty!",
+      "scenes": [
+        [
+          "split",
+          "Jon: One saved in naira. One saved in dollars. Today?"
+        ],
+        [
+          "naira",
+          "Jon: The naira savings buy seventy-seven percent fewer dollars!"
+        ],
+        [
+          "reveal",
+          "Jon: And the same fixed rules, tested on real market ticks since twenty twenty? Plus one hundred thirty-two thousand percent!"
+        ],
+        [
+          "turn",
+          "Jon: Same job. Same salary. Different decision!"
+        ],
+        [
+          "cta",
+          "Jon: Where are your savings? Vote below, and send this to the friend still saving in naira!"
+        ]
+      ],
+      "source": "₦307/$ CBN official Jan 2020 (FMDQ, CBN monthly table 306.96) vs about ₦1,350/$ Nov 2026 (abokiforex 10 Nov, techeconomy.ng): 307/1350 = 0.227 -> 77% fewer dollars. +132,410% trust-facts f01.",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-05-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Unpopular opinion",
+      "audience": "people who trade on emotion",
+      "pillar": "emotion",
+      "sound": "news",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Your feelings are a bad broker",
+      "vote": {
+        "q": "Your weak spot?",
+        "a": "Fear",
+        "b": "Greed",
+        "c": "Revenge"
+      },
+      "open": "Jon: Unpopular opinion. Your feelings are a bad broker!",
+      "scenes": [
+        [
+          "fear",
+          "Jon: Fear sells too early!"
+        ],
+        [
+          "greed",
+          "Jon: Greed holds too long!"
+        ],
+        [
+          "revenge",
+          "Jon: And revenge trades at two in the morning!"
+        ],
+        [
+          "turn",
+          "Jon: FTM Machine has no feelings. Just fixed rules, in your own account!"
+        ],
+        [
+          "cta",
+          "Jon: What is your weak spot? Fear, greed, or revenge? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-05-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Profit weeks since 2020",
+      "vote": {
+        "q": "Your best week was…",
+        "a": "This year",
+        "b": "Still coming"
+      },
+      "open": "Jon: It's Saturday. So how many weeks did FTM Machine end in profit since twenty twenty?",
+      "scenes": [
+        [
+          "explain",
+          "Jon: Not every week wins. But the profit weeks add up, year after year!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f28",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-06-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Explain like I am 12 (dialogue)",
+      "audience": "older people and their families",
+      "pillar": "system",
+      "sound": "lofi",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Grandpa asks",
+      "vote": {
+        "q": "Who asks you about money?",
+        "a": "Parents",
+        "b": "Friends"
+      },
+      "open": "Jon: Grandpa asked me. So what is this robot trader of yours?",
+      "scenes": [
+        [
+          "rules",
+          "Jon: It follows fixed rules, Grandpa. Like your recipes!"
+        ],
+        [
+          "money",
+          "Jon: And who holds the money? You do. It is your own broker account!"
+        ],
+        [
+          "stop",
+          "Jon: And if I want to stop? One tap!"
+        ],
+        [
+          "proof",
+          "Jon: And every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: Send this to someone who asks you about money. Tap the link in our bio!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-06-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "2020: +218.05%",
+      "vote": {
+        "q": "In 2020 you were…",
+        "a": "Scared",
+        "b": "Ready"
+      },
+      "open": "Jon: Twenty twenty. The world stopped. FTM Machine kept going. Plus two hundred eighteen percent!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: Its first tested year. Every trade by fixed rules, while people stayed at home!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f12",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-04-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Any 2 years since 2020: profit",
+      "vote": {
+        "q": "You invest for…",
+        "a": "A few months",
+        "b": "Years"
+      },
+      "open": "Jon: Pick any two years since twenty twenty. All sixty of them? Profit!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: Even the weakest two-year stretch still made plus three hundred twenty-two percent!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f19",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-07-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "POV",
+      "audience": "night-shift workers",
+      "pillar": "time",
+      "sound": "cinema",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "POV: 12-hour night shift",
+      "vote": {
+        "q": "You work…",
+        "a": "Days",
+        "b": "Nights"
+      },
+      "open": "Jon: P O V. Twelve-hour night shift!",
+      "scenes": [
+        [
+          "locker",
+          "Jon: Three in the morning. Your phone is in the locker!"
+        ],
+        [
+          "market",
+          "Jon: The market moves. You never see it!"
+        ],
+        [
+          "machine",
+          "Jon: FTM Machine does. By fixed rules, in your own account!"
+        ],
+        [
+          "morning",
+          "Jon: You finish your shift. Every trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: Do you work days or nights? Vote below, and tag someone on nights this week!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-07-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Not luck: discipline",
+      "vote": {
+        "q": "You cut losses…",
+        "a": "Fast",
+        "b": "Too late"
+      },
+      "open": "Jon: The secret of FTM Machine is not luck. It is this!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: Small losses, bigger wins, eight thousand five hundred times. That is discipline!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f21",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-10-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "News: gold fell from its record",
+      "audience": "people who buy on hype",
+      "pillar": "emotion",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Gold fell a third from its record",
+      "vote": {
+        "q": "You buy when…",
+        "a": "Everyone talks",
+        "b": "Rules say so"
+      },
+      "open": "Jon: January. Gold hits a record. Everyone is buying!",
+      "scenes": [
+        [
+          "fall",
+          "Jon: December? About a third lower!"
+        ],
+        [
+          "fomo",
+          "Jon: The people who bought because everyone was talking? They bought the top!"
+        ],
+        [
+          "sell",
+          "Jon: FTM Machine does not follow the crowd. It can buy, and it can sell. Three and a half thousand sell trades in its seven-year test!"
+        ],
+        [
+          "cta",
+          "Jon: Do you buy when everyone talks, or when the rules say so? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "Gold record high late January 2026 about $5,600/oz (Trading Economics 5,608; WiseVoter 5,595); 3 Dec 2026 spot about $3,740 (AOL, BigGo Finance) = about one third lower (WiseVoter: about 33% below). FTM sells: 3,569 sell trades (trust-facts f38).",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-10-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "55 days to a new high",
+      "vote": {
+        "q": "After a drop you…",
+        "a": "Give up",
+        "b": "Stay the course"
+      },
+      "open": "Jon: The deepest drop in seven years. How long until a new high? Fifty-five days!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: The rules did not change. They never do. And every drop since then recovered too!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f33",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-11-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Money then vs now",
+      "audience": "Nigerian savers",
+      "pillar": "system",
+      "sound": "news",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Your money is melting",
+      "vote": {
+        "q": "Your money is…",
+        "a": "Sitting still",
+        "b": "Working"
+      },
+      "open": "Jon: Your money is melting, and you cannot even see it!",
+      "scenes": [
+        [
+          "cpi",
+          "Jon: Prices in Nigeria rose fourteen percent in one year. Food, nineteen percent!"
+        ],
+        [
+          "still",
+          "Jon: Money that sits still buys less every single year!"
+        ],
+        [
+          "work",
+          "Jon: Put it to work. FTM Machine trades five markets by fixed rules, in your own account!"
+        ],
+        [
+          "cta",
+          "Jon: Is your money sitting still, or working? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "NBS: headline inflation 14.06% year on year in October 2026 (Ecofin Agency, P.M. News, Rio Times, 16 Nov 2026); food inflation 19.13%.",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-08-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "News reaction: recession fears (FTM as the light)",
+      "audience": "working people worried about a recession",
+      "pillar": "emotion",
+      "sound": "cinema",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Recession fears? Be the lighthouse",
+      "vote": {
+        "q": "Recession news makes you…",
+        "a": "Panic",
+        "b": "Plan"
+      },
+      "open": "Jon: Recession. The word everyone is searching right now!",
+      "scenes": [
+        [
+          "imf",
+          "Jon: Even the International Monetary Fund warned the world could slip to the edge of one!"
+        ],
+        [
+          "panic",
+          "Jon: In a storm, most people panic. They sell at the bottom!"
+        ],
+        [
+          "year",
+          "Jon: Twenty twenty-two. Stocks fell almost twenty percent. FTM Machine, tested on real ticks?"
+        ],
+        [
+          "light",
+          "Jon: Rules do not panic. When the storm comes, be the lighthouse!"
+        ],
+        [
+          "cta",
+          "Jon: Does recession news make you panic, or plan? Vote below. Tap the link in our bio!"
+        ]
+      ],
+      "source": "IMF April 2026 outlook: warned the world could be pushed to the edge of recession if the oil shock lasts (CommBank newsroom, Gulf News). S&P 500 2022: -19.4% (price). FTM 2022 backtest +95.97% (trust-facts f22).",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-12-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "\"This is us\" money joke",
+      "audience": "families and young workers",
+      "pillar": "time",
+      "sound": "bright",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Me in December vs me in January",
+      "vote": {
+        "q": "January hits you with…",
+        "a": "Rent",
+        "b": "School fees",
+        "c": "Both"
+      },
+      "open": "Jon: Me in December!",
+      "scenes": [
+        [
+          "jan",
+          "Jon: Me in January. Rent. School fees. Empty account!"
+        ],
+        [
+          "machine",
+          "Jon: FTM Machine has no December mood. It follows the same fixed rules in December and in January!"
+        ],
+        [
+          "proof",
+          "Jon: In its seven-year test, every single month of twenty twenty-six ended in profit!"
+        ],
+        [
+          "cta",
+          "Jon: What hits you in January? Rent, school fees, or both? Tag the friend who needs this!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-12-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "The best single week",
+      "vote": {
+        "q": "This week you…",
+        "a": "Watched charts",
+        "b": "Lived your life"
+      },
+      "open": "Jon: It's Saturday. The best single week FTM Machine ever had? Plus thirty-five percent!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: One week. Every trade automatic. And the rules were the same as every other week!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f42",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-13-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Count the hours",
+      "audience": "busy people",
+      "pillar": "time",
+      "sound": "lofi",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "168 hours a week",
+      "vote": {
+        "q": "Hours you watch markets?",
+        "a": "Under 5",
+        "b": "Over 20"
+      },
+      "open": "Jon: There are one hundred sixty-eight hours in a week!",
+      "scenes": [
+        [
+          "sleep",
+          "Jon: You sleep fifty-six of them!"
+        ],
+        [
+          "work",
+          "Jon: You work forty or more!"
+        ],
+        [
+          "market",
+          "Jon: But the markets? Open twenty-four hours, five days a week. Bitcoin never closes!"
+        ],
+        [
+          "machine",
+          "Jon: You cannot watch all of it. FTM Machine does. Every hour, by fixed rules!"
+        ],
+        [
+          "cta",
+          "Jon: How many hours do you watch the markets? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "168 hours a week; 8 h sleep a night = 56 h; forex trades 24 hours, 5 days (120 h); Bitcoin trades 24/7.",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-14-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Myth vs fact",
+      "audience": "students and beginners",
+      "pillar": "time",
+      "sound": "bright",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Myth: you must watch charts all day",
+      "vote": {
+        "q": "You thought trading meant…",
+        "a": "Charts all day",
+        "b": "Fixed rules"
+      },
+      "open": "Jon: Myth! To make money in the markets, you must watch charts all day!",
+      "scenes": [
+        [
+          "fact",
+          "Jon: Fact! FTM Machine took eight thousand five hundred trades in its seven-year test!"
+        ],
+        [
+          "nobody",
+          "Jon: Not one of them needed a person at the screen!"
+        ],
+        [
+          "you",
+          "Jon: So go to class. Go to work. Live your day. The rules keep working!"
+        ],
+        [
+          "cta",
+          "Jon: What did you think trading meant? Vote below, and send this to a friend who stares at charts!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-14-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "15 of 15 setups",
+      "vote": {
+        "q": "Your style is…",
+        "a": "Calm",
+        "b": "Bold"
+      },
+      "open": "Jon: Five account sizes. Three risk profiles. Fifteen setups. How many made profit every year?",
+      "scenes": [
+        [
+          "explain",
+          "Jon: All fifteen. Every year, and every twelve-month stretch!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f32",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-16-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "12 profit months in a row",
+      "vote": {
+        "q": "Your savings this year…",
+        "a": "Grew",
+        "b": "Shrank"
+      },
+      "open": "Jon: Twelve months in a row. All in profit. The longest run yet!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: December twenty twenty-five to November twenty twenty-six. Every single month in profit!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f11",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-17-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Day in the life",
+      "audience": "busy mothers",
+      "pillar": "time",
+      "sound": "lofi",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "When would she watch a chart?",
+      "vote": {
+        "q": "Your day is…",
+        "a": "Busy",
+        "b": "Very busy"
+      },
+      "open": "Jon: Six in the morning. School run!",
+      "scenes": [
+        [
+          "work",
+          "Jon: Then work. Then the market. Then cooking!"
+        ],
+        [
+          "night",
+          "Jon: Homework, bath time, bedtime stories!"
+        ],
+        [
+          "question",
+          "Jon: So when would she watch a chart?"
+        ],
+        [
+          "machine",
+          "Jon: She does not have to. FTM Machine trades for her, by fixed rules, in her own account!"
+        ],
+        [
+          "cta",
+          "Jon: Send this to the busiest mum you know. Tap the link in our bio!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-13-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "In and out within a day",
+      "vote": {
+        "q": "You hold a losing trade…",
+        "a": "Hours",
+        "b": "Weeks"
+      },
+      "open": "Jon: How long does FTM Machine hold a trade? Three out of four are finished within a day!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: No hoping. No holding on for weeks. In, out, by fixed rules!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f44",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-17-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Any 3 years: profit",
+      "vote": {
+        "q": "You think in…",
+        "a": "Days",
+        "b": "Years"
+      },
+      "open": "Jon: Pick any three years since twenty twenty. Every one of them? Profit!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: Even the weakest three-year stretch made plus fifteen hundred and twenty-five percent!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f27",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-15-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "1,654 days, all automatic",
+      "vote": {
+        "q": "Screen time a day?",
+        "a": "Under an hour",
+        "b": "Way too much"
+      },
+      "open": "Jon: How many days has FTM Machine traded since January twenty twenty? Sixteen hundred and fifty-four days!",
+      "scenes": [
+        [
+          "explain",
+          "Jon: That is around one hundred trades every month. Not one of them needed a person at the screen!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f40",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-15-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "One-line money rule",
+      "audience": "salary earners",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Pay yourself first",
+      "vote": {
+        "q": "Payday, you first pay…",
+        "a": "Everyone else",
+        "b": "Yourself"
+      },
+      "open": "Jon: One money rule that changes everything!",
+      "scenes": [
+        [
+          "rule",
+          "Jon: Pay yourself first. The day your salary lands, not what is left at the end of the month!"
+        ],
+        [
+          "why",
+          "Jon: Because willpower runs out. Automatic does not!"
+        ],
+        [
+          "machine",
+          "Jon: That is the idea behind FTM Machine. Automatic trades, fixed rules, in your own account!"
+        ],
+        [
+          "cta",
+          "Jon: On payday, who do you pay first? Vote below, and save this for your next payday!"
+        ]
+      ],
+      "source": "",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-16-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Guess the winner (quiz)",
+      "audience": "curious viewers",
+      "pillar": "system",
+      "sound": "bright",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Which market made the most?",
+      "vote": {
+        "q": "Your guess was…",
+        "a": "Right",
+        "b": "Wrong"
+      },
+      "open": "Jon: Quick quiz! Which market made FTM Machine the most profit in seven years?",
+      "scenes": [
+        [
+          "options",
+          "Jon: Is it the US Tech one hundred? Is it gold? Or is it Bitcoin? Guess now!"
+        ],
+        [
+          "count",
+          "Jon: Three. Two. One!"
+        ],
+        [
+          "reveal",
+          "Jon: Gold! Fifty-one percent of all the profit!"
+        ],
+        [
+          "second",
+          "Jon: Second place went to the big American tech stocks. All traded automatically, by fixed rules!"
+        ],
+        [
+          "cta",
+          "Jon: Did you guess right? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "trust-facts f05: Gold 51% of All in one Growth profit; f20: US Tech 100 33.1%.",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-04-18",
+      "slot": "18:00",
+      "stage": "Profit day · last 24 hours",
+      "format": "6 p.m. result on a profit day (model: 3 Dec 6 p.m.), small profit day: small wins add up",
+      "audience": "everyone: sceptics who want proof",
+      "sound": "drive",
+      "voice": "Jon only, VO_TEMPO 1.12, music under the voice",
+      "title": "Last 24 hours: profit",
+      "vote": {
+        "q": "Tomorrow at 6 p.m. you are…",
+        "a": "Still watching",
+        "b": "In with FTM"
+      },
+      "open": "Jon: The last twenty-four hours on FTM? PROFIT!",
+      "scenes": [
+        [
+          "result",
+          "Jon: Plus zero point five two percent. Closed, in profit! Small wins add up!"
+        ],
+        [
+          "auto",
+          "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+        ],
+        [
+          "live",
+          "Jon: And it's not over! Five trades still open, plus one point one one percent, running in profit right now!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Tomorrow at six, are you still watching, or in with us? Tap the link in our bio!"
+        ]
+      ],
+      "source": "Live 4 Dec 18:02 Berlin: /api/v1/community?dayresult=2026-12-04&preview=1&last24=1 -> last24 pct +0.52 (Thu 3 Dec 18:00 to Fri 4 Dec 18:00, shared seg, 10 trades); floating +1.11% of balance, 5 open trades (engine). The 18:00 fact posts (60 of 60 two-year windows) went out on Facebook and LinkedIn before they could be held; Instagram, TikTok and YouTube fact posts were moved to drafts (18 Dec)."
+    },
+    {
+      "date": "2026-12-05-week",
+      "slot": "18:00",
+      "stage": "Weekly result (Saturday 18:00)",
+      "format": "Weekly result, 3 Dec style",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "This week on FTM",
+      "vote": {
+        "q": "Your week was…",
+        "a": "In profit",
+        "b": "Still building"
+      },
+      "open": "Jon: This week on FTM? Plus one point seven six percent!",
+      "scenes": [
+        [
+          "days",
+          "Jon: A slow start. Then three profit days in a row!"
+        ],
+        [
+          "auto",
+          "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "/api/v1/community dayresult last24, 7 days chained (site seg), 29 Nov-5 Dec 2026",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-13-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "cinema",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "23 drops, 23 comebacks",
+      "vote": {
+        "q": "After a drop you…",
+        "a": "Panic",
+        "b": "Wait for the rules"
+      },
+      "open": "Jon: Twenty-three drops of ten percent or more. Twenty-three comebacks to a new high!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f10 23 of 23 drops recovered",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-08-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "The best month was a December",
+      "vote": {
+        "q": "This December, your money is…",
+        "a": "Sleeping",
+        "b": "Working"
+      },
+      "open": "Jon: The best month in seven years? A December! Plus eighty-eight percent, in one month!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f18 +88.38% Dec 2023",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-14-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "lofi",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Balanced: never below +60% a year",
+      "vote": {
+        "q": "You are more…",
+        "a": "Balanced",
+        "b": "Growth"
+      },
+      "open": "Jon: The Balanced profile. Its weakest year? Still plus sixty percent!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f50 Balanced never below +60.17% a year",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-15-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Its worst 12 months: +22.4%",
+      "vote": {
+        "q": "Your worst year was…",
+        "a": "A loss",
+        "b": "Still a gain"
+      },
+      "open": "Jon: The worst twelve months since twenty twenty? Still plus twenty-two percent!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f08 weakest 12-month stretch +22.4%",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-16-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "bright",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "2026: the smallest dip yet",
+      "vote": {
+        "q": "Small dips make you…",
+        "a": "Calm",
+        "b": "Still nervous"
+      },
+      "open": "Jon: The deepest dip of twenty twenty-six so far? Just eight percent. The smallest of any year!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f29 deepest dip in 2026 so far 8%",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-11-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "news",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Hong Kong 50: +1,638%",
+      "vote": {
+        "q": "At 3 a.m. you are…",
+        "a": "Asleep",
+        "b": "Checking charts"
+      },
+      "open": "Jon: Hong Kong opens while you sleep. FTM Machine trades it anyway. Plus one thousand six hundred and thirty-eight percent!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f39 HK50 +1,638.2% Growth Aug 2022–Oct 2026",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-17-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "news",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "+183% a year, on average",
+      "vote": {
+        "q": "Your savings grew…",
+        "a": "Under 5%",
+        "b": "Over 5%"
+      },
+      "open": "Jon: Since twenty twenty, on average, every single year. Plus one hundred and eighty-three percent!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f04 +183.4% a year compounded over 6.9 years",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-12-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "bright",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "76 of 78 half-years in profit",
+      "vote": {
+        "q": "Six months feels…",
+        "a": "Too long",
+        "b": "Short"
+      },
+      "open": "Jon: Take any six months in a row since twenty twenty. Seventy-six out of seventy-eight ended in profit!",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f47 76 of 78 six-month stretches",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-08-1800b",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+      "audience": "people who think it is too late to start",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Every month of 2026 in profit",
+      "vote": {
+        "q": "Your 2026 so far…",
+        "a": "Up",
+        "b": "Down"
+      },
+      "open": "Jon: Twenty twenty-six. Eleven months so far. How many ended in profit?",
+      "scenes": [
+        [
+          "explain",
+          "Jon: Eleven out of eleven! Every single month of this year, in profit!"
+        ],
+        [
+          "proof",
+          "Jon: Every single trade is on our website!"
+        ],
+        [
+          "cta",
+          "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f06",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-08-1800",
+      "slot": "18:00",
+      "stage": "Evening story",
+      "format": "Story video (person first, one idea, one figure at the end)",
+      "audience": "working people 40-55 who feel behind",
+      "pillar": "time",
+      "sound": "cinema",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "If you are 45",
+      "vote": {
+        "q": "The market moves while you…",
+        "a": "Sleep",
+        "b": "Work"
+      },
+      "open": "Jon: If you are forty-five, this one is for you.",
+      "scenes": [
+        [
+          "clock",
+          "Jon: Twenty working years left. Maybe."
+        ],
+        [
+          "slow",
+          "Jon: Saving alone is slow. You already know that!"
+        ],
+        [
+          "cant",
+          "Jon: But nobody can watch the market all day. Nobody!"
+        ],
+        [
+          "machine",
+          "Jon: So FTM Machine does it. Fixed rules. Your own account."
+        ],
+        [
+          "auto",
+          "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+        ],
+        [
+          "proof",
+          "Jon: Seven years tested. Seven years in profit!"
+        ],
+        [
+          "cta",
+          "Jon: Every trade is on our website. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "trust engine: 7 of 7 years in profit (All in one Growth, real ticks, Jan 2020 - Nov 2026)",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-09-0930",
+      "slot": "09:30",
+      "stage": "Morning education",
+      "format": "Story: the WhatsApp account manager (share-first)",
+      "audience": "families and anyone getting WhatsApp investment offers",
+      "pillar": "system",
+      "sound": "news",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "He messaged you first",
+      "vote": {
+        "q": "Has a \"manager\" messaged you?",
+        "a": "Yes",
+        "b": "Not yet"
+      },
+      "open": "Jon: Did a trading manager message you first? Watch this.",
+      "scenes": [
+        [
+          "ask",
+          "Jon: He told Tunde to send the money to him."
+        ],
+        [
+          "promise",
+          "Jon: Then he promised profit every single day."
+        ],
+        [
+          "stop",
+          "Jon: Tunde stopped. Nobody can promise that!"
+        ],
+        [
+          "safe",
+          "Jon: With FTM Machine the money never leaves your own account."
+        ],
+        [
+          "proof",
+          "Jon: And every single trade is on our website."
+        ],
+        [
+          "cta",
+          "Jon: Send this to your family group. Tap the link in our bio."
+        ]
+      ],
+      "source": "performance.html All in one Growth: 5,003 buys + 3,569 sells = 8,572 trades, all on the trust engine",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-09-1800",
+      "slot": "18:00",
+      "stage": "Evening story",
+      "format": "Story: the day the market fell (one figure at the end)",
+      "audience": "people who sold in fear",
+      "pillar": "emotion",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "He sold in fear",
+      "vote": {
+        "q": "When prices fall you…",
+        "a": "Panic",
+        "b": "See a chance"
+      },
+      "open": "Jon: When prices fall, do you panic?",
+      "scenes": [
+        [
+          "fear",
+          "Jon: Samir sold everything. Every single time!"
+        ],
+        [
+          "again",
+          "Jon: Last month the market fell again."
+        ],
+        [
+          "machine",
+          "Jon: But this time his machine was already selling!"
+        ],
+        [
+          "both",
+          "Jon: FTM Machine earns when prices rise and when they fall."
+        ],
+        [
+          "figure",
+          "Jon: Five thousand buys. Three and a half thousand sells!"
+        ],
+        [
+          "auto",
+          "Jon: All taken automatically, while people live their life."
+        ],
+        [
+          "cta",
+          "Jon: Every trade is on our website. Tap the link in our bio."
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f38 — performance.html All in one Growth: 5,003 buy trades, 3,569 sell trades",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-09-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 15 s story clip (face first, figure last)",
+      "audience": "people who keep gold as jewellery",
+      "pillar": "system",
+      "sound": "cinema",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Your gold just sits there",
+      "vote": {
+        "q": "Gold for you is…",
+        "a": "Jewellery",
+        "b": "An investment"
+      },
+      "open": "Jon: Your gold is sitting in a drawer.",
+      "scenes": [
+        [
+          "ours",
+          "Jon: Ours has been working since twenty twenty!"
+        ],
+        [
+          "fig",
+          "Jon: Gold alone, plus three thousand six hundred and fifty eight percent!"
+        ],
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f23 Gold +3,658% Growth Jan 2020–Oct 2026, 7 of 7 years",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-10-2030",
+      "slot": "20:30",
+      "stage": "TikTok clip",
+      "format": "TikTok-only 10 s clip (owner 7 Dec)",
+      "audience": "TikTok viewers who scroll fast",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "Bitcoin alone: +570%",
+      "vote": {
+        "q": "Bitcoin makes you…",
+        "a": "Nervous",
+        "b": "Curious"
+      },
+      "open": "Jon: Bitcoin, on its own, since twenty twenty. Plus five hundred and seventy percent! Up or down, fixed rules.",
+      "scenes": [
+        [
+          "cta",
+          "Jon: Fixed rules, on your own account. Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f34 Bitcoin +570.4% Growth Jan 2020–Oct 2026",
+      "auto": 1
+    },
+    {
+      "date": "2026-12-11-1800",
+      "slot": "18:00",
+      "stage": "Trust engine fact",
+      "format": "Story: the sceptic who checked (one figure at the end)",
+      "audience": "sceptics who want proof",
+      "pillar": "system",
+      "sound": "drive",
+      "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+      "title": "He checked every trade",
+      "vote": {
+        "q": "A good year for you is…",
+        "a": "+10%",
+        "b": "More than that"
+      },
+      "open": "Jon: Do you believe any trading numbers you see online?",
+      "scenes": [
+        [
+          "check",
+          "Jon: Daniel did not. So he checked ours himself!"
+        ],
+        [
+          "site",
+          "Jon: Seven years of trades. Every one on our website."
+        ],
+        [
+          "figure",
+          "Jon: A typical twelve months? Plus one hundred seventy-one point nine percent!"
+        ],
+        [
+          "explain",
+          "Jon: Not the best year. Not the worst. The typical one!"
+        ],
+        [
+          "auto",
+          "Jon: All trades taken automatically, while our customers live their life."
+        ],
+        [
+          "cta",
+          "Jon: Would that be a good year for you? Vote below, and tap the link in our bio!"
+        ]
+      ],
+      "source": "social/plan/trust-facts.json f13",
+      "auto": 1
+    }
+  ],
+  "2026-11-24-1800": {
+    "title": "Last 24 hours: -1.23% (loss day)",
+    "audience": "everyone following the daily results",
+    "format": "6 p.m. results (loss day: context slide with rotating backtest figures, month slide)",
+    "sound": "slidevideo",
+    "vote": {
+      "q": "After a loss day, you…",
+      "a": "Step back and wait",
+      "b": "Trade to win it back"
+    },
+    "platforms": "first day with separate captions per platform; Instagram/Facebook get the version without the cover slide"
+  },
+  "2026-11-25-1800": {
+    "title": "Last 24 hours: +2.61% (busy profit day)",
+    "audience": "everyone following the daily results",
+    "format": "6 p.m. results (end slide without trade count)",
+    "sound": "slidevideo",
+    "vote": {
+      "q": "What builds wealth?",
+      "a": "One lucky big day",
+      "b": "Steady small wins"
+    }
+  },
+  "2026-12-12-stories": {
+    "title": "Five Saturday stories",
+    "audience": "weekend scrollers: working people on their day off, sceptics asking where the money goes, people who want to earn from FTM",
+    "format": "5 stories at 08:12, 10:32, 12:02, 15:32, 20:42 Berlin — Saturday opener (your week is over, ours is public), 8,572 trades, how it works in three steps, myth vs fact (where is my money), partner programme 10%",
+    "sound": "afro, drive, house, cinema, bright",
+    "themes": "gold, navy, paper, night, gold",
+    "note": "no angle, theme or sound repeats yesterday's; no figure clashes with today's 18:12 fact (+35.59%) or the 20:30 TikTok clip (76 of 78)"
   }
- ],
- "2026-11-24-1800": {
-  "title": "Last 24 hours: -1.23% (loss day)",
-  "audience": "everyone following the daily results",
-  "format": "6 p.m. results (loss day: context slide with rotating backtest figures, month slide)",
-  "sound": "slidevideo",
-  "vote": {
-   "q": "After a loss day, you…",
-   "a": "Step back and wait",
-   "b": "Trade to win it back"
-  },
-  "platforms": "first day with separate captions per platform; Instagram/Facebook get the version without the cover slide"
- },
- "2026-11-25-1800": {
-  "title": "Last 24 hours: +2.61% (busy profit day)",
-  "audience": "everyone following the daily results",
-  "format": "6 p.m. results (end slide without trade count)",
-  "sound": "slidevideo",
-  "vote": {
-   "q": "What builds wealth?",
-   "a": "One lucky big day",
-   "b": "Steady small wins"
-  }
- }
 }

@@ -1590,6 +1590,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .hero h1{color:var(--white);font-size:clamp(48px,7.5vw,104px);line-height:.96;letter-spacing:-.04em}
   .hero .eyebrow{color:var(--gold-light);font-size:clamp(22px,2.6vw,32px);font-weight:700;text-transform:none;letter-spacing:-.01em;margin-bottom:12px}
   .hero .sub{font-size:18px;max-width:520px;margin:32px 0 40px;color:rgba(255,255,255,.9)}
+  .hero .sub b{color:#E3B62F;font-weight:800}
 
   .hero-score{background:var(--ink)}
   .hero-score-in{display:flex;align-items:center;gap:12px;padding-block:28px;font-size:15px;color:rgba(255,255,255,.75);flex-wrap:wrap}
@@ -2732,7 +2733,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
   .busy-txt h2{max-width:min(760px,56vw);font-size:clamp(28px,3.2vw,46px);line-height:1.08;color:var(--ink);letter-spacing:-.02em;margin:0 0 14px}
   .busy-txt p{max-width:min(440px,36vw);font-size:18px;color:#3a4266;margin:0}
   .busy-txt{display:flex;flex-direction:column;align-self:stretch;padding-top:inherit}.busy-cta{align-self:flex-start;margin-top:auto;margin-bottom:clamp(28px,5vw,64px)}
-  @media (min-width:821px){.busy-band{align-items:flex-start}.busy-txt.container{max-width:none;padding-left:max(28px,5vw);padding-top:clamp(36px,5vw,80px)}.busy-txt h2{max-width:none}.busy-cta{margin-bottom:calc(62px + clamp(24px,3.9vw,56px))}}
+  @media (min-width:821px){.busy-band{align-items:flex-start}.busy-txt.container{max-width:none;padding-left:max(28px,5vw);padding-top:clamp(36px,5vw,80px)}.busy-txt h2{max-width:min(600px,42vw);font-size:clamp(26px,2.7vw,40px)}.busy-cta{margin-bottom:calc(62px + clamp(24px,3.9vw,56px))}}
   .busy-txt h2::before{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--gold);margin-bottom:18px}
   .inv-banner-img .inv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block;opacity:0;transition:opacity .8s}.inv-banner-img .inv-vid.on{opacity:1}@media (prefers-reduced-motion:reduce){.inv-banner-img .inv-vid{display:none}}
   .inv-banner-img img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block;animation:busyZoom 26s ease-in-out infinite alternate}
@@ -3992,7 +3993,7 @@ body.op-lock{overflow:hidden}
   </svg>
   <div class="container">
     <h1><span data-i18n="hero.l1">Invest Today,</span><br><span data-i18n="hero.l2">Secure Tomorrow</span></h1>
-    <p class="sub" data-i18n="hero.sub">Automated trading and investment profitable across Gold, Crypto, Stocks, Forex, and Indices since 2020.</p>
+    <p class="sub" data-i18n="hero.sub">Built for busy people: workers, doctors, pilots, students, professionals… <b>anyone</b></p>
     <div class="hero-cta"><a class="btn btn-red js-start" href="#get-started" data-i18n="btn.start">Get started</a><svg class="hero-mini" viewBox="0 0 200 60" aria-hidden="true"><defs><linearGradient id="hmg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".4"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C20 46 30 36 50 38 S80 28 100 30 S130 16 150 20 S180 8 200 4 V60 H0Z" fill="url(#hmg)"/><path class="hm-line" d="M0 50 C20 46 30 36 50 38 S80 28 100 30 S130 16 150 20 S180 8 200 4" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/><g fill="#5ad48b"><rect x="38" y="30" width="5" height="14"/><rect x="88" y="22" width="5" height="13"/><rect x="138" y="12" width="5" height="12"/></g><g fill="#FF3E4A"><rect x="63" y="32" width="5" height="11"/><rect x="113" y="24" width="5" height="10"/><rect x="163" y="10" width="5" height="10"/></g></svg></div>
   </div>
 </section>
@@ -4133,7 +4134,7 @@ body.op-lock{overflow:hidden}
 <section class="busy-band">
   <div class="busy-img" aria-hidden="true"><div class="busy-stage"><picture><source data-srcset="/busy-photo.webp" type="image/webp"><img class="bs-photo df-img" data-src="/busy-photo.jpg" alt="" width="1600" height="885" decoding="async"></picture><i class="bs-fade"></i><i class="bs-glow"></i><img class="bs-phone df-img" data-src="/busy-phone.webp" alt="" width="812" height="1404" decoding="async"><img class="bs-lady df-img" data-src="/busy-lady.webp" alt="" width="674" height="868" decoding="async"></div></div>
   <div class="container busy-txt">
-    <h2>Made for busy people:<br>doctors, pilots,<br>professionals</h2>
+    <h2>Automated trading and investment profitable across Gold, Crypto, Stocks, Forex, and Indices since 2020.</h2>
     <p>No 4 a.m. signals to chase, unlike copy trading</p>
     <a class="btn btn-red js-start busy-cta" href="#get-started" data-i18n="btn.start">Get started</a>
   </div>
