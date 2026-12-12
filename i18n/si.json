@@ -2314,5 +2314,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ඔංයෙ සංක්‍යා දැන් පූරණය කළ නොහැක.</b> FTM නැවත සම්බන්ධ වෙමින් සිටී. කිසිවක් නැති වී නැත.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>සජීවී මිල ගණන් දැන් නොලැබේ.</b> ඔබේ ශේෂය සහ වසා දැමූ ගනුදෙනු නිවැරදියි. වෙළඳපොල සංඛ්‍යා වත්මන් නොවේ.",
   "Create your account": "ඔබේ ගිණුම සාදන්න",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ඔව්. පුරනය වීමෙන් එකක් සාදන්න, ඉන්පසු ඔබේ ගිණුම සාදන්න. ඔබට ඊමේල් මගින් FTM යාවත්කාලීන සහ සේවාලාභී ප්‍රදේශයට ප්‍රවේශය ලැබේ. වෙළඳ ගිණුමක් සම්බන්ධ කිරීමට සැලසුමක් අවශ්‍යයි."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ඔව්. පුරනය වීමෙන් එකක් සාදන්න, ඉන්පසු ඔබේ ගිණුම සාදන්න. ඔබට ඊමේල් මගින් FTM යාවත්කාලීන සහ සේවාලාභී ප්‍රදේශයට ප්‍රවේශය ලැබේ. වෙළඳ ගිණුමක් සම්බන්ධ කිරීමට සැලසුමක් අවශ්‍යයි.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>ඔබගේ ඊමේර් පරීක්ෂා කරන්න.</b> අපි ඉලක්කම් 6ක කේතයක් යැව්වේ:",
+  "Send the code again": "කේතය නැවත යවන්න",
+  "Type it here. You stay on this page.": "එය මෙහි ටයිප් කරන්න. ඔබ මෙම පිටුවේම රැඳී සිටී.",
+  "Sending your code…": "ඔබගේ කේතය යවමින්…"
 }

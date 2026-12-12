@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>A kò lè ṣe àwọn nọ́mbà rẹ lọ́wọlọ́wọ́.</b> FTM ń tún so pọ̀. Kò sí ohun tí ó sọnù.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Àwọn idiyele tààrà kò ń dé lọ́wọ́lọ́wọ́.</b> Iye owó rẹ àti àwọn iṣẹ́ tí ó ti parí jẹ́ pípé. Àwọn nọ́mbà ọjà kò jẹ́ ti ìsinsìnyí.",
   "Create your account": "Ṣẹda àkáǹtì rẹ",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Bẹ́ẹ̀ ni. Ṣẹda ọ̀kan láti Wọlé, lẹ́yìn náà Ṣẹda àkáǹtì rẹ. O máa gba ìròyìn FTM nípasẹ̀ ìmẹ́lì àti àǹfààní sí àgbègbè oníbàárà. Ìsopọ̀ àkáǹtì ìṣòwò nílò ètò."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Bẹ́ẹ̀ ni. Ṣẹda ọ̀kan láti Wọlé, lẹ́yìn náà Ṣẹda àkáǹtì rẹ. O máa gba ìròyìn FTM nípasẹ̀ ìmẹ́lì àti àǹfààní sí àgbègbè oníbàárà. Ìsopọ̀ àkáǹtì ìṣòwò nílò ètò.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Ṣàyẹ̀wò ímeèlì rẹ.</b> A ti fi kóòdù oní-nọ́ṅbà 6 ránṣẹ́ sí:",
+  "Send the code again": "Fi kóòdù ránṣẹ́ lẹ́ẹ̀kan sí i",
+  "Type it here. You stay on this page.": "Tẹ̀ ẹ́ sí ibí yìí. Ìwọ yóò wà ní ojú-ìwé yìí.",
+  "Sending your code…": "À ń fi kóòdù rẹ ránṣẹ́…"
 }

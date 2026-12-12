@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ไม่สามารถโหลดตัวเลขของคุณได้ในขณะนี้</b> FTM กำลังเชื่อมต่อใหม่ ไม่มีอะไรสูยหาย",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ราคาสดยังไม่เข้ามาในขณะนี้</b> ยอดเงินและการเทรดที่ปิดแล้วของคุณถูกต้องแม่นยำ ตัวเลขตลาดไม่เป็นปัจจุบัน",
   "Create your account": "สร้างบัญชีของคุณ",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ใช่ สร้างบัญชีจากเข้าสู่ระบบ แล้วสร้างบัญชีของคุณ คุณจะได้รับข่าวสาร FTM ทางอีเมลและเข้าถึงพื้นที่ลูกค้า การเชื่อมบัญชีเทรดต้องมีแผน"
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ใช่ สร้างบัญชีจากเข้าสู่ระบบ แล้วสร้างบัญชีของคุณ คุณจะได้รับข่าวสาร FTM ทางอีเมลและเข้าถึงพื้นที่ลูกค้า การเชื่อมบัญชีเทรดต้องมีแผน",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>ตรวจสอบอีเมลของคุณ</b> เราได้ส่งรหัส 6 หลักไปที่:",
+  "Send the code again": "ส่งรหัสอีกครั้ง",
+  "Type it here. You stay on this page.": "พิมพ์รหัสที่นี่ คุณอยู่ที่หน้านี้ต่อได้เลย",
+  "Sending your code…": "กำลังส่งรหัสของคุณ…"
 }

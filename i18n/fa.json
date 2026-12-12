@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>اعداد شما در این لحطه بارگذاری نمی‌شوند.</b> FTM در حال اتصال مجدد است. چیزی از دست نرفته است.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>قیمت‌های زنده در حال حاضر دریافت نمی‌شوند.</b> موجودی و معاملات بسته‌شده شما دقیق است. ارقام بازار به‌روز نیستند.",
   "Create your account": "حساب خود را بسازید",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "بله. از ورود یکی بسازید، سپس حساب خود را بسازید. به‌روزرسانی‌های FTM را با ایمیل دریافت می‌کنید و به بخش مشتریان دسترسی دارید. اتصال یک حساب معاملاتی به یک طرح نیاز دارد."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "بله. از ورود یکی بسازید، سپس حساب خود را بسازید. به‌روزرسانی‌های FTM را با ایمیل دریافت می‌کنید و به بخش مشتریان دسترسی دارید. اتصال یک حساب معاملاتی به یک طرح نیاز دارد.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>ایمیل خود را بررسی کنید.</b> کدی ۶ رقمی فرستادیم به:",
+  "Send the code again": "ارسال دوباره کد",
+  "Type it here. You stay on this page.": "آن را اینجا وارد کنید. در همین صفحه می‌مانید.",
+  "Sending your code…": "در حال ارسال کد…"
 }

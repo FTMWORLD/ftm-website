@@ -5,6 +5,10 @@
     var inviteLink = false;
     var setpwLink = false, setpwFired = false, paidLink = false, loginLink = false;
     var pendingKind = null;
+    // A code typed into the page belongs to the part of the page that asked for it. Verifying a sign-up code of the
+    // recovery kind makes Supabase announce PASSWORD_RECOVERY, which would otherwise open the "Reset your password"
+    // window on top of the welcome one. While a typed code is being checked, that announcement is ignored.
+    var codeVerifyUntil = 0;
 
     function ready(){ return !!client; }
     function authEmail(email, mode){
@@ -14,6 +18,7 @@
         .then(function(r){ if(!r.ok){ var e=new Error('HTTP '+r.status); e.status=r.status; throw e; } return r.json(); });
     }
     function fireRecovery(kind){
+      if(Date.now() < codeVerifyUntil) return;
       if(recoveryHandler) recoveryHandler(kind); else pendingKind = kind;
     }
     function wireRecovery(){
@@ -91,13 +96,19 @@
 
       sendOtp: function(email){ return authEmail(email,'login'); },
 
-      verifyOtp: function(email, code){
-        return client.auth.verifyOtp({email:email, token:code, type:'email'}).then(function(r0){ return r0.error ? client.auth.verifyOtp({email:email, token:code, type:'magiclink'}) : r0; }).then(function(r){
-          if(r.error) throw new Error(r.error.message.indexOf('expired')!==-1 ? 'That code has expired. Request a new one.' : 'That code is not correct.');
+      verifyOtp: function(email, code, kinds){
+        var K=kinds||['email','magiclink'];
+        codeVerifyUntil = Date.now() + 8000;
+        var settled=function(){ codeVerifyUntil = Date.now() + 1200; };
+        var step=function(i){ return client.auth.verifyOtp({email:email, token:code, type:K[i]}).then(function(r0){
+          return (r0.error && i+1<K.length) ? step(i+1) : r0; }); };
+        return step(0).then(function(r){
+          if(r.error){ settled(); throw new Error(r.error.message.indexOf('expired')!==-1 ? 'That code has expired. Request a new one.' : 'That code is not correct.'); }
           return fetchEntitlements(r.data.user.id).then(function(products){
+            settled();
             return {email:r.data.user.email, products:products, userId:r.data.user.id, name:((r.data.user.user_metadata||{}).full_name||''), passwordSet:!!(r.data.user.user_metadata && r.data.user.user_metadata.password_set)};
           });
-        });
+        }, function(e){ settled(); throw e; });
       },
 
       verifyTokenHash: function(th){
@@ -804,6 +815,14 @@
 
       pendingPwSuccess = proceed;
     }
+
+    window.FTM_signupCode=function(mail, code){
+      if(!(window.FTM && FTM.auth && FTM.auth.verifyOtp)) return Promise.reject(new Error('not ready'));
+      return window.FTM.auth.verifyOtp(mail, code, ['invite','recovery','magiclink','email','signup']).then(function(r){
+        if(r.passwordSet) return enter(r.email,r.products,false,r.name);
+        promptSetPassword(r, true);
+      });
+    };
 
     if(LIVE){
       form.addEventListener('submit',function(e){

@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Angka Anda tidak dapat dimuat saat ini.</b> FTM sedang menyambung ulang. Tidak ada yang hilang.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Harga langsung tidak masuk saat ini.</b> Saldo dan transaksi tertutup Anda akurat. Angka pasar tidak terkini.",
   "Create your account": "Buat akun Anda",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ya. Buat satu dari Masuk, lalu Buat akun Anda. Anda menerima kabar FTM melalui email dan akses ke area klien. Menghubungkan akun trading memerlukan paket."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ya. Buat satu dari Masuk, lalu Buat akun Anda. Anda menerima kabar FTM melalui email dan akses ke area klien. Menghubungkan akun trading memerlukan paket.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Periksa email Anda.</b> Kami mengirim kode 6 digit ke:",
+  "Send the code again": "Kirim ulang kode",
+  "Type it here. You stay on this page.": "Ketik di sini. Anda tetap di halaman ini.",
+  "Sending your code…": "Mengirim kode Anda…"
 }

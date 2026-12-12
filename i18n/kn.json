@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>ನಿಮ್ಮ ಅಂಕಿಅಂಶಗಳನ್ನು ಈಗ ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</b> FTM ಮತ್ತೆ ಸಂಪರ್ಕಿಸುತ್ತಿದೆ. ಏನೂ ಕಳೆದುಹೋಗಿಲ್ಲ.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>ಲೈವ್ ಬೆಲೆಗಳು ಸದ್ಯ ಬರುತ್ತಿಲ್ಲ.</b> ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ ಮತ್ತು ಮುಚ್ಚಿದ ವಹಿವಾಟುಗಳು ನಿಖರವಾಗಿವೆ. ಮಾರುಕಟ್ಟೆ ಅಂಕಿಗಳು ಪ್ರಸ್ತುತವಲ್ಲ.",
   "Create your account": "ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ಹೌದು. ಲಾಗ್ ಇನ್‌ನಿಂದ ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ. ನಿಮಗೆ ಇಮೇಲ್‌ನಲ್ಲಿ FTM ನವೀಕರಣಗಳು ಮತ್ತು ಕ್ಲೈಂಟ್ ಪ್ರದೇಶದ ಪ್ರವೇಶ ಸಿಗುತ್ತದೆ. ವಹಿವಾಟು ಖಾತೆ ಜೋಡಿಸಲು ಯೋಜನೆ ಬೇಕು."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "ಹೌದು. ಲಾಗ್ ಇನ್‌ನಿಂದ ಒಂದನ್ನು ರಚಿಸಿ, ನಂತರ ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ. ನಿಮಗೆ ಇಮೇಲ್‌ನಲ್ಲಿ FTM ನವೀಕರಣಗಳು ಮತ್ತು ಕ್ಲೈಂಟ್ ಪ್ರದೇಶದ ಪ್ರವೇಶ ಸಿಗುತ್ತದೆ. ವಹಿವಾಟು ಖಾತೆ ಜೋಡಿಸಲು ಯೋಜನೆ ಬೇಕು.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>ನಿಮ್ಮ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ.</b> ನಾವು 6-ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸಿದ್ದೇವೆ:",
+  "Send the code again": "ಕೋಡ್ ಮತ್ತೆ ಕಳುಹಿಸಿ",
+  "Type it here. You stay on this page.": "ಅದನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ. ನೀವು ಇದೇ ಪುತ್ರದಲ್ಲಿ ಇರುತ್ತೀರಿ.",
+  "Sending your code…": "ನಿಮ್ಮ ಕೋಡ್ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…"
 }

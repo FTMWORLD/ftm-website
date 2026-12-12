@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>አኃዝዎች በአሆኑ ጊዜ መጻን አልተቸለም።</b> FTM እንደገና በመገናኛት ላይ ነው፡ ምንም አልጠፈም።",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>የቀጥታ ዋጋዎች በአሁኑ ጊዜ አይደርሱም።</b> ቀሪ ሂሳብዎ እና የተዘጉ ግብይቶችዎ ትክክል ናቸው። የገበያ አኃዞች የአሁኑ አይደሉም።",
   "Create your account": "መለያዎን ይፍጠሩ",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "አዎ። ከግባ አንድ ይፍጠሩ፣ ከዚያ መለያዎን ይፍጠሩ። የFTM ዝመናዎችን በኢሜል እና የደንበኛ ቦታ መድረስ ያገኛሉ። የንግድ መለያ ማገናኘት ዕቅድ ይፈልጋል።"
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "አዎ። ከግባ አንድ ይፍጠሩ፣ ከዚያ መለያዎን ይፍጠሩ። የFTM ዝመናዎችን በኢሜል እና የደንበኛ ቦታ መድረስ ያገኛሉ። የንግድ መለያ ማገናኘት ዕቅድ ይፈልጋል።",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>ኢሜልዎን ይመልከቱ።</b> ባለ 6 አሃዝ ኮድ ልከናል ወደ፦",
+  "Send the code again": "ኮዱን እንደገና ላክ",
+  "Type it here. You stay on this page.": "እዚህ ያስገቡት። በዚህ ገጽ ላይ ይቆያሉ።",
+  "Sending your code…": "ኮድዎን በመላክ ላይ…"
 }

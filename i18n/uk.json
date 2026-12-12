@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Ваші показники зараз не завантажуються.</b> FTM перепідключається. Нічого не втрачено.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Поточні ціни зараз не надходять.</b> Ваш баланс і закриті угоди точні. Ринкові показники не актуальні.",
   "Create your account": "Створіть свій акаунт",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Так. Створіть його через Вхід, потім Створіть свій акаунт. Ви отримуєте новини FTM поштою та доступ до клієнтської зони. Прив'язка торгового рахунку потребує плану."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Так. Створіть його через Вхід, потім Створіть свій акаунт. Ви отримуєте новини FTM поштою та доступ до клієнтської зони. Прив'язка торгового рахунку потребує плану.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Перевірте пошту.</b> Ми надіслали 6-значний код на:",
+  "Send the code again": "Надіслати код ще раз",
+  "Type it here. You stay on this page.": "Введіть його тут. Ви залишаєтеся на цій сторінці.",
+  "Sending your code…": "Надсилаємо код…"
 }

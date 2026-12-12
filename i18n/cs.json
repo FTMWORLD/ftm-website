@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Vaše čísla teď nelze načíst.</b> FTM se znovu připojuje. Nic není ztraceno.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Živé ceny právě nepřicházejí.</b> Váš zůstatek a uzavřené obchody jsou přesné. Tržní údaje nejsou aktuální.",
   "Create your account": "Vytvořte si účet",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ano. Vytvořte si ho v Přihlášení, pak Vytvořte si účet. Budete dostávat novinky FTM e-mailem a získáte přístup do klientské zóny. Propojení obchodního účtu vyžaduje tarif."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ano. Vytvořte si ho v Přihlášení, pak Vytvořte si účet. Budete dostávat novinky FTM e-mailem a získáte přístup do klientské zóny. Propojení obchodního účtu vyžaduje tarif.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Zkontrolujte svůj e-mail.</b> Poslali jsme 6místný kód na:",
+  "Send the code again": "Poslat kód znovu",
+  "Type it here. You stay on this page.": "Zadejte ho zde. Zůstanete na této stránce.",
+  "Sending your code…": "Odesíláme váš kód…"
 }

@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>మీ అంకెలు ఇప్పుడు లోడ్ కావడం లేదు.</b> FTM తిరిగి కనెక్ట్ అవుతోంది. ఏదీ పోలేదు.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>లైవ్ ధరలు ఇప్పుడు రావడం లేదు.</b> మీ బ్యాలెన్స్ మరియు మూసిన ట్రేడ్‌లు కచ్చితమైనవి. మార్కెట్ అంకెలు ప్రస్తుతమైనవి కావు.",
   "Create your account": "మీ ఖాతాను సృష్టించండి",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "అవును. లాగ్ ఇన్ నుండి ఒకటి సృష్టించి, తర్వాత మీ ఖాతాను సృష్టించండి. మీకు ఇమెయిల్‌లో FTM నవీకరణలు మరియు క్లయింట్ ఏరియా ప్రవేశం లభిస్తుంది. ట్రేడింగ్ ఖాతాను అనుసంధానించడానికి ప్లాన్ అవసరం."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "అవును. లాగ్ ఇన్ నుండి ఒకటి సృష్టించి, తర్వాత మీ ఖాతాను సృష్టించండి. మీకు ఇమెయిల్‌లో FTM నవీకరణలు మరియు క్లయింట్ ఏరియా ప్రవేశం లభిస్తుంది. ట్రేడింగ్ ఖాతాను అనుసంధానించడానికి ప్లాన్ అవసరం.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>మీ ఇమెయిల్ చూడండి.</b> మేము 6-అంకెల కోడ్ పంపాము:",
+  "Send the code again": "కోడ్‌ను మళ్లీ పంపండి",
+  "Type it here. You stay on this page.": "దాన్ని ఇక్కడ టైప్ చేయండి. మీరు ఈ పేజీలోనే ఉంటారు.",
+  "Sending your code…": "మీ కోడ్ పంపుతున్నాం…"
 }

@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Τα στοιχεία σας δεν μπορούν να φορτωθούν τώρα.</b> Το FTM επανασυνδέεται. Τίποτα δεν χάθηκε.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Οι ζωντανές τιμές δεν φτάνουν αυτή τη στιγμή.</b> Το υπόλοιπό σας και οι κλειστές συναλλαγές είναι ακριβή. Τα στοιχεία της αγοράς δεν είναι επίκαιρα.",
   "Create your account": "Δημιουργήστε τον λογαριασμό σας",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ναι. Δημιουργήστε έναν από τη Σύνδεση, μετά Δημιουργήστε τον λογαριασμό σας. Λαμβάνετε ενημερώσεις FTM με email και πρόσβαση στην περιοχή πελατών. Η σύνδεση λογαριασμού συναλλαγών απαιτεί πρόγραμμα."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ναι. Δημιουργήστε έναν από τη Σύνδεση, μετά Δημιουργήστε τον λογαριασμό σας. Λαμβάνετε ενημερώσεις FTM με email και πρόσβαση στην περιοχή πελατών. Η σύνδεση λογαριασμού συναλλαγών απαιτεί πρόγραμμα.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Ελέγξτε το email σας.</b> Στείλαμε έναν 6ψήφιο κωδικό στο:",
+  "Send the code again": "Αποστολή κωδικού ξανά",
+  "Type it here. You stay on this page.": "Πληκτρολογήστε τον εδώ. Μένετε σε αυτή τη σελίδα.",
+  "Sending your code…": "Αποστολή του κωδικού σας…"
 }

@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>آپ کے اعداد اس وقت لوڈ نہیں ہو سکتے۔</b> FTM دوبارہ منسلک ہو رہا ہے۔ کچھ ضائع نہیں ہوا۔",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>لائیو قیمتیں اس وقت موصول نہیں ہو رہیں۔</b> آپ کا بیلنس اور بند شدہ ٹریڈز درست ہیں۔ مارکیٹ کے اعداد موجودہ نہیں ہیں۔",
   "Create your account": "اپنا اکاؤنٹ بنائیں",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "جی ہاں۔ لاگ اِن سے ایک بنائیں، پھر اپنا اکاؤنٹ بنائیں۔ آپ کو ای میل پر FTM اپ ڈیٹس اور کلائنٹ ایریا تک رسائی ملتی ہے۔ ٹریڈنگ اکاؤنٹ جوڑنے کے لیے پلان ضروری ہے۔"
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "جی ہاں۔ لاگ اِن سے ایک بنائیں، پھر اپنا اکاؤنٹ بنائیں۔ آپ کو ای میل پر FTM اپ ڈیٹس اور کلائنٹ ایریا تک رسائی ملتی ہے۔ ٹریڈنگ اکاؤنٹ جوڑنے کے لیے پلان ضروری ہے۔",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>اپنی ای میل دیکھیں۔</b> ہم نے 6 ہندسوں کا کوڈ بھیجا ہے:",
+  "Send the code again": "کوڈ دوبارہ بھیجیں",
+  "Type it here. You stay on this page.": "اسے یہاں لکھیں۔ آپ اسی صفحے پر رہیں گے۔",
+  "Sending your code…": "آپ کا کوڈ بھیجا جا رہا ہے…"
 }

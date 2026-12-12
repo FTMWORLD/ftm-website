@@ -2338,6 +2338,8 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .news .nmsg{font-size:13px;margin:0}.news .nmsg.ok{color:#4ade80}.news .nmsg.bad{color:#f87171}
   .auth-form[hidden]{display:none!important}
   .su-msg{font-size:14px;margin:0}#suSent{display:grid;gap:10px}#suSent[hidden]{display:none}.su-msg.ok{color:#16a34a}.su-msg.bad{color:#dc2626}
+  #suCodeForm{display:grid;gap:6px}
+  #suCode{text-align:center;font-size:24px;font-weight:700;letter-spacing:.3em;text-indent:.3em;padding:14px 10px}
   .foot-top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid var(--ink-3)}
   .foot-top .logo{color:#fff}
   .socials{display:flex;gap:20px}
@@ -4745,12 +4747,18 @@ body.op-lock{overflow:hidden}
       <button type="submit" class="btn btn-red">Create your account</button>
     </form>
     <div id="suSent" hidden>
-      <p class="su-msg ok"><b>Check your email.</b> We sent a link to:</p>
+      <p class="su-msg ok"><b>Check your email.</b> We sent a 6-digit code to:</p>
       <p class="su-msg"><b id="suSentTo" data-noi18n></b></p>
-      <p class="su-msg">Click it to create your password and log in.</p>
-      <a class="btn btn-red" id="suOpenMail" href="#" target="_blank" rel="noopener" hidden>Open my email</a>
+      <p class="su-msg">Type it here. You stay on this page.</p>
+      <form id="suCodeForm" novalidate>
+        <label for="suCode">6-digit code</label>
+        <input type="text" id="suCode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="123456" maxlength="6" data-noi18n>
+        <p class="su-msg bad" id="suCodeErr" hidden></p>
+        <button type="submit" class="btn btn-red" id="suCodeGo">Create your account</button>
+      </form>
+      <a class="btn btn-outline btn-sm" id="suOpenMail" href="#" target="_blank" rel="noopener" hidden>Open my email</a>
       <p class="su-msg" id="suState" hidden></p>
-      <button type="button" class="btn btn-outline btn-sm" id="suResend" hidden>Send the link again</button>
+      <button type="button" class="btn btn-outline btn-sm" id="suResend" hidden>Send the code again</button>
       <p class="auth-agree-note">No email after a minute? Check your spam folder.</p>
     </div>
     <p class="auth-foot">Already have an account? <a href="#" id="signupToLogin">Log in</a></p>
@@ -4763,7 +4771,9 @@ body.op-lock{overflow:hidden}
     lp:document.querySelector('#authOverlay .auth-form:not(#signupPane)')||document.querySelectorAll('.auth-form')[0] }; }
   W.FTM_authShow=function(signup){ var q=parts(); if(!q.lp||!q.sp) return; q.lp.hidden=signup; q.sp.hidden=!signup; };
   W.FTM_authReset=function(){ var q=parts(); var sf=q.sp&&q.sp.querySelector('form.js-news'); if(sf) sf.hidden=false;
-    var ss=document.getElementById('suSent'); if(ss) ss.hidden=true; };
+    var ss=document.getElementById('suSent'); if(ss) ss.hidden=true;
+    var ci=document.getElementById('suCode'); if(ci) ci.value='';
+    var ce=document.getElementById('suCodeErr'); if(ce) ce.hidden=true; };
   W.FTM_openSignup=function(){ var q=parts(); if(!q.ao) return;
     var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('open');
     q.ao.hidden=false; document.body.style.overflow='hidden';
@@ -5924,7 +5934,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=eed46a1431"></script>
+<script src="/ftm-app.js?v=0ff733a332"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -5951,11 +5961,33 @@ tick();setInterval(tick,5000);})();
     var T=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; };
     function sendLink(mail){
       var st=document.getElementById('suState'), rs=document.getElementById('suResend');
-      st.className='su-msg'; st.textContent=T('Sending your link…'); st.hidden=false; rs.hidden=true;
-      return FTM.auth.sendSignup(mail).then(function(){ st.className='su-msg ok'; st.textContent=T('Sent. It can take up to a minute to arrive.'); setTimeout(function(){ rs.hidden=false; },30000); })
+      st.className='su-msg'; st.textContent=T('Sending your code…'); st.hidden=false; rs.hidden=true;
+      return FTM.auth.sendSignup(mail).then(function(){ st.className='su-msg ok'; st.textContent=T('Sent. It can take up to a minute to arrive.'); setTimeout(function(){ rs.hidden=false; },30000); var ci=document.getElementById('suCode'); if(ci) setTimeout(function(){ try{ci.focus();}catch(x){} },60); })
         .catch(function(err){ st.className='su-msg bad'; st.textContent=T(err&&err.status===429?'Too many attempts. Please wait a minute, then send again.':err&&err.status===400?'Please enter a valid email address.':'We could not send the email. Please send it again.'); rs.hidden=false; });
     }
     var rsb=document.getElementById('suResend'); if(rsb) rsb.addEventListener('click',function(){ var m=document.getElementById('suSentTo').textContent; if(m&&window.FTM&&FTM.auth) sendLink(m); });
+    (function(){
+      var cf=document.getElementById('suCodeForm'), ci=document.getElementById('suCode'); if(!cf||!ci) return;
+      var er=document.getElementById('suCodeErr'), go=document.getElementById('suCodeGo');
+      var busy=false;
+      var bad=function(t){ er.textContent=T(t); er.hidden=false; };
+      cf.addEventListener('submit',function(e){
+        e.preventDefault(); if(busy) return;
+        var mail=(document.getElementById('suSentTo').textContent||'').trim().toLowerCase(), code=(ci.value||'').replace(/\D/g,'');
+        er.hidden=true;
+        if(code.length!==6) return bad('Enter the 6-digit code from your email.');
+        if(!mail || typeof window.FTM_signupCode!=='function') return bad('Could not verify that code.');
+        busy=true; go.disabled=true; go.classList.add('is-busy');
+        window.FTM_signupCode(mail,code).then(function(){ busy=false; go.disabled=false; go.classList.remove('is-busy'); })
+          .catch(function(err){ busy=false; go.disabled=false; go.classList.remove('is-busy');
+            bad(/expire/i.test((err&&err.message)||'') ? 'That code has expired. Request a new one.' : 'That code is not correct.');
+            if(rsb) rsb.hidden=false; });
+      });
+      ci.addEventListener('input',function(){
+        var v=(ci.value||'').replace(/\D/g,'').slice(0,6); if(v!==ci.value) ci.value=v;
+        if(v.length===6 && !busy){ if(cf.requestSubmit) cf.requestSubmit(); else cf.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); }
+      });
+    })();
     document.querySelectorAll('form.js-news').forEach(function(f){
       f.addEventListener('submit',function(e){
         e.preventDefault();

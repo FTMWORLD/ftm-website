@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Rakamlarınız şu anda yüklenemiyor.</b> FTM yeniden bağlanıyor. Hiçbir şey kaybolmadı.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Canlı fiyatlar şu anda gelmiyor.</b> Bakiyeniz ve kapanan işlemleriniz tamdır. Piyasa rakamları güncel değil.",
   "Create your account": "Hesabınızı oluşturun",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Evet. Giriş yap üzerinden bir tane oluşturun, ardından Hesabınızı oluşturun. FTM haberlerini e-postayla alır ve müşteri alanına erişirsiniz. Bir işlem hesabı bağlamak için plan gerekir."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Evet. Giriş yap üzerinden bir tane oluşturun, ardından Hesabınızı oluşturun. FTM haberlerini e-postayla alır ve müşteri alanına erişirsiniz. Bir işlem hesabı bağlamak için plan gerekir.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>E-postanızı kontrol edin.</b> Şu adrese 6 haneli bir kod gönderdik:",
+  "Send the code again": "Kodu tekrar gönder",
+  "Type it here. You stay on this page.": "Kodu buraya yazın. Bu sayfada kalırsınız.",
+  "Sending your code…": "Kodunuz gönderiliyor…"
 }

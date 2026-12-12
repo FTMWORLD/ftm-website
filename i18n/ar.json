@@ -2314,5 +2314,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>لا يمكن تحميل أرقامك في الوقت الحالي.</b> يقوم FTM بإعادة الاتصال. لم يُفقد شيء.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>أسعار السوق المباشرة لا تصل الآن.</b> رصيدك وصفقاتك المغلقة دقيقة. أرقام السوق غير محدَّثة.",
   "Create your account": "أنشئ حسابك",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "نعم. أنشئ حسابًا من تسجيل الدخول، ثم أنشئ حسابك. ستصلك تحديثات FTM بالبريد الإلكتروني ويمكنك الدخول إلى منطقة العملاء. ربط حساب تداول يتطلب خطة."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "نعم. أنشئ حسابًا من تسجيل الدخول، ثم أنشئ حسابك. ستصلك تحديثات FTM بالبريد الإلكتروني ويمكنك الدخول إلى منطقة العملاء. ربط حساب تداول يتطلب خطة.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>تحقق من بريدك الإلكتروني.</b> أرسلنا رمزًا من 6 أرقام إلى:",
+  "Send the code again": "أرسل الرمز مجددًا",
+  "Type it here. You stay on this page.": "اكتبه هنا. ستبقى في هذه الصفحة.",
+  "Sending your code…": "جارٍ إرسال الرمز…"
 }

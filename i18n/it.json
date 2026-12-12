@@ -2315,5 +2315,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Le tue cifre non possono essere caricate in questo momento.</b> FTM si sta riconnettendo. Nulla è perduto.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>I prezzi in tempo reale non stanno arrivando.</b> Il suo saldo e le operazioni chiuse sono esatti. I dati di mercato non sono aggiornati.",
   "Create your account": "Crea il tuo conto",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Sì. Ne crei uno da Accedi, poi Crea il tuo conto. Riceve gli aggiornamenti FTM per e-mail e l'accesso all'area clienti. Collegare un conto di trading richiede un piano."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Sì. Ne crei uno da Accedi, poi Crea il tuo conto. Riceve gli aggiornamenti FTM per e-mail e l'accesso all'area clienti. Collegare un conto di trading richiede un piano.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Controlla la tua email.</b> Abbiamo inviato un codice a 6 cifre a:",
+  "Send the code again": "Invia di nuovo il codice",
+  "Type it here. You stay on this page.": "Digitalo qui. Rimani su questa pagina.",
+  "Sending your code…": "Invio del codice in corso…"
 }

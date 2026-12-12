@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Cifrele dumneavoastră nu pot fi încărcate acum.</b> FTM se reconectează. Nimic nu este pierdut.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Prețurile în timp real nu ajung în acest moment.</b> Soldul și tranzacțiile închise sunt exacte. Cifrele de piață nu sunt actuale.",
   "Create your account": "Creați-vă contul",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Da. Creați unul din Conectare, apoi Creați-vă contul. Primiți noutăți FTM prin e-mail și acces la zona de client. Conectarea unui cont de tranzacționare necesită un plan."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Da. Creați unul din Conectare, apoi Creați-vă contul. Primiți noutăți FTM prin e-mail și acces la zona de client. Conectarea unui cont de tranzacționare necesită un plan.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Verificați-vă e-mailul.</b> Am trimis un cod de 6 cifre la:",
+  "Send the code again": "Trimite din nou codul",
+  "Type it here. You stay on this page.": "Introduceți-l aici. Rămâneți pe această pagină.",
+  "Sending your code…": "Se trimite codul…"
 }

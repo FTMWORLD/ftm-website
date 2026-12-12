@@ -2315,5 +2315,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Hiện không thể tải các con số của bạn.</b> FTM đang kết nối lại. Không có gì bị mất.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Giá trực tiếp hiện không về.</b> Số dư và các giao dịch đã đóng của bạn là chính xác. Các số liệu thị trường không phải hiện tại.",
   "Create your account": "Tạo tài khoản của bạn",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Có. Tạo một tài khoản từ Đăng nhập, rồi Tạo tài khoản của bạn. Bạn nhận tin FTM qua email và quyền truy cập khu vực khách hàng. Liên kết tài khoản giao dịch cần một gói."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Có. Tạo một tài khoản từ Đăng nhập, rồi Tạo tài khoản của bạn. Bạn nhận tin FTM qua email và quyền truy cập khu vực khách hàng. Liên kết tài khoản giao dịch cần một gói.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Kiểm tra email của bạn.</b> Chúng tôi đã gửi mã 6 chữ số đến:",
+  "Send the code again": "Gửi lại mã",
+  "Type it here. You stay on this page.": "Nhập mã tại đây. Bạn vẫn ở trang này.",
+  "Sending your code…": "Đang gửi mã của bạn…"
 }

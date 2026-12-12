@@ -117,9 +117,14 @@ function html(kind, o) {
     : o.product === 'shares'
     ? 'After you create your password you go straight into your client area. Open <b>FTM shares</b> in the menu to see your share, your payments and your dividends.'
     : 'After you create your password you go straight into your client area. Then open the menu (&#8801;) at the top right, click <b>Activate FTM MACHINE</b> and enter your MT5 server, account number and master password. FTM MACHINE starts trading automatically.';
-  return shell('Welcome to FTM', hello(o.name) + P(lead) + BTN(o.link, 'Create my password')
+  const code = o.otp
+    ? P('Type this code on the FTM page you came from. You stay on that page and go straight in.')
+      + '<p style="margin:20px 0 6px;font-size:36px;font-weight:bold;letter-spacing:.32em;color:#0b1640;font-family:Arial,Helvetica,sans-serif;">' + esc(o.otp) + '</p>'
+      + P('Closed the page? Tap the button instead.', true)
+    : '';
+  return shell('Welcome to FTM', hello(o.name) + P(lead) + code + BTN(o.link, 'Create my password')
     + P('<b>Next step:</b> ' + next)
-    + P('This button works once. If it has expired, just tap it anyway: FTM sends you a fresh link straight away.', true) + SAFE);
+    + P('The code and the button each work once. If they have expired, just tap the button anyway: FTM sends you a fresh one straight away.', true) + SAFE);
 }
 
 const { sendMail } = require('./mail');
@@ -146,9 +151,13 @@ async function sendPasswordEmail(admin, email, opts) {
   const m = await makeLink(admin, email, free);
   if (!m.link) throw new Error('no link from Supabase');
   const kind = opts.fresh ? 'fresh' : (free ? 'free' : 'paid');
-  const subject = opts.reminder ? 'Reminder: your FTM account is one tap away' : opts.fresh ? 'Your new FTM password link' : free ? 'Welcome to FTM: create your password' : 'Welcome to FTM: create your password';
+  // The code goes in the subject too, so the notification on the phone already shows it and the person
+  // can finish on the page they came from without opening the email at all (sales loop 12 Dec 2026).
+  const subject = opts.reminder ? 'Reminder: your FTM account is one tap away'
+    : opts.fresh ? (m.otp ? 'Your new FTM code: ' + m.otp : 'Your new FTM password link')
+    : m.otp ? 'Your FTM code: ' + m.otp + ' \u00b7 welcome to FTM' : 'Welcome to FTM: create your password';
   const redirectTo = SITE() + '/?setpw=1' + (free ? '&free=1' : '') + '&e=' + encodeURIComponent(email);
-  const via = await sendOrFallback(admin, email, subject, html(kind, { link: m.link, name: opts.name, product: opts.product, free }),
+  const via = await sendOrFallback(admin, email, subject, html(kind, { link: m.link, otp: m.otp, name: opts.name, product: opts.product, free }),
     () => admin.auth.resetPasswordForEmail(email, { redirectTo }));
   return { userId: m.userId, kind: m.kind, via };
 }

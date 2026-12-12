@@ -2314,5 +2314,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>আপনার হিসাব এখন লোড করা যাচ্ছে না।</b> FTM আবার সংযোগ করছে। কিছুই হারায়নি।",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>লাইভ দাম এখন আসছে না।</b> আপনার ব্যালেন্স ও বন্ধ হওয়া ট্রেড নির্ভুল। বাজারের সংখ্যাগুলি হালনাগাদ নয়।",
   "Create your account": "আপনার অ্যাকাউন্ট তৈরি করুন",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "হ্যাঁ। লগ ইন থেকে একটি তৈরি করুন, তারপর আপনার অ্যাকাউন্ট তৈরি করুন। আপনি ইমেলে FTM আপডেট এবং ক্লায়েন্ট এরিয়াতে প্রবেশাধিকার পাবেন। একটি ট্রেডিং অ্যাকাউন্ট সংযুক্ত করতে একটি প্ল্যান প্রয়োজন।"
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "হ্যাঁ। লগ ইন থেকে একটি তৈরি করুন, তারপর আপনার অ্যাকাউন্ট তৈরি করুন। আপনি ইমেলে FTM আপডেট এবং ক্লায়েন্ট এরিয়াতে প্রবেশাধিকার পাবেন। একটি ট্রেডিং অ্যাকাউন্ট সংযুক্ত করতে একটি প্ল্যান প্রয়োজন।",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>আপনার ইমেল দেখুন।</b> আমরা ৬ সংখ্যার একটি কোড পাঠিয়েছি:",
+  "Send the code again": "কোডটি আবার পাঠান",
+  "Type it here. You stay on this page.": "এখানে টাইপ করুন। আপনি এই পাতাতেই থাকবেন।",
+  "Sending your code…": "আপনার কোড পাঠানো হচ্ছে…"
 }

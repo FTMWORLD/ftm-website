@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Izinombolo zakho azikwazi ukulayishwa manje.</b> I-FTM iyaxhumeka kabusha. Akukho lutho olulahlekile.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Amanani abukhoma awangeni njengamanje.</b> Ibhalansi yakho nokuhweba okuvalwe kunembile. Izibalo zemakethe azikho zamanje.",
   "Create your account": "Dala i-akhawunti yakho",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Yebo. Dala eyodwa kusuka ku-Ngena, bese Dala i-akhawunti yakho. Uthola izibuyekezo ze-FTM nge-imeyili kanye nokufinyelela endaweni yeklayenti. Ukuxhuma i-akhawunti yokuhweba kudinga uhlelo."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Yebo. Dala eyodwa kusuka ku-Ngena, bese Dala i-akhawunti yakho. Uthola izibuyekezo ze-FTM nge-imeyili kanye nokufinyelela endaweni yeklayenti. Ukuxhuma i-akhawunti yokuhweba kudinga uhlelo.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Hlola i-imeyili yakho.</b> Sithumele ikhodi yezinombolo eziyi-6 ku:",
+  "Send the code again": "Thumela ikhodi futhi",
+  "Type it here. You stay on this page.": "Yibhale lapha. Uzohlala kuleli khasi.",
+  "Sending your code…": "Ithumela ikhodi yakho…"
 }

@@ -2317,5 +2317,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Dina siffror kan inte laddas just nu.</b> FTM återansluter. Ingenting är förlorat.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Live-priser kommer inte in just nu.</b> Ditt saldo och dina stängda affärer är exakta. Marknadssiffror är inte aktuella.",
   "Create your account": "Skapa ditt konto",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ja. Skapa ett via Logga in och sedan Skapa ditt konto. Du får FTM-nyheter via e-post och tillgång till kundområdet. Att koppla ett handelskonto kräver ett abonnemang."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ja. Skapa ett via Logga in och sedan Skapa ditt konto. Du får FTM-nyheter via e-post och tillgång till kundområdet. Att koppla ett handelskonto kräver ett abonnemang.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Kolla din e-post.</b> Vi har skickat en 6-siffrig kod till:",
+  "Send the code again": "Skicka koden igen",
+  "Type it here. You stay on this page.": "Skriv den här. Du stannar på den här sidan.",
+  "Sending your code…": "Skickar din kod…"
 }

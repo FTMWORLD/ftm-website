@@ -2314,5 +2314,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>目前无法加载您的数据。</b>FTM 正在重新连接。没有任何丢失。",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>实时价格目前没有传入。</b>您的余额和已平仓交易是准确的。市场数据不是最新的。",
   "Create your account": "创建您的账户",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "是的。从登录处创建一个，然后创建您的账户。您会通过电子邮件收到 FTM 的最新消息，并可进入客户专区。关联交易账户需要套餐。"
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "是的。从登录处创建一个，然后创建您的账户。您会通过电子邮件收到 FTM 的最新消息，并可进入客户专区。关联交易账户需要套餐。",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>请查收您的邮件。</b>我们已将 6 位验证码发送至：",
+  "Send the code again": "重新发送验证码",
+  "Type it here. You stay on this page.": "在这里输入即可，您将留在本页。",
+  "Sending your code…": "正在发送您的验证码…"
 }

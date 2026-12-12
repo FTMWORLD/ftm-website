@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>તમારા આંકડા હાલમાં લોડ કરી શકાતા નહીં.</b> FTM ફરીથી જોડાઈ રહ્યું છે. કંઈ ગુમાયું નથી.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>લાઇવ ભાવ હાલ આવી રહ્યા નથી.</b> તમારું બેલેન્સ અને બંધ થયેલા ટ્રેડ સચોટ છે. બજારના આંકડા હાલના નથી.",
   "Create your account": "તમારું ખાતું બનાવો",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "હા. લોગ ઇનમાંથી એક બનાવો, પછી તમારું ખાતું બનાવો. તમને ઈમેલ પર FTM અપડેટ્સ અને ક્લાયન્ટ એરિયામાં પ્રવેશ મળે છે. ટ્રેડિંગ ખાતું જોડવા માટે પ્લાન જરૂરી છે."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "હા. લોગ ઇનમાંથી એક બનાવો, પછી તમારું ખાતું બનાવો. તમને ઈમેલ પર FTM અપડેટ્સ અને ક્લાયન્ટ એરિયામાં પ્રવેશ મળે છે. ટ્રેડિંગ ખાતું જોડવા માટે પ્લાન જરૂરી છે.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>તમારો ઇમેઇલ તપાસો.</b> અમે 6-અંકનો કોડ મોકલ્યો છે:",
+  "Send the code again": "કોડ ફરી મોકલો",
+  "Type it here. You stay on this page.": "તેને અહીં લખો. તમે આ જ પેજ પર રહેશો.",
+  "Sending your code…": "તમારો કોડ મોકલાઈ રહ્યો છે…"
 }

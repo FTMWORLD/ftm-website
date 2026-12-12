@@ -2314,5 +2314,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Takwimu zako haziwezi kupakiwa sasa.</b> FTM inaunganisha tena. Hakuna kilichopotea.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Bei za moja kwa moja hazifiki sasa.</b> Salio lako na biashara zilizofungwa ni sahihi. Takwimu za soko hazijasasishwa.",
   "Create your account": "Fungua akaunti yako",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ndiyo. Fungua moja kutoka Ingia, kisha Fungua akaunti yako. Unapata taarifa za FTM kwa barua pepe na ufikiaji wa eneo la mteja. Kuunganisha akaunti ya biashara kunahitaji mpango."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ndiyo. Fungua moja kutoka Ingia, kisha Fungua akaunti yako. Unapata taarifa za FTM kwa barua pepe na ufikiaji wa eneo la mteja. Kuunganisha akaunti ya biashara kunahitaji mpango.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Angalia barua pepe yako.</b> Tumetuma msimbo wa tarakimu 6 kwa:",
+  "Send the code again": "Tuma msimbo tena",
+  "Type it here. You stay on this page.": "Uandike hapa. Utabaki kwenye ukurasa huu.",
+  "Sending your code…": "Inatuma msimbo wako…"
 }

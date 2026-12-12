@@ -2314,5 +2314,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Таны тоонуудыг одоогоор ачаалж болохгүй байна.</b> FTM дахин холбогдож байна. Юу ч алдагдаагүй.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Шууд үнэ одоогоор ирэхгүй байна.</b> Таны үлдэгдэл болон хаагдсан хэлцлүүд бүрэн зөв. Зах зээлийн тоо одоогийн биш.",
   "Create your account": "Бүртгэлээ үүсгэх",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Тийм. Нэвтрэхээс үүсгээд, дараа нь Бүртгэлээ үүсгэх дээр дарна. FTM-ийн шинэ мэдээг и-мэйлээр авч, харилцагчийн хэсэгт нэвтэрнэ. Арилжааны бүртгэл холбоход багц шаардлагатай."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Тийм. Нэвтрэхээс үүсгээд, дараа нь Бүртгэлээ үүсгэх дээр дарна. FTM-ийн шинэ мэдээг и-мэйлээр авч, харилцагчийн хэсэгт нэвтэрнэ. Арилжааны бүртгэл холбоход багц шаардлагатай.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Имэйлээ шалгана уу.</b> Бид 6 оронтой кодыг дараах хаяг руу илгээлээ:",
+  "Send the code again": "Кодыг дахин илгээх",
+  "Type it here. You stay on this page.": "Үүнийг энд бичнэ үү. Та энэ хуудсан дээрээ үлдэнэ.",
+  "Sending your code…": "Таны кодыг илгээж байна…"
 }

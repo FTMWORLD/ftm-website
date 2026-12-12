@@ -2316,5 +2316,9 @@
   "<b>Your figures cannot be loaded right now.</b> FTM is reconnecting. Nothing is lost.": "<b>Enweghị ike ibu ọnụọgụ gị ugbu a.</b> FTM na-ejikọ ọzọ. Ọdighị ihe furu efu.",
   "<b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.": "<b>Ọnụahịa ndụ anaghị abata ugbu a.</b> Nguzozi gị na azụmahịa emechiri ziri ezi. Ọnụọgụ ahịa abụghị nke ugbu a.",
   "Create your account": "Mepụta akaụntụ gị",
-  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ee. Mepụta otu site na Banye, mgbe ahụ Mepụta akaụntụ gị. Ị na-enweta mmelite FTM site na ozi-e na ohere ịbanye na mpaghara ndị ahịa. Ijikọ akaụntụ azụmahịa chọrọ atụmatụ."
+  "Yes. Create one from Log in, then Create your account. You get FTM updates by email and access to the client area. Linking a trading account needs a plan.": "Ee. Mepụta otu site na Banye, mgbe ahụ Mepụta akaụntụ gị. Ị na-enweta mmelite FTM site na ozi-e na ohere ịbanye na mpaghara ndị ahịa. Ijikọ akaụntụ azụmahịa chọrọ atụmatụ.",
+  "<b>Check your email.</b> We sent a 6-digit code to:": "<b>Lelee email gị.</b> Anyị zigara koodu ọnụọgụ 6 na:",
+  "Send the code again": "Zighachi koodu ahụ ọzọ",
+  "Type it here. You stay on this page.": "Dee ya ebe a. Ị ga-anọ na peeji a.",
+  "Sending your code…": "Na-ezipu koodu gị…"
 }
