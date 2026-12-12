@@ -34,6 +34,34 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 12 Dec 2026 (daily review): Bridgewater and Citadel, round four - who gives something away before you sign up
+Rotation positions 11 and 12. Sources: web search over each firm's own site and press coverage; their hosts are not on
+this session's allowlist, so this is search-summary level, not a page-by-page read. Honest first: **for Bridgewater
+there is nothing public-facing to study this round.** Nothing in 2026 points to a retail product, a site rebuild or a
+transparency policy; the only governance item is the Brunei Investment Agency taking just under 20% of the parent
+holding company in August 2025, and everything else that is public about them is other people's 13F scrapers, not
+anything Bridgewater chose to publish. Three rounds running, the verdict is the same: they publish essays, not
+products, and there is nothing in their shop window for FTM to learn from.
+
+- **Citadel Securities: a dated, free, data-backed series aimed at the small investor.** Their "Retail Detail" and
+  market-structure pieces are published openly on their own site with no account and no email wall - e.g. "The Toolkit
+  Expands" (July 2026) reporting a record $6.7bn of retail options premium a day on their platform, and a 1H 2026
+  market-structure report built on their ~35% share of US-listed retail volume. They do not sell anything in these
+  pieces. The firm that has the least need to court small investors publishes the most for them.
+- **What FTM does better:** everything Citadel publishes is *about* retail investors in aggregate; nothing lets a
+  reader check it. FTM publishes every single trade of its own machine, with dates, on a public page, which is a
+  stronger claim than any market-share statistic - and the one thing a sceptic can actually verify.
+- **What they do better:** cadence and findability. Their pieces are dated, titled for search, and each one stands
+  alone, so they accumulate into a body of work. FTM's equivalent writing (the monthly Letter) goes to members by
+  email; a first-time visitor from a search engine has no way to land on it.
+- **Idea 1 (same pattern as Deriv's TradersView, 10 Dec):** give the monthly Letter a public, dated page so the work
+  FTM already does each month is findable and shareable without an account. Needs the owner: the Letter carries
+  figures, and publishing it publicly is a decision about claims.
+- **Idea 2:** nothing to take from Bridgewater. Recorded so the next round does not spend time looking again.
+
+Built this round: no - see the review section; the client-area work took priority.
+
+
 (Each entry: date, name, what they do better, what FTM does better, ideas for FTM, built yes/no.)
 
 ### 9 Nov 2026: Binance, eToro, Revolut, Bridgewater, Man Group
