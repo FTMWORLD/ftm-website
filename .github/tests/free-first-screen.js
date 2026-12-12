@@ -41,7 +41,9 @@ for(const who of ['no subscription','subscriber']){
     const bar=q('freeBar'), wi=q('wiCard');
     const bg=bar?getComputedStyle(bar).backgroundImage||'':'';
     const wiTop=(wi&&V(wi))?wi.getBoundingClientRect().top+scrollY:null;
+    const bp=bar?bar.querySelector('p'):null;
     return { bar:V(bar), wi:V(wi), bg, barText:bar?(bar.innerText||'').replace(/\s+/g,' ').trim():'',
+      barWords:bp?(bp.textContent||'').trim().split(/\s+/).filter(Boolean).length:99,
       cta:bar?!!bar.querySelector('.js-free-plans'):false,
       wiTop, vh:innerHeight, pct:(q('wiPct')||{}).textContent||'', since:(q('wiSince')||{}).textContent||'',
       hero:V(document.querySelector('.dx-hero')), wide:document.documentElement.scrollWidth>innerWidth }; });
@@ -50,6 +52,7 @@ for(const who of ['no subscription','subscriber']){
     ok(r.bar && r.cta, n+' no subscription: the invitation bar is there with its way in');
     ok(!/rgb\(229, 50, 62\)/.test(r.bg) && /rgb\(11, 20, 64\)/.test(r.bg), n+' no subscription: it is FTM navy, not a red alarm');
     ok(!/not subscribed/i.test(r.barText) && /real/i.test(r.barText), n+' no subscription: it says what they are watching, not that something is missing ('+r.barText.slice(0,60)+')');
+    ok(r.barWords<=16, n+' no subscription: it still says it in one short line ('+r.barWords+' words, the owner\'s budget is 16)');
     ok(r.wi && r.wiTop!=null && r.wiTop < r.vh, n+' no subscription: "If you had joined FTM MACHINE…" is on the first screen (top '+Math.round(r.wiTop)+' of '+r.vh+')');
     ok(/%/.test(r.pct) && !/invalid/i.test(r.since) && r.since.length>4, n+' no subscription: it shows a real figure from a real date ('+r.since+' '+r.pct+')');
   } else {
