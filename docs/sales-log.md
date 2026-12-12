@@ -10,6 +10,15 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Invented review quotes: decided 6 Dec, each real Trustpilot review replaces one (29 samples left). The 10M+ / $1T+ / 2021 figures: owner decided 7 Dec 2026 to keep them, moving, with "Vision 2030" under them; no longer a proposal.
 
 ## Open ideas (biggest expected effect first)
+- CI fragility, found 12 Dec: one browser hiccup fails all 147 tests and sends the owner a "Run failed" mail.
+  Twice now a test has died with "Execution context was destroyed, most likely because of a navigation" on the
+  GitHub runner, 40+ minutes into the single long job: live-recovery.js on 12 Dec and figures-fit.js on
+  10 Dec, on unrelated commits, neither reproducible locally (live-recovery passed 5 of 5 alone and 147 of 147
+  three times). It is the runner tearing the page down under load, not a fault in the page: a real assertion
+  failure prints BROKEN and counts, while this kills the node process outright. Fix: have the workflow run each
+  test through a small wrapper that repeats it once, and only when the log carries that signature (or "Target
+  closed") and has no BROKEN line, so a genuine failure is never retried and never hidden. buttons.yml calls
+  each test directly today, so the wrapper has to go there, not only in run-ci.sh.
 - Health note 30 Nov: Vercel's firewall shows a "Security Checkpoint" challenge to scripted requests from cloud networks (curl from this session got 403 on about half the requests); real browsers and GitHub's live check pass. Check with a browser or the Live site check, not curl.
 - Speed, the only route left on the first screen (measured 9 Dec, below): split the head stylesheet into first-screen rules and the rest. Moving the whole sheet to a cached file is settled and must not be retried - it makes the first paint worse. A proper first-screen split needs a real critical-CSS tool (penthouse/critical) and section-by-section checking; Chromium's own "used rules" data is not enough (it rebuilt a page 3x too tall).
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
