@@ -125,3 +125,5 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    with a "See the plans" button. Say "open writing too" if you want them to post as well, and I will do it.
 - ⬜ Trust engine headline says "Five years with FTM" but the page shows January 2020 to November 2026, and everywhere else we say 7 of 7 years. Shall I change it to seven years? (claim about results, your call)
 - ⬜ Allow ig.com and revolut.com for my sessions (claude.ai > the environment’s network settings), so the daily benchmark can read them. Deriv is already allowed; these two are refused, so that review is being skipped.
+- ⬜ **Open the homepage on your phone (12 Dec 2026)** and scroll slowly top to bottom. Tell me if it still hiccups, and where. I removed three real causes, but I cannot feel a real phone from here.
+- ⬜ **On that same phone visit, look at the line under the headline** (stars + Trustpilot, nothing else). Tell me if that is the amount of writing you wanted, and which other place on the phone has too many words.
