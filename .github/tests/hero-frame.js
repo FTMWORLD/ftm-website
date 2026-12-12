@@ -11,7 +11,7 @@ const innerW=r=>r.cw; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); 
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(800);
     const r=await p.evaluate(()=>{ const R=e=>e.getBoundingClientRect(), h=document.querySelector('.hero'), s=document.querySelector('.hero-score'), hs=getComputedStyle(h), ss=getComputedStyle(s);
-      const kids=[...document.querySelector('.hero-score-in').children].map(R), L=Math.min(...kids.map(k=>k.left)), Rt=Math.max(...kids.map(k=>k.right));
+      const kids=[...document.querySelector('.hero-score-in').children].map(R).filter(k=>k.width>0&&k.height>0), L=Math.min(...kids.map(k=>k.left)), Rt=Math.max(...kids.map(k=>k.right));
       const H=R(h), S=R(s), ph=R(document.querySelector('.hero-photo')), t=R(document.querySelector('.hero h1')), a=document.querySelector('.hero-score a.hs-tp');
       return {hl:H.left, hr:innerWidth-H.right, ht:H.top+scrollY, sl:S.left, sr:innerWidth-S.right, gap:S.top-H.bottom, rTop:parseFloat(hs.borderTopLeftRadius), rBot:parseFloat(ss.borderBottomRightRadius),
         mid:Math.abs((L+Rt)/2-(S.left+S.right)/2), tp:a?a.href:'', shell:(()=>{const e=document.querySelector('.hero-shell'); if(!e) return null; const c=getComputedStyle(e); const code=document.querySelector('.shell-code'), tl=document.querySelector('.shell-tape.st-l'), tr=document.querySelector('.shell-tape.st-r');
