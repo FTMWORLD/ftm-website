@@ -3,6 +3,38 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-020 (open) 2026-12-12
+**Did the 9 December outage affect how the four XAUUSD longs closed at 20:00-20:01 Berlin that evening?**
+The week 5-12 December closed at -6.43% on the master, and one window carries nearly all of it: the day result for
+10 December (18:00 on 9 Dec to 18:00 on 10 Dec) is -9.19%, 9 closed trades, 0 wins. Taken from
+`/api/v1/community?dayresult=2026-12-10&preview=1`, the same call the website and the Community feed use.
+
+| closed (Berlin) | market | side | volume | result |
+|---|---|---|---|---|
+| Wed 9 Dec 20:00 | XAUUSD | BUY | 0.32 | -1,744.16 |
+| Wed 9 Dec 20:00 | XAUUSD | BUY | 0.17 | -926.59 |
+| Wed 9 Dec 20:00 | XAUUSD | BUY | 0.11 | -599.56 |
+| Wed 9 Dec 20:01 | XAUUSD | BUY | 0.28 | -1,645.98 |
+| Thu 10 Dec | USTEC | BUY | 5.5 | -1,901.35 |
+| Thu 10 Dec | HK50 | BUY | 12.7 | -265.55 |
+| Thu 10 Dec | USTEC | SELL | 2.8 | -429.52 |
+| Thu 10 Dec | USTEC | SELL | 2.8 | -436.24 |
+| Thu 10 Dec | USTEC | BUY | 4.4 | -1,762.64 |
+
+Total -9,711.59 USD. The website is NOT disputing the figures: they are the engine's own closed deals, they sum
+correctly, and the -9.19% is the shared time-weighted calculation on the balance at each close, so it is published
+as it stands. Two questions only, because 9 December was the outage day:
+
+1. Four XAUUSD BUY positions closed inside 61 seconds for -4,916.29 together. Was that the strategy's own stop or
+   exit on a correlated basket, or were they closed by the outage recovery (a reconnect, a liquidation, or a late
+   stop that should have fired earlier)?
+2. If the outage delayed or changed any of those exits, which accounts besides the master were affected, and is
+   there a fix so a reconnect can never close positions that the rules would have held or exited sooner?
+
+Answer by id. If the answer is "the strategy's own exit, nothing to do with the outage", say so plainly and the
+website will record it and ask nothing further - the website takes every figure from the engine and does not
+estimate these.
+
 ## REQ-019 (open) 2026-12-10
 **The master's `floating` and its `equity` disagree by a constant 695.07 — does `floating` leave out swap and commission?**
 Measured twice today on the master account, hours apart, after the price feed came back (`/customer/accounts` via the
