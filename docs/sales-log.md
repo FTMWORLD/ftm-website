@@ -42,10 +42,13 @@ Two things were needed to make it real:
 - A tap that cannot be answered this instant must still look answered. The tapped button gets a gold pulse
   (no words, so no translation), which stops when the panel opens.
 
-Measured after, one single tap like a real person, same throttled phone: the panel opens at 9.2 s instead of
-21.0 s, and the button shows it heard the tap at the moment of the tap. The remaining 2.5 s is the HTML
-between the hero and the panel markup arriving; closing that would mean moving the panel higher up the
-document, which is a layout change for another run.
+Measured after, one single tap like a real person, same throttled phone. On the local page, where nothing is
+compressed, the panel opens at 9.2 s instead of 21.0 s. On the live site, which is the number that counts:
+the button is on screen at 3.06 s and the panel is open at 3.47 s, so the hole a visitor could fall into went
+from 4.10 s to 0.41 s, and the button shows it heard the tap at the moment of the tap. No script errors.
+
+What is left of that 0.41 s is the HTML between the hero and the panel markup arriving; closing it would mean
+moving the panel higher up the document, which is a layout change for another run and worth little now.
 
 The same button on terms.html and privacy.html links to /#get-started, so it was dead there as well: it put a
 visitor on the homepage with nothing open and nothing explained. Arriving with that hash now opens the panel,
