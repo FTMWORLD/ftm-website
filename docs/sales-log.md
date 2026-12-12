@@ -24,8 +24,10 @@ Of the images, **65 KB was hero-bg-2-m.webp**, the SECOND slideshow photo, fetch
 slideshow does not show it for another 6 s. It now waits for `requestIdleCallback`, so on a cheap phone it can never
 take bandwidth from the first screen; the swap code already refuses to change picture until the image is `complete`,
 so a late arrival just waits one more tick.
-Visitors on **Save-Data or a 2G connection now skip the slideshow entirely** (about 260 KB over the four photos); they
-keep the first hero photo, which is preloaded as before.
+Visitors on **Save-Data or a 2G connection now skip the slideshow entirely**; they keep the first hero photo, which is
+preloaded as before. Measured on the live site after the push, iPhone 13, first 9 s: a normal phone pulls **874 KB**
+including 2 slideshow photos (134 KB); a Save-Data phone pulls **740 KB** and 0 slideshow photos, so **15% fewer bytes**
+in the window that decides whether a first-time visitor stays, and more as the later slides would have loaded.
 Also deleted the `.hero-people` drawing: 173 DOM nodes and 12.8 KB of SVG that carried `mix-blend-mode`, a blur filter
 and an infinite animation, but had `display:none !important` at top level, so it has not rendered on any screen.
 DOM nodes 9,147 -> 8,975. Test: `.github/tests/hero-weight.js` (added to the CI list).
