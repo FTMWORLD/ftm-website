@@ -37,7 +37,7 @@
     var host=document.querySelector('#appView .app-nav'), content=document.querySelector('#appView .app-content'); if(!host||!content||nav) return;
     nav=document.createElement('button'); nav.type='button'; nav.className='app-nav-item nav-staff'; nav.dataset.view='staff'; nav.setAttribute('translate','no');
     nav.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/></svg><span>FTM staff</span>';
-    var kyc=host.querySelector('.nav-kyc'); if(kyc&&kyc.nextSibling) host.insertBefore(nav,kyc.nextSibling); else host.appendChild(nav);
+    var kyc=host.querySelector('.nav-kyc'); if(kyc) host.insertBefore(nav,kyc); else host.appendChild(nav);
     nav.addEventListener('click',function(){ F().showView('staff'); go(tab); });
     view=document.createElement('section'); view.className='app-view stf'; view.dataset.view='staff'; view.hidden=true; view.setAttribute('translate','no');
     var tabs=TABS.filter(function(t){ return t[0]!=='shareholders'||CAN('shares')||CAN('shares_view'); });

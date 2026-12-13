@@ -3,6 +3,74 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-021 (open) 2026-12-13
+**FTM Prop: an account that dies from a rule, not from a drawdown.**
+The owner has asked for FTM Prop (client area, 13 Dec 2026): a member who already runs an FTM account connects a
+**prop firm account**, chooses a style, and FTM MACHINE trades it. Profit is shared 50/50; losses stay with the member.
+
+The website side needs nothing new from the engine to *connect* one: a prop firm issues MT5 credentials exactly like a
+broker, so the existing connect flow works unchanged. What the engine does not have is the part that keeps the
+account alive, and without it this product must not be sold.
+
+**A prop account is not closed by a bad month. It is closed the instant a rule is broken:**
+
+| rule | typical value | measured from |
+|---|---|---|
+| daily loss limit | 5% of the starting balance | that day's opening balance (the firm's own day boundary, often 00:00 server time, not ours) |
+| overall drawdown limit | 10% | sometimes static from the starting balance, sometimes trailing the **highest balance reached** |
+| (challenge accounts) profit target | 8-10% | starting balance |
+
+Breach by one cent and the account is gone, the member's fee with it. FTM earns nothing, because there is no profit
+to split, and FTM gets the blame. Our own FundedNext account (14291250) is under exactly these rules.
+
+**Why our profiles cannot be reused.** Growth is built to live with 40% and more drawdown. On a normal broker that is
+survivable and it is where the compounding comes from; on a prop account it is a breach within days. So the website
+defines three prop styles as a share of the *prop firm's* daily loss limit, not as our risk profiles:
+
+| style | peak risk per day | of a 5% daily limit |
+|---|---|---|
+| Prop Conservative | ~1.5% | 30% used |
+| Prop Balanced | ~2.5% | 50% used |
+| Prop Growth | ~3.5% | 70% used |
+
+Even Prop Growth leaves room, because a weekend gap can move an account before any order can be changed.
+
+**What the engine needs to add, per account:**
+1. `prop: true` on the account, so prop limits can never be silently inherited from a normal profile.
+2. A **hard daily loss limit** and a **hard overall drawdown limit** stored per account, in the prop firm's own
+   numbers and measured the prop firm's way (which day boundary; trailing the peak or static from the start).
+3. Both enforced **before an order is sent**, not checked after it closes. A check that runs afterwards reports the
+   breach; it does not prevent it.
+4. A **stop for the day** when the daily budget is spent: open nothing more. (Whether open positions are closed or
+   left to run is a real decision — closing can lock in the loss, leaving them can breach. The engine's call, but it
+   must be deliberate and the same every time.)
+5. Report back per account, so the member can see it: daily loss used, overall drawdown used, and how much of each
+   limit is left. The website will show these; it must not calculate them, since only the engine knows the firm's
+   exact boundaries.
+
+**Amendment, same day (owner 13 Dec 2026, second message): FTM buys and owns the account.**
+The model changed and it changes what the engine must do. The member does not connect their own prop account. The
+member pays FTM a subscription (EUR 1,000 for a 100k account, EUR 2,000 for a 200k; those two sizes only), **FTM buys
+the prop account**, FTM MACHINE trades it, and the member watches it read-only with exactly one control: an order to
+stop trading, which ends trading on that account and starts a withdrawal. Profit is split 50/50 out of what the prop
+firm actually pays after its own cut.
+
+That adds one requirement, and it is not a detail:
+
+6. **A prop account has two phases that need different risk, and one setting cannot serve both.**
+   - *Challenge / verification*: there is a **profit target** (typically 8-10%), often with a time limit. Too careful
+     and the account never reaches the target; too aggressive and it breaches. This phase has to be tuned to **pass**.
+   - *Funded*: there is no target any more, only survival. Every month it stays alive is profit. This phase has to be
+     tuned to **never breach**.
+   The engine needs the phase per account (`challenge | verification | funded`) and its own limits for each. The
+   member's chosen style applies to the **funded** phase. Running the funded setting during the challenge is how an
+   account sits at +2% for sixty days and expires; running the challenge setting while funded is how it dies.
+
+7. **Report the phase, the profit target and the progress towards it**, so the website can show the member where
+   their account actually is instead of guessing.
+
+**Applies to all accounts, past and future: yes.**
+
 ## REQ-020 (open) 2026-12-12
 **Did the 9 December outage affect how the four XAUUSD longs closed at 20:00-20:01 Berlin that evening?**
 The week 5-12 December closed at -6.43% on the master, and one window carries nearly all of it: the day result for

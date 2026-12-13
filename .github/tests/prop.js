@@ -1,0 +1,121 @@
+// FTM Prop (owner 13 December 2026).
+// FTM buys the prop account, FTM MACHINE trades it, the member watches it and can stop it at any time.
+// Two sizes only: 100,000 for EUR 1,000 and 200,000 for EUR 2,000. Profit is shared 50/50 after the prop
+// firm's own cut. If the account does not pass, the subscription is not returned (owner, same day:
+// "if the account fails, it's on the customer's risk. We only come in play when there is profit").
+// Who may take one: an auto-trading subscription, an investment, FTM shares, or an affiliate with at
+// least EUR 1,000 of commission not yet paid out. Everybody else is told what to get first.
+// The three styles are measured against the PROP FIRM's daily loss limit, never against our own profiles:
+// Growth with our usual 40% drawdown would breach a prop account within days.
+// Run: node .github/tests/prop.js [baseUrl]
+let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-tools/node_modules/playwright'); }
+const fs = require('fs');
+const BASE = process.argv[2] || 'http://localhost:8765';
+let fails = 0;
+const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fails++; };
+
+const idx = fs.readFileSync(__dirname + '/../../index.html', 'utf8');
+const staff = fs.readFileSync(__dirname + '/../../ftm-staff.js', 'utf8');
+
+ok(/host\.insertBefore\(nav,kyc\)/.test(staff), 'the staff console puts FTM staff above Know Your Customer, not below it');
+ok(/<span>FTM affiliates<\/span>/.test(idx), 'the affiliate item is named FTM affiliates');
+
+const signIn = async (p, o) => p.evaluate(s => {
+  const F = window.FTM;
+  F.auth = Object.assign(F.auth || {}, { ready: () => true, getAccessToken: () => Promise.resolve('tok'), signOut: () => Promise.resolve() });
+  F.session = { email: 'm@x.com' };
+  F.fetchInvestments = () => Promise.resolve(s.invest ? [{ id: 'i1', amount: 500 }] : []);
+  window.__payable = s.payable;
+  window.__holder = s.holder;
+  if (s.free) document.getElementById('appView').classList.add('free');
+  else document.getElementById('appView').classList.remove('free');
+}, o);
+
+const open = async (p) => {
+  await p.evaluate(() => FTM.loadLive().then(() => FTM.openArea('auto'))).catch(() => {});
+  await p.waitForTimeout(1200);
+  await p.evaluate(() => { const a = document.getElementById('appView'); a.hidden = false; a.style.display = ''; });
+  await p.evaluate(() => { const n = document.querySelector('.app-nav-item[data-view="prop"]'); if (n) { n.scrollIntoView(); n.click(); } });
+  await p.waitForTimeout(900);
+  return p.evaluate(() => {
+    const V = document.getElementById('propView'), W = document.documentElement.clientWidth;
+    const over = [...V.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(e => e.className).slice(0, 4);
+    return {
+      nav: [...document.querySelectorAll('#appView .app-nav .app-nav-item')].map(b => b.dataset.view),
+      txt: V.textContent || '', over, h: Math.round(V.getBoundingClientRect().height),
+      sizes: [...V.querySelectorAll('[data-size]')].map(b => b.textContent),
+      styles: [...V.querySelectorAll('[data-style]')].map(b => (b.querySelector('b') || {}).textContent),
+      bars: [...V.querySelectorAll('.pr-bar i')].map(i => i.style.width),
+      plans: !!V.querySelector('.js-free-plans'), take: !!V.querySelector('#prTake')
+    };
+  });
+};
+
+(async () => {
+  const b = await pw.chromium.launch();
+  const page = async (w, h) => {
+    const c = await b.newContext({ viewport: { width: w, height: h } });
+    const p = await c.newPage();
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
+    await p.route('**/api/v1/shares*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, holder: null }) }));
+    await p.route('**/api/v1/affiliate*', async r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, stats: { payable: await p.evaluate(() => window.__payable || 0), currency: 'EUR' } }) }));
+    await p.goto(BASE + '/?app=1', { waitUntil: 'load' });
+    await p.waitForTimeout(1200);
+    return { c, p };
+  };
+
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: true, invest: false, holder: false, payable: 0 });
+    const v = await open(p);
+    ok(v.h > 0, 'the section actually has a size on a phone (' + v.h + 'px)');
+    ok(v.nav.join(',').indexOf('shares,aff,prop') !== -1, 'the menu runs FTM shares, FTM affiliates, FTM prop (' + v.nav.join(',') + ')');
+    ok(v.nav[v.nav.length - 1] === 'kyc', 'Know Your Customer is the last item, under FTM staff (' + v.nav.join(',') + ')');
+    ok(/First, an FTM account/.test(v.txt) && v.plans && !v.take, 'a free member is told to get an FTM account first, with the way to do it');
+    ok(/auto-trading subscription/.test(v.txt) && /An investment/.test(v.txt) && /FTM shares/.test(v.txt) && /not yet paid out/.test(v.txt),
+      'the gate names all four routes in: subscription, investment, shares, affiliate commission');
+    ok(!v.sizes.length, 'a free member is never shown an account to buy');
+    await c.close(); }
+
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
+    const v = await open(p);
+    ok(v.sizes.length === 2 && /100,000|100 000|100.000/.test(v.sizes[0]) && /200,000|200 000|200.000/.test(v.sizes[1]),
+      'a paying member sees exactly two sizes (' + v.sizes.join(' | ').replace(/\s+/g, ' ') + ')');
+    ok(/1,000|1 000|1\.000/.test(v.sizes[0]) && /2,000|2 000|2\.000/.test(v.sizes[1]), 'the prices are 1,000 and 2,000 euro');
+    ok(v.styles.join(',') === 'Prop Conservative,Prop Balanced,Prop Growth', 'three prop styles (' + v.styles.join(',') + ')');
+    ok(v.bars.join(',') === '30%,50%,70%', 'each style is measured against the prop firm daily loss limit, and even Growth leaves room (' + v.bars.join(',') + ')');
+    ok(/50\/50/.test(v.txt) && /after the prop firm takes its cut/.test(v.txt), 'the 50/50 split is stated, and that it comes after the prop firm cut');
+    ok(/is not returned/.test(v.txt), 'it says plainly that a failed account does not get the subscription back');
+    ok(/not refundable/.test(v.txt), 'subscriptions are not refundable (owner, 12 November 2026)');
+    ok(v.take && !v.plans, 'a paying member gets the button to take an account, not the plans button');
+    ok(!v.over.length, 'nothing hangs off the side of a phone ' + JSON.stringify(v.over));
+    await c.close(); }
+
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: true, invest: false, holder: false, payable: 1000 });
+    const v = await open(p);
+    ok(v.take, 'an affiliate holding 1,000 euro of unpaid commission may take a prop account');
+    await c.close(); }
+
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: true, invest: false, holder: false, payable: 900 });
+    const v = await open(p);
+    ok(!v.take && /First, an FTM account/.test(v.txt), 'an affiliate holding 900 euro may not: the bar is 1,000');
+    await c.close(); }
+
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: true, invest: true, holder: false, payable: 0 });
+    const v = await open(p);
+    ok(v.take, 'an investor may take a prop account');
+    await c.close(); }
+
+  { const { c, p } = await page(360, 740);
+    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
+    const v = await open(p);
+    ok(!v.over.length && v.h > 0, 'it still fits a small 360 px phone ' + JSON.stringify(v.over));
+    await c.close(); }
+
+  await b.close();
+  console.log(fails ? 'FAILED: ' + fails : 'PROP OK');
+  process.exit(fails ? 1 : 0);
+})();

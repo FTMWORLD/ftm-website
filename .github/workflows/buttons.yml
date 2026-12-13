@@ -131,6 +131,7 @@ jobs:
           node .github/tests/service-status.js http://localhost:8765
           node .github/tests/official-channels.js http://localhost:8765
           node .github/tests/affiliate.js http://localhost:8765
+          node .github/tests/prop.js http://localhost:8765
           node .github/tests/usdt.js
           node .github/tests/crypto-bitcoin.js
           node .github/tests/no-phone-links.js

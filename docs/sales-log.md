@@ -434,3 +434,29 @@ failure email for nothing. The next commit went green on its own, which is how a
 Fixed at its root: that step now checks the button the way a person meets it (shown, not disabled, big enough
 to tap, nothing covering it) and then runs its handler, as this file already does for the sign-up link. The
 check is stronger than the old click and cannot time out. Verified on laptop, phone and small phone.
+
+## 13 December 2026 — FTM prop: selling the thing we already own
+
+The owner's decision, in his words: FTM buys the prop account, FTM MACHINE trades it, the member watches and can
+stop it, and we keep half of what the prop firm pays out. The member pays a subscription for the seat
+(€1,000 for a 100,000 account, €2,000 for 200,000) and nothing else. If the account fails, that is the
+member's loss of the subscription; we earn only when the account earns.
+
+Why this sells where a normal prop offer does not:
+
+- It removes the part people actually fear. A member who buys a prop account himself carries the whole
+  cost of failing the challenge and the whole job of passing it. Here he carries the subscription and
+  nothing after it, and the passing is our problem.
+- It sells to people who have already paid us. The gate is auto trading, an investment, shares, or an
+  affiliate balance of €1,000 or more not yet taken out. These are the four positions where money has
+  already moved towards FTM, so the ask is an upgrade, not a first purchase.
+- It pays us like an engine, not like a product. A €1,000 subscription is the entry; the half of every
+  payout is the business. That is the only line in the client area where our income rises because the
+  member's income rose.
+- It is honest in the place where prop offers usually lie. The terms say plainly that the subscription is
+  not returned if the account does not pass, and that profit is split after the prop firm's own cut. We
+  do not say "risk free", because it is not, and a member who reads the card and takes it anyway is a
+  member who will not ask for his money back.
+
+What it still needs: two Stripe payment links. Until the owner sends them, the Take this account button
+opens Ask here, which is a conversation rather than a sale.

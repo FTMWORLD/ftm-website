@@ -3271,6 +3271,7 @@
         if(name==='charts'){ if(!CK.data.length||CK.src===null||CK.src==='none') loadChart(); else renderCandles(); }
         if(name==='board' && F.renderBoard) F.renderBoard();
         if(name==='community' && F.renderCommunity) F.renderCommunity();
+        if(name==='prop' && F.renderProp) F.renderProp();
         drawn[name]=true;
       }catch(e){
         console.error('FTM: '+name+' failed to render, other sections unaffected:', e);
