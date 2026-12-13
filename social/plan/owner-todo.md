@@ -69,6 +69,14 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **URGENT, only you can see this (8 Dec 2026):** TikTok has given our last 6 videos **exactly 0 views** (5–7 Dec), and YouTube Shorts 0 as well, while they were doing 100–230 views before. Open TikTok on your phone → each video from 5 Dec → "…" → look for a notice ("ineligible for the For You feed", "under review", a guidelines message), and Settings → Account → Account status. Same in YouTube Studio → Content → each Short. Tell me what it says: that decides whether this is a restriction we must appeal or a demotion we fix with the videos.
 - ⬜ Comments in the first hour: TikTok and Instagram weigh early replies heavily, and at 0–3 views every reply counts. You or a staff member reply to every comment within an hour of 09:30 and 18:12 (Metricool cannot reply for us).
 - ⬜ **Comments in the first hour (8 Dec 2026).** Reply to every comment within an hour of the 09:30 and 18:12 posts. At our size each reply counts: TikTok and Instagram weigh early replies heavily, and Metricool cannot reply for us.
+- ⬜ **TikTok ads: starting now (owner 13 Dec 2026: "the COO is making the money available... run it").** Three steps
+  are his: (1) TikTok > Settings > Account > Account status, and any video from 5 Dec > "..." > tell me what it says,
+  because promoting from a restricted account spends into a wall; (2) keep Ifeoma and Tolu's voices on the Nigeria ad
+  or make it all Jon (the 1 Dec one-voice rule would force Jon on a rebuild); (3) confirm EUR 10 a day for 7 days on
+  Nigeria. Mine: rebuild the Nigeria ad with the paid-ads risk line (20 Nov rule; no ad video carries it yet), a
+  designed cover that passes covercheck, post it to TikTok, then he taps Promote on that post. Sign-ups are counted
+  with ?start=ttad in the staff console, separately from organic TikTok. If TikTok rejects it (they restrict trading
+  ads) the same video goes to Instagram Boost, recipe A4 above.
 - ✅ **Paid reach: agreed, waiting for funds (owner 8 Dec 2026: "We are going to do this... when money comes for this, I will let you know").** Not to be asked about again. Say the word and I set up TikTok Promote / Instagram Boost at €5–10 a day the same day. Until then we keep posting and work on making the videos hold people.
 
 - ⬜ **Add the missing investment years (9 Dec 2026).** In FTM staff → FTM shares → "+ Add an investment": 2021, 2022 and 2025. The date box is now a MONTH box (month and year only) and it tells you in words if something is missing.
