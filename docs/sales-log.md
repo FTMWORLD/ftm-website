@@ -7,6 +7,14 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - The "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the hero uses Trustpilot-style green stars for a score FTM gives itself; scam-wary visitors may read it as a fake review score. Proposal: remove it, or replace it with the real Trustpilot rating once there are reviews (owner list A6).
 - A Nigerian payment provider (Paystack/Flutterwave) next to Stripe: many visitors from Nigeria cannot pay by card in EUR (owner list A2). Crypto is now done (USDT and Bitcoin, 13 Dec); naira by card or bank transfer still needs the owner's decision on a provider.
 - Show visitors, with no account, that FTM MACHINE is trading RIGHT NOW (10 Dec, from the Deriv benchmark: their TradersView hands over real market analysis before registration, and our equivalent asset is the live engine). Today's outage made the gap plain: a sceptic can see seven years of audited trades but cannot see that anything is running this minute, which is the one thing a backtest cannot fake. The public day-result API already refuses today's date until the day card is posted after 18:00 and exits before the open-trades block, so the figure is unreachable all day; that is a small, safe fix. What needs the owner is the consequence: the same strip that says "trading now, 5 markets open" has to say something honest on a day like today, so visitors would see our outages. The engine side is now covered (FTM ENGINE added a price-feed alert to the owner's phone on 10 Dec) and the status page already shows it to members. Proposal: yes or no to visitors seeing it too, and if yes, whether an outage shows as "prices are not arriving" or only as the strip going quiet.
+- Every visitor from a social link (?start=ig|fb|tt|yt|li|tg) gets the sign-up sheet over the whole homepage the
+  moment they arrive, before they have seen one word about FTM (found while measuring the first screen, 13 Dec;
+  screenshots in that day's entry). It is deliberate and it does catch the people who already decided. The doubt
+  is the rest: someone who tapped a 20-second video has never heard of us, and the first thing they meet is a
+  white sheet asking for their email with no way back but the X. That is the classic shape of a page people leave.
+  Proposal, for the owner only because it is the funnel itself: let the ad traffic see the hero and the proof
+  first and open the sheet after they scroll past the trust engine, or on Get started. It can be tried on one
+  source (TikTok) for a week and judged on sign-ups per visit, so nothing is risked on a guess.
 - Invented review quotes: decided 6 Dec, each real Trustpilot review replaces one (29 samples left). The 10M+ / $1T+ / 2021 figures: owner decided 7 Dec 2026 to keep them, moving, with "Vision 2030" under them; no longer a proposal.
 
 ## Open ideas (biggest expected effect first)
