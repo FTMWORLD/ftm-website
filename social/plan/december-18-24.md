@@ -54,3 +54,20 @@ Without them the evening batch falls back to our own animation, which is weaker.
 From 18 December the evening batch builds and schedules the next day's 20:30 TikTok clip, and the weekday
 18:12 fact post, the same way the autopilot did. The Saturday job owns 19 December at 18:00 and replaces that
 day's fact posts with the week's real result; it never creates a second post beside them.
+
+## Before the 18 December batch: three dead drafts sit in that day's 18:00 slot
+
+Checked in Metricool on 13 December. Thursday 18 December already holds three posts at **18:00** —
+ids 454434056 (Instagram), 454434322 (TikTok) and 454434453 (YouTube) — all with
+`draft: true`, created on 4 December, carrying the old "any two years in a row" fact. They are drafts, so
+Metricool will not publish them and nothing goes out twice because of them.
+
+The danger is the other way round. The "never the same post twice" rule tells every job to read
+`getScheduledPosts` for the day first and to stop if that network already has a post in the slot. Read
+carelessly, these three drafts make Instagram, TikTok and YouTube look taken, and the 18 December evening
+post would never be created at all.
+
+So, when building 18 December: **a post with `draft: true` is not a filled slot.** Only count a post that
+is not a draft. Build the 18:12 posts as normal on all five networks, and leave the three drafts where they
+are (Metricool cannot delete a post from the API without touching the live schedule, and a draft harms
+nothing).
