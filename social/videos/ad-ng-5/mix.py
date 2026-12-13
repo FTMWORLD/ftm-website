@@ -27,7 +27,7 @@ while k*bar<tot:
     k+=1
 for a in T['T'][1:]:
     L=int(0.6*sr);x=np.convolve(np.random.randn(L),np.ones(30)/30,'same');add(a-0.45,0.06*x*np.sin(np.pi*np.arange(L)/L)**2)
-import sys as _s;_s.path.insert(0,'/home/user/ftm-website/social/tools');from finbed import finance_bed as _fb;_L,_R=_fb(tot,seed=68,bpm=124,style='afro');mus=((_L+_R)/2)[:n] if len(_L)>=n else np.pad((_L+_R)/2,(0,n-len(_L)));mus/=np.abs(mus).max()+1e-9;mus*=0.52;mus*=np.minimum(1,t/0.15)*np.minimum(1,(tot-t)/2.5)
+import sys as _s;_s.path.insert(0,'/home/user/ftm-website/social/tools');from finbed import finance_bed as _fb;_L,_R=_fb(tot,seed=68,bpm=124,style='ad');mus=((_L+_R)/2)[:n] if len(_L)>=n else np.pad((_L+_R)/2,(0,n-len(_L)));mus/=np.abs(mus).max()+1e-9;mus*=0.52;mus*=np.minimum(1,t/0.15)*np.minimum(1,(tot-t)/2.5)
 def duck(vo, sr, depth):  # owner 22 Nov: music dips smoothly under the voice and stays down between words (no pumping / hiccups)
     h = int(sr * .01); fr = np.array([np.abs(vo[i:i + h]).max() for i in range(0, len(vo), h)]) > .02
     held = np.convolve(fr.astype(float), np.ones(71), 'same') > 0   # bridge gaps up to 0.35 s on each side
@@ -41,7 +41,7 @@ for _x in 'proof:1.2'.split(','):
     if _sid in ids:
         _a=_ap(3.2,sr);_at=int((T['T'][ids.index(_sid)]+float(_off))*sr);_e=min(n,_at+len(_a));mus[_at:_e]+=_a[:_e-_at]*0.55
 import sys as _s3;_s3.path.insert(0,'/home/user/ftm-website/social/tools');from sfx import make as _mk
-for _x in 'hook:0:impact:0.75,queue:-0.16:whoosh:0.7,night:-0.16:whoosh:0.7,machine:-0.18:whoosh:0.75,machine:0:impact:0.6,proof:-0.16:whoosh:0.7,proof:1.1:impact:0.55,auto:-0.16:whoosh:0.65,cta:-0.8:riser:0.65,cta:0:impact:0.6'.split(','):
+for _x in 'hook:0:impact:0.8,queue:-0.16:whoosh:0.75,night:-0.16:whoosh:0.7,machine:-0.28:sweep:0.6,machine:0:stab:0.7,proof:-0.16:whoosh:0.7,proof:1.05:chime:0.6,auto:-0.16:whoosh:0.65,cta:-0.95:riser:0.6,cta:0:impact:0.6'.split(','):
     _p=_x.split(':');_sid=_p[0];_off=float(_p[1]);_k=_p[2];_g=float(_p[3]) if len(_p)>3 else 0.6
     if _sid in ids:
         _a=_mk(_k);_at=max(0,int((T['T'][ids.index(_sid)]+_off)*sr));_e=min(n,_at+len(_a))

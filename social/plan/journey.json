@@ -3683,7 +3683,7 @@
    "format": "Advertising cut on real footage: people, motion clips, hook in the first 2 s, drums and effects",
    "audience": "working people in Nigeria",
    "pillar": "time",
-   "sound": "afro",
+   "sound": "ad",
    "voice": "Jon only (VO_TEMPO 1.20), music from frame 1, light duck",
    "title": "You work all day",
    "vote": {
@@ -3695,7 +3695,7 @@
    "scenes": [
     [
      "queue",
-     "Jon: Traffic. Work. Family. No time to trade!"
+     "Jon: Traffic. Work. Family. No time to invest!"
     ],
     [
      "night",

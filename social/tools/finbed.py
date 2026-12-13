@@ -4,7 +4,7 @@ news (ticking newsroom, tense), cinema (no drums, rising swell), bright (upbeat 
 import numpy as np
 
 
-STYLES = ('drive', 'lofi', 'news', 'cinema', 'bright', 'afro', 'house')  # owner 24 Nov: better, warmer sounds (afro = amapiano log-drum groove, house = uplifting four-on-the-floor)
+STYLES = ('drive', 'lofi', 'news', 'cinema', 'bright', 'afro', 'house', 'ad')  # owner 24 Nov: better, warmer sounds (afro = amapiano log-drum groove, house = uplifting four-on-the-floor); owner 13 Dec 2026: 'ad' = the bed for paid advertising
 
 
 def finance_bed(tot, cuts=(), sr=48000, bpm=122, seed=5, style='drive'):
@@ -79,7 +79,7 @@ def finance_bed(tot, cuts=(), sr=48000, bpm=122, seed=5, style='drive'):
 
 def _styled(tot, cuts, sr, bpm, seed, style):
     n = int(tot * sr); L = np.zeros(n); R = np.zeros(n); rng = np.random.default_rng(seed)
-    bpm = {'lofi': 78, 'news': 100, 'cinema': 70, 'bright': 112, 'afro': 112, 'house': 122}.get(style, bpm) + (seed % 5) - 2
+    bpm = {'lofi': 78, 'news': 100, 'cinema': 70, 'bright': 112, 'afro': 112, 'house': 122, 'ad': 124}.get(style, bpm) + (0 if style == 'ad' else (seed % 5) - 2)
     beat = 60 / bpm; bar = 4 * beat
 
     def add(a, sig, g=1.0, pan=0.0):
@@ -100,6 +100,13 @@ def _styled(tot, cuts, sr, bpm, seed, style):
     elif style == 'afro':  # warm major-7 piano (Fmaj7 - Em7 - Dm7 - Cmaj7)
         CH = [[174.61, 220.0, 261.63, 329.63], [164.81, 196.0, 246.94, 293.66], [146.83, 174.61, 220.0, 261.63], [130.81, 164.81, 196.0, 246.94]]
         BASS = [43.65, 41.2, 36.71, 32.7]
+    elif style == 'ad':
+        # Owner 13 December 2026, on the Nigeria ad: "put something that is really unique, really advertising, really
+        # financial, really catchy". The sound of a bank or fund advertisement: a deep pulse under everything, a short
+        # plucked motif that keeps moving, a clap on 2 and 4, a bell on every bar and strings that climb into the end.
+        # Am - F - C - G, the progression that sounds serious and still ends up hopeful.
+        CH = [[220.0, 261.63, 329.63, 440.0], [174.61, 220.0, 261.63, 349.23], [261.63, 329.63, 392.0, 523.25], [196.0, 246.94, 293.66, 392.0]]
+        BASS = [55.0, 43.65, 65.41, 49.0]
     elif style == 'house':  # uplifting minor-to-major (Am - F - C - G) in a higher voicing
         CH = [[220.0, 261.63, 329.63, 440.0], [174.61, 220.0, 261.63, 349.23], [196.0, 261.63, 329.63, 392.0], [196.0, 246.94, 293.66, 392.0]]
         BASS = [55.0, 43.65, 65.41, 49.0]
@@ -162,6 +169,38 @@ def _styled(tot, cuts, sr, bpm, seed, style):
             add(s0, np.sin(2 * np.pi * bs / 2 * tt) * sw * .5, 1)
             for j, f in enumerate([c[2] * 2, c[1] * 2]):
                 tt2, e = env(1.4, .003, 2.2); add(s0 + (j * 2 + .5) * beat, ep(f, tt2) * e, .09, .25)
+        elif style == 'ad':
+            climb = min(1.0, (s0 / max(bar, tot - bar)))            # everything grows towards the call to action
+            tt, e = env(bar + .35, .05, .5)                          # strings: wide, climbing, under everything
+            for j, f in enumerate(c):
+                st = lp(np.sin(2 * np.pi * f * tt) + .5 * np.sin(2 * np.pi * f * 1.004 * tt) + .25 * np.sin(2 * np.pi * f * 2 * tt), 11)
+                add(s0, st * e * (.035 + .025 * climb), 1, -.45 + .3 * j)
+            for j in range(8):                                       # sub pulse: the weight money ads are built on
+                tt, e = env(beat / 2 * .95, .004, 4.5)
+                sub = (np.sin(2 * np.pi * bs / 2 * tt) + .4 * np.sin(2 * np.pi * bs * tt)) * e
+                add(s0 + j * beat / 2, sub, .62 if j % 2 == 0 else .34)
+            for j in range(8):                                       # the pluck motif: short, dry, always moving
+                f = c[(j + k) % 4] * (2 if j % 4 in (1, 3) else 1)
+                tt, e = env(.3, .0015, 16)
+                pk = (np.sin(2 * np.pi * f * tt) + .5 * np.sin(2 * np.pi * f * 2 * tt) * np.exp(-tt * 22)
+                      + .22 * np.sin(2 * np.pi * f * 3 * tt) * np.exp(-tt * 40)) * e
+                add(s0 + j * beat / 2 + (s16 if False else 0), pk, .17 + .07 * climb, .34 if j % 2 else -.34)
+            for j in (1, 3):                                         # clap on 2 and 4, with a short room behind it
+                tt, e = env(.22, .001, 22); nz = rng.standard_normal(len(tt))
+                cl = (nz - lp(nz, 4)) * e
+                add(s0 + j * beat, cl, .3)
+                tt2, e2 = env(.34, .02, 9); nz2 = rng.standard_normal(len(tt2))
+                add(s0 + j * beat, lp(nz2 - lp(nz2, 6), 3) * e2, .09)
+            for j in range(4):                                       # kick on every beat
+                tt, e = env(.3, .001, 11)
+                add(s0 + j * beat, np.sin(2 * np.pi * (46 + 125 * np.exp(-tt * 28)) * tt) * e, .66)
+            hats = 16 if climb > .55 else 8                          # the hats double once the ad is running
+            for j in range(hats):
+                tt, e = env(.07, .0008, 60 if j % 2 else 36); nz = rng.standard_normal(len(tt))
+                add(s0 + j * bar / hats, (nz - lp(nz, 2)) * e, .055 if j % 2 else .085, .2 if j % 2 else -.2)
+            tt, e = env(1.6, .001, 2.6)                              # a bell on every bar: the shine of money
+            bell = (np.sin(2 * np.pi * c[3] * 2 * tt) + .5 * np.sin(2 * np.pi * c[3] * 3.01 * tt) * np.exp(-tt * 4)) * e
+            add(s0, bell, .075 + .05 * climb, .3)
         else:
             for j in range(8):
                 f = c[(j * 2 + k) % 3] * 2; tt, e = env(.35, .001, 12)
