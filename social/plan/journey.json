@@ -3638,6 +3638,43 @@
    ],
    "source": "social/plan/trust-facts.json f44",
    "auto": 1
+  },
+  {
+   "date": "ad-ng-4",
+   "slot": "ad",
+   "stage": "Paid ad (Nigeria)",
+   "format": "Advertising cut: hook in the first seconds, drums, effects, one idea",
+   "audience": "working people in Nigeria",
+   "pillar": "time",
+   "sound": "afro",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "You work all day",
+   "vote": {
+    "q": "Who watches the market for you?",
+    "a": "Nobody",
+    "b": "FTM MACHINE"
+   },
+   "open": "Jon: You work all day! The market trades all night!",
+   "scenes": [
+    [
+     "cost",
+     "Jon: Nobody can watch it every hour. Nobody!"
+    ],
+    [
+     "machine",
+     "Jon: FTM Machine does! Automatically, in your own account!"
+    ],
+    [
+     "proof",
+     "Jon: Seven years tested! Every single trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Tap the link. Create your account today!"
+    ]
+   ],
+   "source": "paid ad, owner 13 Dec 2026",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

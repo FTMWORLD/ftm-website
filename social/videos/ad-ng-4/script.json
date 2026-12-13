@@ -1,0 +1,32 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: You work all day! The market trades all night!",
+  "see": ""
+ },
+ {
+  "id": "cost",
+  "vo": "Jon: Nobody can watch it every hour. Nobody!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: FTM Machine does! Automatically, in your own account!",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: Seven years tested! Every single trade is on our website!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Tap the link. Create your account today!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

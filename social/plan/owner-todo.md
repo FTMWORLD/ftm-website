@@ -69,6 +69,16 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **URGENT, only you can see this (8 Dec 2026):** TikTok has given our last 6 videos **exactly 0 views** (5–7 Dec), and YouTube Shorts 0 as well, while they were doing 100–230 views before. Open TikTok on your phone → each video from 5 Dec → "…" → look for a notice ("ineligible for the For You feed", "under review", a guidelines message), and Settings → Account → Account status. Same in YouTube Studio → Content → each Short. Tell me what it says: that decides whether this is a restriction we must appeal or a demotion we fix with the videos.
 - ⬜ Comments in the first hour: TikTok and Instagram weigh early replies heavily, and at 0–3 views every reply counts. You or a staff member reply to every comment within an hour of 09:30 and 18:12 (Metricool cannot reply for us).
 - ⬜ **Comments in the first hour (8 Dec 2026).** Reply to every comment within an hour of the 09:30 and 18:12 posts. At our size each reply counts: TikTok and Instagram weigh early replies heavily, and Metricool cannot reply for us.
+- ⬜ **Crypto everywhere (owner 13 Dec 2026: "add pay with crypto to everywhere we collect money... every single
+  place").** Where we stand: subscriptions already take USDT on TRON beside the card, and every payment FTM makes to
+  affiliates and investors is already USDT only, on five networks (TRON, Ethereum, BNB, Solana, Polygon). Two real
+  gaps. (1) **Invest now is card only**: it opens a Stripe link (buy.stripe.com), so the biggest amounts we collect
+  cannot be paid in crypto at all. (2) **We take one coin on one network but pay out on five**; the client area also
+  sends a member to the public page to pay instead of taking crypto where they stand. To close them I need from him:
+  (a) a receiving address for each network he wants to accept, which only he can give, since the money lands there;
+  (b) yes or no to crypto for investment deposits, which is a contract and a legal question, not a button; (c) whether
+  to accept anything beyond USDT, because a coin whose price moves breaks the amount-matching that identifies an
+  order. I will not invent a receiving address or take an investment deposit into an address he has not given.
 - ⬜ **TikTok ads: starting now (owner 13 Dec 2026: "the COO is making the money available... run it").** Three steps
   are his: (1) TikTok > Settings > Account > Account status, and any video from 5 Dec > "..." > tell me what it says,
   because promoting from a restricted account spends into a wall; (2) keep Ifeoma and Tolu's voices on the Nigeria ad
