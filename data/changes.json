@@ -917,5 +917,6 @@
   {
     "date": "2026-12-13",
     "text": "The FTM Auto Trading section now says straight out how you can pay: by card, with USDT or with Bitcoin. You no longer have to open the plan window to find out."
-  }
+  },
+  {"date": "2026-12-13", "text": "The homepage now appears about a second sooner on a slow phone connection."}
 ]

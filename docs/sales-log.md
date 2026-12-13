@@ -26,6 +26,44 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 13 December 2026 (sales loop, morning) - the homepage draws a second earlier on a slow phone
+
+What: the homepage head no longer preloads the hero photo. The photo is still fetched the moment its markup
+arrives (fetchpriority="high" on the img), so nothing about the design changes - only the order in which the
+bytes come down.
+
+Why: measured on a 360 px phone at 400 kbps with a 4x slower processor, which is what the Nigeria ad is about to
+send us. The page is bandwidth-bound from the first byte to the last, so anything in front of the document delays
+the first paint by exactly its size. The hero preload is 48 KB: it finished at 3.5 s, a full second BEFORE the
+page could paint anything, so it bought nothing and cost a second. Worse, for every visitor arriving from a
+social link (?start=ig|fb|tt|yt|li|tg) the sign-up sheet covers the hero completely, so we were paying a second
+of blank white screen for a photo they cannot see.
+
+Measured, three runs each, median:
+
+    first paint   hero photo   font ready   page loaded
+    before   4056 ms   3512 ms      3542 ms      13647 ms
+    after    3108 ms   5592 ms      2576 ms      13054 ms
+
+So: first paint 948 ms earlier, and the real font arrives 966 ms earlier too (it was competing with the photo),
+which means the headline is in Inter at the first paint instead of swapping. At 3.3 s the visitor now sees the
+whole branded hero - FTM, "Invest Today, Secure Tomorrow", the code animation, Get started, the Trustpilot
+stars - where before there was a white screen with a logo. The photo lands 2 s later over the navy gradient that
+was always behind it. Laptop at 4 Mbps: no regression (first paint 980 to 876 ms, photo 210 ms later).
+
+Why not more: lowering the preload's priority instead of removing it changed nothing (4040 ms, inside the noise)
+- the browser fetches a preload at full urgency whatever fetchpriority says, so only removing it helps.
+Re-encoding the photo smaller was measured and dropped: it is already well compressed (48.9 KB to 32 KB at a
+quality that starts to show), 17 KB for a visible loss. Dropping the font preload as well would buy another
+second but the headline would then swap font after the paint, which is a worse first impression than a second.
+
+How it is measured: sign-ups by source ig/fb/tt/yt/li/tg in the staff console, against the bounce on the first
+screen. The next lever on this page is the 427 KB of CSS inlined in the head (88 KB gzipped, 1.8 s of pipe on
+this connection); that is the critical-CSS split already in the open ideas above.
+
+Test: .github/tests/first-paint.js (no image is preloaded in the head, the hero img keeps fetchpriority="high",
+the font preload stays, and the head stays under 450 KB).
+
 ## 13 December 2026 (sales loop, night) - the page now says you can pay without a card
 
 What: the FTM Auto Trading subscription section carries one line under the Activate button, with the three marks -

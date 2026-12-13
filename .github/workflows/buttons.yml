@@ -106,6 +106,7 @@ jobs:
           node .github/tests/perf-data.js http://localhost:8765
           node .github/tests/app-script.js http://localhost:8765
           node .github/tests/self-hosted-font.js http://localhost:8765
+          node .github/tests/first-paint.js http://localhost:8765
           node .github/tests/login-hash.js http://localhost:8765
           node .github/tests/pricing-hash.js http://localhost:8765
           node .github/tests/signup-proof.js http://localhost:8765
