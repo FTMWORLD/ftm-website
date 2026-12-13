@@ -78,6 +78,34 @@ const read = p => p.evaluate(() => {
     ok(v.hrefs.every(h2 => !/-a$/.test(h2)), 'and they are Gold\'s own sections (' + v.hrefs.join(',') + ')');
     await c.close(); }
 
+  // Owner 13 December 2026, looking at a laptop: the chips sat in the middle with space at both ends and one
+  // chip orphaned on a second row. On a laptop they now make ONE row that fills the bar from edge to edge,
+  // with the same gutter as the market row above it, and the section number is a small gold badge.
+  for (const w of [1000, 1280, 1512, 1920]) {
+    const c = await b.newContext({ viewport: { width: w, height: 820 } });
+    const p = await c.newPage();
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
+    await p.goto(BASE + '/performance.html', { waitUntil: 'load' });
+    await p.waitForTimeout(2400);
+    await p.evaluate(() => scrollTo(0, 6200));
+    await p.waitForTimeout(900);
+    const v = await p.evaluate(() => {
+      const inn = document.getElementById('secbarIn'), a = [...inn.querySelectorAll('a')];
+      const ir = inn.getBoundingClientRect(), mk = document.querySelector('.mkbar-in').getBoundingClientRect();
+      return { rows: new Set(a.map(x => Math.round(x.getBoundingClientRect().top))).size,
+        cut: inn.scrollWidth > inn.clientWidth + 2,
+        left: Math.round(a[0].getBoundingClientRect().left - ir.left),
+        right: Math.round(ir.right - a[a.length - 1].getBoundingClientRect().right),
+        aligned: Math.abs(ir.left - mk.left) < 1 && Math.abs(ir.right - mk.right) < 1,
+        badges: a.filter(x => x.querySelector('i.n')).length };
+    });
+    ok(v.rows === 1 && !v.cut, w + ' px: the chips make one row, nothing wraps and nothing is cut off (' + v.rows + ' row, cut ' + v.cut + ')');
+    ok(v.left === v.right && v.left <= 24, w + ' px: the row fills the bar, the same gutter at both ends (' + v.left + ' / ' + v.right + ')');
+    ok(v.aligned, w + ' px: it lines up with the market row above it');
+    ok(v.badges === 8, w + ' px: the eight numbered sections carry their number (' + v.badges + ')');
+    await c.close();
+  }
+
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PERF SECTIONS OK');
   process.exit(fails ? 1 : 0);

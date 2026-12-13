@@ -29,6 +29,23 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 13 December 2026 (owner) - the section bar now fills the width instead of sitting in the middle
+
+The owner looked at it on a laptop: the chips were centred with dead space at both ends and "8 FTM prop" was
+orphaned on a second row. "Use up the space by the right and left side of it ... and redesign it to look good."
+
+- One row at every laptop width, never wrapped, never cut: the bar and the market row above it both run to
+  1180 px with the same 20 px gutter, and the chips are spread with `space-between` so the first sits on the
+  left edge and the last on the right edge.
+- The nine labels needed 1,088 px and only had 1,040. The section number is now a small gold badge inside the
+  chip, hidden below 1280 px, which buys back the 150 px the narrow case was missing.
+- Look: a soft light wash down the bar, the chip you are on filled with a gold gradient and a gold glow under
+  it, and a navy fade at whichever edge still has chips beyond it (phones only, in practice).
+
+Checked at 1000, 1280, 1512, 1920 and 390/360 px: one row, equal gutters, lined up with the market row.
+perf-sections.js grew 16 assertions (53 in all); perf-data, perf-how, perf-promo, perf-idle, no-comments and
+aligned-buttons all OK.
+
 ## 13 December 2026 (sales loop, night) - the trust engine was nineteen screens with no way to navigate
 
 **What was wrong.** Measured on the live site at 390 px: the All in one panel runs 15,590 px, about nineteen
