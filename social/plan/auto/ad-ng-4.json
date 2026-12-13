@@ -1,0 +1,79 @@
+{
+ "id": "ad-ng-4",
+ "slot": "ad",
+ "stage": "Paid ad (Nigeria)",
+ "format": "Advertising cut: hook in the first seconds, drums, effects, one idea",
+ "audience": "working people in Nigeria",
+ "pillar": "time",
+ "sound": "afro",
+ "bpm": 124,
+ "chord": 2,
+ "title": "You work all day",
+ "vote": { "q": "Who watches the market for you?", "a": "Nobody", "b": "FTM MACHINE" },
+ "cover": {
+  "top": "Nigeria",
+  "big": "ALL NIGHT",
+  "title": "You work all day.<br>The market <b>never stops</b>.",
+  "sub": "FTM MACHINE trades for you",
+  "tone": "gold"
+ },
+ "applause": "proof:1.5",
+ "source": "paid ad, owner 13 Dec 2026",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: You work all day! The market trades all night!",
+   "type": "text",
+   "hue": "#1d3590",
+   "flash": true,
+   "items": [
+    { "t": "kick", "text": "ALL DAY. ALL NIGHT.", "d": 0 },
+    { "t": "line", "text": "You work. The market moves.", "size": 78, "color": "white", "d": 0.9 }
+   ]
+  },
+  {
+   "id": "cost",
+   "vo": "Jon: Nobody can watch it every hour. Nobody!",
+   "type": "text",
+   "hue": "#2a1550",
+   "items": [
+    { "t": "line", "text": "Nobody can watch every hour.", "size": 80, "color": "white", "d": 0 },
+    { "t": "line", "text": "Sleep. Work. Family.", "size": 70, "color": "gold", "d": 0.8 }
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: FTM Machine does! Automatically, in your own account!",
+   "type": "text",
+   "hue": "#10306b",
+   "flash": true,
+   "items": [
+    { "t": "kick", "text": "FTM MACHINE DOES.", "d": 0 },
+    { "t": "line", "text": "Automatically. In your account.", "size": 74, "color": "gold", "d": 1.0 }
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Seven years tested! Every single trade is on our website!",
+   "type": "text",
+   "hue": "#0c2a5e",
+   "conf": 1.0,
+   "items": [
+    { "t": "line", "text": "Portfolio, 2020 to 2026", "size": 56, "color": "soft", "d": 0 },
+    { "t": "big", "size": 200, "color": "green", "d": 0.5, "count": 132410, "dp": 0, "pre": "+", "suf": "%", "dur": 1.4, "sep": true },
+    { "t": "line", "text": "Taken automatically in our customers' accounts.", "size": 50, "color": "white", "d": 2.3 }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Tap the link. Create your account today!",
+   "type": "cta",
+   "od": 1.1,
+   "items": [
+    { "t": "line", "text": "Every trade is on our website.", "size": 70, "color": "white", "d": 0 },
+    { "t": "line", "text": "Create your account today.", "size": 72, "color": "gold", "d": 0.5 },
+    { "t": "line", "text": "Capital at risk. Trading can lose money. Past results do not guarantee future results.", "size": 30, "color": "soft", "d": 1.4 }
+   ]
+  }
+ ]
+}

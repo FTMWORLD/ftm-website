@@ -40,6 +40,12 @@ mix = mix.replace("mus*=0.22;", "mus*=%s;" % os.environ.get('MUSIC', '0.34')).re
 # APPLAUSE="scene:seconds,scene:seconds" (owner 1 Dec: a clap and a cheering crowd the moment a profit figure lands)
 if os.environ.get('APPLAUSE'):
     mix = mix.replace("for name,arr in [('_v.wav',vo),('_m.wav',mus)]:", "import sys as _s2;_s2.path.insert(0,%r);from applause import applause as _ap\nfor _x in %r.split(','):\n    _sid,_off=_x.split(':')\n    if _sid in ids:\n        _a=_ap(3.2,sr);_at=int((T['T'][ids.index(_sid)]+float(_off))*sr);_e=min(n,_at+len(_a));mus[_at:_e]+=_a[:_e-_at]*0.55\nfor name,arr in [('_v.wav',vo),('_m.wav',mus)]:" % (os.path.dirname(os.path.abspath(__file__)), os.environ['APPLAUSE']), 1)
+
+# SFX="scene:offset:kind[:gain],..." (owner 13 Dec 2026, on the Nigeria ad: "add more sound, most importantly, and
+# effects"). kind = whoosh | impact | riser | tick, made by social/tools/sfx.py, placed on the music track so the
+# voice still ducks it. Offset is seconds from the start of that scene; a negative offset lands before it.
+if os.environ.get('SFX'):
+    mix = mix.replace("for name,arr in [('_v.wav',vo),('_m.wav',mus)]:", "import sys as _s3;_s3.path.insert(0,%r);from sfx import make as _mk\nfor _x in %r.split(','):\n    _p=_x.split(':');_sid=_p[0];_off=float(_p[1]);_k=_p[2];_g=float(_p[3]) if len(_p)>3 else 0.6\n    if _sid in ids:\n        _a=_mk(_k);_at=max(0,int((T['T'][ids.index(_sid)]+_off)*sr));_e=min(n,_at+len(_a))\n        if _e>_at: mus[_at:_e]+=_a[:_e-_at]*_g\nfor name,arr in [('_v.wav',vo),('_m.wav',mus)]:" % (os.path.dirname(os.path.abspath(__file__)), os.environ['SFX']), 1)
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
 # owner 1 Dec 2026: every video ends with our signature: "FTM Wealth Nation. Invest today, secure tomorrow." (graphic = base.html SCN.sig; NOSIG=1 skips)
