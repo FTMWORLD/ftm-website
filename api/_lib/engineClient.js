@@ -62,8 +62,33 @@ async function verifyCustomer(req) {
   const { data, error } = await getSupabaseAdmin().auth.getUser(token);
   if (error || !data || !data.user) return null;
   verified.set(data.user.id, { emailVerified: !!data.user.email_confirmed_at, createdAt: data.user.created_at || null, at: Date.now() });
+  stampCountry(req, data.user);
   return data.user; // { id, email, ... } — verified
 }
+
+/* The country a member is in, kept the first time they are seen (owner 13 Dec 2026: "we only have a record of
+   about 11 of 27 people who joined ... find the rest 16"). Only members who signed up after 11 Dec 2026 were
+   given one at sign-up, so everyone before that was a blank in the staff console. This is the one place every
+   signed-in request passes through, so stamping it here covers every account type (customer, free, master
+   preview, demo) and every view, for members past and future, the moment they open FTM again. It is never
+   overwritten: the Know Your Customer country and the member's own Community choice always win over it. */
+const stamped = new Set();
+function stampCountry(req, user, admin) {
+  try {
+    if (!user || !user.id || stamped.has(user.id)) return false;
+    const had = user.user_metadata || {};
+    if (had.ftm_cc) { stamped.add(user.id); return false; }
+    const h = (req && req.headers) || {};
+    const cc = String(h['x-vercel-ip-country'] || h['X-Vercel-IP-Country'] || '').trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(cc) || cc === 'XX') return false;
+    stamped.add(user.id);
+    user.user_metadata = Object.assign({}, had, { ftm_cc: cc });
+    Promise.resolve((admin || getSupabaseAdmin()).auth.admin.updateUserById(user.id, { user_metadata: user.user_metadata }))
+      .catch(e => { stamped.delete(user.id); console.error('engineClient: country not saved', e && e.message); });
+    return true;
+  } catch (e) { return false; }
+}
+function _forgetStamped() { stamped.clear(); }
 
 /* Facts about each verified login, read server-side from Supabase (never from the browser), sent to the
    engine for its automatic re-link (contract: X-FTM-Relink-Capable). Kept per warm instance. */
@@ -163,4 +188,4 @@ function safeErrorMessage(engineBody) {
   return SAFE_MESSAGES[code] || 'Something went wrong. Please try again.';
 }
 
-module.exports = { verifyCustomer, callEngine, safeErrorMessage };
+module.exports = { verifyCustomer, callEngine, safeErrorMessage, stampCountry, _forgetStamped };
