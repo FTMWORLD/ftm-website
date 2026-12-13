@@ -38,14 +38,75 @@ const say = (t, l1, l2, c2, top) => {
     ${l2 ? `<div style="font-size:96px;font-weight:900;letter-spacing:-.035em;line-height:1.02;white-space:nowrap;color:${c2 || '#E3B62F'};margin-top:10px;opacity:${B.o};transform:translateY(${B.y}px) scale(${B.s});text-shadow:0 10px 40px rgba(0,0,0,.9)">${l2}</div>` : ''}</div>`;
 };
 const badge = (t, s, txt, col) => `<div style="position:absolute;left:0;right:0;top:1290px;text-align:center;opacity:${ease((t - s) / .25)};transform:scale(${.9 + .1 * back(cl((t - s) / .3))})"><span style="display:inline-block;padding:16px 36px;border-radius:44px;background:rgba(5,10,34,.8);border:2.5px solid ${col || 'rgba(212,175,55,.85)'};font-size:42px;font-weight:800;white-space:nowrap">${txt}</span></div>`;
+const RND = s => { const x = sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
+const MOVER = (inner, z, x, y) => `<div style="position:absolute;inset:0;overflow:hidden"><div style="position:absolute;left:-6%;top:-6%;width:112%;height:112%;transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)});will-change:transform">${inner}</div></div>`;
+const LAMP = (x, y, w, h, col, o, sp) => `<span style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;margin:${(-h / 2).toFixed(1)}px 0 0 ${(-w / 2).toFixed(1)}px;border-radius:50%;background:rgba(${col},${o.toFixed(3)});box-shadow:0 0 ${sp.toFixed(1)}px ${(sp * .34).toFixed(1)}px rgba(${col},${(o * .5).toFixed(3)})"></span>`;
+const NIGHTJAM = (t, d) => {
+  const k = cl(t / Math.max(.2, d));
+  let L = '';
+  for (let i = 0; i < 30; i++) {
+    const a = RND(i + 1), b = RND(i + 9.7), c = RND(i + 23.3), lane = i % 2 ? 1 : -1;
+    const p = (a + t * (.16 + .15 * b)) % 1, g = Math.pow(p, 1.95);
+    const x = 50 + lane * (1.1 + 45 * g) + (c - .5) * 2.2, y = 31.2 + 12.4 * g + (b - .5) * 1.2;
+    const w = 2.2 + 26 * Math.pow(p, 2.2), sep = (w * .95) / 12.096;
+    const fl = .78 + .22 * Math.abs(sin(t * (.9 + 1.3 * c) + a * 9));
+    const white = lane < 0 && i % 7 === 3, col = white ? '255,236,198' : '255,44,38';
+    const o = cl((.26 + .74 * g) * fl) * (white ? .7 : 1);
+    L += LAMP(x - sep, y, w, w * .62, col, o, w * 2.9) + LAMP(x + sep, y, w, w * .62, col, o, w * 2.9);
+  }
+  [[5.5, 16.5], [13, 20.5], [21.5, 24.5], [87, 17.5], [79.5, 22.5]].forEach((q, i) => {
+    const fl = .84 + .16 * Math.abs(sin(t * (.6 + .3 * i) + i));
+    L += LAMP(q[0], q[1], 17, 17, '255,206,122', .85 * fl, 78);
+  });
+  return MOVER(`<img src="${PH}fuel.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.66) contrast(1.16) hue-rotate(-8deg)">`
+    + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,42,.8) 0%,rgba(6,11,36,.5) 34%,rgba(4,8,26,.62) 62%,rgba(3,6,20,.9) 100%)"></div>`
+    + `<div style="position:absolute;inset:0">${L}</div>`, 1.07 + .1 * k, -15 * k, 6 * k)
+    + `<div style="position:absolute;inset:0;background:radial-gradient(58% 38% at 50% 34%,rgba(255,168,88,${(.13 + .04 * sin(t * .9)).toFixed(3)}),rgba(0,0,0,0) 72%)"></div>`
+    + `<div style="position:absolute;inset:0;background:radial-gradient(76% 62% at 50% 46%,rgba(0,0,0,0) 36%,rgba(2,5,18,.74) 100%)"></div>`;
+};
+const WORKSHOT = (u, d) => {
+  const k = cl(u / Math.max(.2, d));
+  return MOVER(`<img src="${PH}market.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.06) brightness(.93) contrast(1.06)">`
+    + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,36,.62) 0%,rgba(5,9,30,.26) 36%,rgba(4,8,26,.5) 64%,rgba(3,6,20,.88) 100%)"></div>`,
+    1.1 + .13 * k, 13 * k, -7 * k);
+};
+const XMAS = (t, u) => {
+  const f = cl(u / .5);
+  let L = '';
+  for (let i = 0; i < 26; i++) {
+    const a = RND(i + 3.1), b = RND(i + 11.4), c = RND(i + 31.7), edge = i % 3 === 2;
+    const col = c < .46 ? '255,196,96' : (c < .8 ? '255,86,72' : '126,236,152');
+    const x = (edge ? (i % 2 ? 2 + a * 17 : 81 + a * 17) : 4 + a * 92) + 1.6 * sin(t * (.5 + b) + i);
+    const y = (edge ? 20 : 1) + ((b * 34 - t * 2.6 * (.6 + a)) % 34 + 34) % 34;
+    const w = 22 + a * 62, o = (.34 + .5 * c) * (.62 + .38 * Math.abs(sin(t * (1.6 + 2 * b) + i))) * f;
+    L += `<span style="position:absolute;left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${w.toFixed(0)}px;height:${w.toFixed(0)}px;margin:${(-w / 2).toFixed(0)}px 0 0 ${(-w / 2).toFixed(0)}px;border-radius:50%;background:radial-gradient(closest-side,rgba(${col},${o.toFixed(3)}),rgba(${col},0))"></span>`;
+  }
+  return `<div style="position:absolute;inset:0">${L}</div>`;
+};
+const FAMILY = (t, u, d) => {
+  const k = cl(u / Math.max(.2, d));
+  return MOVER(`<img src="${RW}04.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.12) brightness(.96) contrast(1.05)">`
+    + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,24,12,.34) 0%,rgba(10,12,34,.18) 38%,rgba(4,8,26,.54) 70%,rgba(3,6,20,.92) 100%)"></div>`
+    + XMAS(t, u), 1.26 + .1 * k, -11 * k, 8 * k);
+};
 const SCN = {
   hook(t, d) {
     return CLIP('m1', t, d * 1.3, { f: 'saturate(.95) contrast(1.05)' }) + VEIL(.45, .9) + FLASH(t)
       + say(t, 'You work all day.', 'The market never sleeps.', '#E3B62F', 980);
   },
   queue(t, d) {
-    return STILL('fuel.jpg', t, d, { dx: -16, f: 'saturate(.9)' }) + VEIL(.45, .9) + FLASH(t)
-      + say(t, 'Traffic. Work. Family.', 'No time to invest.', '#ff8a92', 980);
+    const C1 = .98, C2 = 1.58, FD = .2;
+    const g2 = cl((t - C1) / FD), g3 = cl((t - C2) / FD);
+    const a1 = 1 - g2, a2 = g2 * (1 - g3), a3 = g3;
+    const lay = (a, html) => a <= .002 ? '' : `<div style="position:absolute;inset:0;opacity:${a.toFixed(3)}">${html}</div>`;
+    const word = (txt, s0, s1, col) => {
+      const P = pop(t, s0), o = P.o * (s1 ? 1 - cl((t - s1) / .1) : 1);
+      return o <= .004 ? '' : `<div style="position:absolute;left:0;right:0;top:0;text-align:center;font-size:96px;font-weight:900;letter-spacing:-.035em;line-height:1.02;white-space:nowrap;${col ? 'color:' + col + ';' : ''}opacity:${o.toFixed(3)};transform:translateY(${P.y.toFixed(1)}px) scale(${P.s.toFixed(3)});text-shadow:0 10px 40px rgba(0,0,0,.9)">${txt}</div>`;
+    };
+    return lay(a1, NIGHTJAM(t, d)) + lay(a2, WORKSHOT(t - C1 + .2, d)) + lay(a3, FAMILY(t, t - C2 + .2, d))
+      + `<div style="position:absolute;inset:0;background:rgba(3,6,20,${(.3 * ease((t - 2.14) / .6)).toFixed(3)})"></div>` + FLASH(t)
+      + `<div style="position:absolute;left:40px;right:40px;top:1000px;height:120px">
+        ${word('Traffic.', .3, .88)}${word('Work.', .98, 1.46)}${word('Family.', 1.58, 2.0)}${word('No time to invest.', 2.14, 0, '#ff8a92')}</div>`;
   },
   night(t, d) {
     return CLIP('m3', t, d * 1.3, { f: 'saturate(.95)' }) + VEIL(.45, .9) + FLASH(t)
