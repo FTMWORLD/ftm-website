@@ -7893,15 +7893,36 @@ tick();setInterval(tick,5000);})();
       +'<li>'+esc(tr('FTM buys the account and FTM MACHINE trades it.'))+'</li>'
       +'<li>'+esc(tr('You see every trade, and you can stop the trading at any time. When you stop it, the withdrawal starts.'))+'</li>'
       +'<li>'+esc(tr('Profit is shared 50/50 after the prop firm takes its cut. FTM earns only when the account earns.'))+'</li>'
+      +'<li>'+esc(tr('The first withdrawal opens one year after the account is funded. From then on you can withdraw in any month the account is in profit, and you take half.'))+'</li>'
+      +'<li>'+esc(tr('On your first withdrawal, a fifth of your half opens your own FTM trading account, pays its first year of auto trading and is deposited on it to trade.'))+'</li>'
       +'<li>'+esc(tr('If the account does not pass, or the prop firm closes it, the subscription is not returned.'))+'</li>'
       +'<li>'+esc(tr('Subscriptions are not refundable.'))+'</li></ul>'
       +(lock?'':'<button type="button" class="btn btn-gold" id="prTake">'+esc(tr('Take this account'))+'</button>'
         +'<p class="pr-note" id="prMsg" aria-live="polite" hidden></p>')+'</div>';
   }
+  function fig(l,v){ return '<div class="pr-fig"><span>'+esc(tr(l))+'</span><b>'+esc(v)+'</b></div>'; }
+  function withdrawals(a){
+    var C=window.FTMCalc; if(!C||!C.propPayout) return '';
+    var p=C.propPayout({fundedAt:a.fundedAt,monthProfit:a.monthProfit,firstDone:a.firstDone});
+    var when='';
+    try{ when=p.unlocksAt?new Date(p.unlocksAt).toLocaleDateString(document.documentElement.lang||undefined,{day:'numeric',month:'long',year:'numeric'}):''; }catch(e){ when=''; }
+    var body;
+    if(p.locked){
+      body=(when?'<p class="pr-note"><b>'+esc(tr('The first withdrawal opens on {}.').replace('{}',when))+'</b></p>':'')
+        +'<p class="pr-note">'+esc(tr('The first withdrawal opens one year after the account is funded. From then on you can withdraw in any month the account is in profit, and you take half.'))+'</p>';
+    } else if(p.first){
+      body='<div class="pr-figs">'+fig('To you',eur(p.cash))+fig('Opens your FTM account',eur(p.setup))+'</div>'
+        +'<p class="pr-note">'+esc(tr('On your first withdrawal, a fifth of your half opens your own FTM trading account, pays its first year of auto trading and is deposited on it to trade.'))+'</p>';
+    } else {
+      body='<div class="pr-figs">'+fig('To you',eur(p.cash))+'</div>'
+        +'<p class="pr-note">'+esc(tr('You can withdraw in any month the account is in profit. You take half.'))+'</p>';
+    }
+    return '<div class="app-card"><h3>'+esc(tr('Your withdrawals'))+'</h3>'+body+'</div>';
+  }
   function running(a){
     var chips=['challenge','verification','funded'].map(function(k){
       return '<span class="'+(a.stage===k?'is-on':'')+'">'+esc(tr(k==='challenge'?'Challenge':k==='verification'?'Verification':'Funded'))+'</span>'; }).join('');
-    var f=function(l,v){ return '<div class="pr-fig"><span>'+esc(tr(l))+'</span><b>'+esc(v)+'</b></div>'; };
+    var f=fig;
     return '<div class="pr-wrap">'+hero()+'<div class="app-card"><h3>'+esc(tr('Your prop account'))+'</h3>'
       +'<div class="pr-stage">'+chips+'</div><div class="pr-figs" style="margin-top:14px">'
       +f('Daily loss used',(a.dayUsed==null?'—':a.dayUsed+'%'))
@@ -7909,6 +7930,7 @@ tick();setInterval(tick,5000);})();
       +f('Profit',(a.profit==null?'—':a.profit+'%'))
       +f('Your half',(a.yours==null?'—':eur(a.yours)))
       +'</div><button type="button" class="btn" id="prStop" style="margin-top:16px">'+esc(tr('Stop trading and withdraw'))+'</button></div>'
+      +withdrawals(a)
       +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'
       +STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(a.style===o.k?' is-on':'')+'" data-live-style="'+o.k+'">'
         +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Uses about {} of the daily loss the prop firm allows.').replace('{}',o.use+'%'))+'</small>'

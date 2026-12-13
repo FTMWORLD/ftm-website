@@ -1,6 +1,31 @@
 (function(root){
   function num(s){ return (s===null||s===undefined) ? null : parseFloat(s); }
 
+  /* What a prop account pays its member (owner 13 December 2026). One place, so the page, the emails and
+     the statements can never disagree.
+       - After the prop firm has taken its cut, the profit is halved: FTM 50%, the member 50%.
+       - Nothing is withdrawn in the first year. The year runs from the day the account is FUNDED, not from
+         the day FTM bought it (owner 13 December 2026: "it starts when the account is funded").
+       - From then on the member may withdraw in any month the account is in profit, and takes their half.
+       - On the FIRST withdrawal only, a fifth of the member's half is not paid out: it opens a real trading
+         account for them, pays its first year of auto trading and is deposited on it to trade.
+     fundedAt: the day the prop account became funded. monthProfit: the month's profit after the prop firm's cut.
+     firstDone: whether the member has already taken their first withdrawal. */
+  var PROP_SHARE = 0.5, PROP_SETUP = 0.2, PROP_LOCK_YEARS = 1;
+  function propPayout(o){
+    o = o || {};
+    var open = o.fundedAt ? +o.fundedAt : null;
+    var now = o.now != null ? +o.now : Date.now();
+    var unlock = null;
+    if (open) { var d = new Date(open); d.setFullYear(d.getFullYear() + PROP_LOCK_YEARS); unlock = d.getTime(); }
+    var profit = +o.monthProfit || 0;
+    var half = profit > 0 ? profit * PROP_SHARE : 0;
+    var first = !o.firstDone;
+    var setup = (first && half > 0) ? half * PROP_SETUP : 0;
+    return { locked: !(unlock !== null && now >= unlock), unlocksAt: unlock, first: first,
+             profit: profit, ftm: half, half: half, setup: setup, cash: half - setup };
+  }
+
   function mapAccount(a){
     return {
       name: a.preview ? 'FTM' : (a.name || (a.broker && a.broker.code) || 'Trading account'),
@@ -281,6 +306,6 @@
         var out=function(x){ return {closed_pl:x.pl, pl_pct:x.n?(x.fac-1)*100:null, trades_closed:x.n, win_rate_pct:x.n?x.w/x.n*100:null}; }; return {ftm:out(f), own:out(o)}; }
     };
   }
-  var api={num:num, px:px, mapAccount:mapAccount, mapExecution:mapExecution, mapStats:mapStats, build:build};
+  var api={num:num, px:px, mapAccount:mapAccount, mapExecution:mapExecution, mapStats:mapStats, build:build, propPayout:propPayout};
   if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.FTMCalc=api;
 })(typeof window!=='undefined'?window:this);

@@ -351,3 +351,24 @@ that: "All three pass in about the same time, roughly a month. The style sets wh
 is funded." Nothing on the page suggests a style passes faster.
 
 Applies to all accounts, past and future: yes
+
+### REQ-021, the withdrawal rules (owner 13 December 2026)
+
+What the engine must report per prop account, so the website can show the member the right figure:
+
+- `funded_at` — the day the account became FUNDED. The member's one-year wait runs from that day, not from
+  the day FTM bought the account (the owner said so in as many words: "it starts when the account is funded").
+- `month_profit` — this month's profit after the prop firm has taken its cut, in money.
+- `first_withdrawal_done` — whether the member has already taken their first withdrawal.
+
+The website then splits it with one shared function, `FTMCalc.propPayout` in ftm-calc.js:
+
+- Profit is halved: FTM 50%, the member 50%. A month in loss pays nobody and FTM takes nothing.
+- Nothing is withdrawn in the first year after funding. After that the member may withdraw in any month the
+  account is in profit, and takes their half.
+- On the first withdrawal only, a fifth of the member's half is held back and used to open a real trading
+  account in their name, pay its first year of auto trading and fund it to trade. They receive the rest.
+
+Test: .github/tests/prop-payout.js
+
+Applies to all accounts, past and future: yes
