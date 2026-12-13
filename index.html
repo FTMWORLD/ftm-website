@@ -7499,7 +7499,7 @@ tick();setInterval(tick,5000);})();
       if(!F.session||Notification.permission!=='default') return; try{ localStorage.setItem('ftm_push_tries',String(n+1)); localStorage.setItem('ftm_push_ask',String(Date.now())); }catch(x){}
       Notification.requestPermission().then(function(pm){ if(pm==='granted') subscribe().catch(function(){}); }).catch(function(){}); };
     document.addEventListener('pointerup',ask,true); document.addEventListener('keyup',ask,true); }
-  function route(q){ var v=q.get('open'); if(!v) return; var go=function(){ if(v==='statement'){ if(F.showView) F.showView('accounts'); var sf=q.get('from'), st=q.get('to'), n=0, w=setInterval(function(){ var ok=F.stSetRange&&document.querySelector('#stPeriod option')&&F.stSetRange(sf,st); if(ok||++n>40) clearInterval(w); },500); return; } if(F.showView) F.showView(v==='perf'?'perf':(v==='calendar'?'calendar':(v==='board'?'board':(v==='community'?'community':(v==='aff'?'aff':'metrics'))))); var c=q.get('chat'); if(c){ var n=0, t=setInterval(function(){ var it=document.querySelector('.chat-item[data-t="'+c.replace(/[^\w-]/g,'')+'"]'); if(it){ clearInterval(t); it.click(); } else if(++n>40) clearInterval(t); },250); } };
+  function route(q){ var v=q.get('open'); if(!v) return; var go=function(){ if(v==='statement'){ if(F.showView) F.showView('accounts'); var sf=q.get('from'), st=q.get('to'), n=0, w=setInterval(function(){ var ok=F.stSetRange&&document.querySelector('#stPeriod option')&&F.stSetRange(sf,st); if(ok||++n>40) clearInterval(w); },500); return; } if(F.showView) F.showView(v==='perf'?'perf':(v==='calendar'?'calendar':(v==='board'?'board':(v==='community'?'community':(v==='aff'?'aff':(v==='prop'?'prop':'metrics')))))); var c=q.get('chat'); if(c){ var n=0, t=setInterval(function(){ var it=document.querySelector('.chat-item[data-t="'+c.replace(/[^\w-]/g,'')+'"]'); if(it){ clearInterval(t); it.click(); } else if(++n>40) clearInterval(t); },250); } };
     var w=0, t2=setInterval(function(){ var app=$('appView'); if(app&&!app.hidden&&F.showView){ clearInterval(t2); setTimeout(go,300); } else if(++w>80) clearInterval(t2); },250); }
   (function(){ var LS=function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, customer=function(){ try{ if(F.session&&F.session.email) return true; if(LS('ftm_customer')||LS('ftm_pk_id')) return true; for(var i=0;i<localStorage.length;i++){ if(/^sb-.*auth-token/.test(localStorage.key(i)||'')) return true; } }catch(e){} return false; };
     var markC=function(){ if(customer()&&!LS('ftm_nudge_c')){ try{ localStorage.setItem('ftm_customer','1'); localStorage.setItem('ftm_nudge_c','1'); }catch(e){} fetch('/api/v1/nudge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({act:'customer'})}).catch(function(){}); } };
@@ -7869,13 +7869,18 @@ tick();setInterval(tick,5000);})();
       +'<p>'+esc(tr('FTM MACHINE trades a prop account for you.'))+'</p>'
       +'<p>'+esc(tr('FTM buys the account. You watch every trade and stop it whenever you want.'))+'</p></div>';
   }
+  function proof(){
+    return '<div class="app-card"><h3>'+esc(tr('Tested on a funded account'))+'</h3><div class="pr-figs">'
+      +fig('Challenges passed','97%')+fig('Funded accounts lost','0')+fig('Months in profit','88%')+'</div>'
+      +'<a class="btn" href="/performance.html#prop-a" target="_blank" rel="noopener" style="margin-top:14px;display:inline-flex">'+esc(tr('See the full test'))+'</a></div>';
+  }
   function gate(){
     return '<div class="pr-wrap">'+hero()+'<div class="app-card pr-gate"><h3>'+esc(tr('First, an FTM account'))+'</h3>'
       +'<p>'+esc(tr('FTM prop is for members who already run FTM.'))+'</p>'
       +'<ul><li>'+esc(tr('An auto-trading subscription'))+'</li><li>'+esc(tr('An investment'))+'</li><li>'+esc(tr('FTM shares'))+'</li>'
       +'<li>'+esc(tr('Affiliate commission of {} or more, not yet paid out').replace('{}',eur(AFF_MIN)))+'</li></ul>'
       +'<button type="button" class="btn btn-gold js-free-plans">'+esc(tr('See the plans'))+'</button></div>'
-      +'<div class="pr-locked" aria-hidden="true">'+chooser(1)+terms(1)+'</div></div>';
+      +proof()+'<div class="pr-locked" aria-hidden="true">'+chooser(1)+terms(1)+'</div></div>';
   }
   function chooser(lock){
     var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.size===o.k?' is-on':'')+'" data-size="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
@@ -7943,7 +7948,7 @@ tick();setInterval(tick,5000);})();
     if(!S.stand){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
     if(!S.stand.ok){ v.innerHTML=gate(); return; }
     if(S.acct){ v.innerHTML=running(S.acct); return; }
-    v.innerHTML='<div class="pr-wrap">'+hero()+chooser()+terms()+'</div>';
+    v.innerHTML='<div class="pr-wrap">'+hero()+proof()+chooser()+terms()+'</div>';
   }
   document.addEventListener('click',function(e){
     var v=el(); if(!v||!e.target.closest||!v.contains(e.target)) return;
