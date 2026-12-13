@@ -3222,6 +3222,7 @@
       charts:   {t:'Charts',             s:'Price history for the markets FTM MACHINE trades.'},
       kyc:      {t:'Know Your Customer', s:'Five quick questions so FTM can serve you better.'},
       aff:      {t:'FTM affiliate programme', s:'Earn 10% of every subscription payment of the people you bring to FTM.'},
+      prop:     {t:'FTM prop',           s:'FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.'},
       staff:    {t:'FTM staff',          s:'Tools for the FTM team. Customers never see this page.'}
     };
     function header(name){

@@ -23,7 +23,8 @@ ok(/<span>FTM affiliates<\/span>/.test(idx), 'the affiliate item is named FTM af
 const signIn = async (p, o) => p.evaluate(s => {
   const F = window.FTM;
   F.auth = Object.assign(F.auth || {}, { ready: () => true, getAccessToken: () => Promise.resolve('tok'), signOut: () => Promise.resolve() });
-  F.session = { email: 'm@x.com' };
+  // what the member has paid for, exactly as the client area learns it from /customer/entitlements
+  F.session = { email: 'm@x.com', products: s.free ? [] : ['auto'] };
   F.fetchInvestments = () => Promise.resolve(s.invest ? [{ id: 'i1', amount: 500 }] : []);
   window.__payable = s.payable;
   window.__holder = s.holder;
@@ -46,7 +47,10 @@ const open = async (p) => {
       sizes: [...V.querySelectorAll('[data-size]')].map(b => b.textContent),
       styles: [...V.querySelectorAll('[data-style]')].map(b => (b.querySelector('b') || {}).textContent),
       bars: [...V.querySelectorAll('.pr-bar i')].map(i => i.style.width),
-      plans: !!V.querySelector('.js-free-plans'), take: !!V.querySelector('#prTake')
+      plans: !!V.querySelector('.js-free-plans'), take: !!V.querySelector('#prTake'),
+      locked: !!V.querySelector('.pr-locked'), lockedTap: [...V.querySelectorAll('.pr-locked .pr-opt')].filter(b => !b.disabled).length,
+      head: (document.getElementById('pageTitle') || {}).textContent || '', sub: (document.getElementById('pageSub') || {}).textContent || '',
+      visible: !document.querySelector('.app-nav-item[data-view="prop"]').hidden && !document.querySelector('.app-view[data-view="prop"]').hidden
     };
   });
 };
@@ -73,7 +77,9 @@ const open = async (p) => {
     ok(/First, an FTM account/.test(v.txt) && v.plans && !v.take, 'a free member is told to get an FTM account first, with the way to do it');
     ok(/auto-trading subscription/.test(v.txt) && /An investment/.test(v.txt) && /FTM shares/.test(v.txt) && /not yet paid out/.test(v.txt),
       'the gate names all four routes in: subscription, investment, shares, affiliate commission');
-    ok(!v.sizes.length, 'a free member is never shown an account to buy');
+    // Owner 13 Dec 2026: FTM prop is available on every account, so a free member sees the whole offer.
+    // What they must not get is a way to buy it before they hold one of the four FTM positions.
+    ok(v.sizes.length === 2 && !v.take && !v.lockedTap, 'a free member sees the accounts but has no way to buy one');
     await c.close(); }
 
   { const { c, p } = await page(390, 844);
@@ -114,6 +120,34 @@ const open = async (p) => {
     const v = await open(p);
     ok(!v.over.length && v.h > 0, 'it still fits a small 360 px phone ' + JSON.stringify(v.over));
     await c.close(); }
+
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
+    const v = await open(p);
+    ok(v.take && !/First, an FTM account/.test(v.txt), 'an auto trading member with nothing else sees the chooser, not the gate');
+    await c.close(); }
+
+  // Owner 13 Dec 2026: "Should be available at every free account or any real account or live account."
+  // The menu item and the page open for every kind of account, and the page carries its OWN heading: with no
+  // entry in VIEW_META the header silently fell back to "Account metrics", which is a different page.
+  for (const who of [{ free: true, invest: false, holder: false, payable: 0, what: 'a free account' },
+                     { free: false, invest: false, holder: false, payable: 0, what: 'a live auto trading account' }]) {
+    const { c, p } = await page(390, 844);
+    await signIn(p, who);
+    const v = await open(p);
+    ok(v.visible, who.what + ' can open FTM prop from the menu');
+    if (who.free) {
+      // The page must sell, not just refuse: a member who cannot take one yet still sees the two sizes,
+      // their prices and the three styles, shown as a locked preview they cannot tap.
+      ok(v.locked && v.sizes.length === 2 && v.styles.length === 3,
+        who.what + ' sees the whole offer as a locked preview (' + v.sizes.length + ' sizes, ' + v.styles.length + ' styles)');
+      ok(v.lockedTap === 0 && !v.take, who.what + ' cannot tap the locked preview or take an account');
+      ok(/1,000/.test(v.txt) && /2,000/.test(v.txt), who.what + ' sees both prices');
+    }
+    ok(/FTM prop/i.test(v.head) && !/Account metrics/i.test(v.head), who.what + ' sees the FTM prop heading, not another page\'s (' + v.head + ')');
+    ok(/half of the profit/i.test(v.sub), who.what + ' sees the FTM prop line under it (' + v.sub.slice(0, 60) + ')');
+    await c.close();
+  }
 
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PROP OK');

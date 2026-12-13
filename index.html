@@ -6087,7 +6087,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=ac0d02a7f3"></script>
+<script src="/ftm-app.js?v=85f84945be"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -7801,7 +7801,9 @@ tick();setInterval(tick,5000);})();
 })();
 </script>
 <style>
-.pr-wrap{display:grid;gap:18px}
+.pr-locked{position:relative;opacity:.62;filter:saturate(.75);pointer-events:none;user-select:none}
+  .pr-locked .pr-opt{cursor:default}
+  .pr-wrap{display:grid;gap:18px}
 .pr-hero{background:linear-gradient(135deg,#0b1640,#1F3A93);color:#fff;border-radius:24px;padding:26px 28px;position:relative;overflow:hidden}
 .pr-hero h3{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;color:#fff}
 .pr-hero p{margin:0 0 4px;color:#dfe4ff;max-width:62ch}
@@ -7847,10 +7849,11 @@ tick();setInterval(tick,5000);})();
   function standing(){
     if(S.stand) return Promise.resolve(S.stand);
     var app=document.getElementById('appView');
-    var F0=window.FTM||{}; var signed=!!(F0.session&&F0.session.email);
-    var auto=!!(signed&&app&&!app.classList.contains('free')&&!app.classList.contains('lapsed'));
+    var F0=window.FTM||{}; var S0=F0.session||{}; var signed=!!S0.email;
+    var prod=(S0.products&&S0.products.length)?S0.products:[];
+    var auto=!!(signed&&prod.indexOf('auto')!==-1&&!(app&&app.classList.contains('lapsed')));
     var F=window.FTM||{};
-    var inv=F.fetchInvestments?F.fetchInvestments().then(function(l){ return !!(l&&l.length); })['catch'](function(){ return false; }):Promise.resolve(false);
+    var inv=(prod.indexOf('invest')!==-1)?Promise.resolve(true):(F.fetchInvestments?F.fetchInvestments().then(function(l){ return !!(l&&l.length); })['catch'](function(){ return false; }):Promise.resolve(false));
     var sh=(F.auth&&F.auth.getAccessToken)?F.auth.getAccessToken().then(function(tk){
         return fetch('/api/v1/shares',{headers:tk?{Authorization:'Bearer '+tk}:{}}).then(function(r){ return r.json(); }).then(function(j){ return !!(j&&j.holder); });
       })['catch'](function(){ return false; }):Promise.resolve(false);
@@ -7871,27 +7874,28 @@ tick();setInterval(tick,5000);})();
       +'<p>'+esc(tr('FTM prop is for members who already run FTM.'))+'</p>'
       +'<ul><li>'+esc(tr('An auto-trading subscription'))+'</li><li>'+esc(tr('An investment'))+'</li><li>'+esc(tr('FTM shares'))+'</li>'
       +'<li>'+esc(tr('Affiliate commission of {} or more, not yet paid out').replace('{}',eur(AFF_MIN)))+'</li></ul>'
-      +'<button type="button" class="btn btn-gold js-free-plans">'+esc(tr('See the plans'))+'</button></div></div>';
+      +'<button type="button" class="btn btn-gold js-free-plans">'+esc(tr('See the plans'))+'</button></div>'
+      +'<div class="pr-locked" aria-hidden="true">'+chooser(1)+terms(1)+'</div></div>';
   }
-  function chooser(){
-    var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(S.size===o.k?' is-on':'')+'" data-size="'+o.k+'">'
+  function chooser(lock){
+    var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.size===o.k?' is-on':'')+'" data-size="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
       +'<b>'+num(o.size)+'</b><small>'+esc(tr('account'))+'</small><em>'+eur(o.fee)+'</em></button>'; }).join('');
-    var styles=STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(S.style===o.k?' is-on':'')+'" data-style="'+o.k+'">'
+    var styles=STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.style===o.k?' is-on':'')+'" data-style="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
       +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Uses about {} of the daily loss the prop firm allows.').replace('{}',o.use+'%'))+'</small>'
       +'<span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('');
     return '<div class="app-card"><h3>'+esc(tr('Choose the account'))+'</h3><div class="pr-grid">'+sizes+'</div></div>'
       +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'+styles+'</div>'
       +'<p class="pr-note">'+esc(tr('A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.'))+'</p></div>';
   }
-  function terms(){
+  function terms(lock){
     return '<div class="app-card"><h3>'+esc(tr('Before you take one'))+'</h3><ul class="pr-terms">'
       +'<li>'+esc(tr('FTM buys the account and FTM MACHINE trades it.'))+'</li>'
       +'<li>'+esc(tr('You see every trade, and you can stop the trading at any time. When you stop it, the withdrawal starts.'))+'</li>'
       +'<li>'+esc(tr('Profit is shared 50/50 after the prop firm takes its cut. FTM earns only when the account earns.'))+'</li>'
       +'<li>'+esc(tr('If the account does not pass, or the prop firm closes it, the subscription is not returned.'))+'</li>'
       +'<li>'+esc(tr('Subscriptions are not refundable.'))+'</li></ul>'
-      +'<button type="button" class="btn btn-gold" id="prTake">'+esc(tr('Take this account'))+'</button>'
-      +'<p class="pr-note" id="prMsg" aria-live="polite" hidden></p></div>';
+      +(lock?'':'<button type="button" class="btn btn-gold" id="prTake">'+esc(tr('Take this account'))+'</button>'
+        +'<p class="pr-note" id="prMsg" aria-live="polite" hidden></p>')+'</div>';
   }
   function running(a){
     var chips=['challenge','verification','funded'].map(function(k){
