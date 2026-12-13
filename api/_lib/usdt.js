@@ -7,7 +7,10 @@
      grants the plan exactly as a Stripe payment does: account + password email, profile plan, engine billing ACTIVE
      with the plan's end date, affiliate commission (5% off the first payment with a code, 10%/20% commission), FTM alert.
    - claim(): the customer pastes a transaction id when the automatic check has not seen it yet.
-   Storage (private bucket, api/_lib/push.js): pay/usdt-orders.json {list:[order]}, pay/usdt-config.json {address}. */
+   Storage (private bucket, api/_lib/push.js): pay/usdt-orders.json {list:[order]}, pay/usdt-config.json {address}.
+   Owner 13 December 2026: "We are accepting only USDT and Bitcoin". Bitcoin runs through the same orders, the same
+   grant and the same emails; everything that is Bitcoin-specific (address check, rate, reading the chain) is in
+   api/_lib/btc.js and reached through COINS below. An order without a coin is USDT, as every order was until today. */
 const P = require('./push');
 const ORDERS = 'pay/usdt-orders.json', CONF = 'pay/usdt-config.json';
 const DEFAULT_ADDRESS = 'TReXnVsGG2pThRz6f7QcwG1iJ3axcVe2qn';
@@ -20,8 +23,10 @@ const PLANS = {
   life: { name: 'Lifetime', eur: 4999, months: null, plan: 'LIFETIME' }
 };
 const DISCOUNT_PCT = 5, OPEN_HOURS = 48, TOL = 0.015, PAID_SHARE = 0.99;
+const INVEST_MIN = 1000, INVEST_MAX = 1000000;   // the minimum FTM accepts (index.html, terms.html) and a sane ceiling
 const normEmail = e => String(e || '').trim().toLowerCase();
 const r2 = x => Math.round(x * 100) / 100;
+const rn = (c, x) => { const f = Math.pow(10, (c && c.dp) || 2); return Math.round(x * f) / f; };
 
 /* --- TRON address helpers (base58check -> 20-byte hex, to compare with the hex addresses the events API answers) --- */
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
@@ -43,15 +48,50 @@ function sameAddr(a, b) {
 }
 function validAddress(a) { return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(String(a || '')) && !!base58Hex(a); }
 
+/* --- the coins FTM accepts. Adding one is this table plus its chain file; nothing else in this file is coin-specific. --- */
+const BTC = require('./btc');
+const COINS = {
+  usdt: { key: 'usdt', label: 'USDT', network: 'TRON (TRC-20)', dp: 2, step: 0.01, only: 'Send only USDT on the TRON network.',
+    valid: a => validAddress(a), def: () => process.env.FTM_USDT_ADDRESS || DEFAULT_ADDRESS, perEur: () => usdPerEur(),
+    transfersTo: (a, since) => transfersTo(a, since), transferById: (tx, a) => transferById(tx, a),
+    link: (a, amount) => 'https://link.trustwallet.com/send?coin=195&address=' + a + '&amount=' + amount + '&token_id=' + USDT_CONTRACT,
+    qr: a => a },                                          // a TRON wallet scans the plain address
+
+  btc: { key: 'btc', label: 'Bitcoin', network: 'Bitcoin', dp: 8, step: 1e-7, only: 'Send only Bitcoin on the Bitcoin network.',
+    valid: a => BTC.validAddress(a), def: () => BTC.DEFAULT_ADDRESS, perEur: () => BTC.perEur(),
+    transfersTo: (a, since) => BTC.transfersTo(a, since), transferById: (tx, a) => BTC.transferById(tx, a),
+    link: (a, amount) => BTC.walletLink(a, amount),
+    qr: (a, amount) => BTC.walletLink(a, amount) }        // a Bitcoin wallet scans bitcoin:<address>?amount=, so the amount is filled in too
+};
+const coinOf = k => COINS[String(k || 'usdt').toLowerCase()] || null;
+const coinKeys = () => Object.keys(COINS);
+
 /* --- config --- */
-async function address(admin) {
-  const c = await P.read(admin, CONF, null);
-  const a = (c && c.address) || process.env.FTM_USDT_ADDRESS || DEFAULT_ADDRESS;
-  return validAddress(a) ? a : DEFAULT_ADDRESS;
+async function address(admin, coinKey) {
+  // a storage hiccup must never hide a way to pay: fall back to the address in the code
+  const c = coinOf(coinKey) || COINS.usdt, conf = await P.read(admin, CONF, null).catch(() => null) || {};
+  // the file kept one plain "address" while USDT was the only coin; it still means USDT.
+  const saved = c.key === 'usdt' ? (conf.address || (conf.addresses || {}).usdt) : (conf.addresses || {})[c.key];
+  const a = saved || c.def();
+  if (a && c.valid(a)) return a;
+  const d = c.def();
+  return d && c.valid(d) ? d : null;                       // no usable address: the coin is not available
 }
-async function setAddress(admin, a) {
-  a = String(a || '').trim(); if (!validAddress(a)) return { ok: false, error: 'ADDRESS' };
-  await P.write(admin, CONF, { address: a, at: new Date().toISOString() }); return { ok: true, address: a };
+async function setAddress(admin, coinKey, a) {
+  if (a === undefined) { a = coinKey; coinKey = 'usdt'; }  // setAddress(admin, address) still means USDT
+  const c = coinOf(coinKey); if (!c) return { ok: false, error: 'COIN' };
+  a = String(a || '').trim(); if (!c.valid(a)) return { ok: false, error: 'ADDRESS' };
+  const conf = await P.read(admin, CONF, null) || {};
+  conf.addresses = Object.assign({}, conf.addresses); conf.addresses[c.key] = a;
+  if (c.key === 'usdt') conf.address = a;
+  conf.at = new Date().toISOString();
+  await P.write(admin, CONF, conf); return { ok: true, coin: c.key, address: a };
+}
+/* Which coins a customer can actually pay with right now (a coin with no address set is not offered). */
+async function coins(admin) {
+  const out = [];
+  for (const k of coinKeys()) { const a = await address(admin, k).catch(() => null); if (a) out.push({ coin: k, label: COINS[k].label, network: COINS[k].network }); }
+  return out;
 }
 
 /* --- live rate: how many USD (= USDT) one EUR buys; the same sources as /api/v1/fx --- */
@@ -71,12 +111,13 @@ async function usdPerEur() {
 async function load(admin) { const d = await P.read(admin, ORDERS, { list: [] }) || { list: [] }; d.list = Array.isArray(d.list) ? d.list : []; return d; }
 async function save(admin, d) { await P.write(admin, ORDERS, d); }
 const open = o => o.status === 'open' || o.status === 'partial';
-function remaining(o) { return r2(Math.max(0, +o.usdt - (+o.received || 0))); }
+function remaining(o) { const c = coinOf(o.coin); return rn(c, Math.max(0, +(o.amount !== undefined ? o.amount : o.usdt) - (+o.received || 0))); }
 function expireOld(d, now) { d.list.forEach(o => { if (open(o) && now - Date.parse(o.at) > OPEN_HOURS * 3600e3 && !(+o.received > 0)) o.status = 'expired'; }); }
 
 /* Price of a plan for this customer: the affiliate code takes 5% off a first payment, as the Stripe promotion code does. */
-async function quote(admin, planKey, email, code) {
+async function quote(admin, planKey, email, code, coinKey) {
   const pl = PLANS[planKey]; if (!pl) return { ok: false, error: 'PLAN' };
+  const c = coinOf(coinKey); if (!c) return { ok: false, error: 'COIN' };
   email = normEmail(email);
   let aff = null, discount = 0, why = '';
   if (code) {
@@ -86,8 +127,10 @@ async function quote(admin, planKey, email, code) {
     else if (email && await paidBefore(admin, email)) why = 'NOT_FIRST';
     else { aff = a.code; discount = r2(pl.eur * DISCOUNT_PCT / 100); }
   }
-  const eur = r2(pl.eur - discount), rate = await usdPerEur();
-  return { ok: true, plan: planKey, name: pl.name, list: pl.eur, discount, eur, code: aff, codeProblem: why || undefined, rate, usdt: r2(eur * rate) };
+  const eur = r2(pl.eur - discount), rate = await c.perEur();
+  const amount = rn(c, eur * rate);
+  // "usdt" is kept so an older page that reads it still works; "amount" is the figure in the chosen coin.
+  return { ok: true, plan: planKey, name: pl.name, list: pl.eur, discount, eur, code: aff, codeProblem: why || undefined, rate, coin: c.key, label: c.label, network: c.network, amount, usdt: amount };
 }
 async function paidBefore(admin, email) {
   const d = await load(admin); if (d.list.some(o => o.status === 'paid' && o.email === email)) return true;
@@ -96,26 +139,58 @@ async function paidBefore(admin, email) {
 }
 
 async function createOrder(admin, b) {
-  const email = normEmail(b.email), pl = PLANS[b.plan];
+  const email = normEmail(b.email), pl = PLANS[b.plan], c = coinOf(b.coin);
   if (!pl) return { ok: false, error: 'PLAN' };
+  if (!c) return { ok: false, error: 'COIN' };
+  const addr = await address(admin, c.key); if (!addr) return { ok: false, error: 'COIN_UNAVAILABLE' };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 200) return { ok: false, error: 'BAD_EMAIL' };
   try { if (require('./disposable')(email)) return { ok: false, error: 'DISPOSABLE_EMAIL' }; } catch (e) { /* no list */ }
-  const q = await quote(admin, b.plan, email, b.code); if (!q.ok) return q;
+  const q = await quote(admin, b.plan, email, b.code, c.key); if (!q.ok) return q;
   const d = await load(admin), now = Date.now(); expireOld(d, now);
   // Reuse the customer's open order for the same plan instead of piling up amounts.
-  const again = d.list.find(o => open(o) && o.email === email && o.plan === b.plan && !(+o.received > 0) && now - Date.parse(o.at) < 6 * 3600e3);
-  if (again) return { ok: true, order: pub(again), address: await address(admin), reused: true };
-  const used = new Set(d.list.filter(open).map(o => String(o.usdt)));
-  let usdt = null;
-  for (let k = 1; k < 100; k++) { const c = r2(q.usdt + k / 100).toFixed(2); if (!used.has(c)) { usdt = c; break; } }
-  if (!usdt) return { ok: false, error: 'BUSY' };
+  const again = d.list.find(o => open(o) && o.email === email && o.plan === b.plan && (o.coin || 'usdt') === c.key && !(+o.received > 0) && now - Date.parse(o.at) < 6 * 3600e3);
+  if (again) return { ok: true, order: pub(again), address: addr, coin: c, reused: true };
+  // the order's own exact amount: the price plus a few of the coin's smallest steps, so a payment names its order
+  const used = new Set(d.list.filter(o => open(o) && (o.coin || 'usdt') === c.key).map(o => String(o.amount !== undefined ? o.amount : o.usdt)));
+  let amount = null;
+  for (let k = 1; k < 100; k++) { const v = rn(c, q.amount + k * c.step).toFixed(c.dp); if (!used.has(v)) { amount = v; break; } }
+  if (!amount) return { ok: false, error: 'BUSY' };
   const id = require('crypto').randomBytes(6).toString('hex');
-  const o = { id, email, name: String(b.name || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80), plan: b.plan, list: q.list, discount: q.discount, eur: q.eur, rate: q.rate, usdt, code: q.code || null,
+  const o = { id, email, name: String(b.name || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80), plan: b.plan, list: q.list, discount: q.discount, eur: q.eur, rate: q.rate, coin: c.key, amount, usdt: amount, code: q.code || null,
     lang: String(b.lang || 'en').slice(0, 8), uid: b.uid || null, at: new Date(now).toISOString(), status: 'open', received: 0, txs: [] };
   d.list.push(o); await save(admin, d);
-  return { ok: true, order: pub(o), address: await address(admin) };
+  return { ok: true, order: pub(o), address: addr, coin: c };
 }
-function pub(o) { return { id: o.id, plan: o.plan, name: (PLANS[o.plan] || {}).name, list: o.list, discount: o.discount, eur: o.eur, usdt: o.usdt, code: o.code, status: o.status, received: r2(+o.received || 0), remaining: remaining(o), at: o.at, paidAt: o.paidAt || null, loggedIn: !!o.uid }; }
+/* An FTM Investment paid in crypto (owner 13 December 2026: "investment deposits can also be paid in crypto").
+   Same order, same chain, same matching as a subscription; when it is paid the engine records the deposit instead
+   of unlocking a plan, exactly as api/stripe/webhook.js does for a card payment. */
+async function createInvestOrder(admin, b) {
+  const email = normEmail(b.email), c = coinOf(b.coin);
+  if (!c) return { ok: false, error: 'COIN' };
+  const eur = Math.round(Number(b.eur) * 100) / 100;
+  if (!(eur >= INVEST_MIN) || !(eur <= INVEST_MAX)) return { ok: false, error: 'AMOUNT' };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 200) return { ok: false, error: 'BAD_EMAIL' };
+  try { if (require('./disposable')(email)) return { ok: false, error: 'DISPOSABLE_EMAIL' }; } catch (e) { /* no list */ }
+  const addr = await address(admin, c.key); if (!addr) return { ok: false, error: 'COIN_UNAVAILABLE' };
+  const rate = await c.perEur();
+  const d = await load(admin), now = Date.now(); expireOld(d, now);
+  const again = d.list.find(o => open(o) && o.kind === 'invest' && o.email === email && o.eur === eur && (o.coin || 'usdt') === c.key && !(+o.received > 0) && now - Date.parse(o.at) < 6 * 3600e3);
+  if (again) return { ok: true, order: pub(again), address: addr, coin: c, reused: true };
+  const used = new Set(d.list.filter(o => open(o) && (o.coin || 'usdt') === c.key).map(o => String(o.amount !== undefined ? o.amount : o.usdt)));
+  let amount = null;
+  for (let k = 1; k < 100; k++) { const v = rn(c, eur * rate + k * c.step).toFixed(c.dp); if (!used.has(v)) { amount = v; break; } }
+  if (!amount) return { ok: false, error: 'BUSY' };
+  const id = require('crypto').randomBytes(6).toString('hex');
+  const o = { id, email, name: String(b.name || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80), kind: 'invest', plan: null,
+    list: eur, discount: 0, eur, rate, coin: c.key, amount, usdt: amount, code: null,
+    lang: String(b.lang || 'en').slice(0, 8), uid: b.uid || null, at: new Date(now).toISOString(), status: 'open', received: 0, txs: [] };
+  d.list.push(o); await save(admin, d);
+  return { ok: true, order: pub(o), address: addr, coin: c };
+}
+function pub(o) { const c = coinOf(o.coin);
+  return { id: o.id, kind: o.kind || 'plan', plan: o.plan, name: o.kind === 'invest' ? 'Investment' : (PLANS[o.plan] || {}).name, list: o.list, discount: o.discount, eur: o.eur, coin: c.key, label: c.label, network: c.network,
+    amount: o.amount !== undefined ? o.amount : o.usdt, usdt: o.amount !== undefined ? o.amount : o.usdt, code: o.code, status: o.status,
+    received: rn(c, +o.received || 0), remaining: remaining(o), at: o.at, paidAt: o.paidAt || null, loggedIn: !!o.uid }; }
 
 /* --- the blockchain --- */
 function tgHeaders() { const h = { accept: 'application/json' }; if (process.env.TRONGRID_API_KEY) h['TRON-PRO-API-KEY'] = process.env.TRONGRID_API_KEY; return h; }
@@ -139,25 +214,27 @@ async function transferById(txid, addr) {
 
 /* Match transfers to orders. Exact amount first; then the nearest open order whose remaining amount is within 1.5%
    (exchanges sometimes round). Anything else is kept as "unmatched" and FTM is told once. */
-function matchInto(d, transfers, now, log) {
+function matchInto(d, transfers, now, log, coinKey) {
+  const ck = (coinOf(coinKey) || COINS.usdt).key;
   const seen = new Set(); d.list.forEach(o => (o.txs || []).forEach(t => seen.add(t.tx))); (d.unmatched || []).forEach(t => seen.add(t.tx));
   const paid = [];
   for (const t of transfers) {
     if (!t.tx || seen.has(t.tx) || !(t.amount > 0)) continue; seen.add(t.tx);
-    const cands = d.list.filter(o => open(o) && Date.parse(o.at) - 10 * 60e3 <= (t.at || now));
-    let o = cands.find(x => Math.abs(remaining(x) - t.amount) < 0.005);
+    const cands = d.list.filter(o => open(o) && (o.coin || 'usdt') === ck && Date.parse(o.at) - 10 * 60e3 <= (t.at || now));
+    let o = cands.find(x => Math.abs(remaining(x) - t.amount) < coinOf(ck).step / 2);
     if (!o) { const near = cands.map(x => ({ x, dif: Math.abs(remaining(x) - t.amount) / Math.max(1, remaining(x)) })).filter(c => c.dif <= TOL).sort((a, b) => a.dif - b.dif)[0]; o = near && near.x; }
-    if (!o) { d.unmatched = d.unmatched || []; d.unmatched.push({ tx: t.tx, amount: r2(t.amount), at: new Date(t.at || now).toISOString(), from: t.from || null }); log.push('unmatched ' + t.amount); continue; }
+    if (!o) { d.unmatched = d.unmatched || []; d.unmatched.push({ tx: t.tx, coin: ck, amount: rn(coinOf(ck), t.amount), at: new Date(t.at || now).toISOString(), from: t.from || null }); log.push('unmatched ' + t.amount + ' ' + ck); continue; }
     applyTransfer(o, t, now); log.push((o.status === 'paid' ? 'paid ' : 'partial ') + o.id + ' ' + t.amount);
     if (o.status === 'paid' && !o.grant) paid.push(o);
   }
   return paid;
 }
 function applyTransfer(o, t, now) {
+  const c = coinOf(o.coin);
   o.txs = o.txs || []; if (o.txs.some(x => x.tx === t.tx)) return;
-  o.txs.push({ tx: t.tx, amount: r2(t.amount), at: new Date(t.at || now).toISOString() });
-  o.received = r2((+o.received || 0) + t.amount);
-  if (o.received >= +o.usdt * PAID_SHARE) { o.status = 'paid'; o.paidAt = o.paidAt || new Date(t.at || now).toISOString(); } else o.status = 'partial';
+  o.txs.push({ tx: t.tx, amount: rn(c, t.amount), at: new Date(t.at || now).toISOString() });
+  o.received = rn(c, (+o.received || 0) + t.amount);
+  if (o.received >= +(o.amount !== undefined ? o.amount : o.usdt) * PAID_SHARE) { o.status = 'paid'; o.paidAt = o.paidAt || new Date(t.at || now).toISOString(); } else o.status = 'partial';
 }
 
 let lastSweep = 0, sweeping = null;
@@ -171,15 +248,27 @@ async function sweep(admin, o) {
     const opens = d.list.filter(open); const log = [];
     let matched = [];
     if (opens.length) {
-      const since = Math.min(...opens.map(x => Date.parse(x.at))) - 10 * 60e3;
-      const addr = await address(admin);
-      const ts = await transfersTo(addr, since);
-      const paid = matchInto(d, ts, now, log);
-      await save(admin, d);
-      for (const ord of paid) { try { ord.grant = await grant(admin, ord); } catch (e) { ord.grant = { error: String(e.message || e).slice(0, 200) }; console.error('usdt grant', ord.id, e.message); } }
-      if (paid.length) await save(admin, d);
-      const fresh = (d.unmatched || []).filter(u => !u.told); if (fresh.length) { fresh.forEach(u => { u.told = true; }); await save(admin, d); alert('USDT received without an order', fresh.map(u => ['Transfer', u.amount + ' USDT · ' + u.at + ' · ' + u.tx])).catch(() => {}); }
-      matched = paid.map(x => x.id);
+      // one pass per coin: its own address, its own chain, its own orders
+      for (const ck of coinKeys()) {
+        const mine = opens.filter(x => (x.coin || 'usdt') === ck); if (!mine.length) continue;
+        const addr = await address(admin, ck); if (!addr) { log.push('no address ' + ck); continue; }
+        const since = Math.min(...mine.map(x => Date.parse(x.at))) - 10 * 60e3;
+        let ts; try { ts = await COINS[ck].transfersTo(addr, since); }
+        catch (e) { log.push(ck + ' chain: ' + e.message); console.error('crypto chain', ck, e.message); continue; }
+        const paid = matchInto(d, ts, now, log, ck);
+        await save(admin, d);
+        for (const ord of paid) { try { ord.grant = await grant(admin, ord); } catch (e) { ord.grant = { error: String(e.message || e).slice(0, 200) }; console.error('crypto grant', ord.id, e.message); } }
+        if (paid.length) await save(admin, d);
+        matched = matched.concat(paid.map(x => x.id));
+      }
+      const fresh = (d.unmatched || []).filter(u => !u.told);
+      if (fresh.length) {
+        fresh.forEach(u => { u.told = true; }); await save(admin, d);
+        for (const ck of coinKeys()) {                       // one note per coin, so it names the coin that arrived
+          const mine = fresh.filter(u => (u.coin || 'usdt') === ck); if (!mine.length) continue;
+          alert(COINS[ck].label + ' received without an order', mine.map(u => ['Transfer', u.amount + ' ' + COINS[ck].label + ' · ' + u.at + ' · ' + u.tx])).catch(() => {});
+        }
+      }
     } else await save(admin, d);
     return { ok: true, open: opens.length, matched, log };
   })();
@@ -195,7 +284,9 @@ async function status(admin, id) {
 async function claim(admin, id, txid) {
   const d = await load(admin), o = d.list.find(x => x.id === id); if (!o) return { ok: false, error: 'NOT_FOUND' };
   if (o.status === 'paid') return { ok: true, order: pub(o) };
-  const t = await transferById(txid, await address(admin)); if (t.error) return { ok: false, error: t.error };
+  const c = coinOf(o.coin), addr = await address(admin, c.key);
+  if (!addr) return { ok: false, error: 'COIN_UNAVAILABLE' };
+  const t = await c.transferById(txid, addr); if (t.error) return { ok: false, error: t.error };
   if (d.list.some(x => (x.txs || []).some(y => y.tx === t.tx))) return { ok: false, error: 'USED' };
   if (Date.parse(o.at) - 10 * 60e3 > t.at) return { ok: false, error: 'TOO_OLD' };
   applyTransfer(o, t, Date.now()); await save(admin, d);
@@ -213,7 +304,44 @@ async function findUser(admin, email) {
   return null;
 }
 async function alert(title, rows) { try { await require('../stripe/webhook.js').alertFtm(title, rows); } catch (e) { console.error('usdt alert', e.message); } }
+const cl = o => coinOf(o && o.coin).label;
+/* A paid investment order: the customer gets an account if they have none, and the engine records the deposit under
+   the order's own id, so a second sweep can never record it twice. */
+async function grantInvestment(admin, o) {
+  const email = o.email, out = { granted: false, invited: false, engine: null };
+  let userId = null; const known = await findUser(admin, email);
+  if (known) userId = known.id;
+  if (!known || !known.last_sign_in_at) {
+    try { const s = await require('./passwordEmail').sendPasswordEmail(admin, email, { name: o.name, product: 'invest' }); userId = userId || s.userId; out.invited = true; }
+    catch (e) {
+      console.error('crypto invest: password email failed', e.message); out.mail = e.message;
+      if (!userId) { const again = await findUser(admin, email).catch(() => null); userId = again && again.id; }
+      if (!userId) { const cu = await admin.auth.admin.createUser({ email, email_confirm: true }); userId = cu.data && cu.data.user && cu.data.user.id; }
+    }
+  }
+  if (!userId) { out.error = 'NO_USER_ID'; await alert(cl(o) + ' investment received but no account', [['Customer', email], ['Amount', o.eur + ' EUR'], ['Order', o.id]]); return out; }
+  if (o.name) { const u = await admin.auth.admin.updateUserById(userId, { user_metadata: { full_name: o.name } }); if (u.error) console.error('crypto invest name', u.error.message); }
+  if (process.env.FTM_ENGINE_URL && process.env.FTM_WEBSITE_API_TOKEN) {
+    const { callEngine } = require('./engineClient');
+    const h = require('crypto').createHash('sha256').update('ftm-invest:crypto_' + o.id).digest('hex');
+    const client_request_id = h.slice(0, 8) + '-' + h.slice(8, 12) + '-4' + h.slice(13, 16) + '-a' + h.slice(17, 20) + '-' + h.slice(20, 32);
+    const who = { authSubject: userId, authEmail: email }, amount = (+o.eur).toFixed(2);
+    try {
+      const cur = await callEngine('/api/v1/customer/investment', Object.assign({ method: 'GET' }, who));
+      const c = cur.ok && cur.body && cur.body.contract, isOpen = c && (c.status === 'PENDING_FUNDING' || c.status === 'ACTIVE');
+      const r = isOpen
+        ? await callEngine('/api/v1/customer/investment/deposits', Object.assign({ method: 'POST', body: { amount, client_request_id } }, who))
+        : await callEngine('/api/v1/customer/investment/contracts', Object.assign({ method: 'POST', body: { amount, terms_version: (cur.body && cur.body.terms && cur.body.terms.terms_version) || '2026-11-06', client_request_id } }, who));
+      out.engine = r.ok ? ((isOpen ? 'deposit ' : 'contract ') + ((r.body && r.body.repeated) ? 'repeated ' : 'recorded ') + amount) : ('engine refused ' + r.status + ' ' + ((r.body && r.body.error) || ''));
+      out.granted = !!r.ok;
+    } catch (e) { out.engine = 'failed: ' + e.message; }
+    if (!out.granted) await alert(cl(o) + ' investment not passed to the FTM engine', [['Customer', email], ['Amount', o.eur + ' EUR'], ['Engine', String(out.engine)], ['Order', o.id]]);
+  } else out.engine = 'not configured';
+  await alert(cl(o) + ' investment received: ' + o.eur + ' EUR', [['Customer', email], ['Amount', o.eur + ' EUR'], ['Received', o.received + ' ' + cl(o)], ['Transactions', (o.txs || []).map(t => t.tx).join(', ')], ['Engine', String(out.engine)], ['Order', o.id]]);
+  return out;
+}
 async function grant(admin, o) {
+  if (o.kind === 'invest') return grantInvestment(admin, o);
   const pl = PLANS[o.plan] || PLANS.annual, email = o.email, out = { granted: false, invited: false, engine: null, affiliate: null };
   let userId = null; const known = await findUser(admin, email);
   if (known) userId = known.id;
@@ -223,10 +351,10 @@ async function grant(admin, o) {
       console.error('usdt: password email failed', e.message); out.mail = e.message;
       if (!userId) { const again = await findUser(admin, email).catch(() => null); userId = again && again.id; }
       if (!userId) { const cu = await admin.auth.admin.createUser({ email, email_confirm: true }); userId = cu.data && cu.data.user && cu.data.user.id; }
-      await alert('USDT payment received but the password email failed', [['Customer', email], ['Error', e.message], ['Order', o.id]]);
+      await alert(cl(o) + ' payment received but the password email failed', [['Customer', email], ['Error', e.message], ['Order', o.id]]);
     }
   }
-  if (!userId) { out.error = 'NO_USER_ID'; await alert('USDT payment received but no account', [['Customer', email], ['Order', o.id]]); return out; }
+  if (!userId) { out.error = 'NO_USER_ID'; await alert(cl(o) + ' payment received but no account', [['Customer', email], ['Order', o.id]]); return out; }
   if (o.name) { const u = await admin.auth.admin.updateUserById(userId, { user_metadata: { full_name: o.name } }); if (u.error) console.error('usdt name', u.error.message); }
   const ex = await admin.from('profiles').select('products').eq('id', userId).maybeSingle();
   const cur = (ex.data && ex.data.products) || [], next = cur.indexOf('auto') > -1 ? cur : cur.concat(['auto']);
@@ -240,12 +368,12 @@ async function grant(admin, o) {
     if (pl.months === null) body.lifetime = true; else { const dt = new Date(o.paidAt || Date.now()); dt.setUTCMonth(dt.getUTCMonth() + pl.months); body.period_end = dt.toISOString(); }
     try { const r = await callEngine('/api/v1/billing/subscription', { method: 'PUT', body, timeoutMs: 8000 }); out.engine = r.ok ? ('engine ' + (r.body && r.body.unmatched ? 'unmatched' : 'applied')) : ('engine error ' + r.status); }
     catch (e) { out.engine = 'failed: ' + e.message; }
-    if (/unmatched|error|failed/.test(out.engine)) await alert('USDT payment not passed to the FTM engine', [['Customer', email], ['Engine', out.engine], ['Order', o.id]]);
+    if (/unmatched|error|failed/.test(out.engine)) await alert(cl(o) + ' payment not passed to the FTM engine', [['Customer', email], ['Engine', out.engine], ['Order', o.id]]);
   } else out.engine = 'not configured';
   // affiliate commission, keyed by the order so a second sweep never counts it twice
   try { const A = require('./affiliate'); out.affiliate = await A.onPayment(admin, { id: 'usdt_' + o.id, email, name: o.name, amountCents: Math.round(o.eur * 100), currency: 'eur', promoCode: o.code || null, at: Date.parse(o.paidAt || new Date().toISOString()), kind: 'plan' }); }
   catch (e) { out.affiliate = { error: e.message }; console.error('usdt affiliate', e.message); }
-  await alert('USDT payment received: ' + pl.name, [['Customer', email], ['Plan', pl.name + ' · ' + o.eur + ' EUR' + (o.discount ? ' (5% off with ' + o.code + ')' : '')], ['Received', o.received + ' USDT'], ['Transactions', (o.txs || []).map(t => t.tx).join(', ')], ['Website plan', out.granted ? 'granted' : 'NOT granted: ' + (out.error || '')], ['Engine', String(out.engine)], ['Order', o.id]]);
+  await alert(cl(o) + ' payment received: ' + pl.name, [['Customer', email], ['Plan', pl.name + ' · ' + o.eur + ' EUR' + (o.discount ? ' (5% off with ' + o.code + ')' : '')], ['Received', o.received + ' ' + cl(o)], ['Transactions', (o.txs || []).map(t => t.tx).join(', ')], ['Website plan', out.granted ? 'granted' : 'NOT granted: ' + (out.error || '')], ['Engine', String(out.engine)], ['Order', o.id]]);
   return out;
 }
 
@@ -265,9 +393,9 @@ async function paidFor(admin, email) {
 /* Paid orders as finance rows for the staff console, next to the Stripe payments. */
 async function paymentsList(admin) {
   const d = await load(admin);
-  return d.list.filter(o => o.status === 'paid').map(o => ({ at: o.paidAt || o.at, amount: o.eur, currency: 'EUR', plan: (PLANS[o.plan] || {}).name || o.plan, email: o.email, via: 'USDT', usdt: o.received, link: null }));
+  return d.list.filter(o => o.status === 'paid').map(o => ({ at: o.paidAt || o.at, amount: o.eur, currency: 'EUR', plan: o.kind === 'invest' ? 'Investment' : ((PLANS[o.plan] || {}).name || o.plan), email: o.email, via: cl(o), usdt: o.received, coin: coinOf(o.coin).key, kind: o.kind || 'plan', link: null }));
 }
 async function qrSvg(text) {
   try { return await require('qrcode').toString(text, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b1640', light: '#ffffff' } }); } catch (e) { return ''; }
 }
-module.exports = { PLANS, DISCOUNT_PCT, USDT_CONTRACT, DEFAULT_ADDRESS, validAddress, sameAddr, base58Hex, address, setAddress, usdPerEur, quote, createOrder, status, sweep, claim, grant, paidFor, paymentsList, qrSvg, matchInto, applyTransfer, remaining, _load: load };
+module.exports = { PLANS, DISCOUNT_PCT, INVEST_MIN, INVEST_MAX, USDT_CONTRACT, DEFAULT_ADDRESS, COINS, coinOf, coins, validAddress, sameAddr, base58Hex, address, setAddress, usdPerEur, quote, createOrder, createInvestOrder, status, sweep, claim, grant, paidFor, paymentsList, qrSvg, matchInto, applyTransfer, remaining, _load: load };

@@ -909,5 +909,9 @@
     "date": "2026-12-12",
     "text": "The homepage is lighter again on a phone: the three large pictures further down the page are now fetched only when you scroll towards them, so someone who reads the first screen and leaves no longer downloads 190 KB they never see."
   },
-  { "date": "2026-12-12", "text": "The Get started button now opens straight away. On a slow phone it used to look ready for a few seconds before it would actually do anything; now it answers the moment you tap it, and shows you it has heard you if the panel needs another moment to arrive." }
+  { "date": "2026-12-12", "text": "The Get started button now opens straight away. On a slow phone it used to look ready for a few seconds before it would actually do anything; now it answers the moment you tap it, and shows you it has heard you if the panel needs another moment to arrive." },
+  {
+    "date": "2026-12-13",
+    "text": "You can now pay with Bitcoin as well as USDT, for your plan and for an FTM investment. Tap Invest now or open the plan window and choose card, USDT or Bitcoin; the amount opens straight in your wallet app and your account updates by itself once the payment is confirmed. Affiliate and investor payouts can now be sent to a Bitcoin address too."
+  }
 ]

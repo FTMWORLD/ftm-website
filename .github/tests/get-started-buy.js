@@ -49,7 +49,11 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(af.gs && af.af, n+': Become an affiliate closes the window and opens the affiliate form '+JSON.stringify(af));
       await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(800); await p.click('.hero .js-start'); await p.waitForTimeout(600);
       reqs.length=0; await p.click('#gsOverlay [data-buy-invest]',{force:true}); await p.waitForTimeout(900);
-      ok(reqs.some(u=>/^https:\/\/buy\.stripe\.com\//.test(u)), n+': Invest now goes to the investment payment page, like the Investment section\'s Invest now'); }
+      const ip=await p.evaluate(()=>{ const m=document.getElementById('investPay'), v=i=>{ const e=document.getElementById(i); return !!e&&!e.hidden; };
+        return {open:!!m&&!m.hidden&&getComputedStyle(m).display!=='none', card:v('ipCard'), usdt:v('ipUsdt'), btc:v('ipBtc')}; });
+      ok(ip.open&&ip.card&&ip.usdt&&ip.btc, n+': Invest now asks how to pay: card, USDT or Bitcoin '+JSON.stringify(ip));
+      await p.click('#ipCard',{force:true}); await p.waitForTimeout(900);
+      ok(reqs.some(u=>/^https:\/\/buy\.stripe\.com\//.test(u)), n+': Pay by card goes to the investment payment page, like the Investment section\'s Invest now'); }
     ok(!errs.length, n+': no script errors '+(errs[0]||''));
     await c.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'GET STARTED BUY OK'); process.exit(fails?1:0); })();

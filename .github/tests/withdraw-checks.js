@@ -21,9 +21,9 @@ for(const [nm,dev] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width
   const st=()=>p.evaluate(()=>({msg:document.getElementById('ivWMsg').hidden?'':document.getElementById('ivWMsg').textContent,addr:document.getElementById('ivWAddr').classList.contains('is-bad'),amt:document.getElementById('ivWAmt').classList.contains('is-bad')}));
   const tag=nm+' / '+label+': ';
   await p.fill('#ivWAmt','100'); await p.fill('#ivWAddr',''); await p.click('#ivWBtn'); await p.waitForTimeout(300);
-  let s=await st(); ok(s.addr&&/USDT wallet address/.test(s.msg),tag+'no address: the address box turns red ('+s.msg+')');
+  let s=await st(); ok(s.addr&&/wallet address/i.test(s.msg),tag+'no address: the address box turns red ('+s.msg+')');
   await p.fill('#ivWAddr','0x12'); await p.click('#ivWBtn'); await p.waitForTimeout(300);
-  s=await st(); ok(s.addr&&/not a valid USDT address/.test(s.msg),tag+'wrong address for the network: red + message');
+  s=await st(); ok(s.addr&&/not a valid address/.test(s.msg),tag+'wrong address for the network: red + message');
   await p.fill('#ivWAddr','TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE'); await p.fill('#ivWAmt',''); await p.click('#ivWBtn'); await p.waitForTimeout(300);
   s=await st(); ok(s.amt&&!s.addr&&/Enter the amount/.test(s.msg),tag+'no amount: the amount box turns red');
   await p.fill('#ivWAmt','5000'); await p.click('#ivWBtn'); await p.waitForTimeout(300);

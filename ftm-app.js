@@ -4556,8 +4556,8 @@
       var say=function(text,kind){ msg.hidden=false; msg.className='hint wd-msg '+(kind||''); msg.textContent=text; try{ msg.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} };
       var bad=function(el,text){ [amtEl,adEl].forEach(function(e){ e.classList.remove('is-bad'); }); if(el){ el.classList.add('is-bad'); try{ el.focus({preventScroll:true}); }catch(e){} } say(text,'bad'); btn._ok=false; };
       [amtEl,adEl].forEach(function(e){ e.classList.remove('is-bad'); });
-      if(!wAd) return bad(adEl,t('Enter your USDT wallet address.'));
-      if(!(F.walletOk&&F.walletOk(wNet,wAd))) return bad(adEl,t('This is not a valid USDT address for the chosen network.'));
+      if(!wAd) return bad(adEl,t('Enter your wallet address.'));
+      if(!(F.walletOk&&F.walletOk(wNet,wAd))) return bad(adEl,t('This is not a valid address for the chosen network.'));
       if(!(amt>0)) return bad(amtEl,t('Enter the amount you want to withdraw.'));
       if(!(m.available>0)) return bad(amtEl,t('Insufficient funds. Nothing can be withdrawn yet.')+(m.next&&m.next.eligibleOn?' '+t('Your next allowance unlocks on {}.').replace('{}',fmt(m.next.eligibleOn)):''));
       if(amt>m.available+0.001) return bad(amtEl,t('Insufficient funds. You can withdraw up to {} right now.').replace('{}',eur(m.available,2)));

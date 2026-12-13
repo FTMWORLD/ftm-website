@@ -5,7 +5,7 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 ## Proposals that need the owner (never done without him)
 - The trust engine headline says "Five years with FTM, every trade on record." but the page covers January 2020 to November 2026, and every other figure we publish says 7 of 7 years. Proposal: change it to seven years (a claim about results, so it is the owner's call).
 - The "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the hero uses Trustpilot-style green stars for a score FTM gives itself; scam-wary visitors may read it as a fake review score. Proposal: remove it, or replace it with the real Trustpilot rating once there are reviews (owner list A6).
-- Accept USDT and/or a Nigerian payment provider (Paystack/Flutterwave) next to Stripe: many visitors from Nigeria cannot pay by card in EUR (owner list A2).
+- A Nigerian payment provider (Paystack/Flutterwave) next to Stripe: many visitors from Nigeria cannot pay by card in EUR (owner list A2). Crypto is now done (USDT and Bitcoin, 13 Dec); naira by card or bank transfer still needs the owner's decision on a provider.
 - Show visitors, with no account, that FTM MACHINE is trading RIGHT NOW (10 Dec, from the Deriv benchmark: their TradersView hands over real market analysis before registration, and our equivalent asset is the live engine). Today's outage made the gap plain: a sceptic can see seven years of audited trades but cannot see that anything is running this minute, which is the one thing a backtest cannot fake. The public day-result API already refuses today's date until the day card is posted after 18:00 and exits before the open-trades block, so the figure is unreachable all day; that is a small, safe fix. What needs the owner is the consequence: the same strip that says "trading now, 5 markets open" has to say something honest on a day like today, so visitors would see our outages. The engine side is now covered (FTM ENGINE added a price-feed alert to the owner's phone on 10 Dec) and the status page already shows it to members. Proposal: yes or no to visitors seeing it too, and if yes, whether an outage shows as "prices are not arriving" or only as the strip going quiet.
 - Invented review quotes: decided 6 Dec, each real Trustpilot review replaces one (29 samples left). The 10M+ / $1T+ / 2021 figures: owner decided 7 Dec 2026 to keep them, moving, with "Vision 2030" under them; no longer a proposal.
 
@@ -24,6 +24,30 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
+
+## 13 December 2026 (sales loop) - Bitcoin next to USDT, and crypto for investment deposits too
+
+What: the plan window and every Invest now button now ask how you want to pay - card, USDT or Bitcoin - and both
+coins work for a subscription and for an investment deposit. The amount opens straight in the wallet app, the
+account unlocks by itself once the payment is confirmed on the chain, and affiliate and investor payouts can be
+sent to a Bitcoin address as well.
+
+Why: the owner said on 13 December "We are accepting only USDT and Bitcoin" and "investment deposits can also be
+paid in crypto". A card in EUR is the one thing a visitor in Nigeria often cannot produce, and it was the single
+biggest hole in the path to pay; Bitcoin is the coin that people there already hold when they hold nothing else.
+Investment was worse than the subscription: an investor who wanted to put money in had no route at all but a card.
+
+How it is built: one shared order engine with a coin registry (api/_lib/usdt.js), everything Bitcoin in its own
+file (api/_lib/btc.js). Each open order gets its own amount, down to 10 satoshi, so a payment can only belong to
+one order. Only confirmed transactions count - an unconfirmed one unlocks nothing. The live rate comes from three
+sources, the chain from two explorers. An investment deposit goes to the engine the same way a Stripe one does.
+
+How it is measured: sign-ups and paid subscriptions by source in the staff console, and the share of plan windows
+that end in a crypto order rather than closing.
+
+Tests: .github/tests/crypto-bitcoin.js (30 checks: address checksums, the live rate, unique amounts, the wallet
+link, an unconfirmed payment unlocking nothing, the plan granted on confirmation, the 1,000 EUR investment
+minimum, an investor with no account getting a login, Bitcoin payouts, the page markup).
 
 ## 12 December 2026 (sales loop, evening) - the Get started button was dead for the first seconds of every visit
 
