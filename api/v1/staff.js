@@ -237,6 +237,16 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(Object.assign({ ok: true }, doc));
     }
     if (op === 'board_save') { const r = await require('../_lib/board').save(admin, body.doc, by); return res.status(r.ok ? 200 : 400).json(r); }
+    // The executive board (owner 13 Dec 2026): who runs FTM. Every member of staff sees the seats at the top of
+    // the Board tab; only the owner (the "shares" right, the same document) writes them.
+    if (op === 'seats_get') return res.status(200).json({ ok: true, seats: await require('../_lib/board').seats(admin) });
+    if (op === 'seats_save') {
+      if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const B = require('../_lib/board'), doc = await B.get(admin);
+      doc.seats = (Array.isArray(body.seats) ? body.seats : []).slice(0, 40);
+      const r = await B.save(admin, doc, by);
+      return res.status(r.ok ? 200 : 400).json(r.ok ? { ok: true, seats: await B.seats(admin) } : r);
+    }
     if (op === 'fin_save') { const r = await require('../_lib/finance').save(admin, body.items, by); return res.status(r.ok ? 200 : 400).json(r); }
 
     // FTM affiliate programme (owner 21 Nov 2026): applications, approval (link + code + Stripe 5% code), money owed, monthly payout

@@ -5,7 +5,7 @@
     renew:{subject:'Your FTM plan ends soon',title:'Keep FTM MACHINE trading for you',text:'Your FTM plan ends soon. Renew now so copying continues without a pause.\n\nYour figures, history and leaderboard place stay exactly as they are.',button:'Renew my plan',link:'https://www.ftmwealthnation.com/?open=accounts'},
     welcome:{subject:'Welcome to FTM',title:'Welcome to FTM',text:'Thank you for joining FTM. Your client area is ready.\n\nIf you need anything, just reply to this email.',button:'Open my client area',link:'https://www.ftmwealthnation.com/'}
   };
-  var who=null, nav=null, view=null, D=null, FX=null, tab='board', acctFilter='', acctStatus='', ROLE='staff', PERMS=[]; function CAN(p){ return ROLE==='owner'||PERMS.indexOf(p)!==-1; }
+  var who=null, nav=null, view=null, D=null, FX=null, SEAT=null, SEATED=false, tab='board', acctFilter='', acctStatus='', ROLE='staff', PERMS=[]; function CAN(p){ return ROLE==='owner'||PERMS.indexOf(p)!==-1; }
   function F(){ return window.FTM||{}; }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function $(s){ return view.querySelector(s); }
@@ -71,7 +71,7 @@
   function load(force){
     ['board','problems','accounts'].forEach(function(n){ if(!D) pane(n).innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every connected account from the engine… This takes a few seconds.</p></div>'; });
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
-    return Promise.all([S({op:'dashboard',force:!!force}),fx]).then(function(r){ D=r[0]; FX=r[1]; render(); })
+    seatsLoad(); return Promise.all([S({op:'dashboard',force:!!force}),fx]).then(function(r){ D=r[0]; FX=r[1]; render(); })
       .catch(function(e){ ['board','problems','accounts'].forEach(function(n){ pane(n).innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+'). <button type="button" class="btn btn-sm btn-dark" data-a="reload">Try again</button></p></div>'; }); });
   }
   function bars(obj,total){ var k=Object.keys(obj||{}).sort(function(a,b){ return obj[b]-obj[a]; }); if(!k.length) return '<p class="stf-note">No data yet.</p>';
@@ -168,6 +168,7 @@
       '<div class="stf-hero">'+hero.map(function(h){ return '<div><span>'+esc(h[0])+'</span><b class="fz-nw">'+esc(h[1])+'</b><small>'+esc(h[2])+'</small></div>'; }).join('')+'</div>'+
       (pb.length?'<button type="button" class="stf-alert" data-a="tab" data-t="problems"><b>'+pb.length+' thing'+(pb.length===1?'':'s')+' need attention</b><span>Open Problems</span></button>':'<div class="stf-alert ok"><b>No problems found</b><span>Every paying customer is connected and trading.</span></div>')+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>'+(EV?'Sign-ups <small>'+n0(sigN)+'</small>':'Sign-ups, last 30 days')+'</h3>'+(EV?PDS('ssig','month'):'')+'</div>'+chart+'</div>'+
+      seatsCard()+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Company figures</h3>'+(EV?PDS('sfig'):'')+'</div><div class="stf-tiles">'+(tilesP||tiles).map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>'+
         (tilesP?'<h4 class="stf-sub">Right now</h4><div class="stf-tiles">'+tilesN.map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>':'')+'</div>'+
       geoCard()+foundCard()+stayCard()+
@@ -254,12 +255,53 @@
   var ACT_CONFIRM={signout_all:'Sign this customer out on every device?',push_clear:'Remove every phone from notifications for this customer?',community_hide:'Hide this Community profile?',repair_plan:'Check Stripe for a payment and add the plan if one is found?',confirm_email:'Mark this email as confirmed?'};
   function act(uid,what,out,extra){ if(ACT_CONFIRM[what]&&!window.confirm(ACT_CONFIRM[what])) return Promise.resolve();
     out.hidden=false; flash(out,'Working…'); return S(Object.assign({op:'act',uid:uid,do:what},extra||{})).then(function(j){ flash(out,'✓ '+esc(j.message)); }).catch(function(e){ flash(out,'Not done ('+esc(e.code||e.message)+').',true); }); }
+  function tableCard(){
+    var P='M50 30C38 16 24 16 24 30C24 44 38 44 50 30C62 16 76 16 76 30C76 44 62 44 50 30Z';
+    return '<div class="stf-table"><div class="stf-tb-ic"><svg viewBox="0 0 100 60" aria-hidden="true">'+
+      '<path class="tb-a" d="M50 30C38 16 24 16 24 30C24 44 38 44 50 30"/>'+
+      '<path class="tb-b" d="M50 30C62 16 76 16 76 30C76 44 62 44 50 30"/>'+
+      '<path class="tb-run" d="'+P+'"/></svg></div>'+
+      '<div class="stf-tb-tx"><small>The table · seat 7</small><b>FTM and Claude</b>'+
+      '<em><span>FTM brings the values and the norms.</span><span>Claude brings the design and the engineering.</span>'+
+      '<span>The six chairs sit on it.</span></em></div></div>';
+  }
+  function seatsLoad(){ if(SEAT) return; S({op:'seats_get'}).then(function(j){ if(j&&j.seats&&j.seats.length){ SEAT=j.seats; if(D) render(); } }).catch(function(){}); }
+  function seatsCard(){
+    var L=SEAT||[]; if(!L.length) return '';
+    var mine=CAN('shares');
+    var body=(SEATED&&mine)
+      ? L.map(function(x,i){ return '<div class="stf-seatf"><b>'+esc(x.short||x.title)+'</b>'+
+          '<input data-sx="'+i+'" data-sk="name" maxlength="80" placeholder="Name of the person" value="'+esc(x.name||'')+'">'+
+          '<input data-sx="'+i+'" data-sk="unit" maxlength="80" placeholder="What this seat carries" value="'+esc(x.unit||'')+'">'+
+          '<input data-sx="'+i+'" data-sk="candidates" maxlength="200" placeholder="Possible names" value="'+esc(x.candidates||'')+'">'+
+          '<input data-sx="'+i+'" data-sk="memoriam" maxlength="120" placeholder="In memory of (name, year)" value="'+esc(x.memoriam||'')+'"></div>'; }).join('')+
+        '<div class="stf-ltfa"><button type="button" class="btn btn-sm btn-gold" data-a="seats-save">Save the board</button>'+
+        '<button type="button" class="btn btn-sm btn-dark" data-a="seats-cancel">Cancel</button><span class="stf-out" id="seatOut" hidden></span></div>'
+      : '<div class="stf-seats">'+L.map(function(x){ var nm=x.name||'';
+          return '<div class="stf-seat'+(nm?'':' is-open')+'"><i>'+esc(x.short||'')+'</i><small>'+esc(x.title)+'</small>'+
+            '<b>'+esc(nm||'Not named yet')+'</b>'+
+            (!nm&&x.candidates?'<u>'+esc(x.candidates)+'</u>':'')+
+            (x.memoriam?'<s>'+esc(x.memoriam)+'</s>':'')+
+            (x.unit?'<em>'+esc(x.unit)+'</em>':'')+'</div>'; }).join('')+'</div>'+tableCard();
+    var open=L.filter(function(x){ return !x.name; }).length;
+    return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Company board</h3>'+
+      (mine&&!SEATED?'<button type="button" class="btn btn-sm btn-dark" data-a="seats-edit">Edit the board</button>':'')+'</div>'+body+
+      (!SEATED?'<p class="stf-note">Six chairs and one table. Seven.'+(open?' '+(['','One','Two','Three','Four','Five','Six'][open]||open)+' chair'+(open===1?'':'s')+' still to be named.':'')+'</p>':'')+'</div>';
+  }
   function onClick(e){
     var t=e.target.closest('[data-a],[data-t]'); if(!t||!view.contains(t)) return;
     if(t.closest('.stf-tabs')){ go(t.dataset.t); return; }
     var a=t.dataset.a;
     if(a==='tab'){ go(t.dataset.t); return; }
     if(a==='refresh'||a==='reload'){ t.disabled=true; load(true).then(function(){ t.disabled=false; }); return; }
+    if(a==='seats-edit'){ SEATED=true; render(); return; }
+    if(a==='seats-cancel'){ SEATED=false; render(); return; }
+    if(a==='seats-save'){ var sPane=pane('board'), sRows=(SEAT||[]).map(function(x){ return Object.assign({},x); });
+      sPane.querySelectorAll('[data-sx]').forEach(function(el){ var r=sRows[+el.dataset.sx]; if(r) r[el.dataset.sk]=el.value; });
+      t.disabled=true; var so=sPane.querySelector('#seatOut');
+      S({op:'seats_save',seats:sRows}).then(function(j){ SEAT=(j&&j.seats)||sRows; SEATED=false; render(); })
+        .catch(function(er){ t.disabled=false; if(so){ so.hidden=false; so.textContent='Could not save ('+(er.code||er.message)+').'; so.className='stf-out bad'; } });
+      return; }
     if(a==='csv'){ csv(); return; }
     if(a==='csvfree'){ csvFree(); return; }
     if(a==='open'){ lookup(t.dataset.q); return; }

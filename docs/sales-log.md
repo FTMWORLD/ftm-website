@@ -34,6 +34,44 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 13 December 2026 (owner request) - the company board on the staff console
+
+What: the Board tab now opens with a Company board card, above the company figures: six seats - CEO, COO, CAO
+(Chief Advisory Officer), CFO, CLO and a Government Liaison, the direct line to government at all times. A seat
+with nobody in it says "Not named yet" instead of being hidden, and the card counts how many are still open.
+The owner types the names and what each seat carries straight into the card and saves. Media sits under Finance.
+
+Why: the owner opened Board and found figures, visions and connected people, but nothing about the board that
+actually runs FTM. "Where are details giving us the board informations?"
+
+How it is built: the seats live in the same private board document as the shares (staff/shares.json, never in
+this repository), so no person's name is written into the code - the console writes them. Every member of staff
+can read the seats (seats_get); only the owner can change them (seats_save, the shares right), the same rule the
+share figures already follow.
+
+A seat with nobody in it can carry the names being considered, and a seat whose holder has died keeps that
+record, in red, under the seat. The seventh place is not a chair: it is the table the six chairs sit on, FTM and
+Claude as the two halves of an infinity - FTM the values and the norms, Claude the design and the engineering.
+
+WHERE THE NAMES LIVE, AND WHY: this repository is public. Board members, the people being considered for a seat
+and a late member are the company's own business, so not one of them is written into the code. A seeded seat
+carries only its title, its short code, its order and what it carries - there is nowhere in the code to put a
+person. The names are typed in the console and saved to the private document, the same place the share figures
+already live. The test enforces this by the shape of the seed, not by listing the names (listing them would
+publish them).
+
+Two faults CI caught in this work, both mine, both fixed at the root:
+- The Board tab waited for the seats before it drew anything, so a slow seats request would have hung the whole
+  tab. The seats now load on their own and the card appears when they arrive.
+- A local "var rows" in the click handler shadowed the rows() helper that draws a customer's account statistics
+  for the whole handler, because var is function-wide. Renamed, and the test now checks that handler for it.
+
+Test: .github/tests/company-board.js (the six seats and their short codes, media under finance, nowhere in the
+code to put a person, the two permissions, the card above the company figures, the table and both halves of the
+infinity, no shadowing "rows", and on laptop, phone and a 360 px phone: six seats in order, an empty seat saying
+so with its possible names, a late holder in red, the table inside the screen, nothing off the screen, and seats
+side by side exactly the same height).
+
 ## 13 December 2026 (sales loop, morning) - the homepage draws a second earlier on a slow phone
 
 What: the homepage head no longer preloads the hero photo. The photo is still fetched the moment its markup
