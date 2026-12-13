@@ -25,6 +25,22 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 13 December 2026 (sales loop, night) - the page now says you can pay without a card
+
+What: the FTM Auto Trading subscription section carries one line under the Activate button, with the three marks -
+card, USDT, Bitcoin - saying "Pay by card, USDT or Bitcoin". Live in all 50 languages.
+
+Why: Bitcoin went live earlier tonight, but a visitor only found that out after opening the plan window. "Can I
+even pay?" is the first doubt of someone with no card in euros, and the Nigeria ad is about to send exactly those
+people to this page. A visitor who believes card is the only way leaves before the window is ever opened.
+
+How it is measured: the share of visitors who reach the plan window at all (the window opening is the step before
+every payment), and sign-ups by source ig/fb/tt/yt/li/tg in the staff console.
+
+Test: .github/tests/pay-ways.js (the line, its three marks in their own colours, one line and inside the screen on
+laptop, phone and a 360 px phone, under the Activate button, translated, and the plan window still offering both
+coins behind it).
+
 ## 13 December 2026 (sales loop) - Bitcoin next to USDT, and crypto for investment deposits too
 
 What: the plan window and every Invest now button now ask how you want to pay - card, USDT or Bitcoin - and both

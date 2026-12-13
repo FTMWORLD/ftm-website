@@ -913,5 +913,9 @@
   {
     "date": "2026-12-13",
     "text": "You can now pay with Bitcoin as well as USDT, for your plan and for an FTM investment. Tap Invest now or open the plan window and choose card, USDT or Bitcoin; the amount opens straight in your wallet app and your account updates by itself once the payment is confirmed. Affiliate and investor payouts can now be sent to a Bitcoin address too."
+  },
+  {
+    "date": "2026-12-13",
+    "text": "The FTM Auto Trading section now says straight out how you can pay: by card, with USDT or with Bitcoin. You no longer have to open the plan window to find out."
   }
 ]

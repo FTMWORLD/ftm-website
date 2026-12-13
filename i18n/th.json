@@ -1364,6 +1364,7 @@
   "Pausing is not available yet. To pause trading on your account right now, contact FTM support and we will handle it manually.": "การหยุดชั่วคราวยังไม่พร้อมใช้งาน หากต้องการหยุดการเทรดในบัญชีของคุณตอนนี้ ติดต่อฝ่ายสนับสนุน FTM แล้วเราจะจัดการด้วยตนเอง",
   "Pay by card": "ชำระด้วยบัตร",
   "Pay by card, Apple Pay or Google Pay": "ชำระด้วยบัตร Apple Pay หรือ Google Pay",
+  "Pay by card, USDT or Bitcoin": "ชำระด้วยบัตร USDT หรือบิตคอยน์",
   "Pay from an exchange instead": "ชำระจากกระดานซื้อขายแทน",
   "Pay once, let the machine work for years": "จ่ายครั้งเดียว ปล่อยให้เครื่องทำงานหลายปี",
   "Pay through our secure checkout.": "ชำระเงินผ่านระบบชำระเงินที่ปลอดภัยของเรา",
