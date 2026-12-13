@@ -176,3 +176,12 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   old one). FTM staff > Board > "Edit the board": CEO, COO, CAO (candidates), CFO, CLO, Government.
 - ⬜ **Forward the crypto payment design** to the COO. The file is in this chat. I cannot reach his Claude -
   different account, no route between them - but he can paste the file into his own Claude and build from it.
+- ⬜ **FTM prop: send me the two payment links (13 Dec 2026).** FTM prop is live in the client area for every account
+  and the test figures are on the trust engine. The Buy buttons still open Ask here because there is no Stripe link
+  yet. Create one payment link for the EUR 1,000 account and one for the EUR 2,000 account in Stripe and send me both.
+- ⬜ **FTM prop: one price decision.** You said the price depends on whether the person already pays us. Tell me the
+  two numbers (for example "new member EUR 1,000, paying member EUR 800") or say "same price for everyone", and I put
+  it in.
+- ⬜ **Send me the prop results file.** ftm-prop-results-5.2.json is in your Mac's Downloads/FTM/website folder. With
+  it I can publish the year-by-year and month-by-month prop tables as well; today the trust engine shows the summary
+  figures only.
