@@ -327,3 +327,27 @@ Until this exists the website's investment Withdraw button cannot send a real re
 **Live test customer**
 A test customer (free + one subscribed demo account) whose login the owner stores as GitHub secrets FTM_TEST_EMAIL / FTM_TEST_PASSWORD,
 so an hourly browser test can log in on the live site and press every button.
+
+### REQ-021 amendment (13 December 2026, after FTM ENGINE's answer)
+
+FTM ENGINE confirmed what the website must send: **the chosen style, per prop account**. The engine maps it
+to the funded size on the charts, today through the funded-size input and from 5.3 through a named prop style
+switch. The member can change the style later on the page and the engine updates the charts.
+
+The website now sends it on these routes, through the customer proxy (the member is always the verified
+Supabase user, never anything the request claims):
+
+- `GET  /api/v1/customer/prop` — the member's prop accounts: `{ id, stage, style, dayUsed, ddUsed, profit, yours }`,
+  `stage` one of `challenge | verification | funded`.
+- `PUT  /api/v1/customer/prop/:id/style` — `{ style: "cons" | "bal" | "grow" }`, sent when the member changes it.
+- `POST /api/v1/customer/prop/:id/stop` — the member's order to stop trading and start the withdrawal.
+
+Please confirm these three route names, or give us yours and we will follow them. The style is also sent when
+the account is bought, so the engine never has to guess a default.
+
+**Copy corrected on the website.** FTM ENGINE: "on a prop account the style changes the profit in the funded
+phase, not the speed of passing. Passing takes about a month for all three." The client area now says exactly
+that: "All three pass in about the same time, roughly a month. The style sets what the account earns once it
+is funded." Nothing on the page suggests a style passes faster.
+
+Applies to all accounts, past and future: yes

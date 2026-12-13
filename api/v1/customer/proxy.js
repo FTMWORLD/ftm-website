@@ -27,6 +27,11 @@ const ALLOW = [
   ['PUT', '^leaderboard/profile$'],
   ['GET', '^kyc-profile$'],
   ['PUT', '^kyc-profile$'],
+  // FTM prop (FTM ENGINE, 13 Dec 2026: "What the website must send the engine: the chosen style per prop
+  // account." Sent when the account is taken and again whenever the member changes it on the page.)
+  ['GET', '^prop$'],
+  ['PUT', '^prop/' + ID + '/style$'],
+  ['POST', '^prop/' + ID + '/stop$'],
   ['GET', '^market/candles$'],
   ['GET', '^market/quotes$']
 ].map(([m, re]) => [m, new RegExp(re)]);

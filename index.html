@@ -7885,6 +7885,7 @@ tick();setInterval(tick,5000);})();
       +'<span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('');
     return '<div class="app-card"><h3>'+esc(tr('Choose the account'))+'</h3><div class="pr-grid">'+sizes+'</div></div>'
       +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'+styles+'</div>'
+      +'<p class="pr-note">'+esc(tr('All three pass in about the same time, roughly a month. The style sets what the account earns once it is funded.'))+'</p>'
       +'<p class="pr-note">'+esc(tr('A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.'))+'</p></div>';
   }
   function terms(lock){
@@ -7907,7 +7908,13 @@ tick();setInterval(tick,5000);})();
       +f('Drawdown used',(a.ddUsed==null?'—':a.ddUsed+'%'))
       +f('Profit',(a.profit==null?'—':a.profit+'%'))
       +f('Your half',(a.yours==null?'—':eur(a.yours)))
-      +'</div><button type="button" class="btn" id="prStop" style="margin-top:16px">'+esc(tr('Stop trading and withdraw'))+'</button></div></div>';
+      +'</div><button type="button" class="btn" id="prStop" style="margin-top:16px">'+esc(tr('Stop trading and withdraw'))+'</button></div>'
+      +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'
+      +STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(a.style===o.k?' is-on':'')+'" data-live-style="'+o.k+'">'
+        +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Uses about {} of the daily loss the prop firm allows.').replace('{}',o.use+'%'))+'</small>'
+        +'<span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('')+'</div>'
+      +'<p class="pr-note">'+esc(tr('You can change this at any time. It changes what the account earns from now on, not what it has already made.'))+'</p>'
+      +'<p class="pr-note" id="prStyleMsg" aria-live="polite" hidden></p></div></div>';
   }
   function render(){
     var v=el(); if(!v) return;
@@ -7918,11 +7925,23 @@ tick();setInterval(tick,5000);})();
   }
   document.addEventListener('click',function(e){
     var v=el(); if(!v||!e.target.closest||!v.contains(e.target)) return;
-    var b=e.target.closest('[data-size],[data-style],#prTake,#prStop'); if(!b) return;
+    var b=e.target.closest('[data-size],[data-style],[data-live-style],#prTake,#prStop'); if(!b) return;
     if(b.dataset.size){ S.size=b.dataset.size; render(); return; }
     if(b.dataset.style){ S.style=b.dataset.style; render(); return; }
+    if(b.dataset.liveStyle){ setStyle(b.dataset.liveStyle); return; }
     var ai=document.querySelector('.js-app-ai'); if(ai) ai.click();
   });
+  function setStyle(k){
+    var a=S.acct; if(!a||a.style===k) return;
+    var was=a.style; a.style=k; render();
+    var m=document.getElementById('prStyleMsg'), F=window.FTM||{};
+    var say=function(t,bad){ var n=document.getElementById('prStyleMsg'); if(!n) return; n.textContent=t; n.style.color=bad?'#E5323E':'#1f8a5b'; n.hidden=false; };
+    if(!(F.auth&&F.auth.getAccessToken&&a.id)){ a.style=was; render(); say(tr('That could not be saved. Please try again.'),1); return; }
+    F.auth.getAccessToken().then(function(tk){
+      return fetch('/api/v1/customer/prop/'+encodeURIComponent(a.id)+'/style',{method:'PUT',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({style:k})});
+    }).then(function(r){ if(!r||!r.ok) throw new Error('save'); say(tr('Saved')); })
+     ['catch'](function(){ a.style=was; render(); say(tr('That could not be saved. Please try again.'),1); });
+  }
   window.FTM=window.FTM||{};
   window.FTM.renderProp=function(){ render(); standing().then(render); };
 })();

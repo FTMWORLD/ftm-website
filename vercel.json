@@ -131,11 +131,11 @@
   ],
   "rewrites": [
     {
-      "source": "/api/v1/customer/:first(chat|investment|investments|leaderboard|market|kyc-profile)/:rest*",
+      "source": "/api/v1/customer/:first(chat|investment|investments|leaderboard|market|kyc-profile|prop)/:rest*",
       "destination": "/api/v1/customer/proxy?__p=:first/:rest*"
     },
     {
-      "source": "/api/v1/customer/:first(chat|investment|leaderboard|kyc-profile)",
+      "source": "/api/v1/customer/:first(chat|investment|leaderboard|kyc-profile|prop)",
       "destination": "/api/v1/customer/proxy?__p=:first"
     },
     {
