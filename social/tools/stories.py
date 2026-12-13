@@ -1,7 +1,7 @@
 """FTM daily stories (owner 21 Nov 2026): 5 own stories a day at 08:00, 10:30, 13:00, 15:30, 18:00 (owner 21 Nov: nothing at 20:00; built here), plus the
 reposts of the feed posts (06:05 morning video, 23:00 day result built by the daily result job with storyvid.js). Every story is a 10 s video: centred, moving, music,
 a real figure, FOMO and a call to action. Figures come from /api/v1/community?dayresult= (never typed by hand).
-python3 social/tools/stories.py YYYY-MM-DD [out-dir]  -> <out>/story-D-0800|1030|1300|1530|1800.mp4
+python3 social/tools/stories.py YYYY-MM-DD [out-dir]  -> <out>/story-D-0800|1030|1200|1530|2030.mp4
 python3 social/tools/stories.py YYYY-MM-DD out-dir night '<dayresult json>'  -> <out>/day-D-story.mp4 (23:00 result story)"""
 import sys, json, os, subprocess, datetime, urllib.request
 
@@ -131,7 +131,9 @@ def day_set(d):
     s17['theme'] = 'gold'
     first = dict(news, seed=dt.day * 5 + 19) if news else (myth if od % 2 else pov)
     mid = myth if (od % 2 == 0 and not news) else quiz  # 2 Dec 2026: on odd days 08:00 was already the myth, so 13:00 repeated it
-    plan = [('0800', first), ('1030', s11), ('1300', mid), ('1530', s17), ('1800', pov if (news or od % 2) else br[0])]
+    # Slots (owner 22 Nov 2026, and 8 Dec: the 13:00 post is off for good): 08:00, 10:30, 12:00, 15:30, 20:30.
+    # 13:00 and 18:00 belong to the feed videos, so a story is never built for them.
+    plan = [('0800', first), ('1030', s11), ('1200', mid), ('1530', s17), ('2030', pov if (news or od % 2) else br[0])]
     # owner rule: no two stories in a row with the same theme (5 Dec 2026: the quiz and the trust engine story were both gold)
     TH = ['navy', 'paper', 'night', 'gold']
     for i in range(1, len(plan)):
