@@ -1,0 +1,42 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: You work all day! The market never sleeps!",
+  "see": ""
+ },
+ {
+  "id": "queue",
+  "vo": "Jon: Traffic. Work. Family. No time to trade!",
+  "see": ""
+ },
+ {
+  "id": "night",
+  "vo": "Jon: And nobody watches the market every hour!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: FTM Machine does! Day and night!",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: Seven years tested! Every trade is on our website!",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All taken automatically, while you work or sleep!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Tap the link below! Create your account today!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

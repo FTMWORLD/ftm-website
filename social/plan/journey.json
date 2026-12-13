@@ -3675,6 +3675,50 @@
    ],
    "source": "paid ad, owner 13 Dec 2026",
    "auto": 1
+  },
+  {
+   "date": "ad-ng-5",
+   "slot": "ad",
+   "stage": "Paid ad (Nigeria)",
+   "format": "Advertising cut on real footage: people, motion clips, hook in the first 2 s, drums and effects",
+   "audience": "working people in Nigeria",
+   "pillar": "time",
+   "sound": "afro",
+   "voice": "Jon only (VO_TEMPO 1.20), music from frame 1, light duck",
+   "title": "You work all day",
+   "vote": {
+    "q": "Who watches the market for you?",
+    "a": "Nobody",
+    "b": "FTM MACHINE"
+   },
+   "open": "Jon: You work all day! The market never sleeps!",
+   "scenes": [
+    [
+     "queue",
+     "Jon: Traffic. Work. Family. No time to trade!"
+    ],
+    [
+     "night",
+     "Jon: And nobody watches the market every hour!"
+    ],
+    [
+     "machine",
+     "Jon: FTM Machine does! Day and night!"
+    ],
+    [
+     "proof",
+     "Jon: Seven years tested! Every trade is on our website!"
+    ],
+    [
+     "auto",
+     "Jon: All taken automatically, while you work or sleep!"
+    ],
+    [
+     "cta",
+     "Jon: Tap the link below! Create your account today!"
+    ]
+   ],
+   "note": "Owner 13 Dec 2026: the slide cut had 'no images, no videos, just text and background'. This one is built on the real people footage (ad-ng-1 m1-m4 clips, the fuel queue and market stills) with the ad sound: afro bed from frame 1, light duck, effects on every cut."
   }
  ],
  "2026-11-24-1800": {

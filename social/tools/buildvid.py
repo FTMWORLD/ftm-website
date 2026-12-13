@@ -36,7 +36,12 @@ if os.environ.get('VO_AD', '1') == '1':
     mix = mix.replace("loudnorm=I=-14:TP=-1.5:LRA=9", "loudnorm=I=-11:TP=-1:LRA=8")
 # owner 3 Dec 2026 ("why don't you add some sound in the background as you speak?"): the music bed was ducked to almost nothing
 # under the voice. Now it plays clearly under every word (MUSIC level, default 0.34; it dips only 40% when Jon speaks).
-mix = mix.replace("mus*=0.22;", "mus*=%s;" % os.environ.get('MUSIC', '0.34')).replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,0.4)")
+mix = mix.replace("mus*=0.22;", "mus*=%s;" % os.environ.get('MUSIC', '0.34')).replace("mus*=duck(vo,sr,0.5)", "mus*=duck(vo,sr,%s)" % os.environ.get('DUCK', '0.4'))
+# DUCK and MUSIC_IN (owner 13 Dec 2026, on the Nigeria ad: "the sound is too low... it is not very advertising").
+# An ad cannot fade its music in over the first 1.5 seconds and then hide it under the voice: the bed has to be there
+# from the first frame and stay there. MUSIC_IN = the fade-in in seconds (default 1.5), DUCK = how far the bed dips
+# under a spoken word (default 0.4).
+mix = mix.replace("np.minimum(1,t/1.5)", "np.minimum(1,t/%s)" % os.environ.get('MUSIC_IN', '1.5'))
 # APPLAUSE="scene:seconds,scene:seconds" (owner 1 Dec: a clap and a cheering crowd the moment a profit figure lands)
 if os.environ.get('APPLAUSE'):
     mix = mix.replace("for name,arr in [('_v.wav',vo),('_m.wav',mus)]:", "import sys as _s2;_s2.path.insert(0,%r);from applause import applause as _ap\nfor _x in %r.split(','):\n    _sid,_off=_x.split(':')\n    if _sid in ids:\n        _a=_ap(3.2,sr);_at=int((T['T'][ids.index(_sid)]+float(_off))*sr);_e=min(n,_at+len(_a));mus[_at:_e]+=_a[:_e-_at]*0.55\nfor name,arr in [('_v.wav',vo),('_m.wav',mus)]:" % (os.path.dirname(os.path.abspath(__file__)), os.environ['APPLAUSE']), 1)
