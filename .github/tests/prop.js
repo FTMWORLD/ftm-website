@@ -16,9 +16,12 @@ const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fai
 
 const idx = fs.readFileSync(__dirname + '/../../index.html', 'utf8');
 const staff = fs.readFileSync(__dirname + '/../../ftm-staff.js', 'utf8');
+const perf = fs.readFileSync(__dirname + '/../../performance.html', 'utf8');
 
 ok(/host\.insertBefore\(nav,kyc\)/.test(staff), 'the staff console puts FTM staff above Know Your Customer, not below it');
 ok(/<span>FTM affiliates<\/span>/.test(idx), 'the affiliate item is named FTM affiliates');
+ok(/href="\/\?open=prop"/.test(perf), 'the trust engine carries the Open FTM prop button');
+ok(/open=\(aff\|invest\|prop\)/.test(idx), 'the homepage keeps the prop intent through a sign-up');
 
 const signIn = async (p, o) => p.evaluate(s => {
   const F = window.FTM;
@@ -57,13 +60,13 @@ const open = async (p) => {
 
 (async () => {
   const b = await pw.chromium.launch();
-  const page = async (w, h) => {
+  const page = async (w, h, q) => {
     const c = await b.newContext({ viewport: { width: w, height: h } });
     const p = await c.newPage();
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
     await p.route('**/api/v1/shares*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, holder: null }) }));
     await p.route('**/api/v1/affiliate*', async r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, stats: { payable: await p.evaluate(() => window.__payable || 0), currency: 'EUR' } }) }));
-    await p.goto(BASE + '/?app=1', { waitUntil: 'load' });
+    await p.goto(BASE + (q || '/?app=1'), { waitUntil: 'load' });
     await p.waitForTimeout(1200);
     return { c, p };
   };
@@ -148,6 +151,29 @@ const open = async (p) => {
     ok(/half of the profit/i.test(v.sub), who.what + ' sees the FTM prop line under it (' + v.sub.slice(0, 60) + ')');
     await c.close();
   }
+
+  // Owner 13 Dec 2026: the trust engine's "Open FTM prop" button has to land somewhere. A visitor who is
+  // not signed in gets the sign-up sheet and is carried to FTM prop once the account exists; a member goes
+  // straight to the page. Without this the button left a first-time visitor on a bare homepage.
+  { const { c, p } = await page(390, 844, '/?open=prop');
+    const v = await p.evaluate(() => ({ ao: !document.getElementById('authOverlay').hidden,
+      sp: !document.getElementById('signupPane').hidden, q: location.search,
+      kept: (function(){ try { return sessionStorage.getItem('ftm_open'); } catch (e) { return null; } })() }));
+    ok(v.ao && v.sp, 'a visitor who is not signed in and opens /?open=prop is offered the sign-up sheet');
+    ok(v.q.indexOf('open=') === -1, 'the open= parameter is taken out of the address (' + (v.q || 'empty') + ')');
+    ok(v.kept === 'prop', 'the prop intent is kept, so the new member lands on FTM prop after signing up');
+    await c.close(); }
+
+  { const { c, p } = await page(390, 844, '/?open=prop');
+    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
+    await p.evaluate(() => FTM.loadLive().then(() => FTM.openArea('auto'))).catch(() => {});
+    await p.waitForTimeout(1200);
+    await p.evaluate(() => { const a = document.getElementById('appView'); a.hidden = false; a.style.display = ''; });
+    await p.waitForTimeout(2500);
+    const v = await p.evaluate(() => ({ prop: !document.querySelector('#appView .app-view[data-view="prop"]').hidden,
+      head: (document.getElementById('pageTitle') || {}).textContent || '' }));
+    ok(v.prop && /FTM prop/i.test(v.head), 'a member opening /?open=prop lands on FTM prop (' + (v.head || 'no heading') + ')');
+    await c.close(); }
 
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PROP OK');

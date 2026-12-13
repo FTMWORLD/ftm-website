@@ -29,6 +29,32 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 13 December 2026 (sales loop, evening) - the trust engine's "Open FTM prop" button was dead for visitors
+
+**What was wrong.** This morning's work put an "Open FTM prop" button at the end of the new FTM prop section on
+performance.html, pointing at `/?open=prop`. The homepage only ever understood two intents, `aff` and `invest`:
+the early handler at the top of index.html stored nothing for `prop`, and both routers wait for the client area
+(`#appView`) to be visible before they act. A signed-out visitor - which is almost everyone reading the trust
+engine - therefore landed on a bare homepage with no sign-up sheet, no prop page and no explanation. The one
+visitor who had just read four years of prop results and reached for the button was the one we dropped.
+
+**The fix.** Four small changes in index.html, no change to ftm-app.js (so no new fingerprint):
+1. the early intent handler now accepts `prop` as well as `aff` and `invest`, so the intent survives sign-up;
+2. the `open=` parameter is stripped from the address and stored for `prop` like the other two;
+3. the intent poller routes `prop` to `F.showView('prop')` once the client area is open;
+4. a visitor with no session gets the sign-up sheet 0.7 s after load, and the stored intent carries them to
+   FTM prop the moment the account exists.
+
+Paid traffic is untouched: the A/B arms key off `?start=`, not `?open=`.
+
+**Checked.** prop.js extended with four checks (the button exists on the trust engine, the homepage keeps the
+prop intent, a signed-out visitor is offered the sheet with `open=` gone from the address, a member lands on
+FTM prop) - 37 of 37 OK. app-script.js OK, no-comments.js OK, 73 inline scripts parse, translations 0 missing
+(no new visible text). Screenshots at 390 px and 360 px: the sheet opens clean, no page errors.
+
+**How we will know.** Sign-ups whose first page was performance.html. The trust engine is our longest-read page;
+until today it had no way into prop at all.
+
 ## 13 December 2026 (owner request) - the first paid campaign, and what it is allowed to teach us
 
 The owner is putting EUR 10 a day for 5 days into TikTok and asked whether I could set the campaign up myself.

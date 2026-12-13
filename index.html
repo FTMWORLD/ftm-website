@@ -41,7 +41,7 @@ function ftmAppOpen(){ var a=document.querySelectorAll('.app'); for(var i=0;i<a.
 function ftmIdleExpired(){ try{ var t=+(localStorage.getItem('ftm_app_seen')||0); return !!t && (Date.now()-t)>FTM_IDLE_MS; }catch(e){ return false; } }
 var ftmFromEmailLink=/access_token=|[?&]code=|type=(signup|magiclink|invite|recovery)/.test(location.hash+location.search);
 var ftmIdleExpiredAtLoad=ftmIdleExpired() && !ftmFromEmailLink;
-(function(){ try{ var o=/[?&]open=(aff|invest)(&|$)/.exec(location.search); if(o) sessionStorage.setItem('ftm_open',o[1]); }catch(e){} })();
+(function(){ try{ var o=/[?&]open=(aff|invest|prop)(&|$)/.exec(location.search); if(o) sessionStorage.setItem('ftm_open',o[1]); }catch(e){} })();
 (function(){ try{ var st=String(new URLSearchParams(location.search).get('start')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20); if(!st) return;
   if(st==='ads'||st==='ttads'||st==='fbads'){ var ab=''; try{ ab=localStorage.getItem('ftm_ab')||''; }catch(e){} if(ab!=='a'&&ab!=='b'){ ab=Math.random()<0.5?'a':'b'; try{ localStorage.setItem('ftm_ab',ab); }catch(e){} } st=st+'_'+ab; }
   window.FTM_START=st;
@@ -7790,11 +7790,19 @@ tick();setInterval(tick,5000);})();
   F.affApply=openPublic;
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#affiliate"],.js-aff-apply'); if(!a) return; e.preventDefault(); document.querySelectorAll('.um-btn[aria-expanded="true"]').forEach(function(x){ x.click(); }); openPublic(); });
   if(location.hash==='#affiliate') setTimeout(openPublic,700);
-  try{ var oq=new URLSearchParams(location.search); if(oq.get('open')==='invest'){ sessionStorage.setItem('ftm_open','invest'); oq.delete('open'); if(history.replaceState) history.replaceState(null,'',location.pathname+(oq.toString()?'?'+oq.toString():'')+location.hash); } if(oq.get('open')==='aff'){ sessionStorage.setItem('ftm_open','aff'); oq.delete('open'); if(history.replaceState) history.replaceState(null,'',location.pathname+(oq.toString()?'?'+oq.toString():'')+location.hash); } }catch(e){}
+  try{ var oq=new URLSearchParams(location.search); if(oq.get('open')==='invest'){ sessionStorage.setItem('ftm_open','invest'); oq.delete('open'); if(history.replaceState) history.replaceState(null,'',location.pathname+(oq.toString()?'?'+oq.toString():'')+location.hash); } if(oq.get('open')==='aff'){ sessionStorage.setItem('ftm_open','aff'); oq.delete('open'); if(history.replaceState) history.replaceState(null,'',location.pathname+(oq.toString()?'?'+oq.toString():'')+location.hash); } if(oq.get('open')==='prop'){ sessionStorage.setItem('ftm_open','prop'); oq.delete('open'); if(history.replaceState) history.replaceState(null,'',location.pathname+(oq.toString()?'?'+oq.toString():'')+location.hash); } }catch(e){}
+  (function(){ var want=null; try{ want=sessionStorage.getItem('ftm_open'); }catch(e){} if(want!=='prop') return;
+    var signed=function(){ try{ if(window.FTM&&FTM.session&&FTM.session.email) return true;
+      if(localStorage.getItem('ftm_customer')||localStorage.getItem('ftm_pk_id')) return true;
+      for(var i=0;i<localStorage.length;i++){ if(/^sb-.*auth-token/.test(localStorage.key(i)||'')) return true; } }catch(e){} return false; };
+    if(signed()) return;
+    var ask=function(){ if(signed()) return; if(window.FTM_openSignup) window.FTM_openSignup(); };
+    if(document.readyState==='complete') setTimeout(ask,700); else window.addEventListener('load',function(){ setTimeout(ask,700); }); })();
   (function(){ var t=setInterval(function(){ var want=null; try{ want=sessionStorage.getItem('ftm_open'); }catch(e){} if(!want){ clearInterval(t); return; }
       var app=document.getElementById('appView'), inv=document.getElementById('invView'); if(want==='invest'&&F.session&&F.session.email&&F.openArea&&((app&&!app.hidden)||(inv&&!inv.hidden))){ try{ sessionStorage.removeItem('ftm_open'); }catch(e){} clearInterval(t); F.openArea('invest'); return; }
       if(F.session&&F.session.email&&app&&!app.hidden&&F.showView){ try{ sessionStorage.removeItem('ftm_open'); }catch(e){} clearInterval(t);
         if(want==='invest'){ if(F.openArea) F.openArea('invest'); return; }
+        if(want==='prop'){ F.showView('prop'); return; }
         var go=function(){ var v=document.querySelector('#appView .app-view[data-view="aff"]'); if(v&&v.hidden) F.showView('aff'); var a=document.getElementById('affView'); if(a&&!a.querySelector('.af-state,.af-kpis,.af-form')) F.affLoad(); };
         go(); setTimeout(go,1200); setTimeout(go,3000); } },500);
     setTimeout(function(){ clearInterval(t); },10*60e3); })();
