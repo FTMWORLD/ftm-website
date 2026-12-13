@@ -170,37 +170,45 @@ def _styled(tot, cuts, sr, bpm, seed, style):
             for j, f in enumerate([c[2] * 2, c[1] * 2]):
                 tt2, e = env(1.4, .003, 2.2); add(s0 + (j * 2 + .5) * beat, ep(f, tt2) * e, .09, .25)
         elif style == 'ad':
-            climb = min(1.0, (s0 / max(bar, tot - bar)))            # everything grows towards the call to action
-            tt, e = env(bar + .35, .05, .5)                          # strings: wide, climbing, under everything
+            climb = min(1.0, (s0 / max(bar, tot - bar)))
+            hum = lambda w=1.0: float(rng.random() - .5) * .013 * w
+            vel = lambda lo=.84, hi=1.16: lo + (hi - lo) * float(rng.random())
+            sat = lambda x, d=1.8: np.tanh(x * d) / np.tanh(d)
+            tt, e = env(bar + .35, .05, .5)
+            drift = 1 + .0045 * np.sin(2 * np.pi * (.17 + .06 * (k % 3)) * tt + k * 1.7)
+            air = lp(rng.standard_normal(len(tt)), 160)
             for j, f in enumerate(c):
-                st = lp(np.sin(2 * np.pi * f * tt) + .5 * np.sin(2 * np.pi * f * 1.004 * tt) + .25 * np.sin(2 * np.pi * f * 2 * tt), 11)
-                add(s0, st * e * (.035 + .025 * climb), 1, -.45 + .3 * j)
-            for j in range(8):                                       # sub pulse: the weight money ads are built on
+                st = lp(np.sin(2 * np.pi * f * tt * drift) + .5 * np.sin(2 * np.pi * f * 1.004 * tt / drift)
+                        + .25 * np.sin(2 * np.pi * f * 2 * tt) + .12 * air, 11)
+                add(s0 + hum(.6), st * e * (.035 + .025 * climb) * vel(.92, 1.08), 1, -.45 + .3 * j)
+            for j in range(8):
                 tt, e = env(beat / 2 * .95, .004, 4.5)
                 sub = (np.sin(2 * np.pi * bs / 2 * tt) + .4 * np.sin(2 * np.pi * bs * tt)) * e
-                add(s0 + j * beat / 2, sub, .62 if j % 2 == 0 else .34)
-            for j in range(8):                                       # the pluck motif: short, dry, always moving
+                add(s0 + j * beat / 2 + hum(.5), sat(sub, 1.3), (.62 if j % 2 == 0 else .34) * vel(.9, 1.1))
+            for j in range(8):
                 f = c[(j + k) % 4] * (2 if j % 4 in (1, 3) else 1)
                 tt, e = env(.3, .0015, 16)
+                nz = lp(rng.standard_normal(len(tt)), 3) * np.exp(-tt * 190)
                 pk = (np.sin(2 * np.pi * f * tt) + .5 * np.sin(2 * np.pi * f * 2 * tt) * np.exp(-tt * 22)
-                      + .22 * np.sin(2 * np.pi * f * 3 * tt) * np.exp(-tt * 40)) * e
-                add(s0 + j * beat / 2 + (s16 if False else 0), pk, .17 + .07 * climb, .34 if j % 2 else -.34)
-            for j in (1, 3):                                         # clap on 2 and 4, with a short room behind it
+                      + .22 * np.sin(2 * np.pi * f * 3.02 * tt) * np.exp(-tt * 40) + .3 * nz) * e
+                add(s0 + j * beat / 2 + hum(), sat(pk, 1.6) * vel(), (.17 + .07 * climb), .34 if j % 2 else -.34)
+            for j in (1, 3):
                 tt, e = env(.22, .001, 22); nz = rng.standard_normal(len(tt))
                 cl = (nz - lp(nz, 4)) * e
-                add(s0 + j * beat, cl, .3)
+                off = hum(.7)
+                add(s0 + j * beat + off, cl, .3 * vel(.9, 1.12))
                 tt2, e2 = env(.34, .02, 9); nz2 = rng.standard_normal(len(tt2))
-                add(s0 + j * beat, lp(nz2 - lp(nz2, 6), 3) * e2, .09)
-            for j in range(4):                                       # kick on every beat
+                add(s0 + j * beat + off, lp(nz2 - lp(nz2, 6), 3) * e2, .09)
+            for j in range(4):
                 tt, e = env(.3, .001, 11)
-                add(s0 + j * beat, np.sin(2 * np.pi * (46 + 125 * np.exp(-tt * 28)) * tt) * e, .66)
-            hats = 16 if climb > .55 else 8                          # the hats double once the ad is running
+                add(s0 + j * beat + hum(.35), np.sin(2 * np.pi * (46 + 125 * np.exp(-tt * 28)) * tt) * e, .66 * vel(.93, 1.07))
+            hats = 16 if climb > .55 else 8
             for j in range(hats):
                 tt, e = env(.07, .0008, 60 if j % 2 else 36); nz = rng.standard_normal(len(tt))
-                add(s0 + j * bar / hats, (nz - lp(nz, 2)) * e, .055 if j % 2 else .085, .2 if j % 2 else -.2)
-            tt, e = env(1.6, .001, 2.6)                              # a bell on every bar: the shine of money
+                add(s0 + j * bar / hats + hum(1.2), (nz - lp(nz, 2)) * e, (.055 if j % 2 else .085) * vel(.75, 1.25), .2 if j % 2 else -.2)
+            tt, e = env(1.6, .001, 2.6)
             bell = (np.sin(2 * np.pi * c[3] * 2 * tt) + .5 * np.sin(2 * np.pi * c[3] * 3.01 * tt) * np.exp(-tt * 4)) * e
-            add(s0, bell, .075 + .05 * climb, .3)
+            add(s0 + hum(.5), bell, (.075 + .05 * climb) * vel(.9, 1.1), .3)
         else:
             for j in range(8):
                 f = c[(j * 2 + k) % 3] * 2; tt, e = env(.35, .001, 12)
@@ -219,5 +227,19 @@ def _styled(tot, cuts, sr, bpm, seed, style):
         Lw = int(.7 * sr); x = lp(rng.standard_normal(Lw), 20) * np.sin(np.pi * np.arange(Lw) / Lw) ** 2; add(c0 - .35, x, .35 if style != 'lofi' else .15)
     tt, e = env(2.6, .002, 1.5)
     hit = sum(np.sin(2 * np.pi * f * tt) for f in [CH[0][0], CH[0][1] * 2, CH[0][2] * 2]) / 3 * e; add(max(0, tot - 2.7), hit, .4)
+    if style == 'ad':
+        # owner 13 Dec 2026, through the COO: "the background noise was sounding too machinery". It was: every note
+        # was a bare sine on an exact grid at an identical volume, with no room. The parts now sit in one small room
+        # (early reflections, then a short tail), land a few milliseconds off the grid, and vary in loudness, as played
+        # music does. Measured on a 20 s render: bar-to-bar likeness +0.278 -> +0.127 (1.0 is a perfect machine loop).
+        taps = [(.0130, .30), (.0191, .24), (.0277, .20), (.0353, .16), (.0461, .13), (.0607, .10), (.0788, .07)]
+        tail = int(.26 * sr); tl = lp(rng.standard_normal(tail), 7) * np.exp(-np.arange(tail) / sr * 17)
+        tr = lp(rng.standard_normal(tail), 7) * np.exp(-np.arange(tail) / sr * 17)
+        wl = np.zeros(n); wr = np.zeros(n)
+        for d, g in taps:
+            a = int(d * sr); b = int(d * 1.11 * sr)
+            wl[a:] += g * L[:n - a]; wr[b:] += g * R[:n - b]
+        wl += np.convolve(L, tl, 'full')[:n] * .0016; wr += np.convolve(R, tr, 'full')[:n] * .0016
+        L = L * .88 + wl * .17; R = R * .88 + wr * .17
     m = max(np.abs(L).max(), np.abs(R).max()) + 1e-9; fade = np.minimum(1, np.arange(n) / sr / .05) * np.minimum(1, (tot - np.arange(n) / sr) / 1.2)
     return L / m * .8 * fade, R / m * .8 * fade

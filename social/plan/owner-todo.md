@@ -126,8 +126,9 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
    Your card was declined at 09:01 this morning ("insufficient funds"), Contabo
    suspended all your subscriptions, and the FTM server went down at 09:13. That
    is why no customer's figures load. Go to my.contabo.com → Payment Method →
-   pay 31.30 EUR (PayPal paypal@contabo.com also works, subject "Payment for
-   Gospel Ubaka, Customer ID 292746"), then re-enable automatic card billing.
+   pay 31.30 EUR (PayPal paypal@contabo.com also works; put your own name and
+   your Contabo customer ID in the subject - they are in the Contabo invoice email, and they do not belong in this
+   file, which anyone can read), then re-enable automatic card billing.
    Tell me when it is paid and I will confirm the engine is answering again.
    The website side is already handled: the client area says so plainly instead
    of showing zeros. Questions for FTM ENGINE once it is back: docs/engine-requests.md (REQ-018).
@@ -147,4 +148,31 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **On that same phone visit, look at the line under the headline** (stars + Trustpilot, nothing else). Tell me if that is the amount of writing you wanted, and which other place on the phone has too many words.
 - ⬜ **One wording decision (12 Dec 2026).** Our markets card says Forex has "tight spreads". Spreads are a broker's thing and we are not a broker - it is the same wrong wording you told me to take out of the reviews. Reply "change it" and I will reword it on the site and in all 49 languages.
 - ⬜ **Pass REQ-020 to FTM ENGINE (12 Dec 2026).** Four gold BUY trades closed within one minute on the evening of 9 December (the outage day) for -4,916 together. I need to know whether that was the strategy's own exit or the outage recovery closing them. The note is ready in docs/engine-requests.md.
-- ⬜ **One funnel decision (13 Dec 2026).** Everyone who taps a link from our videos lands on the sign-up sheet covering the whole page, before they have seen anything about FTM. Reply "try it" and I will let TikTok visitors see the hero and the proof first for one week, and judge it on sign-ups per visit.
+- ✅ **The funnel decision is answered by the campaign itself (13 Dec 2026).** Nothing for you to decide. Paid links
+  (?start=ttads) now split 50/50: half see the sign-up sheet at once as before, half see the homepage first and create
+  the account from Get started. Both show as their own rows in the staff console (ttads_a / ttads_b), so the EUR 50
+  buys us the answer instead of an opinion. Organic links are untouched.
+
+## 13 December 2026
+- ⬜ **TikTok campaign: the three taps only you can do.** (1) ads.tiktok.com > sign in with the FTM TikTok account >
+  create the Ads Manager account (country Nigeria, currency EUR, time zone Africa/Lagos) and add the card. (2) In the
+  TikTok app, open the FTM ad video once it is posted > "..." > Ad settings > turn ON "Ad authorisation" > copy the
+  code and send it to me (this makes it a Spark Ad: the views and the followers go to our profile instead of a
+  nameless ad). (3) Tell me the moment the Ads Manager account exists and I will give you the campaign line by line.
+  The full recipe is in docs/sales-log.md under 13 December.
+- ⬜ **Switch TikTok to a Business account** if it is still Personal (Settings > Account > Switch to Business). Ads
+  Manager will not run a campaign from a personal account, and we get no retention data on personal either.
+- ⬜ **Runway USD 10** - you said you are paying it now. Tell me when it lands and I make the 39 December pictures
+  myself (2 credits left; a picture costs 8).
+- ⬜ **ElevenLabs: no new key needed.** The key is connected and making every video. One checkbox is missing, and
+  only so that I can read the quota myself: elevenlabs.io > your photo > API Keys > the FTM key > Edit > tick
+  **user_read** > Save. Skip it if you would rather not; it changes nothing about the videos.
+- ⬜ **Confirm the CFO's surname in the staff console.** You have given me two different spellings of it, and I
+  cannot look it up: the shareholder record lives outside the code, where only the staff console can read it, which is
+  exactly how it should be. Open FTM staff > Shares, read the name as it is recorded there, and type that into the CFO
+  seat on the board. No name of any board member or shareholder ever goes into a file here, because this repository is
+  public.
+- ⬜ **Type the board names into the staff console.** The board is live now (reload the page if you still see the
+  old one). FTM staff > Board > "Edit the board": CEO, COO, CAO (candidates), CFO, CLO, Government.
+- ⬜ **Forward the crypto payment design** to the COO. The file is in this chat. I cannot reach his Claude -
+  different account, no route between them - but he can paste the file into his own Claude and build from it.

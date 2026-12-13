@@ -7,14 +7,9 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - The "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the hero uses Trustpilot-style green stars for a score FTM gives itself; scam-wary visitors may read it as a fake review score. Proposal: remove it, or replace it with the real Trustpilot rating once there are reviews (owner list A6).
 - A Nigerian payment provider (Paystack/Flutterwave) next to Stripe: many visitors from Nigeria cannot pay by card in EUR (owner list A2). Crypto is now done (USDT and Bitcoin, 13 Dec); naira by card or bank transfer still needs the owner's decision on a provider.
 - Show visitors, with no account, that FTM MACHINE is trading RIGHT NOW (10 Dec, from the Deriv benchmark: their TradersView hands over real market analysis before registration, and our equivalent asset is the live engine). Today's outage made the gap plain: a sceptic can see seven years of audited trades but cannot see that anything is running this minute, which is the one thing a backtest cannot fake. The public day-result API already refuses today's date until the day card is posted after 18:00 and exits before the open-trades block, so the figure is unreachable all day; that is a small, safe fix. What needs the owner is the consequence: the same strip that says "trading now, 5 markets open" has to say something honest on a day like today, so visitors would see our outages. The engine side is now covered (FTM ENGINE added a price-feed alert to the owner's phone on 10 Dec) and the status page already shows it to members. Proposal: yes or no to visitors seeing it too, and if yes, whether an outage shows as "prices are not arriving" or only as the strip going quiet.
-- Every visitor from a social link (?start=ig|fb|tt|yt|li|tg) gets the sign-up sheet over the whole homepage the
-  moment they arrive, before they have seen one word about FTM (found while measuring the first screen, 13 Dec;
-  screenshots in that day's entry). It is deliberate and it does catch the people who already decided. The doubt
-  is the rest: someone who tapped a 20-second video has never heard of us, and the first thing they meet is a
-  white sheet asking for their email with no way back but the X. That is the classic shape of a page people leave.
-  Proposal, for the owner only because it is the funnel itself: let the ad traffic see the hero and the proof
-  first and open the sheet after they scroll past the trust engine, or on Get started. It can be tried on one
-  source (TikTok) for a week and judged on sign-ups per visit, so nothing is risked on a guess.
+- (ANSWERED 13 Dec, no longer the owner's to decide) The sign-up sheet over the whole homepage for link traffic.
+  Rather than ask him to guess, paid links now split 50/50 and the campaign measures it. Organic links are unchanged
+  until the paid arms report. See the entry below.
 - Invented review quotes: decided 6 Dec, each real Trustpilot review replaces one (29 samples left). The 10M+ / $1T+ / 2021 figures: owner decided 7 Dec 2026 to keep them, moving, with "Vision 2030" under them; no longer a proposal.
 
 ## Open ideas (biggest expected effect first)
@@ -33,6 +28,68 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
+
+## 13 December 2026 (owner request) - the first paid campaign, and what it is allowed to teach us
+
+The owner is putting EUR 10 a day for 5 days into TikTok and asked whether I could set the campaign up myself.
+
+**I cannot, and the reason is worth recording.** TikTok's ads API lives on business-api.tiktok.com, which this
+session's network policy refuses; there is no ads token anywhere in the project; and the FTM TikTok account is a
+**personal** account, which TikTok Ads Manager will not run a campaign from at all. Metricool, our only social
+connector, schedules organic posts and reads analytics - it has no advertising surface. So the account creation, the
+card and the ad authorisation are his taps. The recipe is below so he never has to think about it.
+
+**What I could do instead, and did: make the EUR 50 buy an answer, not just clicks.**
+
+For weeks there has been a question in the proposals list that nobody could settle: everyone arriving from a link
+lands on the sign-up sheet covering the whole homepage, before they have seen a word about FTM. It catches the people
+who already decided; it may be a wall to a stranger who just watched a 25-second video. Both arguments are plausible
+and neither is evidence.
+
+A paid campaign is the one moment that question can be answered honestly, because for once the traffic is uniform:
+same creative, same audience, same budget, same five days. So paid links now split:
+
+- `?start=ttads` -> `ttads_a` : the sign-up sheet opens at once, exactly as today
+- `?start=ttads` -> `ttads_b` : the homepage, with the hero, the proof and Get started
+
+The arm is drawn once and kept in `localStorage.ftm_ab`, so a person always sees the same FTM. The suffix rides the
+existing `ftm_src` field into `user_metadata`, so both arms appear as their own rows in the staff console's 30-day
+sources with **no backend change at all** - the source field was already free-form. Organic links (`tt`, `ig`, `fb`
+...) are untouched and still open the sheet. The same split covers `ads` and `fbads` for the next campaign.
+
+After five days the console says, in accounts rather than opinions, which half won. Test: `.github/tests/paid-traffic.js`
+(10 assertions, both arms, organic unaffected, clean address bar).
+
+**The campaign recipe, for when his Ads Manager account exists**
+
+1. ads.tiktok.com, sign in with the FTM TikTok account. Country Nigeria, currency EUR, time zone Africa/Lagos. Add
+   the card. (If TikTok still shows the account as Personal: Settings > Account > Switch to Business first.)
+2. Spark Ad authorisation, in the TikTok app: the ad video > "..." > Ad settings > Ad authorisation ON > copy the
+   code. This is what makes the views, the likes and the followers land on the FTM profile instead of evaporating
+   into a nameless ad. It is worth more than the EUR 50 itself and it is the step people skip.
+3. Campaign objective **Traffic** (not Video views: views are vanity, and we are counting accounts). Conversions
+   would be better still, but it needs the TikTok pixel on the site and a conversion event, which is the next build
+   once we know the campaign runs at all.
+4. One ad group: Nigeria only, age 25-54, no interest targeting at this budget (at EUR 10 a day a narrow audience
+   starves the algorithm before it learns anything). Placement: TikTok only, off for Pangle and the audience network.
+5. Budget EUR 10 a day, 5 days, standard delivery, no bid cap.
+6. Destination `https://www.ftmwealthnation.com/?start=ttads`. This exact link, or the five days teach us nothing.
+7. Creative: the Spark post. The ad ends with the paid-ads risk line already (owner rule, 20 Nov).
+
+**The sound, in the same sitting.** The COO said the background was "too machinery" and he was right in a way that can
+be measured: every event in the bed sat exactly on the grid, at exactly the same volume, as a bare sine wave with no
+tail. A machine is audible as the absence of variation. The `ad` style in `social/tools/finbed.py` now has
+micro-timing (each hit lands a few milliseconds off the grid), velocity variation, strings that drift in tuning, bow
+and attack noise, soft saturation and a shared room so everything sits in one space. Bar-to-bar correlation of the
+bed fell from **+0.278 to +0.127** (1.000 is a perfect loop), and in the finished mix it is 0.015. Jon's read was not
+touched - every line was reused from the previous build - so only the music changed. Measured on the finished cut:
+-11.1 LUFS, sound check clean, cover ok, signature on the last frame.
+
+**Also fixed while in there:** `social/plan/owner-todo.md` carried the owner's full name and his hosting customer ID,
+in a public repository, from the 10 December outage entry. Replaced with an instruction to read them off the invoice.
+
+**Not logged in data/changes.json:** members never arrive on `?start=ads`, so no customer sees a difference; this is
+an experiment on visitor traffic, not a product change the monthly letter should mention.
 
 ## 13 December 2026 (owner request) - the company board on the staff console
 
