@@ -29,6 +29,32 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 13 December 2026 (sales loop, night) - the trust engine was nineteen screens with no way to navigate
+
+**What was wrong.** Measured on the live site at 390 px: the All in one panel runs 15,590 px, about nineteen
+phone screens. The sections inside it (At a glance, 1 Account growth ... 8 FTM prop) had no navigation at all.
+The sticky market bar jumps between markets and account sizes, never between sections, and on a phone its
+market tabs are hidden, so the bar carried a logo and a dropdown and nothing else. The FTM prop section added
+this morning sits at y 12,737 of 15,590: 82% down. The reader most likely to buy - the one who came to check
+the proof - had to scroll past everything to reach the part they came for, and the prop button was in
+practice unreachable.
+
+**The fix.** A second row inside the sticky bar, built by script from the panel the reader is in: one chip per
+section, taken from the headings already on the page (so no new text, nothing to translate), the chip of the
+section they are in filled gold, a tap scrolls there. It is hidden at the top of the page, where the panel
+chooser already offers everything, appears once they are past the panel head, and goes away at the foot.
+Each market builds its own chips, so Gold shows its seven and All in one its nine. The jump offset is measured
+from the bar's real height (`--barh`), so the heading lands under the bar and not behind it at any width, and
+no `#section` is written into the address, so a reload still starts at the top (owner, 21 November).
+
+**Checked.** New test `.github/tests/perf-sections.js`, in the CI list: 36 of 36 OK across 390 px, 360 px and
+1280 px plus the Gold panel. perf-data, perf-how, perf-section-profile, perf-promo, perf-idle, prop,
+no-comments and aligned-buttons all OK, 12 inline scripts parse, translations 0 missing. Screenshots at 390 px
+and 1280 px: chips centred, gold active chip, nothing clipped, no script errors.
+
+**How we will know.** Reads of the FTM prop section and of sections 6 and 7, and sign-ups whose first page was
+performance.html. The trust engine is our longest-read page and was the hardest to use.
+
 ## 13 December 2026 (sales loop, evening) - the trust engine's "Open FTM prop" button was dead for visitors
 
 **What was wrong.** This morning's work put an "Open FTM prop" button at the end of the new FTM prop section on

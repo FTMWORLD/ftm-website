@@ -303,6 +303,15 @@ tr.pick:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .mk-menu a i{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff}
 .mk-menu a span{display:grid}.mk-menu a b{font-size:14px}.mk-menu a small{font-size:12px;color:#6B7188}
 @media (max-width:760px){.mk-tabs{display:none}.mkbar-in{justify-content:space-between}}
+.secbar{border-top:1px solid rgba(255,255,255,.08)}
+.secbar[hidden]{display:none}
+.secbar-in{max-width:1080px;margin:0 auto;padding:7px 20px 9px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.secbar-in::-webkit-scrollbar{display:none}
+.secbar a{flex:none;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.2;color:rgba(255,255,255,.72);text-decoration:none;border:1px solid rgba(255,255,255,.16);white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+.secbar a:hover,.secbar a:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+.secbar a.on{color:#0B1440;background:#E3B62F;border-color:#E3B62F}
+.mblock>section[id]{scroll-margin-top:calc(var(--barh,104px) + 14px)}
+@media (max-width:760px){.secbar-in{padding:6px 14px 8px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.secbar-in::-webkit-scrollbar{display:none}.secbar a{font-size:12px;padding:6px 11px}}
 
 .mhead-gold>.mh-left{grid-row:span 2}
 .mhead-gold>.promo+.gold-live{grid-column:2}
@@ -435,7 +444,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="mk-cat">Indices</div><a href="#mk-boom"><i style="background:linear-gradient(135deg,#6d28d9,#c084fc)">B1K</i><span><b>Boom 1000</b><small>Synthetic index · since 2020</small></span></a>
     </div>
   </div>
-</div></nav>
+</div><div class="secbar" id="secbar" hidden><div class="secbar-in" id="secbarIn"></div></div></nav>
 <div class="wrap">
   <header>
     <div class="topbar"><a class="logo" href="/" aria-label="FTM home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"><path d="M4 18 10 11l4 4 6-8"/></svg></span>FTM</a><a class="back" href="/#performance">&larr; Back to website</a></div>
@@ -1475,6 +1484,36 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
   var tabs=document.querySelectorAll('.mk-tabs a');
   function spy(){var on='all';['gold','btc','jpy','ndx','boom','hk','all'].forEach(function(k){var b=document.querySelector('.mblock[data-mk="'+k+'"]');if(b&&!b.classList.contains('mk-off')&&b.offsetParent!==null)on=k});tabs.forEach(function(a){a.classList.toggle('on',a.dataset.k===on)})}
   addEventListener('scroll',spy,{passive:true});spy();
+  var bar=document.getElementById('secbar'),barIn=document.getElementById('secbarIn'),built='',links=[],secs=[];
+  function liveBlock(){var b=null;document.querySelectorAll('.mblock[data-mk]').forEach(function(x){if(!x.classList.contains('mk-off')&&x.offsetParent!==null)b=x});return b}
+  function build(bl){
+    var list=[];bl.querySelectorAll(':scope > section[id]').forEach(function(sec){
+      var eb=sec.querySelector('.sec-head .eyebrow')||sec.querySelector('.sec-top > .eyebrow');
+      if(eb&&sec.offsetParent!==null)list.push({id:sec.id,el:sec,t:eb.textContent.trim()})});
+    if(list.length<3){bar.hidden=true;built='';return}
+    barIn.textContent='';links=[];secs=list;
+    list.forEach(function(it){var a=document.createElement('a');a.href='#'+it.id;a.textContent=it.t;
+      a.addEventListener('click',function(e){e.preventDefault();it.el.scrollIntoView({behavior:'smooth',block:'start'})});
+      barIn.appendChild(a);links.push(a)});
+    built=bl.dataset.mk;}
+  function mark(){
+    if(!links.length)return;var top=innerHeight*0.28,best=0;
+    for(var i=0;i<secs.length;i++){if(secs[i].el.getBoundingClientRect().top<=top)best=i}
+    links.forEach(function(a,i){a.classList.toggle('on',i===best)});
+    var cur=links[best];if(cur){var r=cur.getBoundingClientRect(),w=barIn.getBoundingClientRect();
+      if(r.left<w.left+8||r.right>w.right-8)barIn.scrollTo({left:cur.offsetLeft-w.width/2+r.width/2,behavior:'smooth'})}}
+  function sync(){var bl=liveBlock();if(!bl){bar.hidden=true;return}
+    if(bl.dataset.mk!==built)build(bl);
+    if(!links.length)return;
+    var head=bl.querySelector('.mhead');
+    var started=head?head.getBoundingClientRect().bottom<56:true;
+    var ended=secs[secs.length-1].el.getBoundingClientRect().bottom<0;
+    bar.hidden=!(started&&!ended);
+    if(!bar.hidden){mark();
+      var hb=Math.round(document.querySelector('.mkbar').getBoundingClientRect().height);
+      if(hb)document.documentElement.style.setProperty('--barh',hb+'px')}}
+  addEventListener('scroll',sync,{passive:true});addEventListener('resize',function(){built='';sync()},{passive:true});
+  setTimeout(sync,400);setTimeout(function(){built='';sync()},1800);
 })();
 </script>
 <script>
