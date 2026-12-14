@@ -4,6 +4,18 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-14 — FTM MACHINE 5.2 ON THE MASTER AND THE PROP TERMINAL — LIVE 17:09 / 17:18 Berlin ("Yes, install 5.2"; no API restart)
+
+WEBSITE: nothing to change; no API field changed. The master's strategy EA went from 5.0 to 5.2 (FTM MACHINE): hard caps
+(no trade risks more than 2% of the balance, one market at most 3% together; a trade that fills above it is trimmed at once),
+an equity brake (new trades sized x0.5 at 5% below the balance peak, x0.25 at 10%), the daily loss cap ON at 5% (floating,
+close all). Copies follow the master's trades as before; a Growth copy is 1.5x the master's size, so up to about 3% per trade.
+The prop terminal (our own prop-firm challenge) runs the 5.2 prop plan: challenge size x1.0 with the cushion, verification
+x0.7, funded x0.6 (Balanced), stop pads 0/0/0/5, the same daily cap. Both installs were proven (expert loaded once per chart,
+login, sync, trading enabled; the old version is kept as FTM_EA_BACKUP-20261214-*). A prop-customer service is planned (prop
+as a normal activation with a prop flag; routes GET /customer/prop, PUT .../style, POST .../stop and a back-end state route);
+it is NOT built and waits for the owner's yes.
+
 ## 2026-12-10 — MASTER SENDER 1.15 ON THE BACKUP MASTER TERMINAL — LIVE 16:05 Berlin ("Yes, install it"; no API restart)
 
 WEBSITE: nothing to change; no API field changed. After the 9-10 Dec outage the backup master terminal started before its
