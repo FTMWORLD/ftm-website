@@ -29,6 +29,54 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 14 December 2026 (daily review) - on a small phone, Get started looked finished when it was not
+
+Seven buttons on the homepage open one panel: "How would you like to join?", with Auto Trading, Investment and
+Affiliate Marketing, and below them "Create your account". It is the one screen where a visitor chooses, so
+whatever is not on it does not exist.
+
+Measured on the live site, panel open, nothing scrolled:
+
+- 320x568 (iPhone SE): the main card runs to 638 px on a 568 px screen, so **its "Activate FTM MACHINE" button
+  was off the bottom of the screen entirely**, and the second card began 90 px below the fold.
+- 360x640: the main card ended at 638 px on a 640 px screen - the first screen stopped exactly at the card's
+  edge, with 0 px of the second card showing.
+
+The second case is the worse one, because nothing looks wrong. A page that cuts a card in half invites a
+scroll; a page that ends cleanly at a card's edge reads as the whole panel. On that phone a visitor could
+reasonably conclude that Auto Trading was the only way in and that there was no account to create.
+
+The panel is 1,517 px of content in a 640 px window, so the fix is not to fit everything - it is to make the
+first screen honest: the main card whole, its button tappable, and enough of the next card visible to say there
+is more. Two rules, both tied to the height of the screen rather than its width, so a phone that already fits
+is not touched:
+
+- under 760 px tall, the lead paragraph goes (three big cards with names, a sentence and a button each explain
+  themselves better than a sentence telling you to choose one);
+- under 620 px tall, the panel's own spacing tightens - padding, the gap under the card icon, the gap under the
+  heading. Spacing only: no text shrinks, so nothing is harder to read on the smallest screen.
+
+Measured after, same panel, no scrolling. The main card and its button are whole on every size, and the second
+card shows: 320x568 42 px (was -90, button off-screen), 360x640 76 px (was 0), 375x667 127 px, 390x844 210 px
+(unchanged), 412x915 281 px (unchanged), tablet and laptop unchanged, all three cards still side by side. The
+lead sentence stays in the page everywhere, so its translation is never lost, and it is still shown on every
+phone tall enough for it.
+
+Test .github/tests/start-panel-fit.js (6 sizes from a 320 px iPhone SE to a laptop): the panel opens with all
+three ways in; the main card ends on the first screen and its button is fully visible; the next card shows at
+least 30 px on every phone; the panel scrolls down to "Create your account"; it never scrolls sideways; the
+lead sentence is in the page everywhere and shown wherever there is room; and no script errors. With the two
+rules removed the test reports 7 broken checks, including the off-screen button on the iPhone SE.
+
+Measure: panel opens that end in a card tap or an account, against panel opens that end in a close.
+
+Also checked this round and found clean, so it is not re-checked next time: all 26 homepage CTAs reach a live
+handler (the two that looked dead, #affiliate and #open-account, have delegated handlers; the first match was a
+hidden twin inside the nav dropdown); the plan chooser fits a 360 px phone with the price, Continue and the
+three trust facts on one screen; ?start= attribution is captured and carried for 30 days; robots.txt points at
+the sitemap; and the client area shows no side-scroll, no clipped figure and no script error across all eight
+views at 360, 390 and 1440 px.
+
 ## 14 December 2026 (sales loop, late morning) - a person who sees a video and searches our name later
 
 Our only traffic is social. The path that matters is: someone watches a TikTok or a reel, does not tap

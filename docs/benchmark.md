@@ -34,6 +34,39 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 14 Dec 2026 (daily review): Renaissance Technologies and Millennium, round four - the number a sceptic already carries
+Rotation positions 13 and 14. Sources: web search only; neither firm's site is on this session's allowlist, so this is
+search-summary level, not a page-by-page read. Figures are as reported by the press, not verified.
+
+- **Renaissance: nothing new, fourth round running.** No 2026 figure for RIEF or RIDA could be found; the most recent
+  reported numbers are still October and November 2025 (RIEF -14.39%, then +12.65%, ending 2025 up 2.34%). Medallion
+  stays closed and unpublished. Their shop window has not changed in four rounds: there is nothing to study.
+- **Millennium: +0.9% in November 2026, +6.6% for the year, on about $95bn** (Hedgeweek / Business Insider, 3 Dec 2026;
+  "a person close to the firm", as always). Point72 +2.4% in November and +11.2% for the year.
+- **What they do better:** nothing in presentation. Every figure for both firms still reaches the public through
+  "people familiar", never from the firm.
+- **What FTM does better:** FTM publishes every master trade the same day, with dates, on a page anyone can open
+  without an account. Neither firm lets anyone check a single trade.
+- **The honest thing this round taught us, and it is not comfortable:** a visitor who reads the financial press carries
+  a number in their head - the best-regarded funds in the world report high single digits a year, and that is a good
+  year. FTM's headline is a backtest at +132,410% and 95-183% a year. To that visitor the headline does not read as
+  ambitious, it reads as impossible, and nothing on the first screen tells them why FTM's figure is a different kind of
+  number from Millennium's (a backtest of a fixed-rule machine on one account at a chosen risk level, not a $95bn fund
+  that moves the market it trades in). This is not an argument for smaller figures - the owner has decided them, they
+  are real backtest results and they stay. It is an argument that the proof has to be reachable at the moment the doubt
+  appears, not nine screens later.
+- **Idea 1 (recorded, the owner's call):** a plain line that frames the figure against what a big fund can do and why
+  the two are not comparable. Wording about results is his decision, so it goes on his list, not into the page.
+- **Idea 2, tested and dropped:** "make the proof reachable from wherever the doubt starts" turned out to be
+  already done. Measured on the live homepage: 31 places show a backtest figure, 59 links point at the trust
+  engine, and all but one figure has a link to the record within a few elements of it (the exception is a
+  decorative mock ticket inside a step illustration, where a link would only clutter the drawing). Recorded so
+  the next round does not build what exists.
+
+Built this round: not from these two names - Renaissance publishes nothing, Millennium's lesson is the owner's
+to decide, and the proof links already exist. What was built came from the review itself: the Get started panel
+now fits a short phone. Details and measurements in docs/sales-log.md.
+
 ### 12 Dec 2026 (daily review): Bridgewater and Citadel, round four - who gives something away before you sign up
 Rotation positions 11 and 12. Sources: web search over each firm's own site and press coverage; their hosts are not on
 this session's allowlist, so this is search-summary level, not a page-by-page read. Honest first: **for Bridgewater
