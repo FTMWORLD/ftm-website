@@ -203,6 +203,15 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 ## Never "tap our name" (owner instruction, 23 November 2026)
 - It is not professional. Say "Tap the link in our bio" (or "link in bio", "the link below" where a link is in the caption, "visit our profile"). Never "tap our name" in voice, screen, badge, caption or comment.
 
+## Financial, elegant words (owner instruction, 14 December 2026)
+- "In everything we do, we should use words that are financial, that are sustainable, that are authentic, that are
+  wealthy, that are elegant, that are excellent. Our words should not be cheap." This is a standing record.
+- Never "Get this account", "Get started", "Grab", "Sign up now", "Join now", "Get your free…". Say what a financial
+  company says: "Take this account", "Buy the account", "Create your account", "Open your account", "Your account in
+  three steps", "Talk to FTM support".
+- Applies to every page, button, email, Ask here answer, letter, video script, post and ad, in all 50 languages.
+- Test: .github/tests/words.js.
+
 ## Never say "free" (owner instruction, 23 November 2026)
 - FTM is not chasing a free market. No post, caption, slide, story, video, voice line, cover or first comment says "free" ("free account", "start free", "free to watch", "watch free"…).
 - Say instead: "Tap the link in our bio to create your account", "Create your account · link in bio", "Watch every FTM trade", "Every trade shown".

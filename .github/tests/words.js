@@ -1,0 +1,38 @@
+// Owner 14 December 2026: "In everything we do, we should use words that are financial, that are sustainable,
+// that are authentic, that are wealthy, that are elegant, that are excellent. Our words should not be cheap."
+// FTM is a financial company; the words on its pages have to sound like one.
+// Run: node .github/tests/words.js
+const fs = require('fs');
+const root = __dirname + '/../../';
+let fails = 0;
+const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fails++; };
+
+// Cheap or unfinancial wording, and what FTM says instead.
+const BANNED = [
+  [/>\s*Get started\b/i, '"Get started" — say "Create your account"'],
+  [/\bGet (this|the|your|an|a) account\b/i, '"Get … account" — say "Take this account", "Buy the account" or "Create your account"'],
+  [/\bGrab (your|a|the|it)\b/i, '"Grab" — say "Take" or "Open"'],
+  [/\bSign up now\b/i, '"Sign up now" — say "Create your account"'],
+  [/\bJoin now\b/i, '"Join now" — say "Create your account"'],
+  [/\bHurry\b/i, '"Hurry" — FTM never rushes anyone'],
+  [/\bcheap(er|est)?\b/i, '"cheap" — say "lower cost" or give the figure'],
+  [/\bmake money fast\b/i, '"make money fast" — FTM promises no results'],
+  [/\bget rich\b/i, '"get rich" — FTM promises no results']
+];
+const FILES = ['index.html', 'performance.html', 'terms.html', 'privacy.html', 'i18n/en.json'].filter(f => fs.existsSync(root + f));
+
+FILES.forEach(f => {
+  const t = fs.readFileSync(root + f, 'utf8');
+  BANNED.forEach(([re, why]) => {
+    const m = t.match(new RegExp(re.source, re.flags.replace('g', '') + 'g'));
+    ok(!m, f + ': ' + why + (m ? ' — found ' + m.length + ' (' + m.slice(0, 3).join(', ') + ')' : ''));
+  });
+});
+
+// The words FTM does use are there, so this test fails loudly if someone takes them away.
+const idx = fs.readFileSync(root + 'index.html', 'utf8');
+ok(/Create your account/.test(idx), 'index.html: the call to action is "Create your account"');
+ok(/Take this account/.test(idx), 'index.html: FTM prop says "Take this account", not "Get this account"');
+
+console.log(fails ? 'FAILED: ' + fails : 'WORDS OK');
+process.exit(fails ? 1 : 0);
