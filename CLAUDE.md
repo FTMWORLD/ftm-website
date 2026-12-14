@@ -212,6 +212,15 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Applies to every page, button, email, Ask here answer, letter, video script, post and ad, in all 50 languages.
 - Test: .github/tests/words.js.
 
+## Nothing on the site goes out of date (owner instruction, 14 December 2026)
+- "There should be something that always updates it... I don't want our site to ever look outdated."
+- Anything that means NOW (the copyright year, "this year", a period) is read from the clock, never typed:
+  `live.js` fills `[data-now="year"]` and keeps the © year right on every page and in all 50 languages.
+- Anything that is a fact about our data (the backtest years, "Jan 2020 to Nov 2026") must match the files in
+  `data/trades/`: when FTM MACHINE delivers a new month, CI fails until every page says the new range.
+- The share price by year in the staff console shows the current year and says when its price is still missing.
+- Test: .github/tests/dates-live.js. Never type a year that will change.
+
 ## Never say "free" (owner instruction, 23 November 2026)
 - FTM is not chasing a free market. No post, caption, slide, story, video, voice line, cover or first comment says "free" ("free account", "start free", "free to watch", "watch free"…).
 - Say instead: "Tap the link in our bio to create your account", "Create your account · link in bio", "Watch every FTM trade", "Every trade shown".

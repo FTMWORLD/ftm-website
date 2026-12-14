@@ -4811,9 +4811,6 @@
   })();
 
   (function(){
-    var y=document.getElementById('copyYear');
-    if(y) y.textContent=new Date().getFullYear();
-
     var line=document.getElementById('ivPlanLine');
     if(line){
       var F=window.FTM||{};

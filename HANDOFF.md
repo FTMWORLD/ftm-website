@@ -879,6 +879,11 @@ api/v1/passkey.js (@simplewebauthn/server). Passkeys are stored in the Supabase 
 - 25 Nov later (owner): staff menu back on top (tabs at 1350px and wider; a Menu button that opens the list below that), the navy 'Good to see you' header removed. Finance seed v2: every cost has now → when-we-grow range (amount, max) from the FTM budget PDF (FTM FINANCE session), the owner (Contabo about 33) and official price pages; tiles show Mandatory per month, Everything per month, Per year, Planned on top.
 - 25 Nov (owner, after talking with staff): staff console Jobs section (all staff roles): what to do by position (Anyone on the team, Social media and community, Customer support, Growth and partners, Website and quality), each job daily/weekly with links to our pages and the Trustpilot review link; honesty rules (no fake reviews, no rewards for reviews, no bought followers, no profit promises). Content is the JOBS array in index.html.
 
+## Nothing goes out of date (owner 14 December 2026)
+- `live.js` (on index, performance, terms, privacy): fills `[data-now="year"]` and rewrites `© <year>` in every footer to the current year, through a MutationObserver so it survives a language change. The old copyYear snippet in ftm-app.js is gone; one mechanism, one place.
+- `legal-i18n.js` now normalises `© <year>` to `© {year}` on both sides of the dictionary lookup (and the dictionary is keyed by `norm()`), so a footer whose year has already moved still finds its translation.
+- `.github/tests/dates-live.js`: the backtest ranges typed on the pages are compared with the month files in `data/trades/` (per market), the four pages load `live.js`, and with the browser clock set to 1 January of next year every footer already shows that year, English and German.
+
 ## FTM Finance split from FTM Services (owner 14 December 2026)
 - The owner: the costs page is the *services* data; Finance must be "the board view of our finance... the income, the revenue... the amount that went into savings for that month", with a period you can change, like the trading dashboards.
 - Two tabs now. **Services** = the old page (every cost, folds, add/change, "Paid in this period"). **Finance** = the board view, and only people with the `finance` right see the tab at all.

@@ -83,6 +83,7 @@ jobs:
           node .github/tests/words.js
           node .github/tests/support-sound.js http://localhost:8765
           node .github/tests/trustpilot-gate.js http://localhost:8765
+          node .github/tests/dates-live.js http://localhost:8765
           node .github/tests/perf-sections.js http://localhost:8765
           node .github/tests/signup-country.js
           node .github/tests/social-landing.js http://localhost:8765

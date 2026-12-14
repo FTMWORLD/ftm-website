@@ -6114,7 +6114,7 @@ body.op-lock{overflow:hidden}
     </div>
     <div class="legal">
       <p>Follow The Market Ltd (Company No. 7309997) is registered with the Corporate Affairs Commission. Read our <a href="/terms.html">Terms and Conditions</a>, <a href="/terms.html#s5">Risk Disclosure</a> and <a href="/terms.html#s16">Secure and Responsible Trading</a> before using our services. The English version of this website prevails.</p>
-      <p>&copy; <span id="copyYear">2026</span> Follow The Market Ltd. All rights reserved.</p>
+      <p>&copy; <span id="copyYear" data-now="year">2026</span> Follow The Market Ltd. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -6181,7 +6181,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=df8eb6af22"></script>
+<script src="/ftm-app.js?v=f16e1bc60e"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -6669,7 +6669,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=8b82519422'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=765c90fca8'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8542,6 +8542,7 @@ tick();setInterval(tick,5000);})();
   if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });
 })();
 </script>
+<script src="/live.js?v=1" defer></script>
 <script src="/sound.js?v=13" defer data-page="home"></script>
 <script>
 (function(){

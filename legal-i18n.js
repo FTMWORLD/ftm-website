@@ -8,7 +8,7 @@
   var READ_EN='Read in English';
   var LABEL='Language';
   var dict={}, langs={"en": "English", "ar": "العربية", "fr": "Français", "es": "Español", "pt": "Português", "ru": "Русский", "it": "Italiano", "vi": "Tiếng Việt", "de": "Deutsch", "bn": "বাংলা", "sw": "Kiswahili", "ko": "한국어", "pl": "Polski", "si": "සිංහල", "zh": "简体中文", "zh-tw": "繁體中文", "mn": "Монгол", "ta": "தமிழ்", "hi": "हिन्दी", "id": "Bahasa Indonesia", "ur": "اردو", "ja": "日本語", "tr": "Türkçe", "nl": "Nederlands", "uk": "Українська", "ro": "Română", "th": "ไทย", "he": "עברית", "el": "Ελληνικά", "cs": "Čeština", "sv": "Svenska", "hu": "Magyar", "ms": "Bahasa Melayu", "fil": "Filipino", "fa": "فارسی", "mr": "मराठी", "te": "తెలుగు", "gu": "ગુજરાતી", "kn": "ಕನ್ನಡ", "ml": "മലയാളം", "pa": "ਪੰਜਾਬੀ", "ne": "नेपाली", "my": "မြန်မာဘာသာ", "km": "ខ្មែរ", "uz": "Oʻzbekcha", "ha": "Hausa", "yo": "Yorùbá", "ig": "Igbo", "am": "አማርኛ", "zu": "isiZulu"}, cur='en', origTitle=document.title, done=[];
-  function norm(t){ return String(t).replace(/⁠/g,'').replace(/‑/g,'-').replace(/\s+/g,' ').trim(); }
+  function norm(t){ return String(t).replace(/⁠/g,'').replace(/‑/g,'-').replace(/(\u00a9\s*)(?:19|20)\d\d/g,'$1{year}').replace(/\s+/g,' ').trim(); }
   function tr(k){ return dict[norm(k)]||null; }
   function skipEl(el){ return !el||SKIP[el.nodeName]||(el.closest&&el.closest('svg,[data-no-i18n]')); }
   function isBlock(el){
@@ -60,7 +60,7 @@
     if(code==='en'){ dict={}; return Promise.resolve(); }
     return fetch('/i18n/legal/'+code+'.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(d){
       if(cur!==code) return;
-      dict=d; translateTree(document.body);
+      dict={}; Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); translateTree(document.body);
       var t=tr(origTitle); if(t) document.title=t;
       if(sel) sel.setAttribute('aria-label',dict[LABEL]||LABEL);
       note();
