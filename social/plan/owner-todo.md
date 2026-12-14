@@ -182,6 +182,13 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **FTM prop: one price decision.** You said the price depends on whether the person already pays us. Tell me the
   two numbers (for example "new member EUR 1,000, paying member EUR 800") or say "same price for everyone", and I put
   it in.
+- ⬜ **FTM prop: forward the design to FTM MACHINE (14 Dec 2026).** Gospel asked, through FTM MACHINE, what the prop
+  statistics page needs. The answer is the file "reply-to-ftm-machine.md" in this chat. I cannot send it to that
+  session myself - it runs on your computer and this one is not allowed to reach it - so please paste the file into
+  FTM MACHINE, or open that session on your Mac and send it from there.
+- ⬜ **FTM prop: four decisions in that file (14 Dec 2026).** Account size and currency, whether the styles keep the
+  word "Prop" in their names, whether the funded profit figures may go public, and the firm's name staying private.
+  The file explains each in two lines; just tell me your answer to each.
 - ⬜ **Send me the prop results file.** ftm-prop-results-5.2.json is in your Mac's Downloads/FTM/website folder. With
   it I can publish the year-by-year and month-by-month prop tables as well; today the trust engine shows the summary
   figures only.
