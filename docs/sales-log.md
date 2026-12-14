@@ -13,7 +13,7 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Invented review quotes: decided 6 Dec, each real Trustpilot review replaces one (29 samples left). The 10M+ / $1T+ / 2021 figures: owner decided 7 Dec 2026 to keep them, moving, with "Vision 2030" under them; no longer a proposal.
 
 ## Open ideas (biggest expected effect first)
-- Stories, found 13 Dec: audiocheck reports "pause 1.2 s" on the stories whose last spoken line ends before the 10 s body does (2 of 5 on 13 Dec, 1 of 5 on 12 Dec). The audio is not broken - the music runs through the gap - but the viewer hears a bar of music with nothing said before the signature, and the job's rule is that audiocheck must say clean. Fix at the root in stories.py: time the last line so it lands near the end of the body, or shorten the body to the voice. Do it in a quiet hour, not minutes before five stories publish.
+- Stories, found 13 Dec, CLOSED 14 Dec (not a defect): the "pause 1.2 s" audiocheck reported on some daily stories was the tool being called without --music. A storyvid.js story has no voice at all; its only speech is the signature, so the music bed's own cut at 3.3 s and its 0.8 s fade-out read as pauses against a voice threshold raised by Jon's signature line. audiocheck.py documents exactly this case and the daily job uses the flag: all five stories of 14 Dec return clean with "audiocheck.py <file> --music". Nothing in stories.py to fix.
 - CI fragility, found 12 Dec: one browser hiccup fails all 147 tests and sends the owner a "Run failed" mail.
   Twice now a test has died with "Execution context was destroyed, most likely because of a navigation" on the
   GitHub runner, 40+ minutes into the single long job: live-recovery.js on 12 Dec and figures-fit.js on
