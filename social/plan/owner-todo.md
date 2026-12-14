@@ -176,25 +176,28 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   old one). FTM staff > Board > "Edit the board": CEO, COO, CAO (candidates), CFO, CLO, Government.
 - ⬜ **Forward the crypto payment design** to the COO. The file is in this chat. I cannot reach his Claude -
   different account, no route between them - but he can paste the file into his own Claude and build from it.
-- ⬜ **FTM prop: send me the two payment links (13 Dec 2026).** FTM prop is live in the client area for every account
-  and the test figures are on the trust engine. The Buy buttons still open Ask here because there is no Stripe link
-  yet. Create one payment link for the EUR 1,000 account and one for the EUR 2,000 account in Stripe and send me both.
+- ✅ **FTM prop: the two payment links (sent 14 Dec 2026).** Both are live on the Buy button now: the 100,000 account
+  and the 200,000 account each open their own Stripe payment page with the chosen risk profile attached.
+- ⬜ **FTM prop: set where Stripe sends the person after paying (14 Dec 2026, 2 minutes, the flow is not finished
+  without it).** Open each payment link in Stripe, section "After payment", choose "Don't show confirmation page -
+  redirect to your website", and paste https://www.ftmwealthnation.com/?app=1&prop=paid&size=100 on the 100,000 link
+  and https://www.ftmwealthnation.com/?app=1&prop=paid&size=200 on the 200,000 link. Without it the person stops on
+  Stripe's own thank-you page and never reaches the "your prop account is being set up" screen.
 - ⬜ **FTM prop: one price decision.** You said the price depends on whether the person already pays us. Tell me the
   two numbers (for example "new member EUR 1,000, paying member EUR 800") or say "same price for everyone", and I put
   it in.
-- ⬜ **FTM prop: one figure on the page may be wrong (14 Dec 2026, please answer today).** The FTM prop page says
-  "Funded accounts lost: 0". FTM ENGINE now says that is true for Conservative and Balanced, but on Growth 1 of 38
-  start dates reached the limit. I have not touched it, because figures about results are your decision. Tell me
-  either "put the Growth figure on" or "leave it until I check", and I change it the same hour.
-- ⬜ **FTM prop: forward the design to FTM MACHINE (14 Dec 2026).** Gospel asked, through FTM MACHINE, what the prop
-  statistics page needs, and has now sent the engine's plan. My answers are the two files
-  "reply-to-ftm-machine.md" and "page-flow-to-ftm-machine.md" in this chat. I cannot send them to that session myself -
-  it runs on your computer and this one is not allowed to reach it - so please paste both into FTM MACHINE, or open
-  that session on your Mac and send them from there. The second one lists four numbers that would be wrong on a
-  member's screen unless the engine sends them.
-- ⬜ **FTM prop: four decisions in that file (14 Dec 2026).** Account size and currency, whether the styles keep the
-  word "Prop" in their names, whether the funded profit figures may go public, and the firm's name staying private.
-  The file explains each in two lines; just tell me your answer to each.
+- ✅ **FTM prop: the wrong figure is off the page (14 Dec 2026).** "Funded accounts lost: 0" is not true for Growth
+  by the engine's own count, so it could not stay up while we waited. The card now reads "Challenges lost: 0 / 178",
+  which is true for all three profiles and is the stronger claim. Nothing for you to do.
+- ⬜ **FTM prop: one sentence for you to approve (14 Dec 2026).** If you want the full honesty line on the page as
+  well - one funded Growth account in 38 was closed by FTM's own guard at the firm's limit, and we count it as lost -
+  say yes and it goes up. Say no and the page stays as it is.
+- ⬜ **FTM prop: paste the newest file into FTM MACHINE (14 Dec 2026).** "reply-4-to-ftm-machine.md" in this chat
+  answers Gospel's plan and names the one token he has to place himself. I cannot reach that session - it runs on your
+  computer and this one is not allowed to - so please paste it in, or open that session on your Mac and send it there.
+  The three earlier files are already pasted.
+- ✅ **FTM prop: your four decisions (answered 14 Dec 2026).** Both euro sizes stay, the styles keep the plain names
+  Conservative, Balanced and Growth, the figures go on the page where they convince, and the firm's name stays private.
 - ⬜ **Send me the prop results file.** ftm-prop-results-5.2.json is in your Mac's Downloads/FTM/website folder. With
   it I can publish the year-by-year and month-by-month prop tables as well; today the trust engine shows the summary
   figures only.

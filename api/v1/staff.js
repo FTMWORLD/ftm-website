@@ -16,6 +16,10 @@
    letter_send {id, segment, dry?}   in batches, once per member, each in their own language
    letter_auto                  write last month's letter now (normally the daily job does it on the 1st)
    letter_hold {id, hold}       stop or release an automatic letter before it goes out
+   prop_list                FTM prop: every order and every member request (owner 14 December 2026)
+   prop_paid {id, paid, ref?}        mark a prop order's payment claimed | confirmed | refused (check Stripe first)
+   prop_stage {id, stage}   move the setting-up forward: paid -> buying (the engine owns credentials and live)
+   prop_request {id, state, note?}   a member's stop or withdraw request: done | refused, after FTM did it on the account
    log                      the last staff actions
    team | team_add {email, role, name} | team_role {email, role} | team_remove {email}   owners only
    Every action is written to the staff log. */
@@ -256,6 +260,46 @@ module.exports = async function handler(req, res) {
       const affNew = affs.reduce((m, x) => { const t = x.revoked || x.approved || x.applied || ''; return t > m ? t : m; }, '');
       return res.status(200).json({ ok: true, sig: [users.length, newest, affs.length, affNew].join('|'), users: users.length, affiliates: affs.length });
     }
+    /* FTM prop (owner 14 December 2026). FTM buys and holds the prop account, so everything a member asks
+       for lands here: staff confirm the payment in Stripe, buy the account, and carry out the member's stop
+       and withdraw requests on it. The figures themselves are the engine's and are never written here. */
+    if (op === 'prop_list') {
+      const doc = await require('../_lib/prop').get(admin);
+      return res.status(200).json({ ok: true, orders: (doc.orders || []).slice().reverse(), requests: (doc.requests || []).slice().reverse(), updated: doc.updated || null });
+    }
+    if (op === 'prop_paid' || op === 'prop_stage' || op === 'prop_request') {
+      const Prop = require('../_lib/prop'), doc = await Prop.get(admin), id = String(body.id || '').slice(0, 20);
+      const now = new Date().toISOString();
+      if (op === 'prop_request') {
+        const row = (doc.requests || []).find(r => r.id === id);
+        if (!row) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+        const st = Prop.STATES.indexOf(String(body.state)) !== -1 ? String(body.state) : null;
+        if (!st || st === 'open') return res.status(400).json({ ok: false, error: 'STATE_UNKNOWN' });
+        row.state = st; row.doneAt = now; if (body.note) row.note = String(body.note).slice(0, 500);
+        await Prop.save(admin, doc, by);
+        await logIt(admin, by, 'prop_request', row.email, row.kind + ' ' + st);
+        return res.status(200).json({ ok: true, request: row });
+      }
+      const row = (doc.orders || []).find(o => o.id === id);
+      if (!row) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      if (op === 'prop_paid') {
+        const pd = Prop.PAID.indexOf(String(body.paid)) !== -1 ? String(body.paid) : null;
+        if (!pd) return res.status(400).json({ ok: false, error: 'PAID_UNKNOWN' });
+        row.paid = pd; row.paidAt = now; if (body.ref) row.ref = String(body.ref).slice(0, 60);
+      } else {
+        const stg = Prop.STAGES.indexOf(String(body.stage)) !== -1 ? String(body.stage) : null;
+        if (!stg) return res.status(400).json({ ok: false, error: 'STAGE_UNKNOWN' });
+        /* The stage only ever moves forward: the engine owns credentials and live, and a member must never
+           see the setting-up go backwards. */
+        if (Prop.STAGES.indexOf(stg) < Prop.STAGES.indexOf(row.stage)) return res.status(409).json({ ok: false, error: 'STAGE_BACKWARDS' });
+        row.stage = stg; row.stageAt = now;
+      }
+      if (body.note) row.note = String(body.note).slice(0, 500);
+      await Prop.save(admin, doc, by);
+      await logIt(admin, by, op, row.email, (op === 'prop_paid' ? row.paid : row.stage) + ' ' + row.size);
+      return res.status(200).json({ ok: true, order: row });
+    }
+
     if (op === 'aff_list') return res.status(200).json(await require('../_lib/affiliate').staffList(admin));
     if (op === 'aff_approve' || op === 'aff_reject') {
       const Aff = require('../_lib/affiliate'), r = op === 'aff_approve' ? await Aff.approve(admin, body.code) : await Aff.reject(admin, body.code);

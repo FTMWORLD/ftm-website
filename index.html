@@ -548,6 +548,8 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
 
   .app-body{display:flex;align-items:flex-start;min-height:calc(100vh - 68px)}
   .app-nav{position:sticky;top:68px;width:240px;flex:none;padding:28px 16px;display:grid;gap:3px;align-content:start;background:linear-gradient(190deg,#0E1A52,#0B1440 60%);min-height:calc(100vh - 68px);box-shadow:inset -1px 0 0 rgba(255,255,255,.05)}
+  .app-nav-item.nav-shares>span,.app-nav-item.nav-aff>span,.app-nav-item.nav-prop>span,.app-nav-item.nav-staff>span,.app-nav-item.nav-earn>span{color:#D4AF37}
+  .app-nav-item.nav-shares.is-on>span,.app-nav-item.nav-aff.is-on>span,.app-nav-item.nav-prop.is-on>span,.app-nav-item.nav-staff.is-on>span,.app-nav-item.nav-earn.is-on>span{color:#E3B62F}
   .app-nav-item{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:12px;background:none;font:inherit;font-size:14px;font-weight:600;color:rgba(255,255,255,.62);cursor:pointer;text-align:left;width:100%;transition:background .15s,color .15s}
   .app-nav-item svg{width:18px;height:18px;flex:none;opacity:.75;transition:opacity .15s}
   .app-nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
@@ -1277,6 +1279,9 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .prod-switch[hidden]{display:none}
   .prod-switch button{border:0;background:none;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:99px;cursor:pointer}
   .prod-switch button.on{background:#fff;color:var(--ink)}
+  .prod-switch button{color:#D4AF37}
+  .prod-switch button.on{background:#0B1440;color:#E3B62F}
+
   .app-who{flex-wrap:wrap}
   .iv-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border:0;border-radius:11px;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--text);cursor:pointer;text-align:left;width:100%}
   .iv-item svg{width:19px;height:19px;flex:none;opacity:.7}
@@ -3674,8 +3679,8 @@ body.op-lock{overflow:hidden}
 .bar-title .app-title-txt h2{white-space:nowrap}
 @media (max-width:1180px) and (min-width:861px){.bar-title .bar-cash .dx-cbtn{font-size:0!important;gap:0!important;padding:7px!important}.bar-title .bar-cash .dx-cbtn span{font-size:0!important}}
 @media (max-width:860px){.bar-title .bar-cash{justify-content:flex-start}.bar-title .bar-cash .dx-cbtn{flex:0 0 auto!important;justify-content:flex-start;padding:4px 10px 4px 0!important}.bar-title .app-title-meta{width:100%!important}}
-.prod-switch button.on[data-p="auto"]{background:#2547d0!important;color:#fff!important}
-.prod-switch button.on[data-p="invest"]{background:#E3B62F!important;color:#0B1440!important}
+.prod-switch button.on[data-p="auto"]{background:#2547d0!important;color:#E3B62F!important}
+.prod-switch button.on[data-p="invest"]{background:#0B1440!important;color:#E3B62F!important}
 #appView .hx .hx-bot{border:0!important;background:none!important;padding:2px 0 0!important}
 #appView .hx-stat{border:0!important;background:none!important;padding:0!important;border-radius:0!important}
 #appView .hx-stats{gap:18px!important}
@@ -5002,6 +5007,7 @@ body.op-lock{overflow:hidden}
     <div class="app-who"><div class="prod-switch" id="prodSwitchA" hidden><button type="button" data-p="auto">Auto Trading</button><button type="button" data-p="invest">Investment</button></div><div class="um"><button type="button" class="um-btn" aria-haspopup="true" aria-expanded="false" aria-controls="acctA" aria-label="Account menu"><span></span><span></span></button><div class="um-list" id="acctA" hidden><div class="um-who"><small>Signed in as</small><b id="appEmail">sam@example.com</b><em class="um-mail"></em><span class="um-cid" id="appCidW" hidden><small>Client ID</small> <b id="appCid"></b><button type="button" class="cid-copy" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></span></div><label class="um-view" id="umViewW" hidden><span>Show statistics of</span><select id="umView"></select></label><button type="button" class="um-i um-act">Activate FTM MACHINE</button><a href="/performance.html" class="um-i">Trust engine</a><button type="button" class="um-i js-aff-apply">FTM affiliate programme</button><a href="#pricing" class="um-i um-home">Subscription plans</a><button type="button" class="um-i um-ai">Ask here</button><button type="button" class="um-i um-live">Chat with FTM support</button><a href="mailto:ftmwebnation@gmail.com" class="um-i">Email support</a><button type="button" class="um-i um-pk" hidden>Face ID / fingerprint login</button><button type="button" class="um-i um-nt">Phone notifications</button><button type="button" class="um-i um-dev">Your devices</button><button type="button" class="um-i js-pw">Change password</button><button type="button" class="um-i um-out" id="appLogout">Log out</button></div></div></div>
   </div>
   <div class="app-body">
+    <div class="app-tick" id="appTick" aria-hidden="true"><div class="app-tick-in" id="appTickIn"></div></div>
     <nav class="app-nav" aria-label="Client area">
       <button class="app-nav-item is-on" data-view="metrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Dashboard</span></button>
       <button class="app-nav-item" data-view="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Accounts</span></button>
@@ -5014,6 +5020,7 @@ body.op-lock{overflow:hidden}
       <button class="app-nav-item nav-shares" data-view="shares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>FTM shares</span></button>
       <button class="app-nav-item nav-aff" data-view="aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 7h5M18.5 4.5v5"/><path d="M15 14.5h6M15 18h4"/></svg><span>FTM affiliates</span></button>
       <button class="app-nav-item nav-prop" data-view="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22"/></svg><span>FTM prop</span></button>
+      <button class="app-nav-item nav-earn" data-view="earn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M10 9.5l4.5 2.5L10 14.5z"/></svg><span>Subscribe and earn</span></button>
       <button class="app-nav-item nav-kyc" data-view="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="kyc-lb"><span>Know Your Customer (KYC)</span><em class="kyc-dot" id="kycDot">Verify your KYC</em></span><i class="kyc-ok" id="kycOk" hidden aria-label="Completed"></i></button>
       <div class="sb-foot">
         <button type="button" class="sb-pill js-app-ai"><i></i>Ask here</button>
@@ -5718,6 +5725,7 @@ body.op-lock{overflow:hidden}
 
       <section class="app-view" data-view="aff" hidden><div class="app-main"><div id="affView"></div></div></section>
       <section class="app-view" data-view="prop" hidden><div class="app-main"><div id="propView"></div></div></section>
+      <section class="app-view" data-view="earn" hidden><div class="app-main"><div id="earnView"></div></div></section>
 <section class="app-view" data-view="kyc" hidden>
         <div class="app-main">
           <div class="app-card kyc-card">
@@ -6142,7 +6150,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=85f84945be"></script>
+<script src="/ftm-app.js?v=633fc448e6"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -6630,7 +6638,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=05eb59f7f4'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=eca5593eea'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -7896,18 +7904,190 @@ tick();setInterval(tick,5000);})();
 .pr-stage{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .pr-stage span{padding:5px 12px;border-radius:30px;background:#eef1f8;color:#4a5673;font-size:13px;font-weight:600}
 .pr-stage span.is-on{background:#0b1640;color:#fff}
+.app-body{position:relative}
+.app-tick{position:absolute;top:0;left:0;right:0;height:18px;overflow:hidden;pointer-events:none;z-index:2;display:flex;align-items:center;
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.app-tick-in{flex:0 0 auto;display:inline-flex;align-items:center;gap:26px;white-space:nowrap;will-change:transform;animation:appTick 64s linear infinite;font-size:11px;line-height:18px;letter-spacing:.02em}
+.app-tick-in b{font-weight:700;color:rgba(255,255,255,.82)}
+.app-tick-in span{color:rgba(255,255,255,.52)}
+.app-tick-in i{font-style:normal;color:#D4AF37;font-weight:700}
+.app-tick-in u{text-decoration:none;color:#5fd0a0;font-weight:700}
+.app-tick-in s{text-decoration:none;color:#ef7b84;font-weight:700}
+.app-tick-in em{font-style:normal;color:rgba(255,255,255,.22)}
+@keyframes appTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.app-tick-in{animation:none}}
+.ea-wrap{display:grid;gap:18px}
+.ea-hero{background:linear-gradient(135deg,#0b1640,#1F3A93);color:#fff;border-radius:24px;padding:26px 28px}
+.ea-hero h3{margin:0 0 8px;font-size:22px;color:#fff}
+.ea-hero p{margin:0 0 6px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.6}
+.ea-hero .ea-gold{color:#E3B62F;font-weight:700}
+.ea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ea-card{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.ea-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(0,0,0,.65)}
+.ea-post{position:relative;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ea-post::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.ea-post svg{width:52px;height:52px;color:#fff;position:relative;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.ea-post b{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff;font-size:15px;letter-spacing:.01em}
+.ea-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ea-body p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.86);flex:1}
+.ea-act{display:flex;gap:8px}
+.ea-act .btn{flex:1;justify-content:center;padding:9px 10px;font-size:13px}
+.ea-act .btn-gold.is-on{background:rgba(212,175,55,.18);color:#E3B62F;border:1px solid rgba(212,175,55,.5)}
+.ea-note{margin:0;font-size:12.5px;color:rgba(255,255,255,.7);text-align:center}
+@media (max-width:520px){.ea-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ea-post svg{width:40px;height:40px}.ea-post b{font-size:13px}}
+
+.pr-steps{list-style:none;margin:18px 0 6px;padding:0;display:flex;gap:10px;align-items:stretch}
+.pr-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:rgba(255,255,255,.55);font-size:13px}
+.pr-steps li i{width:100%;height:4px;border-radius:999px;background:rgba(255,255,255,.14);display:block}
+.pr-steps li.is-done{color:rgba(255,255,255,.8)}.pr-steps li.is-done i{background:#1f8a5b}
+.pr-steps li.is-now{color:#fff}.pr-steps li.is-now i{background:linear-gradient(90deg,#D4AF37,#E3B62F);animation:prStep 1.8s ease-in-out infinite}
+@keyframes prStep{0%,100%{opacity:.55}50%{opacity:1}}
+.pr-setup .pr-figs{margin-top:16px}
 @media (max-width:860px){.pr-styles{grid-template-columns:1fr}.pr-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.pr-grid{grid-template-columns:1fr}.pr-hero{padding:22px 20px}.pr-hero h3{font-size:21px}}
 </style>
 <script>(function(){
   function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var NET=[
+    {k:'facebook', n:'Facebook',  m:/facebook\.com/i,  bg:'linear-gradient(140deg,#1877F2,#0b4bb3)',       d:'Every FTM video, and the people behind it.'},
+    {k:'instagram',n:'Instagram', m:/instagram\.com/i, bg:'linear-gradient(140deg,#F58529,#DD2A7B,#8134AF)',d:'Reels, stories and the day\'s results.'},
+    {k:'tiktok',   n:'TikTok',    m:/tiktok\.com/i,    bg:'linear-gradient(140deg,#25F4EE,#111,#FE2C55)',  d:'Short videos. One idea at a time.'},
+    {k:'youtube',  n:'YouTube',   m:/youtube\.com/i,   bg:'linear-gradient(140deg,#FF0000,#8b0000)',       d:'Our films and every Short.'},
+    {k:'linkedin', n:'LinkedIn',  m:/linkedin\.com/i,  bg:'linear-gradient(140deg,#0A66C2,#073d75)',       d:'FTM for people at work.'},
+    {k:'telegram', n:'Telegram',  m:/t\.me/i,          bg:'linear-gradient(140deg,#229ED9,#10587a)',       d:'Results the moment they land.'},
+    {k:'x',        n:'X',         m:/x\.com/i,         bg:'linear-gradient(140deg,#2b2b2b,#000)',          d:'The quick word on the market.'}
+  ];
+  var done={}, sent={};
+  function links(){
+    var out=[];
+    [].forEach.call(document.querySelectorAll('.socials a[href]'), function(a){
+      var hit=NET.filter(function(o){ return o.m.test(a.getAttribute('href')); })[0];
+      if(hit && !out.filter(function(x){ return x.k===hit.k; }).length){
+        var svg=a.querySelector('svg');
+        out.push({k:hit.k,n:hit.n,d:hit.d,bg:hit.bg,url:a.getAttribute('href'),ic:svg?svg.outerHTML:''});
+      }
+    });
+    return out;
+  }
+  function card(o){
+    var on=done[o.k];
+    return '<div class="ea-card" data-net="'+esc(o.k)+'">'
+      +'<div class="ea-post" style="background:'+o.bg+'">'+o.ic+'<b>'+esc(o.n)+'</b></div>'
+      +'<div class="ea-body"><p>'+esc(tr(o.d))+'</p><div class="ea-act">'
+      +'<a class="btn btn-gold'+(on?' is-on':'')+'" href="'+esc(o.url)+'" target="_blank" rel="noopener" data-go="'+esc(o.k)+'">'+esc(tr(on?'Following':'Follow'))+'</a>'
+      +'<button type="button" class="btn" data-share="'+esc(o.k)+'">'+esc(tr('Share'))+'</button>'
+      +'</div></div></div>';
+  }
+  function render(){
+    var v=document.getElementById('earnView'); if(!v) return;
+    var L=links(); if(!L.length){ v.innerHTML=''; return; }
+    v.innerHTML='<div class="ea-wrap"><div class="ea-hero"><h3>'+esc(tr('Subscribe and earn'))+'</h3>'
+      +'<p class="ea-gold">'+esc(tr('When our channels start earning, that money comes back to FTM members.'))+'</p>'
+      +'<p>'+esc(tr('Follow, like and share each one. We note every account you follow, so we know who to pay.'))+'</p></div>'
+      +'<div class="ea-grid">'+L.map(card).join('')+'</div>'
+      +'<p class="ea-note" id="eaMsg" aria-live="polite"></p></div>';
+  }
+  function note(t){ var n=document.getElementById('eaMsg'); if(n) n.textContent=t; }
+  function mark(k){
+    if(done[k]) return; done[k]=1;
+    try{ localStorage.setItem('ftm_follow_'+k,'1'); }catch(e){}
+    render();
+    if(sent[k]) return; sent[k]=1;
+    var F=window.FTM||{};
+    if(!(F.auth&&F.auth.getAccessToken)) return;
+    F.auth.getAccessToken().then(function(tk){
+      return fetch('/api/v1/customer/earn',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({action:'followed',network:k})});
+    })['catch'](function(){ sent[k]=0; });
+  }
+  document.addEventListener('click',function(e){
+    var v=document.getElementById('earnView'); if(!v||!e.target.closest||!v.contains(e.target)) return;
+    var go=e.target.closest('[data-go]'); if(go){ mark(go.dataset.go); return; }
+    var sh=e.target.closest('[data-share]'); if(!sh) return;
+    var o=links().filter(function(x){ return x.k===sh.dataset.share; })[0]; if(!o) return;
+    if(navigator.share){ navigator.share({title:'FTM Wealth Nation',url:o.url})['catch'](function(){}); return; }
+    try{ navigator.clipboard.writeText(o.url).then(function(){ note(tr('Link copied')); }); }catch(err){}
+  });
+  window.FTM=window.FTM||{};
+  window.FTM.renderEarn=function(){
+    NET.forEach(function(o){ try{ if(localStorage.getItem('ftm_follow_'+o.k)) done[o.k]=1; }catch(e){} });
+    render();
+    var F=window.FTM;
+    if(F.auth&&F.auth.getAccessToken) F.auth.getAccessToken().then(function(tk){
+      return fetch('/api/v1/customer/earn',{headers:{Authorization:'Bearer '+tk}}).then(function(r){ return r.json(); });
+    }).then(function(j){
+      if(!(j&&j.ok&&j.follows)) return;
+      j.follows.forEach(function(f){ done[f.network]=1; sent[f.network]=1; });
+      render();
+    })['catch'](function(){});
+  };
+})();</script>
+
+<script>(function(){
+  var W=document.getElementById('appTick'), IN=document.getElementById('appTickIn'); if(!W||!IN) return;
+  function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var MARKETS=['XAUUSD','US Tech 100','BTCUSD','USDJPY','EURUSD'];
+  function pct(v){ var t=(v>0?'+':'')+(Math.round(v*100)/100).toFixed(2)+'%'; return (v>0?'<u>':v<0?'<s>':'<span>')+esc(t)+(v>0?'</u>':v<0?'</s>':'</span>'); }
+  function seg(from,to){
+    try{ var F=window.FTM; if(!(F&&F.metrics)) return null; var m=F.metrics(); if(!(m&&m.seg)) return null;
+      var g=m.seg(from,to); if(!(g&&isFinite(g.pct))) return null;
+      return Math.abs(g.pct)<0.005 ? null : g.pct; }catch(e){ return null; }
+  }
+  function items(){
+    var F=window.FTM||{}, D=F.data||{}, out=[], n=new Date();
+    MARKETS.forEach(function(m){ out.push('<b>'+esc(m)+'</b>'); });
+    var d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime();
+    var day=seg(d0,d0+864e5); if(day!==null) out.push('<span>'+esc(tr('Today'))+'</span> '+pct(day));
+    var w=new Date(d0); w.setDate(w.getDate()-((w.getDay()+6)%7));
+    var wk=seg(w.getTime(),d0+864e5); if(wk!==null) out.push('<span>'+esc(tr('This week'))+'</span> '+pct(wk));
+    var m0=new Date(n.getFullYear(),n.getMonth(),1).getTime();
+    var mo=seg(m0,d0+864e5); if(mo!==null) out.push('<span>'+esc(tr('This month'))+'</span> '+pct(mo));
+    var y0=new Date(n.getFullYear(),0,1).getTime();
+    var yr=seg(y0,d0+864e5); if(yr!==null) out.push('<span>'+esc(tr('This year'))+'</span> '+pct(yr));
+    var op=(D.open||[]).length; if(op) out.push('<span>'+esc(tr('Open trades'))+'</span> <i>'+op+'</i>');
+    var tc=(D.closed||[]).length; if(tc) out.push('<span>'+esc(tr('Trades'))+'</span> <i>'+tc+'</i>');
+    out.push('<span>'+esc(tr('Profit years'))+'</span> <i>7 / 7</i>');
+    return out;
+  }
+  function paint(){
+    var L=items(); if(!L.length) return;
+    var row=L.join(' <em>&bull;</em> ')+' <em>&bull;</em> ';
+    IN.innerHTML=row+row;
+  }
+  paint();
+  setInterval(paint, 30000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) paint(); });
+})();</script>
+
+<script>(function(){
+  function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function num(v){ try{ return new Intl.NumberFormat(window.FTM_LOCALE||undefined).format(v); }catch(e){ return String(v); } }
   function eur(v){ try{ return new Intl.NumberFormat(window.FTM_LOCALE||undefined,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v); }catch(e){ return 'EUR '+v; } }
   var SIZE=[{k:'100',size:100000,fee:1000},{k:'200',size:200000,fee:2000}];
-  var STYLE=[{k:'cons',n:'Prop Conservative',use:30},{k:'bal',n:'Prop Balanced',use:50},{k:'grow',n:'Prop Growth',use:70}];
+  var STYLE=[{k:'cons',n:'Conservative',use:40},{k:'bal',n:'Balanced',use:60},{k:'grow',n:'Growth',use:80}];
+  var PAY={'100':'https://buy.stripe.com/3cI8wOfyr7Jq3t80Be7wA0o','200':'https://buy.stripe.com/4gM3cu85ZbZG4xc1Fi7wA0p'};
   var AFF_MIN=1000;
-  var S={size:'200',style:'bal',stand:null,acct:null};
+  var S={size:'200',style:'bal',stand:null,acct:null,order:null,asked:false};
+  function api(path,body){
+    var F=window.FTM||{}; if(!(F.auth&&F.auth.getAccessToken)) return Promise.reject(new Error('auth'));
+    return F.auth.getAccessToken().then(function(tk){
+      return fetch(path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json',Authorization:'Bearer '+tk}:{Authorization:'Bearer '+tk},body:body?JSON.stringify(body):undefined});
+    }).then(function(r){ return r.json(); });
+  }
+  function claimFromUrl(){
+    var q; try{ q=new URLSearchParams(location.search); }catch(e){ return Promise.resolve(null); }
+    if(q.get('prop')!=='paid') return Promise.resolve(null);
+    var size=q.get('size'), style=q.get('style');
+    try{ var u=new URL(location.href); u.searchParams.delete('prop'); u.searchParams.delete('size'); u.searchParams.delete('style'); history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||'')); }catch(e){}
+    return api('/api/v1/customer/prop-order',{action:'claim',size:size||S.size,style:style||S.style})['catch'](function(){ return null; });
+  }
+  function orders(){
+    return claimFromUrl().then(function(j){ return (j&&j.ok) ? j : api('/api/v1/customer/prop-order'); })
+      ['catch'](function(){ return null; })
+      .then(function(j){ S.order=(j&&j.ok&&(j.orders||[]).length)?j.orders[j.orders.length-1]:null; return S.order; });
+  }
   function el(){ return document.getElementById('propView'); }
   function standing(){
     if(S.stand) return Promise.resolve(S.stand);
@@ -7934,7 +8114,7 @@ tick();setInterval(tick,5000);})();
   }
   function proof(){
     return '<div class="app-card"><h3>'+esc(tr('Tested on a funded account'))+'</h3><div class="pr-figs">'
-      +fig('Challenges passed','97%')+fig('Funded accounts lost','0')+fig('Months in profit','88%')+'</div>'
+      +fig('Challenges passed','97%')+fig('Challenges lost','0 / 178')+fig('Months in profit','88%')+'</div>'
       +'<a class="btn" href="/performance.html#prop-a" target="_blank" rel="noopener" style="margin-top:14px;display:inline-flex">'+esc(tr('See the full test'))+'</a></div>';
   }
   function gate(){
@@ -7949,11 +8129,12 @@ tick();setInterval(tick,5000);})();
     var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.size===o.k?' is-on':'')+'" data-size="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
       +'<b>'+num(o.size)+'</b><small>'+esc(tr('account'))+'</small><em>'+eur(o.fee)+'</em></button>'; }).join('');
     var styles=STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.style===o.k?' is-on':'')+'" data-style="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
-      +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Uses about {} of the daily loss the prop firm allows.').replace('{}',o.use+'%'))+'</small>'
+      +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Sets how big the funded account trades. Conservative smallest, Growth largest.'))+'</small>'
       +'<span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('');
     return '<div class="app-card"><h3>'+esc(tr('Choose the account'))+'</h3><div class="pr-grid">'+sizes+'</div></div>'
       +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'+styles+'</div>'
       +'<p class="pr-note">'+esc(tr('All three pass in about the same time, roughly a month. The style sets what the account earns once it is funded.'))+'</p>'
+      +'<p class="pr-note">'+esc(tr('It takes effect when your account is funded.'))+'</p>'
       +'<p class="pr-note">'+esc(tr('A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.'))+'</p></div>';
   }
   function terms(lock){
@@ -7969,6 +8150,23 @@ tick();setInterval(tick,5000);})();
         +'<p class="pr-note" id="prMsg" aria-live="polite" hidden></p>')+'</div>';
   }
   function fig(l,v){ return '<div class="pr-fig"><span>'+esc(tr(l))+'</span><b>'+esc(v)+'</b></div>'; }
+  function settingUp(o){
+    var steps=[['paid','Payment received'],['buying','Account bought'],['live','Trading']];
+    var now=o.paid==='claimed'?0:(o.stage==='buying'?1:0);
+    var lead=o.paid==='claimed'
+      ? 'We are checking your payment. FTM buys your account as soon as it is confirmed.'
+      : 'FTM is buying your account at the prop firm.';
+    var li=steps.map(function(st,i){ return '<li class="'+(i<now?'is-done':i===now?'is-now':'')+'"><i></i><b>'+esc(tr(st[1]))+'</b></li>'; }).join('');
+    var sz=(SIZE.filter(function(x){ return x.k===o.size; })[0]||SIZE[0]);
+    var stl=(STYLE.filter(function(x){ return x.k===o.style; })[0]||STYLE[1]);
+    return '<div class="pr-wrap">'+hero()
+      +'<div class="app-card pr-setup"><h3>'+esc(tr('Your prop account is being set up'))+'</h3>'
+      +'<p class="pr-note">'+esc(tr(lead))+'</p>'
+      +'<ol class="pr-steps">'+li+'</ol>'
+      +'<div class="pr-figs">'+fig('Account',num(sz.size))+fig('Risk profile',tr(stl.n))+'</div>'
+      +'<p class="pr-note">'+esc(tr('You do not need to do anything. We will email you when your account starts trading.'))+'</p></div>'
+      +proof()+'</div>';
+  }
   function withdrawals(a){
     var C=window.FTMCalc; if(!C||!C.propPayout) return '';
     var p=C.propPayout({fundedAt:a.fundedAt,monthProfit:a.monthProfit,firstDone:a.firstDone});
@@ -8001,7 +8199,7 @@ tick();setInterval(tick,5000);})();
       +withdrawals(a)
       +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'
       +STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(a.style===o.k?' is-on':'')+'" data-live-style="'+o.k+'">'
-        +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Uses about {} of the daily loss the prop firm allows.').replace('{}',o.use+'%'))+'</small>'
+        +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Sets how big the funded account trades. Conservative smallest, Growth largest.'))+'</small>'
         +'<span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('')+'</div>'
       +'<p class="pr-note">'+esc(tr('You can change this at any time. It changes what the account earns from now on, not what it has already made.'))+'</p>'
       +'<p class="pr-note" id="prStyleMsg" aria-live="polite" hidden></p></div></div>';
@@ -8011,6 +8209,7 @@ tick();setInterval(tick,5000);})();
     if(!S.stand){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
     if(!S.stand.ok){ v.innerHTML=gate(); return; }
     if(S.acct){ v.innerHTML=running(S.acct); return; }
+    if(S.order){ v.innerHTML=settingUp(S.order); return; }
     v.innerHTML='<div class="pr-wrap">'+hero()+proof()+chooser()+terms()+'</div>';
   }
   document.addEventListener('click',function(e){
@@ -8019,6 +8218,12 @@ tick();setInterval(tick,5000);})();
     if(b.dataset.size){ S.size=b.dataset.size; render(); return; }
     if(b.dataset.style){ S.style=b.dataset.style; render(); return; }
     if(b.dataset.liveStyle){ setStyle(b.dataset.liveStyle); return; }
+    if(b.id==='prTake'){
+      var link=PAY[S.size]||'';
+      if(link){ var sep=link.indexOf('?')===-1?'?':'&'; location.href=link+sep+'client_reference_id='+encodeURIComponent(S.size+'-'+S.style); return; }
+      var m=document.getElementById('prMsg');
+      if(m){ m.textContent=tr('The payment page is not open yet. Write to us and we will take your order.'); m.hidden=false; }
+    }
     var ai=document.querySelector('.js-app-ai'); if(ai) ai.click();
   });
   function setStyle(k){
@@ -8033,7 +8238,10 @@ tick();setInterval(tick,5000);})();
      ['catch'](function(){ a.style=was; render(); say(tr('That could not be saved. Please try again.'),1); });
   }
   window.FTM=window.FTM||{};
-  window.FTM.renderProp=function(){ render(); standing().then(render); };
+  window.FTM.renderProp=function(){
+    render();
+    standing().then(function(){ render(); if(S.stand&&S.stand.ok&&!S.asked){ S.asked=true; orders().then(render); } });
+  };
 })();
 </script>
 

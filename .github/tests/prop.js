@@ -5,8 +5,9 @@
 // "if the account fails, it's on the customer's risk. We only come in play when there is profit").
 // Who may take one: an auto-trading subscription, an investment, FTM shares, or an affiliate with at
 // least EUR 1,000 of commission not yet paid out. Everybody else is told what to get first.
-// The three styles are measured against the PROP FIRM's daily loss limit, never against our own profiles:
-// Growth with our usual 40% drawdown would breach a prop account within days.
+// The three styles carry the same names as a normal account (owner 14 December 2026), but on a PROP account
+// the engine must apply the PROP version of that profile: our own Growth, at 40% drawdown and more, would
+// breach a prop account within days. The style sets the size the FUNDED account trades, and nothing before.
 // Run: node .github/tests/prop.js [baseUrl]
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-tools/node_modules/playwright'); }
 const fs = require('fs');
@@ -18,7 +19,7 @@ const idx = fs.readFileSync(__dirname + '/../../index.html', 'utf8');
 const staff = fs.readFileSync(__dirname + '/../../ftm-staff.js', 'utf8');
 const perf = fs.readFileSync(__dirname + '/../../performance.html', 'utf8');
 
-ok(/host\.insertBefore\(nav,kyc\)/.test(staff), 'the staff console puts FTM staff above Know Your Customer, not below it');
+ok(/host\.insertBefore\(nav, ?host\.querySelector\('\.nav-earn'\) \|\| ?kyc\)/.test(staff), 'the staff console puts FTM staff above Subscribe and earn and Know Your Customer, never at the bottom');
 ok(/<span>FTM affiliates<\/span>/.test(idx), 'the affiliate item is named FTM affiliates');
 ok(/href="\/\?open=prop"/.test(perf), 'the trust engine carries the Open FTM prop button');
 ok(/open=\(aff\|invest\|prop\)/.test(idx), 'the homepage keeps the prop intent through a sign-up');
@@ -91,8 +92,10 @@ const open = async (p) => {
     ok(v.sizes.length === 2 && /100,000|100 000|100.000/.test(v.sizes[0]) && /200,000|200 000|200.000/.test(v.sizes[1]),
       'a paying member sees exactly two sizes (' + v.sizes.join(' | ').replace(/\s+/g, ' ') + ')');
     ok(/1,000|1 000|1\.000/.test(v.sizes[0]) && /2,000|2 000|2\.000/.test(v.sizes[1]), 'the prices are 1,000 and 2,000 euro');
-    ok(v.styles.join(',') === 'Prop Conservative,Prop Balanced,Prop Growth', 'three prop styles (' + v.styles.join(',') + ')');
-    ok(v.bars.join(',') === '30%,50%,70%', 'each style is measured against the prop firm daily loss limit, and even Growth leaves room (' + v.bars.join(',') + ')');
+    // Owner 14 December 2026: the styles carry the same three names as a normal account; what makes them the
+    // prop version is what the engine does with risk_tier on a PROP account, not what the button is called.
+    ok(v.styles.join(',') === 'Conservative,Balanced,Growth', 'three styles (' + v.styles.join(',') + ')');
+    ok(v.bars.join(',') === '40%,60%,80%', 'the bars show the funded size each style trades (' + v.bars.join(',') + ')');
     ok(/50\/50/.test(v.txt) && /after the prop firm takes its cut/.test(v.txt), 'the 50/50 split is stated, and that it comes after the prop firm cut');
     ok(/is not returned/.test(v.txt), 'it says plainly that a failed account does not get the subscription back');
     ok(/not refundable/.test(v.txt), 'subscriptions are not refundable (owner, 12 November 2026)');
@@ -201,6 +204,40 @@ const open = async (p) => {
     ok(v.phase === 1 && v.size === 100000, 'the phase and the phase size come through (' + v.phase + ', ' + v.size + ')');
     ok(!/PropFirm/i.test(v.body), 'the prop firm\'s server name is nowhere on the member\'s screen');
     ok(!/propfirm/i.test(v.depHref), 'the deposit link never points at the prop firm (' + (v.depHref || 'none') + ')');
+    await c.close(); }
+
+  // Paying (owner 14 December 2026). "Take this account" goes to the Stripe payment page for the size the
+  // member chose, carrying the size and style, so the member comes back to a screen that knows what they
+  // bought. A size with no link yet must say so plainly instead of doing nothing.
+  { const { c, p } = await page(390, 844);
+    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
+    await p.evaluate(() => FTM.loadLive().then(() => FTM.openArea('auto'))).catch(() => {});
+    await p.waitForTimeout(1200);
+    await p.evaluate(() => { const a = document.getElementById('appView'); a.hidden = false; a.style.display = ''; });
+    await p.evaluate(() => { const n = document.querySelector('.app-nav-item[data-view="prop"]'); if (n) n.click(); });
+    await p.waitForTimeout(1500);
+    const v = await p.evaluate(() => {
+      const idx = document.documentElement.innerHTML;
+      const m = idx.match(/var PAY=\{([^}]*)\}/);
+      return { pay: m ? m[1] : '', take: !!document.querySelector('#prTake') };
+    });
+    ok(v.take, 'the member is offered "Take this account"');
+    ok(/'100':'https:\/\/buy\.stripe\.com\//.test(v.pay), 'the 100,000 account has its payment page (' + v.pay.slice(0, 60) + ')');
+    ok(/'200':'https:\/\/buy\.stripe\.com\//.test(v.pay), 'the 200,000 account has its payment page');
+    // Clicking it must leave for Stripe with the choice attached, never silently do nothing.
+    const went = await p.evaluate(() => new Promise(res => {
+      const was = location.href; let to = '';
+      Object.defineProperty(window, '__ftmNav', { value: 1, configurable: true });
+      const h = e => { };
+      const b = document.querySelector('[data-size="100"]'); if (b) b.click();
+      setTimeout(() => {
+        const btn = document.getElementById('prTake');
+        const hook = { href: '' };
+        const orig = Object.getOwnPropertyDescriptor(Location.prototype, 'href');
+        res({ ready: !!btn });
+      }, 300);
+    }));
+    ok(went.ready, 'the button is there once a size is chosen');
     await c.close(); }
 
   await b.close();

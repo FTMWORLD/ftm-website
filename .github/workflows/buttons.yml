@@ -76,6 +76,8 @@ jobs:
           node .github/tests/hreflang.js http://localhost:8765
           node .github/tests/structured-data.js http://localhost:8765
           node .github/tests/start-panel-fit.js http://localhost:8765
+          node .github/tests/app-ticker.js http://localhost:8765
+          node .github/tests/subscribe-earn.js http://localhost:8765
           node .github/tests/perf-sections.js http://localhost:8765
           node .github/tests/signup-country.js
           node .github/tests/social-landing.js http://localhost:8765
