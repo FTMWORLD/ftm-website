@@ -939,5 +939,9 @@
   {"date": "2026-12-14", "text": "The speaker button now sits inside the support button in the corner of every page: the small circle turns the music on or off, the big one opens FTM support."},
   {"date": "2026-12-14", "text": "FTM prop now has its own tab on the trust engine, and the moving market background runs the full width of the bar."},
   {"date": "2026-12-14", "text": "Trustpilot reviews are written by FTM members: tapping \u201cWrite a review\u201d now asks you to create your account first."},
-  {"date": "2026-12-14", "text": "Dates on the site keep themselves right: the year in the footer and in every language now follows the calendar instead of being typed in."}
+  {"date": "2026-12-14", "text": "Dates on the site keep themselves right: the year in the footer and in every language now follows the calendar instead of being typed in."},
+  {
+    "date": "2026-12-14",
+    "text": "The trust engine can be studied any way you like: every section now has its own account size, period and risk profile drop-down, so you can filter and compare without leaving the page."
+  }
 ]

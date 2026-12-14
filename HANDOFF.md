@@ -879,6 +879,24 @@ api/v1/passkey.js (@simplewebauthn/server). Passkeys are stored in the Supabase 
 - 25 Nov later (owner): staff menu back on top (tabs at 1350px and wider; a Menu button that opens the list below that), the navy 'Good to see you' header removed. Finance seed v2: every cost has now → when-we-grow range (amount, max) from the FTM budget PDF (FTM FINANCE session), the owner (Contabo about 33) and official price pages; tiles show Mandatory per month, Everything per month, Per year, Planned on top.
 - 25 Nov (owner, after talking with staff): staff console Jobs section (all staff roles): what to do by position (Anyone on the team, Social media and community, Customer support, Growth and partners, Website and quality), each job daily/weekly with links to our pages and the Trustpilot review link; honesty rules (no fake reviews, no rewards for reviews, no bought followers, no profit promises). Content is the JOBS array in index.html.
 
+## Filters on every statistic (owner 14 December 2026)
+The trust engine's sections used to carry one drop-down (risk profile). Each one now carries up to three, on its title
+line, right of the eyebrow, inside a `.sec-fil` bar: **Account size**, **Period**, **Risk profile** (profile stays
+last/rightmost so the older geometry test still holds). Trades carries size + profile only, Any 12 months profile only.
+
+How it works in performance.html:
+- `SECZ[market][section]` holds a section's account-size override, `SECP[market][section]` its period; `SEC` still holds
+  the profile. `DSZ(m)` is that market's size table (GS, BS, SJ, SU, SX, SHK, SA), `curZ(m)` the block's own size.
+- `secP(s)` is the profile object for a section (its size + its profile); `clip(p, key)` returns a copy cut to the
+  period; `secD(s)` is the two together, and `draw()` feeds each render function from it.
+- `clip` filters `monthly`, `weekly`, `weekly_bal`, recomputes `weekly_dd` and `bdd` from the balances inside the
+  period, sets `start`/`final`/`yrs`, and keeps `episodes` whose peak is in range. A year that is whole inside the
+  period keeps its stored `yearly` figure (gold's stored year and its chained months differ: 22.56 vs 19.58 for 2024,
+  so chaining would have made the number change when you picked that year); partial years are chained.
+- `cagr(p)` now divides by `p.yrs||YEARS`, so a period's "average a year" is its own length.
+- The month a person opens from the heat map follows the Month by month section's size and profile, not the block's.
+Tests: .github/tests/perf-filters.js, .github/tests/perf-section-profile.js.
+
 ## Nothing goes out of date (owner 14 December 2026)
 - `live.js` (on index, performance, terms, privacy): fills `[data-now="year"]` and rewrites `© <year>` in every footer to the current year, through a MutationObserver so it survives a language change. The old copyYear snippet in ftm-app.js is gone; one mechanism, one place.
 - `legal-i18n.js` now normalises `© <year>` to `© {year}` on both sides of the dictionary lookup (and the dictionary is keyed by `norm()`), so a footer whose year has already moved still finds its translation.

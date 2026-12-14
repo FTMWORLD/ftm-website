@@ -212,6 +212,19 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Applies to every page, button, email, Ask here answer, letter, video script, post and ad, in all 50 languages.
 - Test: .github/tests/words.js.
 
+## Every statistic can be filtered (owner instruction, 14 December 2026)
+- "Anywhere there is statistics, there should be a selector of periods, time frames, different categories of things
+  concerning that chart that the person can choose in case they want to filter, analyze, and study."
+- Every chart, table and figure block carries its own arrow drop-downs, on its title line: the PERIOD, plus the
+  categories that belong to that figure (trust engine: account size and risk profile; client area: the period switch
+  and the money/% switch).
+- Only offer a drop-down where the figure is really recalculated for that choice. Never a filter that leaves the number
+  unchanged, and never one we cannot compute honestly: trade statistics (win rate, profit factor, the distribution)
+  exist only for the whole backtest, so those sections carry no period.
+- A whole year uses the stored year figure, so a number never changes between All time and that year; shorter periods
+  chain the real months, and the drawdown of a period is recomputed from the balances inside it.
+- Test: .github/tests/perf-filters.js (and .github/tests/perf-section-profile.js for the profile drop-downs).
+
 ## Nothing on the site goes out of date (owner instruction, 14 December 2026)
 - "There should be something that always updates it... I don't want our site to ever look outdated."
 - Anything that means NOW (the copyright year, "this year", a period) is read from the clock, never typed:

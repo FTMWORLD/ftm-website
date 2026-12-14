@@ -158,8 +158,10 @@ header{display:grid;gap:18px;background:var(--navy);color:#fff;border-radius:24p
 section{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .sec-head{display:grid;gap:6px}
 .sec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.sec-top .eyebrow{min-width:0}
-.sec-prof{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--gold);border-radius:999px;padding:7px 34px 7px 14px;cursor:pointer;min-height:36px}
-.sec-prof:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sec-prof,.sec-size,.sec-span{flex:none;appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--gold);border-radius:999px;padding:7px 34px 7px 14px;cursor:pointer;min-height:36px}
+.sec-prof:focus-visible,.sec-size:focus-visible,.sec-span:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sec-fil{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+@media (max-width:760px){.sec-top{flex-wrap:wrap}.sec-fil{width:100%;justify-content:flex-start}.sec-prof,.sec-size,.sec-span{font-size:12px;padding:6px 30px 6px 11px;min-height:34px;background-position:right 10px center}}
 .sec-head .eyebrow{color:var(--blue)}
 :root:not([data-theme="light"]) .sec-head .eyebrow{color:var(--gold)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .sec-head .eyebrow{color:var(--blue)}}
@@ -1120,7 +1122,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const wk=k=>{const y=+k.slice(0,4),w=+k.slice(6),j=new Date(Date.UTC(y,0,4)),d=(j.getUTCDay()+6)%7,m=new Date(j.getTime()+((w-1)*7-d)*864e5);return 'week of '+m.getUTCDate()+' '+MON[m.getUTCMonth()]+' '+y};
 let YEARS=6.77;
 const S0=p=>p.start||100000;
-const cagr=p=>(Math.pow(p.final/S0(p),1/YEARS)-1)*100;
+const cagr=p=>(Math.pow(p.final/S0(p),1/(p.yrs||YEARS))-1)*100;
 const tip=$('tip');
 function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.addEventListener('mousemove',e=>{tip.textContent=el.getAttribute('data-tip');tip.hidden=false;tip.style.left=Math.min(e.clientX+14,innerWidth-240)+'px';tip.style.top=(e.clientY+14)+'px'});el.addEventListener('mouseleave',()=>tip.hidden=true)})}
 
@@ -1191,7 +1193,7 @@ function years(p){
     const r=`<tr><td>${yr}${yr==='2026'?(mkt==='all'?' (to 30 Nov)':mkt!=='gold'?' (to 16 Oct)':' (to 8 Oct)'):yr==='2022'&&mkt==='ndx'?' (Nov–Dec)':yr==='2022'&&mkt==='hk'?' (Aug–Dec)':''}</td><td>${usd(start)}</td><td>${usd(end)}</td><td class="${v>=0?'up':'down'}">${pct(v)}</td><td>${up} of ${ms.length}</td><td class="up">${pct(best[1])} ${MON[+best[0].slice(5)-1]}</td><td class="down">${pct(worst[1])} ${MON[+worst[0].slice(5)-1]}</td></tr>`;start=end;return r});
   $('t-years').innerHTML='<tr><th>Year</th><th>Start balance</th><th>End balance</th><th>Return</th><th>Months up</th><th>Best month</th><th>Worst month</th></tr>'+rows.join('');
   const neg=ys.filter(y=>y[1]<0);
-  $('h-years').textContent=neg.length?`${ys.length-neg.length} of ${ys.length} years were profitable; ${neg.map(y=>y[0]+' returned '+pct(y[1])).join(', ')}`:`All ${ys.length} years were profitable`;
+  $('h-years').textContent=ys.length===1?`${ys[0][0]} returned ${pct(ys[0][1])}`:neg.length?`${ys.length-neg.length} of ${ys.length} years were profitable; ${neg.map(y=>y[0]+' returned '+pct(y[1])).join(', ')}`:`All ${ys.length} years were profitable`;
 }
 
 function heat(p){
@@ -1239,14 +1241,14 @@ function trades(p){
 
 function risk(p){
   const d=s=>{const x=new Date(s+'T00:00:00Z');return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+x.getUTCFullYear()},days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-  const lim=p.episodes.some(e=>e.dd>=20)?20:10;const ep=p.episodes.filter(e=>e.dd>=lim).sort((a,b)=>b.dd-a.dd);
+  const lim=p.episodes.some(e=>e.dd>=20)?20:10;const ep=p.episodes.filter(e=>e.dd>=lim).sort((a,b)=>b.dd-a.dd);const at=(a,i)=>a[Math.min(i,a.length-1)];
   $('t-dd').innerHTML='<tr><th>From high on</th><th>Lowest on</th><th>Drawdown</th><th>Balance</th><th>Back to a new high</th><th>High to recovery</th></tr>'+ep.map(e=>`<tr><td>${d(e.peak)}</td><td>${d(e.trough)}</td><td class="down">-${e.dd.toFixed(1)}%</td><td>${usd(e.pv)} → ${usd(e.tv)}</td><td>${e.rec?d(e.rec):'not yet'}</td><td>${e.rec?days(e.peak,e.rec)+' days':''}</td></tr>`).join('');
   const ms=p.monthly.slice().sort((a,b)=>a[1]-b[1]),ws=p.weekly.slice().sort((a,b)=>a[1]-b[1]),ys=p.yearly.slice().sort((a,b)=>a[1]-b[1]),ml=k=>MON[+k.slice(5)-1]+' '+k.slice(0,4);
-  $('f-worst').innerHTML=[['Worst month',pct(ms[0][1])+' · '+ml(ms[0][0])],['2nd worst month',pct(ms[1][1])+' · '+ml(ms[1][0])],['3rd worst month',pct(ms[2][1])+' · '+ml(ms[2][0])],['Worst week',pct(ws[0][1])+' · '+wk(ws[0][0])],['Worst year',pct(ys[0][1])+' · '+ys[0][0]],['Months below -10%',p.monthly.filter(m=>m[1]<-10).length+' of '+p.monthly.length]].map(([a,b])=>`<div><span>${a}</span><span class="down">${b}</span></div>`).join('');
+  $('f-worst').innerHTML=[['Worst month',pct(at(ms,0)[1])+' · '+ml(at(ms,0)[0])],['2nd worst month',pct(at(ms,1)[1])+' · '+ml(at(ms,1)[0])],['3rd worst month',pct(at(ms,2)[1])+' · '+ml(at(ms,2)[0])],['Worst week',pct(ws[0][1])+' · '+wk(ws[0][0])],['Worst year',pct(ys[0][1])+' · '+ys[0][0]],['Months below -10%',p.monthly.filter(m=>m[1]<-10).length+' of '+p.monthly.length]].map(([a,b])=>`<div><span>${a}</span><span class="down">${b}</span></div>`).join('');
   const mb=ms.slice().reverse(),wb=ws.slice().reverse(),yb=ys.slice().reverse();
-  $('f-best').innerHTML=[['Best month',pct(mb[0][1])+' · '+ml(mb[0][0])],['2nd best month',pct(mb[1][1])+' · '+ml(mb[1][0])],['3rd best month',pct(mb[2][1])+' · '+ml(mb[2][0])],['Best week',pct(wb[0][1])+' · '+wk(wb[0][0])],['Best year',pct(yb[0][1])+' · '+yb[0][0]+(yb[0][0]==='2026'?(mkt==='all'?' (to Nov)':' (to Oct)'):'')],['Months above +10%',p.monthly.filter(m=>m[1]>10).length+' of '+p.monthly.length]].map(([a,b])=>`<div><span>${a}</span><span class="up">${b}</span></div>`).join('');
-  const top=ep[0];$('h-risk').textContent=`The deepest drawdown was ${Math.max(top.dd,+p.bdd||0).toFixed(1)}%, from ${d(top.peak)} to ${d(top.trough)}`;
-  $('n-risk').textContent=`Drawdowns of ${lim}% or more happened ${ep.length} times in ${YEARS.toFixed(1)} years at this profile, and each one ${ep.every(e=>e.rec)?'recovered to a new high':'is listed with its recovery date'}.`;
+  $('f-best').innerHTML=[['Best month',pct(at(mb,0)[1])+' · '+ml(at(mb,0)[0])],['2nd best month',pct(at(mb,1)[1])+' · '+ml(at(mb,1)[0])],['3rd best month',pct(at(mb,2)[1])+' · '+ml(at(mb,2)[0])],['Best week',pct(wb[0][1])+' · '+wk(wb[0][0])],['Best year',pct(yb[0][1])+' · '+yb[0][0]+(yb[0][0]==='2026'?(mkt==='all'?' (to Nov)':' (to Oct)'):'')],['Months above +10%',p.monthly.filter(m=>m[1]>10).length+' of '+p.monthly.length]].map(([a,b])=>`<div><span>${a}</span><span class="up">${b}</span></div>`).join('');
+  const top=ep[0];$('h-risk').textContent=top?`The deepest drawdown was ${Math.max(top.dd,+p.bdd||0).toFixed(1)}%, from ${d(top.peak)} to ${d(top.trough)}`:`The deepest drawdown was ${(+p.bdd||0).toFixed(1)}%`;
+  $('n-risk').textContent=ep.length?`Drawdowns of ${lim}% or more happened ${ep.length===1?'once':ep.length+' times'} in ${(p.yrs||YEARS).toFixed(1)} years at this profile, and each one ${ep.every(e=>e.rec)?'recovered to a new high':'is listed with its recovery date'}.`:`No drawdown of ${lim}% or more in this period.`;
 }
 
 function proof(p,k){
@@ -1264,11 +1266,41 @@ function proof(p,k){
 }
 const SEC={gold:{},btc:{},jpy:{},ndx:{},boom:{},hk:{},all:{}};
 const secK=s=>(SEC[mkt][s]&&P[SEC[mkt][s]])?SEC[mkt][s]:cur;
+const SECZ={gold:{},btc:{},jpy:{},ndx:{},boom:{},hk:{},all:{}};
+const SECP={gold:{},btc:{},jpy:{},ndx:{},boom:{},hk:{},all:{}};
+const DSZ=m=>m==='btc'?BS:m==='jpy'?SJ:m==='ndx'?SU:m==='boom'?SX:m==='hk'?SHK:m==='all'?SA:GS;
+const curZ=m=>m==='gold'?SIZE:m==='btc'?BSIZE:(MSZ[m]||'100000');
+const secZ=(m,s)=>{const z=SECZ[m][s];return (z&&DSZ(m)[z])?z:curZ(m)};
+const secT=s=>DSZ(mkt)[secZ(mkt,s)]||P;
+const secP=s=>secT(s)[secK(s)]||P[secK(s)];
+const mAdd=(k,n)=>{let y=+k.slice(0,4),m=+k.slice(5)+n;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return y+'-'+String(m).padStart(2,'0')};
+function spanOf(p,k){const ms=p.monthly,first=ms[0][0],last=ms[ms.length-1][0];
+  if(/^\d{4}$/.test(k))return [k+'-01',k+'-12'];
+  const n=k==='y12'?12:k==='y3'?36:k==='y5'?60:0;
+  return n?[mAdd(last,1-n),last]:[first,last]}
+function clip(p,k){
+  if(!k||k==='all'||!p||!p.monthly)return p;
+  const r=spanOf(p,k),a=r[0],b=r[1],inR=x=>x>=a&&x<=b;
+  const monthly=p.monthly.filter(x=>inR(x[0]));if(monthly.length<2)return p;
+  const bal=[],wkl=[];let i0=-1;
+  p.weekly_bal.forEach((q,i)=>{if(!inR(fri(q[0])))return;if(i0<0)i0=i;bal.push(q);if(p.weekly[i])wkl.push(p.weekly[i])});
+  if(bal.length<2||wkl.length<2)return p;
+  const start=i0>0?p.weekly_bal[i0-1][1]:S0(p);
+  let peak=start;const wdd=bal.map(q=>{peak=Math.max(peak,q[1]);return [q[0],+((q[1]/peak-1)*100).toFixed(1)]});
+  const full={},got={};p.monthly.forEach(x=>{const y=x[0].slice(0,4);full[y]=(full[y]||0)+1});monthly.forEach(x=>{const y=x[0].slice(0,4);got[y]=(got[y]||0)+1});
+  const yearly=Object.keys(got).sort().map(y=>{const st=got[y]===full[y]&&p.yearly.find(z=>z[0]===y);if(st)return [y,st[1]];
+    let c=1;monthly.forEach(x=>{if(x[0].slice(0,4)===y)c*=(1+x[1]/100)});return [y,+((c-1)*100).toFixed(2)]});
+  const dd=+Math.abs(Math.min(0,...wdd.map(x=>x[1]))).toFixed(2);
+  return Object.assign({},p,{start,final:bal[bal.length-1][1],monthly,yearly,weekly:wkl,weekly_bal:bal,weekly_dd:wdd,bdd:dd,edd:dd,yrs:monthly.length/12,
+    episodes:p.episodes.filter(e=>inR(e.peak.slice(0,7))),span:[a,b]})}
+const secD=s=>clip(secP(s),SECP[mkt][s]);
 function draw(){
   ['gold','btc','jpy','ndx','boom','hk','all'].forEach(m=>{ctx(m);
     document.querySelectorAll(`.mblock[data-mk="${m}"] .switch button[data-p]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur?'true':'false'));
     document.querySelectorAll(`.mblock[data-mk="${m}"] select.sec-prof`).forEach(x=>{x.value=secK(x.dataset.sec)});
-    marketText();const p=P[cur];compare();kpis(p);equity(P[secK('growth')]);years(P[secK('years')]);heat(P[secK('months')]);weeks(P[secK('weeks')]);trades(P[secK('trades')]);risk(P[secK('risk')]);if(m==='all'){const k=secK('proof');proof(P[k],k);}});
+    document.querySelectorAll(`.mblock[data-mk="${m}"] select.sec-size`).forEach(x=>{x.value=secZ(m,x.dataset.sec)});
+    document.querySelectorAll(`.mblock[data-mk="${m}"] select.sec-span`).forEach(x=>{x.value=SECP[m][x.dataset.sec]||'all'});
+    marketText();const p=P[cur];compare();kpis(p);equity(secD('growth'));years(secD('years'));heat(secD('months'));weeks(secD('weeks'));trades(secP('trades'));risk(secD('risk'));if(m==='all'){const k=secK('proof');proof(P[k],k);}});
   SUF='';
 }
 const setSize=(z,el)=>{if(!GS[z])return;if(el&&el.closest('#mback')&&mKey){const t=el.getBoundingClientRect().top;SIZE=z;draw();ctx('gold');SUF='';keepDays=true;openMonth(mKey);keepDays=false;const fix=()=>{const d=el.getBoundingClientRect().top-t;if(Math.abs(d)>1)$('mback').scrollTop+=d};requestAnimationFrame(fix);[150,400,800,1500].forEach(ms=>setTimeout(fix,ms));return}const t=el?el.getBoundingClientRect().top:0;SIZE=z;draw();if(el){const d=el.getBoundingClientRect().top-t;if(Math.abs(d)>1)window.scrollBy(0,d)}};
@@ -1278,7 +1310,20 @@ const blockOf=el=>{const b=el.closest('.mblock');return b?b.dataset.mk:'gold'};
 const saveCur=m=>{try{localStorage.setItem(m==='btc'?'ftm-profile-btc':m==='jpy'?'ftm-profile-jpy':m==='ndx'?'ftm-profile-ndx':m==='boom'?'ftm-profile-boom':m==='hk'?'ftm-profile-hk':m==='all'?'ftm-profile-all':'ftm-profile',CUR[m])}catch(e){}};
 document.querySelectorAll('[data-bz]').forEach(b=>b.addEventListener('click',()=>{BSIZE=b.dataset.bz;draw()}));
 document.querySelectorAll('.mblock .switch button[data-p]').forEach(b=>b.addEventListener('click',()=>{const m=blockOf(b);CUR[m]=b.dataset.p;SEC[m]={};saveCur(m);draw()}));
-(()=>{const N={conservative:'Conservative',balanced:'Balanced',g2:'Growth'};document.querySelectorAll('.mblock[data-mk]').forEach(bl=>{const m=bl.dataset.mk;['growth','years','months','weeks','trades','risk','proof'].forEach(sc=>{const sec=bl.querySelector('section[id^="'+sc+'"]'),eb=sec&&sec.querySelector('.sec-head>.eyebrow');if(!eb)return;const top=document.createElement('div');top.className='sec-top';eb.parentNode.insertBefore(top,eb);top.appendChild(eb);const sel=document.createElement('select');sel.className='sec-prof';sel.dataset.sec=sc;sel.setAttribute('aria-label','Risk profile for this section');sel.innerHTML=Object.keys(N).map(k=>'<option value="'+k+'">'+N[k]+'</option>').join('');sel.value=CUR[m];sel.addEventListener('change',()=>{SEC[m][sc]=sel.value;draw()});top.appendChild(sel)})})})();
+(()=>{const N={conservative:'Conservative',balanced:'Balanced',g2:'Growth'},ZL=z=>+z>=1e6?'$'+(+z/1e6)+'M':+z>=1000?'$'+(+z/1000)+'k':'$'+z,
+ WSPAN=['growth','years','months','weeks','risk'],WSIZE=['growth','years','months','weeks','trades','risk'];
+document.querySelectorAll('.mblock[data-mk]').forEach(bl=>{const m=bl.dataset.mk,T=DSZ(m)||{},zs=Object.keys(T).sort((a,b)=>b-a);
+  const mo=((T[curZ(m)]||T[zs[0]]||{}).g2||{}).monthly||[],yrs=[];
+  mo.forEach(x=>{const y=x[0].slice(0,4);if(yrs.indexOf(y)<0&&mo.filter(z=>z[0].slice(0,4)===y).length>=3)yrs.push(y)});
+  const spans=[['all','All time']].concat(mo.length>14?[['y12','Last 12 months']]:[],mo.length>38?[['y3','Last 3 years']]:[],mo.length>62?[['y5','Last 5 years']]:[],yrs.slice().reverse().map(y=>[y,y]));
+  ['growth','years','months','weeks','trades','risk','proof'].forEach(sc=>{const sec=bl.querySelector('section[id^="'+sc+'"]'),eb=sec&&sec.querySelector('.sec-head>.eyebrow');if(!eb)return;
+  const top=document.createElement('div');top.className='sec-top';eb.parentNode.insertBefore(top,eb);top.appendChild(eb);
+  const fil=document.createElement('div');fil.className='sec-fil';top.appendChild(fil);
+  const add=(cls,label,opts,val,fn)=>{const s=document.createElement('select');s.className=cls;s.dataset.sec=sc;s.setAttribute('aria-label',label);
+    s.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');s.value=val;s.addEventListener('change',()=>{fn(s.value);draw()});fil.appendChild(s)};
+  if(zs.length>1&&WSIZE.indexOf(sc)>=0)add('sec-size','Account size for this section',zs.map(z=>[z,ZL(z)]),curZ(m),v=>{SECZ[m][sc]=v});
+  if(spans.length>1&&WSPAN.indexOf(sc)>=0)add('sec-span','Period for this section',spans,'all',v=>{SECP[m][sc]=v});
+  add('sec-prof','Risk profile for this section',Object.keys(N).map(k=>[k,N[k]]),CUR[m],v=>{SEC[m][sc]=v})})})})();
 function pick(m,k){CUR[m]=k;SEC[m]={};saveCur(m);draw();ctx(m);const el=$('kpis');SUF='';el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 document.addEventListener('click',e=>{const r=e.target.closest('table[id^="t-compare"] tr.pick');if(r)pick(blockOf(r),r.dataset.p)});
 document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('table[id^="t-compare"] tr.pick');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(blockOf(r),r.dataset.p)}});
@@ -1341,10 +1386,10 @@ function renderWeeks(key,rows){
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.wkg [data-w]');if(!w)return;const t=$('mw-'+w.dataset.w);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 let keepDays=false;
 function ccSum(key,rows){const el=$('m-cc-sum');if(!rows||!rows.length){el.hidden=true;return}
-  const net=rows.reduce((a,t)=>a+t[6],0),st=monthStats(P[cur],key).start,pc=net/st*100,cls=net>=0?'up':'down';
+  const net=rows.reduce((a,t)=>a+t[6],0),st=monthStats(secP('months'),key).start,pc=net/st*100,cls=net>=0?'up':'down';
   el.innerHTML=`<b class="${cls}">${(net<0?'−$':'+$')+Math.abs(net).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} <span>(${pct(pc,2)})</span></b><small>made on ${MKT[mkt].sym} this month · ${NAMES[cur]}${mkt==='gold'?' · '+usd(+SIZE).replace(',000','k'):''}</small>`;el.hidden=false}
 function renderDays(key){
-  const box=$('m-days'),body=$('m-days-body'),size=mkt==='gold'?SIZE:mkt==='btc'?BSIZE:(MSZ[mkt]||'100000'),path=`/data/trades/${mkt==='all'?'all5':mkt}/${size}/${cur}/${key}.json`,ck=path;
+  const box=$('m-days'),body=$('m-days-body'),size=secZ(mkt,'months'),path=`/data/trades/${mkt==='all'?'all5':mkt}/${size}/${secK('months')}/${key}.json`,ck=path;
   const show=rows=>{if(mKey!==key)return;renderWeeks(key,rows);ccSum(key,rows);if(!rows||!rows.length){box.hidden=true;return}
     box.hidden=false;const fmtD=u=>{const d=new Date(u*1000);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()},hm=u=>{const d=new Date(u*1000);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
     const money=v=>(v<0?'−$':'+$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1408,7 +1453,7 @@ function monthTrades(p,key){
     <p class="mnote" style="margin-top:10px">Result is the share of the balance when the trade opened, after commission and swap. Times are server time.</p>`}
 }
 function openMonth(key){
-  const mc=secK('months'),p=P[mc],st=monthStats(p,key);mKey=key;
+  const mc=secK('months'),p=secP('months'),st=monthStats(p,key);mKey=key;
   $('m-title').textContent=monLabel(key)+' · '+MKT[mkt].name+(mkt==='gold'?' '+usd(+SIZE).replace(',000','k'):'')+' · '+NAMES[mc];
   $('m-ret').textContent=pct(st.ret,2);$('m-ret').className='ret '+(st.ret>=0?'up':'down');
   $('m-sub').textContent=`${usd(st.start)} to ${usd(st.end)} · ${ord(st.rank)} best of ${st.n} months`;
@@ -1419,7 +1464,7 @@ function openMonth(key){
   $('m-kpis').innerHTML=k.map(([l,v,s])=>`<div class="kpi"><span class="l">${l}</span><span class="v ${/^[+-]/.test(v)||l==='Profit or loss'?(v.startsWith('-')?'down':'up'):''}">${v}</span><span class="s">${s}</span></div>`).join('');
   $('m-chart').innerHTML=monthChart(st);bindTips($('m-chart'));
   $('m-weeks').innerHTML='<tr><th>Week of</th><th>Return</th><th>Balance</th><th>Below high</th></tr>'+st.weeks.map(w=>`<tr><td>${w.start}</td><td class="${w.ret>=0?'up':'down'}">${pct(w.ret,2)}</td><td>${usd(w.bal)}</td><td>${w.dd.toFixed(1)}%</td></tr>`).join('');
-  $('m-profiles').innerHTML='<tr><th>Risk profile</th><th>Return</th><th>Profit or loss</th></tr>'+Object.keys(NAMES).map(n=>{const s2=monthStats(P[n],key);return `<tr class="${n===mc?'cur':''}"><td>${NAMES[n]}</td><td class="${s2.ret>=0?'up':'down'}">${pct(s2.ret,2)}</td><td>${usd(s2.end-s2.start)}</td></tr>`}).join('');
+  $('m-profiles').innerHTML='<tr><th>Risk profile</th><th>Return</th><th>Profit or loss</th></tr>'+Object.keys(NAMES).map(n=>{const s2=monthStats(secT('months')[n]||P[n],key);return `<tr class="${n===mc?'cur':''}"><td>${NAMES[n]}</td><td class="${s2.ret>=0?'up':'down'}">${pct(s2.ret,2)}</td><td>${usd(s2.end-s2.start)}</td></tr>`}).join('');
   $('m-dd').innerHTML=st.eps.length?'<table class="mtable"><tr><th>From high</th><th>Low</th><th>Drop</th><th>Recovered</th></tr>'+st.eps.map(e=>`<tr><td>${e.peak}</td><td>${e.trough}</td><td class="down">-${e.dd}%</td><td>${e.rec||'not yet'}</td></tr>`).join('')+'</table><p class="mnote">Every larger drawdown that was running during this month.</p>':'<p class="mnote">No larger drawdown was running during this month.</p>';
   monthTrades(p,key);
   $('m-candles-h').textContent=`${MKT[mkt].name} price this month, with every trade`;
