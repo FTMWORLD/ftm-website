@@ -2075,6 +2075,8 @@
       var seq=F._loadSeq=(F._loadSeq||0)+1;
       return F.remote.fetchAccounts().then(function(accounts){
         if(seq!==F._loadSeq) return true;
+        F.propAccounts = accounts.filter(function(a){ return a.isProp; });
+        if(F.propAccounts.length) accounts = accounts.filter(function(a){ return !a.isProp; });
         if(!accounts.length && (F.data.accounts||[]).length && !F._emptyOk){ F._emptyOk=true; liveLog('accounts_empty','had '+F.data.accounts.length); return new Promise(function(r){ setTimeout(r,2500); }).then(function(){ return seq===F._loadSeq ? loadLive() : true; }); }
         F._emptyOk=false; F._liveFails=0; F._liveEnded=false; clearTimeout(F._liveRetryT); F._liveRetryT=null;
         liveBar(false);

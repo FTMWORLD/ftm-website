@@ -52,6 +52,9 @@
       openKnown: a.open_positions!=null && a.open_positions!=='' && isFinite(+a.open_positions),
       deposits: num(a.deposits), withdrawals: num(a.withdrawals),
       riskTier: a.risk_tier || null,
+      isProp: String(a.account_type||'').toUpperCase()==='PROP',
+      propPhase: (a.prop_phase!=null && isFinite(+a.prop_phase)) ? +a.prop_phase : null,
+      propSize: num(a.prop_account_size),
       statusSignature: a.status_signature || null,
 
       validationReason: a.validation_reason || null,

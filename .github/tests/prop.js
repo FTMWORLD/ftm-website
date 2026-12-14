@@ -175,6 +175,34 @@ const open = async (p) => {
     ok(v.prop && /FTM prop/i.test(v.head), 'a member opening /?open=prop lands on FTM prop (' + (v.head || 'no heading') + ')');
     await c.close(); }
 
+  // The prop account belongs to FTM, not to the member (engine interface, 14 December 2026: the account
+  // arrives on /customer/accounts with account_type PROP). It must never be added to the member's own
+  // accounts, totals or deposit links: its balance is not theirs, and its server name is the prop firm's,
+  // which the owner's standing rule keeps off every customer screen.
+  { const { c, p } = await page(390, 844);
+    await p.route('**/api/v1/customer/accounts*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, accounts: [
+      { account_id: 'own-1', account_number: '5551111', server: 'Deriv-Server', broker: { name: 'Deriv' }, balance: 2500, equity: 2500, currency: 'USD', is_trading: true, display_status: 'ACTIVE', status_reason: 'OK', risk_tier: 'BALANCED', open_positions: 0, deposits: 2500, withdrawals: 0 },
+      { account_id: 'prop-1', account_number: '7772222', server: 'PropFirm-Server02', broker: { name: 'PropFirm' }, balance: 104200, equity: 104050, currency: 'USD', is_trading: true, display_status: 'ACTIVE', status_reason: 'OK', risk_tier: 'BALANCED', open_positions: 1, deposits: 0, withdrawals: 0, account_type: 'PROP', prop_phase: 1, prop_account_size: 100000 }
+    ] }) }));
+    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
+    await p.evaluate(() => FTM.loadLive()).catch(() => {});
+    await p.waitForTimeout(1800);
+    const v = await p.evaluate(() => {
+      const F = window.FTM, own = (F.data && F.data.accounts) || [], prop = F.propAccounts || [];
+      const dep = document.getElementById('dxDeposit');
+      return { own: own.map(a => String(a.number)), prop: prop.map(a => String(a.number)),
+        phase: (prop[0] || {}).propPhase, size: (prop[0] || {}).propSize,
+        body: document.body.textContent || '',
+        depHref: (dep && dep.href) || '', depShown: !!(dep && dep.parentNode && !dep.parentNode.hidden) };
+    });
+    ok(v.own.indexOf('7772222') === -1, 'the prop account is not one of the member\'s own accounts (' + v.own.join(',') + ')');
+    ok(v.own.indexOf('5551111') !== -1, 'the member\'s own account is still there');
+    ok(v.prop.length === 1 && v.prop[0] === '7772222', 'the prop account is kept for the prop page (' + v.prop.join(',') + ')');
+    ok(v.phase === 1 && v.size === 100000, 'the phase and the phase size come through (' + v.phase + ', ' + v.size + ')');
+    ok(!/PropFirm/i.test(v.body), 'the prop firm\'s server name is nowhere on the member\'s screen');
+    ok(!/propfirm/i.test(v.depHref), 'the deposit link never points at the prop firm (' + (v.depHref || 'none') + ')');
+    await c.close(); }
+
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PROP OK');
   process.exit(fails ? 1 : 0);

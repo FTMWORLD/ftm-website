@@ -2,6 +2,18 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## PROPOSAL FOR THE OWNER - FTM prop proof card, 14 December 2026
+
+The FTM prop page's proof card says "Funded accounts lost: 0". FTM ENGINE, reading the EA's own test output,
+reports that this holds for Conservative and Balanced but that 1 of 38 funded start dates reached the limit on
+Growth. The published figure therefore overstates the result for the style most members pick for the funded phase.
+
+Not changed: figures about results are the owner's decision. Proposed wording, which is stronger than what is
+there now, not weaker: "Challenges passed 97% of 178 - Rule breaches in challenge and verification 0 - Funded:
+0 of 38 on Conservative and Balanced, 1 of 38 on Growth - Months in profit 88%". Waiting on his yes, and on FTM
+ENGINE confirming whether "reached the limit" means the firm closed the account or our own 9.8% guard stopped it
+first.
+
 ## Proposals that need the owner (never done without him)
 - The trust engine headline says "Five years with FTM, every trade on record." but the page covers January 2020 to November 2026, and every other figure we publish says 7 of 7 years. Proposal: change it to seven years (a claim about results, so it is the owner's call).
 - The "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the hero uses Trustpilot-style green stars for a score FTM gives itself; scam-wary visitors may read it as a fake review score. Proposal: remove it, or replace it with the real Trustpilot rating once there are reviews (owner list A6).

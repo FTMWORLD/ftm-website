@@ -182,6 +182,10 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **FTM prop: one price decision.** You said the price depends on whether the person already pays us. Tell me the
   two numbers (for example "new member EUR 1,000, paying member EUR 800") or say "same price for everyone", and I put
   it in.
+- ⬜ **FTM prop: one figure on the page may be wrong (14 Dec 2026, please answer today).** The FTM prop page says
+  "Funded accounts lost: 0". FTM ENGINE now says that is true for Conservative and Balanced, but on Growth 1 of 38
+  start dates reached the limit. I have not touched it, because figures about results are your decision. Tell me
+  either "put the Growth figure on" or "leave it until I check", and I change it the same hour.
 - ⬜ **FTM prop: forward the design to FTM MACHINE (14 Dec 2026).** Gospel asked, through FTM MACHINE, what the prop
   statistics page needs, and has now sent the engine's plan. My answers are the two files
   "reply-to-ftm-machine.md" and "page-flow-to-ftm-machine.md" in this chat. I cannot send them to that session myself -
