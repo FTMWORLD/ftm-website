@@ -183,9 +183,11 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   two numbers (for example "new member EUR 1,000, paying member EUR 800") or say "same price for everyone", and I put
   it in.
 - ⬜ **FTM prop: forward the design to FTM MACHINE (14 Dec 2026).** Gospel asked, through FTM MACHINE, what the prop
-  statistics page needs. The answer is the file "reply-to-ftm-machine.md" in this chat. I cannot send it to that
-  session myself - it runs on your computer and this one is not allowed to reach it - so please paste the file into
-  FTM MACHINE, or open that session on your Mac and send it from there.
+  statistics page needs, and has now sent the engine's plan. My answers are the two files
+  "reply-to-ftm-machine.md" and "page-flow-to-ftm-machine.md" in this chat. I cannot send them to that session myself -
+  it runs on your computer and this one is not allowed to reach it - so please paste both into FTM MACHINE, or open
+  that session on your Mac and send them from there. The second one lists four numbers that would be wrong on a
+  member's screen unless the engine sends them.
 - ⬜ **FTM prop: four decisions in that file (14 Dec 2026).** Account size and currency, whether the styles keep the
   word "Prop" in their names, whether the funded profit figures may go public, and the firm's name staying private.
   The file explains each in two lines; just tell me your answer to each.
