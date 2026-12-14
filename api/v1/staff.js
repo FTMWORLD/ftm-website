@@ -20,6 +20,8 @@
    prop_paid {id, paid, ref?}        mark a prop order's payment claimed | confirmed | refused (check Stripe first)
    prop_stage {id, stage}   move the setting-up forward: paid -> buying (the engine owns credentials and live)
    prop_request {id, state, note?}   a member's stop or withdraw request: done | refused, after FTM did it on the account
+   fin_get | fin_save       FTM Services: what FTM pays for
+   fin_rev {force?}         FTM Finance: every payment that entered FTM, and the fixed split of every euro
    log                      the last staff actions
    team | team_add {email, role, name} | team_role {email, role} | team_remove {email}   owners only
    Every action is written to the staff log. */
@@ -230,6 +232,25 @@ module.exports = async function handler(req, res) {
     // FTM finance (owner 25 Nov 2026): what FTM pays for; owners only
     if (op === 'fin_save' && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'fin_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/finance').get(admin), { services: require('../_lib/services').LIST }));
+    /* FTM Finance, the board view (owner 14 December 2026): every payment that ever entered FTM, so the
+       console can show the revenue of any period and divide it by the fixed split. Money only: no names.
+       Cached for ten minutes; {force:true} reads Stripe again. */
+    if (op === 'fin_rev') {
+      if (!can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const FinLib = require('../_lib/finance'), KEY = 'staff/fin-rev.json';
+      const cached = await P.read(admin, KEY, null);
+      if (!body.force && cached && Date.now() - Date.parse(cached.at) < 10 * 60e3) return res.status(200).json(Object.assign({ ok: true, split: FinLib.SPLIT }, cached));
+      const since = Date.UTC(new Date().getUTCFullYear() - 3, 0, 1);
+      const stripeAll = await stripePayments(since);
+      const usdtAll = await require('../_lib/usdt').paymentsList(admin).catch(() => []);
+      if (stripeAll === null && !usdtAll.length) return res.status(200).json({ ok: true, split: FinLib.SPLIT, list: null, at: new Date().toISOString(), reason: 'NO_STRIPE_KEY' });
+      const list = (stripeAll || []).concat(usdtAll)
+        .map(x => ({ at: x.at, amount: x.amount, currency: x.currency, plan: x.plan || planOf(x.link), via: x.via || 'Stripe' }))
+        .sort((a, b) => b.at.localeCompare(a.at));
+      const out = { at: new Date().toISOString(), list };
+      try { await P.write(admin, KEY, out); } catch (e) { console.error('staff fin_rev write', e.message); }
+      return res.status(200).json(Object.assign({ ok: true, split: FinLib.SPLIT }, out));
+    }
     // FTM board (owner 2 Dec 2026): shareholders; owners only
     if (op === 'board_get' && !(can('shares') || can('shares_view'))) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op.indexOf('board_') === 0 && op !== 'board_get' && !can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });

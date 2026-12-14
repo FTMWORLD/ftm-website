@@ -27,8 +27,8 @@
   function toEUR(amount,cur){ if(!FX||!FX.rates) return null; var r=FX.rates, c=String(cur||'').toUpperCase(); if(!r[c]||!r.EUR) return null; return amount/r[c]*r.EUR; }
   function flash(el,msg,bad){ el.className='stf-out'+(bad?' bad':''); el.innerHTML=msg; }
   function remove(){ var wasOn=!!(view&&!view.hidden); if(nav) nav.remove(); if(view) view.remove(); nav=view=null; D=null; if(wasOn&&F().showView) F().showView('metrics'); }
-  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['finance','Finance and services','Company'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['activity','Activity']];
-  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['activity','Activity']];
+  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
   function foldCards(root,openRe){ if(!root) return; [].slice.call(root.querySelectorAll('.app-card.stf-card')).forEach(function(c){ if(c.closest('.stf-fold')||c.classList.contains('stf-chc')) return; var h=c.querySelector('.stf-ttl h3')||(c.firstElementChild&&c.firstElementChild.tagName==='H3'?c.firstElementChild:null); if(!h) return;
       var t=h.textContent, d=document.createElement('details'); d.className='stf-fold'; if(openRe&&openRe.test(t)) d.open=true; d.innerHTML='<summary><span class="stf-ft"></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fb"></div>'; d.querySelector('.stf-ft').textContent=t;
       var ttl=h.parentNode.classList&&h.parentNode.classList.contains('stf-ttl')?h.parentNode:null; h.remove(); if(ttl&&!ttl.children.length) ttl.remove(); c.parentNode.insertBefore(d,c); d.lastChild.appendChild(c); }); }
@@ -40,12 +40,12 @@
     var kyc=host.querySelector('.nav-kyc'); if(kyc) host.insertBefore(nav, host.querySelector('.nav-earn') || kyc); else host.appendChild(nav);
     nav.addEventListener('click',function(){ F().showView('staff'); go(tab); });
     view=document.createElement('section'); view.className='app-view stf'; view.dataset.view='staff'; view.hidden=true; view.setAttribute('translate','no');
-    var tabs=TABS.filter(function(t){ return t[0]!=='shareholders'||CAN('shares')||CAN('shares_view'); });
+    var tabs=TABS.filter(function(t){ if(t[0]==='shareholders') return CAN('shares')||CAN('shares_view'); if(t[0]==='finance') return CAN('finance'); return true; });
     view.innerHTML='<div class="app-main stf-main"><div class="stf-bar"><button type="button" class="stf-menu" id="stfMenu" aria-expanded="false" aria-controls="stfTabs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="stfMenuT">Board</span><i class="stf-fc" aria-hidden="true"></i></button>'+
       '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+(t[0]==='problems'?'<em id="stfPbN" hidden></em>':'')+'</button>'; }).join('')+'</nav>'+
       '<span class="stf-badge"><i class="stf-live"></i>'+(ROLE==='owner'?'Owner':ROLE==='support'?'Support':'Staff')+'</span></div>'+
       '<div class="stf-shell">'+
-      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','shareholders','health','activity','aff','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
+      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','activity','aff','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
     view.querySelector('#stfMenu').addEventListener('click',function(){ var bar=view.querySelector('.stf-bar'), op=!bar.classList.contains('open'); bar.classList.toggle('open',op); this.setAttribute('aria-expanded',op?'true':'false'); });
@@ -68,7 +68,7 @@
   function go(t){ if(t==='letter') t='messages'; tab=t; view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
     view.querySelectorAll('.stf-pane').forEach(function(p){ p.hidden=p.dataset.p!==t; });
     if(t==='board'||t==='problems'||t==='accounts'){ if(!D) load(false); else render(); }
-    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='team') teamLoad(); if(t==='finance') finLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
+    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
   function load(force){
@@ -585,7 +585,52 @@
     return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Paid in this period</h3>'+PDS('sfin','month')+'</div><div class="stf-tiles stf-t3"><div><b>'+(Math.round(lo)===Math.round(hi)?eur(lo):eur(lo)+' – '+eur(hi))+'</b><span>Costs</span></div><div><b>'+n0(ran)+'</b><span>Costs that ran</span></div><div><b>'+(top?eur(top[1]):'—')+'</b><span>'+(top?esc(top[0]):'Biggest cost')+'</span></div></div>'
       +'<p class="stf-note">Every cost counts on its own: one without a start date of its own counts from the day it entered the books, so no period is ever empty.</p></div>'; }
   function finSum(arr){ var lo=0,hi=0; arr.forEach(function(x){ lo+=finEur(finMonthly(x),x.cur); hi+=finEur(finMonthly(x,true),x.cur); }); return [lo,hi]; }
-  function finLoad(){ var p=pane('finance'); if(!FIN) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading FTM finance…</p></div>';
+  var REV=null, RSP=null;
+  function bfLoad(force){ var p=pane('finance'); if(!p) return; if(!REV) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every payment that entered FTM…</p></div>';
+    var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
+    Promise.all([S({op:'fin_rev',force:!!force}),FIN?Promise.resolve(FIN):S({op:'fin_get'}),fx]).then(function(r){ REV=r[0]; RSP=r[0].split||[]; FIN=r[1]; FX=r[2]; bfRender(); })
+      .catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  function bfEur(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }
+  function bfMonth(iso){ return new Date(iso+'-01T00:00:00').toLocaleDateString([], {month:'short',year:'numeric'}); }
+  function bfDay(iso){ var d=new Date(iso); return isNaN(d)?'—':d.toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'}); }
+  function bfRender(){ var p=pane('finance'); if(!p) return;
+    var r=PR('sfinb','year'), a=r?r[0]:null, b=r?r[1]:null, L=REV&&REV.list, S6=RSP&&RSP.length?RSP:[];
+    if(!L){ p.innerHTML='<div class="app-card stf-card"><div class="stf-ttl"><h3>FTM Finance</h3></div><p class="stf-note bad">FTM cannot read its payments yet'+(REV&&REV.reason==='NO_STRIPE_KEY'?': the Stripe key is missing from this site’s settings.':'.')+'</p></div>'; return; }
+    var inP=function(x){ var t=Date.parse(x.at); return t>=(a==null?-Infinity:a)&&t<(b==null?Infinity:b); };
+    var P1=L.filter(inP), rev=0, all=0; P1.forEach(function(x){ rev+=finEur(x.amount,x.currency); }); L.forEach(function(x){ all+=finEur(x.amount,x.currency); });
+    var items=(FIN&&FIN.items)||[], spent=0; items.forEach(function(x){ spent+=finPaid(x,a,b); });
+    var allow=rev*0.3, left=rev-spent, first=L.length?L[L.length-1].at:null;
+    var tip=function(t){ return ' data-tip="'+esc(t)+'"'; };
+    var bars=function(){ var m={}, keys=[]; L.forEach(function(x){ if(!inP(x)) return; var k=String(x.at).slice(0,7); if(m[k]==null){ m[k]=0; keys.push(k); } m[k]+=finEur(x.amount,x.currency); });
+      if(!keys.length) return '<p class="stf-note">No payment entered FTM in this period.</p>';
+      keys.sort(); var mx=Math.max.apply(null,keys.map(function(k){ return m[k]; }))||1;
+      return '<div class="stf-sbars">'+keys.map(function(k){ var h=Math.max(4,Math.round(m[k]/mx*100));
+        return '<div'+tip(bfMonth(k)+': '+bfEur(m[k]))+'><i style="height:'+h+'%"></i><span>'+bfMonth(k).replace(' ',' ')+'</span></div>'; }).join('')+'</div>'; };
+    var rows=S6.map(function(s){ var v=rev*s.pct/100;
+      return '<div class="stf-sp"'+tip(s.name+': '+s.pct+'% of '+bfEur(rev)+' = '+bfEur(v))+'><span class="stf-spn"><b>'+esc(s.name)+'</b><small>'+esc(s.what)+'</small></span><span class="stf-spb"><i class="k-'+s.key+'" style="width:'+s.pct+'%"></i></span><span class="stf-spv"><b>'+bfEur(v)+'</b><small>'+s.pct+'%</small></span></div>'; }).join('');
+    var ring=S6.map(function(s){ return '<i class="k-'+s.key+'" style="flex:'+s.pct+'"'+tip(s.name+' '+s.pct+'%')+'></i>'; }).join('');
+    var sum6=S6.reduce(function(n,s){ return n+s.pct; },0);
+    var over=spent-allow, pc=allow>0?Math.min(100,Math.round(spent/allow*100)):0;
+    p.innerHTML='<div class="stf-hero"><div><span>Money in</span><b>'+bfEur(rev)+'</b><small>'+n0(P1.length)+' payment'+(P1.length===1?'':'s')+' in this period</small></div>'
+      +'<div><span>Running FTM</span><b>'+bfEur(spent)+'</b><small>what FTM actually paid in this period</small></div>'
+      +'<div><span>Left over</span><b>'+bfEur(left)+'</b><small>money in minus what FTM paid</small></div>'
+      +'<div><span>Since the first payment</span><b>'+bfEur(all)+'</b><small>'+(first?'from '+esc(bfDay(first)):'every payment FTM ever took')+'</small></div></div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Every euro, divided</h3>'+PDS('sfinb','year')+'</div>'
+      +'<div class="stf-spring" aria-hidden="true">'+ring+'</div>'+rows
+      +'<p class="stf-note">Since the first payment: '+S6.map(function(s){ return esc(s.name)+' '+bfEur(all*s.pct/100); }).join(' · ')+'.</p>'
+      +'<p class="stf-note'+(sum6===100?'':' bad')+'">The rule the board set on 14 December 2026: '+S6.map(function(s){ return s.pct+'% '+esc(s.name); }).join(' · ')+'.'+(sum6===100?' Together they are the whole payment.':' These shares make '+sum6+', not 100 — tell the board.')+'</p></div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Running FTM: what the rule allows</h3></div>'
+      +'<div class="stf-tiles stf-t3"><div><b>'+bfEur(allow)+'</b><span>Allowed (30%)</span></div><div><b>'+bfEur(spent)+'</b><span>Paid</span></div><div><b>'+(over>0?'+'+bfEur(over):bfEur(-over))+'</b><span>'+(over>0?'Over the rule':'Still free')+'</span></div></div>'
+      +'<div class="stf-prog"'+tip(bfEur(spent)+' of the '+bfEur(allow)+' the rule allows')+'><i style="width:'+pc+'%'+(over>0?';background:#E5323E':'')+'"></i></div>'
+      +'<p class="stf-note">Costs come from FTM Services, each one counted for the days it ran inside this period.</p></div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Money in, month by month</h3></div>'+bars()+'</div>'
+      +fold('Payments in this period',P1.length,'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Date</th><th>Plan</th><th>Paid</th><th>In EUR</th><th>Through</th></tr></thead><tbody>'
+        +(P1.length?P1.slice(0,200).map(function(x){ return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.plan||'—')+'</td><td>'+esc(x.currency)+' '+n0(Math.round(x.amount))+'</td><td>'+bfEur(finEur(x.amount,x.currency))+'</td><td>'+esc(x.via)+'</td></tr>'; }).join(''):'<tr><td colspan="5">Nothing in this period.</td></tr>')
+        +'</tbody></table></div>'+(P1.length>200?'<p class="stf-note">The 200 most recent are shown.</p>':''),false)
+      +'<div class="stf-fin-bar"><button type="button" class="btn btn-sm btn-outline" id="bfRe">Read the payments again</button><span class="stf-note">Read '+esc(when(REV.at))+'. Everything is in EUR at today’s rate.</span></div>';
+    pdWire(p,['sfinb'],function(){ bfRender(); });
+    if(!p._bfOn){ p._bfOn=1; p.addEventListener('click',function(e){ if(e.target.id!=='bfRe') return; e.target.disabled=true; e.target.textContent='Reading…'; bfLoad(true); }); } }
+  function svcLoad(){ var p=pane('services'); if(!FIN) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading FTM finance…</p></div>';
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
     Promise.all([S({op:'fin_get'}),fx]).then(function(r){ FIN=r[0]; FX=r[1]; finRender(); }).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
   var SH=null, SHO={};
@@ -702,7 +747,7 @@
       +'<dl class="stf-svc-d"><dt>What for</dt><dd>'+esc(x.use)+'</dd><dt>Plan</dt><dd>'+esc(x.plan)+'</dd><dt>Cost</dt><dd>'+esc(x.cost)+'</dd><dt>Key or login</dt><dd>'+esc(x.key)+'</dd></dl></details>'; };
     var paid=L.filter(function(x){ return x.paid&&!x.planned; }), free=L.filter(function(x){ return !x.paid&&!x.planned; }), plan=L.filter(function(x){ return x.planned; });
     return '<h3 class="stf-svc-h">All services FTM uses <small>'+L.length+' in total · Critical = FTM stops without it</small></h3>'+fold('Services we pay for',paid.length,paid.map(row).join(''),false)+fold('Services that cost nothing',free.length,free.map(row).join(''),false)+(plan.length?fold('To set up or planned',plan.length,plan.map(row).join(''),false):''); }
-  function finRender(open){ var p=pane('finance'), L=FIN.items||[], eur=function(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }, rg=function(r){ return Math.round(r[0])===Math.round(r[1])?eur(r[0]):eur(r[0])+' – '+eur(r[1]); }, today=new Date(); today.setHours(0,0,0,0);
+  function finRender(open){ var p=pane('services'), L=FIN.items||[], eur=function(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }, rg=function(r){ return Math.round(r[0])===Math.round(r[1])?eur(r[0]):eur(r[0])+' – '+eur(r[1]); }, today=new Date(); today.setHours(0,0,0,0);
     var act=L.filter(function(x){ return x.status==='active'; }), plan=L.filter(function(x){ return x.status==='planned'; });
     var mand=finSum(act.filter(function(x){ return x.group==='mandatory'; })), all=finSum(act), pl=finSum(plan), noAmt=L.filter(function(x){ return x.amount==null&&x.status!=='ended'; }).length;
     var nextR=L.filter(function(x){ return x.renews&&x.status==='active'; }).map(function(x){ return {x:x,t:Date.parse(x.renews+'T00:00:00')}; }).filter(function(o){ return o.t>=today.getTime(); }).sort(function(a,b){ return a.t-b.t; })[0];

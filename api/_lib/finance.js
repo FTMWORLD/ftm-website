@@ -10,6 +10,26 @@ const CYCLES = ['month', 'year', 'week', 'day', 'once'];
 const STATUS = ['active', 'planned', 'paused', 'ended'];
 const CURS = ['EUR', 'USD', 'GBP', 'NGN'];
 
+/* The split of every euro (owner 14 December 2026). "Any money that enters FTM, 50% goes into savings...
+   10% is for the principal shareholders to share, 5% is for the public shareholders..., 30% goes into
+   expenditure... 1% goes into donations. The remaining 4% is a reserve." One rule, one place: the staff
+   console, the board figures and any later report all read it from here. The six shares make 100. */
+const SPLIT = [
+  { key: 'savings', pct: 50, name: 'Savings', what: 'Half of every payment is put away and stays away.' },
+  { key: 'expenditure', pct: 30, name: 'Running FTM', what: 'What FTM may spend to run and to grow.' },
+  { key: 'principal', pct: 10, name: 'Principal shareholders', what: 'Shared between the principal shareholders.' },
+  { key: 'public', pct: 5, name: 'Public shareholders', what: 'Shared between the public shareholders.' },
+  { key: 'reserve', pct: 4, name: 'Reserve', what: 'Held for what nobody planned for.' },
+  { key: 'donations', pct: 1, name: 'Donations', what: 'Given away.' }
+];
+/* a safety net, so a wrong edit can never quietly divide more or less than the money that came in */
+function splitOf(amount) {
+  const total = SPLIT.reduce((n, s) => n + s.pct, 0);
+  if (total !== 100) throw new Error('FTM split must make 100, not ' + total);
+  const a = +amount || 0;
+  return SPLIT.reduce((o, s) => { o[s.key] = a * s.pct / 100; return o; }, {});
+}
+
 const SEED_V = 3;
 /* Owner 14 Dec 2026: "Automatic updates or remove." Every cost counts in every period on its own, with nobody
    typing anything: a cost with no start date is counted from the day it entered FTM's books (its "added" date),
@@ -88,4 +108,4 @@ async function save(admin, items, by) {
   await P.write(admin, FILE, out);
   return Object.assign({ ok: true }, out);
 }
-module.exports = { get, save, clean, monthly, startOf, dated, BUDGET_DATE, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };
+module.exports = { get, save, clean, monthly, startOf, dated, splitOf, BUDGET_DATE, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };
