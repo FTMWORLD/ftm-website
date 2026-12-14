@@ -52,11 +52,34 @@ const read = p => p.evaluate(() => {
       await new Promise(r => setTimeout(r, 1600));
       const sec = document.getElementById(a.getAttribute('href').slice(1));
       return { top: Math.round(sec.getBoundingClientRect().top),
-        barH: Math.round(document.querySelector('.mkbar').getBoundingClientRect().height), hash: location.hash };
+        barH: Math.round(document.querySelector('.mkbar').getBoundingClientRect().height)
+          + (document.querySelector('.secbar').hidden ? 0 : Math.round(document.querySelector('.secbar').getBoundingClientRect().height)),
+        hash: location.hash };
     });
     ok(jump.top >= jump.barH && jump.top < jump.barH + 40,
       what + ': the section lands just under the bar, not behind it (' + jump.top + ' vs bar ' + jump.barH + ')');
     ok(jump.hash === '', what + ': no #section is left in the address, so a reload still starts at the top');
+
+    const steady = await p.evaluate(async () => {
+      scrollTo(0, 0);
+      await new Promise(r => setTimeout(r, 600));
+      const before = document.body.scrollHeight, bar = document.querySelector('.secbar');
+      const wasHidden = bar.hidden;
+      const mb = document.querySelector('.mblock:not(.mk-off)') || document.querySelector('.mblock');
+      const s1 = mb.querySelector('section[id]');
+      scrollTo(0, (s1 || mb).getBoundingClientRect().top + scrollY + 400);
+      await new Promise(r => setTimeout(r, 900));
+      const y1 = Math.round(scrollY);
+      await new Promise(r => setTimeout(r, 1400));
+      return { before, after: document.body.scrollHeight, shown: wasHidden && !bar.hidden,
+        moved: Math.abs(Math.round(scrollY) - y1) };
+    });
+    ok(steady.shown, what + ': the bar was hidden at the top and appeared inside the market, as it should');
+    ok(steady.after === steady.before,
+      what + ': the section bar never changes the height of the page, so nothing jumps under the reader ('
+      + steady.before + ' -> ' + steady.after + ')');
+    ok(steady.moved <= 2,
+      what + ': the page does not scroll itself when the bar appears (' + steady.moved + ' px)');
 
     await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(700);

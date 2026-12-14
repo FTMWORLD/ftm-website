@@ -29,6 +29,28 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 14 December 2026 (sales loop, early) - the section bar was making the page jump 45 px under the reader
+
+**Red CI first.** The Client area buttons run on main failed on month-popup-card.js: "closing returns to the
+same place on the page", broken on all three screens. It reproduced here about one run in three.
+
+**Root cause, measured.** When it failed, the reader had moved by exactly 45 px (51 on a laptop): the height
+of the section bar added to the trust engine last night. The bar sat in the page flow inside the sticky
+market row, so the moment it appeared the page grew by its height, and the browser, keeping the content you
+are looking at steady, moved the scroll position down by the same 45 px. The test caught it, but the real
+victim was the reader: start scrolling into any market on the trust engine and the page gave a small jolt.
+
+**The fix.** The bar no longer takes part in the page flow: it is positioned under the market row
+(`position:absolute; top:100%`) with its own navy background and shadow, so the page height never changes
+and nothing moves when it appears or goes. `--barh`, which keeps a tapped section landing below the bar, now
+adds the floating bar's own height. The look is unchanged.
+
+**Tests.** perf-sections.js grew three assertions per screen: the bar really is hidden at the top and appears
+inside a market; the page height is identical before and after it appears; and the page does not scroll
+itself when it appears. Checked that these catch the old behaviour: putting the bar back in the flow fails
+them on all three screens (15,590 -> 15,636 px). month-popup-card.js now passes 18 runs out of 18, and
+perf-data, perf-how, perf-promo, perf-idle, perf-section-profile, figures-fit and aligned-buttons all pass.
+
 ## 14 December 2026 (sales loop) - 49 translated homepages that search engines were never told about
 
 **What was wrong.** The site has spoken 49 languages for weeks, and `?lang=fr`, `?lang=yo`, `?lang=hi` all
