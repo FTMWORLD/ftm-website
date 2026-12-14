@@ -185,3 +185,9 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **Send me the prop results file.** ftm-prop-results-5.2.json is in your Mac's Downloads/FTM/website folder. With
   it I can publish the year-by-year and month-by-month prop tables as well; today the trust engine shows the summary
   figures only.
+- ⬜ **Google Search Console: add the website and send me the code (14 Dec 2026).** Tonight I made all 49 translated
+  versions of the homepage findable in search; until now Google only ever saw the English page. We cannot see whether
+  it is working, because the site has never been verified in Search Console. Open search.google.com/search-console >
+  Add property > **URL prefix** > type https://www.ftmwealthnation.com > choose **HTML tag** > copy the long code it
+  shows and send it to me. I put it on the site and submit the site map, and from then on I can tell you how many
+  people find FTM, from which country and in which language.
