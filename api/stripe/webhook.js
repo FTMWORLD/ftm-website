@@ -45,6 +45,16 @@ const PAYMENT_LINK_PRODUCT = {
   'plink_1NItdgAZWClTb7yxGcXgPDLP': 'invest' // Investment — confirmed 2026-09-30
 };
 
+/* FTM prop (owner 14 December 2026). A prop account is NOT a plan and NOT an investment: it buys a
+   funded account that FTM owns at the trading firm and runs for the member. It therefore grants
+   nothing in profiles.products - no Auto Trading, no Investment - and the member's own live account,
+   subscription and figures are untouched. Without this map the 1,000 / 2,000 EUR payment would fall
+   into the "400 or more means Auto Trading" rule below and hand out a plan nobody paid for. */
+const PROP_LINK_SIZE = {
+  'plink_1UmcRwAZWClTb7yxDiTbWbaO': '100', // FTM PROP 100K, 1,000 EUR — added 2026-12-14
+  'plink_1UmcWKAZWClTb7yxNAngOybQ': '200'  // FTM PROP 200K, 2,000 EUR — added 2026-12-14
+};
+
 async function readRawBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
@@ -119,8 +129,9 @@ module.exports = async function handler(req, res) {
   // An unmapped link still grants Auto Trading when it is a real plan payment (400 or more); a small payment
   // such as a 1 EUR test grants nothing. FTM is alerted either way to update the map.
   const shares = isSharesPayment(session);
-  const unknownLink = !PAYMENT_LINK_PRODUCT[linkId] && !shares;
-  const product = PAYMENT_LINK_PRODUCT[linkId] || (shares ? 'shares' : ((session.amount_total || 0) >= 40000 || isMonthlyAmount(session) ? 'auto' : null));
+  const propSize = PROP_LINK_SIZE[linkId] || null;
+  const unknownLink = !PAYMENT_LINK_PRODUCT[linkId] && !shares && !propSize;
+  const product = PAYMENT_LINK_PRODUCT[linkId] || (propSize ? 'prop' : (shares ? 'shares' : ((session.amount_total || 0) >= 40000 || isMonthlyAmount(session) ? 'auto' : null)));
   if (unknownLink) console.error('Stripe webhook: unrecognised payment_link', linkId, 'for', email, '— granted Auto Trading, map needs updating.');
 
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
@@ -197,6 +208,20 @@ module.exports = async function handler(req, res) {
     } else if (!product) {
       report.error = 'UNRECOGNISED_PAYMENT_LINK';
       report.paymentLink = linkId || null;
+    } else if (product === 'prop') {
+      // The order goes in the prop waiting room as a CONFIRMED payment (Stripe's own signature is the
+      // proof the website's return address can never be), FTM staff are told to buy the account, and the
+      // member is emailed that it is on the way. Nothing here touches their plan or their own account.
+      report.prop = await recordProp(admin, email, payerName, session, propSize).catch(e => { console.error('Stripe webhook: prop order failed:', e.message); return 'failed: ' + e.message; });
+      report.granted = !/^failed/.test(String(report.prop));
+      if (!report.granted) report.error = 'PROP_ORDER_FAILED';
+      await alertFtm('FTM prop: account paid for, buy it now', [
+        ['Member', email], ['Account size', propSize + ',000 EUR'], ['Risk profile', String(session.client_reference_id || '-')],
+        ['Paid', ((session.amount_total || 0) / 100) + ' ' + String(session.currency || 'eur').toUpperCase()],
+        ['Recorded', String(report.prop)], ['Checkout', String(session.id)],
+        ['Next', 'Staff console > FTM prop: buy the account at the firm, then move the order on. The member sees every step on their prop page.']
+      ]).catch(() => {});
+      await propEmail(email, payerName, propSize).catch(e => console.error('Stripe webhook: prop email failed:', e.message));
     } else if (product === 'shares') {
       // FTM shares (owner 3 Dec 2026): the buyer becomes (or grows as) a public shareholder in the private shares
       // list, with the payment as an investment; their client area then shows the shareholder page. Not a plan.
@@ -372,6 +397,44 @@ async function recordShares(admin, email, name, session) {
   return units + '% to ' + h.name;
 }
 module.exports.isSharesPayment = isSharesPayment; module.exports.recordShares = recordShares;
+
+/* Writes the paid prop order into the private store. A member who tapped "Take this account" on the
+   website already has a row there marked paid 'claimed'; this confirms that same row rather than making
+   a second one, so one payment is always one account. */
+async function recordProp(admin, email, name, session, size) {
+  const Prop = require('../_lib/prop');
+  const doc = await Prop.get(admin), ref = 'Stripe ' + session.id, now = new Date().toISOString();
+  if (doc.orders.some(o => o.ref === ref)) return 'already recorded';
+  const want = String(email).toLowerCase();
+  const ask = String(session.client_reference_id || '').split('-');
+  const style = ['cons', 'bal', 'grow'].indexOf(ask[1]) !== -1 ? ask[1] : null;
+  const mine = doc.orders.filter(o => o.email === want && o.paid === 'claimed' && o.size === size).sort((a, b) => a.at < b.at ? 1 : -1)[0];
+  if (mine) {
+    mine.paid = 'confirmed'; mine.paidAt = now; mine.ref = ref; if (style) mine.style = style;
+  } else {
+    doc.orders.push({ email: want, size: size, style: style || 'bal', at: now, paid: 'confirmed', paidAt: now, stage: 'paid', ref: ref, note: 'Paid through Stripe' + (name ? ' by ' + name : '') });
+  }
+  await Prop.save(admin, doc, 'stripe');
+  return (mine ? 'confirmed the order of ' : 'new order for ') + want + ' (' + size + 'k, ' + (style || 'bal') + ')';
+}
+module.exports.recordProp = recordProp;
+
+/* What the member gets the moment the payment lands: no redirect back to the website is needed
+   (owner 14 December 2026 - he keeps Stripe's own page after payment), so this email is how they come
+   back. One button, straight to their prop page. */
+async function propEmail(email, name, size) {
+  const Tpl = require('../_lib/passwordEmail');
+  const { sendMail } = require('../_lib/mail');
+  const esc = v => String(v).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const p = t => '<p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#0b1640;">' + t + '</p>';
+  const body = p('Hello' + (name ? ' ' + esc(name.split(' ')[0]) : '') + ',')
+    + p('Your payment for the <b>' + esc(size) + ',000 account</b> has arrived. FTM is buying the account now.')
+    + p('You do not have to do anything. We buy it, connect FTM MACHINE and start trading it for you; your prop page shows every step and, from the first trade, every figure.')
+    + '<table cellpadding="0" cellspacing="0" style="margin:20px 0;"><tr><td style="background:#D4AF37;border-radius:10px;"><a href="https://www.ftmwealthnation.com/?open=prop" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:bold;color:#0b1640;text-decoration:none;">Open my prop page</a></td></tr></table>'
+    + p('While the account is funded you cannot trade on it yourself - the firm allows only FTM\'s connection - so the page has buttons to ask us to withdraw or to stop. We carry it out on the account for you.');
+  await sendMail({ to: email, subject: 'FTM prop: your ' + size + ',000 account is on the way', html: Tpl.shell('Your FTM prop account', body), fromName: 'FTM' });
+  return 'sent';
+}
 
 /* Monthly plan (owner 27 Nov 2026): 99 EUR for 1 month + 1 month free = 2 months active. Recognised by its amount
    (99 EUR, or less with an affiliate discount) until its payment link id is added to the two maps above. */

@@ -178,11 +178,10 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   different account, no route between them - but he can paste the file into his own Claude and build from it.
 - ✅ **FTM prop: the two payment links (sent 14 Dec 2026).** Both are live on the Buy button now: the 100,000 account
   and the 200,000 account each open their own Stripe payment page with the chosen risk profile attached.
-- ⬜ **FTM prop: set where Stripe sends the person after paying (14 Dec 2026, 2 minutes, the flow is not finished
-  without it).** Open each payment link in Stripe, section "After payment", choose "Don't show confirmation page -
-  redirect to your website", and paste https://www.ftmwealthnation.com/?app=1&prop=paid&size=100 on the 100,000 link
-  and https://www.ftmwealthnation.com/?app=1&prop=paid&size=200 on the 200,000 link. Without it the person stops on
-  Stripe's own thank-you page and never reaches the "your prop account is being set up" screen.
+- ✅ **FTM prop: no redirect needed after all (your decision, 14 Dec 2026).** You keep your own page after payment.
+  Stripe now tells the website directly that the payment landed, so FTM records the order, alerts staff to buy the
+  account and emails the member "your account is on the way" with a button straight to their prop page. Nothing to
+  change in Stripe.
 - ⬜ **FTM prop: one price decision.** You said the price depends on whether the person already pays us. Tell me the
   two numbers (for example "new member EUR 1,000, paying member EUR 800") or say "same price for everyone", and I put
   it in.

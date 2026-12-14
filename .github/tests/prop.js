@@ -21,6 +21,21 @@ const perf = fs.readFileSync(__dirname + '/../../performance.html', 'utf8');
 
 ok(/host\.insertBefore\(nav, ?host\.querySelector\('\.nav-earn'\) \|\| ?kyc\)/.test(staff), 'the staff console puts FTM staff above Subscribe and earn and Know Your Customer, never at the bottom');
 ok(/<span>FTM affiliates<\/span>/.test(idx), 'the affiliate item is named FTM affiliates');
+
+/* Owner, 14 December 2026: "FTM prop, FTM affiliate, FTM shares, auto trading, investment ... their plans,
+   their subscriptions, their data are different. Things should not interfere and clash." The one place where
+   they could is the Stripe webhook: every unmapped payment of 400 EUR or more is read as an Auto Trading
+   plan, so a 1,000 EUR prop payment would hand out a plan the member never bought. */
+const hook = fs.readFileSync(__dirname + '/../../api/stripe/webhook.js', 'utf8');
+const propMap = (hook.match(/const PROP_LINK_SIZE = \{[\s\S]*?\};/) || [''])[0];
+ok(/'plink_1UmcRwAZWClTb7yxDiTbWbaO': '100'/.test(propMap), 'the 100,000 payment link is known to be a prop account');
+ok(/'plink_1UmcWKAZWClTb7yxNAngOybQ': '200'/.test(propMap), 'the 200,000 payment link is known to be a prop account');
+ok(/unknownLink = [^\n]*!propSize/.test(hook), 'a prop payment is never treated as an unrecognised link');
+ok(/product = [^\n]*propSize \? 'prop'/.test(hook), 'a prop payment is the prop product, never a plan');
+const propBranch = (hook.match(/product === 'prop'\) \{[\s\S]*?\} else if \(product === 'shares'\)/) || [''])[0];
+ok(propBranch.length > 100, 'the webhook has its own branch for a prop payment');
+ok(!/profiles/.test(propBranch), 'buying a prop account grants no plan in the member profile');
+ok(/recordProp/.test(propBranch) && /propEmail/.test(propBranch), 'the prop payment is recorded and the member is emailed');
 ok(/href="\/\?open=prop"/.test(perf), 'the trust engine carries the Open FTM prop button');
 ok(/open=\(aff\|invest\|prop\)/.test(idx), 'the homepage keeps the prop intent through a sign-up');
 

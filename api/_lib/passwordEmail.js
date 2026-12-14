@@ -116,6 +116,8 @@ function html(kind, o) {
     ? 'After you create your password you go straight into your client area, where you follow the FTM account and your share.'
     : o.product === 'shares'
     ? 'After you create your password you go straight into your client area. Open <b>FTM shares</b> in the menu to see your share, your payments and your dividends.'
+    : o.product === 'prop'
+    ? 'After you create your password you go straight into your client area. Open <b>FTM prop</b> in the menu: it shows your funded account being set up, and then every trade and figure on it.'
     : 'After you create your password you go straight into your client area. Then open the menu (&#8801;) at the top right, click <b>Activate FTM MACHINE</b> and enter your MT5 server, account number and master password. FTM MACHINE starts trading automatically.';
   const code = o.otp
     ? P('Type this code on the FTM page you came from. You stay on that page and go straight in.')
