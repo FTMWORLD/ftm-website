@@ -11,6 +11,13 @@ const STATUS = ['active', 'planned', 'paused', 'ended'];
 const CURS = ['EUR', 'USD', 'GBP', 'NGN'];
 
 const SEED_V = 3;
+/* Owner 14 Dec 2026: "Automatic updates or remove." Every cost counts in every period on its own, with nobody
+   typing anything: a cost with no start date is counted from the day it entered FTM's books (its "added" date),
+   and new costs are stamped with that date the moment they are saved. BUDGET_DATE is the day the FTM budget and
+   the official price pages were read, which is when the first costs entered the books. */
+const BUDGET_DATE = '2026-11-25';
+const today = () => new Date().toISOString().slice(0, 10);
+const startOf = x => x.since || x.added || BUDGET_DATE;
 // Ranges: amount = what FTM pays now (or the lowest), max = what it costs when FTM grows (about 1,000 members).
 // Sources: the FTM budget PDF (FTM FINANCE session, Nov 2026), the owner (Contabo about 33 now), official price pages (25 Nov 2026).
 const SEED = [
@@ -51,7 +58,8 @@ function clean(x) {
     cycle: CYCLES.indexOf(x.cycle) !== -1 ? x.cycle : 'month', status: STATUS.indexOf(x.status) !== -1 ? x.status : 'active',
     renews: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null,
     // owner 2 Dec 2026: start and end dates let the staff console show what FTM paid in any period
-    since: /^\d{4}-\d{2}-\d{2}$/.test(s(x.since, 10)) ? s(x.since, 10) : null,
+    added: /^\d{4}-\d{2}-\d{2}$/.test(s(x.added, 10)) ? s(x.added, 10) : null,
+    since: !x.since_auto && /^\d{4}-\d{2}-\d{2}$/.test(s(x.since, 10)) ? s(x.since, 10) : null,
     until: /^\d{4}-\d{2}-\d{2}$/.test(s(x.until, 10)) ? s(x.until, 10) : null
   };
 }
@@ -61,19 +69,23 @@ function monthly(x, high) {
   if (v == null || x.status === 'ended' || x.status === 'paused') return 0;
   return { month: 1, year: 1 / 12, week: 52 / 12, day: 365 / 12, once: 0 }[x.cycle] * v;
 }
+/* A cost with no start date of its own is counted from the day it entered the books, and says so (since_auto). */
+function dated(items) {
+  return items.map(x => x.since ? x : Object.assign({}, x, { since: startOf(x), since_auto: true }));
+}
 async function get(admin) {
   const f = await P.read(admin, FILE, null);
   if (f && Array.isArray(f.items) && (f.by || f.seed === SEED_V)) {
     const have = new Set(f.items.map(x => String(x.name).toLowerCase())), add = SEED.filter(x => ADD_ALWAYS.indexOf(x.name) !== -1 && !have.has(x.name.toLowerCase()));
-    if (add.length) f.items = f.items.concat(add.map(clean));
-    return f;
+    if (add.length) f.items = f.items.concat(add.map(x => Object.assign(clean(x), { added: today() })));
+    return Object.assign({}, f, { items: dated(f.items) });
   }
-  return { items: SEED.map(clean), updated: null, by: null, seed: SEED_V };
+  return { items: dated(SEED.map(x => Object.assign(clean(x), { added: BUDGET_DATE }))), updated: null, by: null, seed: SEED_V };
 }
 async function save(admin, items, by) {
   if (!Array.isArray(items) || items.length > 500) return { ok: false, error: 'BAD_ITEMS' };
-  const out = { items: items.map(clean), updated: new Date().toISOString(), by: String(by || '') };
+  const out = { items: items.map(x => { const c = clean(x); if (!c.added) c.added = today(); return c; }), updated: new Date().toISOString(), by: String(by || '') };
   await P.write(admin, FILE, out);
   return Object.assign({ ok: true }, out);
 }
-module.exports = { get, save, clean, monthly, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };
+module.exports = { get, save, clean, monthly, startOf, dated, BUDGET_DATE, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };

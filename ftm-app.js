@@ -3226,7 +3226,8 @@
       aff:      {t:'FTM affiliate programme', s:'Earn 10% of every subscription payment of the people you bring to FTM.'},
       prop:     {t:'FTM prop',           s:'FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.'},
       staff:    {t:'FTM staff',          s:'Tools for the FTM team. Customers never see this page.'},
-      earn:     {t:'Subscribe and earn', s:'When our channels start earning, that money comes back to FTM members.'}
+      earn:     {t:'Subscribe and earn', s:'When our channels start earning, that money comes back to FTM members.'},
+      port:     {t:'Portfolio',           s:'Everything you have with FTM, in one place.'}
     };
     function header(name){
       var m=F.metrics(), A=F.data.accounts||[], on=A.filter(function(a){return a.active;})[0];
@@ -3277,6 +3278,7 @@
         if(name==='community' && F.renderCommunity) F.renderCommunity();
         if(name==='prop' && F.renderProp) F.renderProp();
         if(name==='earn' && F.renderEarn) F.renderEarn();
+        if(name==='port' && F.renderPort) F.renderPort();
         drawn[name]=true;
       }catch(e){
         console.error('FTM: '+name+' failed to render, other sections unaffected:', e);

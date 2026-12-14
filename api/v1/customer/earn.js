@@ -18,7 +18,7 @@ const { verifyCustomer } = require('../../_lib/engineClient');
 const P = require('../../_lib/push');
 
 const FILE = 'staff/earn.json';
-const NETS = ['facebook', 'instagram', 'tiktok', 'youtube', 'linkedin', 'telegram', 'x'];
+const NETS = ['community', 'facebook', 'instagram', 'tiktok', 'youtube', 'linkedin', 'telegram', 'x'];
 const mail = v => { const e = String(v == null ? '' : v).trim().toLowerCase().slice(0, 160); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : ''; };
 const when = v => { const d = new Date(String(v || '')); return isFinite(+d) ? d.toISOString() : null; };
 

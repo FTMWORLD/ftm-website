@@ -70,13 +70,47 @@ const GOLD = /#D4AF37|#E3B62F/;
         head: (document.getElementById('pageTitle') || {}).textContent || '' };
     });
     ok(!errs.length, name + ': no script errors' + (errs.length ? ' (' + errs[0] + ')' : ''));
-    ok(v.n === 7, name + ': all seven FTM channels are on the page (' + v.n + ')');
+    ok(v.n === 8, name + ': all eight FTM channels are on the page, FTM Community included (' + v.n + ')');
+    ok(v.nets[0] === 'community', name + ': our own feed comes first (' + v.nets.join(',') + ')');
     ok(v.posters === v.n && v.words === v.n, name + ': every one has its picture and its line, like a film shelf');
     ok(v.follow === v.n && v.share === v.n, name + ': every one can be followed and shared');
-    ok(v.links.every(h => /^https:\/\//.test(h)), name + ': every Follow opens the real channel');
+    ok(v.links.filter(h => h).every(h => /^https:\/\//.test(h)), name + ': every Follow opens the real channel');
+    // FTM Community is our own page, so its Follow opens the Community view instead of leaving the site.
+    const comm = await p.evaluate(async () => {
+      const b = document.querySelector('#earnView .ea-card[data-net="community"] [data-go]');
+      if (!b) return { err: 'no button' };
+      b.click(); await new Promise(r => setTimeout(r, 700));
+      const on = document.querySelector('#appView .app-nav-item.is-on');
+      return { tag: b.tagName, view: on ? on.dataset.view : '' };
+    });
+    ok(comm.tag === 'BUTTON' && comm.view === 'community', name + ': following our own feed opens the Community page (' + JSON.stringify(comm) + ')');
     ok(/money comes back to FTM members/i.test(v.text), name + ': the page says why to follow — the money comes back to FTM members');
     ok(v.over === 0 && v.scrollW <= v.docW + 1, name + ': nothing hangs off the screen');
     ok(/Subscribe and earn/i.test(v.head), name + ': the page carries its own heading (' + v.head + ')');
+
+    /* Owner, 14 December 2026: "dashboard should have an arrow, this drop down arrow. When you drop it
+       down, then you can see accounts, performance ... so that it can give space for other things below."
+       On a phone the menu is one scrolling row, so the group stays flat there. */
+    const nav = await p.evaluate(async () => {
+      const g = document.getElementById('navDash'), sub = document.getElementById('navDashSub');
+      if (!g || !sub) return { err: 'no group' };
+      const kids = [...sub.querySelectorAll('.app-nav-item')].map(b => b.dataset.view);
+      const all = [...document.querySelectorAll('#appView .app-nav .app-nav-item')].map(b => b.dataset.view);
+      const open0 = Math.round(sub.getBoundingClientRect().height);
+      const ar = g.querySelector('.nav-ar');
+      let shut = null, again = null;
+      if (ar && getComputedStyle(ar).display !== 'none') {
+        ar.click(); await new Promise(r => setTimeout(r, 500));
+        shut = Math.round(sub.getBoundingClientRect().height);
+        ar.click(); await new Promise(r => setTimeout(r, 500));
+        again = Math.round(sub.getBoundingClientRect().height);
+      }
+      return { kids, all, open0, shut, again, phone: !(ar && getComputedStyle(ar).display !== 'none') };
+    });
+    ok(nav.kids.join(',') === 'accounts,perf,calendar,sessions', name + ': Accounts, Performance, Calendar and Sessions sit under Dashboard (' + nav.kids.join(',') + ')');
+    ok(nav.all.indexOf('port') === 0 && nav.all.indexOf('metrics') === 1 && nav.all.indexOf('board') === 6, name + ': the menu keeps its order (' + nav.all.slice(0, 7).join(',') + ')');
+    if (nav.phone) ok(nav.all.length >= 12, name + ': on a phone every item stays in the one scrolling row (' + nav.all.length + ')');
+    else ok(nav.open0 > 40 && nav.shut === 0 && nav.again > 40, name + ': the arrow closes and opens the group (' + [nav.open0, nav.shut, nav.again].join(' > ') + ')');
     await c.close();
   }
   await b.close();
