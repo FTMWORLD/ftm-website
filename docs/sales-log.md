@@ -29,6 +29,47 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 14 December 2026 (sales loop) - 49 translated homepages that search engines were never told about
+
+**What was wrong.** The site has spoken 49 languages for weeks, and `?lang=fr`, `?lang=yo`, `?lang=hi` all
+render a fully translated homepage: headline, buttons, every figure. Checked tonight: `/?lang=yo` returns
+"Dokowo loni, Daabo bo ola" with `<html lang="yo">`. But every one of those pages carried
+`<link rel="canonical" href="https://www.ftmwealthnation.com/">` - it told Google "I am a duplicate of the
+English page, do not index me" - and the site map listed four English URLs and nothing else. There was no
+hreflang anywhere on the site. So forty-nine finished translations were invisible in search: a person
+searching in French, Portuguese, Hindi or Yoruba could not find FTM, however well the page would have
+answered them.
+
+**The fix.** No new text, no design change, nothing the owner has to decide.
+- The head of index.html now carries 51 `<link rel="alternate" hreflang>` lines: English, the 49 languages,
+  and x-default. Because every language is served from the same file, each language page automatically
+  links back to every other, which is what Google requires before it will trust the set.
+- A short script in the head makes each language page canonical to itself (`?lang=fr` canonicalises to
+  `?lang=fr`, not to the root) and moves `og:url` with it. It only accepts a code that is already one of the
+  hreflang links, so an invented `?lang=zz9` cannot change anything.
+- sitemap.xml now lists the 49 language homepages so Google finds them, and no longer submits terms.html and
+  privacy.html, which are both `noindex` (submitting them only earns a "Submitted URL marked noindex" error
+  in Search Console).
+
+**Measured how.** Google Search Console: impressions and clicks by country and by page over the coming
+weeks, and sign-ups by source. The ceiling is large and the cost was one head block.
+
+**Test.** .github/tests/hreflang.js (51 assertions, in buttons.yml): the hreflang set equals the language
+files exactly, no duplicates, no language we do not have, every href absolute and on our own domain, the
+site map in step, and in a real browser at laptop and phone size for fr, yo and zh-tw: the page declares its
+own language, canonicalises to itself, moves og:url with it, carries all 51 alternates, and an invented code
+changes nothing.
+
+**Not done, and why.** The run began on the pricing section, which shows no price at all ("Sale: up to 50%
+off" with no figure). That is the owner's explicit decision of 9 December - "already when you click on
+Activate FTM MACHINE you get to see the pricing range, so you don't need to show it here already" - and
+.github/tests/price-line.js enforces it. The work was reverted untouched. The picker behind the button is
+good: 999 EUR struck through, 499 EUR, about 42 EUR a month, +1 extra month, card, USDT and Bitcoin.
+
+**Health at the start of the run.** Homepage, trust engine and client area all 200 with no script errors;
+the last GitHub Actions runs on main all green. First visit on a throttled phone (slow 4G, 4x CPU):
+first paint 1.24 s, largest paint 2.52 s, 167 KB over 16 requests. Speed is not what is costing us sign-ups.
+
 ## 13 December 2026 (owner) - the section bar now fills the width instead of sitting in the middle
 
 The owner looked at it on a laptop: the chips were centred with dead space at both ends and "8 FTM prop" was
