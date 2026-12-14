@@ -29,6 +29,51 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.
 
+## 14 December 2026 (sales loop, late morning) - a person who sees a video and searches our name later
+
+Our only traffic is social. The path that matters is: someone watches a TikTok or a reel, does not tap
+anything, and three days later types "FTM Wealth Nation" into Google. Until today nothing on the site told a
+search engine that ftmwealthnation.com, the TikTok account, the Instagram account, the YouTube channel, the
+Facebook page, the LinkedIn page, the Telegram channel and the X account are one company. Every public page
+had Open Graph and Twitter cards, which are for the preview when a link is pasted, and no structured data at
+all - not one application/ld+json block anywhere in index.html, performance.html, terms.html or privacy.html.
+
+So the brand search had nothing to anchor it: no logo beside the result, no company record, and no connection
+between the site and the accounts the person actually saw. That is the whole value of a social post walked
+backwards.
+
+The homepage now carries one JSON-LD graph of three nodes, built only from facts the page already states in
+public:
+
+- the company: Follow The Market Ltd, company number 7309997 (the same number as the footer), trading since
+  2021, the 512 px FTM mark as its logo, "Invest today, secure tomorrow." as its slogan, and sameAs pointing
+  at all seven social profiles the footer links to;
+- the site: its name, its publisher, and the 50 languages we actually ship, taken from the same i18n files
+  that feed the hreflang set added yesterday;
+- the page itself, tied to both.
+
+The trust engine carries a smaller graph pointing at the same company record, so the two pages read as one
+site. terms.html and privacy.html get none: both are noindex, so it would be data no one reads.
+
+Two things were needed to make it true rather than decorative:
+
+- A ?lang= page must describe itself. The small script that already repairs the canonical and og:url for the
+  49 translated homepages now also rewrites the WebPage node, so /?lang=fr says it is the French page in
+  French, not a copy of the English root. A code we do not have (?lang=zz9) changes nothing.
+- No performance figure appears anywhere in the structured data, and the test fails if one ever does. Backtest
+  percentages belong on the page where their method is shown, not in metadata a search engine may reprint
+  stripped of context.
+
+Nothing moved on screen: this is head metadata, and the layout is byte for byte what it was.
+
+Test .github/tests/structured-data.js (62 checks, laptop and phone): the data parses in the file and in the
+browser; the company number matches the footer; the logo is on our domain, exists and is at least 112 px;
+sameAs is exactly the set of social links in the page, so the two can never drift apart; the language list is
+exactly the language files; the noindex pages carry none; no percentage can creep in; and on ?lang=fr and
+?lang=yo the structured data, the canonical and the declared language all agree, on an iPhone and on a laptop.
+Measure: brand searches and impressions in Search Console once the owner has verified the site, and sign-ups
+with no start= source (the people who arrive by searching the name).
+
 ## 14 December 2026 (sales loop, early) - the section bar was making the page jump 45 px under the reader
 
 **Red CI first.** The Client area buttons run on main failed on month-popup-card.js: "closing returns to the
