@@ -111,24 +111,14 @@ function slimAccount(a) {
     tier: a.risk_tier || null, mode: a.trade_mode || null, validated: a.last_validated_at || null, vstart: a.validation_started_at || null, vdelay: a.validation_delay_text || a.validation_delay_reason || null,
     view_only: !!(a.view_only || a.preview) };
 }
-function stripeKey() { return process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY || process.env.STRIPE_RESTRICTED_KEY || ''; }
-async function stripePayments(since) {
-  const key = stripeKey(); if (!key) return null;
-  const out = []; let after = null;
-  for (let i = 0; i < 30; i++) {
-    const url = 'https://api.stripe.com/v1/checkout/sessions?limit=100&created[gte]=' + Math.floor(since / 1000) + (after ? '&starting_after=' + after : '');
-    const r = await within(8000, fetch(url, { headers: { Authorization: 'Bearer ' + key } })); if (!r.ok) break; const j = await r.json();
-    (j.data || []).forEach(s => { if (s.status === 'complete' && (s.payment_status === 'paid' || s.payment_status === 'no_payment_required')) out.push({ id: s.id, at: new Date(s.created * 1000).toISOString(), amount: (s.amount_total || 0) / 100, currency: String(s.currency || '').toUpperCase(), email: (s.customer_details && s.customer_details.email) || s.customer_email || '', link: s.payment_link || null }); });
-    if (!j.has_more || !j.data.length) break; after = j.data[j.data.length - 1].id;
-  }
-  return out;
-}
+const Rev = require('../_lib/revenue');
+const stripeKey = Rev.stripeKey, stripePayments = Rev.stripePayments;
 async function stripeFor(email) {
   const key = stripeKey(); if (!key) return null;
   try { const r = await within(8000, fetch('https://api.stripe.com/v1/checkout/sessions?limit=20&customer_details[email]=' + encodeURIComponent(email), { headers: { Authorization: 'Bearer ' + key } })); if (!r.ok) return null; const j = await r.json();
     return (j.data || []).map(s => ({ at: new Date(s.created * 1000).toISOString(), amount: (s.amount_total || 0) / 100, currency: String(s.currency || '').toUpperCase(), status: s.status, paid: s.payment_status })); } catch (e) { return null; }
 }
-function planOf(link) { try { const W = require('../stripe/webhook.js'); const p = (W.PAYMENT_LINK_PRODUCT || {})[link]; if (!p) return 'Other'; if (p === 'invest') return 'Investment'; const m = (W.PLAN_MONTHS || {})[link]; return m === null ? 'Lifetime' : m >= 60 ? '5 Years' : 'Annual'; } catch (e) { return 'Other'; } }
+const planOf = Rev.planOf;
 
 async function crawl(admin, force) {
   const cached = await P.read(admin, CRAWL, null);
@@ -236,6 +226,7 @@ module.exports = async function handler(req, res) {
     const op = String(body.op || ''), by = me.email;
     const my = await StaffLib.perms(admin, me, role), can = p => my.indexOf(p) !== -1;
     if ((op === 'team_add' || op === 'team_role' || op === 'team_remove') && !can('team')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    if ((op === 'team_pay' || op === 'team_paid') && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'team_perms') {
       if (role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
       const e = String(body.email || '').trim().toLowerCase(), T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
@@ -252,18 +243,8 @@ module.exports = async function handler(req, res) {
        Cached for ten minutes; {force:true} reads Stripe again. */
     if (op === 'fin_rev') {
       if (!can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
-      const FinLib = require('../_lib/finance'), KEY = 'staff/fin-rev.json';
-      const cached = await P.read(admin, KEY, null);
-      if (!body.force && cached && Date.now() - Date.parse(cached.at) < 10 * 60e3) return res.status(200).json(Object.assign({ ok: true, split: FinLib.SPLIT }, cached));
-      const since = Date.UTC(new Date().getUTCFullYear() - 3, 0, 1);
-      const stripeAll = await stripePayments(since);
-      const usdtAll = await require('../_lib/usdt').paymentsList(admin).catch(() => []);
-      if (stripeAll === null && !usdtAll.length) return res.status(200).json({ ok: true, split: FinLib.SPLIT, list: null, at: new Date().toISOString(), reason: 'NO_STRIPE_KEY' });
-      const list = (stripeAll || []).concat(usdtAll)
-        .map(x => ({ at: x.at, amount: x.amount, currency: x.currency, plan: x.plan || planOf(x.link), via: x.via || 'Stripe' }))
-        .sort((a, b) => b.at.localeCompare(a.at));
-      const out = { at: new Date().toISOString(), list };
-      try { await P.write(admin, KEY, out); } catch (e) { console.error('staff fin_rev write', e.message); }
+      const FinLib = require('../_lib/finance');
+      const out = await require('../_lib/revenue').payments(admin, !!body.force);
       return res.status(200).json(Object.assign({ ok: true, split: FinLib.SPLIT }, out));
     }
     // FTM board (owner 2 Dec 2026): shareholders; owners only
@@ -460,9 +441,10 @@ module.exports = async function handler(req, res) {
     if (op === 'team') {
       const T = await StaffLib.team(admin, true), users = await allUsers(admin), byMail = {}; users.forEach(u => { if (u.email) byMail[u.email.toLowerCase()] = u; });
       const row = (e, r, fixed, extra) => { const u = byMail[e]; return Object.assign({ email: e, role: r, fixed: !!fixed, has_login: !!u, confirmed: !!(u && u.email_confirmed_at), last_login: u ? u.last_sign_in_at || null : null }, extra || {}); };
-      const list = StaffLib.owners().map(e => row(e, 'owner', true)).concat(T.filter(m => StaffLib.owners().indexOf(m.email) === -1).map(m => row(m.email, m.role, false, { name: m.name || '', added_by: m.by || '', added_at: m.at || null, perms: m.perms || [] })));
+      const pay = m => can('finance') ? { salary: m.salary || null, paid: Array.isArray(m.paid) ? m.paid : [] } : {};
+      const list = StaffLib.owners().map(e => row(e, 'owner', true, pay(T.find(m => m.email === e) || {}))).concat(T.filter(m => StaffLib.owners().indexOf(m.email) === -1).map(m => row(m.email, m.role, false, Object.assign({ name: m.name || '', added_by: m.by || '', added_at: m.at || null, perms: m.perms || [] }, pay(m)))));
       users.forEach(u => { const e = String(u.email || '').toLowerCase(); if (/@ftmwealthnation\.com$/.test(e) && !list.some(x => x.email === e)) list.push(row(e, 'staff', true)); });
-      return res.status(200).json({ ok: true, me: by, members: list, perms: StaffLib.PERMS });
+      return res.status(200).json({ ok: true, me: by, members: list, perms: StaffLib.PERMS, pay: can('finance') });
     }
     if (op === 'team_add' || op === 'team_role' || op === 'team_remove') {
       const e = String(body.email || '').trim().toLowerCase(), r = ['owner', 'staff', 'support'].indexOf(body.role) !== -1 ? body.role : 'support';
@@ -493,6 +475,38 @@ module.exports = async function handler(req, res) {
       else { await Notices.custom(admin, u, { subject: 'You now have access to the FTM staff console', title: 'Welcome to the FTM team', text: 'You were added to the FTM staff console as ' + r + '.\n\nLog in as usual: the menu now shows FTM staff.', button: 'Open FTM', link: 'https://www.ftmwealthnation.com/' }); msg = e + ' was added as ' + r + '. They see FTM staff at their next login.'; }
       await logIt(admin, by, 'team_add', e, r);
       return res.status(200).json({ ok: true, message: msg });
+    }
+
+    /* What FTM pays a member of staff (owner 15 December 2026: the Portfolio shows "from FTM staff. That is if you
+       are a paid staff. If not, it shows 0"). The salary and every payment live on the person's own row in the
+       private staff document; the member reads only their own row, through /api/v1/customer/pay. */
+    if (op === 'team_pay' || op === 'team_paid') {
+      const e = String(body.email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return res.status(400).json({ ok: false, error: 'EMAIL_INVALID' });
+      const T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
+      if (i === -1) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      const cur = ['EUR', 'USD', 'GBP', 'NGN'].indexOf(String(body.cur || '').toUpperCase()) !== -1 ? String(body.cur).toUpperCase() : 'EUR';
+      const amt = body.amount === '' || body.amount == null ? null : Math.round(Math.max(0, +body.amount || 0) * 100) / 100;
+      if (op === 'team_pay') {
+        const cyc = ['month', 'year', 'week', 'once'].indexOf(body.cycle) !== -1 ? body.cycle : 'month';
+        const was = T[i].salary ? T[i].salary.amount + ' ' + T[i].salary.cur + ' a ' + T[i].salary.cycle : 'nothing';
+        T[i] = Object.assign({}, T[i], { salary: amt == null ? null : { amount: amt, cur: cur, cycle: cyc } });
+        await StaffLib.saveTeam(admin, T);
+        const now = amt == null ? 'nothing' : amt + ' ' + cur + ' a ' + cyc;
+        await logIt(admin, by, 'team_pay', e, now);
+        await changed(admin, by, 'staff_pay', e, was, now, 'What FTM pays this person for their work');
+        return res.status(200).json({ ok: true, message: amt == null ? e + ' is not paid a salary now.' : 'FTM pays ' + e + ' ' + now + '.' });
+      }
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date || '')) ? String(body.date) : new Date().toISOString().slice(0, 10);
+      if (amt == null || amt <= 0) return res.status(400).json({ ok: false, error: 'AMOUNT_NEEDED' });
+      const paid = (Array.isArray(T[i].paid) ? T[i].paid : []).slice(0, 400);
+      paid.push({ date: date, amount: amt, cur: cur, note: clean(body.note, 200), by: by, at: new Date().toISOString() });
+      paid.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      T[i] = Object.assign({}, T[i], { paid: paid });
+      await StaffLib.saveTeam(admin, T);
+      await logIt(admin, by, 'team_paid', e, amt + ' ' + cur + ' on ' + date);
+      await changed(admin, by, 'staff_paid', e, '', amt + ' ' + cur + ' on ' + date, clean(body.note, 200));
+      return res.status(200).json({ ok: true, message: 'Paid ' + amt + ' ' + cur + ' to ' + e + ' on ' + date + '.' });
     }
 
     if (op === 'dashboard') {

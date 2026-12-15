@@ -20,17 +20,55 @@ const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').
 const num = v => { if (v === '' || v == null) return null; const x = +v; return isFinite(x) ? Math.round(x * 100) / 100 : null; };
 const date = v => { const d = s(v, 10); return /^\d{4}-\d{2}(-\d{2})?$/.test(d) || /^--\d{2}-\d{2}$/.test(d) ? d : null; };
 const cur = v => CURS.indexOf(String(v || '').toUpperCase()) !== -1 ? String(v).toUpperCase() : 'EUR';
+const GROUPS = ['principal', 'public', 'early'];
 const keep = x => /^[a-z0-9]{4,12}$/.test(String(x || '')) ? String(x) : id();
 const CLEAN = {
-  holders: x => { const e = s(x.email, 160).toLowerCase(), sh = num(x.share); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', group: x.group === 'public' ? 'public' : 'principal', share: sh != null && sh >= 0 && sh <= 100 ? sh : null, since: date(x.since), serial: s(x.serial, 12), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', birthday: date(x.birthday), role: s(x.role, 60), unit: s(x.unit, 60), note: s(x.note, 400) }; },
+  holders: x => { const e = s(x.email, 160).toLowerCase(), sh = num(x.share), ls = num(x.lost); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', group: GROUPS.indexOf(x.group) !== -1 ? x.group : 'principal', share: sh != null && sh >= 0 && sh <= 100 ? sh : null, since: date(x.since), serial: s(x.serial, 12), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', birthday: date(x.birthday), role: s(x.role, 60), unit: s(x.unit, 60), lost: ls != null && ls >= 0 ? ls : null, lostCur: cur(x.lostCur), note: s(x.note, 400) }; },
   investments: x => ({ id: keep(x.id), holder: s(x.holder, 12), date: date(x.date), amount: num(x.amount), cur: cur(x.cur), note: s(x.note, 200) }),
   payouts: x => ({ id: keep(x.id), holder: s(x.holder, 12), date: date(x.date), amount: num(x.amount), cur: cur(x.cur), kind: ['dividend', 'birthday bonus', 'payout'].indexOf(x.kind) !== -1 ? x.kind : 'payout', note: s(x.note, 200) }),
   prices: x => ({ id: keep(x.id), year: /^\d{4}$/.test(String(x.year)) ? String(x.year) : '', price: num(x.price), cur: cur(x.cur), note: s(x.note, 200) }),
   rules: x => ({ id: keep(x.id), text: s(x.text, 300) }),
+  claims: x => { const e = s(x.email, 160).toLowerCase(), ls = num(x.lost); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', lost: ls != null && ls >= 0 ? ls : null, cur: cur(x.cur), when: date(x.when), proof: s(x.proof, 300), status: ['pending', 'verified', 'rejected'].indexOf(x.status) !== -1 ? x.status : 'pending', holder: s(x.holder, 12), by: s(x.by, 160), at: s(x.at, 40), note: s(x.note, 300) }; },
   events: x => ({ id: keep(x.id), title: s(x.title, 100) || 'Event', date: date(x.date), rule: x.rule === 'last-saturday-december' ? x.rule : '', status: ['planned', 'decided', 'done', 'not yet decided'].indexOf(x.status) !== -1 ? x.status : 'planned', note: s(x.note, 300) }),
   seats: x => { const e = s(x.email, 160).toLowerCase(), o = +x.order; return { id: keep(x.id), title: s(x.title, 60) || 'Seat', short: s(x.short, 8), name: s(x.name, 80), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', unit: s(x.unit, 80), candidates: s(x.candidates, 200), memoriam: s(x.memoriam, 120), note: s(x.note, 300), order: isFinite(o) ? Math.max(0, Math.min(99, Math.round(o))) : 50 }; }
 };
 const KEYS = Object.keys(CLEAN);
+/* Owner 15 December 2026: "there are a group of people who lost money in FTM when we were having different
+   passions that we are failing ... they will be part of people who I will give them 10% of FTM public shares.
+   All of them join together equal to 10%. So when ... money is allocated, 10% of the public share dividend
+   goes to them and the shares amongst them. And they see it in their portfolio."
+   So the early members are a third group of holders. The public pot (the share of every euro the board's rule
+   gives the public holders) is divided EARLY_PCT to the early group and the rest to the ordinary public
+   holders. Inside the early group each member's part follows what they lost, and an equal part where no loss
+   is recorded, so nobody is left out by a missing figure. */
+const EARLY_PCT = 10;
+/* What one holder gets of their group's pot, as a percentage of that pot. */
+function sliceOf(holders, h) {
+  const list = (holders || []).filter(x => x.group === h.group);
+  if (h.group === 'early') {
+    const lost = list.reduce((a, x) => a + (+x.lost > 0 ? +x.lost : 0), 0);
+    if (lost > 0 && +h.lost > 0) return Math.round(+h.lost / lost * 10000) / 100;
+    if (lost > 0) return 0;
+    return list.length ? Math.round(1 / list.length * 10000) / 100 : 0;
+  }
+  const tot = list.reduce((a, x) => a + (+x.share > 0 ? +x.share : 0), 0);
+  return tot > 0 && +h.share > 0 ? Math.round(+h.share / tot * 10000) / 100 : 0;
+}
+/* The share of every euro FTM takes in that reaches this holder's group, before their own slice of it. */
+function groupPctOf(group, split) {
+  const pct = k => { if (Array.isArray(split)) { const r = split.filter(s => s.key === k)[0]; return r ? +r.pct || 0 : 0; } return +(split && split[k]) || 0; };
+  const pub = pct('public');
+  if (group === 'early') return Math.round(pub * EARLY_PCT) / 100;
+  if (group === 'public') return Math.round(pub * (100 - EARLY_PCT)) / 100;
+  return pct('principal');
+}
+/* The name a group carries on a page. */
+function groupName(group, split) {
+  if (group === 'early') return 'Founding members';
+  const k = group === 'public' ? 'public' : 'principal';
+  if (Array.isArray(split)) { const r = split.filter(s => s.key === k)[0]; return r ? r.name : k; }
+  return k;
+}
 function clean(doc) { const out = {}; KEYS.forEach(k => { out[k] = (Array.isArray(doc && doc[k]) ? doc[k] : []).slice(0, 2000).map(CLEAN[k]); }); return out; }
 /* The seats FTM is run from (owner 13 Dec 2026). Titles only. No person is ever named in this file: THIS
    REPOSITORY IS PUBLIC, and the board, its candidates and its late members are the company's own business. The
@@ -51,7 +89,7 @@ async function get(admin) {
   const f = await P.read(admin, FILE, null);
   if (f && Array.isArray(f.holders) && !f.holders.some(h => h.unit)) {
     // owner 2 Dec 2026: the family is one principal row, The Ubakas, that opens to each member (Gospel included)
-    f.holders.forEach(h => { if (h.group !== 'public' && (/ubaka/i.test(h.name) || /^gospel$/i.test(String(h.name).trim()) || /The Ubakas/.test(h.note || ''))) { h.unit = 'The Ubakas'; if (/^gospel$/i.test(String(h.name).trim())) h.name = 'Gospel Ubaka'; } if (h.group !== 'public') h.name = String(h.name).replace(/\s*\([^)]*\)\s*$/, ''); });
+    f.holders.forEach(h => { if (h.group === 'principal' && (/ubaka/i.test(h.name) || /^gospel$/i.test(String(h.name).trim()) || /The Ubakas/.test(h.note || ''))) { h.unit = 'The Ubakas'; if (/^gospel$/i.test(String(h.name).trim())) h.name = 'Gospel Ubaka'; } if (h.group === 'principal') h.name = String(h.name).replace(/\s*\([^)]*\)\s*$/, ''); });
   }
   if (f && Array.isArray(f.holders)) { if (!Array.isArray(f.seats) || !f.seats.length) f.seats = SEATS.map(CLEAN.seats); return f; }
   return Object.assign(EMPTY(), { updated: null, by: null });
@@ -66,4 +104,4 @@ async function save(admin, doc, by) {
 async function people(admin) { const d = await get(admin); return (d.holders || []).filter(h => h.email && h.birthday).map(h => ({ name: h.name, email: h.email, birthday: h.birthday })); }
 /* The Board tab shows the seats to every member of staff; share figures stay behind the "shares" right. */
 async function seats(admin) { const d = await get(admin); return (d.seats || []).slice().sort((a, b) => a.order - b.order); }
-module.exports = { get, save, clean, people, seats, SEATS, FILE, KEYS };
+module.exports = { get, save, clean, people, seats, sliceOf, groupPctOf, groupName, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };

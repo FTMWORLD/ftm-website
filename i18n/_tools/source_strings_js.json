@@ -4782,5 +4782,53 @@
   [
     "{n} given",
     "js"
+  ],
+  [
+    "FTM staff",
+    "js"
+  ],
+  [
+    "What FTM pays you for your work.",
+    "js"
+  ],
+  [
+    "Salary",
+    "js"
+  ],
+  [
+    "Paid so far",
+    "js"
+  ],
+  [
+    "a month",
+    "js"
+  ],
+  [
+    "a year",
+    "js"
+  ],
+  [
+    "Share of FTM income",
+    "js"
+  ],
+  [
+    "Money FTM has taken in",
+    "js"
+  ],
+  [
+    "Your part",
+    "js"
+  ],
+  [
+    "{pct}% of every euro FTM takes",
+    "js"
+  ],
+  [
+    "Counted again every time you open this page.",
+    "js"
+  ],
+  [
+    "Founding member",
+    "js"
   ]
 ]

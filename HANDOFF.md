@@ -209,6 +209,39 @@ paid for the day.
 - Test: `.github/tests/earn-daily.js` (the arithmetic, the member door and every no-skipping rule, the
   staff ops and permissions, the page, the cards and the player at 1440/390/360). It replaces
   `data/community-schedule.json` with its own plan, so it never depends on what we happen to be posting.
+## 00i. Everything a member has with FTM, and the founding members (15 December 2026)
+Owner, 15 December: "portfolio should show the total money you have from different places ... from FTM shares, from
+FTM affiliates, from FTM Pro, from FTM staff ... If not, it shows 0 ... It shows everything, categorizing them", and
+"every euro divided, you should share it to allocation of funds ... principal shareholders get 100 euro, which is 10%
+... that 10% is then shared according to the share owners ... Then they see their share in their pages and in their
+portfolios", and about the people who lost money in the early years: "they will be part of people who I will give them
+10% of FTM public shares. All of them join together equal to 10% ... And they see it in their portfolio."
+
+- **The Portfolio always lists all eight parts of FTM** (index.html `sources()`): Auto Trading, Investment, FTM shares,
+  FTM affiliates, FTM prop, FTM staff, Earn daily, Subscribe and earn. A part a member does not have reads nothing; it
+  is never left out, because the empty line is what tells them FTM has more for them. Every new part of FTM gets its
+  row and its check in `.github/tests/own-money.js`.
+- **Where the money figures come from.** One request per part, each the part's own endpoint, converted with the `fx`
+  the page already loads. `/api/v1/customer/pay` is new: a member reads only their own row of the private staff
+  document (salary and every payment). Nobody can read anyone else's.
+- **A shareholder's share of FTM's income.** `/api/v1/shares` now answers an `income` block: what FTM has taken in
+  (`api/_lib/revenue.js`, the same payments the board finance page reads, money only, never a payer), the share of
+  every euro their group is given by `SPLIT` in `api/_lib/finance.js`, and their own part of that group's pot. Their
+  own page counts each currency as it came in, so no exchange rate is ever guessed; the Portfolio row converts.
+- **The founding members** are a third group of holders, `group: 'early'`, with `lost` and `lostCur` on the row. They
+  hold `EARLY_PCT` (10) of the public pot; the ordinary public holders then share the other 90%. Inside the group each
+  part follows what the person lost, and an equal part where no figure is recorded, so a missing figure never leaves
+  somebody out. The maths is in `api/_lib/board.js` (`sliceOf`, `groupPctOf`, `groupName`) and nowhere else.
+- **How a person becomes one.** They tell FTM from their own client area, under FTM shares ("Were you with FTM in the
+  early years?"), which files a `claims` row through `/api/v1/customer/claim`: one per person, no second claim, and
+  nothing is decided by the website. The owner opens the console, Shares tab, "Founding members", and either makes
+  them a founding member (which writes the holder row) or marks them as not one of them. Both are recorded.
+- **Editing the shares no longer drops the board.** The console used to save only the collections it has a form for,
+  so the executive board's seats were rebuilt empty after any shares edit. It now carries `seats` and `claims` through
+  every save.
+- **What FTM pays its staff.** `team_pay` sets a person's salary, `team_paid` records a payment; both need the finance
+  right, both ride on `logIt` and `changed`, and the Team table carries them for whoever may see FTM's money.
+
 ## 00f. Where the staff console gets a country from (11 December 2026)
 
 The board's "Where FTM is growing", "Where to find them" and "Do they stay?" cards (ftm-staff.js geoCard,
