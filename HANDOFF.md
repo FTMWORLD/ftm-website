@@ -156,6 +156,37 @@ this section wins.
 
 ---
 
+## 00h. Earn daily: how a day turns into money (15 December 2026)
+
+Subscribe and earn now holds two ways to earn. The old one is the follow record (`api/v1/customer/earn.js`,
+`staff/earn.json`): when our channels get monetised, that money comes back to the members who followed.
+The new one is Earn daily, a job: a member does the media support on FTM's own accounts every day and is
+paid for the day.
+
+- Model and arithmetic: `api/_lib/earnday.js`. A day pays `rate x (stars earned / stars available)`. Each
+  action is one star (follow, like, comment, share, repost). On a date in `quiet` FTM published nothing, so
+  only the follow star is available and a full-but-smaller card still pays the whole day.
+- The follow star is permanent and is FTM's to give: it is written automatically each day, but only for a
+  member whose `following` list someone has filled in by eye. A member tapping it is refused
+  (`FOLLOW_IS_CHECKED_BY_FTM`).
+- Three states, and the words match what we really know: `auto` (a machine checked it), `declared` (the
+  member says so - it counts and is paid unless a reviewer rejects it), `rejected`. Never call anything on
+  this page proof. No network will tell us who liked or followed; on our own posts they do tell us who
+  commented, so the comment star is the first one a machine can take over. Cheapest next integrations: a
+  YouTube Data API key (`commentThreads`), then Telegram (we already hold `TELEGRAM_BOT_TOKEN`).
+- Member door: `api/v1/customer/earn-daily.js` (GET the dashboard; POST join / handles / star / undo). A
+  member can only ever write their own rows, only for today, only for an action available today.
+- Console: staff ops `earn_list`, `earn_person`, `earn_status`, `earn_reject`, `earn_quiet`, `earn_pay`,
+  `earn_rate` in `api/v1/staff.js`, page in `ftm-staff.js`. Opening a place, setting a rate and paying are
+  `finance` only; checking and rejecting a star is for anyone on the team. Every decision goes to the
+  permanent record.
+- Everything about a person lives in the private bucket at `staff/earn-daily.json`. Never in this
+  repository: it carries names, usernames and money.
+- Test: `.github/tests/earn-daily.js` (arithmetic, the member door, the staff ops, the page at 1440/390/360).
+- Still open with the owner: the signed contract pays EUR 1 all-or-nothing per completed day, which the
+  stars design replaces with pro rata, so it needs a short addendum; and a duty to follow and stay
+  following the official FTM accounts should be written into it.
+
 ## 00f. Where the staff console gets a country from (11 December 2026)
 
 The board's "Where FTM is growing", "Where to find them" and "Do they stay?" cards (ftm-staff.js geoCard,

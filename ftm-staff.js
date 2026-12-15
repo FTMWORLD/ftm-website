@@ -27,8 +27,8 @@
   function toEUR(amount,cur){ if(!FX||!FX.rates) return null; var r=FX.rates, c=String(cur||'').toUpperCase(); if(!r[c]||!r.EUR) return null; return amount/r[c]*r.EUR; }
   function flash(el,msg,bad){ el.className='stf-out'+(bad?' bad':''); el.innerHTML=msg; }
   function remove(){ var wasOn=!!(view&&!view.hidden); if(nav) nav.remove(); if(view) view.remove(); nav=view=null; D=null; if(wasOn&&F().showView) F().showView('metrics'); }
-  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['activity','Activity']];
-  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['earnday','Earn daily'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['activity','Activity']];
+  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',earnday:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
   function foldCards(root,openRe){ if(!root) return; [].slice.call(root.querySelectorAll('.app-card.stf-card')).forEach(function(c){ if(c.closest('.stf-fold')||c.classList.contains('stf-chc')) return; var h=c.querySelector('.stf-ttl h3')||(c.firstElementChild&&c.firstElementChild.tagName==='H3'?c.firstElementChild:null); if(!h) return;
       var t=h.textContent, d=document.createElement('details'); d.className='stf-fold'; if(openRe&&openRe.test(t)) d.open=true; d.innerHTML='<summary><span class="stf-ft"></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fb"></div>'; d.querySelector('.stf-ft').textContent=t;
       var ttl=h.parentNode.classList&&h.parentNode.classList.contains('stf-ttl')?h.parentNode:null; h.remove(); if(ttl&&!ttl.children.length) ttl.remove(); c.parentNode.insertBefore(d,c); d.lastChild.appendChild(c); }); }
@@ -45,7 +45,7 @@
       '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+(t[0]==='problems'?'<em id="stfPbN" hidden></em>':'')+'</button>'; }).join('')+'</nav>'+
       '<span class="stf-badge"><i class="stf-live"></i>'+(ROLE==='owner'?'Owner':ROLE==='support'?'Support':'Staff')+'</span></div>'+
       '<div class="stf-shell">'+
-      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','activity','aff','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
+      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
     view.querySelector('#stfMenu').addEventListener('click',function(){ var bar=view.querySelector('.stf-bar'), op=!bar.classList.contains('open'); bar.classList.toggle('open',op); this.setAttribute('aria-expanded',op?'true':'false'); });
@@ -68,7 +68,7 @@
   function go(t){ if(t==='letter') t='messages'; tab=t; view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
     view.querySelectorAll('.stf-pane').forEach(function(p){ p.hidden=p.dataset.p!==t; });
     if(t==='board'||t==='problems'||t==='accounts'){ if(!D) load(false); else render(); }
-    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
+    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
   function load(force){
@@ -831,6 +831,71 @@
       +'<div class="stf-fin-4"><label>Renews on<input data-k="renews" type="date" value="'+esc(x.renews||'')+'"></label><label>Section<select data-k="kind">'+opt(FKIND,x.kind)+'</select></label><label>Priority<select data-k="group">'+opt([['mandatory','Mandatory'],['important','Important'],['optional','Optional']],x.group)+'</select></label><label>Status<select data-k="status">'+opt([['active','Active (paying)'],['planned','Planned'],['paused','Paused'],['ended','Ended']],x.status)+'</select></label></div>'
       +'<label>Note<input data-k="note" maxlength="400" value="'+esc(x.note||'')+'"></label>'
       +'<div class="stf-acts"><button type="button" class="btn btn-sm btn-gold" data-fin="save">'+(isNew?'Add':'Save')+'</button>'+(isNew?'<button type="button" class="btn btn-sm btn-outline" data-fin="cancel">Cancel</button>':'<button type="button" class="btn btn-sm btn-outline" data-fin="del">Remove</button>')+'</div></div>'; }
+  var EDJ=null;
+  var EDA={follow:'Follow',like:'Like',comment:'Comment',share:'Share',repost:'Repost'};
+  function edLoad(){ var p=pane('earnday'); p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading Earn daily…</p></div>';
+    S({op:'earn_list'}).then(edDraw).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  function edDraw(j){ var p=pane('earnday'); if(j) EDJ=j; else j=EDJ; if(!j) return;
+    var m=function(v){ return '€'+(+v||0).toFixed(2); }, fin=CAN('finance');
+    var P=j.people||[], today=new Date().toISOString().slice(0,10), nets=(j.networks||[]).map(function(n){ return n.k||n; });
+    var pend=P.filter(function(x){ return x.status==='pending'; }), act=P.filter(function(x){ return x.status==='active'; }), off=P.filter(function(x){ return x.status==='paused'||x.status==='ended'; });
+    var owed=P.reduce(function(t,x){ return t+(+x.owed||0); },0), paid=P.reduce(function(t,x){ return t+(+x.paid||0); },0);
+    var sT=act.reduce(function(t,x){ return t+(((x.today||{}).earned||[]).length); },0);
+    var row=function(x){
+      var t=x.today||{}, st={}; (t.stars||[]).forEach(function(s){ st[s.action]=s.state; });
+      var hand=nets.filter(function(n){ return (x.handles||{})[n]; }).map(function(n){ return n+' @'+x.handles[n]; }).join(' · ')||'no username given yet';
+      var cards=(t.available||[]).map(function(a){ return (EDA[a]||a)+' '+(st[a]==='auto'?'checked':st[a]==='declared'?'said':st[a]==='rejected'?'rejected':'open'); }).join(' · ')||'nothing posted today';
+      return '<details class="stf-afr" data-e="'+esc(x.email)+'" data-q="'+esc(String(x.name+' '+x.email).toLowerCase())+'"><summary><span class="stf-afn"><b>'+esc(x.name||x.email)+'</b><small>'+esc(x.email)+'</small></span>'
+        +'<span class="stf-afs">'+((t.earned||[]).length)+'/'+((t.available||[]).length)+' today · '+m(x.owed)+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
+        +'<div class="stf-row stf-aff"><div><span class="stf-tag'+(x.status==='active'?' ok':x.status==='pending'?' warn':'')+'">'+esc(x.status)+'</span> <span class="stf-tag">'+m(x.rate)+' a day</span>'
+        +'<br><small>'+esc(hand)+'</small>'
+        +'<br><small>'+(+x.days||0)+' days worked · '+(+x.fullDays||0)+' full days · earned '+m(x.earned)+' · paid '+m(x.paid)+' · owed '+m(x.owed)+'</small>'
+        +'<br><small>Today: '+esc(cards)+'</small>'
+        +'<div class="stf-edf"><span>Really follows FTM on:</span>'+nets.map(function(n){ return '<label class="stf-ck"><input type="checkbox" data-foll="'+n+'"'+((x.following||[]).indexOf(n)!==-1?' checked':'')+(fin?'':' disabled')+'>'+n+'</label>'; }).join('')+'</div>'
+        +'<p class="stf-note">The follow star is only given while one of these is ticked. Tick it once you have seen the account following FTM.</p>'
+        +'</div><div class="stf-acts">'
+        +(fin?'<input type="number" class="stf-rate" step="0.05" min="0" value="'+(+x.rate||0)+'" aria-label="Euro a day"> <button type="button" class="btn btn-sm btn-dark" data-ed="save">Save</button> ':'')
+        +(fin&&x.status==='pending'?'<button type="button" class="btn btn-sm btn-red" data-ed="open">Open the place</button> <button type="button" class="btn btn-sm btn-dark" data-ed="end">Decline</button> ':'')
+        +(fin&&x.status==='active'?'<button type="button" class="btn btn-sm btn-outline" data-ed="pause">Pause</button> ':'')
+        +(fin&&(x.status==='paused'||x.status==='ended')?'<button type="button" class="btn btn-sm btn-gold" data-ed="open">Open again</button> ':'')
+        +(fin&&+x.owed>0?'<button type="button" class="btn btn-sm btn-red" data-ed="pay">Mark '+m(x.owed)+' paid</button> ':'')
+        +(fin&&x.status==='active'?'<button type="button" class="btn btn-sm btn-dark" data-ed="end">End</button>':'')
+        +'</div></div></details>'; };
+    var said=(j.declared||[]).map(function(s){
+      var who=(P.filter(function(x){ return x.email===s.email; })[0]||{}).name||s.email;
+      return '<tr data-e="'+esc(s.email)+'" data-d="'+esc(s.date)+'" data-w="'+esc(s.action)+'"><td>'+esc(s.date)+'</td><td>'+esc(who)+'</td><td>'+esc(EDA[s.action]||s.action)+'</td><td>'+esc(s.network||'—')+'</td><td><button type="button" class="btn btn-sm btn-dark" data-ed="reject">Not done</button></td></tr>'; }).join('');
+    var pays=(j.payouts||[]).map(function(x){
+      return '<tr><td>'+esc(String(x.paidAt||'').slice(0,10))+'</td><td>'+esc(x.email)+'</td><td>'+(+x.days||0)+'</td><td>'+m(x.euros)+'</td><td>'+esc(x.by||'')+'</td></tr>'; }).join('');
+    var quiet=(j.quiet||[]).indexOf(today)!==-1;
+    p.innerHTML='<div class="app-card stf-card"><h3>Earn daily</h3><p class="stf-note">The paid package inside Subscribe and earn. A member does the daily media support on FTM’s own accounts: following is one star every day, and liking, commenting, sharing and reposting are one star each. All of a day’s stars pay the full daily rate; part of the stars pays that part. No network tells us who liked or followed, so what a member says is marked “said” and waits here for a spot check. Comments are the one thing a machine can read, once that platform is connected.</p>'
+      +'<div class="stf-kpis"><div><b>'+act.length+'</b><span>places open</span></div><div><b>'+pend.length+'</b><span>applications waiting</span></div><div><b>'+sT+'</b><span>stars today</span></div><div><b>'+(j.declared||[]).length+'</b><span>waiting for a check</span></div><div><b>'+m(owed)+'</b><span>owed now</span></div><div><b>'+m(paid)+'</b><span>paid out</span></div></div>'
+      +(fin?'<div class="stf-act"><label class="stf-ck" for="stfEdRate">Daily rate for a full card</label><input type="number" id="stfEdRate" step="0.05" min="0" value="'+(+j.rate||1)+'" aria-label="Euro a day"><button type="button" class="btn btn-gold" data-ed="rateall">Save the rate</button>'
+        +'<button type="button" class="btn'+(quiet?' btn-gold':' btn-outline')+'" data-ed="quiet">'+(quiet?'Today counts as a posting day again':'FTM published nothing today')+'</button></div>'
+        +'<p class="stf-note">A day FTM published nothing has no like, comment, share or repost star: the smaller card still pays the whole day, because nobody can like a post that does not exist.</p>':'')
+      +'</div>'
+      +fold('Applications waiting',pend.length,pend.length?pend.map(row).join(''):'<p class="stf-note">No applications waiting.</p>',pend.length>0)
+      +fold('Members earning',act.length,act.length?act.map(row).join(''):'<p class="stf-note">Nobody is earning daily yet.</p>',act.length>0)
+      +fold('Said, waiting for a check',(j.declared||[]).length,said?'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Day</th><th>Member</th><th>Action</th><th>Where</th><th></th></tr></thead><tbody>'+said+'</tbody></table></div>':'<p class="stf-note">Nothing waiting.</p>',false)
+      +(off.length?fold('Paused or ended',off.length,off.map(row).join(''),false):'')
+      +(pays?fold('Payments made',(j.payouts||[]).length,'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Paid</th><th>Member</th><th>Days</th><th>Amount</th><th>By</th></tr></thead><tbody>'+pays+'</tbody></table></div>',false):'')
+      +'<div class="stf-out" id="stfEdOut"></div>';
+    if(!p._edOn){ p._edOn=1; p.addEventListener('click',function(e){
+      var b=e.target.closest('[data-ed]'); if(!b) return;
+      var k=b.dataset.ed, out=p.querySelector('#stfEdOut'), bad=function(er){ b.disabled=false; if(out) flash(out,'Not done ('+esc(er.code||er.message)+').',true); };
+      if(k==='rateall'){ var ri=p.querySelector('#stfEdRate'); b.disabled=true; S({op:'earn_rate',rate:+ri.value}).then(function(){ edLoad(); }).catch(bad); return; }
+      if(k==='quiet'){ b.disabled=true; S({op:'earn_quiet',date:today}).then(function(){ edLoad(); }).catch(bad); return; }
+      if(k==='reject'){ var r=b.closest('tr'); b.disabled=true; S({op:'earn_reject',email:r.dataset.e,date:r.dataset.d,what:r.dataset.w}).then(function(){ edLoad(); }).catch(bad); return; }
+      var d=b.closest('[data-e]'); if(!d) return;
+      if(k==='pay'&&!window.confirm('Mark this payment as made? It is written into the record for good.')) return;
+      if(k==='end'&&!window.confirm('End this Earn daily place? Nothing already earned is lost.')) return;
+      b.disabled=true;
+      if(k==='pay'){ S({op:'earn_pay',email:d.dataset.e}).then(function(){ edLoad(); }).catch(bad); return; }
+      var rt=d.querySelector('.stf-rate'), body={op:'earn_status',email:d.dataset.e,following:[].map.call(d.querySelectorAll('input[data-foll]:checked'),function(x){ return x.dataset.foll; })};
+      var st=k==='open'?'active':k==='pause'?'paused':k==='end'?'ended':null;
+      if(st) body.status=st;
+      if(rt) body.rate=+rt.value;
+      S(body).then(function(){ edLoad(); }).catch(bad);
+    }); } }
   function teamLoad(){ var p=pane('team');
     p.innerHTML='<div class="app-card stf-card"><div class="stf-ttl"><h3>Add a staff member</h3></div><p class="stf-note">They get an email to create their password (or a short note if they already have an FTM login). The FTM staff menu appears when they log in. Customers never see it.</p>'+
       '<div class="stf-two"><label>Email<input id="stfTE" type="email" maxlength="120" placeholder="name@example.com"></label><label>Name (optional)<input id="stfTN" maxlength="60"></label></div>'+

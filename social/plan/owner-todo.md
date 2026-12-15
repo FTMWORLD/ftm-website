@@ -206,3 +206,15 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   Add property > **URL prefix** > type https://www.ftmwealthnation.com > choose **HTML tag** > copy the long code it
   shows and send it to me. I put it on the site and submit the site map, and from then on I can tell you how many
   people find FTM, from which country and in which language.
+- ⬜ **Earn daily is built (15 Dec 2026): three things before your sister starts.** (1) She has not signed yet, and the
+  agreement as it stands pays EUR 1 all-or-nothing per day and says "like, comment, share **or** repost" - any one of
+  them finishes the day. Your stars rule needs three clauses changed; the exact replacement wording is in this chat
+  (contract-changes.md). Say "change it" and I give you the finished document to send her. (2) Nigeria's minimum wage
+  is ₦70,000 a month and EUR 1 a day is about ₦52,000, which the agreement's own note flags - tell me whether to put
+  her on a contractor agreement instead, or to raise the rate (the rate is one field in the staff console, no release).
+  (3) Tell me which accounts count as "the official FTM accounts" for the permanent follow star: Instagram, Facebook,
+  TikTok, YouTube, LinkedIn, Telegram - all six, or fewer?
+- ⬜ **Open her place once she applies (15 Dec 2026).** She signs in, goes to Subscribe and earn > Earn daily, types her
+  name and her username on each account, and taps Apply. Then you (or I) open it in FTM staff > Earn daily: tick the
+  accounts where she really follows FTM, and tap Open. Her first paid day counts from that moment. Nothing is earned
+  before it, and the follow star is only given for the accounts you tick.

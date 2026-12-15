@@ -2,6 +2,47 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - Earn daily, the second way to earn in Subscribe and earn, 15 December 2026
+
+Owner, 15 December: "There should be a package in the subscribe and earn called earn daily ... So there are
+two ways to earn from subscribe and earn." The first way was already there: when our channels start earning,
+that money comes back to the members who followed. The second is a job. A member supports FTM on our own
+accounts every day - follow and stay following, like, comment, share and repost - and is paid for the day.
+
+Owner, same message: "We pay her EUR 1, and in order to complete that EUR 1, it's determined by how many
+stars she gets. Following has 1 star, which is permanent ... If she gets all the stars, she gets EUR 1 for
+that day." So each action is one star and a day pays `rate x (stars earned / stars available that day)`.
+The rate and the list of actions are stored, not typed into the code, so they change in the console without
+a release. On a day FTM published nothing only the follow star is available, and that smaller card still
+pays the whole day: nobody can like a post that does not exist.
+
+What we can honestly know decided the design. No network will tell us who liked a post or who followed an
+account; those lists are closed. On our own posts a network does tell us who COMMENTED. So a star is in one
+of three states - auto (a machine really checked it), declared (the member says so; it counts and is paid
+unless a reviewer rejects it), rejected - and nothing on the page is ever called proof. The permanent follow
+star is FTM's to give, never the member's to claim: it is written only once someone has confirmed by eye that
+the account really follows FTM. The next machine checks to add, in order of cheapness: a YouTube Data API key
+(commentThreads gives the commenter's name) and Telegram, where we already hold the bot token.
+
+Member side: `/api/v1/customer/earn-daily` and the Earn daily package in the client area - how it works,
+apply with your name and your username on each account, then today's stars, six figures (stars today, earned
+today, this month, earned in total, paid out, waiting to be paid) and every day you have worked. Owner, same
+message: "she can see her dashboard ... like a whole statistics about this business."
+
+Staff side: a new Earn daily section in the console - applications waiting, the people earning, every
+declared star for a spot check, paused and ended places, payments made. Opening a place, setting a rate and
+paying money out are owners only; anyone on the team can look at the work and reject a star they checked.
+Every one of those decisions goes into the permanent record (records/<date>.json), with what it was and what
+it is now.
+
+Nothing about a person is in this repository: the whole thing lives in the private bucket at
+staff/earn-daily.json. 107 checks in .github/tests/earn-daily.js cover the arithmetic, the member door (a
+member can only ever write their own rows, only for today, only for an action available today, and never the
+follow star), the staff ops and the page at 1440, 390 and 360 px.
+
+Measured by the number of places working, the share of a day's stars earned, and sign-ups from our channels
+(staff console sources ig/fb/tt/yt/li/tg).
+
 ## DONE - the first screen no longer waits for the whole stylesheet, 15 December 2026
 
 The one route left on the first screen, and it was worth more than it looked. index.html carries about

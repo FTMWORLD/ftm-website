@@ -1794,7 +1794,7 @@ body.op-lock{overflow:hidden}
 .stf-card{margin:0 0 18px}.stf-ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}.stf-ttl h3{margin:0;font-size:18px;color:var(--ink)}
 .stf-note{color:var(--muted);font-size:13px;margin:0 0 14px}.stf-sh-e{grid-column:1/-1;margin:0 0 6px;font-weight:600}.stf-note.bad,.stf-out.bad,.stf-out li.bad{color:var(--red-dark,#b4232c)}.stf-out li.ok{color:#15803d}
 .stf label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 12px}.stf input:not([type=checkbox]),.stf select,.stf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:500;font-size:15px;background:#fff;color:var(--ink)}
-.stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}
+.stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf .stf-edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:12.5px;color:#4a5673}.stf .stf-edf>span{font-weight:600}.stf .stf-ck{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#1a2246;text-transform:capitalize}.stf .stf-ck input{margin:0}.stf .stf-rate{width:86px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:7px 9px;font:inherit;font-size:13.5px;color:#0b1640}.stf .stf-act .stf-ck{margin-right:4px}.stf .stf-act #stfEdRate{width:100px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color:#0b1640;margin-right:8px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}
 .stf-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stf-tiles>div{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line)}.stf-tiles b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}.stf-tiles span{font-size:12px;color:var(--muted)}.stf-tiles b span,.stf-hero b span,.shb-fig b span{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0;padding:0}
 .stf-tiles>button.stf-tile-b{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:box-shadow .15s,border-color .15s}.stf-tiles>button.stf-tile-b:hover{border-color:#D4AF37}.stf-tiles>button.stf-tile-b[aria-expanded="true"]{border-color:#D4AF37;box-shadow:inset 0 -3px 0 #D4AF37}.stf-tiles>button.stf-tile-b b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stf-sub{display:grid;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
@@ -7263,7 +7263,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=922c09420c'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=01e0fcf629'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8597,6 +8597,46 @@ tick();setInterval(tick,5000);})();
 .ea-act .btn-gold.is-on{background:rgba(212,175,55,.16);color:#8a6b11;border:1px solid rgba(212,175,55,.65)}
 .ea-note{margin:0;font-size:12.5px;color:rgba(11,20,64,.72);text-align:center}
 @media (max-width:520px){.ea-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ea-post svg{width:40px;height:40px}.ea-post b{font-size:13px}}
+.ea-pack{background:#fff;border:1px solid rgba(11,20,64,.10);border-radius:22px;padding:20px 22px;box-shadow:0 2px 10px rgba(11,20,64,.05);display:grid;gap:14px}
+.ea-pack.is-gold{border-color:rgba(212,175,55,.55);box-shadow:0 14px 34px -22px rgba(212,175,55,.95)}
+.ea-pack>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ea-pack>header h4{margin:0;font-size:17px;color:#0b1640;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ea-pack>header span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6b11;background:rgba(212,175,55,.16);border-radius:999px;padding:4px 10px}
+.ea-pack>p{margin:0;font-size:14px;line-height:1.6;color:rgba(11,20,64,.74)}
+.ed-h{margin:2px 0 0;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#4a5673;font-weight:600}
+.ed-how{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ed-how li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:#1a2246}
+.ed-how li i{flex:none;width:22px;height:22px;border-radius:7px;background:rgba(212,175,55,.16);color:#8a6b11;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700}
+.ed-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.ed-f{display:grid;gap:5px;min-width:0}
+.ed-f label{font-size:12px;font-weight:600;color:#4a5673}
+.ed-f input{width:100%;box-sizing:border-box;border:1px solid rgba(11,20,64,.16);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:#0b1640;background:#fff}
+.ed-f input:focus{outline:none;border-color:#2547d0;box-shadow:0 0 0 3px rgba(37,71,208,.14)}
+.ed-go{display:flex;gap:10px;flex-wrap:wrap}
+.ed-go .btn{min-width:min(220px,100%);justify-content:center}
+.ed-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px}
+.ed-tot div{background:#f6f8fc;border-radius:16px;padding:12px 14px;min-width:0}
+.ed-tot div span{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#5a6a86;line-height:1.35}
+.ed-tot div b{display:block;font-size:20px;letter-spacing:-.02em;color:#0b1640;margin-top:3px;overflow-wrap:anywhere}
+.ed-tot div b.gold{color:#8a6b11}
+.ed-stars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.ed-star{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:#fff;border:1px solid rgba(11,20,64,.12);border-radius:14px;padding:11px 13px;font:inherit;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ed-star:hover{transform:translateY(-1px);border-color:rgba(212,175,55,.6);box-shadow:0 10px 20px -14px rgba(11,20,64,.75)}
+.ed-star[disabled]{cursor:default}
+.ed-star[disabled]:hover{transform:none;box-shadow:none;border-color:rgba(11,20,64,.12)}
+.ed-star svg{flex:none;width:21px;height:21px;color:rgba(11,20,64,.24)}
+.ed-star span{min-width:0}
+.ed-star b{display:block;font-size:13.5px;color:#0b1640;overflow-wrap:anywhere;line-height:1.3}
+.ed-star i{display:block;font-style:normal;font-size:11.5px;color:#5a6a86;margin-top:2px;overflow-wrap:anywhere}
+.ed-star.is-on{border-color:rgba(212,175,55,.65);background:rgba(212,175,55,.09)}
+.ed-star.is-on svg{color:#D4AF37;fill:#D4AF37}
+.ed-star.is-off{background:#f6f8fc}
+.ed-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ed-days{width:100%;border-collapse:collapse;font-size:13.5px}
+.ed-days th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#5a6a86;font-weight:600;padding:0 12px 8px 0;white-space:nowrap}
+.ed-days td{padding:8px 12px 8px 0;border-top:1px solid rgba(11,20,64,.08);color:#1a2246;white-space:nowrap}
+.ed-days th:last-child,.ed-days td:last-child{text-align:right;padding-right:0}
+@media (max-width:520px){.ea-pack{padding:16px 15px;border-radius:18px}.ed-tot div b{font-size:17px}.ed-tot{gap:8px}}
 
 .pr-steps{list-style:none;margin:18px 0 6px;padding:0;display:flex;gap:10px;align-items:stretch}
 .pr-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:rgba(255,255,255,.55);font-size:13px}
@@ -8622,7 +8662,22 @@ tick();setInterval(tick,5000);})();
   ];
   var OURS={k:'community', n:'FTM Community', bg:'linear-gradient(140deg,#152a7a,#0B1440 60%,#D4AF37)', d:'Our own feed. Every FTM post, and the people running it.', app:'community',
     ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>'};
+  var STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>';
+  var ACTN={follow:'Follow and stay following',like:'Like every post',comment:'Comment on every post',share:'Share every post',repost:'Repost every post'};
+  var NETN={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',linkedin:'LinkedIn',telegram:'Telegram'};
+  var ERRN={NOT_ACTIVE:'Your Earn daily place is not open yet.',NOT_AVAILABLE_TODAY:'That star is not available today.',FOLLOW_IS_CHECKED_BY_FTM:'The follow star is given by FTM, not tapped.',NOT_JOINED:'Apply for Earn daily first.',ACTION_UNKNOWN:'That did not go through. Please try again.'};
   var done={}, sent={};
+  var ED={d:null, busy:false, msg:'', loaded:false};
+  function lang(){ try{ return document.documentElement.getAttribute('lang')||'en'; }catch(e){ return 'en'; } }
+  function eur(v){
+    var n=(+v||0);
+    try{ return new Intl.NumberFormat(lang(),{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(n); }
+    catch(e){ return '\u20AC'+n.toFixed(2); }
+  }
+  function dayTxt(s){
+    try{ return new Date(s+'T00:00:00Z').toLocaleDateString(lang(),{day:'numeric',month:'short',timeZone:'UTC'}); }
+    catch(e){ return s; }
+  }
   function links(){
     var out=[];
     [].forEach.call(document.querySelectorAll('.socials a[href]'), function(a){
@@ -8646,16 +8701,97 @@ tick();setInterval(tick,5000);})();
       +'<button type="button" class="btn" data-share="'+esc(o.k)+'">'+esc(tr('Share'))+'</button>'
       +'</div></div></div>';
   }
+  function edHow(rate){
+    return '<ul class="ed-how">'
+      +'<li><i>1</i>'+esc(tr('Follow the official FTM accounts and stay following. That star is yours every day.'))+'</li>'
+      +'<li><i>2</i>'+esc(tr('Like, comment, share and repost every post we publish. Each one is one star.'))+'</li>'
+      +'<li><i>3</i>'+esc(tr('All of a day\u2019s stars pay the full {rate}. Part of the stars pays that part of it.').replace('{rate}',rate))+'</li>'
+      +'<li><i>4</i>'+esc(tr('FTM checks the work on our own accounts. A star we cannot find is taken off again.'))+'</li>'
+      +'</ul>';
+  }
+  function edForm(d,name){
+    var h=(d&&d.handles)||{}, nets=(d&&d.networks)||[];
+    return (name?'<div class="ed-form"><div class="ed-f"><label for="edName">'+esc(tr('Your full name'))+'</label>'
+        +'<input id="edName" type="text" autocomplete="name" value="'+esc(d&&d.name||'')+'"></div></div>':'')
+      +'<p class="ed-h">'+esc(tr('Your username on each account'))+'</p>'
+      +'<div class="ed-form">'+nets.map(function(n){
+        var k=n.k||n;
+        return '<div class="ed-f"><label for="edh-'+esc(k)+'">'+esc(tr(NETN[k]||k))+'</label>'
+          +'<input id="edh-'+esc(k)+'" data-handle="'+esc(k)+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+esc(tr('Your username'))+'" value="'+esc(h[k]||'')+'"></div>';
+      }).join('')+'</div>';
+  }
+  function edTot(d){
+    var t=d.today||{}, mo=d.month||{}, al=d.all||{};
+    return '<div class="ed-tot">'
+      +'<div><span>'+esc(tr('Stars today'))+'</span><b>'+((t.earned||[]).length)+' / '+((t.available||[]).length)+'</b></div>'
+      +'<div><span>'+esc(tr('Earned today'))+'</span><b class="gold">'+esc(eur(t.euros))+'</b></div>'
+      +'<div><span>'+esc(tr('This month'))+'</span><b>'+esc(eur(mo.euros))+'</b></div>'
+      +'<div><span>'+esc(tr('Earned in total'))+'</span><b>'+esc(eur(al.euros))+'</b></div>'
+      +'<div><span>'+esc(tr('Paid out'))+'</span><b>'+esc(eur(d.paid))+'</b></div>'
+      +'<div><span>'+esc(tr('Waiting to be paid'))+'</span><b class="gold">'+esc(eur(d.owed))+'</b></div>'
+      +'</div>';
+  }
+  function edStars(d){
+    var t=d.today||{}, av=t.available||[], st={};
+    (t.stars||[]).forEach(function(s){ st[s.action]=s; });
+    if(!av.length) return '<p class="ea-note">'+esc(tr('FTM published nothing today, so there is no star to earn. The day does not count against you.'))+'</p>';
+    return '<div class="ed-stars">'+av.map(function(a){
+      var s=st[a]||{state:'open'}, on=(s.state==='auto'||s.state==='declared');
+      var lock=(a==='follow'||s.state==='auto'||d.status!=='active');
+      var sub=s.state==='auto'?(a==='follow'?'Given by FTM':'Checked by FTM')
+        :s.state==='declared'?'Counted today. Tap to take it back.'
+        :s.state==='rejected'?'Not counted. FTM could not find it.'
+        :'Tap it once you have done it';
+      return '<button type="button" class="ed-star'+(on?' is-on':'')+(s.state==='rejected'?' is-off':'')+'" data-star="'+esc(a)+'"'+(lock?' disabled':'')+'>'
+        +STAR+'<span><b>'+esc(tr(ACTN[a]||a))+'</b><i>'+esc(tr(sub))+'</i></span></button>';
+    }).join('')+'</div>';
+  }
+  function edHist(d){
+    var h=(d.history||[]).filter(function(x){ return (x.available||[]).length; });
+    if(h.length<2) return '';
+    return '<p class="ed-h">'+esc(tr('Your days'))+'</p><div class="ed-scroll"><table class="ed-days">'
+      +'<thead><tr><th>'+esc(tr('Day'))+'</th><th>'+esc(tr('Stars'))+'</th><th>'+esc(tr('Earned'))+'</th></tr></thead><tbody>'
+      +h.map(function(x){
+        return '<tr><td>'+esc(dayTxt(x.date))+'</td><td>'+((x.earned||[]).length)+' / '+((x.available||[]).length)+'</td><td>'+esc(eur(x.euros))+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  function edPack(){
+    var d=ED.d;
+    var head='<header><h4>'+esc(tr('Earn daily'))+'</h4><span>'+esc(tr('Paid every day'))+'</span></header>';
+    var lead='<p>'+esc(tr('Support FTM on our own accounts every day, and earn every day.'))+'</p>';
+    if(!d) return '<div class="ea-pack is-gold">'+head+lead+'</div>';
+    var rate=eur(d.rate!=null?d.rate:1);
+    if(!d.joined) return '<div class="ea-pack is-gold">'+head+lead+edHow(rate)
+      +'<p>'+esc(tr('Places are limited. FTM opens each place by hand, and your first day counts from the day we open it.'))+'</p>'
+      +edForm(d,true)
+      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="join">'+esc(tr('Apply for Earn daily'))+'</button></div></div>';
+    if(d.status==='pending') return '<div class="ea-pack is-gold">'+head+lead
+      +'<p>'+esc(tr('Your application is with FTM. We check your username on each account and then open your first day.'))+'</p>'
+      +edHow(rate)+edForm(d,false)
+      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div></div>';
+    var state=d.status==='paused'?'<p>'+esc(tr('Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.'))+'</p>'
+      :d.status==='ended'?'<p>'+esc(tr('Your Earn daily place is closed. Everything you earned is still here.'))+'</p>':'';
+    return '<div class="ea-pack is-gold">'+head+lead+state+edTot(d)
+      +(d.status==='active'?'<p class="ed-h">'+esc(tr('Today'))+'</p>'+edStars(d)
+        +'<p class="ea-note">'+esc(tr('A full day of stars pays {rate}.').replace('{rate}',rate))+'</p>':'')
+      +edHist(d)
+      +(d.status==='active'?edForm(d,false)+'<div class="ed-go"><button type="button" class="btn" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div>':'')
+      +'</div>';
+  }
   function render(){
     var v=document.getElementById('earnView'); if(!v) return;
-    var L=links(); if(!L.length){ v.innerHTML=''; return; }
-    v.innerHTML='<div class="ea-wrap"><div class="ea-hero"><h3>'+esc(tr('Subscribe and earn'))+'</h3>'
-      +'<p class="ea-gold">'+esc(tr('When our channels start earning, that money comes back to FTM members.'))+'</p>'
-      +'<p>'+esc(tr('Follow, like and share each one. We note every account you follow, so we know who to pay.'))+'</p></div>'
-      +'<div class="ea-grid">'+L.map(card).join('')+'</div>'
-      +'<p class="ea-note" id="eaMsg" aria-live="polite"></p></div>';
+    var L=links();
+    v.innerHTML='<div class="ea-wrap">'
+      +'<div class="ea-hero"><h3>'+esc(tr('Subscribe and earn'))+'</h3>'
+      +'<p class="ea-gold">'+esc(tr('Two ways to earn.'))+'</p>'
+      +'<p>'+esc(tr('Earn daily pays you for supporting our accounts, day by day.'))+' '+esc(tr('When our channels start earning, that money comes back to FTM members.'))+'</p></div>'
+      +edPack()
+      +(L.length?'<div class="ea-pack"><header><h4>'+esc(tr('When our channels earn'))+'</h4></header>'
+        +'<p>'+esc(tr('When our channels start earning, that money comes back to FTM members.'))+' '+esc(tr('Follow, like and share each one. We note every account you follow, so we know who to pay.'))+'</p>'
+        +'<div class="ea-grid">'+L.map(card).join('')+'</div></div>':'')
+      +'<p class="ea-note" id="eaMsg" aria-live="polite">'+esc(ED.msg)+'</p></div>';
   }
-  function note(t){ var n=document.getElementById('eaMsg'); if(n) n.textContent=t; }
+  function note(t){ ED.msg=t||''; var n=document.getElementById('eaMsg'); if(n) n.textContent=ED.msg; }
   function mark(k){
     if(done[k]) return; done[k]=1;
     try{ localStorage.setItem('ftm_follow_'+k,'1'); }catch(e){}
@@ -8667,8 +8803,50 @@ tick();setInterval(tick,5000);})();
       return fetch('/api/v1/customer/earn',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({action:'followed',network:k})});
     })['catch'](function(){ sent[k]=0; });
   }
+  function handlesNow(){
+    var out={};
+    [].forEach.call(document.querySelectorAll('#earnView [data-handle]'), function(i){ out[i.dataset.handle]=i.value; });
+    return out;
+  }
+  function edSend(body,okMsg){
+    if(ED.busy) return;
+    var F=window.FTM||{};
+    if(!(F.auth&&F.auth.getAccessToken)) return;
+    ED.busy=true; note(tr('One moment\u2026'));
+    F.auth.getAccessToken().then(function(tk){
+      return fetch('/api/v1/customer/earn-daily',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(body)}).then(function(r){ return r.json(); });
+    }).then(function(j){
+      ED.busy=false;
+      if(j&&j.ok){ ED.d=j; ED.msg=okMsg?tr(okMsg):''; render(); return; }
+      ED.msg=tr(ERRN[(j&&j.error)||'']||'That did not go through. Please try again.'); render();
+    })['catch'](function(){ ED.busy=false; ED.msg=tr('That did not go through. Please try again.'); render(); });
+  }
+  function edLoad(){
+    var F=window.FTM||{};
+    if(!(F.auth&&F.auth.getAccessToken)) return;
+    F.auth.getAccessToken().then(function(tk){
+      return fetch('/api/v1/customer/earn-daily',{headers:{Authorization:'Bearer '+tk}}).then(function(r){ return r.json(); });
+    }).then(function(j){ if(j&&j.ok){ ED.d=j; ED.loaded=true; render(); } })['catch'](function(){});
+  }
   document.addEventListener('click',function(e){
     var v=document.getElementById('earnView'); if(!v||!e.target.closest||!v.contains(e.target)) return;
+    var ed=e.target.closest('[data-ed]');
+    if(ed){
+      e.preventDefault();
+      if(ed.dataset.ed==='join'){
+        var nm=document.getElementById('edName');
+        edSend({action:'join',name:nm?nm.value:'',handles:handlesNow()},'Thank you. Your application is with FTM.');
+      } else edSend({action:'handles',handles:handlesNow()},'Saved.');
+      return;
+    }
+    var sb=e.target.closest('[data-star]');
+    if(sb){
+      e.preventDefault();
+      if(sb.disabled) return;
+      var on=sb.classList.contains('is-on');
+      edSend({action:on?'undo':'star',what:sb.dataset.star}, on?'':'Counted. FTM will check it on our accounts.');
+      return;
+    }
     var go=e.target.closest('[data-go]'); if(go){ mark(go.dataset.go); var ap=go.getAttribute('data-app'); if(ap){ var F=window.FTM; if(F&&F.showView) F.showView(ap); } return; }
     var sh=e.target.closest('[data-share]'); if(!sh) return;
     var o=links().filter(function(x){ return x.k===sh.dataset.share; })[0]; if(!o) return;
@@ -8679,7 +8857,9 @@ tick();setInterval(tick,5000);})();
   window.FTM=window.FTM||{};
   window.FTM.renderEarn=function(){
     NET.concat([OURS]).forEach(function(o){ try{ if(localStorage.getItem('ftm_follow_'+o.k)) done[o.k]=1; }catch(e){} });
+    ED.msg='';
     render();
+    edLoad();
     var F=window.FTM;
     if(F.auth&&F.auth.getAccessToken) F.auth.getAccessToken().then(function(tk){
       return fetch('/api/v1/customer/earn',{headers:{Authorization:'Bearer '+tk}}).then(function(r){ return r.json(); });

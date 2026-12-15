@@ -1082,5 +1082,9 @@
   {
     "date": "2026-12-15",
     "text": "The home page now shows itself much faster on a phone: the first screen appears in about 2 seconds instead of about 6 on a slow connection, because it no longer waits for the whole design to arrive first."
+  },
+  {
+    "date": "2026-12-15",
+    "text": "Subscribe and earn now has two ways to earn. The first is unchanged: when our channels start earning, that money comes back to FTM members. The second is new, Earn daily: a place FTM opens by hand, where a member supports our own accounts every day - follow and stay following, like, comment, share and repost - and is paid for each day. Every action is one star, a full day pays the full daily rate, and the page shows the stars today, what the day earned, the month, the total, what has been paid out and what is still waiting."
   }
 ]

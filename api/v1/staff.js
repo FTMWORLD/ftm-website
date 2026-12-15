@@ -372,6 +372,94 @@ module.exports = async function handler(req, res) {
     if (op === 'aff_promo') { const r = await require('../_lib/affiliate').retryPromo(admin, body.code); return res.status(200).json(r); }
     if (op === 'aff_paid') { const r = await require('../_lib/affiliate').markPaid(admin, body.code, by, body.tx); return res.status(r.ok ? 200 : 400).json(r); }
     if (op === 'aff_revoke' || op === 'aff_restore') { const Aff = require('../_lib/affiliate'), r = op === 'aff_revoke' ? await Aff.revoke(admin, body.code, by) : await Aff.restore(admin, body.code); if (r.aff) r.aff = { code: r.aff.code, status: r.aff.status }; return res.status(r.ok ? 200 : 400).json(r); }
+    /* Earn daily, the paid package inside Subscribe and earn (owner 15 December 2026).
+       Approving a person onto it, setting their daily rate and paying them is money, so those need the
+       finance right. Any staff may read the list and reject a star, which is the spot check. */
+    if (op === 'earn_list' || op === 'earn_person' || op === 'earn_reject' || op === 'earn_quiet' ||
+        op === 'earn_status' || op === 'earn_pay' || op === 'earn_rate') {
+      const E = require('../_lib/earnday');
+      if ((op === 'earn_status' || op === 'earn_pay' || op === 'earn_rate') && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const doc = await E.read(admin);
+      const sum = p => {
+        const days = E.history(doc, p, E.today(), 400), t = E.totals(days), paid = E.paidTo(doc, p.email);
+        return Object.assign({}, p, { earned: t.euros, days: t.days, fullDays: t.fullDays, paid, owed: E.money(t.euros - paid), today: E.dayFor(doc, p, E.today()) });
+      };
+      if (op === 'earn_list') {
+        /* Everything a member only said they did, newest first, so a reviewer can look at it. */
+        const said = doc.stars.filter(s => s.state === 'declared').sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 400);
+        return res.status(200).json({ ok: true, rate: doc.rate, actions: doc.actions, networks: E.NETWORKS, quiet: doc.quiet.slice(-60), people: doc.people.map(sum), declared: said, payouts: doc.payouts.slice(-200).reverse() });
+      }
+      if (op === 'earn_rate') {
+        const was = doc.rate;
+        const now = E.money(body.rate);
+        if (!(now > 0)) return res.status(400).json({ ok: false, error: 'RATE_UNKNOWN' });
+        doc.rate = now;
+        await E.write(admin, doc);
+        await logIt(admin, by, 'earn_rate', 'earn-daily', now + ' EUR a day');
+        await changed(admin, by, 'Earn daily rate for everyone', 'earn-daily', was, now);
+        return res.status(200).json({ ok: true, rate: doc.rate });
+      }
+
+      if (op === 'earn_quiet') {
+        const date = E.day(body.date);
+        if (!date) return res.status(400).json({ ok: false, error: 'DATE_UNKNOWN' });
+        const had = doc.quiet.indexOf(date) !== -1;
+        doc.quiet = had ? doc.quiet.filter(d => d !== date) : doc.quiet.concat([date]);
+        await E.write(admin, doc);
+        await logIt(admin, by, 'earn_quiet', date, had ? 'posting day' : 'no posts');
+        return res.status(200).json({ ok: true, quiet: doc.quiet.slice(-60) });
+      }
+
+      const target = E.mail(body.email);
+      const person = doc.people.filter(p => p.email === target)[0];
+      if (!person) return res.status(400).json({ ok: false, error: 'PERSON_UNKNOWN' });
+
+      if (op === 'earn_person') return res.status(200).json({ ok: true, person: sum(person), history: E.history(doc, person, E.today(), 120) });
+
+      if (op === 'earn_status') {
+        const wasStatus = person.status, wasRate = person.rate, wasFollow = person.following.slice().sort().join(' ');
+        if (body.status != null && ['pending', 'active', 'paused', 'ended'].indexOf(String(body.status)) !== -1) person.status = String(body.status);
+        if (body.rate != null) person.rate = E.money(body.rate);
+        if (Array.isArray(body.following)) person.following = body.following.filter(x => E.NETWORK_KEYS.indexOf(String(x)) !== -1).map(String);
+        if (body.note != null) person.note = String(body.note).slice(0, 200);
+        person.decidedBy = by;
+        await E.write(admin, doc);
+        await logIt(admin, by, 'earn_status', target, person.status + ' ' + person.rate);
+        await changed(admin, by, 'Earn daily status', target, wasStatus, person.status);
+        await changed(admin, by, 'Earn daily rate', target, wasRate, person.rate);
+        await changed(admin, by, 'Earn daily following', target, wasFollow, person.following.slice().sort().join(' '));
+        return res.status(200).json({ ok: true, person: sum(person) });
+      }
+
+      if (op === 'earn_reject') {
+        const date = E.day(body.date), what = String(body.what || '');
+        const row = doc.stars.filter(s => s.email === target && s.date === date && s.action === what)[0];
+        if (!row) return res.status(400).json({ ok: false, error: 'STAR_UNKNOWN' });
+        const was = row.state;
+        row.state = body.restore ? 'declared' : 'rejected';
+        row.by = by;
+        await E.write(admin, doc);
+        await logIt(admin, by, 'earn_reject', target, date + ' ' + what + ' ' + row.state);
+        await changed(admin, by, 'Earn daily star', target + ' ' + date + ' ' + what, was, row.state);
+        return res.status(200).json({ ok: true, person: sum(person) });
+      }
+
+      if (op === 'earn_pay') {
+        const days = E.history(doc, person, E.today(), 400), t = E.totals(days);
+        const owed = E.money(t.euros - E.paidTo(doc, target));
+        const euros = body.euros != null ? E.money(body.euros) : owed;
+        if (!(euros > 0)) return res.status(400).json({ ok: false, error: 'NOTHING_OWED' });
+        const worked = days.filter(d => d.earned.length);
+        doc.payouts.push({
+          email: target, from: (worked.length ? worked[worked.length - 1].date : E.today()), to: E.today(),
+          days: worked.length, euros, paidAt: new Date().toISOString(), by, note: String(body.note || '').slice(0, 200)
+        });
+        await E.write(admin, doc);
+        await logIt(admin, by, 'earn_pay', target, euros + ' EUR');
+        await changed(admin, by, 'Earn daily paid', target, '', euros + ' EUR', String(body.note || ''));
+        return res.status(200).json({ ok: true, person: sum(person) });
+      }
+    }
     if (op === 'team') {
       const T = await StaffLib.team(admin, true), users = await allUsers(admin), byMail = {}; users.forEach(u => { if (u.email) byMail[u.email.toLowerCase()] = u; });
       const row = (e, r, fixed, extra) => { const u = byMail[e]; return Object.assign({ email: e, role: r, fixed: !!fixed, has_login: !!u, confirmed: !!(u && u.email_confirmed_at), last_login: u ? u.last_sign_in_at || null : null }, extra || {}); };
