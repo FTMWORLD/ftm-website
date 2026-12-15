@@ -18,13 +18,37 @@ site. Other work on the machine can only ADD style work, never remove it, so it 
 windows and judges the lightest one - the honest estimate of what the page itself costs, and a real
 regression still raises every window. The pause and the resume are now checked by the same test.
 
-## NEXT - why one DOM update a second costs 70ms of style work (noted 15 December 2026)
+## DONE - the sound button was burning a phone's battery on every page, 15 December 2026
 
-The client area, open and untouched on a slowed phone, does about 1.1 seconds of style recalculation every
-10 seconds. The five animations still running are transform and opacity only, so they are composited and
-nearly free. The cost is 15 re-layouts in 10 seconds - something writes to the DOM about once a second, and
-each write costs about 70 ms of style work against a 4,200-rule sheet and a large DOM. Worth finding: it is
-battery and heat on every member's phone, every minute they leave the dashboard open.
+The find of the day, and it was hiding behind a flaky test. With the client area open and nobody touching
+anything, a slowed phone was doing 1.18 seconds of style work every 10 seconds. Pausing the animations one
+at a time named the culprit in one run: `sndPulse`, the gold ring that pulses on the sound button until the
+visitor's first tap, cost 732 ms of that 1,074 ms. Everything else together cost about 175 ms.
+
+Why: the pulse animated `box-shadow`, and the button carries `backdrop-filter: blur(10px)`. A shadow cannot
+be handed to the compositor, so every single frame re-ran style, repainted the button and re-blurred the
+backdrop behind it - on the main thread, on the homepage, on every page, for every visitor, from the moment
+the page loads until they tap. It is the first thing a phone does when it arrives at FTM.
+
+The ring is now a `::after` circle that animates `transform: scale()` and `opacity`, which the compositor
+owns. The look is the same gold ring expanding and fading. The equalizer bars had the same disease -
+animating `height` four times over while the music plays - and now animate `transform: scaleY()` from a
+fixed height.
+
+Measured, same test, same machine: 1,182 ms of idle style work became 449 ms. A 62% cut, and it is paid
+back on every phone that opens the site, not only in the client area.
+
+Two smaller things found on the way. The marketing page behind the client area was still running 27
+animations: it is hidden and a CSS rule tried to pause it, but a rule cannot reach into a subtree whose
+style the browser has stopped computing. The animations are objects, so they are paused as objects now
+(the floating support and sound button stays alive) and started again when the area closes: 30 running
+before, 4 while open, 29 after. And a timer rewrote `aria-expanded` on every row of every table four times
+a second whether or not it had changed - 975 pointless writes in 8 seconds, now written only on a change.
+
+The gate itself was also wrong: one 10-second window on a shared machine against a limit the page sat 2%
+under, so it failed about half the time for reasons outside the site. Other work on the machine can only
+ADD style work, so it now takes up to three windows and judges the lightest one. The pause and the resume
+are checked by the same test.
 
 ## DONE - Earn daily, the second way to earn in Subscribe and earn, 15 December 2026
 
