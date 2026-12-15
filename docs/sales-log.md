@@ -2,6 +2,31 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - the first screen no longer waits for the whole stylesheet, 15 December 2026
+
+The one route left on the first screen, and it was worth more than it looked. index.html carries about
+436 KB of CSS and all of it sat in <head>, so the hero markup did not begin until byte 460,000 of the
+stream. Measured on a cheap phone (4x CPU, ~700 kbps): first paint 5,872 ms, the hero headline styled at
+6,165 ms, largest paint 6,528 ms. A visitor from Nigeria on a slow line stared at white for six seconds
+before FTM said anything at all. That is the cheapest possible way to lose someone who was willing to look.
+
+index.html now carries the sheet twice: <style id="first-screen"> in the head with the 529 rules the
+first screen actually needs (63 KB), and <style id="all-styles"> straight after the hero with the
+COMPLETE sheet in its original order (436 KB). Because the complete sheet comes last, the finished page
+is styled exactly as it was - proven, not assumed: every element of the page was compared, computed style
+by computed style and rect by rect, at 360, 390, 768, 1366 and 1920, before and after. The only
+differences were the clock hands of the 24/7 dial, which are set to the real time.
+
+After: first paint 1,648 ms, hero headline styled 1,981 ms, largest paint 2,324 ms. Four and a quarter
+seconds earlier, 2.8x faster to the hero. Nothing about the page changed except when it arrives.
+
+The split is generated, never hand-written: .github/tools/firstscreen.js rebuilds the head sheet by
+asking a real browser, at seven widths and in both text directions, which rules match anything on the
+first screen. .github/tests/first-paint.js holds the two in step - it loads the page with "all-styles"
+stripped out and fails if the first screen renders one pixel differently.
+
+Measured by first paint and largest paint on a throttled phone, and by sign-ups per visit (staff console).
+
 ## DONE - the site fits the phone in all 50 languages, 15 December 2026
 
 FTM sells in 50 languages and English is the one we look at. Walking every language at 360 px found 15 of 50
@@ -72,7 +97,18 @@ is a separate proposal on the owner's list; the page does not depend on it.
   closed") and has no BROKEN line, so a genuine failure is never retried and never hidden. buttons.yml calls
   each test directly today, so the wrapper has to go there, not only in run-ci.sh.
 - Health note 30 Nov: Vercel's firewall shows a "Security Checkpoint" challenge to scripted requests from cloud networks (curl from this session got 403 on about half the requests); real browsers and GitHub's live check pass. Check with a browser or the Live site check, not curl.
-- Speed, the only route left on the first screen (measured 9 Dec, below): split the head stylesheet into first-screen rules and the rest. Moving the whole sheet to a cached file is settled and must not be retried - it makes the first paint worse. A proper first-screen split needs a real critical-CSS tool (penthouse/critical) and section-by-section checking; Chromium's own "used rules" data is not enough (it rebuilt a page 3x too tall).
+- (DONE 15 Dec, see above) Splitting the head stylesheet. Moving the whole sheet to a cached file is still
+  settled and must not be retried - it makes the first paint worse. The split that worked keeps the complete
+  sheet in the document, after the hero, so the cascade cannot change.
+- Speed, next: the page lays out 18,670 px and 3,821 nodes in `main`, so one full relayout (a language
+  switch, a font swap, turning the phone) blocks the main thread for about 400 ms on a cheap phone - measured
+  346 ms with `main` and 31 ms without it, so it is all `main`. `content-visibility:auto` with
+  `contain-intrinsic-size` on the sections below the fold cut that to 108 ms in a trial on 15 Dec. Not shipped
+  yet: the trial made the page 1,586 px taller, which would land a menu jump in the wrong place, so it needs
+  real per-breakpoint heights and a check of every anchor in the menu. Worth doing; it is a separate change
+  from the first-paint split and must not be bundled with it.
+- The hidden overlays are NOT a speed problem: #appView (the client area, 3,229 nodes) and the rest are
+  already `display:none` and cost nothing in layout (measured 15 Dec). Do not spend a run moving them.
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
 - Trust above the fold, live part: a "today on FTM" strip (last trade, month so far) near the hero, from the live engine data (the fixed proof line under Get started was removed by the owner on 4 Dec; do not change the hero without him).
 - Checkout: show the monthly plan (€99, 2 months for 1) first for visitors from countries with lower incomes.

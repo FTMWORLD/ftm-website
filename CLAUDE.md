@@ -18,6 +18,15 @@ Every customer-facing text must be live in all 50 languages at the same moment i
 - No red CI, no "Run failed" emails to the owner (owner 1 Dec 2026): before pushing site code run `bash .github/tests/run-ci.sh` (the exact CI test list) and push only when it prints 0 failed. The pre-push hook in `.githooks` runs it automatically after `git config core.hooksPath .githooks`; pushes touching only social/, docs/, CLAUDE.md or HANDOFF.md skip it, as CI does.
 - Keep customer replies short: the key facts only.
 
+## The first screen never waits for the whole stylesheet (15 December 2026)
+- index.html carries its ~436 KB of CSS twice: `<style id="first-screen">` in the head (only what the
+  first screen needs) and `<style id="all-styles">` straight after the hero (the COMPLETE sheet, original
+  order). The complete sheet comes last, so the finished page is styled exactly as before; the small one
+  only decides what a visitor sees while the rest is still arriving.
+- NEVER hand-edit `first-screen`. Edit `all-styles`, then rebuild it:
+  `python3 -m http.server 8766 --bind 127.0.0.1 &` and `node .github/tools/firstscreen.js http://127.0.0.1:8766`.
+- Test: .github/tests/first-paint.js (the first screen must look the same with `all-styles` removed).
+
 ## Emails (owner instruction, 15 October 2026)
 - Every FTM email ends with the full-width dark-blue footer (#0b1640): "Invest today, secure tomorrow." in gold, then the FTM logo (blue square with the gold chart line, https://www.ftmwealthnation.com/email-logo.png, plus the white word FTM), then the risk note and unsubscribe link.
 

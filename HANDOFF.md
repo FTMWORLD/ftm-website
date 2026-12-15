@@ -1054,6 +1054,52 @@ only by platform, not by day.
 
 **A control must read the real state, not the flag (11 Dec 2026, the speaker button).** Stopping the site music faded it out over about a second while the button already showed muted, and the toggle asked `on` instead of "is the element still playing". People tapped again and started it. Anything that turns something off must take effect at once and stay off when tapped twice.
 
+## The first screen does not wait for the whole stylesheet (15 December 2026)
+
+index.html holds about 436 KB of CSS. It all sat in one `<style>` in `<head>`, so the browser had to pull
+and parse every byte of it before it even reached the hero markup, which began at byte 460,000 of the
+stream. On a cheap phone (4x CPU throttle, ~700 kbps) that measured: first paint 5,872 ms, hero headline
+styled 6,165 ms, largest paint 6,528 ms.
+
+The page now carries the sheet twice:
+
+- `<style id="first-screen">` in `<head>`: the 529 rules (63 KB) the first screen needs.
+- `<style id="all-styles">` immediately before `<div class="m-cta-bar">`, i.e. straight after the hero:
+  the COMPLETE sheet, every rule, original order, 436 KB.
+
+Why twice and not "the rest"? A first attempt put only the leftover rules in the second sheet. That
+reorders rules across the two blocks, and the cascade noticed: `@supports(...){.inv-keys{row-gap:18px}}`
+stayed in the head while `.inv-keys-line{gap:0}` moved after it, so the gap flipped from 18px to 0 and the
+Investment section lost 18 px of height. Repeating the whole sheet last removes the hazard by construction:
+every rule in the head also exists later, at the same specificity but a later position, so the later copy
+always wins and the finished page is identical. The cost is ~63 KB of repeated text, which gzip squeezes to
+almost nothing because it is a literal repeat.
+
+After: first paint 1,648 ms, hero headline styled 1,981 ms, largest paint 2,324 ms.
+
+How it was proved identical: every element of the page compared between the old and new file, 34 computed
+properties plus its rect, at 360, 390, 768, 1366 and 1920, with animations frozen and reduced motion on.
+Zero differences except the two clock hands of the 24/7 dial, which are set to the real time and differ
+between any two loads (that is the noise floor - a control run of the old file against itself shows the
+same two).
+
+To change the CSS: edit `all-styles`, never `first-screen`, then rebuild
+
+    python3 -m http.server 8766 --bind 127.0.0.1 &
+    node .github/tools/firstscreen.js http://127.0.0.1:8766
+
+The tool asks a real browser, at seven widths and in both text directions, which rules match anything on
+the first screen (including the nav, the language menu, the mobile menu, the chooser and the auth overlay,
+which open straight from it), and keeps `@font-face`, `@keyframes`, `@supports` and every `html`/`body`/
+`:root`/`*` rule whatever happens. It is idempotent: run on an already-split file it rebuilds from
+`all-styles`.
+
+`.github/tests/first-paint.js` loads the page with `all-styles` stripped out and fails if the first screen
+renders any differently, so the two sheets cannot drift apart.
+
+performance.html was checked and left alone: 178 KB in total with 43 KB of head CSS, first paint already
+under a second.
+
 ## Every language fits the phone (15 December 2026)
 
 Walking all 50 languages at 360 px found 15 broken where English was fine, all at points a person taps.
