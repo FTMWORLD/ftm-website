@@ -2,6 +2,24 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - the Vision 2030 figures now say they are goals, 15 December 2026
+
+A first-time visitor on a 360 px phone meets the trust section ("Verified Performance - Risk Transparency -
+Long-Term Philosophy") and, one screen later, three big numbers: 10M+ users worldwide, $1T+ monthly volume,
+2021 established since. The qualifier, "Vision 2030", was 11 px of gold BELOW them, in English only (it sits in
+keep_english.json), and on laptop the strip scrolls sideways, so at most moments a number stood on screen with
+no qualifier at all. FTM plainly does not have ten million users. A visitor who reads one number as untrue
+reads the backtest the same way, and the backtest is the only thing we have to sell with. That is the single
+cheapest way we were losing sceptical visitors.
+
+The figures and the layout are untouched - the owner decided on 7 December to keep them, moving, with
+Vision 2030 under them. What changed is that they now say what they are, in all 50 languages:
+one line above the strip ("What FTM is building towards by 2030, not today's figures.") and a badge on each
+figure that travels with it - "2030 goal" in gold on the two goals, "Today" in green on "Established since 2021".
+Test: .github/tests/vision-goals.js (laptop 1440, phones 390 and 360, English and German).
+
+Worth telling the owner at the next evening report, since he looked at this strip himself on 7 December.
+
 ## DONE - FTM prop proof card, 14 December 2026
 
 The proof card said "Funded accounts lost: 0". FTM ENGINE, reading the EA's own test output, reports that this

@@ -128,6 +128,7 @@ jobs:
           node .github/tests/signup-proof.js http://localhost:8765
           node .github/tests/plan-tiles.js http://localhost:8765
           node .github/tests/trust-dial.js http://localhost:8765
+          node .github/tests/vision-goals.js http://localhost:8765
           node .github/tests/auto-panel.js http://localhost:8765
           node .github/tests/perf-how.js http://localhost:8765
           node .github/tests/legal-no-drafts.js

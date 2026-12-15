@@ -1805,6 +1805,9 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .stats-marquee{padding:32px 0}.stats.stats-marquee{background:none;box-shadow:none;border-radius:0}
   .marquee-track.stats-track{gap:0;animation:marquee 34s linear infinite}
   .stats-vision{margin:14px 0 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.95}
+  .stats-aim{margin:0 auto 22px;max-width:560px;text-align:center;font-size:14px;line-height:1.5;font-weight:600;color:rgba(255,255,255,.78);text-wrap:balance}
+  .st-tag{display:inline-block;margin-top:9px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E3B62F;border:1px solid rgba(227,182,47,.5);border-radius:999px;padding:3px 10px;background:rgba(227,182,47,.12)}
+  .st-tag.st-now{color:#8FE3B4;border-color:rgba(143,227,180,.45);background:rgba(143,227,180,.12)}
   .stats-track .stat{flex:0 0 260px}
   @keyframes marquee-vertical{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   @media (max-width:640px){
@@ -1829,6 +1832,9 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
       .stats-track .stat:nth-child(2){color:#0B1440}
       .stats-track .stat:nth-child(2) b{font-size:clamp(56px,19vw,78px)}
     }
+    .stats-aim{max-width:300px;margin-bottom:16px;font-size:13px}
+    .stats-track .stat .st-tag{margin-top:7px;color:#8A6A12;border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.16)}
+    .stats-track .stat .st-tag.st-now{color:#15803D;border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.10)}
     .stats-vision{margin-top:22px;font-size:11px}
   }
   @media (max-width:900px){.trust-cards{grid-template-columns:1fr}}
@@ -4234,20 +4240,21 @@ body.op-lock{overflow:hidden}
     </div>
     <div class="td-p td-p3"><span class="td-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div><h3 data-i18n="trust.c3">Long-Term Philosophy</h3><p>Built for years, with a team that answers.</p></div></div>
     <div class="stats stats-marquee">
+      <p class="stats-aim">What FTM is building towards by 2030, not today’s figures.</p>
       <div class="marquee">
         <div class="marquee-track stats-track">
-          <div class="stat"><b>10M+</b><span data-i18n="stat.customers">Users worldwide</span></div>
-          <div class="stat"><b>$1T+</b><span data-i18n="stat.volume">Monthly volume</span></div>
-          <div class="stat"><b>2021</b><span data-i18n="stat.est">Established since</span></div>
-          <div class="stat" aria-hidden="true"><b>10M+</b><span>Users worldwide</span></div>
-          <div class="stat" aria-hidden="true"><b>$1T+</b><span>Monthly volume</span></div>
-          <div class="stat" aria-hidden="true"><b>2021</b><span>Established since</span></div>
-          <div class="stat" aria-hidden="true"><b>10M+</b><span>Users worldwide</span></div>
-          <div class="stat" aria-hidden="true"><b>$1T+</b><span>Monthly volume</span></div>
-          <div class="stat" aria-hidden="true"><b>2021</b><span>Established since</span></div>
-          <div class="stat" aria-hidden="true"><b>10M+</b><span>Users worldwide</span></div>
-          <div class="stat" aria-hidden="true"><b>$1T+</b><span>Monthly volume</span></div>
-          <div class="stat" aria-hidden="true"><b>2021</b><span>Established since</span></div>
+          <div class="stat"><b>10M+</b><span data-i18n="stat.customers">Users worldwide</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat"><b>$1T+</b><span data-i18n="stat.volume">Monthly volume</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat"><b>2021</b><span data-i18n="stat.est">Established since</span><i class="st-tag st-now">Today</i></div>
+          <div class="stat" aria-hidden="true"><b>10M+</b><span>Users worldwide</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat" aria-hidden="true"><b>$1T+</b><span>Monthly volume</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat" aria-hidden="true"><b>2021</b><span>Established since</span><i class="st-tag st-now">Today</i></div>
+          <div class="stat" aria-hidden="true"><b>10M+</b><span>Users worldwide</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat" aria-hidden="true"><b>$1T+</b><span>Monthly volume</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat" aria-hidden="true"><b>2021</b><span>Established since</span><i class="st-tag st-now">Today</i></div>
+          <div class="stat" aria-hidden="true"><b>10M+</b><span>Users worldwide</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat" aria-hidden="true"><b>$1T+</b><span>Monthly volume</span><i class="st-tag">2030 goal</i></div>
+          <div class="stat" aria-hidden="true"><b>2021</b><span>Established since</span><i class="st-tag st-now">Today</i></div>
         </div>
       </div>
       <p class="stats-vision">Vision 2030</p>
