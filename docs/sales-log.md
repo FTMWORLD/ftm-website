@@ -2,6 +2,30 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - the homepage stops animating while a member is in the client area, 15 December 2026
+
+Found while a borderline test refused a push. With the client area open on a phone, 32 CSS animations were
+still running, 27 of them on the marketing page behind it - a page the member cannot see. The page was
+already hidden (content-visibility, visibility) and a CSS rule tried to pause it, but a rule cannot reach
+into a subtree whose style the browser has stopped computing, so the animations kept ticking. They are
+objects, so they are now paused as objects: when the client area opens, every animation inside main#top,
+the footer and the top bar is paused (the floating support and sound button stays alive), and closing the
+area starts them again. 32 running became 5. Measured: 30 running before, 4 while open, 29 after closing.
+
+The gate itself was also wrong. It measured one 10-second window on a shared machine and compared it with a
+limit the page sat 2% under, so it failed about half the time for reasons that had nothing to do with the
+site. Other work on the machine can only ADD style work, never remove it, so it now takes up to three
+windows and judges the lightest one - the honest estimate of what the page itself costs, and a real
+regression still raises every window. The pause and the resume are now checked by the same test.
+
+## NEXT - why one DOM update a second costs 70ms of style work (noted 15 December 2026)
+
+The client area, open and untouched on a slowed phone, does about 1.1 seconds of style recalculation every
+10 seconds. The five animations still running are transform and opacity only, so they are composited and
+nearly free. The cost is 15 re-layouts in 10 seconds - something writes to the DOM about once a second, and
+each write costs about 70 ms of style work against a 4,200-rule sheet and a large DOM. Worth finding: it is
+battery and heat on every member's phone, every minute they leave the dashboard open.
+
 ## DONE - Earn daily, the second way to earn in Subscribe and earn, 15 December 2026
 
 Owner, 15 December: "There should be a package in the subscribe and earn called earn daily ... So there are

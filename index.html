@@ -7657,8 +7657,30 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>
 (function(){
-  var root=document.documentElement, ids=['appView','invView'];
-  function upd(){ var open=ids.some(function(i){ var e=document.getElementById(i); return e && !e.hidden; }); root.classList.toggle('app-open',open); window.__ftmAppOpen=open; }
+  var root=document.documentElement, ids=['appView','invView'], held=[], again=null;
+  function behind(t){
+    if(!t||!t.closest) return false;
+    if(t.closest('.float-support')) return false;
+    var m=document.getElementById('top'), f=document.querySelector('footer'), n=document.querySelector('.nav-wrap');
+    return !!((m&&m.contains(t))||(f&&f.contains(t))||(n&&n.contains(t)));
+  }
+  function quiet(on){
+    if(!document.getAnimations) return;
+    if(!on){ clearTimeout(again); again=null; held.splice(0).forEach(function(a){ try{ a.play(); }catch(e){} }); return; }
+    document.getAnimations().forEach(function(a){
+      if(a.playState!=='running') return;
+      if(!behind(a.effect&&a.effect.target)) return;
+      if(held.indexOf(a)!==-1) return;
+      try{ a.pause(); held.push(a); }catch(e){}
+    });
+  }
+  function upd(){
+    var open=ids.some(function(i){ var e=document.getElementById(i); return e && !e.hidden; });
+    root.classList.toggle('app-open',open); window.__ftmAppOpen=open;
+    quiet(open);
+    clearTimeout(again);
+    if(open) again=setTimeout(function(){ quiet(true); },1500);
+  }
   ids.forEach(function(i){ var e=document.getElementById(i); if(e) new MutationObserver(upd).observe(e,{attributes:true,attributeFilter:['hidden']}); });
   upd();
 })();
