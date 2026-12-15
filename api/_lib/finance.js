@@ -56,9 +56,9 @@ const SEED = [
   { name: 'FTM Media production', what: 'Videos, pictures and other media work', group: 'important', kind: 'other', amount: 100, max: 200, cur: 'EUR', cycle: 'month', status: 'planned', note: 'From the FTM budget PDF.' },
   { name: 'Prop firm account, company registration and legal', what: 'Prop firm account, company papers and lawyer', group: 'important', kind: 'other', amount: 500, max: 1000, cur: 'EUR', cycle: 'month', status: 'planned', note: 'From the FTM budget PDF ("Other").' },
   /* Owner 15 December 2026: "This will also be part of our costs. You add it to the finance page. Cost of running,
-     subscribe and earn." The amount is the daily rate x the open places x 30; it is left empty until the owner
-     fixes the rate, because a figure nobody has given us is never guessed here. */
-  { name: 'Subscribe and earn (Earn daily)', what: 'What FTM pays the members who do the daily media support', group: 'important', kind: 'salary', amount: null, max: null, cur: 'EUR', cycle: 'month', status: 'planned', note: 'One star for every channel we are on, every day. A full day of stars pays the rate set in the console under Earn daily; the cost a month is that rate x the open places x 30. Fill the amount in once the owner has fixed the rate and how many places are open.' },
+     subscribe and earn." The amount is the daily rate x the open places x 30, read live from the Earn daily
+     document every time the page opens, so it is never a figure anyone typed and never goes out of date. */
+  { name: 'Subscribe and earn (Earn daily)', what: 'What FTM pays the members who do the daily media support', group: 'important', kind: 'salary', amount: 0, max: 0, cur: 'EUR', cycle: 'month', status: 'planned', note: 'One star for every channel we are on, every day. A full day of stars pays the rate set in the console under Earn daily; the cost a month is that rate x the open places x 30. This line counts itself: it is the live rate x the open places x 30 each time the page opens.' },
   { name: 'Media manager', what: 'FTM Media: the person who runs our media', group: 'important', kind: 'salary', amount: 150, max: 150, cur: 'EUR', cycle: 'month', status: 'planned', note: 'From the FTM budget PDF. Set to Active when the first salary is paid.' },
   { name: 'Meta ads', what: 'Paid ads on Instagram and Facebook', group: 'important', kind: 'ads', amount: 10, max: 20, cur: 'EUR', cycle: 'day', status: 'planned', note: 'First test: 10 a day for 7 days (70). A normal small budget is 5 to 20 a day per ad set (about 300 to 600 a month).' },
   { name: 'Stripe and GitHub', what: 'Card payments and the code home', group: 'mandatory', kind: 'other', amount: 0, max: 0, cur: 'EUR', cycle: 'month', status: 'active', note: 'No monthly fee. Stripe takes about 1.5% + 0.25 of each card payment in Europe.' },
@@ -97,14 +97,35 @@ function monthly(x, high) {
 function dated(items) {
   return items.map(x => x.since ? x : Object.assign({}, x, { since: startOf(x), since_auto: true }));
 }
+/* The one cost FTM can work out for itself, so nobody has to keep it up to date (owner 15 December 2026,
+   "it should be correct and refresh automatically"): Earn daily is the daily rate x the places that are
+   open x 30 days. `max` adds the applications still waiting, which is what it costs if we open them all.
+   Nothing is guessed: with no place open the cost really is nothing. */
+const EARN_COST = 'Subscribe and earn (Earn daily)';
+async function earnCost(admin) {
+  try {
+    const E = require('./earnday');
+    const doc = await E.read(admin);
+    const rate = p => (p.rate != null ? p.rate : doc.rate);
+    const month = list => Math.round(list.reduce((n, p) => n + rate(p), 0) * 30 * 100) / 100;
+    const open = doc.people.filter(p => p.status === 'active');
+    const asked = doc.people.filter(p => p.status === 'active' || p.status === 'pending');
+    const amount = month(open);
+    return { amount, max: Math.max(month(asked), amount) };
+  } catch (e) { return { amount: 0, max: 0 }; }
+}
+function withEarn(items, live) {
+  return items.map(x => (x.name === EARN_COST ? Object.assign({}, x, { amount: live.amount, max: live.max, status: live.amount > 0 ? 'active' : x.status }) : x));
+}
 async function get(admin) {
   const f = await P.read(admin, FILE, null);
+  const live = await earnCost(admin);
   if (f && Array.isArray(f.items) && (f.by || f.seed === SEED_V)) {
     const have = new Set(f.items.map(x => String(x.name).toLowerCase())), add = SEED.filter(x => ADD_ALWAYS.indexOf(x.name) !== -1 && !have.has(x.name.toLowerCase()));
     if (add.length) f.items = f.items.concat(add.map(x => Object.assign(clean(x), { added: today() })));
-    return Object.assign({}, f, { items: dated(f.items) });
+    return Object.assign({}, f, { items: withEarn(dated(f.items), live) });
   }
-  return { items: dated(SEED.map(x => Object.assign(clean(x), { added: BUDGET_DATE }))), updated: null, by: null, seed: SEED_V };
+  return { items: withEarn(dated(SEED.map(x => Object.assign(clean(x), { added: BUDGET_DATE }))), live), updated: null, by: null, seed: SEED_V };
 }
 async function save(admin, items, by) {
   if (!Array.isArray(items) || items.length > 500) return { ok: false, error: 'BAD_ITEMS' };
@@ -112,4 +133,4 @@ async function save(admin, items, by) {
   await P.write(admin, FILE, out);
   return Object.assign({ ok: true }, out);
 }
-module.exports = { get, save, clean, monthly, startOf, dated, splitOf, BUDGET_DATE, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };
+module.exports = { get, save, clean, monthly, startOf, dated, splitOf, earnCost, BUDGET_DATE, EARN_COST, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };

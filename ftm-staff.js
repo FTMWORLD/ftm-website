@@ -656,15 +656,17 @@
     var ring=S6.map(function(s){ return '<i class="k-'+s.key+'" style="flex:'+s.pct+'"'+tip(s.name+' '+s.pct+'%')+'></i>'; }).join('');
     var sum6=S6.reduce(function(n,s){ return n+s.pct; },0);
     var over=spent-allow, pc=allow>0?Math.min(100,Math.round(spent/allow*100)):0;
+    var noAmt=items.filter(function(x){ return x.amount==null&&x.status!=='ended'; }).length;
     p.innerHTML='<div class="stf-hero"><div><span>Money in</span><b>'+bfEur(rev)+'</b><small>'+n0(P1.length)+' payment'+(P1.length===1?'':'s')+' in this period</small></div>'
-      +'<div><span>Running FTM</span><b>'+bfEur(spent)+'</b><small>what FTM actually paid in this period</small></div>'
-      +'<div><span>Left over</span><b>'+bfEur(left)+'</b><small>money in minus what FTM paid</small></div>'
+      +'<div><span>Cost of running FTM</span><b>'+bfEur(spent)+'</b><small>every cost on the FTM Services list, counted for the days it ran in this period</small></div>'
+      +'<div><span>Left after costs</span><b>'+bfEur(left)+'</b><small>money in minus the cost of running FTM</small></div>'
       +'<div><span>Since the first payment</span><b>'+bfEur(all)+'</b><small>'+(first?'from '+esc(bfDay(first)):'every payment FTM ever took')+'</small></div></div>'
-      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Every euro, divided</h3>'+PDS('sfinb','year')+'</div>'
+      +'<p class="stf-note">Money in is read from Stripe each time this page opens. The cost of running FTM is worked out from the FTM Services list by date, so both move on their own as the days pass'+(noAmt?'; '+noAmt+' of '+n0(items.length)+' cost lines still have no amount and count as nothing until you fill them in':'')+'.</p>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Allocation of funds</h3>'+PDS('sfinb','year')+'</div>'
       +'<div class="stf-spring" aria-hidden="true">'+ring+'</div>'+rows
       +'<p class="stf-note">Since the first payment: '+S6.map(function(s){ return esc(s.name)+' '+bfEur(all*s.pct/100); }).join(' · ')+'.</p>'
       +'<p class="stf-note'+(sum6===100?'':' bad')+'">The rule the board set on 14 December 2026: '+S6.map(function(s){ return s.pct+'% '+esc(s.name); }).join(' · ')+'.'+(sum6===100?' Together they are the whole payment.':' These shares make '+sum6+', not 100 — tell the board.')+'</p></div>'
-      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Running FTM: what the rule allows</h3></div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Cost of running FTM: what the rule allows</h3></div>'
       +'<div class="stf-tiles stf-t3"><div><b>'+bfEur(allow)+'</b><span>Allowed (30%)</span></div><div><b>'+bfEur(spent)+'</b><span>Paid</span></div><div><b>'+(over>0?'+'+bfEur(over):bfEur(-over))+'</b><span>'+(over>0?'Over the rule':'Still free')+'</span></div></div>'
       +'<div class="stf-prog"'+tip(bfEur(spent)+' of the '+bfEur(allow)+' the rule allows')+'><i style="width:'+pc+'%'+(over>0?';background:#E5323E':'')+'"></i></div>'
       +'<p class="stf-note">Costs come from FTM Services, each one counted for the days it ran inside this period.</p></div>'

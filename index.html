@@ -4447,6 +4447,7 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
 .hx .dx-upd{color:#b9c4ff;font-size:14.5px;font-weight:600}
 .hx .dx-right{position:relative;height:100%;min-height:170px;display:block!important}
 .hx .dx-spark:not([hidden]){display:block!important;width:100%!important;height:100%!important;min-height:170px}
+.hx .hx-bot>.dx-upd{margin-inline-start:auto;align-self:center;flex:none;white-space:nowrap}
 .hx .dx-spark .sp-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 .hx-dot{position:absolute;width:14px;height:14px;border-radius:50%;transform:translate(50%,-50%);animation:hxP 1.8s ease-in-out infinite}
 @keyframes hxP{50%{transform:translate(50%,-50%) scale(1.25)}}@media (prefers-reduced-motion:reduce){.hx-dot{animation:none}}
@@ -5644,7 +5645,7 @@ body.op-lock{overflow:hidden}
       <button class="app-nav-item nav-shares" data-view="shares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>FTM shares</span></button>
       <button class="app-nav-item nav-aff" data-view="aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 7h5M18.5 4.5v5"/><path d="M15 14.5h6M15 18h4"/></svg><span>FTM affiliates</span></button>
       <button class="app-nav-item nav-prop" data-view="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22"/></svg><span>FTM prop</span></button>
-      <button class="app-nav-item nav-earn" data-view="earn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M10 9.5l4.5 2.5L10 14.5z"/></svg><span>Subscribe and earn</span></button>
+      <button class="app-nav-item nav-earn" data-view="earn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M10 9.5l4.5 2.5L10 14.5z"/></svg><span>Sub-Earn</span></button>
       <button class="app-nav-item nav-kyc" data-view="kyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="kyc-lb"><span>Know Your Customer (KYC)</span><em class="kyc-dot" id="kycDot">Verify your KYC</em></span><i class="kyc-ok" id="kycOk" hidden aria-label="Completed"></i></button>
       <div class="sb-foot">
         <button type="button" class="sb-pill js-app-ai"><i></i>Ask here</button>
@@ -5710,7 +5711,6 @@ body.op-lock{overflow:hidden}
           <div class="dx-hero-l">
             <b class="dx-val" id="dxVal">&mdash;</b>
             <span class="dx-float" id="dxFloat" hidden></span>
-            <span class="dx-upd"><button type="button" class="dx-ref" id="dxRef" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><span id="dxUpd">Updated just now</span></span>
             <button type="button" class="dx-go" id="dxGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18 10 11l4 4 6-8"/></svg><span id="dxGoT">Accounts</span></button>
           </div>
           <div class="dx-right"><svg class="dx-spark" id="dxSpark" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true" hidden></svg></div>
@@ -5718,7 +5718,7 @@ body.op-lock{overflow:hidden}
         <div class="hx-bot">
           <div class="hx-stats"><div class="hx-stat" id="dxInit" hidden><em id="dxInitL">Initial deposit</em><b id="dxInitV">&mdash;</b><small id="dxInitD"></small></div><div class="hx-split" id="dxSplit" hidden tabindex="0"></div></div>
           <i class="hx-sep" aria-hidden="true"></i>
-          <div class="dx-cash"><a class="dx-cbtn hx-dep" id="dxDeposit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Deposit</a><a class="dx-cbtn" id="dxWithdraw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Withdraw</a><button type="button" class="dx-cbtn" id="dxPause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span id="dxPauseT">Pause trading</span></button></div>
+          <div class="dx-cash"><a class="dx-cbtn hx-dep" id="dxDeposit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Deposit</a><a class="dx-cbtn" id="dxWithdraw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Withdraw</a><button type="button" class="dx-cbtn" id="dxPause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span id="dxPauseT">Pause trading</span></button></div><span class="dx-upd"><button type="button" class="dx-ref" id="dxRef" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><span id="dxUpd">Updated just now</span></span>
         </div>
       </div>
       <div class="dx-acc">
@@ -7263,7 +7263,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=e7a6aae832'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=c6f149d2c2'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8691,7 +8691,7 @@ html.ed-playing{overflow:hidden}
 .ed-star.is-on{border-color:rgba(212,175,55,.65);background:rgba(212,175,55,.09)}
 .ed-star.is-on svg{color:#D4AF37;fill:#D4AF37}
 .ed-star.is-off{background:#f6f8fc}
-.ed-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ed-more{border-top:1px solid rgba(11,20,64,.10);padding-top:12px}.ed-more>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#4a5673;list-style:none;display:flex;align-items:center;gap:8px}.ed-more>summary::-webkit-details-marker{display:none}.ed-more>summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline-start:auto;transition:transform .15s}.ed-more[open]>summary::after{transform:rotate(225deg)}.ed-more>summary i{font-style:normal;font-size:11px;color:#8a6b11;background:rgba(212,175,55,.16);border-radius:999px;padding:3px 8px}.ed-more>*+*{margin-top:10px}.ed-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ed-days{width:100%;border-collapse:collapse;font-size:13.5px}
 .ed-days th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#5a6a86;font-weight:600;padding:0 12px 8px 0;white-space:nowrap}
 .ed-days td{padding:8px 12px 8px 0;border-top:1px solid rgba(11,20,64,.08);color:#1a2246;white-space:nowrap}
@@ -8763,7 +8763,7 @@ html.ed-playing{overflow:hidden}
     var bg=cv?('background:linear-gradient(180deg,rgba(11,20,64,.30),rgba(11,20,64,.80)),url('+cv+') center/cover'):('background:'+o.bg);
     var head='<div class="ea-post'+(cv?' has-cv':'')+'" style="'+bg+'">'+o.ic+'<b>'+esc(tr(o.n))+'</b>'
       +(t?'<i class="ea-tag'+(t.done?' is-done':'')+'">'+(t.done?esc(tr('Star earned')):esc(tr('{n} left').replace('{n}',t.left)))+'</i>':'')+'</div>';
-    return '<div class="ea-card">'+head+'<div class="ea-body"><p>'+esc(tr(o.d))+'</p><div class="ea-act">'
+    return '<div class="ea-card" data-net="'+esc(o.k)+'">'+head+'<div class="ea-body"><p>'+esc(tr(o.d))+'</p><div class="ea-act">'
       +(t?'<button type="button" class="btn btn-gold'+(t.done?' is-on':'')+'" data-watch="'+esc(o.k)+'">'+esc(tr(t.done?'Done today':'Watch'))+'</button>'
          :(o.app?'<button type="button" class="btn btn-gold'+(on?' is-on':'')+'" data-go="'+esc(o.k)+'" data-app="'+esc(o.app)+'">'+esc(tr(on?'Following':'Open'))+'</button>'
                 :'<a class="btn btn-gold'+(on?' is-on':'')+'" href="'+esc(o.url)+'" target="_blank" rel="noopener" data-go="'+esc(o.k)+'">'+esc(tr(on?'Following':'Follow'))+'</a>'))
@@ -8779,16 +8779,18 @@ html.ed-playing{overflow:hidden}
       +'<li><i>5</i>'+esc(tr('FTM checks the work on our own accounts. A step we cannot find is taken off again.'))+'</li>'
       +'</ul>';
   }
-  function edForm(d,name){
+  function edForm(d){
     var h=(d&&d.handles)||{}, nets=((d&&d.networks)||[]).filter(function(n){ return n.k!=='community'; });
-    return (name?'<div class="ed-form"><div class="ed-f"><label for="edName">'+esc(tr('Your full name'))+'</label>'
-        +'<input id="edName" type="text" autocomplete="name" value="'+esc(d&&d.name||'')+'"></div></div>':'')
-      +'<p class="ed-h">'+esc(tr('Your username on each account'))+'</p>'
-      +'<div class="ed-form">'+nets.map(function(n){
-        var k=n.k||n;
+    var n=nets.filter(function(x){ return h[x.k]; }).length;
+    return '<details class="ed-more"><summary>'+esc(tr('Your username on each account (not needed)'))
+      +(n?' <i>'+esc(tr('{n} given').replace('{n}',n))+'</i>':'')+'</summary>'
+      +'<p class="ea-note">'+esc(tr('Only so FTM can find your comment faster. You can leave every box empty.'))+'</p>'
+      +'<div class="ed-form">'+nets.map(function(x){
+        var k=x.k||x;
         return '<div class="ed-f"><label for="edh-'+esc(k)+'">'+esc(tr(NETN[k]||k))+'</label>'
           +'<input id="edh-'+esc(k)+'" data-handle="'+esc(k)+'" type="text" autocomplete="off" spellcheck="false" placeholder="'+esc(tr('Your username'))+'" value="'+esc(h[k]||'')+'"></div>';
-      }).join('')+'</div>';
+      }).join('')+'</div>'
+      +'<div class="ed-go"><button type="button" class="btn" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div></details>';
   }
   function edTot(d){
     var t=d.today||{}, mo=d.month||{}, al=d.all||{};
@@ -8830,19 +8832,18 @@ html.ed-playing{overflow:hidden}
     var rate=eur(d.rate!=null?d.rate:1);
     if(!d.joined) return '<div class="ea-pack is-gold">'+head+lead+edHow(rate)
       +'<p>'+esc(tr('Places are limited. FTM opens each place by hand, and your first day counts from the day we open it.'))+'</p>'
-      +edForm(d,true)
-      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="join">'+esc(tr('Apply for Earn daily'))+'</button></div></div>';
+      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="join">'+esc(tr('Apply for Earn daily'))+'</button></div>'
+      +'<p class="ea-note">'+esc(tr('Nothing to type. One tap and your application is with FTM.'))+'</p></div>';
     if(d.status==='pending') return '<div class="ea-pack is-gold">'+head+lead
-      +'<p>'+esc(tr('Your application is with FTM. We check your username on each account and then open your first day.'))+'</p>'
-      +edHow(rate)+edForm(d,false)
-      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div></div>';
+      +'<p>'+esc(tr('Your application is with FTM. We open your first day by hand, and it starts the day we open it.'))+'</p>'
+      +edHow(rate)+edForm(d)+'</div>';
     var state=d.status==='paused'?'<p>'+esc(tr('Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.'))+'</p>'
       :d.status==='ended'?'<p>'+esc(tr('Your Earn daily place is closed. Everything you earned is still here.'))+'</p>':'';
     return '<div class="ea-pack is-gold">'+head+lead+state+edTot(d)
       +(d.status==='active'?'<p class="ed-h">'+esc(tr('Today\u2019s work'))+'</p>'+edWork(d)
         +'<p class="ea-note">'+esc(tr('A full day of stars pays {rate}.').replace('{rate}',rate))+'</p>':'')
       +edHist(d)
-      +(d.status==='active'?edForm(d,false)+'<div class="ed-go"><button type="button" class="btn" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div>':'')
+      +(d.status==='active'?edForm(d):'')
       +'</div>';
   }
   function render(){
@@ -8980,8 +8981,8 @@ html.ed-playing{overflow:hidden}
     if(ed){
       e.preventDefault();
       if(ed.dataset.ed==='join'){
-        var nm=document.getElementById('edName');
-        edSend({action:'join',name:nm?nm.value:'',handles:handlesNow()},'Thank you. Your application is with FTM.');
+        var F2=window.FTM||{}, nm=(F2.session&&F2.session.name)||'';
+        edSend({action:'join',name:nm},'Thank you. Your application is with FTM.');
       } else edSend({action:'handles',handles:handlesNow()},'Saved.');
       return;
     }

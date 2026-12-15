@@ -4568,10 +4568,6 @@
     "js"
   ],
   [
-    "Your full name",
-    "js"
-  ],
-  [
     "Your username on each account",
     "js"
   ],
@@ -4613,10 +4609,6 @@
   ],
   [
     "Apply for Earn daily",
-    "js"
-  ],
-  [
-    "Your application is with FTM. We check your username on each account and then open your first day.",
     "js"
   ],
   [
@@ -4769,6 +4761,26 @@
   ],
   [
     "Watch the video to the end first.",
+    "js"
+  ],
+  [
+    "Nothing to type. One tap and your application is with FTM.",
+    "js"
+  ],
+  [
+    "Only so FTM can find your comment faster. You can leave every box empty.",
+    "js"
+  ],
+  [
+    "Your application is with FTM. We open your first day by hand, and it starts the day we open it.",
+    "js"
+  ],
+  [
+    "Your username on each account (not needed)",
+    "js"
+  ],
+  [
+    "{n} given",
     "js"
   ]
 ]

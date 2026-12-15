@@ -191,9 +191,19 @@ paid for the day.
   rate and paying are `finance` only; checking and rejecting a step is for anyone on the team. Every
   decision goes to the permanent record. The page also shows what the places cost FTM a month.
 - Money: the amount waiting to be paid is a Portfolio line in the client area, and "Subscribe and earn
-  (Earn daily)" is a cost line on the finance page (`api/_lib/finance.js`), with no amount until the owner
-  fixes the rate - he said "$50, $30, please ... €30?" and then that FTM decides it. ONE FIELD, the rate in
-  the console, decides what a full day pays everywhere.
+  (Earn daily)" is a cost line on the finance page (`api/_lib/finance.js`). That line counts itself:
+  `earnCost()` reads the Earn daily document every time the finance page opens and returns the rate x the
+  open places x 30, so it is 0 while no place is open and right the moment a place is opened. ONE FIELD,
+  the rate in the console, decides what a full day pays everywhere; the owner has still to fix it (he said
+  "$50, $30, please ... EUR 30?" and then that FTM decides it).
+- Applying takes ONE TAP (owner, 15 December, evening: "That's a long process. Many people don't like to
+  type. Talk more of typing up to 6 different usernames"). The not-joined pack has no form at all: Apply
+  sends only the name FTM already holds. The username boxes still exist, folded away under "Your username
+  on each account (not needed)" and every one of them may stay empty; they only help a reviewer find a
+  member's comment faster.
+- The dashboard hero: the refresh button and "Updated ..." sit at the right-hand end of the bottom row of
+  `.hx` (owner 15 December: "the same line of initial deposit, but on the side of the chart"), not under
+  the floating badge. On a phone that row wraps and they land under the chart on their own line.
 - Everything about a person lives in the private bucket at `staff/earn-daily.json`. Never in this
   repository: it carries names, usernames and money.
 - Test: `.github/tests/earn-daily.js` (the arithmetic, the member door and every no-skipping rule, the

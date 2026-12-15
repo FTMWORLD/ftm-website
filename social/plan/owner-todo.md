@@ -218,3 +218,19 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   name and her username on each account, and taps Apply. Then you (or I) open it in FTM staff > Earn daily: tick the
   accounts where she really follows FTM, and tap Open. Her first paid day counts from that moment. Nothing is earned
   before it, and the follow star is only given for the accounts you tick.
+
+## 15 December 2026 (evening)
+- ⬜ Fix what a full day of Earn daily stars pays (you said "$50, $30, please… €30?"). One field in the
+  console: Staff > Earn daily > "What a full day pays". Until you set it, it stays at the old €1.
+- ⬜ Tell me which accounts are the official FTM accounts for each network (the exact handles), so the
+  Watch page can link each member straight to our post.
+- ⬜ Say "change it" and I send Chimamaka's corrected contract (pro-rata stars instead of all-or-nothing,
+  like/comment/share/repost counted separately, the follow duty written in).
+- ⬜ Send the emails of the shareholders once they have opened their client area, so their Portfolio can
+  show their share of the 10%.
+- ⬜ Only you can let this cloud session write to FTM MACHINE again. My last message to it was refused
+  ("a message from a cloud session into a session on its owner's own computer"). Open FTM MACHINE in the
+  Claude app on your own laptop or phone and tell it: the 5.2 prop results are saved as
+  data/prop-results.json without the version number and without the prop firm's name (owner rules), every
+  figure unchanged, and I need the funded-phase figures to 30 November 2026 so the prop section covers the
+  same period as the rest of the site.

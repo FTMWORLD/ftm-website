@@ -291,16 +291,18 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.rate
     const f0 = await p.evaluate(() => {
       const v = document.getElementById('earnView');
       return { apply: !!v.querySelector('[data-ed="join"]'), name: !!v.querySelector('#edName'), handles: v.querySelectorAll('[data-handle]').length,
+        boxes: [...v.querySelectorAll('input[type="text"]')].filter(i => i.checkVisibility()).length,
         how: v.querySelectorAll('.ed-how li').length, chans: v.querySelectorAll('.ed-chan').length, txt: v.textContent };
     });
-    ok(f0.apply && f0.name && f0.handles === 7 && f0.how === 5 && f0.chans === 0,
-      '[' + label + '] not applied yet: how it works, the name, a username box for each outside account, one button to apply ' + JSON.stringify({ h: f0.handles, how: f0.how }));
+    ok(f0.apply && !f0.name && f0.handles === 0 && f0.boxes === 0 && f0.how === 5 && f0.chans === 0,
+      '[' + label + '] joining is one tap: how it works and the button, nothing at all to type ' + JSON.stringify({ h: f0.handles, boxes: f0.boxes, how: f0.how }));
     ok(/€1\.00/.test(f0.txt) && !/\$/.test(f0.txt.replace(/\$\{[^}]*\}/g, '')), '[' + label + '] the rate on the page is the rate the engine sends, in euros');
 
     state = 'pending'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(500);
-    const pend = await p.evaluate(() => { const v = document.getElementById('earnView'); return { apply: !!v.querySelector('[data-ed="join"]'), save: !!v.querySelector('[data-ed="handles"]'), chans: v.querySelectorAll('.ed-chan').length, txt: v.textContent }; });
-    ok(!pend.apply && pend.save && pend.chans === 0 && /application is with FTM/.test(pend.txt),
-      '[' + label + '] waiting for FTM: the application is with us, the usernames can still be changed, nothing to earn yet');
+    const pend = await p.evaluate(() => { const v = document.getElementById('earnView'); return { apply: !!v.querySelector('[data-ed="join"]'), save: !!v.querySelector('[data-ed="handles"]'),
+      folded: !!v.querySelector('.ed-more') && v.querySelectorAll('[data-handle]').length === 7 && [...v.querySelectorAll('[data-handle]')].every(i => !i.checkVisibility()), chans: v.querySelectorAll('.ed-chan').length, txt: v.textContent }; });
+    ok(!pend.apply && pend.save && pend.folded && pend.chans === 0 && /application is with FTM/.test(pend.txt),
+      '[' + label + '] waiting for FTM: the application is with us, the usernames are folded away and optional, nothing to earn yet ' + JSON.stringify({ folded: pend.folded }));
 
     state = 'active'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(600);
     const A = await p.evaluate(() => {
