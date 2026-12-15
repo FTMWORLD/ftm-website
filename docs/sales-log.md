@@ -2,6 +2,24 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - the site fits the phone in all 50 languages, 15 December 2026
+
+FTM sells in 50 languages and English is the one we look at. Walking every language at 360 px found 15 of 50
+broken, every one of them at a point a person taps: the menu button sat off the screen in Arabic, Czech,
+Spanish, Malay and Romanian; buttons ran out of their card in Greek, Hungarian, Malayalam, Burmese, Sinhala,
+Telugu and Zulu ("Activate FTM MACHINE" is a long sentence in Burmese); and the risk-profile selector gave its
+three columns to the longest word, cutting a profile name off in Russian, German and Greek. Worse, the gold
+mark on that selector is sized at exactly one third, so with uneven columns it marked the wrong profile - and
+in Arabic, Farsi, Hebrew and Urdu it marked the opposite one, because it moved with `left` and a transform
+that does not flip.
+
+Four root causes in CSS, not 15 patches: buttons wrap on phones, the top bar shrinks instead of pushing the
+menu button out, equal columns use `minmax(0,1fr)`, and the sliding mark uses `inset-inline-start`. Spanish and
+Arabic also got the short log-in word every bank uses ("Entrar", "دخول"). After it: 0 of 50 languages broken at
+360, 390 and 1440.
+
+Measured by the sweep itself (15 of 50 -> 0 of 50) and locked by .github/tests/fits-every-language.js.
+
 ## DONE - the Vision 2030 figures now say they are goals, 15 December 2026
 
 A first-time visitor on a 360 px phone meets the trust section ("Verified Performance - Risk Transparency -

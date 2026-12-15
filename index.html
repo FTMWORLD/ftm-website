@@ -190,6 +190,11 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .nav-links a svg{width:14px;height:14px;opacity:.7}
   .nav-links .dd-toggle svg{width:9px;height:9px;opacity:.5;stroke-width:3.2}
   .nav-right{display:flex;align-items:center;gap:12px}
+  @media (max-width:860px){
+    .btn{white-space:normal;line-height:1.15;max-width:100%;overflow-wrap:break-word;hyphens:auto}
+    .nav-right .btn{white-space:nowrap;min-width:0;padding:14px 17px}
+  }
+
 
   .nav-right .btn-outline.js-login{background:var(--gold);color:var(--ink);border-color:var(--gold)}
   .nav-right .btn-outline.js-login:hover{background:var(--gold-light);border-color:var(--gold-light)}
@@ -251,6 +256,16 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
     .nav-right .lang{padding:9px 10px}
     .nav-right .btn-outline.js-login{padding:10px 16px}
     .burger{padding:8px 6px}
+  }
+  @media (max-width:520px){
+    .nav{gap:8px;padding-left:12px}
+    .nav .logo{font-size:22px;gap:8px}
+    .nav-right{flex:0 1 auto;min-width:0}
+    .nav-right .lang-wrap{min-width:0}
+    .nav-right .lang{flex:0 0 auto;gap:5px;padding:9px 11px;font-size:13.5px}
+    .nav-right .lang svg{width:17px;height:17px}
+    .nav-right .btn-outline.js-login{flex:0 1 auto;min-width:0;padding:10px 11px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:1.35}
+    .nav-right .burger{flex:0 0 auto;padding:10px 6px}
   }
   @media (max-width:345px){
     .nav{gap:6px;padding-left:10px}
@@ -1393,7 +1408,7 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .gs-login{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--gold-light);text-decoration:underline;cursor:pointer}
   @media (max-width:700px){.gs-grid{grid-template-columns:1fr}.gs-card p{min-height:0}.gs-inner{padding-top:64px}}
   @media (max-width:700px) and (max-height:760px){.gs .gs-lead{display:none}.gs .gs-inner{padding-top:44px}.gs h2{margin-bottom:14px}}
-  @media (max-width:700px) and (max-height:620px){.gs .gs-inner{padding-top:32px}.gs h2{margin-bottom:10px}.gs .gs-card{padding:18px 20px;gap:8px}.gs .gs-card:has(.gs-reel) .gs-ic{margin-bottom:26px}}
+  @media (max-width:700px) and (max-height:620px){.gs .gs-inner{padding-top:28px}.gs h2{margin-bottom:8px}.gs .gs-card{padding:16px 20px;gap:8px}.gs .gs-card .btn{padding:13px 18px}.gs .gs-card:has(.gs-reel) .gs-ic{margin-bottom:26px}}
   @media (prefers-reduced-motion:reduce){.gs-card,.gs-go svg{transition:none}}
   .gs-card{position:relative;overflow:hidden}
   .gs-card:has(.gs-reel) .gs-ic{margin-bottom:46px}
@@ -1879,12 +1894,13 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   .lcx-run{flex:none;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;font-size:12.5px;font-weight:700;color:#6fe0a8;background:rgba(47,166,107,.14);border:1px solid rgba(111,224,168,.28)}
   .lcx-run i{width:7px;height:7px;border-radius:50%;background:#3fd18a;box-shadow:0 0 0 0 rgba(63,209,138,.6);animation:lcxRun 1.8s ease-out infinite}
   @keyframes lcxRun{0%{box-shadow:0 0 0 0 rgba(63,209,138,.55)}100%{box-shadow:0 0 0 9px rgba(63,209,138,0)}}
-  .lcx-seg{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;padding:4px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-  .lcx-seg button{position:relative;z-index:1;font:inherit;font-size:14px;font-weight:700;padding:9px 6px;border:0;background:none;color:rgba(255,255,255,.72);border-radius:99px;cursor:pointer;transition:color .35s}
+  .lcx-seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .lcx-seg button{position:relative;z-index:1;min-width:0;font:inherit;font-size:clamp(11px,3.2vw,14px);font-weight:700;line-height:1.2;padding:9px 4px;border:0;background:none;color:rgba(255,255,255,.72);border-radius:99px;cursor:pointer;transition:color .35s;overflow-wrap:break-word;hyphens:auto}
   .lcx-seg button[aria-selected="true"]{color:#0b1440}
   .lcx-seg button:focus-visible{outline:2px solid #E3B62F;outline-offset:2px}
-  .lcx-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:99px;overflow:hidden;background:linear-gradient(180deg,#F1CF62,#D4AF37);box-shadow:0 6px 16px rgba(212,175,55,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .lcx-thumb{position:absolute;top:4px;bottom:4px;left:auto;inset-inline-start:4px;width:calc((100% - 8px) / 3);border-radius:99px;overflow:hidden;background:linear-gradient(180deg,#F1CF62,#D4AF37);box-shadow:0 6px 16px rgba(212,175,55,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   .lcx[data-p="1"] .lcx-thumb{transform:translateX(100%)}.lcx[data-p="2"] .lcx-thumb{transform:translateX(200%)}
+  [dir="rtl"] .lcx[data-p="1"] .lcx-thumb{transform:translateX(-100%)}[dir="rtl"] .lcx[data-p="2"] .lcx-thumb{transform:translateX(-200%)}
   .lcx-thumb em{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:rgba(11,20,64,.35);transform-origin:left;transform:scaleX(0)}
   .lcx.cycling .lcx-thumb em{animation:lcxProg 6s linear forwards}
   @keyframes lcxProg{to{transform:scaleX(1)}}

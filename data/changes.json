@@ -1074,5 +1074,9 @@
   {
     "date": "2026-12-15",
     "text": "The Vision 2030 figures on the homepage now say plainly what they are: each one is marked as a goal for 2030, in all 50 languages, so nobody reads them as what FTM has today."
+  },
+  {
+    "date": "2026-12-15",
+    "text": "The site now fits the phone in every one of the 50 languages: buttons with longer words stay inside their card, the menu button is always reachable, and in Arabic, Farsi, Hebrew and Urdu the gold mark sits on the risk profile you chose."
   }
 ]

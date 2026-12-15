@@ -1053,3 +1053,24 @@ Still open from this: the batch repeats the same tag block on consecutive days, 
 only by platform, not by day.
 
 **A control must read the real state, not the flag (11 Dec 2026, the speaker button).** Stopping the site music faded it out over about a second while the button already showed muted, and the toggle asked `on` instead of "is the element still playing". People tapped again and started it. Anything that turns something off must take effect at once and stay off when tapped twice.
+
+## Every language fits the phone (15 December 2026)
+
+Walking all 50 languages at 360 px found 15 broken where English was fine, all at points a person taps.
+
+- `.btn` was `white-space:nowrap`, so a long label (Greek, Hungarian, Malayalam, Burmese, Sinhala, Telugu, Zulu)
+  grew the pill past its card. Under 860 px buttons now wrap (`white-space:normal`, `overflow-wrap:break-word`,
+  `hyphens:auto`, `max-width:100%`); the top bar keeps its own `nowrap`.
+- The top bar could not shrink (`.nav-right{flex:none}`), so a longer "Log in" (Arabic, Czech, Spanish, Malay,
+  Romanian) pushed the menu button off the screen. Under 520 px the bar shrinks: smaller logo, tighter language
+  pill, and the log in button may ellipsize as a last resort. Spanish and Arabic now use the short word every
+  bank uses - "Entrar", "دخول" - so no language reaches that last resort.
+- `.lcx-seg` used `1fr 1fr 1fr`, whose auto minimum is the longest word, so in Russian, German and Greek a
+  profile name was cut off AND the gold mark (sized at exactly one third) sat under the wrong name. Now
+  `repeat(3,minmax(0,1fr))` with a fluid font.
+- The gold mark moved with `left` + `translateX`, which does not flip: in Arabic, Farsi, Hebrew and Urdu it
+  marked the opposite profile. Now `inset-inline-start` with an RTL transform.
+
+Test: `.github/tests/fits-every-language.js` (10 languages at 360, 3 at 390). The tool that found it is
+`/tmp` only; to repeat the sweep, walk every `i18n/<code>.json` at 360 px and look for anything tappable whose
+box leaves the screen or its nearest clipping parent.
