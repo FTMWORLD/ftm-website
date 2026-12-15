@@ -879,6 +879,30 @@ api/v1/passkey.js (@simplewebauthn/server). Passkeys are stored in the Supabase 
 - 25 Nov later (owner): staff menu back on top (tabs at 1350px and wider; a Menu button that opens the list below that), the navy 'Good to see you' header removed. Finance seed v2: every cost has now → when-we-grow range (amount, max) from the FTM budget PDF (FTM FINANCE session), the owner (Contabo about 33) and official price pages; tiles show Mandatory per month, Everything per month, Per year, Planned on top.
 - 25 Nov (owner, after talking with staff): staff console Jobs section (all staff roles): what to do by position (Anyone on the team, Social media and community, Customer support, Growth and partners, Website and quality), each job daily/weekly with links to our pages and the Trustpilot review link; honesty rules (no fake reviews, no rewards for reviews, no bought followers, no profit promises). Content is the JOBS array in index.html.
 
+## The permanent record (owner 14 December 2026)
+`api/_lib/record.js` is FTM's one append-only stream: `records/<YYYY-MM-DD>.json` in the private community bucket,
+`{day, items:[...]}`, never trimmed (cap 20,000 a day), never deleted. `add(admin, ev|[ev])` files each entry on the
+day it happened and never throws, so a record that cannot be written never stops what the person was doing.
+`range(admin, from, to)` reads the day files; `summary(items)` counts per day, per hour, per kind and how many
+different visitors; `first(admin)` lists the bucket for the earliest day, which is what "All time" uses.
+
+Who writes to it:
+- staff: `logIt` in api/v1/staff.js (every console action), and `changed(...)` for board seats, shareholders and what
+  FTM pays for, which store `was` and `now` as readable lines.
+- members: login and a new device (api/v1/login-alert.js), connecting a trading account (api/v1/customer/accounts.js),
+  a prop order or request (api/v1/customer/prop-order.js), becoming a customer (api/v1/customer/welcome.js).
+- visits: `POST /api/v1/track`, sent once per page by the beacon at the end of live.js on `pagehide`,
+  `visibilitychange` and a 90 s backstop. The server adds the country (`x-vercel-ip-country`) and the kind of device,
+  drops robots, and files it under `Rec.visitorKey(ip, ua, day)` - a salted daily hash. Nothing identifying is stored,
+  and the site sets nothing in the browser for it.
+
+Reading it: `POST /api/v1/staff {op:'rec', from, to, kind, q}` (any staff login; `from:'all'` means from the first day
+there is a record). The console's Activity tab draws the four hero tiles, a bar per day, a bar per hour of the day,
+who did the most, and the list, with a kind drop-down and a search.
+
+Known limit: a day file is read, appended to and written back, so two writes in the same instant can lose one entry.
+At FTM's traffic this has not happened; if visits grow, split the file per hour before anything else.
+
 ## Filters on every statistic (owner 14 December 2026)
 The trust engine's sections used to carry one drop-down (risk profile). Each one now carries up to three, on its title
 line, right of the eyebrow, inside a `.sec-fil` bar: **Account size**, **Period**, **Risk profile** (profile stays

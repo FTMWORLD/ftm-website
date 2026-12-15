@@ -496,10 +496,55 @@
       p.querySelector('#stfH').innerHTML='<div class="stf-hl">'+L.map(function(c){ return '<div class="'+(c.ok?'ok':'bad')+'"><i></i><b>'+esc(c.name)+'</b><span>'+esc(c.ok?(c.detail||'ok'):(c.detail||'not answering'))+'</span><small>'+esc(c.ms!=null?c.ms+' ms':'')+'</small></div>'; }).join('')+'</div>'; })
       .catch(function(){ p.querySelector('#stfH').innerHTML='<p class="stf-note bad">The status check did not answer.</p>'; }); }
   var ACTJ=null;
-  function activity(){ var p=pane('activity'); p.innerHTML='<div class="app-card stf-card"><div class="stf-ttl"><h3>Staff activity</h3>'+PDS('sact')+'</div><div id="stfL"><p class="stf-note">Loading…</p></div></div>'; pdWire(p,['sact'],function(){ if(ACTJ) actDraw(ACTJ); });
-    S({op:'log'}).then(actDraw)
-      .catch(function(e){ p.querySelector('#stfL').innerHTML='<p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p>'; }); }
-  function actDraw(j){ ACTJ=j; var p=pane('activity'), r=PR('sact'), A=(j.items||[]).filter(function(x){ return inP(r,x.at); }); { p.querySelector('#stfL').innerHTML=A.length?'<p class="stf-note">'+n0(A.length)+' actions</p><div class="app-scroll"><table class="stf-tbl"><thead><tr><th>When</th><th>Who</th><th>What</th><th>Customer / group</th><th>Result</th></tr></thead><tbody>'+A.map(function(x){ return '<tr><td>'+esc(when(x.at))+'</td><td>'+esc(x.by)+'</td><td>'+esc(x.op.replace(/_/g,' '))+'</td><td>'+esc(x.target)+'</td><td>'+esc(x.detail)+'</td></tr>'; }).join('')+'</tbody></table></div>':'<p class="stf-note">No staff actions in this period.</p>'; } }
+  var RECJ=null;
+  var RKIND=[['','Everything'],['visit','Visits'],['member','Members'],['staff','Staff'],['change','Changes']];
+  var RNAME={visit:'Visit',member:'Member',staff:'Staff',change:'Change',system:'System'};
+  function dayKey(t){ return new Date(t).toISOString().slice(0,10); }
+  function activity(){ var p=pane('activity');
+    p.innerHTML='<div class="app-card stf-card"><div class="stf-ttl"><h3>Activity</h3>'+PDS('sact','week')+'</div>'
+      +'<p class="stf-note">Everything that happened on FTM: every visit, everything members did, everything staff did, and every change. Nothing here is ever removed.</p>'
+      +'<div class="stf-filt"><select id="recK" class="pd-sel" aria-label="What to show">'+RKIND.map(function(k){ return '<option value="'+k[0]+'">'+k[1]+'</option>'; }).join('')+'</select>'
+      +'<input id="recQ" type="search" placeholder="A person, a page, a change" aria-label="Search the record">'
+      +'<button type="button" class="btn btn-dark" id="recGo">Show</button></div>'
+      +'<div id="stfL"><p class="stf-note">Loading…</p></div></div>';
+    pdWire(p,['sact'],recLoad);
+    p.querySelector('#recGo').addEventListener('click',function(){ recLoad(); });
+    p.querySelector('#recK').addEventListener('change',function(){ recLoad(); });
+    p.querySelector('#recQ').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); recLoad(); } });
+    recLoad(); }
+  function recLoad(){ var p=pane('activity'), box=p.querySelector('#stfL'); if(!box) return;
+    var r=PR('sact','week'), from=(r&&r[0])?dayKey(r[0]):'all', to=(r&&r[1])?dayKey(Math.min(Date.now(),r[1]-1)):dayKey(Date.now());
+    var kind=(p.querySelector('#recK')||{}).value||'', q=(p.querySelector('#recQ')||{}).value||'';
+    box.innerHTML='<p class="stf-note">Reading the record…</p>';
+    S({op:'rec',from:from,to:to,kind:kind,q:q}).then(recDraw)
+      .catch(function(e){ box.innerHTML='<p class="stf-note bad">Could not read the record ('+esc(e.code||e.message)+').</p>'; }); }
+  function recWho(x){ if(x.kind!=='visit') return esc(x.who||'—');
+    var f=x.from||{}; return '<span class="stf-tag">Visitor '+esc(String(x.who||'').slice(0,6))+'</span>'+(f.country?' '+esc(f.country):'')+(f.device?' · '+esc(f.device):''); }
+  function recDraw(j){ RECJ=j; var p=pane('activity'), box=p.querySelector('#stfL'); if(!box) return;
+    var tip=function(t){ return ' data-tip="'+esc(t)+'"'; };
+    var s=j.summary||{}, K=s.kinds||{}, days=s.days||[], hrs=s.hours||[];
+    var hero=[['Visitors',n0(s.visitors||0),'different people'],['Members',n0(K.member||0),'things members did'],
+              ['Staff',n0(K.staff||0),'things staff did'],['Changes',n0(K.change||0),'kept for good']];
+    var mxd=Math.max.apply(null,days.map(function(d){ return d.all; }).concat([1]));
+    var bars=days.length?'<div class="stf-sbars">'+days.map(function(d){ var h=Math.max(4,Math.round(d.all/mxd*100));
+      return '<div'+tip(d.day+': '+n0(d.all)+' in all · '+n0(d.visit)+' visits · '+n0(d.member)+' members · '+n0(d.staff)+' staff · '+n0(d.change)+' changes')
+        +'><i style="height:'+h+'%"></i><span>'+esc(d.day.slice(5))+'</span></div>'; }).join('')+'</div>':'';
+    var mxh=Math.max.apply(null,hrs.concat([1]));
+    var hours=hrs.length?'<div class="stf-hrs">'+hrs.map(function(v,i){ var h=Math.max(3,Math.round(v/mxh*100));
+      return '<div'+tip((i<10?'0':'')+i+':00 UTC: '+n0(v))+'><i style="height:'+h+'%"></i><span>'+(i%3===0?((i<10?'0':'')+i):'')+'</span></div>'; }).join('')+'</div>':'';
+    var people=(s.people||[]).length?'<div class="stf-fl">'+(s.people||[]).map(function(x){ return '<span class="stf-tag">'+esc(x.who)+' · '+n0(x.n)+'</span>'; }).join('')+'</div>':'';
+    var rows=(j.items||[]).map(function(x){
+      var what=esc(String(x.what||'').replace(/_/g,' ')), det=esc(x.detail||'');
+      if(x.was!=null||x.now!=null) det=(det?det+' — ':'')+'<i>was:</i> '+esc(x.was||'nothing')+' <i>now:</i> '+esc(x.now||'nothing');
+      return '<tr class="rec-'+esc(x.kind)+'"><td>'+esc(when(x.at))+'</td><td><span class="stf-tag '+(x.kind==='change'?'ok':'')+'">'+esc(RNAME[x.kind]||x.kind)+'</span></td>'
+        +'<td>'+recWho(x)+'</td><td>'+what+'</td><td>'+esc(x.target||'')+'</td><td>'+det+'</td></tr>'; }).join('');
+    box.innerHTML='<div class="stf-hero">'+hero.map(function(h){ return '<div><span>'+esc(h[0])+'</span><b>'+h[1]+'</b><small>'+esc(h[2])+'</small></div>'; }).join('')+'</div>'
+      +'<p class="stf-note">'+n0(j.total||0)+' entries from '+esc(j.from)+' to '+esc(j.to)+'.'+((j.total||0)>(j.items||[]).length?' The '+n0((j.items||[]).length)+' newest are listed.':'')+'</p>'
+      +(bars?'<h4 class="stf-h4">Every day</h4>'+bars:'')
+      +(hours?'<h4 class="stf-h4">Every hour of the day</h4>'+hours:'')
+      +(people?'<h4 class="stf-h4">Who did the most</h4>'+people:'')
+      +(rows?'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>When</th><th>Kind</th><th>Who</th><th>What</th><th>Where</th><th>Detail</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+            :'<p class="stf-note">Nothing in this period yet.</p>'); }
   var ROLES={owner:'Owner: everything, and manages the team',staff:'Staff: every tool',support:'Support: customers, problems and one-to-one help; no group sends, posts, payments or team'};
   function affLoad(){ var p=pane('aff'); p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading affiliates…</p></div>';
     S({op:'aff_list'}).then(affDraw).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }

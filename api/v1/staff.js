@@ -34,6 +34,7 @@ const Notices = require('../_lib/notices');
 const Tpl = require('../_lib/passwordEmail');
 const Person = require('../_lib/person');
 const Letter = require('../_lib/letter');
+const Rec = require('../_lib/record');
 
 const CRAWL = 'staff/crawl.json', LOG = 'staff/log.json';
 function within(ms, p) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT')), ms))]); }
@@ -172,6 +173,20 @@ const SMALL = 2000;
 function smallOf(accounts) { return (accounts || []).filter(a => !a.view_only && a.balance > 0 && a.balance < SMALL).map(a => ({ number: a.number, balance: a.balance, currency: a.currency })); }
 async function logIt(admin, by, op, target, detail) {
   try { const L = await P.read(admin, LOG, { items: [] }); L.items.push({ at: new Date().toISOString(), by, op, target: target || '', detail: String(detail || '').slice(0, 200) }); if (L.items.length > 500) L.items = L.items.slice(-500); await P.write(admin, LOG, L); } catch (e) { console.error('staff log', e.message); }
+  // The permanent record keeps it for good; staff/log.json above only ever holds the last 500 (owner 14 December 2026)
+  await Rec.add(admin, { kind: 'staff', who: by, role: StaffLib.owners().indexOf(String(by || '').toLowerCase()) !== -1 ? 'owner' : 'staff', what: op, target, detail }).catch(() => {});
+}
+/* A change that must always remain: who changed what, what it was and what it is now. */
+async function changed(admin, by, what, target, was, now, detail) {
+  if (String(was) === String(now)) return;
+  await Rec.add(admin, { kind: 'change', who: by, role: StaffLib.owners().indexOf(String(by || '').toLowerCase()) !== -1 ? 'owner' : 'staff', what, target, was, now, detail }).catch(() => {});
+}
+/* One readable line per thing in a list, so a change can be read years later without the old code. */
+function lines(list, f) { return (Array.isArray(list) ? list : []).map(f).filter(Boolean); }
+function diffLines(was, now) {
+  const a = was.slice().sort(), b = now.slice().sort();
+  const gone = a.filter(x => b.indexOf(x) === -1), came = b.filter(x => a.indexOf(x) === -1);
+  return { gone, came, count: gone.length + came.length };
 }
 async function findUser(admin, q) {
   q = String(q || '').trim(); if (!q) return null;
@@ -261,18 +276,42 @@ module.exports = async function handler(req, res) {
       (doc.holders || []).forEach(h => { if (h.email) h.has_login = !!mails[String(h.email).toLowerCase()]; });
       return res.status(200).json(Object.assign({ ok: true }, doc));
     }
-    if (op === 'board_save') { const r = await require('../_lib/board').save(admin, body.doc, by); return res.status(r.ok ? 200 : 400).json(r); }
+    if (op === 'board_save') {
+      const B = require('../_lib/board'), before = await B.get(admin).catch(() => ({}));
+      const r = await B.save(admin, body.doc, by);
+      if (r.ok) {
+        const h = d => lines(d && d.holders, x => (x.name || x.email || '?') + ' · ' + (x.pct != null ? x.pct + '%' : '') + (x.role ? ' · ' + x.role : ''));
+        const d = diffLines(h(before), h(body.doc));
+        if (d.count) await changed(admin, by, 'shareholders', 'FTM shareholders', d.gone.join(' | '), d.came.join(' | '), d.gone.length + ' removed or changed, ' + d.came.length + ' added or changed');
+      }
+      return res.status(r.ok ? 200 : 400).json(r);
+    }
     // The executive board (owner 13 Dec 2026): who runs FTM. Every member of staff sees the seats at the top of
     // the Board tab; only the owner (the "shares" right, the same document) writes them.
     if (op === 'seats_get') return res.status(200).json({ ok: true, seats: await require('../_lib/board').seats(admin) });
     if (op === 'seats_save') {
       if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
       const B = require('../_lib/board'), doc = await B.get(admin);
+      const seat = x => (x.title || x.seat || '?') + ': ' + (x.name || 'open') + (x.until ? ' (until ' + x.until + ')' : '');
+      const was = lines(doc.seats, seat);
       doc.seats = (Array.isArray(body.seats) ? body.seats : []).slice(0, 40);
       const r = await B.save(admin, doc, by);
+      if (r.ok) {
+        const d = diffLines(was, lines(doc.seats, seat));
+        if (d.count) await changed(admin, by, 'board_seats', 'The executive board', d.gone.join(' | '), d.came.join(' | '), d.gone.length + ' seat(s) left or changed, ' + d.came.length + ' taken or changed');
+      }
       return res.status(r.ok ? 200 : 400).json(r.ok ? { ok: true, seats: await B.seats(admin) } : r);
     }
-    if (op === 'fin_save') { const r = await require('../_lib/finance').save(admin, body.items, by); return res.status(r.ok ? 200 : 400).json(r); }
+    if (op === 'fin_save') {
+      const F = require('../_lib/finance'), item = x => (x.name || '?') + ' · ' + (x.amount != null ? x.amount + ' ' + (x.currency || '') : '') + (x.cycle ? ' · ' + x.cycle : '') + (x.status ? ' · ' + x.status : '');
+      const was = lines((await F.get(admin).catch(() => ({}))).items, item);
+      const r = await F.save(admin, body.items, by);
+      if (r.ok) {
+        const d = diffLines(was, lines(body.items, item));
+        if (d.count) await changed(admin, by, 'services', 'What FTM pays for', d.gone.join(' | '), d.came.join(' | '), d.gone.length + ' stopped or changed, ' + d.came.length + ' added or changed');
+      }
+      return res.status(r.ok ? 200 : 400).json(r);
+    }
 
     // FTM affiliate programme (owner 21 Nov 2026): applications, approval (link + code + Stripe 5% code), money owed, monthly payout
     if (op === 'pulse') {
@@ -584,6 +623,19 @@ module.exports = async function handler(req, res) {
     }
 
     if (op === 'log') { const L = await P.read(admin, LOG, { items: [] }); return res.status(200).json({ ok: true, items: L.items.slice(-100).reverse() }); }
+    /* The permanent record (owner 14 December 2026): everything that happened on FTM in a period - every visit, every
+       member action, every staff action and every change - newest first, with the counts per day and per hour. */
+    if (op === 'rec') {
+      const dayKey = v => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
+      const to = dayKey(body.to) || Rec.dayOf();
+      const from = String(body.from) === 'all' ? (await Rec.first(admin) || Rec.dayOf()) : (dayKey(body.from) || Rec.dayOf(Date.now() - 6 * day));
+      const all = await Rec.range(admin, from, to);
+      const kind = Rec.KINDS.indexOf(String(body.kind || '')) !== -1 ? String(body.kind) : '';
+      const q = clean(body.q, 60).toLowerCase();
+      const hit = e => (!kind || e.kind === kind) && (!q || [e.who, e.what, e.target, e.detail, e.was, e.now].join(' ').toLowerCase().indexOf(q) !== -1);
+      const picked = all.filter(hit);
+      return res.status(200).json({ ok: true, from, to, total: picked.length, summary: Rec.summary(picked), items: picked.slice(-1200).reverse() });
+    }
 
     return res.status(400).json({ ok: false, error: 'UNKNOWN_OP' });
   } catch (e) { console.error('staff', e.message); return res.status(500).json({ ok: false, error: 'STAFF_FAILED', detail: String(e.message || '').slice(0, 120) }); }

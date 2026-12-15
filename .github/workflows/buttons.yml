@@ -61,6 +61,7 @@ jobs:
           node .github/tests/day-cache.js
           node .github/tests/leaderboard-community.js
           node .github/tests/staff-area.js http://localhost:8765
+          node .github/tests/records.js
           node .github/tests/comment-emoji.js http://localhost:8765
           node .github/tests/site-polish.js http://localhost:8765
           node .github/tests/legal-i18n.js http://localhost:8765

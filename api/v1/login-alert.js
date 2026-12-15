@@ -84,7 +84,10 @@ module.exports = async function handler(req, res) {
     }
     const known = devices.find(d => d.id === dev), name = device(req.headers['user-agent']), where = place(req);
     if (known) {
-      if (Date.now() - Date.parse(known.last || 0) > 6 * 3600e3) { known.last = now; meta.ftm_devices = devices; await admin.auth.admin.updateUserById(user.id, { app_metadata: meta }); }
+      if (Date.now() - Date.parse(known.last || 0) > 6 * 3600e3) {
+        known.last = now; meta.ftm_devices = devices; await admin.auth.admin.updateUserById(user.id, { app_metadata: meta });
+        await require('../_lib/record').add(admin, { kind: 'member', who: user.email, role: 'member', what: 'login', target: known.name || name, detail: 'from ' + where }).catch(() => {});
+      }
       return res.status(200).json({ ok: true, known: true });
     }
     const first = devices.length === 0;
@@ -108,6 +111,7 @@ module.exports = async function handler(req, res) {
     }
     meta.ftm_alerts = recent;
     await admin.auth.admin.updateUserById(user.id, { app_metadata: meta });
+    await require('../_lib/record').add(admin, { kind: 'member', who: user.email, role: 'member', what: 'login_new_device', target: name, detail: 'from ' + where + (emailed ? ', asked them if it was them' : ', their first device') }).catch(() => {});
     return res.status(200).json({ ok: true, known: false, emailed });
   } catch (e) { console.error('login-alert', e.message); return res.status(500).json({ ok: false, error: 'FAILED' }); }
 };

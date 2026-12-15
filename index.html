@@ -1012,6 +1012,14 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
 .stf-spb{height:8px;border-radius:8px;background:#EEF1F8;overflow:hidden}.stf-spb i{display:block;height:100%;border-radius:8px}
 .stf-spv{text-align:right}.stf-spv b{display:block;font-size:16px}.stf-spv small{font-size:11.5px;color:var(--muted)}
 .k-savings{background:linear-gradient(90deg,#0B1440,#152a7a)}.k-expenditure{background:linear-gradient(90deg,#D4AF37,#E3B62F)}.k-principal{background:#1F3A93}.k-public{background:#5f79de}.k-reserve{background:#8d99c4}.k-donations{background:#E5323E}
+.stf-h4{margin:22px 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#D4AF37;font-weight:800}
+.stf-hrs{display:flex;align-items:flex-end;gap:3px;height:92px;padding:6px 0 0}
+.stf-hrs>div{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;min-width:0}
+.stf-hrs i{display:block;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#D4AF37,#152a7a);min-height:3px}
+.stf-hrs span{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.stf-fl{display:flex;flex-wrap:wrap;gap:6px}
+.stf-tbl tr.rec-change td{background:rgba(212,175,55,.08)}
+.stf-tbl td i{font-style:normal;color:var(--muted)}
 .stf-sbars{display:flex;align-items:flex-end;gap:6px;height:170px;overflow-x:auto;padding:6px 0 0}
 .stf-sbars>div{flex:1 0 42px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
 .stf-sbars i{display:block;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#D4AF37,#152a7a);min-height:4px}
@@ -6669,7 +6677,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=765c90fca8'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=922c09420c'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;

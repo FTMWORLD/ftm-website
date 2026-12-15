@@ -102,6 +102,14 @@ module.exports = async function handler(req, res) {
     if (result.ok) {
       // 202 Accepted, { ok, account_id, status, status_reason } — passed
       // straight through, nothing here to reshape.
+      // The permanent record keeps that this member connected an account (owner 14 December 2026).
+      try {
+        const { createClient } = require('@supabase/supabase-js');
+        await require('../../_lib/record').add(createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY), {
+          kind: 'member', who: user.email, role: 'member', what: 'connect_account',
+          target: String((body && body.account_number) || ''), detail: 'risk profile ' + String((body && body.risk_profile) || 'not given')
+        });
+      } catch (e) { console.error('record connect', e.message); }
       res.status(result.status).json(result.body);
       return;
     }

@@ -86,6 +86,7 @@ module.exports = async function handler(req, res) {
       doc.orders = (doc.orders || []).concat([row]);
       const out = await Prop.save(db, doc, email);
       await tellStaff(row, email).catch(e => console.error('FTM prop: staff mail', String(e && e.message).slice(0, 120)));
+      await require('../../_lib/record').add(db, { kind: 'member', who: email, role: 'member', what: 'prop_order', target: size, detail: 'style ' + style + ' · fee ' + Prop.FEE[size] }).catch(() => {});
       return res.status(200).json(Object.assign({ ok: true, order: row.id }, Prop.mine(out, email)));
     }
 
@@ -101,6 +102,7 @@ module.exports = async function handler(req, res) {
       doc.requests = (doc.requests || []).concat([row]);
       const out = await Prop.save(db, doc, email);
       await tellStaffRequest(row, email).catch(e => console.error('FTM prop: staff mail', String(e && e.message).slice(0, 120)));
+      await require('../../_lib/record').add(db, { kind: 'member', who: email, role: 'member', what: 'prop_request', target: account || kind, detail: kind + (row.amount ? ' · ' + row.amount : '') }).catch(() => {});
       return res.status(200).json(Object.assign({ ok: true, request: row.id }, Prop.mine(out, email)));
     }
 

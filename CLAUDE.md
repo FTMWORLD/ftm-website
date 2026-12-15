@@ -212,6 +212,24 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Applies to every page, button, email, Ask here answer, letter, video script, post and ad, in all 50 languages.
 - Test: .github/tests/words.js.
 
+## Records of everything (owner instruction, 14 December 2026)
+- "There should be records of basically everything. Everything. Every single thing." and "the board, let's say a board
+  retires or is changed, records of all that should always remain", and "everything the user does should record in that
+  staff activity, so that as a CEO I can monitor things from there as well".
+- ONE permanent record: `api/_lib/record.js` writes `records/<YYYY-MM-DD>.json` in the private bucket, append-only. It
+  is never trimmed and never deleted. The old `staff/log.json` keeps only the last 500 and is no longer the record.
+- Four kinds: `visit` (someone opened the site), `member` (a signed-in person did something), `staff` (a console
+  action), `change` (something that must always remain: board seats, shareholders, what FTM pays for, team, settings -
+  with `was` and `now`).
+- Every new staff op and every new member action adds its line in the same commit: staff actions ride on `logIt`,
+  changes on `changed(admin, by, what, target, was, now, detail)` in `api/v1/staff.js`.
+- A visit names nobody. Its key is a salted hash of the address and browser THAT CHANGES EVERY DAY, so the same person
+  counts once a day and cannot be followed to the next day or back to a person. Never add a lasting visitor id, and
+  never put an address, a browser string or a name in a visit record: privacy.html promises counting without cookies
+  and without identifying anyone, in all 50 languages.
+- The console shows it under Activity: the period, the kind, a search, the count per day and per hour, and the list.
+- Test: .github/tests/records.js (and the Activity part of .github/tests/staff-area.js).
+
 ## Every statistic can be filtered (owner instruction, 14 December 2026)
 - "Anywhere there is statistics, there should be a selector of periods, time frames, different categories of things
   concerning that chart that the person can choose in case they want to filter, analyze, and study."

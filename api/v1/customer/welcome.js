@@ -19,6 +19,7 @@ module.exports = async function handler(req, res) {
     const r = await require('../../stripe/webhook.js').addToCustomerList(user.email);
     if (r !== 'added') return res.status(200).json({ ok: true, sent: false, brevo: r });
     await admin.auth.admin.updateUserById(user.id, { app_metadata: Object.assign({}, user.app_metadata || {}, { welcome_sent: new Date().toISOString() }) });
+    await require('../../_lib/record').add(admin, { kind: 'member', who: user.email, role: 'member', what: 'became_customer', target: products.join(', '), detail: 'welcomed aboard' }).catch(() => {});
     return res.status(200).json({ ok: true, sent: true });
   } catch (e) {
     console.error('welcome: failed for', user.email, e.message);

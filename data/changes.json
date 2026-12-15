@@ -943,5 +943,9 @@
   {
     "date": "2026-12-14",
     "text": "The trust engine can be studied any way you like: every section now has its own account size, period and risk profile drop-down, so you can filter and compare without leaving the page."
+  },
+  {
+    "date": "2026-12-15",
+    "text": "FTM now keeps a permanent record of everything that happens on the site, so nothing is ever lost. Visits are counted without cookies and without naming anyone; the privacy policy says so in all 50 languages."
   }
 ]

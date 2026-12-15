@@ -15,3 +15,20 @@
     for(i=0;i<l.length;i++) mo.observe(l[i],{childList:true,subtree:true,characterData:true}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
+(function(){
+  var sent=false, t0=Date.now(), nth=1;
+  try{ nth=Math.min(200,(parseInt(sessionStorage.getItem('ftm_pages'),10)||0)+1); sessionStorage.setItem('ftm_pages',String(nth)); }catch(e){}
+  function src(){ try{ var q=new URLSearchParams(location.search).get('start'); if(q) return q;
+    var v=JSON.parse(localStorage.getItem('ftm_src')||'null'); if(v&&v.s&&Date.now()-v.t<30*864e5) return v.s; }catch(e){} return ''; }
+  function send(){
+    if(sent) return; sent=true;
+    var d={p:location.pathname,r:document.referrer||'',s:src(),l:(navigator.language||''),n:nth,t:Math.round((Date.now()-t0)/1000)};
+    try{ d.m=!!localStorage.getItem('ftm_app_seen'); }catch(e){}
+    try{ var s=JSON.stringify(d);
+      if(navigator.sendBeacon&&navigator.sendBeacon('/api/v1/track',new Blob([s],{type:'application/json'}))) return;
+      fetch('/api/v1/track',{method:'POST',body:s,headers:{'Content-Type':'application/json'},keepalive:true}).catch(function(){});
+    }catch(e){} }
+  addEventListener('pagehide',send);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') send(); });
+  setTimeout(send,90000);
+})();
