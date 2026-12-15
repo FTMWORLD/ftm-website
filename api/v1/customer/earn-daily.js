@@ -3,19 +3,27 @@
    "There should be a package in the subscribe and earn called earn daily. So that's where you have this
    possibility to get these stars every day and earn from."
 
-   A member applies, FTM approves, and from then on each day they do the media support they earn stars, and
-   the stars turn into money. api/_lib/earnday.js holds the model and does the arithmetic; this route is
-   only the door a member comes through, and it never lets anyone see another person's rows.
+   And, the same day: "When they click on watch, it opens a page where every video we did for that day is
+   available... you can't skip. It skips to the next by itself after it watches. And before the next video,
+   you must have to like, comment, share and repost. When the person completes the task, they get a star."
 
-   GET                                       my own Earn daily page: today, the month, the total, the history
-   POST {action:'join', name, handles}       apply. Starts as pending until FTM approves it.
-   POST {action:'handles', handles}          change my usernames
-   POST {action:'star', what, network}       say I did one of today's actions
-   POST {action:'undo', what}                take back something I said today
+   api/_lib/earnday.js holds the model and does the arithmetic; this route is the door a member comes
+   through, and it never lets anyone see or write another person's rows.
 
-   A member can only ever write their own rows, only for today, and only for an action that is actually
-   available today. Everything they say is marked "declared" and is visible to a reviewer in the staff
-   console, so a spot check can reject it. Nothing a member taps is ever called proof. */
+   GET                                             my page: today's playlist, today's channels, the money
+   POST {action:'join', name, handles}             apply. Pending until FTM opens the place.
+   POST {action:'handles', handles}                change my usernames
+   POST {action:'step', net, vid, step, secs}      record one step of the day's work
+   POST {action:'undo', net, vid, step}            take back something I said today
+
+   The rules the server keeps, whatever the page sends:
+     - only my own rows, only for today, only while my place is open;
+     - only a video FTM really published today, and only a step that channel has;
+     - the video must be watched before anything else is recorded on it;
+     - the videos are done in order: nothing counts on video two until video one is finished on that
+       channel. That is the "you cannot skip" rule, kept on the server and not only in the player.
+   Watching on our own page and everything on our own FTM Community feed are recorded as checked; what
+   happens on somebody else's network is recorded as said, and a reviewer can reject it. */
 
 const { createClient } = require('@supabase/supabase-js');
 const { verifyCustomer } = require('../../_lib/engineClient');
@@ -30,7 +38,7 @@ module.exports = async function handler(req, res) {
   const email = E.mail(user.email);
   if (!email) return res.status(400).json({ ok: false, error: 'EMAIL_UNKNOWN' });
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return res.status(200).json({ ok: true, joined: false, store: false, networks: E.NETWORKS, actions: E.ACTION_KEYS, rate: E.DEFAULT_RATE });
+    return res.status(200).json({ ok: true, joined: false, store: false, networks: E.NETWORKS, live: E.NETWORKS.filter(n => n.live).map(n => n.k), rate: E.DEFAULT_RATE, steps: E.STEPS });
   }
 
   try {
@@ -38,13 +46,7 @@ module.exports = async function handler(req, res) {
     const doc = await E.read(admin);
     const me = () => doc.people.filter(p => p.email === email)[0] || null;
 
-    if (req.method === 'GET') {
-      /* The follow star is permanent, so it is written on the first read of each day rather than waiting
-         for the member to tap something they already did once and for all. */
-      const person = me();
-      if (person && person.status === 'active' && E.ensureFollowStar(doc, person, E.today())) await E.write(admin, doc);
-      return res.status(200).json(E.dashboard(doc, email));
-    }
+    if (req.method === 'GET') return res.status(200).json(E.dashboard(doc, email));
 
     const b = (req.body && typeof req.body === 'object') ? req.body : {};
     const act = String(b.action || '');
@@ -58,7 +60,7 @@ module.exports = async function handler(req, res) {
       if (me()) return res.status(200).json(E.dashboard(doc, email));
       doc.people.push({
         email, name: String(b.name || user.name || '').trim().slice(0, 80), handles: readHandles(b.handles),
-        status: 'pending', rate: doc.rate, following: [], joined: new Date().toISOString()
+        status: 'pending', rate: null, joined: new Date().toISOString()
       });
       await E.write(admin, doc);
       return res.status(200).json(E.dashboard(doc, email));
@@ -73,29 +75,40 @@ module.exports = async function handler(req, res) {
       return res.status(200).json(E.dashboard(doc, email));
     }
 
-    if (act === 'star' || act === 'undo') {
+    if (act === 'step' || act === 'undo') {
       if (person.status !== 'active') return res.status(403).json({ ok: false, error: 'NOT_ACTIVE' });
-      const what = String(b.what || '');
-      if (E.ACTION_KEYS.indexOf(what) === -1) return res.status(400).json({ ok: false, error: 'ACTION_UNKNOWN' });
       const date = E.today();
-      const available = E.availableOn(doc, person, date);
-      if (available.indexOf(what) === -1) return res.status(400).json({ ok: false, error: 'NOT_AVAILABLE_TODAY' });
-      /* The follow star is FTM's to give, never the member's to claim. */
-      if (what === 'follow') return res.status(400).json({ ok: false, error: 'FOLLOW_IS_CHECKED_BY_FTM' });
+      const net = String(b.net || ''), what = String(b.step || ''), id = E.vid(b.vid);
+      if (doc.live.indexOf(net) === -1) return res.status(400).json({ ok: false, error: 'CHANNEL_UNKNOWN' });
+      if (E.stepsFor(net).indexOf(what) === -1) return res.status(400).json({ ok: false, error: 'STEP_UNKNOWN' });
+      const list = E.videosOn(date);
+      const at = list.findIndex(v => v.id === id);
+      if (at === -1) return res.status(400).json({ ok: false, error: 'NOT_TODAYS_VIDEO' });
 
-      const mine = s => s.email === email && s.date === date && s.action === what;
+      const mine = s => s.email === email && s.date === date && s.net === net && s.vid === id && s.step === what;
+
       if (act === 'undo') {
-        const before = doc.stars.length;
-        doc.stars = doc.stars.filter(s => !(mine(s) && s.state === 'declared'));
-        if (doc.stars.length !== before) await E.write(admin, doc);
+        const before = doc.steps.length;
+        doc.steps = doc.steps.filter(s => !(mine(s) && s.state === 'declared'));
+        if (doc.steps.length !== before) await E.write(admin, doc);
         return res.status(200).json(E.dashboard(doc, email));
       }
-      if (doc.stars.some(mine)) return res.status(200).json(E.dashboard(doc, email));
-      const network = E.NETWORK_KEYS.indexOf(String(b.network)) !== -1 ? String(b.network) : '';
-      doc.stars.push(E.cleanStar({
-        email, date, action: what, network, state: 'declared',
-        at: new Date().toISOString(), by: email, evidence: String(b.evidence || '').slice(0, 300)
-      }));
+
+      /* No skipping: every earlier video of the day must be finished on this channel first, and this
+         video must have been watched before anything else on it counts. */
+      const have = (v, st) => doc.steps.some(s => s.email === email && s.date === date && s.net === net && s.vid === v && s.step === st && s.state !== 'rejected');
+      const need = E.stepsFor(net);
+      for (let i = 0; i < at; i++) { if (need.some(st => !have(list[i].id, st))) return res.status(400).json({ ok: false, error: 'EARLIER_VIDEO_FIRST' }); }
+      if (what !== 'watch' && !have(id, 'watch')) return res.status(400).json({ ok: false, error: 'WATCH_IT_FIRST' });
+
+      const secs = Math.max(0, Math.round(Number(b.secs) || 0));
+      if (what === 'watch' && secs < 5) return res.status(400).json({ ok: false, error: 'NOT_WATCHED' });
+      if (doc.steps.some(mine)) return res.status(200).json(E.dashboard(doc, email));
+
+      /* Our own page and our own feed are checked by a machine; another network's like is only said. */
+      const ours = (E.netOf(net) || {}).ours;
+      const state = (what === 'watch' || ours) ? 'auto' : 'declared';
+      doc.steps.push(E.cleanStep({ email, date, net, vid: id, step: what, state, at: new Date().toISOString(), by: state === 'auto' ? 'ftm' : email, secs }));
       await E.write(admin, doc);
       return res.status(200).json(E.dashboard(doc, email));
     }

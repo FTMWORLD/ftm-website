@@ -7263,7 +7263,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=01e0fcf629'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=e7a6aae832'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8618,6 +8618,44 @@ tick();setInterval(tick,5000);})();
 .ea-act .btn{flex:1;justify-content:center;padding:9px 10px;font-size:13px}
 .ea-act .btn-gold.is-on{background:rgba(212,175,55,.16);color:#8a6b11;border:1px solid rgba(212,175,55,.65)}
 .ea-note{margin:0;font-size:12.5px;color:rgba(11,20,64,.72);text-align:center}
+.ea-post.has-cv b{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.ea-tag{position:absolute;right:10px;top:10px;z-index:2;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:4px 9px;border-radius:999px;background:rgba(11,20,64,.72);color:#E3B62F;border:1px solid rgba(227,182,47,.55)}
+.ea-tag.is-done{background:rgba(31,138,91,.9);color:#fff;border-color:rgba(255,255,255,.4)}
+.ed-chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.ed-chan{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;text-align:left;background:#f6f8fc;border:1px solid rgba(11,20,64,.10);border-radius:14px;padding:12px 13px;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ed-chan:hover{border-color:rgba(212,175,55,.75);box-shadow:0 10px 22px -16px rgba(11,20,64,.8)}
+.ed-chan.is-done{background:rgba(31,138,91,.08);border-color:rgba(31,138,91,.45)}
+.ed-cn{display:flex;align-items:center;gap:8px;min-width:0}
+.ed-cn svg{width:17px;height:17px;color:#D4AF37;flex:none}
+.ed-chan.is-done .ed-cn svg{color:#1f8a5b;fill:#1f8a5b}
+.ed-cn b{font-size:14.5px;color:#0b1640;overflow-wrap:anywhere}
+.ed-cb{display:block;height:5px;border-radius:999px;background:rgba(11,20,64,.10);overflow:hidden}
+.ed-cb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D4AF37,#E3B62F);transition:width .3s}
+.ed-chan.is-done .ed-cb i{background:#1f8a5b}
+.ed-cs{font-size:12.5px;color:rgba(11,20,64,.68)}
+html.ed-playing{overflow:hidden}
+.ed-play{position:fixed;inset:0;z-index:2147483100;background:rgba(5,9,28,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
+.ed-pw{width:min(460px,100%);max-height:100%;overflow:auto;background:#0b1640;border:1px solid rgba(227,182,47,.35);border-radius:20px;display:grid;gap:0;color:#fff}
+.ed-ph{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ed-ph b{font-size:15px;color:#fff;overflow-wrap:anywhere}
+.ed-ph span{font-size:12.5px;color:rgba(255,255,255,.66);margin-inline-start:auto}
+.ed-px{background:none;border:0;color:rgba(255,255,255,.8);font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
+.ed-pv{position:relative;width:100%;background:#05091c;aspect-ratio:9/16;max-height:58vh;display:grid;place-items:center;overflow:hidden}
+.ed-pv video{width:100%;height:100%;object-fit:contain;background:#05091c}
+.ed-pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.ed-pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D4AF37,#E3B62F)}
+.ed-pgo{position:absolute;inset:0;margin:auto;width:116px;height:44px;border-radius:999px;border:0;background:#D4AF37;color:#0b1640;font:inherit;font-weight:700;cursor:pointer}
+.ed-pacts{padding:13px 14px 16px;display:grid;gap:9px}
+.ed-pnote{margin:0;font-size:13px;color:rgba(255,255,255,.74);text-align:center;overflow-wrap:anywhere}
+.ed-pact{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px}
+.ed-pact b{font-size:13.5px;color:#fff;overflow-wrap:anywhere}
+.ed-pact .btn{padding:7px 12px;font-size:12.5px}
+.ed-pact.is-done{background:rgba(31,138,91,.22)}
+.ed-pdone{padding:26px 18px 22px;display:grid;justify-items:center;gap:9px;text-align:center}
+.ed-pdone svg{width:42px;height:42px;color:#E3B62F;fill:rgba(227,182,47,.25)}
+.ed-pdone b{font-size:19px;color:#fff}
+.ed-pdone p{margin:0;font-size:13.5px;color:rgba(255,255,255,.74)}
+@media (max-width:520px){.ed-pv{max-height:50vh}.ed-pact{grid-template-columns:auto minmax(0,1fr);row-gap:7px}.ed-pact .btn:last-child{grid-column:1/-1}}
 @media (max-width:520px){.ea-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ea-post svg{width:40px;height:40px}.ea-post b{font-size:13px}}
 .ea-pack{background:#fff;border:1px solid rgba(11,20,64,.10);border-radius:22px;padding:20px 22px;box-shadow:0 2px 10px rgba(11,20,64,.05);display:grid;gap:14px}
 .ea-pack.is-gold{border-color:rgba(212,175,55,.55);box-shadow:0 14px 34px -22px rgba(212,175,55,.95)}
@@ -8685,11 +8723,16 @@ tick();setInterval(tick,5000);})();
   var OURS={k:'community', n:'FTM Community', bg:'linear-gradient(140deg,#152a7a,#0B1440 60%,#D4AF37)', d:'Our own feed. Every FTM post, and the people running it.', app:'community',
     ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>'};
   var STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>';
-  var ACTN={follow:'Follow and stay following',like:'Like every post',comment:'Comment on every post',share:'Share every post',repost:'Repost every post'};
-  var NETN={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',linkedin:'LinkedIn',telegram:'Telegram'};
-  var ERRN={NOT_ACTIVE:'Your Earn daily place is not open yet.',NOT_AVAILABLE_TODAY:'That star is not available today.',FOLLOW_IS_CHECKED_BY_FTM:'The follow star is given by FTM, not tapped.',NOT_JOINED:'Apply for Earn daily first.',ACTION_UNKNOWN:'That did not go through. Please try again.'};
+  var STEPN={watch:'Watch it',like:'Like it',comment:'Comment',share:'Share it',repost:'Repost it'};
+  var NETN={community:'FTM Community',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',linkedin:'LinkedIn',telegram:'Telegram',x:'X'};
+  var ERRN={NOT_ACTIVE:'Your Earn daily place is not open yet.',NOT_JOINED:'Apply for Earn daily first.',
+    CHANNEL_UNKNOWN:'That channel does not count today.',STEP_UNKNOWN:'That is not part of the work.',
+    NOT_TODAYS_VIDEO:'That is not one of today\u2019s videos.',EARLIER_VIDEO_FIRST:'Finish the video before this one first.',
+    WATCH_IT_FIRST:'Watch the video to the end first.',NOT_WATCHED:'Watch the video to the end first.',
+    ACTION_UNKNOWN:'That did not go through. Please try again.'};
   var done={}, sent={};
   var ED={d:null, busy:false, msg:'', loaded:false};
+  var PL={net:null, i:0, el:null, waiting:false};
   function lang(){ try{ return document.documentElement.getAttribute('lang')||'en'; }catch(e){ return 'en'; } }
   function eur(v){
     var n=(+v||0);
@@ -8712,27 +8755,32 @@ tick();setInterval(tick,5000);})();
     out.unshift({k:OURS.k,n:OURS.n,d:OURS.d,bg:OURS.bg,url:'/?open=community',ic:OURS.ic,app:OURS.app});
     return out;
   }
-  function card(o){
-    var on=done[o.k];
-    return '<div class="ea-card" data-net="'+esc(o.k)+'">'
-      +'<div class="ea-post" style="background:'+o.bg+'">'+o.ic+'<b>'+esc(o.n)+'</b></div>'
-      +'<div class="ea-body"><p>'+esc(tr(o.d))+'</p><div class="ea-act">'
-      +(o.app
-        ? '<button type="button" class="btn btn-gold'+(on?' is-on':'')+'" data-app="'+esc(o.app)+'" data-go="'+esc(o.k)+'">'+esc(tr(on?'Following':'Follow'))+'</button>'
-        : '<a class="btn btn-gold'+(on?' is-on':'')+'" href="'+esc(o.url)+'" target="_blank" rel="noopener" data-go="'+esc(o.k)+'">'+esc(tr(on?'Following':'Follow'))+'</a>')
+  function urlFor(k){ var o=links().filter(function(x){ return x.k===k; })[0]; return o?o.url:'/'; }
+  function cover(i){ var c=(ED.d&&ED.d.covers)||[]; return c.length?c[i%c.length]:''; }
+  function netTask(k){ var t=(ED.d&&ED.d.today)||{}; return (t.nets||[]).filter(function(x){ return x.net===k; })[0]||null; }
+  function card(o,i){
+    var on=done[o.k], t=netTask(o.k), cv=cover(i);
+    var bg=cv?('background:linear-gradient(180deg,rgba(11,20,64,.30),rgba(11,20,64,.80)),url('+cv+') center/cover'):('background:'+o.bg);
+    var head='<div class="ea-post'+(cv?' has-cv':'')+'" style="'+bg+'">'+o.ic+'<b>'+esc(tr(o.n))+'</b>'
+      +(t?'<i class="ea-tag'+(t.done?' is-done':'')+'">'+(t.done?esc(tr('Star earned')):esc(tr('{n} left').replace('{n}',t.left)))+'</i>':'')+'</div>';
+    return '<div class="ea-card">'+head+'<div class="ea-body"><p>'+esc(tr(o.d))+'</p><div class="ea-act">'
+      +(t?'<button type="button" class="btn btn-gold'+(t.done?' is-on':'')+'" data-watch="'+esc(o.k)+'">'+esc(tr(t.done?'Done today':'Watch'))+'</button>'
+         :(o.app?'<button type="button" class="btn btn-gold'+(on?' is-on':'')+'" data-go="'+esc(o.k)+'" data-app="'+esc(o.app)+'">'+esc(tr(on?'Following':'Open'))+'</button>'
+                :'<a class="btn btn-gold'+(on?' is-on':'')+'" href="'+esc(o.url)+'" target="_blank" rel="noopener" data-go="'+esc(o.k)+'">'+esc(tr(on?'Following':'Follow'))+'</a>'))
       +'<button type="button" class="btn" data-share="'+esc(o.k)+'">'+esc(tr('Share'))+'</button>'
       +'</div></div></div>';
   }
   function edHow(rate){
     return '<ul class="ed-how">'
-      +'<li><i>1</i>'+esc(tr('Follow the official FTM accounts and stay following. That star is yours every day.'))+'</li>'
-      +'<li><i>2</i>'+esc(tr('Like, comment, share and repost every post we publish. Each one is one star.'))+'</li>'
-      +'<li><i>3</i>'+esc(tr('All of a day\u2019s stars pay the full {rate}. Part of the stars pays that part of it.').replace('{rate}',rate))+'</li>'
-      +'<li><i>4</i>'+esc(tr('FTM checks the work on our own accounts. A star we cannot find is taken off again.'))+'</li>'
+      +'<li><i>1</i>'+esc(tr('Every channel we are on is worth one star a day.'))+'</li>'
+      +'<li><i>2</i>'+esc(tr('Tap Watch. Today\u2019s FTM videos play one after another, and you cannot skip.'))+'</li>'
+      +'<li><i>3</i>'+esc(tr('After each video you like, comment, share and repost it on that channel.'))+'</li>'
+      +'<li><i>4</i>'+esc(tr('Finish a channel and its star is yours. All of a day\u2019s stars pay the full {rate}.').replace('{rate}',rate))+'</li>'
+      +'<li><i>5</i>'+esc(tr('FTM checks the work on our own accounts. A step we cannot find is taken off again.'))+'</li>'
       +'</ul>';
   }
   function edForm(d,name){
-    var h=(d&&d.handles)||{}, nets=(d&&d.networks)||[];
+    var h=(d&&d.handles)||{}, nets=((d&&d.networks)||[]).filter(function(n){ return n.k!=='community'; });
     return (name?'<div class="ed-form"><div class="ed-f"><label for="edName">'+esc(tr('Your full name'))+'</label>'
         +'<input id="edName" type="text" autocomplete="name" value="'+esc(d&&d.name||'')+'"></div></div>':'')
       +'<p class="ed-h">'+esc(tr('Your username on each account'))+'</p>'
@@ -8753,19 +8801,16 @@ tick();setInterval(tick,5000);})();
       +'<div><span>'+esc(tr('Waiting to be paid'))+'</span><b class="gold">'+esc(eur(d.owed))+'</b></div>'
       +'</div>';
   }
-  function edStars(d){
-    var t=d.today||{}, av=t.available||[], st={};
-    (t.stars||[]).forEach(function(s){ st[s.action]=s; });
-    if(!av.length) return '<p class="ea-note">'+esc(tr('FTM published nothing today, so there is no star to earn. The day does not count against you.'))+'</p>';
-    return '<div class="ed-stars">'+av.map(function(a){
-      var s=st[a]||{state:'open'}, on=(s.state==='auto'||s.state==='declared');
-      var lock=(a==='follow'||s.state==='auto'||d.status!=='active');
-      var sub=s.state==='auto'?(a==='follow'?'Given by FTM':'Checked by FTM')
-        :s.state==='declared'?'Counted today. Tap to take it back.'
-        :s.state==='rejected'?'Not counted. FTM could not find it.'
-        :'Tap it once you have done it';
-      return '<button type="button" class="ed-star'+(on?' is-on':'')+(s.state==='rejected'?' is-off':'')+'" data-star="'+esc(a)+'"'+(lock?' disabled':'')+'>'
-        +STAR+'<span><b>'+esc(tr(ACTN[a]||a))+'</b><i>'+esc(tr(sub))+'</i></span></button>';
+  function edWork(d){
+    var t=d.today||{}, nets=t.nets||[];
+    if(!nets.length) return '<p class="ea-note">'+esc(tr('FTM published nothing today, so there is no star to earn. The day does not count against you.'))+'</p>';
+    return '<div class="ed-chans">'+nets.map(function(n){
+      var tot=n.videos.reduce(function(a,v){ return a+v.steps.length; },0), did=tot-n.left;
+      return '<button type="button" class="ed-chan'+(n.done?' is-done':'')+'" data-watch="'+esc(n.net)+'">'
+        +'<span class="ed-cn">'+STAR+'<b>'+esc(tr(NETN[n.net]||n.net))+'</b></span>'
+        +'<span class="ed-cb"><i style="width:'+(tot?Math.round(did/tot*100):0)+'%"></i></span>'
+        +'<span class="ed-cs">'+(n.done?esc(tr('Star earned')):esc(tr('{a} of {b}').replace('{a}',did).replace('{b}',tot)))+'</span>'
+        +'</button>';
     }).join('')+'</div>';
   }
   function edHist(d){
@@ -8794,7 +8839,7 @@ tick();setInterval(tick,5000);})();
     var state=d.status==='paused'?'<p>'+esc(tr('Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.'))+'</p>'
       :d.status==='ended'?'<p>'+esc(tr('Your Earn daily place is closed. Everything you earned is still here.'))+'</p>':'';
     return '<div class="ea-pack is-gold">'+head+lead+state+edTot(d)
-      +(d.status==='active'?'<p class="ed-h">'+esc(tr('Today'))+'</p>'+edStars(d)
+      +(d.status==='active'?'<p class="ed-h">'+esc(tr('Today\u2019s work'))+'</p>'+edWork(d)
         +'<p class="ea-note">'+esc(tr('A full day of stars pays {rate}.').replace('{rate}',rate))+'</p>':'')
       +edHist(d)
       +(d.status==='active'?edForm(d,false)+'<div class="ed-go"><button type="button" class="btn" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div>':'')
@@ -8812,6 +8857,7 @@ tick();setInterval(tick,5000);})();
         +'<p>'+esc(tr('When our channels start earning, that money comes back to FTM members.'))+' '+esc(tr('Follow, like and share each one. We note every account you follow, so we know who to pay.'))+'</p>'
         +'<div class="ea-grid">'+L.map(card).join('')+'</div></div>':'')
       +'<p class="ea-note" id="eaMsg" aria-live="polite">'+esc(ED.msg)+'</p></div>';
+    if(PL.net) drawPlay();
   }
   function note(t){ ED.msg=t||''; var n=document.getElementById('eaMsg'); if(n) n.textContent=ED.msg; }
   function mark(k){
@@ -8822,8 +8868,8 @@ tick();setInterval(tick,5000);})();
     var F=window.FTM||{};
     if(!(F.auth&&F.auth.getAccessToken)) return;
     F.auth.getAccessToken().then(function(tk){
-      return fetch('/api/v1/customer/earn',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({action:'followed',network:k})});
-    })['catch'](function(){ sent[k]=0; });
+      return fetch('/api/v1/customer/earn',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({network:k})});
+    })['catch'](function(){});
   }
   function handlesNow(){
     var out={};
@@ -8831,17 +8877,17 @@ tick();setInterval(tick,5000);})();
     return out;
   }
   function edSend(body,okMsg){
-    if(ED.busy) return;
     var F=window.FTM||{};
-    if(!(F.auth&&F.auth.getAccessToken)) return;
-    ED.busy=true; note(tr('One moment\u2026'));
-    F.auth.getAccessToken().then(function(tk){
-      return fetch('/api/v1/customer/earn-daily',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(body)}).then(function(r){ return r.json(); });
+    if(!(F.auth&&F.auth.getAccessToken)) return Promise.resolve(null);
+    if(ED.busy) return Promise.resolve(null);
+    ED.busy=true;
+    return F.auth.getAccessToken().then(function(tk){
+      return fetch('/api/v1/customer/earn-daily',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(body)}).then(function(r){ return r.json(); });
     }).then(function(j){
       ED.busy=false;
-      if(j&&j.ok){ ED.d=j; ED.msg=okMsg?tr(okMsg):''; render(); return; }
-      ED.msg=tr(ERRN[(j&&j.error)||'']||'That did not go through. Please try again.'); render();
-    })['catch'](function(){ ED.busy=false; ED.msg=tr('That did not go through. Please try again.'); render(); });
+      if(j&&j.ok){ ED.d=j; ED.msg=okMsg?tr(okMsg):''; render(); return j; }
+      ED.msg=tr(ERRN[(j&&j.error)||'']||'That did not go through. Please try again.'); render(); return null;
+    })['catch'](function(){ ED.busy=false; ED.msg=tr('That did not go through. Please try again.'); render(); return null; });
   }
   function edLoad(){
     var F=window.FTM||{};
@@ -8850,8 +8896,86 @@ tick();setInterval(tick,5000);})();
       return fetch('/api/v1/customer/earn-daily',{headers:{Authorization:'Bearer '+tk}}).then(function(r){ return r.json(); });
     }).then(function(j){ if(j&&j.ok){ ED.d=j; ED.loaded=true; render(); } })['catch'](function(){});
   }
+  function playOpen(k){
+    var t=netTask(k); if(!t||t.done) return;
+    var first=0;
+    for(var i=0;i<t.videos.length;i++){ if(t.videos[i].steps.some(function(s){ return s.state==='open'; })){ first=i; break; } }
+    PL={net:k, i:first, el:null, waiting:false};
+    drawPlay();
+  }
+  function playClose(){
+    PL={net:null,i:0,el:null,waiting:false};
+    var s=document.getElementById('edPlay'); if(s) s.remove();
+    document.documentElement.classList.remove('ed-playing');
+  }
+  function stepsLeft(t,i){ return (t.videos[i]||{steps:[]}).steps.filter(function(s){ return s.state==='open'; }); }
+  function drawPlay(){
+    var t=netTask(PL.net), list=(ED.d&&ED.d.playlist)||[];
+    if(!t){ playClose(); return; }
+    var s=document.getElementById('edPlay');
+    if(!s){ s=document.createElement('div'); s.id='edPlay'; s.className='ed-play'; document.body.appendChild(s); document.documentElement.classList.add('ed-playing'); }
+    while(PL.i<t.videos.length && !stepsLeft(t,PL.i).length) PL.i++;
+    if(PL.i>=t.videos.length){
+      s.innerHTML='<div class="ed-pw"><div class="ed-ph"><b>'+esc(tr(NETN[PL.net]||PL.net))+'</b><button type="button" class="ed-px" data-pl="close" aria-label="'+esc(tr('Close'))+'">&times;</button></div>'
+        +'<div class="ed-pdone">'+STAR+'<b>'+esc(tr('Star earned'))+'</b><p>'+esc(tr('Everything we published today is done on this channel.'))+'</p>'
+        +'<button type="button" class="btn btn-gold" data-pl="close">'+esc(tr('Back to Earn daily'))+'</button></div></div>';
+      return;
+    }
+    var v=list.filter(function(x){ return x.id===t.videos[PL.i].id; })[0]||{};
+    var open=stepsLeft(t,PL.i).map(function(x){ return x.step; });
+    var needWatch=open.indexOf('watch')!==-1;
+    var acts=t.need.filter(function(x){ return x!=='watch'; });
+    s.innerHTML='<div class="ed-pw">'
+      +'<div class="ed-ph"><b>'+esc(tr(NETN[PL.net]||PL.net))+'</b>'
+        +'<span>'+esc(tr('Video {a} of {b}').replace('{a}',PL.i+1).replace('{b}',t.videos.length))+'</span>'
+        +'<button type="button" class="ed-px" data-pl="close" aria-label="'+esc(tr('Close'))+'">&times;</button></div>'
+      +'<div class="ed-pv"><video id="edVid" playsinline preload="auto"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+' src="'+esc(v.video||'')+'"></video>'
+        +'<div class="ed-pbar"><i id="edBar"></i></div>'
+        +(needWatch?'<button type="button" class="ed-pgo" data-pl="play">'+esc(tr('Play'))+'</button>':'')+'</div>'
+      +'<div class="ed-pacts">'
+        +(needWatch?'<p class="ed-pnote">'+esc(tr('Watch it to the end. It moves on by itself.'))+'</p>'
+          :'<p class="ed-pnote">'+esc(tr('Now do these on {net}, then tap each one.').replace('{net}',tr(NETN[PL.net]||PL.net)))+'</p>'
+           +acts.map(function(a){
+             var dn=open.indexOf(a)===-1;
+             return '<div class="ed-pact'+(dn?' is-done':'')+'">'
+               +'<a class="btn btn-dark" href="'+esc(v.links&&v.links[PL.net]||urlFor(PL.net))+'" target="_blank" rel="noopener">'+esc(tr('Open'))+'</a>'
+               +'<b>'+esc(tr(STEPN[a]||a))+'</b>'
+               +'<button type="button" class="btn '+(dn?'btn-outline':'btn-gold')+'" data-pl="'+esc(a)+'"'+(dn?' disabled':'')+'>'+esc(tr(dn?'Done':'I did it'))+'</button>'
+               +'</div>';
+           }).join(''))
+      +'</div></div>';
+    if(needWatch) wire(v);
+  }
+  function wire(v){
+    var el=document.getElementById('edVid'), bar=document.getElementById('edBar'); if(!el) return;
+    PL.el=el; var seen=0, last=0;
+    el.addEventListener('timeupdate',function(){
+      var d=el.duration||0; if(d>0&&bar) bar.style.width=Math.min(100,el.currentTime/d*100)+'%';
+      if(el.currentTime>last && el.currentTime-last<1.5) seen+=el.currentTime-last;
+      last=el.currentTime;
+    });
+    el.addEventListener('seeking',function(){ if(el.currentTime>seen+1.5) el.currentTime=seen; });
+    document.addEventListener('visibilitychange',function(){ if(document.hidden&&!el.paused) el.pause(); });
+    el.addEventListener('ended',function(){
+      if(PL.waiting) return; PL.waiting=true;
+      var t=netTask(PL.net), id=((t||{}).videos||[])[PL.i];
+      edSend({action:'step',net:PL.net,vid:id?id.id:'',step:'watch',secs:Math.round(seen)}).then(function(){ PL.waiting=false; });
+    });
+  }
   document.addEventListener('click',function(e){
+    var pl=e.target.closest&&e.target.closest('[data-pl]');
+    if(pl){
+      e.preventDefault();
+      var a=pl.dataset.pl;
+      if(a==='close'){ playClose(); render(); return; }
+      if(a==='play'){ var el=document.getElementById('edVid'); if(el){ pl.remove(); el.play()['catch'](function(){}); } return; }
+      var t=netTask(PL.net), vv=((t||{}).videos||[])[PL.i];
+      edSend({action:'step',net:PL.net,vid:vv?vv.id:'',step:a});
+      return;
+    }
     var v=document.getElementById('earnView'); if(!v||!e.target.closest||!v.contains(e.target)) return;
+    var w=e.target.closest('[data-watch]');
+    if(w){ e.preventDefault(); playOpen(w.dataset.watch); return; }
     var ed=e.target.closest('[data-ed]');
     if(ed){
       e.preventDefault();
@@ -8859,14 +8983,6 @@ tick();setInterval(tick,5000);})();
         var nm=document.getElementById('edName');
         edSend({action:'join',name:nm?nm.value:'',handles:handlesNow()},'Thank you. Your application is with FTM.');
       } else edSend({action:'handles',handles:handlesNow()},'Saved.');
-      return;
-    }
-    var sb=e.target.closest('[data-star]');
-    if(sb){
-      e.preventDefault();
-      if(sb.disabled) return;
-      var on=sb.classList.contains('is-on');
-      edSend({action:on?'undo':'star',what:sb.dataset.star}, on?'':'Counted. FTM will check it on our accounts.');
       return;
     }
     var go=e.target.closest('[data-go]'); if(go){ mark(go.dataset.go); var ap=go.getAttribute('data-app'); if(ap){ var F=window.FTM; if(F&&F.showView) F.showView(ap); } return; }
@@ -8897,14 +9013,15 @@ tick();setInterval(tick,5000);})();
   function F(){ return window.FTM||{}; }
   function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var S={fx:null,shares:null,aff:null,orders:null,stars:null,asked:false};
+  var S={fx:null,shares:null,aff:null,orders:null,stars:null,ed:null,asked:false};
   var ICON={
     auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>',
     invest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>',
     shares:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
     aff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0M16 7h5M18.5 4.5v5M15 14.5h6"/></svg>',
     prop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>',
-    earn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>'
+    earn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>',
+    earnday:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/><path d="M19.5 18.5h3M21 17v3"/></svg>'
   };
   function ccy(){ try{ var d=F().data; return (d&&d.account&&d.account.currency)||'EUR'; }catch(e){ return 'EUR'; } }
   function conv(v,from){
@@ -8961,6 +9078,15 @@ tick();setInterval(tick,5000);})();
         out.push({k:'prop',n:tr('FTM prop'),v:null,c:'#7a3ff2',d:tr('Funded account run for you. The capital is FTM’s.'),
           s:[[tr('Funded account'),m(conv(size,'EUR'))],[tr('You paid'),m(conv(fee,'EUR'))]],
           go:function(){ if(f.showView) f.showView('prop'); }});
+      }
+    }catch(e){}
+    try{
+      var ed=S.ed;
+      if(ed&&ed.joined&&ed.status!=='pending'){
+        out.push({k:'earnday',n:tr('Earn daily'),v:conv(+ed.owed||0,'EUR'),c:'#0ea5a0',d:tr('What your daily media support has earned.'),
+          s:[[tr('Stars today'),(((ed.today||{}).earned||[]).length)+' / '+(((ed.today||{}).available||[]).length)],
+             [tr('Earned in total'),m(conv((ed.all||{}).euros||0,'EUR'))]],
+          go:function(){ if(f.showView) f.showView('earn'); }});
       }
     }catch(e){}
     try{
@@ -9031,6 +9157,7 @@ tick();setInterval(tick,5000);})();
         .then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) S.aff=j; render(); })['catch'](function(){});
       fetch('/api/v1/customer/prop-order',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) S.orders=j; render(); })['catch'](function(){});
       fetch('/api/v1/customer/earn',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok&&j.follows) S.stars=j.follows.length; render(); })['catch'](function(){});
+      fetch('/api/v1/customer/earn-daily',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) S.ed=j; render(); })['catch'](function(){});
     })['catch'](function(){});
   }
 

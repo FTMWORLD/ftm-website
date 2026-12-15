@@ -163,30 +163,42 @@ Subscribe and earn now holds two ways to earn. The old one is the follow record 
 The new one is Earn daily, a job: a member does the media support on FTM's own accounts every day and is
 paid for the day.
 
-- Model and arithmetic: `api/_lib/earnday.js`. A day pays `rate x (stars earned / stars available)`. Each
-  action is one star (follow, like, comment, share, repost). On a date in `quiet` FTM published nothing, so
-  only the follow star is available and a full-but-smaller card still pays the whole day.
-- The follow star is permanent and is FTM's to give: it is written automatically each day, but only for a
-  member whose `following` list someone has filled in by eye. A member tapping it is refused
-  (`FOLLOW_IS_CHECKED_BY_FTM`).
-- Three states, and the words match what we really know: `auto` (a machine checked it), `declared` (the
-  member says so - it counts and is paid unless a reviewer rejects it), `rejected`. Never call anything on
-  this page proof. No network will tell us who liked or followed; on our own posts they do tell us who
-  commented, so the comment star is the first one a machine can take over. Cheapest next integrations: a
-  YouTube Data API key (`commentThreads`), then Telegram (we already hold `TELEGRAM_BOT_TOKEN`).
-- Member door: `api/v1/customer/earn-daily.js` (GET the dashboard; POST join / handles / star / undo). A
-  member can only ever write their own rows, only for today, only for an action available today.
-- Console: staff ops `earn_list`, `earn_person`, `earn_status`, `earn_reject`, `earn_quiet`, `earn_pay`,
-  `earn_rate` in `api/v1/staff.js`, page in `ftm-staff.js`. Opening a place, setting a rate and paying are
-  `finance` only; checking and rejecting a star is for anyone on the team. Every decision goes to the
-  permanent record.
+- A STAR IS A CHANNEL, not a verb (owner, 15 December, second message: "You can get 8 stars. X is not
+  available, so currently 7 stars"). Every channel FTM is on is worth one star a day, and that star is
+  earned by doing the whole day's work there: watch every video we published that day, and like, comment,
+  share and repost each one where the channel has that action. `rate x (stars earned / stars available)`.
+- Model and arithmetic: `api/_lib/earnday.js`. `NETWORKS` is the eight channels (X `live:false` until we
+  are on it); the channels that count are stored in `doc.live`, so switching X on is a tap in the console,
+  not a release. On a day FTM published nothing there is no star at all and the day does not count against
+  anybody - nobody can watch a video that does not exist.
+- The day's playlist is the real posting plan: `videosOn(date)` reads `data/community-schedule.json`,
+  takes the entries whose Berlin day matches and whose time has passed, and the server accepts a recorded
+  step only for a video in that list. The channel cards wear real post covers (`recentCovers`).
+- The player is ours and there is no skipping: `index.html` (the earn view) plays each video in turn,
+  counts the seconds really watched, pulls a forward jump back and pauses when the page is hidden. The
+  same rules are kept on the server, not only in the page: `EARLIER_VIDEO_FIRST`, `WATCH_IT_FIRST`,
+  `NOT_WATCHED` (under 5 seconds), `NOT_TODAYS_VIDEO`, `CHANNEL_UNKNOWN`, `STEP_UNKNOWN`.
+- Three states, and the words match what we really know: `auto` (a machine checked it: the watching, and
+  everything on our own FTM Community feed), `declared` (the member says so - it counts and is paid unless
+  a reviewer rejects it), `rejected`. Never call anything on this page proof. No other network will tell us
+  who liked, shared or reposted; on our own posts they do tell us who COMMENTED, so the comment is the
+  first outside step a machine can take over. Cheapest next integrations: a YouTube Data API key
+  (`commentThreads`), then Telegram (we already hold `TELEGRAM_BOT_TOKEN`).
+- Member door: `api/v1/customer/earn-daily.js` (GET the dashboard; POST join / handles / step / undo). A
+  member can only ever write their own rows, only for today, only while their place is open.
+- Console: staff ops `earn_list`, `earn_person`, `earn_status`, `earn_reject`, `earn_live`, `earn_pay`,
+  `earn_rate` in `api/v1/staff.js`, page in `ftm-staff.js`. Opening a place, switching a channel, setting a
+  rate and paying are `finance` only; checking and rejecting a step is for anyone on the team. Every
+  decision goes to the permanent record. The page also shows what the places cost FTM a month.
+- Money: the amount waiting to be paid is a Portfolio line in the client area, and "Subscribe and earn
+  (Earn daily)" is a cost line on the finance page (`api/_lib/finance.js`), with no amount until the owner
+  fixes the rate - he said "$50, $30, please ... €30?" and then that FTM decides it. ONE FIELD, the rate in
+  the console, decides what a full day pays everywhere.
 - Everything about a person lives in the private bucket at `staff/earn-daily.json`. Never in this
   repository: it carries names, usernames and money.
-- Test: `.github/tests/earn-daily.js` (arithmetic, the member door, the staff ops, the page at 1440/390/360).
-- Still open with the owner: the signed contract pays EUR 1 all-or-nothing per completed day, which the
-  stars design replaces with pro rata, so it needs a short addendum; and a duty to follow and stay
-  following the official FTM accounts should be written into it.
-
+- Test: `.github/tests/earn-daily.js` (the arithmetic, the member door and every no-skipping rule, the
+  staff ops and permissions, the page, the cards and the player at 1440/390/360). It replaces
+  `data/community-schedule.json` with its own plan, so it never depends on what we happen to be posting.
 ## 00f. Where the staff console gets a country from (11 December 2026)
 
 The board's "Where FTM is growing", "Where to find them" and "Do they stay?" cards (ftm-staff.js geoCard,

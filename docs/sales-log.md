@@ -858,3 +858,29 @@ Why this sells where a normal prop offer does not:
 
 What it still needs: two Stripe payment links. Until the owner sends them, the Take this account button
 opens Ask here, which is a conversation rather than a sale.
+
+## 15 December 2026 — Earn daily becomes a day of real work (DONE)
+
+The owner saw the first Earn daily page and rebuilt the idea on the spot: "the task is actually that these
+people every day watch, follow, like, share, comment, repost ... How do we monitor this? ... I think we
+should change follow to watch. When they click on watch, it opens a page where every video we did for that
+day is available ... you can't skip ... before the next video, you must have to like, comment, share and
+repost ... When the person completes the task, they get a star. You can get 8 stars. X is not available, so
+currently 7 stars."
+
+What that changes for sales, and why it is worth the build:
+
+- A star is now a CHANNEL, not a verb. Seven stars today, eight the day X is added, and the switch is one
+  tap in the console. The member sees one card per channel with a real FTM post as its background.
+- The watching is the one thing we can honestly check, and now we own it: our page, our player, our server.
+  A video must run to the end, a forward jump is pulled back, and the videos are done in order. Everything
+  on the FTM Community feed is ours as well. Outside that, a like or a repost is recorded as what the member
+  said, never as proof, and a reviewer can take it off.
+- Every video of the day is watched by every member on Earn daily, on every channel, before anything else
+  counts. That is the cheapest watch time and the earliest engagement a post can get, and it is the first
+  hour that decides whether a platform shows it to anybody else.
+- The cost is visible before it is spent: the places, the rate and the month's cost sit on the console page,
+  and "Subscribe and earn (Earn daily)" is now a line on the finance page.
+
+What it still needs: the owner to fix what a full day pays (he said "$50, $30, please ... €30?" and then
+that FTM decides it). It is one field in the console and nothing in the code depends on the number.

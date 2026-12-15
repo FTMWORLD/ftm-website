@@ -55,6 +55,10 @@ const SEED = [
   { name: 'Runway developer credits', what: 'Credits Claude uses to make pictures and moving video with Runway', group: 'important', kind: 'sub', amount: 10, max: 50, cur: 'USD', cycle: 'month', status: 'active', note: 'Prepaid, separate from the Runway website plan. 10 bought on 25 Nov 2026 (1,000 credits, about 15 to 20 short moving shots); top up when it runs low. Auto-billing is off.' },
   { name: 'FTM Media production', what: 'Videos, pictures and other media work', group: 'important', kind: 'other', amount: 100, max: 200, cur: 'EUR', cycle: 'month', status: 'planned', note: 'From the FTM budget PDF.' },
   { name: 'Prop firm account, company registration and legal', what: 'Prop firm account, company papers and lawyer', group: 'important', kind: 'other', amount: 500, max: 1000, cur: 'EUR', cycle: 'month', status: 'planned', note: 'From the FTM budget PDF ("Other").' },
+  /* Owner 15 December 2026: "This will also be part of our costs. You add it to the finance page. Cost of running,
+     subscribe and earn." The amount is the daily rate x the open places x 30; it is left empty until the owner
+     fixes the rate, because a figure nobody has given us is never guessed here. */
+  { name: 'Subscribe and earn (Earn daily)', what: 'What FTM pays the members who do the daily media support', group: 'important', kind: 'salary', amount: null, max: null, cur: 'EUR', cycle: 'month', status: 'planned', note: 'One star for every channel we are on, every day. A full day of stars pays the rate set in the console under Earn daily; the cost a month is that rate x the open places x 30. Fill the amount in once the owner has fixed the rate and how many places are open.' },
   { name: 'Media manager', what: 'FTM Media: the person who runs our media', group: 'important', kind: 'salary', amount: 150, max: 150, cur: 'EUR', cycle: 'month', status: 'planned', note: 'From the FTM budget PDF. Set to Active when the first salary is paid.' },
   { name: 'Meta ads', what: 'Paid ads on Instagram and Facebook', group: 'important', kind: 'ads', amount: 10, max: 20, cur: 'EUR', cycle: 'day', status: 'planned', note: 'First test: 10 a day for 7 days (70). A normal small budget is 5 to 20 a day per ad set (about 300 to 600 a month).' },
   { name: 'Stripe and GitHub', what: 'Card payments and the code home', group: 'mandatory', kind: 'other', amount: 0, max: 0, cur: 'EUR', cycle: 'month', status: 'active', note: 'No monthly fee. Stripe takes about 1.5% + 0.25 of each card payment in Europe.' },
@@ -62,7 +66,7 @@ const SEED = [
   { name: 'X (Twitter) posting', what: 'Posting on X through Metricool', group: 'optional', kind: 'sub', amount: 10, max: 10, cur: 'EUR', cycle: 'month', status: 'planned', note: 'Metricool X add-on 10 a month (needs Starter).' }
 ];
 
-const ADD_ALWAYS = ['Runway developer credits', 'ElevenLabs', 'Runway'];
+const ADD_ALWAYS = ['Runway developer credits', 'ElevenLabs', 'Runway', 'Subscribe and earn (Earn daily)'];
 function id() { return Math.random().toString(36).slice(2, 10); }
 function clean(x) {
   const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
