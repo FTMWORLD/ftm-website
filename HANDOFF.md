@@ -348,6 +348,30 @@ are drafts. Do not make them live. The evening batch builds 18 Dec's own 18:12 f
 only looks for "a post in this slot on this network", remember these three are at 18:00, not 18:12, and tomorrow's
 evening slot is still empty.
 
+## 00z. The 18 December batch (17 December 2026, evening)
+
+Everything for 18 December is built, pushed and scheduled in Metricool (brand 8233028, Europe/Berlin). Nothing
+waits on the owner.
+
+- **09:30 "The last salary of the year"** (`vid-2026-12-18-0930`, 26.7 s). The brief asked for fresh ChatGPT images
+  of a man on a bus; they have not arrived, so it was built from the **30 November photo set** (a man, 45, glasses,
+  reading a letter at his kitchen table) as the brief itself allows. Frame 1 is his face and one spoken line.
+  Figure: **+81.34%** (f37, January to November 2026), with confetti and applause on the figure. -11.0 LUFS, sound
+  clean, COVER OK, signature in the last seconds. Five separate posts: Instagram reel, Facebook reel, TikTok,
+  YouTube Short, LinkedIn.
+- **18:12 one trust engine fact** (`vid-2026-12-18-1800`, 23.7 s): **f15**, 8,572 trades across five markets, none
+  by hand. The three stale 18:00 drafts of 00x were UPDATED into this post (same ids, moved to 18:12, draft off),
+  never duplicated; Facebook and LinkedIn were created, and the LinkedIn poll at 18:42.
+- **20:30 TikTok-only clip** (`vid-2026-12-18-2030`, 17.1 s): **f24**, 29 of 83 months above +10%.
+- **Five stories** at 08:00, 10:30, 12:00, 15:30 and 20:30, each 15 s with the signature.
+- Telegram: both feed videos are in `social/plan/telegram-schedule.json`, so the autopilot workflow sends them by
+  itself. The Community feed gets both through `data/community-schedule.json`.
+- Three different figures on the day (f37, f15, f24), one post per network per slot, nothing on a full hour except
+  the 20:30 TikTok clip, which stays alone.
+
+From 19 December on, nothing is pre-scheduled any more: the autopilot pack ran out on 17 December, so the evening
+batch has to build the next day every night.
+
 ## 00v. FTM Community is for every member (17 December 2026)
 
 Two reports from the owner, minutes apart: "customers from Nigeria are unable to comment on the community posts or

@@ -296,3 +296,8 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   social/briefs/2026-12-18-to-25.md. Each day has five numbered prompts at the bottom of its section. Send a day's
   five prompts to ChatGPT, send me the pictures back, and I build that day. A day or two ahead is enough; if a day's
   pictures are not there in time I build it from the November and December sets instead, so nothing is ever skipped.
+
+- ⬜ **New: everything for Friday 18 December is already scheduled (17 Dec 2026).** Morning 09:30 "The last salary of
+  the year", evening 18:12 "8,572 trades, none by hand", the 20:30 TikTok clip, five stories and Telegram. The
+  morning video was built from the November pictures because the ChatGPT images have not arrived. Say "hold" or tell
+  me the change any time up to two hours before a post and I change it.
