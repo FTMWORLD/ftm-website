@@ -1407,3 +1407,20 @@ floor. By the time a person saw it, the strip had moved it into view at that unr
 counts as a scroller when it clips AND its content is genuinely wider than itself, the same as `auto` or
 `scroll`. Caught by .github/tests/figures-fit.js on a tablet; it is a rule about every moving strip, not about
 sessions.
+
+### 00l-2. Three places on the phone that were not in plumb (17 December 2026)
+
+The owner's rule from 17 December: *"In a place where there are 3 buttons, you find something else to make it
+4 so that it's balanced."* A sweep at 390 px and 360 px looked for any row of controls that wraps and leaves
+one item alone with empty space beside it. Three were real; the rest (the app bar, a market row, a review
+card) are deliberate two-line blocks.
+
+- **The trust engine's filters** (`.sec-fil`, five sections) wrapped 2 + 1, the risk profile hanging on its
+  own with half a line empty. Under 760 px they are now a two-column grid and the LAST one spans both columns
+  when the count is odd - so three filters read as two plus one full-width, one filter fills the line, and two
+  sit side by side. It is written as `:last-child:nth-child(odd)`, so it stays right as sections gain or lose
+  a filter.
+- **The trust engine's footer** had five links wrapping 2 + 2 + 1. It is a two-column grid on a phone now, and
+  a sixth real link - Create your account - makes three even rows and gives the page its call to action.
+- **Download statement** sat short of the right edge under the period row. The button now fills its line and
+  the period select fills the rest of the line above it, so both edges line up.

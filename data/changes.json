@@ -1186,5 +1186,9 @@
  {
   "date": "2026-12-17",
   "text": "Long figures in the sessions strip are shown at full size again instead of being shrunk to fit a screen they were never on."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "On phones the trust engine's three filters and the footer links now sit in even rows, and Download statement runs the full width of its line."
  }
 ]
