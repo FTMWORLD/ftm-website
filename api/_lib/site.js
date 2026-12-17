@@ -43,7 +43,7 @@ function pub(doc, page, at) {
   const D = require('./daymusic'), m = doc.music;
   let song = D.FTM, why = '', own = false, mode = 'ftm';
   if (m.mode === 'own' && m.on) { song = { id: 'own', title: m.name || 'A song from the owner', src: '/api/v1/site?music=' + encodeURIComponent(m.v) }; own = true; mode = 'own'; }
-  else if (m.mode === 'pick' && m.pick && D.SONGS[m.pick]) { song = D.piece(m.pick); mode = 'pick'; }
+  else if (m.mode === 'pick' && m.pick && (D.SONGS[m.pick] || D.piece(m.pick).id === m.pick)) { song = D.piece(m.pick); mode = 'pick'; }
   else if (m.mode !== 'ftm') { const d = D.forPage(page, at); song = d.song; why = d.why; mode = 'day'; }
   /* mode is what is really playing, not what is stored: "my own song" with no song put up falls back to the day. */
   return { words: doc.words, music: { mode, v: song.id, src: song.src, title: song.title, why, vol: m.vol, own } };

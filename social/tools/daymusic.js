@@ -33,7 +33,7 @@ const OWN = { IL: 'med', CY: 'med', AM: 'med', GE: 'med', MT: 'med', US: 'anglo'
 const CC = {}, NAME = {};
 COUNTRIES.forEach(c => { CC[c.cca2] = OWN[c.cca2] || REGION[c.subregion] || 'peace'; NAME[c.cca2] = c.name.common; });
 
-const NATIONAL = /\b(independen\w*|national day|republic day|day of the republic|liberation|unification|reunification|constitution day|revolution|statehood|sovereignty|proclamation|union day|freedom day|foundation day|national holiday|national foundation|accession)\b/i;
+const NATIONAL = /\b(independen\w*|national day|republic day|day of the republic|liberation|unification|reunification|constitution day|revolution|statehood|sovereignty|proclamation|union day|freedom day|foundation day|national holiday|national foundation|accession|bastille|f[eê]te nationale)\b/i;
 const OCCASION = [
   [/christmas|nativity|navidad|weihnacht|boxing day|st\.? stephen/i, 'noel'],
   [/easter|resurrection|good friday|holy saturday|palm sunday|ascension|pentecost|whit/i, 'easter'],
@@ -74,13 +74,24 @@ for (let y = y0; y < y0 + span; y++) {
   });
   const keep = {};
   Object.values(day).forEach(e => {
-    const nat = NATIONAL.test(e.name) && e.ccs.length <= 6, world = e.ccs.length >= 8;
+    /* A country's national day is its own even when its overseas territories keep it too (the 14th of July is
+       France and eleven more), so the count that still makes it one country's day is generous. */
+    const nat = NATIONAL.test(e.name) && e.ccs.length <= 14, world = e.ccs.length >= 8;
     /* A world day first, then a country's national day, then that country's other holidays: the homepage takes
        the first, the client area the second, the other pages the third. */
     const r = (world ? 10000 : 0) + (nat ? 500 : 0) + e.ccs.length;
-    (keep[e.on] = keep[e.on] || []).push({ t: tidyName(e.name, e.ccs), n: e.ccs.length, s: songFor(e.name, e.ccs), r });
+    /* c = whose day it is, and nat = it is that country's own national day. Both are there so the site can play
+       that country's real anthem where its music is free (api/_lib/daymusic.js). */
+    const row = { t: tidyName(e.name, e.ccs), n: e.ccs.length, s: songFor(e.name, e.ccs), r };
+    if (e.ccs.length === 1) { row.c = e.ccs[0]; if (nat) row.nat = 1; }
+    /* A national day a country keeps together with its overseas territories (the 14th of July is France and
+       eleven more) still belongs to that one country, so its countries travel with it and the site can play
+       its own anthem. */
+    else if (nat && e.ccs.length <= 24) { row.cc = e.ccs.slice().sort().join(' '); row.nat = 1; }
+    (keep[e.on] = keep[e.on] || []).push(row);
   });
-  Object.keys(keep).forEach(d => { keep[d] = keep[d].sort((a, b) => b.r - a.r || a.t.localeCompare(b.t)).slice(0, 4).map(x => ({ t: x.t, n: x.n, s: x.s })); });
+  Object.keys(keep).forEach(d => { keep[d] = keep[d].sort((a, b) => b.r - a.r || a.t.localeCompare(b.t)).slice(0, 4)
+    .map(x => { const o = { t: x.t, n: x.n, s: x.s }; if (x.c) o.c = x.c; if (x.cc) o.cc = x.cc; if (x.nat) o.nat = 1; return o; }); });
   out.years[y] = keep;
   console.error(y + ': ' + Object.keys(keep).length + ' days of the year carry something');
 }

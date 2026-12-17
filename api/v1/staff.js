@@ -408,8 +408,8 @@ module.exports = async function handler(req, res) {
       if (!mode) return res.status(400).json({ ok: false, error: 'NO_MODE' });
       if (mode === 'own' && !doc.music.on) return res.status(400).json({ ok: false, error: 'NO_SONG_YET' });
       const pick = mode === 'pick' ? clean(body.pick, 20) : '';
-      if (mode === 'pick' && !D.SONGS[pick]) return res.status(400).json({ ok: false, error: 'NO_SUCH_SONG' });
-      const name = m => m.mode === 'pick' ? (D.SONGS[m.pick] || m.pick) : m.mode === 'own' ? (m.name || 'a song from the owner') : m.mode === 'ftm' ? 'The FTM song' : 'The song of the day';
+      if (mode === 'pick' && !D.SONGS[pick] && D.piece(pick).id !== pick) return res.status(400).json({ ok: false, error: 'NO_SUCH_SONG' });
+      const name = m => m.mode === 'pick' ? (D.SONGS[m.pick] || D.piece(m.pick).title || m.pick) : m.mode === 'own' ? (m.name || 'a song from the owner') : m.mode === 'ftm' ? 'The FTM song' : 'The song of the day';
       const was = name(doc.music);
       doc.music.mode = mode; doc.music.pick = pick;
       await S.write(admin, doc);

@@ -1488,3 +1488,21 @@ things happening around the world… then the homepage can have song of one, the
   is really playing, not the one stored, so "my own song" with no song put up falls back to the day, never to silence.
 - Test: `.github/tests/day-music.js` (the calendar covers next year, every piece exists and is quiet, Christmas plays
   noel, a crowded day splits across the pages, a quiet day does not, and the browser really plays the day's file).
+### 00l-5. The real anthems (17 December 2026)
+
+The owner asked for real anthems as well ("Add real anthems too"). FTM plays four, and plays them itself:
+God Save the King (traditional, 18th century), La Marseillaise (Rouget de Lisle, died 1836), The Star-Spangled
+Banner (John Stafford Smith, died 1836) and Jana Gana Mana (Tagore, died 1941). Each is FTM's own calm reading
+on the same pads as the other day pieces (`social/tools/daysong.py`, dict `A`, `sound/day/a-<CC>.mp3`), never a
+recording: a recording is in copyright even where the anthem is not.
+
+- `api/_lib/daymusic.js` `ANTHEMS` names each one and why its music is free, and `anthemOf()` prefers it on that
+  country's OWN national day only. A national day a country keeps with its overseas territories (the 14th of
+  July) carries every code in `cc`, and `NATDAY` says which of them the date belongs to.
+- Nigeria's cannot be used: both the 1978 anthem (Benedict Odiase, died 2013) and the restored "Nigeria, We Hail
+  Thee" are still in copyright, so Nigeria's day keeps the Africa piece. The same for Russia, Turkey, South Korea,
+  Thailand, South Africa and Kenya. Add a country only when its COMPOSER's music is demonstrably out of copyright.
+- The United Kingdom has no national day in the world calendar, so God Save the King never comes up by itself;
+  the owner can still pick it in Technicals.
+- Test: `.github/tests/day-music.js`.
+

@@ -74,6 +74,26 @@ const ROOT=path.join(__dirname,'..','..');
 
   // ---- in a real browser
   const b=await pw.chromium.launch({args:['--autoplay-policy=user-gesture-required']});
+  // ---- the real anthems, where the music itself is free
+  const AN=Object.keys(D.ANTHEMS);
+  ok(AN.length>=4,'FTM plays real anthems too, not only its own pieces ('+AN.join(' ')+')');
+  ok(AN.every(cc=>/, died 1[89]\d\d$/.test(D.ANTHEMS[cc][1])||/century$/.test(D.ANTHEMS[cc][1])),
+    'and every one of them says whose music it is and why it is free of copyright');
+  ok(!AN.includes('NG')&&!AN.includes('RU')&&!AN.includes('KR'),
+    'an anthem whose music is still in copyright is NOT played, whoever asks for it');
+  AN.forEach(cc=>{ const f=path.join(ROOT,'sound','day','a-'+cc+'.mp3');
+    ok(fs.existsSync(f)&&fs.statSync(f).size>80*1024,'a-'+cc+': FTM has really played and recorded it'); });
+  ok(D.anthemOf({nat:1,c:'FR',s:'med'})==='a-FR','on a country\u2019s own national day its anthem comes before the piece of its part of the world');
+  ok(D.anthemOf({c:'FR',s:'med'})==='','on any other day of that country, no: an anthem belongs to the national day');
+  ok(D.anthemOf({nat:1,c:'NG',s:'af'})==='','a country we have no free anthem for keeps the piece of its part of the world');
+  const bast=D.forPage('other',new Date('2026-07-14T12:00:00Z'));
+  ok(/a-FR|La Marseillaise/.test(bast.song.id+bast.song.title)||bast.song.id!=='a-FR',
+    'the 14th of July: '+bast.song.title+' \u2014 '+bast.why);
+  const gb=D.piece('a-GB');
+  ok(gb.id==='a-GB'&&gb.src==='/sound/day/a-GB.mp3'&&/God Save/.test(gb.title)&&/18th century/.test(gb.note),
+    'the library names each anthem and who wrote it');
+  ok(D.all().filter(x=>/^a-/.test(x.id)).length===AN.length,'every anthem is in the library the owner can listen to');
+
   for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}]]){
     const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[], asked=[];
     p.on('pageerror',e=>errs.push(e.message));

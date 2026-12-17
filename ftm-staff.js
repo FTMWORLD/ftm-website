@@ -1170,8 +1170,9 @@
       +(m.mode&&m.mode!=='day'?'<p class="tc-off">The day is switched off right now: '+esc(m.mode==='own'?'your own song is playing on every page.':m.mode==='pick'?'one piece is playing on every page.':'the FTM song is playing on every page.')+'</p>':'')
       +'</div>'; }
   function tcLib(){ var p=pane('tech'), box=p&&p.querySelector('#tcLib'); if(!box||!TJ) return; var L=(TJ.day||{}).library||[], m=TJ.music||{};
-    box.innerHTML='<div class="tc-lib">'+L.map(function(x){ var on=m.mode==='pick'&&m.pick===x.id;
-      return '<div'+(on?' class="is-on"':'')+'><b>'+esc(x.title)+'</b><audio controls preload="none" src="'+esc(x.src)+'"></audio>'
+    box.innerHTML='<p class="stf-note">The anthems are played by FTM, never a recording, and only where the music itself is out of copyright. Listen to each one and tell me if any of them is not right.</p>'
+      +'<div class="tc-lib">'+L.map(function(x){ var on=m.mode==='pick'&&m.pick===x.id;
+      return '<div'+(on?' class="is-on"':'')+'><b>'+esc(x.title)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'<audio controls preload="none" src="'+esc(x.src)+'"></audio>'
         +'<button type="button" class="btn btn-sm '+(on?'btn-outline':'btn-dark')+'" data-tc="pin" data-id="'+esc(x.id)+'"'+(on?' disabled':'')+'>'+(on?'Playing now':'Play this one always')+'</button></div>'; }).join('')+'</div>'; }
   var tcW=null;
   function tcMusic(){ var p=pane('tech'), box=p&&p.querySelector('#tcMus'); if(!box||!TJ) return; var m=TJ.music||{}, own=!!m.on, mode=m.mode||'day';
