@@ -584,6 +584,10 @@
   "js"
  ],
  [
+  "Choose the month and the year.",
+  "js"
+ ],
+ [
   "Choose your broker",
   "js"
  ],
@@ -1216,6 +1220,10 @@
   "js"
  ],
  [
+  "FTM has already answered this note.",
+  "js"
+ ],
+ [
   "FTM has emailed you a six-digit code. Type it to go on.",
   "js"
  ],
@@ -1549,6 +1557,10 @@
  ],
  [
   "In year 2: {}",
+  "js"
+ ],
+ [
+  "Income",
   "js"
  ],
  [
@@ -1929,6 +1941,10 @@
  ],
  [
   "Money in the account after every closed trade, deposit and withdrawal. Open trades are not included.",
+  "js"
+ ],
+ [
+  "Month",
   "js"
  ],
  [
@@ -2676,10 +2692,6 @@
   "js"
  ],
  [
-  "Posting is for subscribers. You can read, like and follow.",
-  "js"
- ],
- [
   "Posts",
   "js"
  ],
@@ -3100,6 +3112,10 @@
   "js"
  ],
  [
+  "Sign in again, then send it.",
+  "js"
+ ],
+ [
   "Sign out all other devices",
   "js"
  ],
@@ -3277,6 +3293,10 @@
  ],
  [
   "Tax",
+  "js"
+ ],
+ [
+  "Tell us how much you put in.",
   "js"
  ],
  [
@@ -4269,6 +4289,10 @@
  ],
  [
   "You",
+  "js"
+ ],
+ [
+  "You already hold FTM shares.",
   "js"
  ],
  [

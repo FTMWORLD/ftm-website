@@ -26,5 +26,43 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
     await p.evaluate(()=>{ window.FTM.session={email:'bob@example.com',products:[]}; FTM.openShares(); }); await p.waitForTimeout(600);
     r=await p.evaluate(()=>document.getElementById('shpModal').innerText.replace(/\s+/g,' '));
     ok(/1% of FTM public shares/.test(r)&&!/Your FTM shares/.test(r),n+': someone without shares still gets the buy pop-up');
+    /* Owner 17 December 2026, with a screenshot: he filled in "Were you with FTM in the early years?" and Send
+       answered "That did not work. Please try again." The month box was a type=month input, which Safari serves as
+       a plain text field, so what he typed was never a month and the server refused it. It is two drop-downs now,
+       and every refusal says what is wrong. */
+    let sent=null;
+    await p.route('**/api/v1/customer/claim',rt=>{ const q=rt.request();
+      if(q.method()!=='POST') return rt.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"claim":null,"holder":false}'});
+      sent=JSON.parse(q.postData()||'{}');
+      return rt.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"claim":{"status":"pending"}}'}); });
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    await p.evaluate(()=>{ window.FTM.session={email:'bob@example.com',products:[]}; FTM.openShares(); }); await p.waitForTimeout(600);
+    await p.evaluate(()=>{ const d=document.querySelector('#shpModal .shp-claim'); if(d) d.open=true; }); await p.waitForTimeout(150);
+    let cf=await p.evaluate(()=>{ const m=document.getElementById('shpModal');
+      return { mon:!!m.querySelector('#clMon'), yr:!!m.querySelector('#clYr'), old:!!m.querySelector('#clWhen'),
+        mons:m.querySelectorAll('#clMon option').length, yrs:[...m.querySelectorAll('#clYr option')].map(o=>o.value).filter(Boolean) }; });
+    ok(cf.mon&&cf.yr&&!cf.old&&cf.mons===13&&cf.yrs[0]===String(new Date().getFullYear()),
+      n+': the month is chosen from drop-downs that work in every browser ('+cf.mons+' months, newest year '+cf.yrs[0]+')');
+    await p.click('#shpModal .shp-cs'); await p.waitForTimeout(200);
+    ok(await p.evaluate(()=>document.querySelector('#shpModal .shp-cm').textContent.trim())==='Tell us how much you put in.'&&sent===null,
+      n+': with nothing filled in it says what is missing instead of failing');
+    await p.fill('#shpModal #clAmt','28000'); await p.click('#shpModal .shp-cs'); await p.waitForTimeout(200);
+    ok(await p.evaluate(()=>document.querySelector('#shpModal .shp-cm').textContent.trim())==='Choose the month and the year.'&&sent===null,
+      n+': and asks for the month and the year');
+    await p.selectOption('#shpModal #clMon','04'); await p.selectOption('#shpModal #clYr','2023');
+    await p.click('#shpModal .shp-cs'); await p.waitForTimeout(400);
+    ok(sent&&sent.when==='2023-04'&&String(sent.lost)==='28000'&&sent.cur==='EUR',
+      n+': a filled note reaches FTM with a real month '+JSON.stringify(sent));
+    ok(/FTM is checking your note/.test(await p.evaluate(()=>document.querySelector('#shpModal .shp-claim').innerText)),
+      n+': and the member is told it is being checked');
+    await p.unroute('**/api/v1/customer/claim');
+    await p.route('**/api/v1/customer/claim',rt=>rt.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"claim":null,"holder":true}'}));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    await p.evaluate(()=>FTM.openShares()); await p.waitForTimeout(600);
+    ok(/You already hold FTM shares/.test(await p.evaluate(()=>document.getElementById('shpModal').innerText))&&
+       await p.evaluate(()=>!document.querySelector('#shpModal #clAmt')),
+      n+': a shareholder is not asked to claim at all');
+    await p.unroute('**/api/v1/customer/claim');
+
     ok(!errs.length,n+': no script errors '+(errs[0]||'')); await p.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'SHARES POPUP OK'); process.exit(fails?1:0); })();

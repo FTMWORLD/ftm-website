@@ -1226,5 +1226,17 @@
  {
   "on": "2026-12-17",
   "what": "In Subscribe and earn, opening an FTM Community task now takes you straight to that video on the feed, ready to like, comment and share."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "Your Portfolio now counts only your own money: the FTM master account is left out, and an account the engine has not yet priced is counted at its balance instead of nothing."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "The note that tells FTM you were with us in the early years can now be sent from every browser, and it says exactly what is missing if something is."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "FTM Community is open to every member: anyone with an FTM account can post, comment, like and vote, and a like or a vote now stays where you put it."
  }
 ]

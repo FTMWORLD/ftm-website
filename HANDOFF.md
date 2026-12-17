@@ -310,6 +310,77 @@ panel says "Take a plan and FTM MACHINE begins trading for you." with the button
 say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
 "Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
 
+## 00v. FTM Community is for every member (17 December 2026)
+
+Two reports from the owner, minutes apart: "customers from Nigeria are unable to comment on the community posts or
+post on FTM community" and "when they like and also choose something from the polls. When they try to comment or
+refresh, it disappears, so it doesn't save."
+
+Both were ONE rule. `api/v1/community.js` only let a member write if `isPaid()` found a product on their profile, and
+an automatic Community profile was only created for `paid || isOwner`. So a member without a paid plan was refused on
+post, comment, like, vote and bookmark - with `READ_ONLY` or `PROFILE_FIRST`. Nigeria is where most of our members
+without a plan are, which is why it looked like a country problem. The vanishing like was the same thing seen from the
+page: `act()` in ftm-app.js draws the like at once, the server refused it, and the next read showed the truth.
+
+What changed:
+
+- Every signed-in member gets the automatic Community profile, paying or not (the `me` action). `sub` still marks a
+  subscriber, so the badge is unchanged.
+- `post` and `comment` no longer ask whether the member pays. What keeps the feed clean is a real FTM login, the
+  selling filter and a limit counted from `posts.json` itself (`dayCount`): 10 posts and 60 comments a day without a
+  plan, 20 and 200 with one. The old in-memory `postsSent` map is gone - it forgot everything whenever a new server
+  answered.
+- `PROFILE_FIRST` now applies only to post, comment and edit (a name is shown there). A like, a vote, a bookmark or a
+  comment-like needs nothing but a login.
+- ftm-app.js: the "Posting is for subscribers" line, its plans button and the disabled composer are gone, and `act()`
+  reloads the feed when the server refuses, so nothing stays on screen that was not saved.
+- Private messages stay for subscribers (that is the usual path for spam between strangers, and the owner asked about
+  the feed).
+
+Tests: `.github/tests/community-api.js` (a member who pays for nothing posts, comments, likes - and the like is still
+there when the feed is read again) and `.github/tests/free-board.js` (nobody is told the feed is read-only and the
+comment box is always there).
+
+## 00t. The Portfolio counts only the member's own money (17 December 2026)
+
+The owner, with his own account and his wife's: "I'm seeing 127,000 on my portfolio. Why? ... In auto trading, it has
+about 104,000" and "Tanaya's portfolio says she has 107 euros. Why? Obviously, in her dashboard, she's having balance
+of 587 ... every account can be the master, but the master should not be calculated to the portfolio of the person."
+
+Two faults, both in `sources()` in the Portfolio view of index.html:
+
+1. It added up EVERY account the engine returned, the FTM master and the master preview among them. A member who can
+   see the master saw the company's balance inside their own portfolio. It now filters exactly as
+   `ownAccounts()` in `api/_lib/results.js` does: `!a.isMaster && !a.isPreview`.
+2. It read `+a.equity||0`, so an account the engine has not yet sent an equity for counted as zero and pulled the
+   total down (Tanaya's 587 became 107). It now falls back to the balance when equity is missing, and the other way
+   round, and only reports a dash when a currency cannot be converted at all.
+
+The hero's second figure counted "Places"; the owner: "change that places to income". It says Income.
+
+Test: `.github/tests/portfolio.js` - the fixture now carries three accounts (one with both figures, one the engine has
+sent only a balance for, one VIEW_ONLY master of 904,321) and asserts Auto Trading equals the member's own two
+accounts alone and that the hero says Income.
+
+## 00u. The early-years note on FTM shares can be sent (17 December 2026)
+
+The owner, with a screenshot of "That did not work. Please try again.": "When I click on FTM share ... And I say where
+you with FTM. When I fill that stuff and send it, it doesn't go anywhere."
+
+`api/v1/customer/claim.js` refuses with `DATE_NEEDED` unless `when` is `YYYY-MM`. The form asked for the month with
+`<input type="month">`, which Safari draws as an ordinary text box, so what he typed ("13 April") was never a month and
+the note was refused - and the page showed one blank refusal for every cause. Fixed in three ways:
+
+- The month is two drop-downs (`#clMon` the month in the page's own language, `#clYr` every year back to 2015), so an
+  invalid value cannot be sent from any browser.
+- `claimSend()` checks the amount and the date itself and says which one is missing, before it calls the API.
+- Every refusal the API can return now has its own sentence (`CLERR`): already a shareholder, already answered, or
+  sign in again. A member who already holds shares is not shown the form at all.
+
+Test: `.github/tests/shares-popup.js` (the drop-downs exist and carry 12 months and this year, an empty amount and a
+missing date each say so without calling the API, a filled note reaches FTM as `2023-04`, and a shareholder is never
+asked to claim).
+
 ## 00s. Sub-Earn opens the video, not the page (17 December 2026)
 
 The owner: "I click open it FTM community ... but then it takes me to FTM community, but the overview of my page.

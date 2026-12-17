@@ -700,6 +700,22 @@
   function bfEur(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }
   function bfMonth(iso){ return new Date(iso+'-01T00:00:00').toLocaleDateString([], {month:'short',year:'numeric'}); }
   function bfDay(iso){ var d=new Date(iso); return isNaN(d)?'—':d.toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'}); }
+  function bfPay(p){ var box=p.querySelector('#bfPay'); if(!box) return;
+    var head='<div class="stf-ttl"><h3>What FTM pays its people</h3><button type="button" class="btn btn-sm btn-gold" id="bfPayGo">Open Team</button></div>';
+    var wire=function(){ var g=box.querySelector('#bfPayGo'); if(g) g.addEventListener('click',function(){ go('team'); }); };
+    S({op:'team'}).then(function(j){
+      var L=(j.members||[]).filter(function(m){ return m.salary&&+m.salary.amount>0; });
+      var mo=function(x){ var v=+x.amount||0, c=x.cycle; return finEur(c==='year'?v/12:c==='week'?v*52/12:c==='day'?v*365/12:c==='once'?0:v,x.cur||'EUR'); };
+      var tot=L.reduce(function(a,m){ return a+mo(m.salary); },0);
+      var done=(j.members||[]).reduce(function(a,m){ return a+(m.paid||[]).reduce(function(b,x){ return b+finEur(+x.amount||0,x.cur||'EUR'); },0); },0);
+      box.innerHTML=head+(L.length
+        ?'<div class="stf-tiles stf-t3"><div><b>'+bfEur(tot)+'</b><span>Salaries per month</span></div><div><b>'+L.length+'</b><span>'+(L.length===1?'person FTM pays':'people FTM pays')+'</span></div><div><b>'+bfEur(done)+'</b><span>Paid out so far</span></div></div>'
+         +'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Member</th><th>FTM pays</th><th>Per month</th><th>Paid so far</th></tr></thead><tbody>'
+         +L.map(function(m){ var pd=(m.paid||[]); return '<tr><td><b>'+esc(m.name||m.email)+'</b></td><td>'+esc(m.salary.amount+' '+m.salary.cur+' a '+m.salary.cycle)+'</td><td>'+bfEur(mo(m.salary))+'</td><td>'+(pd.length?pd.length+' payment'+(pd.length===1?'':'s')+' \u00b7 last '+esc(pd.slice(-1)[0].date):'nothing yet')+'</td></tr>'; }).join('')
+         +'</tbody></table></div><p class="stf-note">Set a salary, or record a payment, on that person\u2019s own row in Team.</p>'
+        :'<p class="stf-note">FTM pays nobody a salary yet. Set one on a person\u2019s row in Team and it appears here.</p>');
+      wire();
+    }).catch(function(){ box.innerHTML=head+'<p class="stf-note">Only someone who may change finance can see what FTM pays.</p>'; wire(); }); }
   function bfRender(){ var p=pane('finance'); if(!p) return;
     var r=PR('sfinb','year'), a=r?r[0]:null, b=r?r[1]:null, L=REV&&REV.list, S6=RSP&&RSP.length?RSP:[];
     if(!L){ p.innerHTML='<div class="app-card stf-card"><div class="stf-ttl"><h3>FTM Finance</h3></div><p class="stf-note bad">FTM cannot read its payments yet'+(REV&&REV.reason==='NO_STRIPE_KEY'?': the Stripe key is missing from this site’s settings.':'.')+'</p></div>'; return; }
@@ -732,6 +748,7 @@
       +'<div class="stf-tiles stf-t3"><div><b>'+bfEur(allow)+'</b><span>Allowed (30%)</span></div><div><b>'+bfEur(spent)+'</b><span>Paid</span></div><div><b>'+(over>0?'+'+bfEur(over):bfEur(-over))+'</b><span>'+(over>0?'Over the rule':'Still free')+'</span></div></div>'
       +'<div class="stf-prog"'+tip(bfEur(spent)+' of the '+bfEur(allow)+' the rule allows')+'><i style="width:'+pc+'%'+(over>0?';background:#E5323E':'')+'"></i></div>'
       +'<p class="stf-note">Costs come from FTM Services, each one counted for the days it ran inside this period.</p></div>'
+      +'<div class="app-card stf-card" id="bfPay"><div class="stf-ttl"><h3>What FTM pays its people</h3></div><p class="stf-note">Reading the team…</p></div>'
       +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Money in, month by month</h3></div>'+bars()+'</div>'
       +fold('Payments in this period',P1.length,'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Date</th><th>Plan</th><th>Paid</th><th>In EUR</th><th>Through</th></tr></thead><tbody>'
         +(P1.length?P1.slice(0,200).map(function(x){ return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.plan||'—')+'</td><td>'+esc(x.currency)+' '+n0(Math.round(x.amount))+'</td><td>'+bfEur(finEur(x.amount,x.currency))+'</td><td>'+esc(x.via)+'</td></tr>'; }).join(''):'<tr><td colspan="5">Nothing in this period.</td></tr>')
@@ -739,6 +756,7 @@
       +bfPay()
       +'<div class="stf-fin-bar"><button type="button" class="btn btn-sm btn-outline" id="bfRe">Read the payments again</button><span class="stf-note">Read '+esc(when(REV.at))+'. Everything is in EUR at today’s rate.</span></div>';
     pdWire(p,['sfinb'],function(){ bfRender(); });
+    bfPay(p);
     if(!p._bfOn){ p._bfOn=1; p.addEventListener('click',function(e){
       var pb=e.target.closest&&e.target.closest('[data-pay]');
       if(pb) return bfPaySet(pb);

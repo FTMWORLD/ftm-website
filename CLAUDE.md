@@ -203,6 +203,18 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Every video we post on our socials (09:30, 13:00, 18:00, Saturday weekly, monthly results) also goes on the FTM Community feed at the same time: add one entry to data/community-schedule.json ({id, at (UTC), text, video "/social/posts/v2/<file>-nc.mp4", poster "<file>-cover.jpg", poll [A, B]}) in the same push as the video. The first feed read after `at` publishes it once as an FTM post with the video player (api/v1/community.js scheduled()). Test: .github/tests/community-video.js.
 - LinkedIn is connected again (owner 1 Dec): every feed video goes to LinkedIn as well, as its own post.
 
+## FTM Community is for every member (owner instruction, 17 December 2026)
+- "Customers from Nigeria are unable to comment on the community posts or post on FTM community. Have that fixed
+  immediately." Every signed-in member reads, likes, votes, comments and posts on the feed, whether or not they pay for
+  anything. Never gate taking part in the feed on a plan again. Private messages between members stay for subscribers.
+- What keeps the feed clean is the FTM login, the selling filter and a daily limit counted from the stored posts
+  (`dayCount` in `api/v1/community.js`): 10 posts and 60 comments a day without a plan, 20 and 200 with one. Never an
+  in-memory counter: a new server forgets it.
+- Nothing the page draws may outlive a refusal: any action that fails reloads the feed, so what a member sees is always
+  what FTM saved ("they like ... when they try to comment or refresh, it disappears"). Apply this to every optimistic
+  action anywhere in the client area.
+- Tests: `.github/tests/community-api.js`, `.github/tests/free-board.js`.
+
 ## Telegram (owner instruction, 24 November 2026)
 - Every feed video (09:30, 13:00, 18:00, Saturday weekly) also goes to the Telegram channel https://t.me/FTMstrategy at the same time, through the GitHub workflow `.github/workflows/telegram.yml` (workflow_dispatch: video URL, caption, poll question + answers separated by |, post_at up to 5 h ahead). Metricool has no Telegram.
 - Caption = the Instagram caption with "Create your account: https://www.ftmwealthnation.com/?start=tg" instead of "link in our bio". The A/B(/C) vote goes out as a real Telegram poll (live %), not as a comment.
@@ -256,14 +268,18 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - "The withdraw button on the client page, anytime someone clicks on withdraw, it should lead them to the portfolio
   page." Withdraw anywhere in the client area opens the Portfolio. Never a broker link straight from a Withdraw button.
 - The Portfolio total is WHAT FTM IS HOLDING FOR YOU RIGHT NOW plus your trading account, never lifetime earnings and
-  never paper value. A share of the company is not money in hand; pay already sent to you is not money in hand; FTM's
+  never paper value. It counts the member's OWN accounts only (17 Dec 2026): the FTM master and the master preview are
+  never in anybody's portfolio, and an account the engine has not yet sent an equity for counts at its balance, never at
+  zero. Any new client-area figure that adds up accounts filters `!a.isMaster && !a.isPreview`, as `ownAccounts()` does. A share of the company is not money in hand; pay already sent to you is not money in hand; FTM's
   own prop capital is not yours. Every row must be a figure the member could actually be paid.
 - Taking money out: only Bitcoin and USDT. The amount is recomputed on the server (`api/v1/customer/payout.js`
   `readyFor()`), never trusted from the page, and what was already asked for and not paid is held back.
 - Money that lives elsewhere leaves by the route that owns its rules: Auto Trading at the broker, the investment on its
   own page. The Portfolio carries a button to each, so it is still the one front door.
 - FTM staff > Finance shows who is waiting, with the wallet and Mark paid / Refuse; an unpaid request is a red point.
-- Test: `.github/tests/portfolio.js` (and the payout part of `.github/tests/staff-area.js`).
+- A form a member fills in never answers with one blank refusal: every reason the API can return has its own sentence,
+  and a date or a choice is a drop-down, never a typed box (`<input type="month">` is a text box in Safari).
+- Test: `.github/tests/portfolio.js`, `.github/tests/shares-popup.js` (and the payout part of `.github/tests/staff-area.js`).
 
 ## Words that lead, not words that explain (owner instruction, 17 December 2026)
 - "Each one takes you straight to a section that's active or activates it, not to explain. Our wording should always be

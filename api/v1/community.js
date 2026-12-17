@@ -42,7 +42,16 @@ function midOf(uid) { return crypto.createHmac('sha256', key()).update(String(ui
 function clean(s, n) { return Array.from(String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, n).join(''); }
 const REACTIONS = ['\u2764\uFE0F', '\uD83D\uDC4D', '\uD83D\uDE02', '\uD83D\uDE2E', '\uD83D\uDE22', '\uD83D\uDE4F', '\uD83D\uDD25', '\uD83C\uDF89'];
 function outMsg(x, me) { const o = { from: x.f === me ? 'me' : 'them', text: x.d ? '' : x.x, t: x.t }; if (x.d) o.removed = true; if (x.r) { const r = {}; Object.keys(x.r).forEach(k => { r[k === me ? 'me' : 'them'] = x.r[k]; }); o.reactions = r; } if (x.q && !x.d) o.reply = { from: x.q.f === me ? 'me' : 'them', text: x.q.x, t: x.q.t }; return o; }
-const postsSent = new Map();
+/* How much one member has published in the last 24 hours, counted from posts.json itself, so the limit holds
+   whichever server answers the request. FTM Community is open to every member (17 December 2026): paying for a
+   plan is not what keeps the feed clean - a real FTM login, the selling filter and these limits are. */
+function dayCount(P, me, what) {
+  const since = new Date(Date.now() - 864e5).toISOString();
+  if (what === 'posts') return P.posts.filter(x => x.a === me && !x.ftm && x.t > since).length;
+  let n = 0;
+  P.posts.forEach(x => (x.c || []).forEach(c => { if (c.a === me && !c.ftm && c.t > since) n++; }));
+  return n;
+}
 function cleanLong(s, n) { return Array.from(String(s == null ? '' : s).replace(/[\u0000-\u0009\u000b-\u001f<>]/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim()).slice(0, n).join(''); }
 function postImgs(x) { const n = x.imgs || (x.img ? 1 : 0), v = x.img || ''; const L = []; for (let i = 0; i < n; i++) L.push('/api/v1/community?postimg=' + x.id + (i ? '_' + i : '') + '&v=' + v); return L; }
 function tagsOf(t) { const m = String(t || '').match(/#[\p{L}\p{N}_]{2,30}/gu) || []; return Array.from(new Set(m.map(x => x.slice(1).toLowerCase()))); }
@@ -246,7 +255,7 @@ module.exports = async function handler(req, res) {
     if (action === 'me') {
       const paid = await isPaid(admin, user.id), isOwner = (await StaffLib.role(admin, user)) === 'owner';
       let dirty = false;
-      if ((paid || isOwner) && !mine) {
+      if (!mine) {
         const used = new Set(Object.keys(idx.members).map(k => String(idx.members[k].nickname).toLowerCase()));
         let nick = 'member_' + me.slice(0, 4); for (let i = 1; used.has(nick.toLowerCase()) && i < 12; i++) nick = 'member_' + me.slice(i, i + 4 + Math.floor(i / 4));
         mine = idx.members[me] = { since: nowIso, nickname: nick, bio: '', country: '', visible: true, auto: true, updated: nowIso }; dirty = true;
@@ -495,15 +504,15 @@ module.exports = async function handler(req, res) {
         if (body.read) { nb.read = new Date().toISOString(); await S.write('notif/' + me + '.json', nb); }
         return res.status(200).json({ ok: true, items, unread: items.filter(n => n.unread).length });
       }
-      if (!staff && (!mine || !mine.nickname)) return res.status(400).json({ ok: false, error: 'PROFILE_FIRST' });
+      if (!staff && ['post', 'comment', 'edit'].indexOf(action) !== -1 && (!mine || !mine.nickname)) return res.status(400).json({ ok: false, error: 'PROFILE_FIRST' });
       if (action === 'post') {
         const text = cleanLong(body.text, 2000), images = (Array.isArray(body.images) ? body.images : (body.image ? [body.image] : [])).slice(0, 4).map(String);
         const pollIn = body.poll && Array.isArray(body.poll.options) ? body.poll.options.map(o => clean(o, 80)).filter(Boolean).slice(0, 4) : null;
         if (pollIn && pollIn.length < 2) return res.status(400).json({ ok: false, error: 'POLL_INVALID' });
         if (!text && !images.length) return res.status(400).json({ ok: false, error: 'EMPTY' });
-        if (!staff && !(await isPaid(admin, user.id))) return res.status(403).json({ ok: false, error: 'READ_ONLY' });
         if (!staff && (SELLING.test(text) || (pollIn && pollIn.some(o => SELLING.test(o))))) return res.status(400).json({ ok: false, error: 'NO_SELLING' });
-        const now = Date.now(), hits = (postsSent.get(me) || []).filter(t => now - t < 864e5); if (!staff && hits.length >= 20) return res.status(429).json({ ok: false, error: 'RATE_LIMIT' });
+        const now = Date.now();
+        if (!staff && dayCount(P, me, 'posts') >= (mine && mine.sub ? 20 : 10)) return res.status(429).json({ ok: false, error: 'RATE_LIMIT' });
         const id = now.toString(36) + crypto.randomBytes(3).toString('hex'), x = { id, a: me, x: text, t: new Date().toISOString(), lk: [], c: [] };
         if (asFtm) x.ftm = true;
         const bufs = [];
@@ -515,7 +524,6 @@ module.exports = async function handler(req, res) {
         for (let i = 0; i < bufs.length; i++) { const r = await within(8000, admin.storage.from(BUCKET).upload('posts/' + id + (i ? '_' + i : '') + '.jpg', bufs[i], { upsert: true, contentType: 'image/jpeg', cacheControl: '31536000' }), 'post image'); if (r.error) throw new Error('POSTIMG: ' + r.error.message); }
         if (bufs.length) { x.img = now.toString(36); x.imgs = bufs.length; }
         if (pollIn) x.poll = { o: pollIn.map(t => ({ t, v: [] })) };
-        hits.push(now); postsSent.set(me, hits);
         P.posts.push(x); if (P.posts.length > 600) P.posts = P.posts.filter(p => p.pin).concat(P.posts.filter(p => !p.pin).slice(-580));
         await S.write('posts.json', P);
         return res.status(200).json({ ok: true, post: outPost(x) });
@@ -546,8 +554,8 @@ module.exports = async function handler(req, res) {
       }
       if (action === 'comment') {
         const text = cleanLong(body.text, 600); if (!text) return res.status(400).json({ ok: false, error: 'EMPTY' });
-        if (!staff && !(await isPaid(admin, user.id))) return res.status(403).json({ ok: false, error: 'READ_ONLY' });
         if (!staff && SELLING.test(text)) return res.status(400).json({ ok: false, error: 'NO_SELLING' });
+        if (!staff && dayCount(P, me, 'comments') >= (mine && mine.sub ? 200 : 60)) return res.status(429).json({ ok: false, error: 'RATE_LIMIT' });
         x.c = x.c || []; const c = { id: Date.now().toString(36) + crypto.randomBytes(2).toString('hex'), a: me, x: text, t: new Date().toISOString() }; if (asFtm) c.ftm = true;
         x.c.push(c); if (x.c.length > 200) x.c = x.c.slice(-200);
         await S.write('posts.json', P); if (x.a !== me && !x.ftm) { await notify(x.a, Object.assign({ k: 'comment', by: me, post: x.id, x: Array.from(text).slice(0, 90).join('') }, asFtm ? { f: 1 } : {})); await ping(x.a, { kind: 'social', tag: 'cmt-' + x.id, url: '/?open=community', title: '{} commented on your post', body: Array.from(text).slice(0, 140).join(''), args: { title: [asFtm ? 'FTM' : pushNick()] } }); }

@@ -13,18 +13,19 @@ const call=(tok,body)=>new Promise(res=>{ const r={s:0,status(c){this.s=c;return
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails++; };
 (async()=>{
   let r=await call('tokA',{action:'me'}); ok(/^member_[0-9a-f]{4}$/.test(r[1].profile.nickname)&&r[1].profile.visible===true,'a new subscriber is visible in the community by default (auto nickname '+r[1].profile.nickname+')');
-  r=await call('tokF',{action:'me'}); ok(r[1].profile.nickname===''&&r[1].profile.visible===false,'a free account gets no community profile');
+  r=await call('tokF',{action:'me'}); ok(/^member_[0-9a-f]{4}$/.test(r[1].profile.nickname)&&r[1].profile.visible===true&&r[1].paid===false,'every member gets a community profile, paying or not (owner 17 Dec 2026)');
   r=await call('tokA',{action:'save',nickname:'Tanaya',bio:'Hi all',country:'de',visible:true}); ok(r[0]===200,'Tanaya saves her profile');
   r=await call('tokB',{action:'save',nickname:'tanaya',visible:true}); ok(r[0]===409&&r[1].error==='NICKNAME_TAKEN','nickname is unique (any case)');
   r=await call('tokB',{action:'save',nickname:'FTM-TRADES',visible:true}); ok(r[1].error==='NICKNAME_RESERVED','FTM names are reserved');
   r=await call('tokB',{action:'save',nickname:'Marine',bio:'selling signals here',visible:true}); ok(r[1].error==='NO_SELLING','no selling signals in a bio');
   r=await call('tokB',{action:'save',nickname:'Marine',bio:'visit www.x.com or call +49 151 2345 6789',visible:true}); ok(r[0]===200,'links and phone numbers are allowed in a bio (owner 21 Nov 2026)');
   r=await call('tokB',{action:'save',nickname:'Marine',bio:'Gold fan',visible:true}); ok(r[0]===200,'Marine saves her profile');
-  r=await call('tokA',{action:'members'}); ok(r[1].members.length===1&&r[1].members[0].nickname==='Marine','Tanaya sees Marine in Discover');
-  const mB=r[1].members[0].mid; r=await call('tokB',{action:'members'}); const mA=r[1].members[0].mid; ok(r[1].members[0].nickname==='Tanaya','Marine sees Tanaya');
+  const named=(L,n2)=>(L||[]).filter(x=>x.nickname===n2)[0];
+  r=await call('tokA',{action:'members'}); ok(!!named(r[1].members,'Marine'),'Tanaya sees Marine in Discover');
+  const mB=named(r[1].members,'Marine').mid; r=await call('tokB',{action:'members'}); const mA=named(r[1].members,'Tanaya').mid; ok(!!mA,'Marine sees Tanaya');
   ok(!/0000/.test(mA),'members are addressed by an opaque id, never the login id');
-  r=await call('tokA',{action:'follow',mid:mB}); r=await call('tokB',{action:'members'}); ok(r[1].members[0].followers===0,'follower count: Tanaya has none');
-  r=await call('tokA',{action:'members'}); ok(r[1].members[0].following===true&&r[1].members[0].followers===1,'Tanaya follows Marine (1 follower)');
+  r=await call('tokA',{action:'follow',mid:mB}); r=await call('tokB',{action:'members'}); ok(named(r[1].members,'Tanaya').followers===0,'follower count: Tanaya has none');
+  r=await call('tokA',{action:'members'}); ok(named(r[1].members,'Marine').following===true&&named(r[1].members,'Marine').followers===1,'Tanaya follows Marine (1 follower)');
   r=await call('tokA',{action:'send',mid:mB,text:'Hello Marine!'}); ok(r[0]===200,'Tanaya messages Marine');
   r=await call('tokA',{action:'send',mid:mB,text:'paid signals, write me'}); ok(r[1].error==='NO_SELLING','no selling signals in messages');
   r=await call('tokB',{action:'threads'}); ok(r[1].threads.length===1&&r[1].threads[0].unread&&r[1].threads[0].last==='Hello Marine!','Marine sees the new message as unread');
@@ -72,7 +73,16 @@ let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails+
     r=await call('tokB',{action:'feed'}); ok(r[1].posts[0].id===fid&&r[1].posts[0].pinned,'the pinned FTM post is first for everyone');
     r=await call('tokB',{action:'notifs'}); ok(r[1].items.some(n=>n.kind==='ftm'),'members are notified of FTM posts');
     r=await call('tokB',{action:'feed',scope:'ftm'}); ok(r[1].posts.length===1&&r[1].posts[0].author.ftm,'filter: FTM posts only');
-    r=await call('tokF',{action:'post',text:'hello'}); ok(r[1].error==='PROFILE_FIRST'||r[1].error==='READ_ONLY','free members can read but not post');
+    /* Owner 17 December 2026: "customers from Nigeria are unable to comment on the community posts or post on FTM
+       community" and "when they like and also choose something from the polls ... it disappears, so it doesn't save".
+       Both were one rule: only a paying member could write, so a free member's like, vote, comment and post were all
+       refused - the page had already drawn them, so they vanished at the next read. FTM Community is for members now. */
+    r=await call('tokF',{action:'post',text:'My first month with FTM'}); ok(r[0]===200&&r[1].post.text==='My first month with FTM','a member who pays for nothing can post');
+    const ffid=r[1].post.id;
+    r=await call('tokF',{action:'comment',id:fid,text:'Thank you FTM'}); ok(r[0]===200&&r[1].post.comments.some(c=>c.text==='Thank you FTM'),'and can comment on an FTM post');
+    r=await call('tokF',{action:'like',id:fid}); ok(r[0]===200&&r[1].post.liked,'and can like it');
+    r=await call('tokF',{action:'feed',scope:'ftm'}); ok(r[1].posts.some(x=>x.id===fid&&x.liked&&x.likes>=1),'the like is still there when the feed is read again');
+    r=await call('tokF',{action:'delpost',id:ffid}); ok(r[0]===200,'and can remove their own post again');
     r=await call('tokA',{action:'delpost',id:pid}); r=await call('tokB',{action:'feed',scope:'all'}); ok(!r[1].posts.some(p=>p.id===pid),'Tanaya deletes her own post');
     r=await call('tokA',{action:'post',text:'Which market next? #gold #FTM',images:[jpg,jpg,jpg],poll:{options:['Gold','Bitcoin','US Tech 100']}}); ok(r[0]===200&&r[1].post.imgs.length===3&&r[1].post.poll.options.length===3&&r[1].post.tags.join()==='gold,ftm','a post with 3 photos, a poll and hashtags');
     const p2=r[1].post.id;

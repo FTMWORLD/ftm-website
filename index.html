@@ -6160,7 +6160,6 @@ body.op-lock{overflow:hidden}
               </div>
               <div class="emo-pop fd-emo" id="fdEmoPop" hidden></div>
               <p class="cw-err" id="fdErr" hidden></p>
-              <a class="btn btn-red btn-sm js-free-plans fd-ro-cta" id="fdRoCta" href="#pricing" hidden>See the plans</a>
             </div>
             <div class="fd-filters" id="fdFilters"><button type="button" class="on" data-sc="all">For you</button><button type="button" data-sc="following">Following</button><button type="button" data-sc="ftm">FTM news</button><button type="button" data-sc="saved">Saved</button></div>
             <div class="fd-trend" id="fdTrend" hidden></div>
@@ -6858,7 +6857,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=f84a9e929b"></script>
+<script src="/ftm-app.js?v=d39307ab50"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -7346,7 +7345,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=a487e7d1ef'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=ac2b5fcf7e'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8428,22 +8427,43 @@ tick();setInterval(tick,5000);})();
       +'<details class="shp-fold"><summary>'+esc(tr('Payouts and dividends'))+' <i>'+P.length+'</i></summary>'+rows(P,1)+'</details>'
       +(rules||ev?'<details class="shp-fold"><summary>'+esc(tr('Rules and events'))+'</summary>'+rules+ev+'</details>':'')
       +'<a class="btn btn-red shp-buy" href="'+esc(buy)+'"'+(LINK?' target="_blank" rel="noopener"':'')+'>'+esc(tr('Buy another share · 5,000€'))+'</a><a class="btn btn-outline shp-perf" href="/performance.html">'+esc(tr('See performance'))+'</a>'; }
+  function monOpts(){ var o='<option value="">\u2014</option>', L=document.documentElement.lang||undefined, i;
+    for(i=1;i<=12;i++){ var nm=new Date(Date.UTC(2020,i-1,15)).toLocaleDateString(L,{month:'long',timeZone:'UTC'});
+      o+='<option value="'+(i<10?'0':'')+i+'">'+esc(nm.charAt(0).toUpperCase()+nm.slice(1))+'</option>'; }
+    return o; }
+  function yrOpts(){ var o='<option value="">\u2014</option>', now=new Date().getFullYear(), y;
+    for(y=now;y>=2015;y--) o+='<option value="'+y+'">'+y+'</option>';
+    return o; }
   function claimBox(em){ if(!em) return '';
     return '<details class="shp-fold shp-claim"><summary>'+esc(tr('Were you with FTM in the early years?'))+'</summary>'
       +'<p class="shp-none">'+esc(tr('If you put money into FTM in those years, tell us. The founding members together hold a tenth of what the public shareholders are given.'))+'</p>'
       +'<div class="shp-cf"><label><span>'+esc(tr('Amount'))+'</span><input type="number" min="1" step="0.01" id="clAmt" inputmode="decimal"></label>'
       +'<label><span>'+esc(tr('Currency'))+'</span><select id="clCur"><option>EUR</option><option>USD</option><option>GBP</option><option>NGN</option></select></label>'
-      +'<label><span>'+esc(tr('The month you put it in'))+'</span><input type="month" id="clWhen"></label>'
+      +'<label><span>'+esc(tr('Month'))+'</span><select id="clMon">'+monOpts()+'</select></label>'
+      +'<label><span>'+esc(tr('Year'))+'</span><select id="clYr">'+yrOpts()+'</select></label>'
       +'<button type="button" class="btn btn-outline shp-cs">'+esc(tr('Send'))+'</button><p class="shp-cm" aria-live="polite"></p></div></details>'; }
   function claimSaid(txt){ var d=box&&box.querySelector('.shp-claim'); if(!d) return; d.open=true; d.innerHTML='<summary>'+esc(tr('Were you with FTM in the early years?'))+'</summary><p class="shp-rule">'+esc(txt)+'</p>'; }
   function claimState(){ var F=window.FTM; if(!(F&&F.auth&&F.auth.getAccessToken)||!box||!box.querySelector('.shp-claim')) return;
     F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/customer/claim',{headers:{authorization:'Bearer '+t}}); }).then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ if(j&&j.ok&&j.claim&&j.claim.status==='pending') claimSaid(tr('FTM is checking your note. Every one is checked by hand.')); })['catch'](function(){});
+      .then(function(j){ if(!j||!j.ok) return;
+        if(j.holder) claimSaid(tr('You already hold FTM shares.'));
+        else if(j.claim&&j.claim.status==='pending') claimSaid(tr('FTM is checking your note. Every one is checked by hand.')); })['catch'](function(){});
   }
-  function claimSend(b){ var F=window.FTM, w=box.querySelector('#clWhen'), a=box.querySelector('#clAmt'), c=box.querySelector('#clCur'), m=box.querySelector('.shp-cm');
-    if(!(F&&F.auth&&F.auth.getAccessToken)) return; b.disabled=true; m.textContent='';
-    F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/customer/claim',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({lost:a.value,cur:c.value,when:w.value})}); })
-      .then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) claimSaid(tr('FTM is checking your note. Every one is checked by hand.')); else { b.disabled=false; m.textContent=tr('That did not work. Please try again.'); } })
+  var CLERR={AMOUNT_NEEDED:'Tell us how much you put in.',DATE_NEEDED:'Choose the month and the year.',
+    ALREADY_A_SHAREHOLDER:'You already hold FTM shares.',ALREADY_DECIDED:'FTM has already answered this note.',
+    UNAUTHENTICATED:'Sign in again, then send it.'};
+  function claimSend(b){ var F=window.FTM, mo=box.querySelector('#clMon'), yr=box.querySelector('#clYr'),
+      a=box.querySelector('#clAmt'), c=box.querySelector('#clCur'), m=box.querySelector('.shp-cm');
+    if(!(F&&F.auth&&F.auth.getAccessToken)) return;
+    m.textContent='';
+    if(!(parseFloat(a.value)>0)){ a.focus(); m.textContent=tr(CLERR.AMOUNT_NEEDED); return; }
+    if(!(mo.value&&yr.value)){ (mo.value?yr:mo).focus(); m.textContent=tr(CLERR.DATE_NEEDED); return; }
+    var when=yr.value+'-'+mo.value;
+    b.disabled=true;
+    F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/customer/claim',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({lost:a.value,cur:c.value,when:when})}); })
+      .then(function(r){ return r.json()['catch'](function(){ return {}; }); })
+      .then(function(j){ if(j&&j.ok){ claimSaid(tr('FTM is checking your note. Every one is checked by hand.')); return; }
+        b.disabled=false; m.textContent=tr(CLERR[(j&&j.error)||'']||'That did not work. Please try again.'); })
       ['catch'](function(){ b.disabled=false; m.textContent=tr('That did not work. Please try again.'); });
   }
   function sell(buy,em){
@@ -9278,9 +9298,15 @@ html.ed-playing{overflow:hidden}
   }
   function sources(){
     var f=F(), out=[];
-    var acc=[]; try{ acc=(f.data&&f.data.accounts)||[]; }catch(e){}
-    var eq=0, bal=0, miss=false;
-    acc.forEach(function(a){ var c=a.currency||ccy(); var e=conv(+a.equity||0,c), b=conv(+a.balance||0,c); if(e==null||b==null){ miss=true; return; } eq+=e; bal+=b; });
+    var acc=[]; try{ acc=((f.data&&f.data.accounts)||[]).filter(function(a){ return a&&!a.isMaster&&!a.isPreview; }); }catch(e){}
+    var eq=0, bal=0, miss=false, held=0;
+    acc.forEach(function(a){ var c=a.currency||ccy();
+      var rb=(a.balance!=null&&isFinite(+a.balance))?+a.balance:null, re=(a.equity!=null&&isFinite(+a.equity))?+a.equity:null;
+      if(rb==null&&re==null) return;
+      var e=conv(re==null?rb:re,c), b=conv(rb==null?re:rb,c);
+      if(e==null||b==null){ miss=true; return; }
+      eq+=e; bal+=b; held++; });
+    if(!held) miss=false;
     out.push({k:'auto',n:tr('Auto Trading'),v:miss?null:eq,c:'#2547d0',d:tr('Your own trading account'),
       s:[[tr('Balance'),mShort(miss?null:bal)],[tr('Accounts'),String(acc.length)]],go:function(){ if(f.showView) f.showView('accounts'); }});
 
@@ -9384,7 +9410,7 @@ html.ed-playing{overflow:hidden}
       +'<div class="po-hero"><h3>'+esc(tr('Everything you have with FTM, in one place.'))+'</h3>'
       +'<div class="po-tot"><b'+figAttr(tot,tr('Portfolio'))+'>'+esc(mShort(tot))+'</b><i>'+esc(ccy())+'</i></div>'
       +'<div class="po-sub">'
-        +'<div>'+esc(tr('Places'))+'<b>'+money.length+'</b></div>'
+        +'<div>'+esc(tr('Income'))+'<b>'+money.length+'</b></div>'
         +(put!=null?'<div>'+esc(tr('Invested'))+'<b>'+esc(mShort(put))+'</b></div>':'')
       +'</div></div>'
       +'<div class="po-split">'

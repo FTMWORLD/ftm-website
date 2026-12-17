@@ -111,7 +111,8 @@ const SALARY = 150 / 0.5, PAID = 300 / 0.5;                                     
       ok(got.inc && !got.form, name + ': a founding member is not asked to apply again');
     } else {
       ok(got.form, name + ': can tell FTM they were there in the early years');
-      await p.evaluate(() => { const b = document.querySelector('#shpModal'); b.querySelector('#clAmt').value = '250'; b.querySelector('#clWhen').value = '2021-04'; b.querySelector('.shp-cs').click(); });
+      await p.evaluate(() => { const b = document.querySelector('#shpModal'); b.querySelector('#clAmt').value = '250';
+        b.querySelector('#clMon').value = '04'; b.querySelector('#clYr').value = '2021'; b.querySelector('.shp-cs').click(); });
       await p.waitForTimeout(900);
       ok(!!sent && +sent.lost === 250 && sent.when === '2021-04', name + ': what they say reaches FTM exactly (' + JSON.stringify(sent) + ')');
       const after = await p.evaluate(() => (document.querySelector('#shpModal .shp-claim') || {}).textContent || '');

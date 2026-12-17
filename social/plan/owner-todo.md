@@ -278,3 +278,17 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   louder on some days than others. All 23 are now at the FTM song's own quiet level, and a test holds them there.
   I cannot hear them myself, so this is measured, not listened to: press play on three or four in
   FTM staff > Technicals > The music and tell me if any one still sounds too loud or too soft.
+- ⬜ **New: FTM Community is open to every member (17 Dec 2026).** The report from Nigeria was right: only members with
+  a plan could write, so a comment, a post, a like or a vote was refused and vanished on the next refresh. Anyone with an
+  FTM account can now post, comment, like and vote, and nothing the page shows outlives a refusal. Nothing for you to do -
+  just tell whoever reported it that it is live.
+- ⬜ **New: the Portfolio adds up properly now (17 Dec 2026).** Your 127,000 and Tanaya's 107 had one cause: the FTM
+  master account was being counted into a member's own portfolio, and an account the engine had not yet priced counted as
+  nothing. Open your Portfolio and your wife's and tell me whether both totals now match the dashboards. The hero's second
+  figure says Income, not Places.
+- ⬜ **New: the early-years note on FTM shares sends now (17 Dec 2026).** "That did not work" came from the month box,
+  which your browser showed as a plain text field. It is two drop-downs (month, year) and every refusal now says what is
+  missing. Please send yours again so I can see it arrive.
+- ⬜ **New: your CEO salary is set in FTM staff > Team (17 Dec 2026).** It was never in Finance, which is why you could
+  not find it: each person's own row in Team carries the amount, the cycle and Record a payment. Finance now has a card,
+  "What FTM pays its people", that shows every salary and takes you there in one tap.

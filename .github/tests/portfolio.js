@@ -23,7 +23,16 @@ ok(/port:\s*\{t:'Portfolio'/.test(app), 'the page has its own title and line');
 ok(idx.indexOf('class="app-nav-item nav-port"') < idx.indexOf('id="navDash"'), 'Portfolio stands before Dashboard in the menu');
 
 const FX = { ok: true, base: 'USD', rates: { USD: 1, EUR: 0.92, GBP: 0.79 } };
-const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account_id: 'f7a00000-0000-4000-8000-0000000000e1', account_number: '5739503', currency: 'USD', balance: '7200.00', equity: '7410.50', display_status: 'ACTIVE', status_reason: 'OK', is_trading: true, deposits: '5000', withdrawals: '0' }] };
+/* Owner 17 December 2026: "every account can be the master, but the master should not be calculated to the
+   portfolio of the person", and a member whose dashboard says 587 must not read 107 here. So: one own account with
+   its equity, one own account the engine has sent no equity for yet (its balance stands in), and the FTM master
+   account every member can look at, which belongs to nobody and must add nothing. */
+const OWN_EQ = 7410.50, OWN_BAL2 = 1000, MASTER_EQ = 904321.55;
+const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
+  { account_id: 'f7a00000-0000-4000-8000-0000000000e1', account_number: '5739503', currency: 'USD', balance: '7200.00', equity: '7410.50', display_status: 'ACTIVE', status_reason: 'OK', is_trading: true, deposits: '5000', withdrawals: '0' },
+  { account_id: 'f7a00000-0000-4000-8000-0000000000e2', account_number: '5739504', currency: 'USD', balance: '1000.00', display_status: 'ACTIVE', status_reason: 'OK', is_trading: true, deposits: '1000', withdrawals: '0' },
+  { account_id: 'f7a00000-0000-4000-8000-0000000000e9', account_number: 'MASTER', currency: 'USD', balance: '900000.00', equity: '904321.55', display_status: 'VIEW_ONLY', status_reason: 'VIEW_ONLY', view_only: true, is_master: true }
+] };
 
 (async () => {
   const b = await pw.chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}) });
@@ -70,7 +79,9 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
       const note = !!V.querySelector('.po-note');
       const wd = V.querySelector('.po-wd');
       const nets = [...V.querySelectorAll('#poNet option')].map(o => o.textContent);
+      const sub = V.querySelector('.po-sub > div');
       return { rows, vals, tot, totN: num(tot), ring, leg, note,
+        incomeLbl: sub ? sub.childNodes[0].textContent.trim() : '', income: sub && sub.querySelector('b') ? sub.querySelector('b').textContent.trim() : '',
         wd: !!wd, rdy: num(wd && (wd.querySelector('.po-wdr b') || {}).textContent),
         amt: !!V.querySelector('#poAmt'), addr: !!V.querySelector('#poAddr'), go: !!V.querySelector('#poGo'), nets,
         bk: !!V.querySelector('#poBk'), iv: !!V.querySelector('#poIv'),
@@ -92,6 +103,12 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
       name + ': FTM shares shows what the shares have earned, not the price of the shares (' + got.vals.shares + ')');
     ok(got.vals.staff === 0 && got.vals.prop === 0,
       name + ': pay already sent and FTM\u2019s own prop capital add nothing (' + got.vals.staff + '/' + got.vals.prop + ')');
+    /* The master account is everybody's to look at and nobody's to spend: it never enters a member's portfolio,
+       and an own account the engine has not priced yet counts at its balance rather than at nothing. */
+    ok(got.vals.auto != null && Math.abs(got.vals.auto - (OWN_EQ + OWN_BAL2)) <= 2,
+      name + ': Auto Trading is the member\u2019s own accounts only, the FTM master left out (' + got.vals.auto + ' of ' + (OWN_EQ + OWN_BAL2 + MASTER_EQ).toFixed(2) + ')');
+    ok(got.income === String([...Object.keys(got.vals)].filter(k => got.vals[k] > 0).length) && got.incomeLbl === 'Income',
+      name + ': the hero counts the places the money comes from and calls them Income (' + got.incomeLbl + ' ' + got.income + ')');
 
     // Take money out: only Bitcoin and USDT, and Auto Trading goes to the broker instead.
     ok(got.wd && got.rdy != null, name + ': the Portfolio can take money out, with the ready figure (' + got.rdy + ')');

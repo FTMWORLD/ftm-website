@@ -1,4 +1,4 @@
-// Members without a plan see the leaderboard AND the FTM Community (read, like, follow); posting and messages stay for subscribers.
+// Members without a plan see the leaderboard AND the whole FTM Community: they read, like, vote, comment and post. Private messages stay for subscribers.
 // Leaderboard names open the member's community profile for everyone. Run: node .github/tests/free-board.js (site on :8765)
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
@@ -45,9 +45,10 @@ const POSTS=[{id:'p1',author:{mid:'m2',nickname:'Tanaya',country:'NG',sub:true},
     ok(!c.hidden&&!c.lock&&c.cards>0,'['+label+'] the Community is open, with no lock card '+JSON.stringify({lock:c.lock,cards:c.cards}));
     ok(c.tabs.indexOf('feed')!==-1&&c.tabs.indexOf('discover')!==-1&&c.tabs.indexOf('profile')!==-1,'['+label+'] the Community tabs are there ('+c.tabs.join(', ')+')');
     ok(c.posts>0,'['+label+'] the feed shows posts ('+c.posts+')');
-    if(paid) { ok(!c.ro,'['+label+'] subscribers get no read-only line'); ok(c.cf>0,'['+label+'] subscribers keep the comment box'); }
-    else { ok(/subscribers/i.test(c.ro),'['+label+'] posting is marked for subscribers: "'+c.ro+'"');
-      ok(!c.cf,'['+label+'] no comment box without a plan (the engine refuses it) '+c.cf); }
+    /* Owner 17 December 2026: Nigerian members could not comment or post. FTM Community is for every member now -
+       nobody is shown a read-only line and nobody loses the comment box for having no plan. */
+    ok(!c.ro,'['+label+'] nobody is told the feed is read-only');
+    ok(c.cf>0,'['+label+'] the comment box is there, plan or no plan ('+c.cf+')');
     ok(!errs.length,'['+label+'] no script errors '+errs.join(' | '));
     await p.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'FREE BOARD OK'); process.exit(fails?1:0); })();
