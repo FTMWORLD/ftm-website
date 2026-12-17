@@ -1456,3 +1456,35 @@ Staff console > System > **Technicals**, five cards:
 Everything lives in one document, `staff/site.json` (api/_lib/site.js). Only an owner may write it, it is a dangerous
 moment (six-digit code), and every change is in the permanent record with the words that were there before.
 Test: `.github/tests/technicals.js`.
+
+### 00l-4. The music follows the day (17 December 2026)
+
+Owner, the same evening: *"I really want it to be a real thing. Most websites do not have it… We will have the anthem of
+every country… so let's say today is 17th, and there is a country that have 17th of December as their independence, or
+one very great story in the country, or holiday, or religious thing… a song related to it, either the anthem or a song
+related to that stuff, will be playing on the background of the website. If it's a day that we have so many powerful
+things happening around the world… then the homepage can have song of one, the client area can have song of one."*
+
+- **The calendar is generated, never typed.** `social/tools/daymusic.js` reads the public holidays of all 207 countries
+  (npm `date-holidays`, names in English so Christmas/Noël/Navidad merge into one day of 176 countries) and each
+  country's musical region (npm `world-countries`), and writes `data/daymusic.json`: for every day of 2026–2030, up to
+  four things, ranked world day → national day → the country's other holidays, each with how many countries keep it.
+  329 of the 365 days of 2026 carry something. Re-run it each year (`node social/tools/daymusic.js 2027 5`).
+- **The pieces are ours.** `social/tools/daysong.py` renders 19 loops on the same calm pads as the FTM song
+  (`social/tools/calmbed.py`): eleven for the musical regions of the world (af, arab, india, asia, latin, med, nordic,
+  slav, euro, anglo, pacific) and eight for occasions (noel, easter, eid, diwali, lunar, newyear, peace, remember).
+  Each is ~48 s, seamless, mastered to −24 LUFS like site.mp3, about 500 KB, in `sound/day/`.
+  **No anthem recording and no borrowed melody**: a recording is always in copyright even when the anthem is not, and a
+  melody written from memory would be both wrong and unlicensed. A real anthem can be added later as a piece of its
+  own, one country at a time, where its music is demonstrably out of copyright — the model already allows it
+  (a day's `s` is just a song id).
+- **Per page.** `api/_lib/daymusic.js` `forPage()`: home takes the first thing about the day, the client area the
+  second, Performance/Terms/Privacy the third; with one thing, every page carries it; with nothing, the FTM song.
+  `/api/v1/site?page=home|app|other` answers, cached 5 minutes. The day edge is Berlin, like every other FTM edge.
+- **sound.js owns the song now** (ftm-app.js only applies the words): it asks with its own page, and asks again when the
+  visitor opens or leaves the client area, so the song changes with the room they are in.
+- **The owner's switch** (Technicals > The music): follow the day, one piece always, only his own song, only the FTM
+  song — `music_mode` in `api/v1/staff.js`, stored as `mode`/`pick` in `staff/site.json`. `pub()` returns the mode that
+  is really playing, not the one stored, so "my own song" with no song put up falls back to the day, never to silence.
+- Test: `.github/tests/day-music.js` (the calendar covers next year, every piece exists and is quiet, Christmas plays
+  noel, a crowded day splits across the pages, a quiet day does not, and the browser really plays the day's file).

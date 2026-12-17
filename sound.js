@@ -43,8 +43,9 @@
       if(tg&&getComputedStyle(tg).display!=='none'&&tg.offsetWidth){ var cs=getComputedStyle(chat?fs:tg); nr=(parseFloat(cs.right)+tg.offsetWidth+10)+'px'; nb=(parseFloat(cs.bottom)+(tg.offsetHeight-b.offsetHeight)/2)+'px'; } }
     if(nb!==lastB){ lastB=nb; b.style.bottom=nb; } if(nr!==lastR){ lastR=nr; b.style.right=nr; } }
   var el=null, fadeT=0, stopT=0;
-  /* The owner changes the song from the staff console (Technicals). Until he does, it is the FTM song. */
-  function src(){ var m=window.FTM_MUSIC; return (m&&m.on&&m.v)?('/api/v1/site?music='+encodeURIComponent(m.v)):('/sound/site.mp3'+V); }
+  /* Which song plays is decided by the site (api/_lib/daymusic.js): the piece that belongs to what today is in the
+     world, a piece the owner picked, a song he put up himself, or the FTM song. */
+  function src(){ var m=window.FTM_MUSIC; return (m&&m.src)?m.src:('/sound/site.mp3'+V); }
   function audio(){ if(el) return el; el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline',''); el.setAttribute('x-webkit-airplay','deny'); try{ el.volume=0; }catch(e){} el.src=src(); return el; }
   function fade(to){ clearInterval(fadeT); clearTimeout(stopT); var a=audio(), dn=to===0, step=dn?.25:.04;
     fadeT=setInterval(function(){ var v=a.volume, n=dn?Math.max(to,v-step):Math.min(to,v+step); try{ a.volume=n; }catch(e){} if(n===to||a.volume===v){ clearInterval(fadeT); if(dn) a.pause(); } },dn?40:60);
@@ -68,18 +69,23 @@
   EV.forEach(function(k){ document.addEventListener(k,first,true); });
   addEventListener('scroll',soon,{passive:true}); addEventListener('resize',soon);
   document.addEventListener('visibilitychange',function(){ if(!on||!el) return; if(document.hidden) el.pause(); else { var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){}); } });
-  setInterval(place,1500);
+  setInterval(function(){ place(); if(askedPage) ask(); },1500);
   function allowed(cb){ try{ if(navigator.getAutoplayPolicy){ cb(navigator.getAutoplayPolicy('mediaelement')==='allowed'); return; } }catch(e){}
     var t=new Audio(), pr=null, done=function(v){ if(t){ try{ t.pause(); }catch(e){} t.removeAttribute('src'); t=null; cb(v); } }; t.preload='auto'; t.src='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
     try{ pr=t.play(); }catch(e){ done(false); return; } if(pr&&pr.then) pr.then(function(){ done(true); },function(){ done(false); }); else done(!t.paused); setTimeout(function(){ done(false); },1500); }
   function auto(){ if(!want || slow()) return; allowed(function(y){ if(on||!want) return; if(y) start(); else show(false); }); }
-  /* Pages other than the home page do not load the client area, so the song the owner chose is asked for here. */
-  function ask(){ if(window.FTM_MUSIC) return; fetch('/api/v1/site').then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j||!j.music) return; window.FTM_MUSIC=j.music; reload(j.music); }).catch(function(){}); }
+  /* Which song: the site decides, per page. The home page, the client area and the other pages can each carry a
+     different one on a day when several things are happening in the world, so this is asked again when the
+     visitor opens or leaves the client area. */
+  var askedPage='';
+  function wantPage(){ return inApp()?'app':(PAGE==='home'?'home':'other'); }
+  function ask(){ var w=wantPage(); if(w===askedPage) return; askedPage=w;
+    fetch('/api/v1/site?page='+w).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j||!j.music) return; window.FTM_MUSIC=j.music; reload(j.music); }).catch(function(){ askedPage=''; }); }
   function mount(){ label(); document.body.appendChild(b); place(); auto(); if(document.readyState==='complete') setTimeout(ask,0); else addEventListener('load',function(){ setTimeout(ask,0); }); }
   if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
   function reload(m){ if(m&&m.vol) VOL.site=Math.min(1,Math.max(.05,+m.vol||.5));
     var want2=src(); if(!el){ if(on) start(); return; }
     if(el.getAttribute('src')!==want2 && el.src.indexOf(want2)<0){ var was=!el.paused; try{ el.pause(); }catch(e){} el.src=want2; if(was){ try{ el.volume=0; }catch(e){} var pr=el.play(); if(pr&&pr.then) pr.then(function(){ fade(VOL.site); },function(){ show(false); }); } }
     else if(!el.paused) fade(VOL.site); }
-  window.FTMSound={start:start, stop:stop, reload:reload, state:function(){ var p=!!el&&!el.paused; return {on:on, want:want, track:on?'site':null, page:PAGE, session:p, ctx:p?'running':'suspended'}; }, _ctx:function(){ return {suspend:function(){ if(el) el.pause(); return Promise.resolve(); }}; }};
+  window.FTMSound={start:start, stop:stop, reload:reload, state:function(){ var p=!!el&&!el.paused; return {on:on, want:want, track:on?'site':null, page:PAGE, src:el?el.src:null, session:p, ctx:p?'running':'suspended'}; }, _ctx:function(){ return {suspend:function(){ if(el) el.pause(); return Promise.resolve(); }}; }};
 })();

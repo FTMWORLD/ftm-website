@@ -221,6 +221,18 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Applies to every page, button, email, Ask here answer, letter, video script, post and ad, in all 50 languages.
 - Test: .github/tests/words.js.
 
+## FTM Technicals: the owner fixes the site himself (owner instruction, 17 December 2026)
+- "In the FTM staff section of the website another section ... for FTM technicals. So in there we are going to be able to fix
+  anything we want to fix on the website. Make it possible that I can go personally and change things, change wordings. It
+  shows you technical possibilities, what you can do technically when things go down or when things happen."
+- FTM staff > System > Technicals. The words on the site (any line of index.html, live in English at once, the other
+  languages keep their wording until it is translated; the new words must keep the same tags and `{}` slots), the music
+  (the day's piece, one piece always, his own song, the FTM song, how loud, save to phone), the live watchdog, what to do
+  when something happens, and what can stop FTM. Only an owner may write any of it; it asks for the six-digit code; every
+  change is in the permanent record with the words that were there before. One document, `staff/site.json`
+  (`api/_lib/site.js`), served to visitors by `/api/v1/site`. Test: .github/tests/technicals.js.
+- Anything new that the owner should be able to change himself goes on that page in the same commit.
+
 ## Records of everything (owner instruction, 14 December 2026)
 - "There should be records of basically everything. Everything. Every single thing." and "the board, let's say a board
   retires or is changed, records of all that should always remain", and "everything the user does should record in that
@@ -327,7 +339,18 @@ FTM MACHINE answers all three: it is in the market around the clock, has no emot
 - And on every language, not only English (15 Dec 2026): a translated label is often much longer, so buttons wrap instead of running out of their card, the top bar shrinks instead of pushing the menu button off the screen, and anything laid out in equal columns uses `minmax(0,1fr)`. Sliding marks (the gold mark on the risk profiles) must follow the text direction in Arabic, Farsi, Hebrew and Urdu. Test: .github/tests/fits-every-language.js.
 
 ## Sound and video (owner instruction, 1 December 2026)
-- The site has ONE song (owner 1 Dec 2026, evening: "one unique song throughout the website ... very mild, calm, not loud"): sound/site.mp3, made with social/tools/calmbed.py (own synthesis, copyright-free), quiet (-24 LUFS file, played at half volume) on every page and section. it is ON by default (owner 1 Dec, late: "default when you come to the website"): sound.js starts it at once where the browser allows sound, otherwise softly at the visitor's first tap or click anywhere (most browsers allow no sound before that), the speaker button (bottom right, above the chat button) turns it off and remembers it, it plays in the client area too (owner 2 Dec 2026), and slow or data-saver connections get no autoplay. Test: .github/tests/site-sound.js.
+- The music follows the day (owner 17 December 2026, replaces "one song" below): "We will have the anthem of every country...
+  a song related to it will be playing on the background of the website. If it's a day that we have so many powerful things
+  happening around the world... then the homepage can have song of one, the client area can have song of one." FTM knows what
+  every day is in the world (`data/daymusic.json`, rebuilt by `social/tools/daymusic.js` from the public holidays of all 207
+  countries) and plays the piece that belongs to it: `api/_lib/daymusic.js` gives the home page the biggest thing about that
+  day, the client area the second and the other pages the third. The pieces are FTM's own synthesis
+  (`social/tools/daysong.py`, `sound/day/*.mp3`), one per musical region of the world and one per occasion, each as quiet and
+  calm as the FTM song: NEVER an anthem recording and never a borrowed melody, so there is nothing to licence. A real anthem
+  may be added as a piece of its own, one country at a time, only where its music is out of copyright. On a day the calendar
+  carries nothing, the FTM song plays. The owner switches it in FTM staff > Technicals (follow the day, one piece always, his
+  own song, or only the FTM song). Test: .github/tests/day-music.js.
+- The FTM song itself is still sound/site.mp3, made with social/tools/calmbed.py (own synthesis, copyright-free), quiet (-24 LUFS file, played at half volume). Sound is ON by default (owner 1 Dec, late: "default when you come to the website"): sound.js starts it at once where the browser allows sound, otherwise softly at the visitor's first tap or click anywhere (most browsers allow no sound before that), the speaker button (bottom right, above the chat button) turns it off and remembers it, it plays in the client area too (owner 2 Dec 2026), and slow or data-saver connections get no autoplay. Test: .github/tests/site-sound.js.
 - Pictures may become living videos (the investment banner: social/tools/investvid.js). Keep them short seamless loops, muted (the site music plays), lazy-loaded, with a poster.
 
 ## Design first, figures fit (owner instruction, 10 November 2026)

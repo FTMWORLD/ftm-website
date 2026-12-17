@@ -26,8 +26,8 @@ const R=f=>fs.readFileSync(path.join(__dirname,'..','..',f),'utf8');
   Site._reset();
   d=await Site.read(admin,true);
   ok(d.words['Invest Today,']==='Invest today,' && d.music.on && d.music.v==='abc1234567','the change survives: it is read back from the bucket, not from memory');
-  const pub=Site.pub(d);
-  ok(pub.words && pub.music && pub.music.v==='abc1234567' && !('by' in pub.music) && !('name' in pub.music),
+  const pub=Site.pub(d,'home');
+  ok(pub.words && pub.music && pub.music.own && /music=abc1234567/.test(pub.music.src) && !('by' in pub.music) && !('at' in pub.music),
     'a visitor is told the wording and which song, never who changed it or when');
   await Site.putMusic(admin,Buffer.from('a song'),'audio/mpeg');
   ok((await Site.getMusic(admin)).toString()==='a song','the song itself is kept beside it and read back whole');
@@ -48,7 +48,7 @@ const R=f=>fs.readFileSync(path.join(__dirname,'..','..',f),'utf8');
 
   // ---- 3. the site itself
   const snd=R('sound.js');
-  ok(/api\/v1\/site\?music=/.test(snd) && /FTM_MUSIC/.test(snd),"every page plays the owner's song when he has put one up");
+  ok(/\(m&&m\.src\)\?m\.src/.test(snd.replace(/\s+/g,'')) && /FTM_MUSIC/.test(snd),"every page plays whatever song the site says belongs to it");
   ok(/function reload\(/.test(snd) && /VOL\.site=Math\.min/.test(snd),'and at the volume he chose, without a visitor reloading the page');
   const stf=R('ftm-staff.js');
   ok(/\['tech','Technicals'\]/.test(stf) && /function techLoad\(/.test(stf),'Technicals is a section of the FTM staff console');
@@ -65,13 +65,12 @@ const R=f=>fs.readFileSync(path.join(__dirname,'..','..',f),'utf8');
   for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}],['small phone',{width:360,height:740}]]){
     const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
-    await p.route('**/api/v1/site',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({words:WORDS,music:{on:true,v:'abc1234567',vol:0.8}})}));
     await p.route('**/api/v1/site?music=*',r=>r.fulfill({status:200,contentType:'audio/mpeg',body:Buffer.from('')}));
+    await p.route(/\/api\/v1\/site(\?page=|$)/,r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({words:WORDS,music:{mode:'own',v:'abc1234567',src:'/api/v1/site?music=abc1234567',title:'A song from the owner',why:'',vol:0.8,own:true}})}));
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(1600);
     ok(await p.evaluate(()=>/Grow today,/.test(document.querySelector('.hero h1').textContent)),
       n+": the owner's own wording is live in English the moment he saves it");
-    const song=await p.evaluate(()=>{ FTMSound.start(); return (document.querySelector('audio')||{}).src||window.__s||''; });
-    ok(await p.evaluate(()=>!!window.FTM_MUSIC && window.FTM_MUSIC.on),n+': the page knows the owner has put a song up');
+    ok(await p.evaluate(()=>!!window.FTM_MUSIC && window.FTM_MUSIC.own && /music=abc1234567/.test(window.FTM_MUSIC.src||'')),n+': the page knows the owner has put a song up and plays it');
     const de=await p.evaluate(async()=>{ await window.FTM_I18N.set('de'); await new Promise(r=>setTimeout(r,500)); return document.querySelector('.hero h1').textContent; });
     ok(!/Grow today,/.test(de) && !/Invest Today,/.test(de) && /\S/.test(de),
       n+': a German visitor keeps German, never the new English line, until FTM has translated it ('+de.replace(/\s+/g,' ').trim().slice(0,40)+')');

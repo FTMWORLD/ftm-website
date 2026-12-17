@@ -385,10 +385,9 @@
   })();
   window.FTM_I18N=I18NE;
   (function(){
-    var go=function(){ fetch('/api/v1/site').then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    var go=function(){ fetch('/api/v1/site?page='+(window.__ftmAppOpen?'app':'home')).then(function(r){ return r.ok?r.json():null; }).then(function(j){
       if(!j) return;
       if(j.words&&Object.keys(j.words).length) try{ I18NE.words(j.words); }catch(e){}
-      if(j.music){ window.FTM_MUSIC=j.music; try{ if(window.FTMSound&&FTMSound.reload) FTMSound.reload(j.music); }catch(e){} }
     }).catch(function(){}); };
     if(document.readyState==='complete') setTimeout(go,0); else addEventListener('load',function(){ setTimeout(go,0); });
   })();

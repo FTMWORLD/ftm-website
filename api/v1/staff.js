@@ -22,7 +22,8 @@
    prop_request {id, state, note?}   a member's stop or withdraw request: done | refused, after FTM did it on the account
    tech_get                 FTM Technicals: the wording the owner changed, the song the site plays
    word_set {key, text} | word_clear {key}   change a line of the live site, or put the original back
-   music_set {data, name} | music_clear | music_vol {vol}   the song the website plays, and how loud
+   music_set {data, name} | music_clear | music_vol {vol} | music_mode {mode, pick}   the song the website plays:
+                            the day's own piece, one he picked, one he put up himself, or the FTM song; and how loud
    fin_get | fin_save       FTM Services: what FTM pays for
    fin_rev {force?}         FTM Finance: every payment that entered FTM, and the fixed split of every euro
    log                      the last staff actions
@@ -233,7 +234,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
@@ -352,7 +353,10 @@ module.exports = async function handler(req, res) {
          of what it pays for, so this page can never fall behind the real list (owner 17 December 2026 asked what,
          besides the server, has the power to stop the business). */
       const crit = require('../_lib/services').LIST.filter(x => x.level === 'critical' && !x.planned).map(x => ({ name: x.name, use: x.use }));
-      return res.status(200).json({ ok: true, words: doc.words, music: doc.music, original: { name: 'The FTM song', size: 640567 }, critical: crit });
+      const D = require('../_lib/daymusic'), t = D.today();
+      const pages = ['home', 'app', 'other'].map(pg => { const x = D.forPage(pg, Date.now()); return { page: pg, song: x.song, why: x.why }; });
+      return res.status(200).json({ ok: true, words: doc.words, music: doc.music, original: { name: 'The FTM song', size: 640567 }, critical: crit,
+        day: { on: t.day, events: t.events, pages, library: D.all(), made: D.made, from: D.from } });
     }
     if (op === 'word_set' || op === 'word_clear') {
       const S = require('../_lib/site'), doc = await S.read(admin, true);
@@ -396,6 +400,21 @@ module.exports = async function handler(req, res) {
       await S.write(admin, doc);
       await logIt(admin, by, 'music_clear', 'The FTM song', '');
       await changed(admin, by, 'site_music', 'The song the website plays', was, 'The FTM song', 'Back to the song FTM made');
+      return res.status(200).json({ ok: true, music: doc.music });
+    }
+    if (op === 'music_mode') {
+      const S = require('../_lib/site'), D = require('../_lib/daymusic'), doc = await S.read(admin, true);
+      const mode = ({ day: 1, pick: 1, own: 1, ftm: 1 })[String(body.mode)] ? String(body.mode) : '';
+      if (!mode) return res.status(400).json({ ok: false, error: 'NO_MODE' });
+      if (mode === 'own' && !doc.music.on) return res.status(400).json({ ok: false, error: 'NO_SONG_YET' });
+      const pick = mode === 'pick' ? clean(body.pick, 20) : '';
+      if (mode === 'pick' && !D.SONGS[pick]) return res.status(400).json({ ok: false, error: 'NO_SUCH_SONG' });
+      const name = m => m.mode === 'pick' ? (D.SONGS[m.pick] || m.pick) : m.mode === 'own' ? (m.name || 'a song from the owner') : m.mode === 'ftm' ? 'The FTM song' : 'The song of the day';
+      const was = name(doc.music);
+      doc.music.mode = mode; doc.music.pick = pick;
+      await S.write(admin, doc);
+      await logIt(admin, by, 'music_mode', mode, pick);
+      await changed(admin, by, 'site_music', 'What the website plays', was, name(doc.music), '');
       return res.status(200).json({ ok: true, music: doc.music });
     }
     if (op === 'music_vol') {

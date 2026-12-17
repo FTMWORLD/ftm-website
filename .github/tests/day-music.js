@@ -1,0 +1,96 @@
+// The website's music follows the day (owner 17 December 2026: "we will have the anthem of every country… so let's say
+// today is 17th, and there is a country that have 17th of December as their independence… a song related to it will be
+// playing on the background of the website… the homepage can have song of one, the client area can have song of one").
+// The calendar is built from the public holidays of all 207 countries, the pieces are FTM's own, and a quiet calm piece
+// is what plays. Run: node .github/tests/day-music.js [baseUrl]
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
+const fs=require('fs'), path=require('path'), cp=require('child_process');
+const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
+const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+const ROOT=path.join(__dirname,'..','..');
+
+(async()=>{
+  const CAL=JSON.parse(fs.readFileSync(path.join(ROOT,'data','daymusic.json'),'utf8'));
+  const D=require(path.join(ROOT,'api','_lib','daymusic.js'));
+  const S=require(path.join(ROOT,'api','_lib','site.js'));
+  const Y=new Date().getUTCFullYear();
+
+  // ---- the calendar
+  ok(CAL.years[Y] && CAL.years[Y+1], 'the calendar covers this year and the next, so it cannot run out in January');
+  const days=Object.keys(CAL.years[Y]||{}).length;
+  ok(days>=300, days+' of the 365 days of '+Y+' carry something from the world, not a handful');
+  const used=new Set(); Object.values(CAL.years).forEach(y=>Object.values(y).forEach(l=>l.forEach(e=>used.add(e.s))));
+  ok(used.size>=12, used.size+' different pieces are used across the years');
+  const missing=[...used].filter(id=>!D.SONGS[id]);
+  ok(!missing.length,'every piece the calendar asks for is a piece FTM has ('+missing.join(', ')+')');
+
+  // ---- the pieces themselves
+  const bad=[], quiet=[];
+  Object.keys(D.SONGS).forEach(id=>{
+    const f=path.join(ROOT,'sound','day',id+'.mp3');
+    if(!fs.existsSync(f)){ bad.push(id+' is missing'); return; }
+    const kb=Math.round(fs.statSync(f).size/1024);
+    if(kb<120||kb>1200) bad.push(id+' is '+kb+' KB');
+    try{ const o=cp.execSync('ffmpeg -nostats -hide_banner -i '+JSON.stringify(f)+' -af volumedetect -f null /dev/null 2>&1',{encoding:'utf8'});
+      const m=/mean_volume: (-?[\d.]+) dB/.exec(o); if(!m||parseFloat(m[1])>-18) quiet.push(id+' '+(m?m[1]:'?')+' dB');
+      const d=/Duration: (\d+):(\d+):([\d.]+)/.exec(o); const secs=d?(+d[1]*3600+ +d[2]*60+parseFloat(d[3])):0;
+      if(secs<30||secs>120) bad.push(id+' runs '+Math.round(secs)+' s');
+    }catch(e){ bad.push(id+' could not be read'); }
+  });
+  ok(!bad.length,'all '+Object.keys(D.SONGS).length+' pieces are there, each a loop of about a minute ('+bad.slice(0,4).join('; ')+')');
+  ok(!quiet.length,'every piece is as quiet and calm as the FTM song, never loud ('+quiet.slice(0,4).join('; ')+')');
+
+  // ---- which page gets which
+  const xmas=Date.parse(Y+'-12-25T12:00:00Z');
+  ok(D.forPage('home',xmas).song.id==='noel','on Christmas the home page plays the Christmas piece');
+  const many=Object.keys(CAL.years[Y]).filter(d=>CAL.years[Y][d].length>=3)[0];
+  if(many){ const at=Date.parse(Y+'-'+many+'T12:00:00Z');
+    const h=D.forPage('home',at), a=D.forPage('app',at), o=D.forPage('other',at);
+    ok(h.why!==a.why && a.why!==o.why,'on a day with several great things the home page, the client area and the other pages each take their own ('+[h.why,a.why,o.why].join(' | ')+')'); }
+  const one=Object.keys(CAL.years[Y]).filter(d=>CAL.years[Y][d].length===1)[0];
+  if(one){ const at=Date.parse(Y+'-'+one+'T12:00:00Z');
+    ok(D.forPage('home',at).song.id===D.forPage('app',at).song.id,'on a day with one thing, every page carries the same piece'); }
+  ok(D.forPage('home',Date.parse('2099-06-11T12:00:00Z')).song.id==='ftm','a day the calendar does not reach falls back to the FTM song, never to silence');
+
+  // ---- what the owner's choice does
+  const doc=m=>({words:{},music:Object.assign({mode:'day',pick:'',on:false,v:'',vol:0.5},m)});
+  ok(/\/sound\/day\//.test(S.pub(doc({}),'home').music.src),'with nothing switched, the day decides');
+  ok(S.pub(doc({mode:'ftm'}),'home').music.src==='/sound/site.mp3?v=3','"only the FTM song" plays the FTM song');
+  ok(S.pub(doc({mode:'pick',pick:'eid'}),'home').music.src==='/sound/day/eid.mp3','a piece he picks plays on every page');
+  ok(S.pub(doc({mode:'own',on:true,v:'abc1234567',name:'His song'}),'home').music.src==='/api/v1/site?music=abc1234567','his own song wins over the day');
+  ok(S.pub(doc({mode:'own',on:false}),'home').music.mode==='day','"my own song" with no song put up falls back to the day, never to silence');
+  const p0=S.pub(doc({}),'home').music;
+  ok(!('name' in p0) && !('by' in p0) && typeof p0.why==='string','a visitor is told what plays and why, never who changed it');
+
+  // ---- the staff console and the generator
+  const st=fs.readFileSync(path.join(ROOT,'api','v1','staff.js'),'utf8');
+  ok(/op === 'music_mode'/.test(st) && /music_mode: 'site_music'/.test(st),'the owner switches between the day, one piece, his song and the FTM song, and it asks for the code');
+  const stf=fs.readFileSync(path.join(ROOT,'ftm-staff.js'),'utf8');
+  ok(/Follow the day/.test(stf) && /function tcDay\(/.test(stf) && /function tcLib\(/.test(stf),'Technicals shows what today is, what each page plays, and every piece to listen to');
+  const gen=fs.readFileSync(path.join(ROOT,'social','tools','daymusic.js'),'utf8');
+  ok(/date-holidays/.test(gen) && /world-countries/.test(gen),'the calendar is generated from real holiday data, never typed by hand');
+  const py=fs.readFileSync(path.join(ROOT,'social','tools','daysong.py'),'utf8');
+  ok(/copyright-free/.test(py) && /from calmbed import/.test(py),"every piece is FTM's own synthesis, so there is nothing to licence");
+
+  // ---- in a real browser
+  const b=await pw.chromium.launch({args:['--autoplay-policy=user-gesture-required']});
+  for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}]]){
+    const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[], asked=[];
+    p.on('pageerror',e=>errs.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.route('**/api/v1/site?page=*',r=>{ const u=new URL(r.request().url()); const pg=u.searchParams.get('page'); asked.push(pg);
+      r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({words:{},music:{mode:'day',v:pg==='app'?'eid':'noel',src:'/sound/day/'+(pg==='app'?'eid':'noel')+'.mp3',title:'x',why:'Christmas Day',vol:0.6,own:false}})}); });
+    await p.route('**/sound/day/*.mp3',r=>r.fulfill({status:200,contentType:'audio/mpeg',body:fs.readFileSync(path.join(ROOT,'sound','day','noel.mp3'))}));
+    await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(1800);
+    ok(asked.includes('home'),n+': the page asks the site which song today belongs to ('+asked.join(',')+')');
+    ok(await p.evaluate(()=>!!window.FTM_MUSIC && /\/sound\/day\//.test(window.FTM_MUSIC.src)),n+": and takes the day's piece, not the one song it was built with");
+    await p.mouse.click(vp.width/2,200); await p.waitForTimeout(1200);
+    const a=await p.evaluate(()=>FTMSound.state());
+    ok(a && /\/sound\/day\/noel\.mp3/.test(a.src||'') && a.on,n+": the first tap plays that day's piece ("+JSON.stringify(a)+')');
+    ok(!errs.length,n+': no script error ('+errs.slice(0,2).join(' | ')+')');
+    await c.close();
+  }
+  await b.close();
+  console.log(fails?('FAILED: '+fails):'DAY MUSIC OK');
+  process.exit(fails?1:0);
+})();

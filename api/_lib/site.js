@@ -4,24 +4,30 @@
 
    One document in the private bucket, staff/site.json:
      words : { "<the English on the page>": "<the owner's wording>" }  applied by the i18n engine in ftm-app.js
-     music : { on, v, vol, name, size, at, by }                        the song sound.js plays
+     music : { mode, pick, on, v, vol, name, size, at, by }            the song sound.js plays
    The song's bytes live beside it at site/music.mp3 and are served by /api/v1/site?music=<v>.
+   mode decides what plays: 'day' (the default: the piece that belongs to what today is in the world, per page,
+   api/_lib/daymusic.js), 'pick' (one piece of that library, kept until he changes it), 'own' (a song he put up
+   himself) or 'ftm' (the one FTM song, as it was before).
 
    A word change goes live in English at once. The other 49 languages keep the wording they already have
    (their file is keyed by the OLD English), so no visitor is ever shown untranslated English; the console
    says so and the change is in the permanent record, so the translation follows in the next release. */
 const P = require('./push');
 const DOC = 'staff/site.json', MUSIC = 'site/music.mp3';
-const EMPTY = { words: {}, music: { on: false, v: '', vol: 0.5 } };
+const EMPTY = { words: {}, music: { mode: 'day', pick: '', on: false, v: '', vol: 0.5 } };
+const MODES = { day: 1, pick: 1, own: 1, ftm: 1 };
 let cache = { at: 0, doc: null };
 
 function tidy(d) {
   const w = {}, src = (d && d.words) || {};
   Object.keys(src).slice(0, 400).forEach(k => { const v = String(src[k] == null ? '' : src[k]); if (k && v) w[k] = v; });
   const m = (d && d.music) || {};
+  let mode = MODES[m.mode] ? m.mode : (m.on ? 'own' : 'day');
+  if (mode === 'own' && !m.on) mode = 'day';
   return {
     words: w,
-    music: { on: !!m.on, v: String(m.v || ''), vol: Math.min(1, Math.max(0.05, Number(m.vol) || 0.5)), name: String(m.name || ''), size: Number(m.size) || 0, at: m.at || '', by: m.by || '' }
+    music: { mode, pick: String(m.pick || ''), on: !!m.on, v: String(m.v || ''), vol: Math.min(1, Math.max(0.05, Number(m.vol) || 0.5)), name: String(m.name || ''), size: Number(m.size) || 0, at: m.at || '', by: m.by || '' }
   };
 }
 async function read(admin, fresh) {
@@ -31,8 +37,17 @@ async function read(admin, fresh) {
   const doc = tidy(d); cache = { at: Date.now(), doc }; return doc;
 }
 async function write(admin, doc) { const t = tidy(doc); await P.write(admin, DOC, t); cache = { at: Date.now(), doc: t }; return t; }
-/* What a visitor's browser is told: the wording and which song, never who changed it or when. */
-function pub(doc) { return { words: doc.words, music: { on: doc.music.on, v: doc.music.v, vol: doc.music.vol } }; }
+/* What a visitor's browser is told: the wording, and the one song that page plays today and why.
+   Never who changed it or when. */
+function pub(doc, page, at) {
+  const D = require('./daymusic'), m = doc.music;
+  let song = D.FTM, why = '', own = false, mode = 'ftm';
+  if (m.mode === 'own' && m.on) { song = { id: 'own', title: m.name || 'A song from the owner', src: '/api/v1/site?music=' + encodeURIComponent(m.v) }; own = true; mode = 'own'; }
+  else if (m.mode === 'pick' && m.pick && D.SONGS[m.pick]) { song = D.piece(m.pick); mode = 'pick'; }
+  else if (m.mode !== 'ftm') { const d = D.forPage(page, at); song = d.song; why = d.why; mode = 'day'; }
+  /* mode is what is really playing, not what is stored: "my own song" with no song put up falls back to the day. */
+  return { words: doc.words, music: { mode, v: song.id, src: song.src, title: song.title, why, vol: m.vol, own } };
+}
 async function putMusic(admin, buf, type) {
   const r = await admin.storage.from(P.BUCKET).upload(MUSIC, buf, { upsert: true, contentType: type || 'audio/mpeg', cacheControl: '0' });
   if (r.error) throw new Error(r.error.message);

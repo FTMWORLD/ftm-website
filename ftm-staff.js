@@ -1096,8 +1096,10 @@
     +'<div class="stf-filt"><input id="tcQ" type="search" placeholder="Part of the line you want to change" aria-label="Find a line on the site"><button type="button" class="btn btn-dark" id="tcGo">Find</button></div>'
     +'<div id="tcMine"></div><div id="tcList"><p class="stf-note">Reading every line on the site\u2026</p></div><div class="stf-out" id="tcOut"></div></div>'
     +'<div class="app-card stf-card"><div class="stf-ttl"><h3>The music</h3><span class="stf-tag" id="tcMt">\u2014</span></div>'
-    +'<p class="stf-note">One calm song plays softly on every page and in the client area. Save it to your phone, put a different one up, or set how loud it is for everyone.</p>'
-    +'<div id="tcMus"><p class="stf-note">Loading\u2026</p></div><div class="stf-out" id="tcMOut"></div></div>'
+    +'<p class="stf-note">The song follows the day. FTM knows what every day is in the world \u2014 a country\u2019s national day, Christmas, Eid, a New Year \u2014 and plays the piece that belongs to it, softly. On a day when several great things happen at once, the home page, the client area and the other pages each carry a different one. Every piece is FTM\u2019s own, so there is nothing to licence.</p>'
+    +'<div id="tcDay"></div>'
+    +'<div id="tcMus"><p class="stf-note">Loading\u2026</p></div><div class="stf-out" id="tcMOut"></div>'
+    +'<h4 class="tc-h">Every piece FTM has</h4><div id="tcLib"></div></div>'
     +'<div class="app-card stf-card"><div class="stf-ttl"><h3>The site right now</h3><button type="button" class="btn btn-sm btn-dark" id="tcHR">Check again</button></div><div id="tcH"><p class="stf-note">Checking every service\u2026</p></div></div>'
     +'<div class="app-card stf-card"><div class="stf-ttl"><h3>When something happens</h3><span class="stf-tag">'+TROUBLE.length+' things that can go wrong</span></div>'
     +'<p class="stf-note">What each one looks like, and what you can do about it yourself.</p>'
@@ -1145,6 +1147,10 @@
       t.disabled=true; S({op:'word_clear',key:k}).then(function(j){ TJ.words=j.words; flash(out,'\u2713 The original words are back.'); tcWords(); })
         .catch(function(x){ t.disabled=false; flash(out,'Not changed ('+esc(x.code||x.message)+').',true); }); return; }
     if(t.dataset.tc==='pick'){ p.querySelector('#tcF').click(); return; }
+    if(t.dataset.tc==='mode'||t.dataset.tc==='pin'){ var mo=t.dataset.tc==='pin'?'pick':t.dataset.m, id=t.dataset.id||'';
+      t.disabled=true; S({op:'music_mode',mode:mo,pick:id}).then(function(j){ TJ.music=j.music;
+        flash(p.querySelector('#tcMOut'),'\u2713 '+(mo==='day'?'The song follows the day again, on every page.':mo==='ftm'?'The FTM song plays on every page.':mo==='own'?'Your own song plays on every page.':'That piece plays on every page until you change it.')); tcMusic(); })
+        .catch(function(x){ t.disabled=false; flash(p.querySelector('#tcMOut'),x.code==='NO_SONG_YET'?'Put a song up first.':'Not changed ('+esc(x.code||x.message)+').',true); }); return; }
     if(t.dataset.tc==='orig'){ if(!window.confirm('Play the FTM song again on every page?')) return;
       t.disabled=true; S({op:'music_clear'}).then(function(j){ TJ.music=j.music; flash(p.querySelector('#tcMOut'),'\u2713 The FTM song is back on every page.'); tcMusic(); })
         .catch(function(x){ t.disabled=false; flash(p.querySelector('#tcMOut'),'Not changed ('+esc(x.code||x.message)+').',true); }); return; }
@@ -1155,18 +1161,34 @@
     p.querySelector('#tcRn').textContent=RISK.length+' ways, '+L.length+' services';
     box.innerHTML=L.length?'<div class="tc-cr">'+L.map(function(x){ return '<div><b>'+esc(x.name)+'</b><span>'+esc(x.use)+'</span></div>'; }).join('')+'</div>'
       :'<p class="stf-note">The list of what FTM pays for could not be read.</p>'; }
-  function tcMusic(){ var p=pane('tech'), box=p&&p.querySelector('#tcMus'); if(!box||!TJ) return; var m=TJ.music||{}, own=!!m.on;
+  var PGN={home:'The home page',app:'The client area',other:'Performance, Terms and Privacy'};
+  function tcDay(){ var p=pane('tech'), box=p&&p.querySelector('#tcDay'); if(!box||!TJ) return; var d=TJ.day||{}, L=d.events||[], m=TJ.music||{};
+    var head=L.length?(L.length+' thing'+(L.length===1?'':'s')+' about today'):'Nothing marked for today, so the FTM song plays';
+    box.innerHTML='<div class="tc-day"><small>'+esc(d.on||'')+'</small><b>'+esc(head)+'</b>'
+      +(L.length?'<div class="tc-ev">'+L.map(function(e){ return '<span>'+esc(e.t)+(e.n>1?' \u00b7 '+e.n+' countries':'')+'</span>'; }).join('')+'</div>':'')
+      +'<div class="tc-pg">'+(d.pages||[]).map(function(x){ return '<div><small>'+esc(PGN[x.page]||x.page)+'</small><b>'+esc(x.song.title)+'</b>'+(x.why?'<em>'+esc(x.why)+'</em>':'')+'</div>'; }).join('')+'</div>'
+      +(m.mode&&m.mode!=='day'?'<p class="tc-off">The day is switched off right now: '+esc(m.mode==='own'?'your own song is playing on every page.':m.mode==='pick'?'one piece is playing on every page.':'the FTM song is playing on every page.')+'</p>':'')
+      +'</div>'; }
+  function tcLib(){ var p=pane('tech'), box=p&&p.querySelector('#tcLib'); if(!box||!TJ) return; var L=(TJ.day||{}).library||[], m=TJ.music||{};
+    box.innerHTML='<div class="tc-lib">'+L.map(function(x){ var on=m.mode==='pick'&&m.pick===x.id;
+      return '<div'+(on?' class="is-on"':'')+'><b>'+esc(x.title)+'</b><audio controls preload="none" src="'+esc(x.src)+'"></audio>'
+        +'<button type="button" class="btn btn-sm '+(on?'btn-outline':'btn-dark')+'" data-tc="pin" data-id="'+esc(x.id)+'"'+(on?' disabled':'')+'>'+(on?'Playing now':'Play this one always')+'</button></div>'; }).join('')+'</div>'; }
+  function tcMusic(){ var p=pane('tech'), box=p&&p.querySelector('#tcMus'); if(!box||!TJ) return; var m=TJ.music||{}, own=!!m.on, mode=m.mode||'day';
     var url=own?('/api/v1/site?music='+encodeURIComponent(m.v)):'/sound/site.mp3?v=3';
-    p.querySelector('#tcMt').textContent=own?'your own song':'the FTM song';
-    box.innerHTML='<div class="tc-mu"><div class="tc-mi"><small>Playing on every page</small><b>'+esc(own?(m.name||'A song from the owner'):'The FTM song')+'</b>'
+    p.querySelector('#tcMt').textContent=mode==='day'?'the song of the day':mode==='own'?'your own song':mode==='pick'?'one piece, always':'the FTM song';
+    tcDay(); tcLib();
+    box.innerHTML='<div class="tc-wb tc-4"><button type="button" class="btn btn-sm '+(mode==='day'?'btn-gold':'btn-dark')+'" data-tc="mode" data-m="day"'+(mode==='day'?' disabled':'')+'>Follow the day</button>'
+      +'<button type="button" class="btn btn-sm '+(mode==='ftm'?'btn-gold':'btn-dark')+'" data-tc="mode" data-m="ftm"'+(mode==='ftm'?' disabled':'')+'>Only the FTM song</button>'
+      +'<button type="button" class="btn btn-sm '+(mode==='own'?'btn-gold':'btn-dark')+'" data-tc="mode" data-m="own"'+(mode==='own'||!own?' disabled':'')+'>Only my own song</button>'
+      +'<button type="button" class="btn btn-sm btn-dark" data-tc="pick">Put a different song up</button></div>'
+      +'<div class="tc-mu"><div class="tc-mi"><small>'+(own?'The song you put up':'The song FTM made')+'</small><b>'+esc(own?(m.name||'A song from the owner'):'The FTM song')+'</b>'
       +'<em>'+(own?(Math.round((m.size||0)/1024)+' KB \u00b7 put up '+esc(when(m.at))):'640 KB \u00b7 made by FTM, free of any copyright')+'</em></div>'
       +'<audio controls preload="none" src="'+url+'"></audio></div>'
-      +'<div class="tc-vol"><label for="tcV">How loud, for everyone</label><input id="tcV" type="range" min="5" max="100" step="5" value="'+Math.round((m.vol||0.5)*100)+'"><output id="tcVo">'+Math.round((m.vol||0.5)*100)+'%</output>'
-      +'<button type="button" class="btn btn-sm btn-gold" data-tc="vol">Save how loud</button></div>'
+      +'<div class="tc-vol"><label for="tcV">How loud, for everyone</label><input id="tcV" type="range" min="5" max="100" step="5" value="'+Math.round((m.vol||0.5)*100)+'"><output id="tcVo">'+Math.round((m.vol||0.5)*100)+'%</output></div>'
       +'<div class="tc-wb tc-4"><a class="btn btn-sm btn-dark" href="'+url+'" download="ftm-website-music.mp3">Save it to this phone</a>'
-      +'<button type="button" class="btn btn-sm btn-dark" data-tc="pick">Put a different song up</button>'
-      +'<button type="button" class="btn btn-sm btn-outline" data-tc="orig"'+(own?'':' disabled')+'>Play the FTM song again</button>'
-      +'<a class="btn btn-sm btn-outline" href="/sound/site.mp3?v=3" download="ftm-song.mp3">Save the FTM song</a></div>'
+      +'<a class="btn btn-sm btn-dark" href="/sound/site.mp3?v=3" download="ftm-song.mp3">Save the FTM song</a>'
+      +'<button type="button" class="btn btn-sm btn-outline" data-tc="orig"'+(own?'':' disabled')+'>Take my song off</button>'
+      +'<button type="button" class="btn btn-sm btn-outline" data-tc="vol">Save how loud</button></div>'
       +'<input type="file" id="tcF" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/*" hidden>';
     var v=box.querySelector('#tcV'); v.addEventListener('input',function(){ box.querySelector('#tcVo').textContent=this.value+'%'; });
     box.querySelector('#tcF').addEventListener('change',function(){ var f=this.files&&this.files[0], out=p.querySelector('#tcMOut'); if(!f) return;
