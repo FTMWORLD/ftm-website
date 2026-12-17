@@ -25,19 +25,25 @@ const ROOT=path.join(__dirname,'..','..');
   ok(!missing.length,'every piece the calendar asks for is a piece FTM has ('+missing.join(', ')+')');
 
   // ---- the pieces themselves
+  // ffmpeg is not on the GitHub runner (17 Dec 2026: every piece read as "could not be read" there and the
+  // message showed only the first four, which looked like four broken files). The length and the loudness are
+  // measured below in the browser, from the decoded audio, which needs nothing installed; where ffmpeg IS here
+  // it is used as a second opinion, and when it fails it says why instead of hiding it.
+  let FF=true; try{ cp.execSync('ffmpeg -version',{stdio:'ignore'}); }catch(e){ FF=false; }
   const bad=[], quiet=[];
   Object.keys(D.SONGS).forEach(id=>{
     const f=path.join(ROOT,'sound','day',id+'.mp3');
     if(!fs.existsSync(f)){ bad.push(id+' is missing'); return; }
     const kb=Math.round(fs.statSync(f).size/1024);
     if(kb<120||kb>1200) bad.push(id+' is '+kb+' KB');
+    if(!FF) return;
     try{ const o=cp.execSync('ffmpeg -nostats -hide_banner -i '+JSON.stringify(f)+' -af volumedetect -f null /dev/null 2>&1',{encoding:'utf8'});
       const m=/mean_volume: (-?[\d.]+) dB/.exec(o); if(!m||parseFloat(m[1])>-18) quiet.push(id+' '+(m?m[1]:'?')+' dB');
       const d=/Duration: (\d+):(\d+):([\d.]+)/.exec(o); const secs=d?(+d[1]*3600+ +d[2]*60+parseFloat(d[3])):0;
       if(secs<30||secs>120) bad.push(id+' runs '+Math.round(secs)+' s');
-    }catch(e){ bad.push(id+' could not be read'); }
+    }catch(e){ bad.push(id+' could not be read: '+String(e.message||e).split('\n')[0].slice(0,80)); }
   });
-  ok(!bad.length,'all '+Object.keys(D.SONGS).length+' pieces are there, each a loop of about a minute ('+bad.slice(0,4).join('; ')+')');
+  ok(!bad.length,'all '+Object.keys(D.SONGS).length+' pieces are there'+(FF?', each a loop of about a minute':' (ffmpeg is not on this machine; the browser measures them below)')+' ('+bad.length+(bad.length?': '+bad.slice(0,4).join('; '):'')+')');
   ok(!quiet.length,'every piece is as quiet and calm as the FTM song, never loud ('+quiet.slice(0,4).join('; ')+')');
 
   // ---- which page gets which

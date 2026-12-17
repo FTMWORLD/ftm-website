@@ -2,6 +2,16 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - the red run of tonight: a test was measuring with a tool the runner does not have, 17 December 2026
+
+Straight after the wrapper above went in, GitHub turned "Client area buttons" red on the earlier commit and mailed
+the owner. Not a flake, and the wrapper was right not to retry it: day-music.js called ffmpeg to read the length and
+the loudness of the 19 day pieces, and ffmpeg is not installed on the ubuntu-24.04 runner. Every piece failed, and
+because the message printed only the first four of the list, four of nineteen looked broken while the truth was all
+nineteen. The length and the loudness are measured in the browser now, from the decoded audio, with ffmpeg kept as a
+second opinion where it exists; the message carries the number of failures. Proved both ways here, including with a
+fake ffmpeg that exits 127. No other CI test calls ffmpeg or ffprobe.
+
 ## DONE - one browser hiccup can no longer fail the whole run and mail the owner, 17 December 2026
 
 The oldest item on the open list, and the one that costs the owner something every time: twice a test has died

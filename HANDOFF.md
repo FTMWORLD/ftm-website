@@ -310,6 +310,22 @@ panel says "Take a plan and FTM MACHINE begins trading for you." with the button
 say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
 "Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
 
+## 00y. day-music.js must not need ffmpeg (17 December 2026)
+
+The first push of the evening turned "Client area buttons" red on GitHub with
+`BROKEN all 19 pieces are there ... (af could not be read; arab could not be read; india could not be read;
+asia could not be read)`. Nothing is wrong with those four files: ffmpeg is not on the ubuntu-24.04 runner, so
+EVERY piece failed, and the message printed only `bad.slice(0,4)`, which made four of nineteen look broken.
+
+The test now asks once whether ffmpeg is there. The length and the loudness of every piece are measured in the
+browser from the decoded audio, which needs nothing installed; ffmpeg is a second opinion where it exists, and a
+failure now carries its own first line instead of a bare "could not be read". The count is printed, so a partial
+failure can never look like a complete one again. Checked both ways here: with ffmpeg, and with a fake ffmpeg on
+the PATH that exits 127.
+
+Lesson for any new test: measure in the browser or in node, never in a binary the runner may not have, and put the
+number of failures in the message, not only the first few.
+
 ## 00w. A browser hiccup no longer fails the whole CI run (17 December 2026)
 
 Every test in `.github/workflows/buttons.yml` (184 of them) is called as
