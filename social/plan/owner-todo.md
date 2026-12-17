@@ -269,3 +269,12 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **New: money members ask for appears in FTM staff > Finance (17 Dec 2026).** "Money members asked for" shows who
   is waiting, how much, and the wallet, with Mark paid and Refuse. An unpaid request shows a red point on the board.
   Nothing to do until somebody asks.
+- ⬜ **New: no word stands alone on your phone any more (17 Dec 2026).** I went through the home page and 13 client-area
+  pages at the two phone sizes you use. Three headings and one label were dropping their last word onto a line of its
+  own; they now fit. "Best win streak" is simply "Best streak", in all 50 languages. From now on a test fails the build
+  if any heading, button, label or figure leaves a lone word on a phone, so it cannot come back. Look at the phone once
+  and tell me any screen where you still see it.
+- ⬜ **New: the day music all plays at one level (17 Dec 2026).** The pieces were between -19 and -27 dB, so the site was
+  louder on some days than others. All 23 are now at the FTM song's own quiet level, and a test holds them there.
+  I cannot hear them myself, so this is measured, not listened to: press play on three or four in
+  FTM staff > Technicals > The music and tell me if any one still sounds too loud or too soft.

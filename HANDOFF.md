@@ -310,6 +310,36 @@ panel says "Take a plan and FTM MACHINE begins trading for you." with the button
 say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
 "Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
 
+## 00q. No line ends alone on a phone (17 December 2026)
+
+The owner's recurring complaint ("one word is cutting to the next line, especially on the phone") is now a test, not a
+sweep: `.github/tests/phone-lines.js` loads the home page and 13 client-area views at 360 px and 390 px and fails on
+three things - the page scrolling sideways, any figure or word running past its box, and any heading, button, label or
+figure whose last line holds a single word. It finds the lone word by grouping every word of an element into the line it
+is painted on, so inline gold spans no longer fool it.
+
+What it found and how each was fixed:
+- Hero `Invest Today, / Secure Tomorrow`: "Secure Tomorrow" needed 326 px of a 320 px line at 360 px. The phone clamp
+  went from `clamp(40px,11vw,56px)` to `clamp(37px,10.4vw,56px)`. The brand line itself is untouched.
+- `How FTM MACHINE works`: the non-breaking space sat between FTM and MACHINE, so the only possible breaks gave
+  "How / FTM MACHINE / works". It now binds the last two words (`How FTM MACHINE&nbsp;works`) and the phone clamp is
+  `clamp(34px,10.4vw,46px)`, giving "How FTM / MACHINE works". The `how.title` key is unchanged, so no language moved.
+- `Best win streak` in Performance: rewritten to `Best streak` (translated into all 49 languages), per the owner's rule
+  that a label which wraps beside a one-line label is rewritten, not shrunk.
+- `FTM affiliate programme` in Sub-Earn: the hero now has `padding:22px 18px` and a 21 px title under 430 px, so the
+  whole title sits on one line.
+
+`text-wrap: balance` and `text-wrap: pretty` were both measured and neither helps: when the longest unbreakable unit is
+wider than the line, the browser has no two-line solution to find. Room, binding or shorter words are the only fixes.
+
+## 00r. The day music is all at one level (17 December 2026)
+
+The 23 pieces in `sound/day/` were between -19 and -27 dB mean, so the website got louder or quieter depending on what
+day it was in the world. They are all levelled to the FTM song's -24.6 dB with peaks under -10 dB, each re-encoded in
+its own original format (2 channels, 48 kHz, 80 kbps - a first attempt at 64k mono collapsed the stereo and was thrown
+away). `.github/tests/day-music.js` now measures them in the browser with `OfflineAudioContext`, so CI needs no ffmpeg:
+every piece must be within 2 dB of the FTM song, never peak above -3 dBFS and never be shorter than 20 s.
+
 ## 00i. Everything a member has with FTM, and the founding members (15 December 2026)
 Owner, 15 December: "portfolio should show the total money you have from different places ... from FTM shares, from
 FTM affiliates, from FTM Pro, from FTM staff ... If not, it shows 0 ... It shows everything, categorizing them", and

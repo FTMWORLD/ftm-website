@@ -378,6 +378,10 @@ FTM MACHINE answers all three: it is in the market around the clock, has no emot
 - And on every language, not only English (15 Dec 2026): a translated label is often much longer, so buttons wrap instead of running out of their card, the top bar shrinks instead of pushing the menu button off the screen, and anything laid out in equal columns uses `minmax(0,1fr)`. Sliding marks (the gold mark on the risk profiles) must follow the text direction in Arabic, Farsi, Hebrew and Urdu. Test: .github/tests/fits-every-language.js.
 
 ## Sound and video (owner instruction, 1 December 2026)
+- No line ends alone (17 Dec 2026): no heading, button, label or figure may put its last word on a line by
+  itself on a phone. Headings that sit on the edge are given room (a smaller clamp at 360-430 px) or bound with a
+  non-breaking space; a label that still wraps is rewritten shorter. Test: `.github/tests/phone-lines.js` (360 px and
+  390 px, the home page and 13 client-area views: no sideways scroll, nothing past its box, no lone last word).
 - The music follows the day (owner 17 December 2026, replaces "one song" below): "We will have the anthem of every country...
   a song related to it will be playing on the background of the website. If it's a day that we have so many powerful things
   happening around the world... then the homepage can have song of one, the client area can have song of one." FTM knows what

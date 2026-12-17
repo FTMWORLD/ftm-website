@@ -1214,5 +1214,13 @@
  {
   "on": "2026-12-17",
   "what": "Large figures are written short on a phone, as 1.5M or 240K, and a tap shows the exact amount with its name."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "On a phone no heading or label leaves its last word alone on a line; the headings that sat on the edge now fit."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "Every piece of day music plays at the same quiet level as the FTM song, so the sound never jumps between days."
  }
 ]

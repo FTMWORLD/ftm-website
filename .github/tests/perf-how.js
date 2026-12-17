@@ -1,7 +1,8 @@
 // Performance before How it works (owner 7 Dec 2026): Performance shows the three profiles side by side (Growth in the
 // middle, navy, with both buttons; first on phones), then "How FTM MACHINE works" on a white background with four big
-// numbered steps. The title is one line on laptop and three lines (How / FTM MACHINE / works) on phones, never "works"
-// alone on a second line; the gold eyebrow stands clear above it.
+// numbered steps. The title is one line on laptop and two lines (How FTM / MACHINE works) on phones (owner 17 Dec 2026:
+// no heading leaves its last word alone on a line), and no line of it ever holds a single word; the gold eyebrow stands
+// clear above it.
 // Checks at 1440, 1024, 390 and 360 (English and German): order, three cards with the Growth figure, white background,
 // title lines, eyebrow gap, four steps with their numbers, the performance tiles fit, nothing overflows.
 // Run: node .github/tests/perf-how.js [baseUrl]
@@ -29,15 +30,22 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       return {order:!!(P.compareDocumentPosition(H)&Node.DOCUMENT_POSITION_FOLLOWING), cards:cards.length, gFirst:g.getBoundingClientRect().top<cards[0].getBoundingClientRect().top-1,
         gMid:g.getBoundingClientRect().left>cards[0].getBoundingClientRect().left, ret:g.querySelector('.pv-ret').textContent.trim(), btns:g.querySelectorAll('.pv-btns .btn').length,
         bg:getComputedStyle(H).backgroundColor, lines:Math.round(t.getBoundingClientRect().height/lh), words:rects.length, tops:tops.length,
-        lastAlone:rects.length>1&&Math.round(rects[rects.length-1].top)!==Math.round(rects[rects.length-2].top)&&rects[rects.length-1].width<t.getBoundingClientRect().width*0.3&&tops.length===2,
+        lastAlone:(function(){ const lines={}; const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT); let nd;
+            while((nd=w.nextNode())){ const re=/\S+/g; let m; while((m=re.exec(nd.textContent))){ const q=document.createRange();
+              q.setStart(nd,m.index); q.setEnd(nd,m.index+m[0].length);
+              const cr=[...q.getClientRects()].filter(r=>r.width>0.5); if(!cr.length) continue;
+              const y=Math.round(cr[0].top); let k=null; for(const kk in lines) if(Math.abs(+kk-y)<=3){ k=kk; break; }
+              (lines[k==null?y:k]=lines[k==null?y:k]||[]).push(m[0]); } }
+          const ys=Object.keys(lines).map(Number).sort((a,b)=>a-b);
+          return ys.length>1&&lines[ys[ys.length-1]].length===1; })(),
         gap:t.getBoundingClientRect().top-ey.getBoundingClientRect().bottom, steps:[...H.querySelectorAll('.how-steps li')].filter(vis).length,
         num:getComputedStyle(H.querySelector('.how-steps li'),'::before').content, fit:[...P.querySelectorAll('.pv-ret,.perf-tile b')].filter(vis).every(inside), out, wide:document.documentElement.scrollWidth>innerWidth+1};});
     ok(s.order,n+'Performance comes before How it works');
     ok(s.cards===3&&s.ret==='+132,410%'&&s.btns===2,n+'three profiles, Growth +132,410% with both buttons ('+s.ret+')');
     ok(lap?s.gMid:s.gFirst,n+(lap?'Growth stands in the middle':'Growth comes first on the phone'));
     ok(s.bg==='rgb(255, 255, 255)',n+'How it works has a white background ('+s.bg+')');
-    ok(lap?s.lines===1:(lang==='en'?s.lines===3:s.lines<=3),n+'title on '+(lap?'one line':'three lines')+' ('+s.lines+')');
-    ok(!s.lastAlone,n+'"works" never stands alone on a second line');
+    ok(lap?s.lines===1:(lang==='en'?s.lines===2:s.lines<=3),n+'title on '+(lap?'one line':'two lines')+' ('+s.lines+')');
+    ok(!s.lastAlone,n+'no line of the title holds a single word');
     ok(s.gap>=12,n+'the gold eyebrow stands clear above the title ('+Math.round(s.gap)+'px)');
     ok(s.steps===4&&/counter/.test(s.num),n+'four numbered steps');
     ok(s.fit,n+'every figure fits inside its card');

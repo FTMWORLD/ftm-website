@@ -94,6 +94,40 @@ const ROOT=path.join(__dirname,'..','..');
     'the library names each anthem and who wrote it');
   ok(D.all().filter(x=>/^a-/.test(x.id)).length===AN.length,'every anthem is in the library the owner can listen to');
 
+  // No day is louder than another (17 December 2026): the pieces drifted 4.5 dB apart, so one country's day
+  // would have come in shouting after a quiet one. Measured in a real browser, so CI needs no ffmpeg.
+  {
+    const files=fs.readdirSync(path.join(ROOT,'sound','day')).filter(f=>/\.mp3$/.test(f)).sort();
+    const c=await b.newContext(); const p=await c.newPage();
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.goto(BASE+'/',{waitUntil:'domcontentloaded'});
+    const lv=await p.evaluate(async list=>{
+      const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1024,44100), out={};
+      for(const u of list){
+        try{
+          const buf=await (await fetch(u)).arrayBuffer();
+          const a=await ctx.decodeAudioData(buf);
+          let sum=0,n=0,peak=0;
+          for(let ch=0;ch<a.numberOfChannels;ch++){ const d=a.getChannelData(ch);
+            for(let i=0;i<d.length;i+=7){ const v=d[i]; sum+=v*v; n++; if(Math.abs(v)>peak) peak=Math.abs(v); } }
+          out[u]={rms:20*Math.log10(Math.sqrt(sum/n)||1e-9), peak:20*Math.log10(peak||1e-9), secs:Math.round(a.duration)};
+        }catch(e){ out[u]={err:String(e).slice(0,60)}; }
+      }
+      return out;
+    },['/sound/site.mp3'].concat(files.map(f=>'/sound/day/'+f)));
+    await c.close();
+    const song=lv['/sound/site.mp3'];
+    ok(song&&isFinite(song.rms),'the FTM song itself can be measured ('+JSON.stringify(song)+')');
+    const bad=[], loud=[], short=[];
+    files.forEach(f=>{ const x=lv['/sound/day/'+f]; if(!x||!isFinite(x.rms)){ bad.push(f+' unreadable'); return; }
+      if(Math.abs(x.rms-song.rms)>2.0) bad.push(f+' '+x.rms.toFixed(1)+' dB vs the song '+song.rms.toFixed(1));
+      if(x.peak>-3) loud.push(f+' peaks at '+x.peak.toFixed(1));
+      if(x.secs<20) short.push(f+' only '+x.secs+'s'); });
+    ok(!bad.length,'every day piece is as quiet as the FTM song, none louder than another '+(bad.slice(0,4).join(' · ')||'('+files.length+' pieces)'));
+    ok(!loud.length,'and none of them clips or jumps out '+(loud.slice(0,3).join(' · ')||''));
+    ok(!short.length,'each one is long enough to sit under a page '+(short.slice(0,3).join(' · ')||''));
+  }
+
   for(const [n,vp] of [['laptop',{width:1366,height:850}],['phone',{width:390,height:844}]]){
     const c=await b.newContext({viewport:vp}); const p=await c.newPage(); const errs=[], asked=[];
     p.on('pageerror',e=>errs.push(e.message));
