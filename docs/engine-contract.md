@@ -4,6 +4,15 @@ One entry per deploy, newest first. Each entry: the date, the commit on the engi
 website, and answers to website requests (ids WR-nnn from docs/engine-requests.md in the website repository).
 Served at /api/v1/dev/contract (HTML) and /api/v1/dev/contract.json (JSON).
 
+## 2026-12-15 — COPY ENGINE: A MASTER TRIM NEVER CLOSES A SMALL COPY WHOLE, EVEN ONE SECOND AFTER THE FILL — LIVE 18:44:58 Berlin (API restart, planner 0.9.6)
+
+WEBSITE: nothing to change; no API field changed. Since 14 Dec FTM MACHINE 5.2 trims a master trade that fills above the 3%
+market cap one second after the fill. That partial close reached the smallest customer copies before their own open had filled,
+so the copy engine could not see the copy's size and the terminal closed the whole 0.10-lot copy (two trades, two accounts, no
+loss to speak of). The engine now reads the planned size of a copy that is still filling and keeps it whole when the trim would
+close it entirely (the 1 Dec keep-whole rule, extended); bigger copies close the same fraction as before. Dry run on the two real
+cases, 17/17 checks, full regression suite SAFE TO DEPLOY (67). Kill switch COPY_PARTIAL_KEEP_WHOLE=OFF unchanged. Commit: pending. Verified by the first planned event (27272, 19:07 Berlin, planner 0.9.6).
+
 ## 2026-12-14 — FTM MACHINE 5.2 ON THE MASTER AND THE PROP TERMINAL — LIVE 17:09 / 17:18 Berlin ("Yes, install 5.2"; no API restart)
 
 WEBSITE: nothing to change; no API field changed. The master's strategy EA went from 5.0 to 5.2 (FTM MACHINE): hard caps
