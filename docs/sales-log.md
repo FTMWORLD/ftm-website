@@ -2,6 +2,35 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## NOT SHIPPED, and now we know why - laying out the homepage only as far as the visitor has reached, 18 December 2026
+
+Built it, measured it, found a second problem and took it back out. The page on main is unchanged.
+
+What is now certain, and worth the run on its own:
+
+- The cost is real and it is all `main#top`: a full relayout (the web font swapping in on a first visit, a
+  language switch, turning the phone) took 105 ms on a phone frame throttled 4x, and 5 ms with `main` hidden.
+- `content-visibility:auto` on every section after the trust band takes that to 22 ms at 390 px, 26 at 360 and
+  768, 44 at 1280.
+- The 1,586 px the 15 December trial added was not a mystery and not a reason to drop the idea:
+  `contain-intrinsic-size` is the CONTENT box, not the border box. The trial fed it
+  `getBoundingClientRect().height`, so every section came out its own padding too tall. Subtract the padding and
+  the border and the page is the same length to the pixel - 19,776 px at 390 and 19,096 px at 1280, cold and
+  warm, at 360, 390, 768 and 1280 - and a full-page picture before and after matches to SSIM 0.995. The measured
+  content-box heights per breakpoint are in the session notes; measuring them again takes two minutes.
+
+What stopped it, and what the next run has to solve first: a section the visitor JUMPS to is blank for a moment.
+`#pricing` scrolled into the middle of the screen still had an empty `innerText` 400 ms later and only filled in
+after about 1.6 s. Scrolling down to it normally is fine, because the browser renders a section before it is
+reached; a menu jump is not. That is a flash of nothing on the page whose job is the first impression, so it does
+not go out unattended. It was the price-line test that caught it, which is the test doing its job, and the right
+answer is to fix the page, never to make the test wait longer. `site-sound` also reported the floating button
+overlapping the risk note at 360 px at the foot of the page, which was not chased down.
+
+Next run, in daylight: leave `content-visibility` off the sections the menu can jump to (#auto, #performance,
+#pricing, #how, #invest, #partner, #markets, #company, #support) and keep it on the rest, measure what is left of
+the 83 ms, and settle `site-sound` before anything is pushed.
+
 ## DONE - the red run of tonight: a test was measuring with a tool the runner does not have, 17 December 2026
 
 Straight after the wrapper above went in, GitHub turned "Client area buttons" red on the earlier commit and mailed
@@ -216,13 +245,11 @@ is a separate proposal on the owner's list; the page does not depend on it.
 - (DONE 15 Dec, see above) Splitting the head stylesheet. Moving the whole sheet to a cached file is still
   settled and must not be retried - it makes the first paint worse. The split that worked keeps the complete
   sheet in the document, after the hero, so the cascade cannot change.
-- Speed, next: the page lays out 18,670 px and 3,821 nodes in `main`, so one full relayout (a language
-  switch, a font swap, turning the phone) blocks the main thread for about 400 ms on a cheap phone - measured
-  346 ms with `main` and 31 ms without it, so it is all `main`. `content-visibility:auto` with
-  `contain-intrinsic-size` on the sections below the fold cut that to 108 ms in a trial on 15 Dec. Not shipped
-  yet: the trial made the page 1,586 px taller, which would land a menu jump in the wrong place, so it needs
-  real per-breakpoint heights and a check of every anchor in the menu. Worth doing; it is a separate change
-  from the first-paint split and must not be bundled with it.
+- Speed, next (tried 18 Dec, NOT shipped, see the entry above): laying out the sections below the fold only
+  when they are reached. 105 ms becomes 22 ms at 390 px and the page length is unchanged to the pixel once
+  `contain-intrinsic-size` is given CONTENT-box heights (the 1,586 px of the 15 Dec trial was a border-box
+  height). What is left to solve: a section the menu JUMPS to is blank for about a second, so the next attempt
+  leaves the nine menu targets out of the rule, and `site-sound` must be settled before anything is pushed.
 - The hidden overlays are NOT a speed problem: #appView (the client area, 3,229 nodes) and the rest are
   already `display:none` and cost nothing in layout (measured 15 Dec). Do not spend a run moving them.
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.

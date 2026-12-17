@@ -348,6 +348,22 @@ are drafts. Do not make them live. The evening batch builds 18 Dec's own 18:12 f
 only looks for "a post in this slot on this network", remember these three are at 18:00, not 18:12, and tomorrow's
 evening slot is still empty.
 
+## 00A. Why the homepage still lays out all 19,000 px (18 December 2026)
+
+Tried and taken back out the same night; index.html on main is unchanged. Two things are settled now.
+
+`contain-intrinsic-size` is the CONTENT box, not the border box. Feeding it
+`getBoundingClientRect().height` is what made the 15 December trial 1,586 px too long. Measure
+`height - paddingTop - paddingBottom - borderTop - borderBottom`, per breakpoint, and the page comes out the
+same length to the pixel. With that fixed, `content-visibility:auto` on every section after the trust band took
+a full relayout from 105 ms to 22 ms on a phone frame throttled 4x.
+
+What blocks it: a section the visitor JUMPS to from the menu is blank for a moment. `#pricing` scrolled to the
+middle of the screen still had empty `innerText` 400 ms later and filled in after about 1.6 s. Ordinary
+scrolling is fine. `.github/tests/price-line.js` caught it; do not "fix" that by making the test wait. The way
+forward is to leave the nine menu targets out of the rule and keep it on the rest. `site-sound` also reported
+the floating button touching the risk note at 360 px at the foot of the page, not yet explained.
+
 ## 00z. The 18 December batch (17 December 2026, evening)
 
 Everything for 18 December is built, pushed and scheduled in Metricool (brand 8233028, Europe/Berlin). Nothing
