@@ -248,6 +248,68 @@ see the Growth graph. And that graph, make the candles in green."
   drop-down, which is why the board showed two identical "All time" boxes and no way to choose who. It now
   fills `select.pd-sel[data-pd]` only.
 
+## 00o. Withdraw leads to the Portfolio, and the Portfolio adds up (17 December 2026)
+
+Owner, 17 December 2026: "The withdraw button on the client page, anytime someone clicks on withdraw, it should lead
+them to the portfolio page... the figures are not adding up... I'm seeing 127,000 on my portfolio. Why?... the customer,
+when you take them to portfolio, they can withdraw, they can then input amount, and then we always use only Bitcoin and
+USDT. But if they decide to withdraw from auto trading, then when they click auto trading, then it takes them to the
+broker's login because the broker has their money."
+
+**What the 127,000 was.** The Portfolio's FTM shares row multiplied `holder.share` (a PERCENTAGE of the company) by
+`prices[].price` (the price of one per cent for the year). 1.5% x 52,000 put about 23,000 of paper value on top of a
+104,000 trading account. Two more rows added money the member does not hold with FTM: FTM staff counted salary already
+PAID OUT (it is in their bank, not here), and FTM prop summed a `paid_out` field that exists nowhere in the engine, so it
+was always 0 anyway.
+
+**The rule now.** The Portfolio totals WHAT FTM IS HOLDING FOR YOU RIGHT NOW plus your trading account. Not lifetime
+earnings. That is what makes the figure withdrawable, which is exactly what the owner asked the page to be.
+- FTM shares = your class's slice of FTM income, less what has already been paid out to you (`incomeOf()` minus the
+  holder's payouts). The old share x price line only shows as a sub-line when there is no income yet.
+- FTM staff = 0, with the salary and what has been paid as sub-lines; the page says "Your pay is sent to you, never
+  held here."
+- FTM prop = 0, with the funded size and the fee as sub-lines; the capital is FTM's.
+
+**Taking money out.** `api/_lib/payout.js` (the store, `staff/payouts.json` in the private bucket) and
+`api/v1/customer/payout.js` (GET what is ready, POST a request). The amount is NEVER taken from the page: `readyFor()`
+recomputes it on the server from the same libraries every other page reads (board + finance + revenue for shares,
+`affiliate.summary().stats.payable`, `earnday.dashboard().owed`), and what the member has already asked for and not been
+paid is held back, so the same euro cannot be requested twice. Only Bitcoin and USDT (TRC20, ERC20, BEP20, SOL, POLYGON,
+BTC), each with its own address pattern.
+
+**What the Portfolio does NOT pay out, and why.** Auto Trading money sits at the broker: `#dxWithdraw` now opens the
+Portfolio, and the Portfolio's own `#poBk` button opens the broker behind `F.warnFirst('withdraw')`. Investment keeps its
+own request (`ivW*` in ftm-app.js) because its unlock rules live in the engine and it already asks the engine through
+`requestInvestmentWithdrawal`; rebuilding it in payout.js would let the same euros be asked for twice. The Portfolio's
+`#poIv` button takes the member straight there. So the Portfolio is the one front door, and each kind of money leaves by
+the route that owns its rules.
+
+**FTM side.** FTM staff > Finance > "Money members asked for": who is waiting, how much is owed, the wallet, and Mark
+paid / Refuse (ops `payout_list` and `payout_state`, finance right, `payout_state` is a dangerous moment so it asks for
+the six-digit code). An open request is a red point on the board: `crawl()` puts `payouts_open` on the crawl and
+`problems()` turns each one into an item, serious after a day.
+
+**Phone.** `mShort()` writes a million as 1.5M and a billion as 1.2B; below a million the full figure stays. A shortened
+figure carries `data-full` and `fz-on`, so a tap opens the exact amount in #fzModal with its row name (zoom() now reads
+`data-label` and `data-full`, and knows `.po-row` and `.po-card`).
+
+Tests: .github/tests/portfolio.js (the total is the rows added up, shares is not share x price, staff and prop add 0,
+only Bitcoin and USDT, the request carries amount/network/wallet, Withdraw opens the Portfolio, and on a 360 px phone
+millions are short and one tap shows the whole figure), .github/tests/staff-area.js (the payout library, and the Finance
+card paying someone), .github/tests/buttons.js (Withdraw opens the Portfolio instead of the old broker warning).
+
+## 00p. Words that lead, not words that explain (17 December 2026)
+
+Owner, 17 December 2026: "Each one takes you straight to a section that's active or activates it, not to explain. Our
+wording should always be directional, leading the customer somewhere, bringing them in, convincing them, encouraging
+them, inspiring them."
+
+On the Create your account panel: the lead is now "Take the one you want, or take all three. One tap opens it." and the
+three card links say Open Auto Trading / Open Investment / Open Affiliate Marketing, never "See". The empty Auto Trading
+panel says "Take a plan and FTM MACHINE begins trading for you." with the button "Take an Auto Trading plan"; it used to
+say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
+"Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
+
 ## 00i. Everything a member has with FTM, and the founding members (15 December 2026)
 Owner, 15 December: "portfolio should show the total money you have from different places ... from FTM shares, from
 FTM affiliates, from FTM Pro, from FTM staff ... If not, it shows 0 ... It shows everything, categorizing them", and

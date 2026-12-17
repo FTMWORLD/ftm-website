@@ -692,10 +692,10 @@
     return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Paid in this period</h3>'+PDS('sfin','month')+'</div><div class="stf-tiles stf-t3"><div><b>'+(Math.round(lo)===Math.round(hi)?eur(lo):eur(lo)+' – '+eur(hi))+'</b><span>Costs</span></div><div><b>'+n0(ran)+'</b><span>Costs that ran</span></div><div><b>'+(top?eur(top[1]):'—')+'</b><span>'+(top?esc(top[0]):'Biggest cost')+'</span></div></div>'
       +'<p class="stf-note">Every cost counts on its own: one without a start date of its own counts from the day it entered the books, so no period is ever empty.</p></div>'; }
   function finSum(arr){ var lo=0,hi=0; arr.forEach(function(x){ lo+=finEur(finMonthly(x),x.cur); hi+=finEur(finMonthly(x,true),x.cur); }); return [lo,hi]; }
-  var REV=null, RSP=null;
-  function bfLoad(force){ var p=pane('finance'); if(!p) return; if(!REV) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every payment that entered FTM…</p></div>';
+  var REV=null, RSP=null, POUT=null, PAYMSG=null;
+  function bfLoad(force){ var p=pane('finance'); if(!p) return; if(force) PAYMSG=null; if(!REV) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every payment that entered FTM…</p></div>';
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
-    Promise.all([S({op:'fin_rev',force:!!force}),FIN?Promise.resolve(FIN):S({op:'fin_get'}),fx]).then(function(r){ REV=r[0]; RSP=r[0].split||[]; FIN=r[1]; FX=r[2]; bfRender(); })
+    Promise.all([S({op:'fin_rev',force:!!force}),FIN?Promise.resolve(FIN):S({op:'fin_get'}),fx,S({op:'payout_list'})['catch'](function(){ return null; })]).then(function(r){ REV=r[0]; RSP=r[0].split||[]; FIN=r[1]; FX=r[2]; POUT=r[3]; bfRender(); })
       .catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
   function bfEur(v){ return '€'+Math.round(+v||0).toLocaleString('en-US'); }
   function bfMonth(iso){ return new Date(iso+'-01T00:00:00').toLocaleDateString([], {month:'short',year:'numeric'}); }
@@ -736,9 +736,43 @@
       +fold('Payments in this period',P1.length,'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Date</th><th>Plan</th><th>Paid</th><th>In EUR</th><th>Through</th></tr></thead><tbody>'
         +(P1.length?P1.slice(0,200).map(function(x){ return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.plan||'—')+'</td><td>'+esc(x.currency)+' '+n0(Math.round(x.amount))+'</td><td>'+bfEur(finEur(x.amount,x.currency))+'</td><td>'+esc(x.via)+'</td></tr>'; }).join(''):'<tr><td colspan="5">Nothing in this period.</td></tr>')
         +'</tbody></table></div>'+(P1.length>200?'<p class="stf-note">The 200 most recent are shown.</p>':''),false)
+      +bfPay()
       +'<div class="stf-fin-bar"><button type="button" class="btn btn-sm btn-outline" id="bfRe">Read the payments again</button><span class="stf-note">Read '+esc(when(REV.at))+'. Everything is in EUR at today’s rate.</span></div>';
     pdWire(p,['sfinb'],function(){ bfRender(); });
-    if(!p._bfOn){ p._bfOn=1; p.addEventListener('click',function(e){ if(e.target.id!=='bfRe') return; e.target.disabled=true; e.target.textContent='Reading…'; bfLoad(true); }); } }
+    if(!p._bfOn){ p._bfOn=1; p.addEventListener('click',function(e){
+      var pb=e.target.closest&&e.target.closest('[data-pay]');
+      if(pb) return bfPaySet(pb);
+      if(e.target.id!=='bfRe') return; e.target.disabled=true; e.target.textContent='Reading…'; bfLoad(true); }); } }
+  function bfPay(){
+    if(!POUT||!POUT.ok) return '';
+    var rows=POUT.rows||[], open=rows.filter(function(r){ return r.state==='open'; });
+    var line=function(r){
+      var net=((POUT.networks||{})[r.network]||{}).name||r.network;
+      return '<tr><td>'+esc(bfDay(r.at))+'</td><td>'+esc(r.email)+'</td><td><b>€'+(+r.amount||0).toFixed(2)+'</b></td><td>'+esc(net)+'</td>'
+        +'<td class="stf-wal"><code>'+esc(r.address||'')+'</code></td>'
+        +'<td>'+(r.state==='open'
+          ?(CAN('finance')?'<button type="button" class="btn btn-sm btn-gold" data-pay="paid" data-id="'+esc(r.id)+'">Mark paid</button> <button type="button" class="btn btn-sm btn-dark" data-pay="refused" data-id="'+esc(r.id)+'">Refuse</button>':'Waiting')
+          :esc(r.state==='paid'?'Paid '+bfDay(r.doneAt):'Refused '+bfDay(r.doneAt)))+'</td></tr>';
+    };
+    var tbl=function(list){ return '<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Asked</th><th>Member</th><th>Amount</th><th>Pay in</th><th>Wallet</th><th></th></tr></thead><tbody>'
+      +(list.length?list.map(line).join(''):'<tr><td colspan="6">Nothing here.</td></tr>')+'</tbody></table></div>'; };
+    return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Money members asked for</h3></div>'
+      +'<div class="stf-tiles stf-t3"><div><b>'+(POUT.waiting||0)+'</b><span>Waiting to be paid</span></div>'
+      +'<div><b>€'+(+POUT.waitingEur||0).toFixed(2)+'</b><span>Owed right now</span></div>'
+      +'<div><b>'+rows.filter(function(r){ return r.state==='paid'; }).length+'</b><span>Paid in all</span></div></div>'
+      +(open.length?tbl(open):'<p class="stf-note">Nobody is waiting for money.</p>')
+      +fold('Every request',rows.length,tbl(rows.slice(0,200)),false)
+      +'<p class="stf-note">A member asks from their Portfolio. FTM sends the money to that wallet, then marks it paid here. Auto Trading money is never here: it sits at the broker.</p>'
+      +'<div class="stf-out'+(PAYMSG?' '+PAYMSG[1]:'')+'" id="bfPayOut">'+(PAYMSG?esc(PAYMSG[0]):'')+'</div></div>';
+  }
+  function bfPaySet(btn){
+    var out=document.getElementById('bfPayOut'), st=btn.dataset.pay;
+    if(st==='refused'&&!confirm('Refuse this request? The member keeps the money with FTM and can ask again.')) return;
+    btn.disabled=true; if(out){ out.className='stf-out'; out.textContent='Saving…'; }
+    S({op:'payout_state',id:btn.dataset.id,state:st}).then(function(j){
+      PAYMSG=[j.message||'Saved.','ok']; POUT=null; bfLoad();
+    })['catch'](function(e){ btn.disabled=false; PAYMSG=null; if(out){ out.className='stf-out bad'; out.textContent='Could not save ('+(e.code||e.message)+').'; } });
+  }
   function svcLoad(){ var p=pane('services'); if(!FIN) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Loading FTM finance…</p></div>';
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
     Promise.all([S({op:'fin_get'}),fx]).then(function(r){ FIN=r[0]; FX=r[1]; finRender(); }).catch(function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }

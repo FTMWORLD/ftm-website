@@ -1863,7 +1863,7 @@ body.op-lock{overflow:hidden}
 .stf-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .stf-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stf-3 .stf-card h3,.stf-sub{margin:0 0 12px;font-size:15px;color:var(--ink)}.stf-sub{margin:18px 0 10px}
 .stf-bars{display:grid;gap:8px}.stf-bar{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;gap:10px;align-items:center;font-size:13px}.stf-bar span{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}.stf-bar i{display:block;height:8px;border-radius:6px;background:#EEF1F8;position:relative;overflow:hidden}.stf-bar i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,#152a7a,#D4AF37);border-radius:6px}
-.stf-find{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.stf-find li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border:1px solid var(--line);font-size:13px}.stf-find li b{color:var(--ink)}.stf-find li span{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}@media (max-width:600px){.stf-find li span{margin-left:0;flex:1 1 100%}}.stf-tbl{width:100%;border-collapse:collapse;font-size:13px}.stf-tbl th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.stf-tbl td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.stf-tbl td small{display:block;color:var(--muted);font-size:11px}
+.stf-find{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.stf-find li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border:1px solid var(--line);font-size:13px}.stf-find li b{color:var(--ink)}.stf-find li span{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}@media (max-width:600px){.stf-find li span{margin-left:0;flex:1 1 100%}}.stf-tbl{width:100%;border-collapse:collapse;font-size:13px}.stf-tbl th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.stf-tbl td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.stf-tbl td small{display:block;color:var(--muted);font-size:11px}.stf-wal code{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font-size:11.5px;color:var(--muted);background:var(--bg-2);padding:2px 6px;border-radius:6px}
 .stf-acc tbody tr{cursor:pointer}.stf-acc tbody tr:hover td{background:#F7F8FB}.stf-st{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:#E9F8EF;color:#166534}.stf-st.mid{background:#FFF6DC;color:#8a6d12}.stf-st.bad{background:#FDECEE;color:#9b1c25}
 .stf-filt{display:flex;gap:10px;margin:0 0 14px}.stf-filt input{flex:1;margin:0!important}.stf-filt select{width:auto!important;margin:0!important}
 .stf-pbs{display:grid;gap:10px}.stf-pb{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:4px solid #D4AF37;background:#fff}.stf-pb.s3{border-left-color:#E5323E}.stf-pb.s1{border-left-color:#94a3b8}
@@ -5740,8 +5740,8 @@ body.op-lock{overflow:hidden}
       <div class="nodata-bar" id="noDataBar" hidden><b>Trade history for this account is still loading.</b> FTM is reading it from your broker. The statistics appear here as soon as it arrives.</div>
       <div class="np-panel" id="noprodA" hidden>
         <span class="np-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-        <h2>No results</h2><p>There is no FTM Auto Trading subscription on this email yet. Choose a plan to get started.</p>
-        <a class="btn btn-red" href="#pricing" id="npAutoBtn">See Auto Trading plans</a>
+        <h2>No results</h2><p>There is no FTM Auto Trading subscription on this email yet. Take a plan and FTM MACHINE begins trading for you.</p>
+        <a class="btn btn-red" href="#pricing" id="npAutoBtn">Take an Auto Trading plan</a>
         <p class="np-small">Paid with a different email? Log out and log in with that one.</p>
       </div>
             <div class="app-crumb">
@@ -5791,7 +5791,7 @@ body.op-lock{overflow:hidden}
         <div class="hx-bot">
           <div class="hx-stats"><div class="hx-stat" id="dxInit" hidden><em id="dxInitL">Initial deposit</em><b id="dxInitV">&mdash;</b><small id="dxInitD"></small></div><div class="hx-split" id="dxSplit" hidden tabindex="0"></div></div>
           <i class="hx-sep" aria-hidden="true"></i>
-          <div class="dx-cash"><a class="dx-cbtn hx-dep" id="dxDeposit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Deposit</a><a class="dx-cbtn" id="dxWithdraw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Withdraw</a><button type="button" class="dx-cbtn" id="dxPause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span id="dxPauseT">Pause trading</span></button></div><span class="dx-upd"><button type="button" class="dx-ref" id="dxRef" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><span id="dxUpd">Updated just now</span></span>
+          <div class="dx-cash"><a class="dx-cbtn hx-dep" id="dxDeposit" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Deposit</a><button type="button" class="dx-cbtn" id="dxWithdraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Withdraw</button><button type="button" class="dx-cbtn" id="dxPause" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span id="dxPauseT">Pause trading</span></button></div><span class="dx-upd"><button type="button" class="dx-ref" id="dxRef" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><span id="dxUpd">Updated just now</span></span>
         </div>
       </div>
       <div class="dx-acc">
@@ -6620,7 +6620,7 @@ body.op-lock{overflow:hidden}
   <div class="gs-inner">
     <p class="gs-eyebrow">Create your account</p>
     <h2 id="gsTitle">How would you like to join?</h2>
-    <p class="gs-lead">Choose the service that fits you, or join all three. Each one takes you straight to the section that explains it.</p>
+    <p class="gs-lead">Take the one you want, or take all three. One tap opens it.</p>
     <div class="gs-grid">
       <a class="gs-card gs-main" href="#auto" data-go="auto">
         <span class="gs-reel r1" aria-hidden="true"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path class="gr-a" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3 L120 50 L0 50 Z"/><path class="gr-l" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3"/></svg><span class="gr-s" style="animation-delay:0.0s"><b>+132,410%</b><small>Portfolio, 2020 to 2026</small></span><span class="gr-s" style="animation-delay:2.5s"><b>$13.3M</b><small>from $10k, Portfolio</small></span><span class="gr-s" style="animation-delay:5.0s"><b>5 markets</b><small>on one account</small></span><span class="gr-s" style="animation-delay:7.5s"><b>24/7</b><small>trades while you sleep</small></span><i class="gr-live">FTM</i></span>
@@ -6628,7 +6628,7 @@ body.op-lock{overflow:hidden}
         <b>Auto Trading</b>
         <p>Let FTM MACHINE trade for you automatically, on a plan that suits you.</p>
         <span class="btn btn-blue gs-buy" data-buy>Activate FTM MACHINE</span>
-        <span class="gs-go">See Auto Trading <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="gs-go">Open Auto Trading <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="gs-card" href="#invest" data-go="invest">
         <span class="gs-reel r2" aria-hidden="true"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path class="gr-a" d="M0 44 C18 42 26 36 40 35 S60 28 72 25 S92 16 104 12 S116 8 120 6 L120 50 L0 50 Z"/><path class="gr-l" d="M0 44 C18 42 26 36 40 35 S60 28 72 25 S92 16 104 12 S116 8 120 6"/></svg><span class="gr-s" style="animation-delay:0.0s"><b>50%</b><small>of the profit is yours</small></span><span class="gr-s" style="animation-delay:2.5s"><b>No broker</b><small>nothing to set up</small></span><span class="gr-s" style="animation-delay:5.0s"><b>20% a year</b><small>of your profit share, from month 13</small></span><span class="gr-s" style="animation-delay:7.5s"><b>5 years</b><small>one simple contract</small></span><i class="gr-live">FTM</i></span>
@@ -6636,7 +6636,7 @@ body.op-lock{overflow:hidden}
         <b>Investment</b>
         <p>No broker account needed. Deposit into the FTM account and follow it in your client area.</p>
         <span class="btn btn-red gs-buy" data-buy-invest>Invest now</span>
-        <span class="gs-go">See Investment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="gs-go">Open Investment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="gs-card" href="#partner" data-go="partner">
         <span class="gs-reel r3" aria-hidden="true"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path class="gr-a" d="M0 45 L20 40 L34 42 L50 32 L64 34 L80 22 L94 24 L108 12 L120 8 L120 50 L0 50 Z"/><path class="gr-l" d="M0 45 L20 40 L34 42 L50 32 L64 34 L80 22 L94 24 L108 12 L120 8"/></svg><span class="gr-s" style="animation-delay:0.0s"><b>Recurring</b><small>commission</small></span><span class="gr-s" style="animation-delay:2.5s"><b>Revenue share</b><small>CPA or hybrid</small></span><span class="gr-s" style="animation-delay:5.0s"><b>Deriv</b><small>master affiliate</small></span><span class="gr-s" style="animation-delay:7.5s"><b>Marketing kit</b><small>landing pages included</small></span><i class="gr-live">FTM</i></span>
@@ -6644,7 +6644,7 @@ body.op-lock{overflow:hidden}
         <b>Affiliate Marketing</b>
         <p>Earn commission by referring people to Deriv through FTM, a master affiliate.</p>
         <span class="btn btn-gold gs-buy" data-buy-aff>Become an affiliate</span>
-        <span class="gs-go">See Affiliate Marketing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="gs-go">Open Affiliate Marketing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
     <p class="gs-foot">Already a client? <button type="button" class="gs-login js-login">Log in</button></p>
@@ -7163,7 +7163,7 @@ tick();setInterval(tick,5000);})();
     var hit=C.filter(function(c){return c[0].test(srv);})[0];
     var name=srv.split(/[-\s]/)[0]||'broker', q='https://www.google.com/search?q='+encodeURIComponent(name+' client portal ');
     var d=document.getElementById('dxDeposit'), w=document.getElementById('dxWithdraw'); if(!d) return;
-    d.href=hit?hit[1]:q+'deposit'; w.href=hit?hit[2]:q+'withdraw';
+    d.href=hit?hit[1]:q+'deposit'; w.dataset.broker=hit?hit[2]:q+'withdraw';
     var show=!!(a&&srv); d.parentNode.hidden=!show;
   }
   setInterval(function(){ if(!document.hidden && window.__ftmAppOpen) links(); },3000); links();
@@ -7346,7 +7346,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=2676316930'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=a487e7d1ef'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -7891,7 +7891,7 @@ tick();setInterval(tick,5000);})();
   $('wnGo').addEventListener('click',function(){ var f=cb; close(); if(f) f(); });
   $('wnModal').addEventListener('click',function(e){ if(e.target===this) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('wnModal').hidden) close(); });
-  document.addEventListener('click',function(e){ var a=e.target.closest('#dxWithdraw'); if(!a) return; if(a._ok){ a._ok=false; return; } e.preventDefault(); e.stopPropagation(); var href=a.href; F.warnFirst('withdraw',function(){ window.open(href,'_blank','noopener'); }); },true);
+  document.addEventListener('click',function(e){ var a=e.target.closest('#dxWithdraw'); if(!a) return; e.preventDefault(); e.stopPropagation(); if(F.showView) F.showView('port'); },true);
 })();
 </script>
 <div class="pk-sheet op-sheet" id="opModal" hidden>
@@ -7927,8 +7927,8 @@ tick();setInterval(tick,5000);})();
     document.querySelectorAll('.hx-stat b,.hp-it>b,.stf-hero b,.shb-fig b').forEach(function(b){ if(!b.offsetParent||!fsKey(b)) return; b.style.fontSize=''; var fs=parseFloat(getComputedStyle(b).fontSize), f0=fs, n=0; while(b.scrollWidth>b.clientWidth+1&&fs>7&&n<18){ fs-=0.5; b.style.fontSize=fs+'px'; n++; } b.classList.toggle('fz-on',fs<f0-0.4); });
     document.querySelectorAll('.fs-c b,.fs-c small').forEach(function(b){ if(!b.offsetParent||!fsKey(b)) return; b.style.fontSize=''; var fs=parseFloat(getComputedStyle(b).fontSize), n=0; while(b.scrollWidth>b.clientWidth+1&&fs>7.5&&n<30){ fs-=0.5; b.style.setProperty('font-size',fs+'px','important'); n++; } });
     var v=document.getElementById('dxVal'); if(v&&v.offsetParent){ var inl=parseFloat(v.style.fontSize||'0'), cs=parseFloat(getComputedStyle(v).fontSize); v.classList.toggle('fz-on',!!v.style.fontSize&&inl<40); } }
-  function zoom(el){ var m=document.getElementById('fzModal'); if(!m) return; var box=el.closest('.hx-stat'), lab=box&&box.querySelector('em')?(box.title||box.querySelector('em').textContent):(el.id==='dxVal'?((window.I18NE&&I18NE.t)?I18NE.t('Total account value'):'Total account value'):(function(){ var t=el.closest('.app-tile'), c=el.closest('.app-card,.dx-card,.op-card'), tr=el.closest('td'), q=(t&&t.querySelector(':scope>span'))||(tr&&tr.getAttribute('data-label')&&{textContent:tr.getAttribute('data-label')})||(c&&c.querySelector('h3,.app-label')); return q?q.textContent.trim():''; })());
-    document.getElementById('fzL').textContent=lab; var vv=document.getElementById('fzV'); vv.textContent=(el._fzShort&&el.textContent===el._fzShort)?el._fzFull:el.textContent; vv.className=el.className.replace('fz-on',''); document.getElementById('fzS').textContent=box&&box.title&&box.title!==lab?box.title:''; m.hidden=false; }
+  function zoom(el){ var m=document.getElementById('fzModal'); if(!m) return; var box=el.closest('.hx-stat'), lab=box&&box.querySelector('em')?(box.title||box.querySelector('em').textContent):(el.id==='dxVal'?((window.I18NE&&I18NE.t)?I18NE.t('Total account value'):'Total account value'):(function(){ var t=el.closest('.app-tile'), c=el.closest('.app-card,.dx-card,.op-card,.po-card'), tr=el.closest('td'), pr=el.closest('.po-row'), q=(el.getAttribute('data-label')&&{textContent:el.getAttribute('data-label')})||(t&&t.querySelector(':scope>span'))||(tr&&tr.getAttribute('data-label')&&{textContent:tr.getAttribute('data-label')})||(pr&&pr.querySelector('.po-nm b'))||(c&&c.querySelector('h3,h4,.app-label')); return q?q.textContent.trim():''; })());
+    document.getElementById('fzL').textContent=lab; var vv=document.getElementById('fzV'); vv.textContent=el.getAttribute('data-full')||((el._fzShort&&el.textContent===el._fzShort)?el._fzFull:el.textContent); vv.className=el.className.replace('fz-on',''); document.getElementById('fzS').textContent=box&&box.title&&box.title!==lab?box.title:''; m.hidden=false; }
   document.addEventListener('click',function(e){ var z=e.target.closest('.fz-on'); if(z){ zoom(z); return; } var m=document.getElementById('fzModal'); if(m&&!m.hidden&&(e.target===m||e.target.closest('#fzX'))) m.hidden=true; });
   document.addEventListener('keydown',function(e){ var m=document.getElementById('fzModal'); if(e.key==='Escape'&&m) m.hidden=true; });
   var NUM=/[+\-\u2212]?[^\s\d.,%()\u00b7]{0,3}\d[\d,.\u00a0\u202f]*\d%?/g, SKIP='svg,input,textarea,select,option,.cv-yaxis,.cv-tip,.ftm-tip,.hx-tip,.hx-stat,.fs-c,#dxVal,#fzModal,.fz-skip,.cal-cell,.lv-track';
@@ -8717,7 +8717,7 @@ tick();setInterval(tick,5000);})();
 .po-sub div{font-size:13px;color:rgba(255,255,255,.72)}
 .po-sub div b{display:block;font-size:17px;color:#fff;margin-top:2px;letter-spacing:-.01em}
 .po-sub div b.up{color:#7ee0ad}.po-sub div b.dn{color:#ff9aa2}
-.po-split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.po-split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
 .po-card{background:#fff;border:1px solid rgba(11,20,64,.09);border-radius:20px;padding:18px 20px;box-shadow:0 2px 10px rgba(11,20,64,.05)}
 .po-card h4{margin:0 0 14px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#4a5673}
 .po-ring{display:block;margin:0 auto;max-width:190px}
@@ -8740,6 +8740,24 @@ tick();setInterval(tick,5000);})();
 .po-d{grid-area:s;min-width:0;font-size:12.5px;color:#5a6a86;line-height:1.45;margin-top:2px}
 .po-d i{font-style:normal;color:#7b89a3;white-space:nowrap}
 .po-d i::before{content:"\00b7";margin:0 6px;color:#c3cbd8}
+.po-side{display:grid;gap:16px;align-content:start;min-width:0}
+.po-wd .po-wdr{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:-4px 0 14px}
+.po-wd .po-wdr b{font-size:27px;color:#0b1640;letter-spacing:-.02em;line-height:1.1}
+.po-wd .po-wdr span{font-size:12.5px;color:#5a6a86}
+.po-wdf{display:grid;gap:10px}
+.po-wdf label{display:grid;gap:5px;min-width:0}
+.po-wdf label span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5a6a86}
+.po-wdf input,.po-wdf select{width:100%;min-width:0;box-sizing:border-box;border:1px solid rgba(11,20,64,.16);border-radius:11px;padding:10px 12px;font:inherit;font-size:14.5px;color:#0b1640;background:#fff}
+.po-wdf input:focus,.po-wdf select:focus{outline:2px solid rgba(37,71,208,.35);outline-offset:1px}
+.po-wdf input.is-bad{border-color:#E5323E;background:#FDECEE}
+.po-wfull,.po-wgo{grid-column:1/-1}
+.po-wgo{width:100%}
+.po-wmsg{margin:10px 0 0;font-size:12.5px;color:#5a6a86}
+.po-wmsg.bad{color:#9b1c25}.po-wmsg.ok{color:#166534}
+.po-wnote{margin:10px 0 0;font-size:12.5px;color:#5a6a86}
+.po-wbk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:14px 0 0;padding:11px 13px;border:1px solid rgba(11,20,64,.12);border-radius:13px;background:#f6f8fc;font:inherit;font-size:12.5px;font-weight:600;color:#1a2246;cursor:pointer;text-align:left}
+.po-wbk:hover{border-color:rgba(37,71,208,.35);background:#eef2fb}
+.po-wbk i{font-style:normal;font-weight:700;color:#2547d0}
 .po-note{margin:0;font-size:12.5px;color:rgba(11,20,64,.66);text-align:center}
 .po-empty{background:#f6f8fc;border-radius:16px;padding:18px;font-size:14px;color:#4a5673;text-align:center}
 @media (max-width:860px){.po-split{grid-template-columns:1fr}.po-tot b{font-size:32px}.po-row{gap:11px;padding:13px 14px}.po-val b{font-size:17px}}
@@ -9236,6 +9254,13 @@ html.ed-playing{overflow:hidden}
     return v/r[from]*r[to];
   }
   function m(v){ var f=F(); if(v==null) return '—'; return f.moneyIn? f.moneyIn(v, Math.abs(v)>=1000?0:2, ccy()) : String(Math.round(v)); }
+  function mShort(v){
+    if(v==null) return '—';
+    var A=Math.abs(v); if(A<1e6) return m(v);
+    var f=F(), sc=A>=1e9?[1e9,'B']:[1e6,'M'], q=v/sc[0], dp=Math.abs(q)>=100?0:1;
+    return (f.moneyIn? f.moneyIn(q,dp,ccy()) : q.toFixed(dp))+sc[1];
+  }
+  function figAttr(v,label){ var sh=mShort(v), full=m(v); return sh===full?'':(' data-full="'+esc(full)+'" class="fz-on"'+(label?' data-label="'+esc(label)+'"':'')); }
   function pctOf(v,tot){ return (!tot||v==null)?'—':(Math.round(v/tot*1000)/10).toFixed(1)+'%'; }
   function pctMode(){ return F().unit==='percent'; }
 
@@ -9255,45 +9280,46 @@ html.ed-playing{overflow:hidden}
     var eq=0, bal=0, miss=false;
     acc.forEach(function(a){ var c=a.currency||ccy(); var e=conv(+a.equity||0,c), b=conv(+a.balance||0,c); if(e==null||b==null){ miss=true; return; } eq+=e; bal+=b; });
     out.push({k:'auto',n:tr('Auto Trading'),v:miss?null:eq,c:'#2547d0',d:tr('Your own trading account'),
-      s:[[tr('Balance'),m(miss?null:bal)],[tr('Accounts'),String(acc.length)]],go:function(){ if(f.showView) f.showView('accounts'); }});
+      s:[[tr('Balance'),mShort(miss?null:bal)],[tr('Accounts'),String(acc.length)]],go:function(){ if(f.showView) f.showView('accounts'); }});
 
     var iv=null; try{ if(f.investMetrics&&f.invest&&f.invest.investments&&f.invest.investments.length) iv=f.investMetrics(); }catch(e){}
     out.push({k:'invest',n:tr('Investment'),v:iv?conv(iv.rows.reduce(function(a,r){ return a+(+r.payable||0); },0),'EUR'):0,c:'#0b1640',d:tr('Your share of the FTM account'),
-      s:[[tr('Invested'),m(iv?conv(iv.total,'EUR'):0)],[tr('Available now'),m(iv?conv(iv.available,'EUR'):0)]],
+      s:[[tr('Invested'),mShort(iv?conv(iv.total,'EUR'):0)],[tr('Available now'),mShort(iv?conv(iv.available,'EUR'):0)]],
       go:function(){ if(f.openArea) f.openArea('invest'); }});
 
     var h=null; try{ h=S.shares&&S.shares.holder; }catch(e){}
     var inc=incomeOf();
     var pr=null; try{ pr=((S.shares&&S.shares.prices)||[]).filter(function(x){ return +x.price>0; }).sort(function(a,b){ return b.year-a.year; })[0]; }catch(e){}
-    var shv=(h&&+h.share>0&&pr)?conv(+h.share*+pr.price,pr.cur||'EUR'):0;
+    var shOut=0; try{ ((S.shares&&S.shares.payouts)||[]).forEach(function(x){ var v=conv(+x.amount||0,x.cur||'EUR'); if(v!=null) shOut+=v; }); }catch(e){}
+    var shLeft=(h&&inc)?Math.max(0,Math.round((inc.mine-shOut)*100)/100):0;
     var shs=[[tr('Your share'),((h&&+h.share)||0).toFixed(2)+'%']];
-    if(inc&&h) shs.push([tr('Share of FTM income'),m(inc.mine)]);
+    if(h&&inc) shs.push([tr('Paid out'),mShort(shOut)]);
+    else if(h&&pr) shs.push([tr('Shares worth'),mShort(conv(+h.share*+pr.price,pr.cur||'EUR'))]);
     else shs.push([tr('Member since'),esc((h&&h.since)||'—')]);
-    out.push({k:'shares',n:tr('FTM shares'),v:shv,c:'#D4AF37',d:tr('Your share of the company'),s:shs,
+    out.push({k:'shares',n:tr('FTM shares'),v:shLeft,c:'#D4AF37',d:tr('What your shares have earned, still with FTM.'),s:shs,
       go:function(){ if(f.showView) f.showView('shares'); }});
 
     var a2=null; try{ a2=S.aff&&S.aff.stats; }catch(e){}
     out.push({k:'aff',n:tr('FTM affiliates'),v:a2?conv(+a2.payable||0,a2.currency||'EUR'):0,c:'#2fa66b',d:tr('Commission waiting to be paid'),
-      s:[[tr('Earned in total'),m(a2?conv(+a2.total||0,a2.currency||'EUR'):0)]],
+      s:[[tr('Earned in total'),mShort(a2?conv(+a2.total||0,a2.currency||'EUR'):0)]],
       go:function(){ if(f.showView) f.showView('aff'); }});
 
     var o=[]; try{ o=(S.orders&&S.orders.orders)||[]; }catch(e){}
     var fee=o.reduce(function(a,x){ return a+(+x.fee||0); },0), size=o.reduce(function(a,x){ return a+(+x.size||0)*1000; },0);
-    var won=o.reduce(function(a,x){ return a+(+x.paid_out||0); },0);
-    out.push({k:'prop',n:tr('FTM prop'),v:conv(won,'EUR'),c:'#7a3ff2',d:tr('Funded account run for you. The capital is FTM’s.'),
-      s:[[tr('Funded account'),m(conv(size,'EUR'))],[tr('You paid'),m(conv(fee,'EUR'))]],
+    out.push({k:'prop',n:tr('FTM prop'),v:0,c:'#7a3ff2',d:tr('Funded account run for you. The capital is FTM’s.'),
+      s:[[tr('Funded account'),mShort(conv(size,'EUR'))],[tr('You paid'),mShort(conv(fee,'EUR'))]],
       go:function(){ if(f.showView) f.showView('prop'); }});
 
     var sp=null; try{ sp=S.pay; }catch(e){}
     var spv=0; if(sp&&sp.byCur) Object.keys(sp.byCur).forEach(function(c){ var v=conv(sp.byCur[c],c); if(v!=null) spv+=v; });
-    out.push({k:'staff',n:tr('FTM staff'),v:spv,c:'#1F3A93',d:tr('What FTM pays you for your work.'),
-      s:[[tr('Salary'),(sp&&sp.salary)?m(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):m(0)],
-         [tr('Paid so far'),m(spv)]],go:function(){ if(f.showView) f.showView('metrics'); }});
+    out.push({k:'staff',n:tr('FTM staff'),v:0,c:'#1F3A93',d:tr('Your pay is sent to you, never held here.'),
+      s:[[tr('Salary'),(sp&&sp.salary)?mShort(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):mShort(0)],
+         [tr('Paid so far'),mShort(spv)]],go:function(){ if(f.showView) f.showView('metrics'); }});
 
     var ed=null; try{ ed=S.ed; }catch(e){}
     out.push({k:'earnday',n:tr('Earn daily'),v:(ed&&ed.joined)?conv(+ed.owed||0,'EUR'):0,c:'#0ea5a0',d:tr('What your daily media support has earned.'),
       s:[[tr('Stars today'),(((ed&&ed.today||{}).earned||[]).length)+' / '+(((ed&&ed.today||{}).available||[]).length)],
-         [tr('Earned in total'),m(conv(((ed&&ed.all)||{}).euros||0,'EUR'))]],
+         [tr('Earned in total'),mShort(conv(((ed&&ed.all)||{}).euros||0,'EUR'))]],
       go:function(){ if(f.showView) f.showView('earn'); }});
 
     out.push({k:'earn',n:tr('Subscribe and earn'),v:0,c:'#E5323E',d:tr('Paid out when our channels start earning.'),
@@ -9311,6 +9337,26 @@ html.ed-playing{overflow:hidden}
     return '<svg class="po-ring" viewBox="0 0 140 140" role="img" aria-label="'+esc(tr('Where your money is'))+'">'+out+'</svg>';
   }
 
+  var ERRP={PICK_A_NETWORK:'Choose how you want to be paid.',BAD_ADDRESS:'That address does not fit the network you chose.',ENTER_AN_AMOUNT:'Enter the amount you want.',TOO_MUCH:'You can take out {} right now.'};
+  function broker(){ var a=document.getElementById('dxWithdraw'); var u=a&&(a.dataset.broker||a.getAttribute('href')); return (u&&u!=='#')?u:''; }
+  function takeOut(ivAv){
+    var po=S.po, rdy=po?+po.ready||0:0, nets=(po&&po.networks)||{};
+    var opts=Object.keys(nets).map(function(k){ return '<option value="'+esc(k)+'">'+esc(nets[k].name)+'</option>'; }).join('');
+    var bk=broker(), q=(S.po&&S.po.requests||[]).filter(function(r){ return r.state==='open'; }).length;
+    return '<div class="po-card po-wd"><h4>'+esc(tr('Take money out'))+'</h4>'
+      +'<div class="po-wdr"><b class="fz-nw'+(mShort(rdy)===m(rdy)?'':' fz-on" data-full="'+esc(m(rdy))+'" data-label="'+esc(tr('Take money out')))+'">'+esc(mShort(rdy))+'</b><span>'+esc(tr('ready for you'))+'</span></div>'
+      +(rdy>0?'<div class="po-wdf">'
+        +'<label><span>'+esc(tr('Amount'))+'</span><input type="number" id="poAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>'
+        +'<label><span>'+esc(tr('Pay me in'))+'</span><select id="poNet">'+opts+'</select></label>'
+        +'<label class="po-wfull"><span>'+esc(tr('Your wallet'))+'</span><input type="text" id="poAddr" autocomplete="off" spellcheck="false" placeholder="T… / 0x… / bc1…"></label>'
+        +'<button type="button" class="btn btn-red po-wgo" id="poGo">'+esc(tr('Send my request'))+'</button></div>'
+        :'<p class="po-wnote">'+esc(tr('Your earnings appear here the moment they are yours to take.'))+'</p>')
+      +'<p class="po-wmsg" id="poMsg" hidden aria-live="polite"></p>'
+      +(q?'<p class="po-wnote">'+esc(tr('{} on the way to you.').replace('{}',q+' '+tr(q===1?'request':'requests')))+'</p>':'')
+      +(bk?'<button type="button" class="po-wbk" id="poBk">'+esc(tr('Auto Trading sits with your broker'))+'<i>'+esc(tr('Take it out there'))+'</i></button>':'')
+      +(ivAv>0?'<button type="button" class="po-wbk" id="poIv">'+esc(tr('Your investment has its own page'))+'<i>'+esc(m(ivAv))+' \u00b7 '+esc(tr('Take it out there'))+'</i></button>':'')
+      +'</div>';
+  }
   function render(){
     var V=document.getElementById('portView'); if(!V) return;
     var rows=sources(), money=rows.filter(function(r){ return r.v!=null&&r.v>0; });
@@ -9321,27 +9367,29 @@ html.ed-playing{overflow:hidden}
         +'<div class="po-empty">'+esc(tr('Nothing here yet. Start FTM MACHINE, invest, take a prop account or become an affiliate, and it all appears here.'))+'</div></div>';
       return;
     }
-    var put=null;
-    try{ var im=F().investMetrics&&F().invest&&F().invest.investments&&F().invest.investments.length?F().investMetrics():null; if(im) put=conv(im.total,'EUR'); }catch(e){}
-    var legend=money.map(function(r){ return '<div><i style="background:'+r.c+'"></i>'+esc(r.n)+'<b>'+esc(pctMode()?pctOf(r.v,tot):m(r.v))+'</b></div>'; }).join('');
+    var put=null, ivAv=0;
+    try{ var im=F().investMetrics&&F().invest&&F().invest.investments&&F().invest.investments.length?F().investMetrics():null;
+      if(im){ put=conv(im.total,'EUR'); ivAv=conv(im.available,'EUR')||0; } }catch(e){}
+    var legend=money.map(function(r){ return '<div><i style="background:'+r.c+'"></i>'+esc(r.n)+'<b>'+esc(pctMode()?pctOf(r.v,tot):mShort(r.v))+'</b></div>'; }).join('');
     var list=rows.map(function(r){
       return '<button type="button" class="po-row" data-go="'+esc(r.k)+'">'
         +'<span class="po-dot" style="background:'+r.c+'">'+ICON[r.k]+'</span>'
         +'<span class="po-nm"><b>'+esc(r.n)+'</b></span>'
-        +'<span class="po-val"><b>'+esc(r.v==null?'—':(pctMode()?pctOf(r.v,tot):m(r.v)))+'</b></span>'
+        +'<span class="po-val"><b'+(pctMode()?'':figAttr(r.v))+'>'+esc(r.v==null?'—':(pctMode()?pctOf(r.v,tot):mShort(r.v)))+'</b></span>'
         +'<span class="po-d">'+esc(r.d)+r.s.map(function(x){ return ' <i>'+esc(x[0])+'\u00a0'+esc(x[1])+'</i>'; }).join('')+'</span></button>';
     }).join('');
     V.innerHTML='<div class="po-wrap">'
       +'<div class="po-hero"><h3>'+esc(tr('Everything you have with FTM, in one place.'))+'</h3>'
-      +'<div class="po-tot"><b>'+esc(m(tot))+'</b><i>'+esc(ccy())+'</i></div>'
+      +'<div class="po-tot"><b'+figAttr(tot,tr('Portfolio'))+'>'+esc(mShort(tot))+'</b><i>'+esc(ccy())+'</i></div>'
       +'<div class="po-sub">'
-        +'<div>'+esc(tr('Places your money is'))+'<b>'+money.length+'</b></div>'
-        +(put!=null?'<div>'+esc(tr('Invested'))+'<b>'+esc(m(put))+'</b></div>':'')
+        +'<div>'+esc(tr('Places'))+'<b>'+money.length+'</b></div>'
+        +(put!=null?'<div>'+esc(tr('Invested'))+'<b>'+esc(mShort(put))+'</b></div>':'')
       +'</div></div>'
       +'<div class="po-split">'
+        +'<div class="po-side">'+takeOut(ivAv)
         +'<div class="po-card"><h4>'+esc(tr('Where your money is'))+'</h4>'
           +(money.length?ring(money,tot)+'<div class="po-leg">'+legend+'</div>':'')
-        +'</div>'
+        +'</div></div>'
         +'<div class="po-rows">'+list+'</div>'
       +'</div>'
       +'<p class="po-note">'+esc(tr('Each part keeps its own figures and its own rules. This page only adds them up.'))+'</p>'
@@ -9361,11 +9409,40 @@ html.ed-playing{overflow:hidden}
       fetch('/api/v1/customer/earn',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok&&j.follows) S.stars=j.follows.length; render(); })['catch'](function(){});
       fetch('/api/v1/customer/earn-daily',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) S.ed=j; render(); })['catch'](function(){});
       fetch('/api/v1/customer/pay',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) S.pay=j; render(); })['catch'](function(){});
+      fetch('/api/v1/customer/payout',{headers:h}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.ok) S.po=j; render(); })['catch'](function(){});
     })['catch'](function(){});
   }
 
+  function say(txt,kind){ var n=document.getElementById('poMsg'); if(!n) return; n.hidden=!txt; n.className='po-wmsg'+(kind?' '+kind:''); n.textContent=txt||''; }
+  function send(btn){
+    var f=F(), A=document.getElementById('poAmt'), N=document.getElementById('poNet'), W=document.getElementById('poAddr');
+    if(!A||!N||!W) return;
+    var amt=parseFloat(A.value), net=N.value, ad=W.value.trim();
+    [A,W].forEach(function(x){ x.classList.remove('is-bad'); });
+    if(!ad){ W.classList.add('is-bad'); W.focus(); return say(tr('Your wallet address, please.'),'bad'); }
+    if(!(amt>0)){ A.classList.add('is-bad'); A.focus(); return say(tr('Enter the amount you want.'),'bad'); }
+    if(!(f.auth&&f.auth.getAccessToken)) return;
+    btn.disabled=true; say(tr('Sending…'));
+    f.auth.getAccessToken().then(function(t){
+      return fetch('/api/v1/customer/payout',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({amount:amt,network:net,address:ad})});
+    }).then(function(r){ return r.json()['catch'](function(){ return {}; }).then(function(j){ return {r:r,j:j}; }); })
+    .then(function(x){
+      btn.disabled=false;
+      if(!x.r.ok||x.j.ok===false){ var k=x.j.error||'', msg=ERRP[k]||tr('That did not go through. Please try again.');
+        if(k==='TOO_MUCH') msg=tr(ERRP.TOO_MUCH).replace('{}',m(+x.j.ready||0)); else msg=tr(msg);
+        if(k==='BAD_ADDRESS') W.classList.add('is-bad'); if(k==='TOO_MUCH'||k==='ENTER_AN_AMOUNT') A.classList.add('is-bad');
+        return say(msg,'bad'); }
+      A.value=''; if(S.po){ S.po.ready=+x.j.ready||0; S.po.requests=(S.po.requests||[]).concat([x.j.request]); }
+      render(); say(tr('On its way. FTM sends it to that wallet.'),'ok');
+    })['catch'](function(){ btn.disabled=false; say(tr('That did not go through. Please try again.'),'bad'); });
+  }
   document.addEventListener('click',function(e){
     var V=document.getElementById('portView'); if(!V||!e.target.closest||!V.contains(e.target)) return;
+    if(e.target.closest('#poGo')) return send(e.target.closest('#poGo'));
+    var bk=e.target.closest('#poBk');
+    if(bk){ var u=broker(); if(!u) return; var f=F(); if(f.warnFirst) f.warnFirst('withdraw',function(){ window.open(u,'_blank','noopener'); }); else window.open(u,'_blank','noopener'); return; }
+    if(e.target.closest('#poIv')){ var fi=F(); if(fi.openArea) fi.openArea('invest');
+      setTimeout(function(){ var it=document.querySelector('.iv-item[data-iv="withdraw"]'); if(it) it.click(); },320); return; }
     var b=e.target.closest('[data-go]'); if(!b) return;
     var r=sources().filter(function(x){ return x.k===b.dataset.go; })[0]; if(r&&r.go) r.go();
   });

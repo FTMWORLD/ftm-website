@@ -1202,5 +1202,17 @@
  {
   "on": "2026-12-17",
   "what": "In Subscribe and earn, a star is now the whole task on a channel: watch the video to the end, then like it, comment on it, share it and repost it there. On FTM Community the like and the comment are read from the post itself. Your place opens the moment you take it, with nobody to wait for, and the card now shows your stars in total."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "Withdraw in the client area now opens your Portfolio, where you can ask FTM for the money it holds for you and be paid in Bitcoin or USDT. Auto Trading money is taken out at your broker and your investment on its own page, each with one tap from the same place."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "The Portfolio total now adds up exactly: it is what FTM is holding for you right now plus your trading account. A share of the company, pay already sent to you and FTM's own prop capital are no longer counted as money in your hand."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "Large figures are written short on a phone, as 1.5M or 240K, and a tap shows the exact amount with its name."
  }
 ]

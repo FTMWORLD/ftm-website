@@ -137,6 +137,14 @@ async function crawl(admin, force) {
       cc: cc2(kp.country) };
   });
   const out = { at: new Date().toISOString(), ms: Date.now() - t0, customers: rows };
+  /* A member waiting for their money is the first thing needing attention, so the open payout requests ride
+     on the crawl with everything else (owner 17 December 2026). */
+  try {
+    const Pay = require('../_lib/payout');
+    const pd = await Pay.get(admin);
+    out.payouts_open = (pd.requests || []).filter(r => r.state === 'open')
+      .map(r => ({ id: r.id, email: r.email, amount: r.amount, at: r.at, network: r.network }));
+  } catch (e) { out.payouts_open = []; }
   // The number of things needing attention rides on the crawl, so the red dot on the FTM staff menu costs
   // one read instead of a whole crawl (owner 17 December 2026: red points instead of the band).
   try { out.attention = problems(users, prof, out).length; } catch (e) { out.attention = 0; }
@@ -163,6 +171,13 @@ function problems(users, prof, cr) {
   users.forEach(u => {
     const paidU = (prof[u.id] || []).length > 0;
     if (paidU && !u.last_sign_in_at && now - Date.parse(u.created_at) > day) list.push({ sev: 2, kind: 'never_logged_in', uid: u.id, email: u.email, title: 'Paid, never logged in', detail: 'Since ' + String(u.created_at).slice(0, 10), fix: 'password_email' });
+  });
+  /* Someone asked FTM for their money and has not been paid (owner 17 December 2026). Nothing waits longer
+     than this, so a day old is already serious. */
+  (cr.payouts_open || []).forEach(r => {
+    const hrs = Math.max(0, Math.round((now - Date.parse(r.at)) / 3600000));
+    list.push({ sev: hrs >= 24 ? 3 : 2, kind: 'payout', email: r.email, title: 'Waiting to be paid EUR ' + (+r.amount || 0).toFixed(2),
+      detail: (hrs < 1 ? 'asked just now' : 'waiting ' + hrs + ' hour' + (hrs === 1 ? '' : 's')) + ' \u00b7 ' + r.network, fix: 'payouts' });
   });
   return list.sort((a, b) => b.sev - a.sev);
 }
@@ -237,7 +252,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
@@ -268,6 +283,30 @@ module.exports = async function handler(req, res) {
       const FinLib = require('../_lib/finance');
       const out = await require('../_lib/revenue').payments(admin, !!body.force);
       return res.status(200).json(Object.assign({ ok: true, split: FinLib.SPLIT }, out));
+    }
+    /* Money going out to a member (owner 17 December 2026). The Portfolio lets a member ask FTM for what it
+       holds for them; nothing is paid until someone here marks it paid, and both the asking and the paying are
+       in the permanent record. Only Bitcoin and USDT, so a row carries the network and the wallet. */
+    if (op === 'payout_list' || op === 'payout_state') {
+      if (!can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const Pay = require('../_lib/payout');
+      const doc = await Pay.get(admin);
+      if (op === 'payout_list') {
+        const rows = (doc.requests || []).slice().reverse().slice(0, 400);
+        const open = rows.filter(r => r.state === 'open');
+        return res.status(200).json({ ok: true, rows, networks: Pay.NETWORKS,
+          waiting: open.length, waitingEur: Math.round(open.reduce((a, r) => a + r.amount, 0) * 100) / 100 });
+      }
+      const rid = String(body.id || ''), state = String(body.state || '');
+      if (Pay.STATES.indexOf(state) === -1) return res.status(400).json({ ok: false, error: 'BAD_STATE' });
+      const i = (doc.requests || []).findIndex(r => r.id === rid);
+      if (i === -1) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      const was = doc.requests[i].state;
+      doc.requests[i] = Object.assign({}, doc.requests[i], { state, doneAt: state === 'open' ? null : new Date().toISOString(), ref: String(body.ref || doc.requests[i].ref || '').slice(0, 60) });
+      await Pay.save(admin, doc, by);
+      await logIt(admin, by, 'payout_state', doc.requests[i].email, state + ' EUR ' + doc.requests[i].amount.toFixed(2));
+      await changed(admin, by, 'payout', doc.requests[i].email, was, state, 'EUR ' + doc.requests[i].amount.toFixed(2) + ' \u00b7 ' + doc.requests[i].network);
+      return res.status(200).json({ ok: true, message: 'EUR ' + doc.requests[i].amount.toFixed(2) + ' marked ' + state + '.', row: doc.requests[i] });
     }
     // FTM board (owner 2 Dec 2026): shareholders; owners only
     if (op === 'board_get' && !(can('shares') || can('shares_view'))) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });

@@ -249,6 +249,29 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - A red point stays until the thing is fixed; opening the page does not clear it.
 - The growth candles are green. Test: `.github/tests/staff-area.js`.
 
+## The Portfolio is what FTM holds for you (owner instruction, 17 December 2026)
+- "The withdraw button on the client page, anytime someone clicks on withdraw, it should lead them to the portfolio
+  page." Withdraw anywhere in the client area opens the Portfolio. Never a broker link straight from a Withdraw button.
+- The Portfolio total is WHAT FTM IS HOLDING FOR YOU RIGHT NOW plus your trading account, never lifetime earnings and
+  never paper value. A share of the company is not money in hand; pay already sent to you is not money in hand; FTM's
+  own prop capital is not yours. Every row must be a figure the member could actually be paid.
+- Taking money out: only Bitcoin and USDT. The amount is recomputed on the server (`api/v1/customer/payout.js`
+  `readyFor()`), never trusted from the page, and what was already asked for and not paid is held back.
+- Money that lives elsewhere leaves by the route that owns its rules: Auto Trading at the broker, the investment on its
+  own page. The Portfolio carries a button to each, so it is still the one front door.
+- FTM staff > Finance shows who is waiting, with the wallet and Mark paid / Refuse; an unpaid request is a red point.
+- Test: `.github/tests/portfolio.js` (and the payout part of `.github/tests/staff-area.js`).
+
+## Words that lead, not words that explain (owner instruction, 17 December 2026)
+- "Each one takes you straight to a section that's active or activates it, not to explain. Our wording should always be
+  directional, leading the customer somewhere, bringing them in, convincing them, encouraging them, inspiring them."
+- Never "See X", "Choose a plan to get started", or a line that promises an explanation. Say "Open X", "Take a plan",
+  "Take the one you want". Every label names what happens when it is tapped.
+- On a phone, the shorter word wins: a label that wraps to two lines beside a one-line label next to it is rewritten,
+  not shrunk.
+- Big figures are written short (1.5M, 240K) and a tap shows the exact amount with its name (`mShort`, `data-full`,
+  `fz-on`). Apply this wherever a money figure can run long.
+
 ## Records of everything (owner instruction, 14 December 2026)
 - "There should be records of basically everything. Everything. Every single thing." and "the board, let's say a board
   retires or is changed, records of all that should always remain", and "everything the user does should record in that

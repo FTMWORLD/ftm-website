@@ -258,3 +258,14 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **New: the board page is cleared (17 Dec 2026).** The red "things need attention" band is gone. Anything that
   needs you is a red point on FTM staff in the menu and beside the section's own name, the Growth graph now sits
   right under the four figures, and its candles are green. Open it and tell me if anything else should come up.
+- ⬜ **New: Withdraw now opens your Portfolio (17 Dec 2026).** Tap Withdraw anywhere in the client area and you land
+  on Portfolio. There you type the amount, pick Bitcoin or USDT, give the wallet, and send. Auto Trading money is
+  still at your broker, so that one button takes you to the broker; your investment has its own button too. Try it
+  once and tell me if the figure it says is ready looks right to you.
+- ⬜ **New: the 127,000 is explained and fixed (17 Dec 2026).** The Portfolio was adding the paper value of your 1.5%
+  of FTM on top of your trading account, plus salary already paid to you. It now shows only what FTM is holding for
+  you right now plus your trading account, so the number is one you could actually take out. Open Portfolio and tell
+  me the figure you see; I will check it against the engine.
+- ⬜ **New: money members ask for appears in FTM staff > Finance (17 Dec 2026).** "Money members asked for" shows who
+  is waiting, how much, and the wallet, with Mark paid and Refuse. An unpaid request shows a red point on the board.
+  Nothing to do until somebody asks.

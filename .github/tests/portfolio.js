@@ -2,6 +2,13 @@
 // has in any of all these places combined ... it should be the first before dashboard. It should be in gold also."
 // It adds up Auto Trading, Investment, FTM shares, FTM affiliates, FTM prop and Subscribe and earn, converts every
 // currency through /api/v1/fx, and every slice of the donut explains itself on hover and on tap.
+//
+// Owner 17 December 2026: "the figures are not adding up ... I'm seeing 127,000 on my portfolio. Why?" and "the
+// customer, when you take them to portfolio, they can withdraw, they can then input amount, and then we always use
+// only Bitcoin and USDT. But if they decide to withdraw from auto trading, then when they click auto trading, then it
+// takes them to the broker's login because the broker has their money."
+// So the total is exactly what FTM holds for the member plus their trading account: a share of the company is not
+// money in hand, pay already sent is not money in hand, and the figure on the hero equals the rows beneath it.
 // Run: node .github/tests/portfolio.js [baseUrl]
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-tools/node_modules/playwright'); }
 const fs = require('fs');
@@ -21,7 +28,7 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
 (async () => {
   const b = await pw.chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}) });
   for (const [name, opt] of [['laptop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
-    const errs = [];
+    const errs = [], sent = [];
     const c = await b.newContext(opt);
     const p = await c.newPage();
     p.on('pageerror', e => errs.push(e.message));
@@ -30,8 +37,12 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
       const u = r.request().url(), J = o => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
       if (/\/fx(\?|$)/.test(u)) return J(FX);
       if (/\/customer\/accounts(\?|$)/.test(u)) return J(ACC);
-      if (/\/shares/.test(u)) return J({ ok: true, holder: { share: 1.5, since: '2026-03-04' }, prices: [{ year: 2025, price: 40000, cur: 'EUR' }, { year: 2026, price: 52000, cur: 'EUR' }] });
+      if (/\/shares/.test(u)) return J({ ok: true, holder: { share: 1.5, since: '2026-03-04' }, income: { byCur: { EUR: 240000 }, groupPct: 10, slicePct: 5, payments: 12 }, payouts: [{ amount: 200, cur: 'EUR' }], prices: [{ year: 2025, price: 40000, cur: 'EUR' }, { year: 2026, price: 52000, cur: 'EUR' }] });
       if (/\/affiliate/.test(u)) return J({ ok: true, stats: { payable: 310, pending: 40, paid: 150, total: 500, currency: 'EUR' } });
+      if (/\/customer\/payout(\?|$)/.test(u)) {
+        if (r.request().method() === 'POST') { const b = JSON.parse(r.request().postData() || '{}'); sent.push(b); return J({ ok: true, request: { id: 'r1', at: '2026-12-17T10:00:00Z', amount: b.amount, cur: 'EUR', network: b.network, state: 'open' }, ready: 1086.96 - b.amount }); }
+        return J({ ok: true, ready: 1086.96, earned: 1086.96, open: 0, parts: { shares: 1000, aff: 310, earnday: 0 }, requests: [], networks: { TRC20: { name: 'USDT \u00b7 TRON (TRC-20)', coin: 'USDT' }, BTC: { name: 'Bitcoin', coin: 'BTC' } } });
+      }
       if (/\/customer\/prop-order/.test(u)) return J({ ok: true, orders: [{ size: 100, style: 'GROWTH', fee: 1000, paid: 'confirmed', stage: 'VERIFICATION' }] });
       if (/\/customer\/earn/.test(u)) return J({ ok: true, follows: [{ network: 'community' }, { network: 'tiktok' }] });
       if (/\/billing/.test(u)) return J({ status: 'ACTIVE', plan: 'ANNUAL' });
@@ -50,12 +61,20 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
 
     const got = await p.evaluate(() => {
       const V = document.getElementById('portView');
+      const num = t => { const x = String(t || '').replace(/[^0-9.,]/g, '').replace(/,/g, ''); const v = parseFloat(x); return isFinite(v) ? v : null; };
       const rows = [...V.querySelectorAll('.po-row')].map(r => r.dataset.go);
+      const vals = {}; [...V.querySelectorAll('.po-row')].forEach(r => { vals[r.dataset.go] = num((r.querySelector('.po-val b') || {}).textContent); });
       const tot = (V.querySelector('.po-tot b') || {}).textContent || '';
       const ring = V.querySelectorAll('.po-ring circle[data-tip]').length;
       const leg = V.querySelectorAll('.po-leg > div').length;
       const note = !!V.querySelector('.po-note');
-      return { rows, tot, ring, leg, note };
+      const wd = V.querySelector('.po-wd');
+      const nets = [...V.querySelectorAll('#poNet option')].map(o => o.textContent);
+      return { rows, vals, tot, totN: num(tot), ring, leg, note,
+        wd: !!wd, rdy: num(wd && (wd.querySelector('.po-wdr b') || {}).textContent),
+        amt: !!V.querySelector('#poAmt'), addr: !!V.querySelector('#poAddr'), go: !!V.querySelector('#poGo'), nets,
+        bk: !!V.querySelector('#poBk'), iv: !!V.querySelector('#poIv'),
+        ivAv: (() => { try { return FTM.investMetrics().available; } catch (e) { return 0; } })() };
     });
     ok(got.rows.length >= 4, name + ': one row per place the money is (' + got.rows.join(',') + ')');
     ok(got.rows.indexOf('auto') >= 0 && got.rows.indexOf('shares') >= 0 && got.rows.indexOf('aff') >= 0 && got.rows.indexOf('prop') >= 0, name + ': Auto Trading, FTM shares, FTM affiliates and FTM prop are all listed');
@@ -63,7 +82,36 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
     ok(got.ring >= 3 && got.ring === got.leg, name + ': the donut has one slice per money source, with a legend (' + got.ring + '/' + got.leg + ')');
     ok(got.note, name + ': the page says each part keeps its own figures');
 
+    // The figures add up: the hero is exactly the rows beneath it, give or take the rounding of each row.
+    const parts = Object.keys(got.vals).filter(k => got.vals[k] != null), sum = parts.reduce((a, k) => a + got.vals[k], 0);
+    if (process.env.PO_DEBUG) console.log('   vals ' + JSON.stringify(got.vals));
+    ok(got.totN != null && Math.abs(got.totN - sum) <= parts.length,
+      name + ': the total is the rows added up (' + got.totN + ' vs ' + sum + ')');
+    // A share of the company is not money in hand: 1.5% of a 52,000 share price must never land on this page.
+    ok(got.vals.shares != null && got.vals.shares > 500 && got.vals.shares < 2000,
+      name + ': FTM shares shows what the shares have earned, not the price of the shares (' + got.vals.shares + ')');
+    ok(got.vals.staff === 0 && got.vals.prop === 0,
+      name + ': pay already sent and FTM\u2019s own prop capital add nothing (' + got.vals.staff + '/' + got.vals.prop + ')');
+
+    // Take money out: only Bitcoin and USDT, and Auto Trading goes to the broker instead.
+    ok(got.wd && got.rdy != null, name + ': the Portfolio can take money out, with the ready figure (' + got.rdy + ')');
+    ok(got.amt && got.addr && got.go, name + ': it asks for the amount and the wallet');
+    ok(got.nets.length > 0 && got.nets.every(t => /USDT|Bitcoin/i.test(t)), name + ': only Bitcoin and USDT (' + got.nets.join(' / ') + ')');
+    ok(got.bk, name + ': Auto Trading money is taken out at the broker, from its own button');
+    ok(!(got.ivAv > 0) || got.iv, name + ': money in the investment has its own way out too (' + got.ivAv + ')');
+
+    // The request is sent with the amount, the network and the wallet, and the page says it is on its way.
+    await p.fill('#poAmt', '25');
+    await p.fill('#poAddr', 'TJRyWwFs9wTFGZg3JbrVriFbNfCug5tDeC');
+    await p.click('#poGo');
+    await p.waitForTimeout(900);
+    const asked = await p.evaluate(() => { const n = document.getElementById('poMsg'); return { msg: n && !n.hidden ? n.textContent : '', bad: !!(n && /bad/.test(n.className)) }; });
+    ok(sent.length === 1 && sent[0].amount === 25 && !!sent[0].network && /^T/.test(sent[0].address || ''), name + ': the request carries the amount, the network and the wallet (' + JSON.stringify(sent[0] || {}) + ')');
+    ok(!!asked.msg && !asked.bad, name + ': the member is told it is on its way (' + asked.msg + ')');
+
     // Every slice explains itself: hover on laptop, tap on phone.
+    await p.evaluate(() => { const s = document.querySelector('#portView .po-ring'); if (s) s.scrollIntoView({ block: 'center' }); });
+    await p.waitForTimeout(350);
     const pt = await p.evaluate(() => {
       const s = document.querySelector('#portView .po-ring circle[data-tip]');
       if (!s) return null;
@@ -93,6 +141,16 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
     ok(nav.first === 'port', name + ': Portfolio is the first thing in the menu (' + nav.first + ')');
     ok(/212,\s*175,\s*55|227,\s*182,\s*47/.test(nav.colour), name + ': Portfolio is written in gold (' + nav.colour + ')');
 
+    // Withdraw anywhere in the client area leads here (owner 17 December 2026).
+    await p.evaluate(() => FTM.showView('metrics'));
+    await p.waitForTimeout(400);
+    await p.evaluate(() => { const c = document.querySelector('.dx-cash'); if (c) c.hidden = false; document.getElementById('dxWithdraw').click(); });
+    await p.waitForTimeout(700);
+    const led = await p.evaluate(() => { const v = document.querySelector('.app-view[data-view="port"]'); return !!(v && !v.hidden); });
+    ok(led, name + ': Withdraw on the dashboard leads to the Portfolio');
+    await p.evaluate(() => FTM.showView('port'));
+    await p.waitForTimeout(600);
+
     // Nothing is cut off, and the figure never breaks its box.
     const fit = await p.evaluate(() => {
       const bad = [];
@@ -105,6 +163,47 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [{ account
     });
     ok(!fit.length, name + ': nothing overflows its box ' + (fit[0] || ''));
     ok(!errs.length, name + ': no script errors ' + (errs[0] || ''));
+    await c.close();
+  }
+
+  // Owner 17 December 2026: "if you want to write 1 point something million there, you just write 1.5 M."
+  // A big balance on a small phone is written short, and a tap still shows the exact figure.
+  {
+    const c = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    const p = await c.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
+    await p.route('**/api/v1/**', r => {
+      const u = r.request().url(), J = o => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
+      if (/\/fx(\?|$)/.test(u)) return J(FX);
+      if (/\/customer\/accounts(\?|$)/.test(u)) return J({ ok: true, account_limit: { max: 3, used: 1 }, accounts: [Object.assign({}, ACC.accounts[0], { balance: '2360000.00', equity: '2412345.67' })] });
+      if (/\/customer\/payout(\?|$)/.test(u)) return J({ ok: true, ready: 1250400.5, earned: 1250400.5, open: 0, parts: {}, requests: [], networks: { BTC: { name: 'Bitcoin', coin: 'BTC' } } });
+      if (/\/billing/.test(u)) return J({ status: 'ACTIVE', plan: 'ANNUAL' });
+      if (/\/history/.test(u)) return J({ ok: true, trades: [], page: { offset: 0, limit: 200, total: 0 } });
+      return J({ ok: true, positions: [] });
+    });
+    await p.goto(BASE + '/?preview=split', { waitUntil: 'load' });
+    await p.waitForTimeout(1200);
+    await p.evaluate(() => { const F = window.FTM; F.auth = Object.assign(F.auth || {}, { ready: () => true, getAccessToken: () => Promise.resolve('t'), signOut: () => Promise.resolve() }); F.session = { email: 't@ftm.com', products: ['auto'], name: 'T' }; });
+    await p.evaluate(() => FTM.loadLive().then(() => FTM.openArea('auto'))).catch(() => {});
+    await p.waitForTimeout(2500);
+    await p.evaluate(() => { const a = document.getElementById('appView'); if (a) { a.hidden = false; a.style.display = ''; } });
+    await p.evaluate(() => FTM.showView('port'));
+    await p.waitForTimeout(2200);
+    const big = await p.evaluate(() => {
+      const V = document.getElementById('portView'), t = V.querySelector('.po-tot b'), w = V.querySelector('.po-wdr b');
+      const over = [...V.querySelectorAll('.po-row, .po-tot, .po-card, .po-leg > div, .po-wdr')].filter(e => e.scrollWidth > e.clientWidth + 2).length;
+      return { tot: t ? t.textContent : '', full: t ? t.getAttribute('data-full') : null, zoom: !!(t && t.classList.contains('fz-on')),
+        rdy: w ? w.textContent : '', rdyFull: w ? w.getAttribute('data-full') : null, over, side: V.scrollWidth > V.clientWidth + 2 };
+    });
+    ok(/M$/.test(big.tot) && /\d/.test(big.tot), 'small phone: millions are written short (' + big.tot + ')');
+    ok(big.zoom && big.full && /\d{3}/.test(big.full), 'small phone: the exact figure is one tap away (' + big.full + ')');
+    ok(/M$/.test(big.rdy) && !!big.rdyFull, 'small phone: the money ready to take out is short too (' + big.rdy + ' / ' + big.rdyFull + ')');
+    if (big.zoom) { await p.click('#portView .po-tot b'); await p.waitForTimeout(400);
+      const z = await p.evaluate(() => { const m = document.getElementById('fzModal'); return { open: !!(m && !m.hidden), label: (document.getElementById('fzL') || {}).textContent || '', val: (document.getElementById('fzV') || {}).textContent || '' }; });
+      ok(z.open && /\d{3}/.test(z.val) && z.label.length > 0, 'small phone: the tap shows the whole figure with its name (' + z.label + ' ' + z.val + ')'); }
+    ok(!big.over && !big.side, 'small phone: nothing is cut off and the page does not scroll sideways');
+    ok(!errs.length, 'small phone: no script errors ' + (errs[0] || ''));
     await c.close();
   }
   await b.close();
