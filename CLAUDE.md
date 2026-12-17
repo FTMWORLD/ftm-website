@@ -233,6 +233,22 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   (`api/_lib/site.js`), served to visitors by `/api/v1/site`. Test: .github/tests/technicals.js.
 - Anything new that the owner should be able to change himself goes on that page in the same commit.
 
+## Sub-Earn: nobody waits, and a star is the whole task (owner instruction, 17 December 2026)
+- "My approval should never hold any application. Please. Please." A place in Subscribe and earn opens the moment a
+  person takes it. There is no pending state anywhere in the code; an owner may pause or end a place afterwards.
+- A star is the WHOLE task on that channel: watch the video to the end, then like, comment, share and repost it there
+  (`stepsFor` in `api/_lib/earnday.js`). One watch is never a star.
+- On FTM Community the like and the comment are read from our own feed (`onOurFeed`), so the machine, not the member,
+  says it happened. On the other channels the member declares it and a reviewer can take it back. Never call a
+  declaration proof.
+- The member sees their stars in total, not only the day's. Test: `.github/tests/earn-daily.js`.
+
+## The staff board: red points, never a band (owner instruction, 17 December 2026)
+- Nothing needing attention is announced in a band on the board. It is a red point, like the green point that marks
+  something new: on the gold FTM staff item in the menu, and at the far side of the name of the section it belongs to.
+- A red point stays until the thing is fixed; opening the page does not clear it.
+- The growth candles are green. Test: `.github/tests/staff-area.js`.
+
 ## Records of everything (owner instruction, 14 December 2026)
 - "There should be records of basically everything. Everything. Every single thing." and "the board, let's say a board
   retires or is changed, records of all that should always remain", and "everything the user does should record in that

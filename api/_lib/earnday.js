@@ -144,7 +144,12 @@ function recentCovers(now, n) {
 function cleanPerson(r) {
   const h = {};
   NETWORK_KEYS.forEach(k => { const v = handle(r && r.handles && r.handles[k]); if (v) h[k] = v; });
-  const st = ['pending', 'active', 'paused', 'ended'].indexOf(String(r && r.status)) !== -1 ? String(r.status) : 'pending';
+  /* Owner 17 December 2026: "my approval should never hold any application ... the approval should always go.
+     Yes, later I can come to my staff area and see, okay, this got approved. I can decide to decline later."
+     So there is no waiting state at all: everyone who asks is open at once, including the people who were left
+     waiting before today, and the console can still pause or end a place afterwards. */
+  const raw = String(r && r.status);
+  const st = ['active', 'paused', 'ended'].indexOf(raw) !== -1 ? raw : 'active';
   return {
     email: mail(r && r.email), name: text(r && r.name, 80), handles: h, status: st,
     joined: when(r && r.joined) || new Date().toISOString(),
@@ -203,10 +208,12 @@ const read = admin => P.read(admin, FILE, null).then(clean);
 const write = (admin, doc) => { doc.updated = new Date().toISOString(); return P.write(admin, FILE, doc); };
 
 const netOf = k => NETWORKS.filter(n => n.k === k)[0] || null;
-/* What a channel asks for on one video. Since 15 December 2026 that is one thing: open FTM's post there and
-   watch it to the end. The liking, the commenting, the sharing and the reposting happen on that post, where
-   they belong, and the card says so; no network will confirm them and nobody is asked to tick a box. */
-const stepsFor = k => (netOf(k) ? ['watch'] : ['watch']);
+/* What a channel asks for on one video (owner 17 December 2026: "each of those media accounts ... the person
+   should repost, share, like, comment, and as well watch the video for how long it is"). Watching to the end is
+   the first step, never the whole star: the star is the whole task on that channel. On FTM Community the liking
+   and the commenting are ours and a machine confirms them; elsewhere the member says so on the post's own page
+   and a reviewer can still reject it. */
+const stepsFor = k => { const n = netOf(k); return n ? ['watch'].concat(n.acts) : ['watch']; };
 
 /* The channels that can earn a star on that date: the ones we are on, and only if we published that day. */
 function availableOn(doc, person, date, now) {
@@ -223,16 +230,16 @@ function starsOn(doc, date, now) {
   /* Only the people who did something that day can have a star, so the day is counted from its own rows. */
   const got = {}, who = [];
   doc.steps.forEach(s => {
-    if (s.date !== date || s.state === 'rejected' || s.step !== 'watch') return;
+    if (s.date !== date || s.state === 'rejected') return;
     if (!got[s.email]) { got[s.email] = {}; who.push(s.email); }
-    got[s.email][s.net + '|' + s.vid] = 1;
+    got[s.email][s.net + '|' + s.vid + '|' + s.step] = 1;
   });
   const known = {}; doc.people.forEach(p => { known[p.email] = 1; });
   const per = {};
   who.forEach(e => {
     if (!known[e]) return;
     let n = 0;
-    live.forEach(k => { if (vids.every(id => got[e][k + '|' + id])) n++; });
+    live.forEach(k => { const need = stepsFor(k); if (vids.every(id => need.every(st => got[e][k + '|' + id + '|' + st]))) n++; });
     if (n) per[e] = n;
   });
   return { total: Object.keys(per).reduce((a, e) => a + per[e], 0), per: per };

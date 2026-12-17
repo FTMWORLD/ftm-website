@@ -137,6 +137,9 @@ async function crawl(admin, force) {
       cc: cc2(kp.country) };
   });
   const out = { at: new Date().toISOString(), ms: Date.now() - t0, customers: rows };
+  // The number of things needing attention rides on the crawl, so the red dot on the FTM staff menu costs
+  // one read instead of a whole crawl (owner 17 December 2026: red points instead of the band).
+  try { out.attention = problems(users, prof, out).length; } catch (e) { out.attention = 0; }
   try { await P.write(admin, CRAWL, out); } catch (e) { console.error('staff crawl write', e.message); }
   return out;
 }
@@ -431,7 +434,8 @@ module.exports = async function handler(req, res) {
       const users = await allUsers(admin), A = await require('../_lib/affiliate').idx(admin), affs = Object.values(A.affs || {});
       const newest = users.reduce((m, u) => (u.created_at && u.created_at > m ? u.created_at : m), '');
       const affNew = affs.reduce((m, x) => { const t = x.revoked || x.approved || x.applied || ''; return t > m ? t : m; }, '');
-      return res.status(200).json({ ok: true, sig: [users.length, newest, affs.length, affNew].join('|'), users: users.length, affiliates: affs.length });
+      const seen = await P.read(admin, CRAWL, null);
+      return res.status(200).json({ ok: true, sig: [users.length, newest, affs.length, affNew].join('|'), users: users.length, affiliates: affs.length, attention: (seen && +seen.attention) || 0 });
     }
     /* FTM prop (owner 14 December 2026). FTM buys and holds the prop account, so everything a member asks
        for lands here: staff confirm the payment in Stripe, buy the account, and carry out the member's stop
@@ -549,7 +553,7 @@ module.exports = async function handler(req, res) {
 
       if (op === 'earn_status') {
         const wasStatus = person.status;
-        if (body.status != null && ['pending', 'active', 'paused', 'ended'].indexOf(String(body.status)) !== -1) person.status = String(body.status);
+        if (body.status != null && ['active', 'paused', 'ended'].indexOf(String(body.status)) !== -1) person.status = String(body.status);
         if (body.note != null) person.note = String(body.note).slice(0, 200);
         person.decidedBy = by;
         /* Owner 15 December 2026: "Such emails should exist." The moment a place is opened, the member is

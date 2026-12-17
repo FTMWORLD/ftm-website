@@ -84,11 +84,19 @@
   "js"
  ],
  [
+  "a month",
+  "js"
+ ],
+ [
   "A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.",
   "js"
  ],
  [
   "A score from 1 (calm) to 10 (very risky), worked out every day by the FTM engine from how much the account moves, its drawdown and the margin in use. The shaded band is the normal range for the risk profile you chose.",
+  "js"
+ ],
+ [
+  "a year",
   "js"
  ],
  [
@@ -105,6 +113,10 @@
  ],
  [
   "Account",
+  "js"
+ ],
+ [
+  "account",
   "js"
  ],
  [
@@ -216,11 +228,11 @@
   "js"
  ],
  [
-  "All FTM services are running.",
+  "All currencies",
   "js"
  ],
  [
-  "All currencies",
+  "All FTM services are running.",
   "js"
  ],
  [
@@ -304,6 +316,10 @@
   "js"
  ],
  [
+  "attempt {}",
+  "js"
+ ],
+ [
   "Aug",
   "js"
  ],
@@ -344,11 +360,11 @@
   "js"
  ],
  [
-  "Back to Earn daily",
+  "Back to all chats",
   "js"
  ],
  [
-  "Back to all chats",
+  "Back to Earn daily",
   "js"
  ],
  [
@@ -473,6 +489,10 @@
  ],
  [
   "Cancelled",
+  "js"
+ ],
+ [
+  "candles",
   "js"
  ],
  [
@@ -621,6 +641,14 @@
  ],
  [
   "Comment",
+  "js"
+ ],
+ [
+  "Comment on it",
+  "js"
+ ],
+ [
+  "commented:",
   "js"
  ],
  [
@@ -828,6 +856,14 @@
   "js"
  ],
  [
+  "day left",
+  "js"
+ ],
+ [
+  "days left",
+  "js"
+ ],
+ [
   "Days since the last trade",
   "js"
  ],
@@ -849,6 +885,10 @@
  ],
  [
   "December",
+  "js"
+ ],
+ [
+  "deeper than usual for this profile",
   "js"
  ],
  [
@@ -1032,15 +1072,15 @@
   "js"
  ],
  [
-  "Enter your USDT wallet address.",
-  "js"
- ],
- [
   "Enter your password to log in, or leave it blank and we’ll email you a 6-digit code.",
   "js"
  ],
  [
   "Enter your password.",
+  "js"
+ ],
+ [
+  "Enter your USDT wallet address.",
   "js"
  ],
  [
@@ -1056,10 +1096,6 @@
   "js"
  ],
  [
-  "Every FTM video, and the people behind it.",
-  "js"
- ],
- [
   "Every channel we are on is worth one star a day.",
   "js"
  ],
@@ -1069,6 +1105,10 @@
  ],
  [
   "Every deposit and its dates.",
+  "js"
+ ],
+ [
+  "Every FTM video, and the people behind it.",
   "js"
  ],
  [
@@ -1109,6 +1149,186 @@
  ],
  [
   "Expired",
+  "js"
+ ],
+ [
+  "Face ID could not be turned on. Please try again.",
+  "js"
+ ],
+ [
+  "Face ID does not work inside this app. Open ftmwealthnation.com in your phone's browser (Safari or Chrome), log in, and turn it on there.",
+  "js"
+ ],
+ [
+  "Face ID login did not work. Log in with your email instead.",
+  "js"
+ ],
+ [
+  "Face ID login is off.",
+  "js"
+ ],
+ [
+  "Face ID login is on for this device.",
+  "js"
+ ],
+ [
+  "Face ID was cancelled or timed out. Tap the button to try again.",
+  "js"
+ ],
+ [
+  "Face ID was cancelled. Tap Turn on to try again.",
+  "js"
+ ],
+ [
+  "Feb",
+  "js"
+ ],
+ [
+  "February",
+  "js"
+ ],
+ [
+  "Figures come straight from the FTM engine.",
+  "js"
+ ],
+ [
+  "Find people to chat with",
+  "js"
+ ],
+ [
+  "Finish a channel and its star is yours.",
+  "js"
+ ],
+ [
+  "Finish a channel and its star is yours. All of a day’s stars pay the full {rate}.",
+  "js"
+ ],
+ [
+  "Finish every step on a channel and its star is yours.",
+  "js"
+ ],
+ [
+  "Finish the video before this one first.",
+  "js"
+ ],
+ [
+  "First, an FTM account",
+  "js"
+ ],
+ [
+  "Five quick questions so FTM can serve you better.",
+  "js"
+ ],
+ [
+  "Floating",
+  "js"
+ ],
+ [
+  "floating",
+  "js"
+ ],
+ [
+  "Follow",
+  "js"
+ ],
+ [
+  "Follow people to build your feed.",
+  "js"
+ ],
+ [
+  "Follow, like and share each one. We note every account you follow, so we know who to pay.",
+  "js"
+ ],
+ [
+  "followers",
+  "js"
+ ],
+ [
+  "Following",
+  "js"
+ ],
+ [
+  "following",
+  "js"
+ ],
+ [
+  "Follows you",
+  "js"
+ ],
+ [
+  "For your safety, we email you a link to change your password. Open it on any device and choose your new password there.",
+  "js"
+ ],
+ [
+  "For your security you were signed out. Log in again.",
+  "js"
+ ],
+ [
+  "Founding member",
+  "js"
+ ],
+ [
+  "From 13 months you can withdraw up to 20% of the amount you invested each year, from your profit share. At the end of the contract you receive your profit share minus what you withdrew, plus your deposit. If you withdraw nothing, you receive it all.",
+  "js"
+ ],
+ [
+  "From the day you joined to",
+  "js"
+ ],
+ [
+  "From the FTM Community",
+  "js"
+ ],
+ [
+  "From the high on",
+  "js"
+ ],
+ [
+  "From year 5, the rest: {}",
+  "js"
+ ],
+ [
+  "FTM affiliate programme",
+  "js"
+ ],
+ [
+  "FTM buys the account and FTM MACHINE trades it.",
+  "js"
+ ],
+ [
+  "FTM buys the account. You watch every trade and stop it whenever you want.",
+  "js"
+ ],
+ [
+  "FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.",
+  "js"
+ ],
+ [
+  "FTM checks the work on our own accounts. A step we cannot find is taken off again.",
+  "js"
+ ],
+ [
+  "FTM could not set up this account. Check your login details, then remove the account and add it again.",
+  "js"
+ ],
+ [
+  "FTM for people at work.",
+  "js"
+ ],
+ [
+  "FTM has emailed you a six-digit code. Type it to go on.",
+  "js"
+ ],
+ [
+  "FTM is briefly in maintenance. Try again in a few minutes.",
+  "js"
+ ],
+ [
+  "FTM is buying your account at the prop firm.",
+  "js"
+ ],
+ [
+  "FTM is logging in to your broker now.",
   "js"
  ],
  [
@@ -1168,54 +1388,6 @@
   "js"
  ],
  [
-  "FTM Support",
-  "js"
- ],
- [
-  "FTM affiliate programme",
-  "js"
- ],
- [
-  "FTM buys the account and FTM MACHINE trades it.",
-  "js"
- ],
- [
-  "FTM buys the account. You watch every trade and stop it whenever you want.",
-  "js"
- ],
- [
-  "FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.",
-  "js"
- ],
- [
-  "FTM checks the work on our own accounts. A step we cannot find is taken off again.",
-  "js"
- ],
- [
-  "FTM could not set up this account. Check your login details, then remove the account and add it again.",
-  "js"
- ],
- [
-  "FTM for people at work.",
-  "js"
- ],
- [
-  "FTM has emailed you a six-digit code. Type it to go on.",
-  "js"
- ],
- [
-  "FTM is briefly in maintenance. Try again in a few minutes.",
-  "js"
- ],
- [
-  "FTM is buying your account at the prop firm.",
-  "js"
- ],
- [
-  "FTM is logging in to your broker now.",
-  "js"
- ],
- [
   "FTM master account",
   "js"
  ],
@@ -1264,127 +1436,11 @@
   "js"
  ],
  [
+  "FTM Support",
+  "js"
+ ],
+ [
   "FTM trades",
-  "js"
- ],
- [
-  "Face ID could not be turned on. Please try again.",
-  "js"
- ],
- [
-  "Face ID does not work inside this app. Open ftmwealthnation.com in your phone's browser (Safari or Chrome), log in, and turn it on there.",
-  "js"
- ],
- [
-  "Face ID login did not work. Log in with your email instead.",
-  "js"
- ],
- [
-  "Face ID login is off.",
-  "js"
- ],
- [
-  "Face ID login is on for this device.",
-  "js"
- ],
- [
-  "Face ID was cancelled or timed out. Tap the button to try again.",
-  "js"
- ],
- [
-  "Face ID was cancelled. Tap Turn on to try again.",
-  "js"
- ],
- [
-  "Feb",
-  "js"
- ],
- [
-  "February",
-  "js"
- ],
- [
-  "Figures come straight from the FTM engine.",
-  "js"
- ],
- [
-  "Find people to chat with",
-  "js"
- ],
- [
-  "Finish a channel and its star is yours.",
-  "js"
- ],
- [
-  "Finish a channel and its star is yours. All of a day’s stars pay the full {rate}.",
-  "js"
- ],
- [
-  "Finish the video before this one first.",
-  "js"
- ],
- [
-  "First, an FTM account",
-  "js"
- ],
- [
-  "Five quick questions so FTM can serve you better.",
-  "js"
- ],
- [
-  "Floating",
-  "js"
- ],
- [
-  "Follow",
-  "js"
- ],
- [
-  "Follow people to build your feed.",
-  "js"
- ],
- [
-  "Follow, like and share each one. We note every account you follow, so we know who to pay.",
-  "js"
- ],
- [
-  "Following",
-  "js"
- ],
- [
-  "Follows you",
-  "js"
- ],
- [
-  "For your safety, we email you a link to change your password. Open it on any device and choose your new password there.",
-  "js"
- ],
- [
-  "For your security you were signed out. Log in again.",
-  "js"
- ],
- [
-  "Founding member",
-  "js"
- ],
- [
-  "From 13 months you can withdraw up to 20% of the amount you invested each year, from your profit share. At the end of the contract you receive your profit share minus what you withdrew, plus your deposit. If you withdraw nothing, you receive it all.",
-  "js"
- ],
- [
-  "From the FTM Community",
-  "js"
- ],
- [
-  "From the day you joined to",
-  "js"
- ],
- [
-  "From the high on",
-  "js"
- ],
- [
-  "From year 5, the rest: {}",
   "js"
  ],
  [
@@ -1416,11 +1472,11 @@
   "js"
  ],
  [
-  "Get FTM notifications on your phone",
+  "Get a notification on this device for:",
   "js"
  ],
  [
-  "Get a notification on this device for:",
+  "Get FTM notifications on your phone",
   "js"
  ],
  [
@@ -1433,10 +1489,6 @@
  ],
  [
   "Growth",
-  "js"
- ],
- [
-  "HK50",
   "js"
  ],
  [
@@ -1464,6 +1516,10 @@
   "js"
  ],
  [
+  "HK50",
+  "js"
+ ],
+ [
   "How every month and every market has performed.",
   "js"
  ],
@@ -1476,11 +1532,11 @@
   "js"
  ],
  [
-  "How the FTM account has grown.",
+  "How the closed trades are spread across markets.",
   "js"
  ],
  [
-  "How the closed trades are spread across markets.",
+  "How the FTM account has grown.",
   "js"
  ],
  [
@@ -1528,6 +1584,10 @@
   "js"
  ],
  [
+  "in this period",
+  "js"
+ ],
+ [
   "In year 2: {}",
   "js"
  ],
@@ -1552,11 +1612,11 @@
   "js"
  ],
  [
-  "Invest your payable commission in FTM instead of a USDT payout?",
+  "Invest your payable commission in FTM instead of a payout?",
   "js"
  ],
  [
-  "Invest your payable commission in FTM instead of a payout?",
+  "Invest your payable commission in FTM instead of a USDT payout?",
   "js"
  ],
  [
@@ -1617,6 +1677,10 @@
  ],
  [
   "Just now",
+  "js"
+ ],
+ [
+  "just now",
   "js"
  ],
  [
@@ -1692,6 +1756,10 @@
   "js"
  ],
  [
+  "Leave a comment on the post first.",
+  "js"
+ ],
+ [
   "Letter from FTM",
   "js"
  ],
@@ -1708,7 +1776,15 @@
   "js"
  ],
  [
+  "Like it on the post first.",
+  "js"
+ ],
+ [
   "Like, comment, share and repost while you are there.",
+  "js"
+ ],
+ [
+  "liked your post.",
   "js"
  ],
  [
@@ -1825,10 +1901,6 @@
  ],
  [
   "Lowest point",
-  "js"
- ],
- [
-  "MT5 account",
   "js"
  ],
  [
@@ -1957,6 +2029,10 @@
  ],
  [
   "Most wins in a row",
+  "js"
+ ],
+ [
+  "MT5 account",
   "js"
  ],
  [
@@ -2164,6 +2240,10 @@
   "js"
  ],
  [
+  "not traded yet",
+  "js"
+ ],
+ [
   "Not yet",
   "js"
  ],
@@ -2220,6 +2300,10 @@
   "js"
  ],
  [
+  "Now do these on the post",
+  "js"
+ ],
+ [
   "Now do these on {net}, then tap each one.",
   "js"
  ],
@@ -2237,6 +2321,18 @@
  ],
  [
   "October",
+  "js"
+ ],
+ [
+  "of every payment, the first and every renewal",
+  "js"
+ ],
+ [
+  "of FTM",
+  "js"
+ ],
+ [
+  "off the first payment for your customers with your code",
   "js"
  ],
  [
@@ -2260,7 +2356,19 @@
   "js"
  ],
  [
+  "on {} deposited",
+  "js"
+ ],
+ [
+  "on {} starting balance",
+  "js"
+ ],
+ [
   "Once a year, in months 13, 25, 37 and 49, you can withdraw 20% of the profit share you have built up. At the end of year 5 you receive your capital and all remaining profit share. If you withdraw nothing, you receive it all then.",
+  "js"
+ ],
+ [
+  "once, forever",
   "js"
  ],
  [
@@ -2269,6 +2377,14 @@
  ],
  [
   "One month after your plan ends you are logged out until you renew.",
+  "js"
+ ],
+ [
+  "one payment",
+  "js"
+ ],
+ [
+  "One tap and your place is open. Today already counts.",
   "js"
  ],
  [
@@ -2312,6 +2428,10 @@
   "js"
  ],
  [
+  "Open it in FTM Community",
+  "js"
+ ],
+ [
   "Open my email",
   "js"
  ],
@@ -2329,6 +2449,10 @@
  ],
  [
   "Open the menu ⋮ next to your account and choose Trade on this account.",
+  "js"
+ ],
+ [
+  "Open the post on {}",
   "js"
  ],
  [
@@ -2372,6 +2496,10 @@
   "js"
  ],
  [
+  "over {} years",
+  "js"
+ ],
+ [
   "Own trades",
   "js"
  ],
@@ -2385,6 +2513,14 @@
  ],
  [
   "Paid every day",
+  "js"
+ ],
+ [
+  "paid every month, 30 days after each payment",
+  "js"
+ ],
+ [
+  "paid in crypto every month from €50, 30 days after each payment",
   "js"
  ],
  [
@@ -2452,10 +2588,6 @@
   "js"
  ],
  [
-  "PayPal email",
-  "js"
- ],
- [
   "Payable",
   "js"
  ],
@@ -2516,11 +2648,19 @@
   "js"
  ],
  [
+  "PayPal email",
+  "js"
+ ],
+ [
   "Pending",
   "js"
  ],
  [
   "Pending commissions become payable 30 days after the payment. We pay every month from €50.",
+  "js"
+ ],
+ [
+  "per year",
   "js"
  ],
  [
@@ -2620,6 +2760,10 @@
   "js"
  ],
  [
+  "posted:",
+  "js"
+ ],
+ [
   "Posting is for subscribers. You can read, like and follow.",
   "js"
  ],
@@ -2700,11 +2844,11 @@
   "js"
  ],
  [
-  "Put your payable commission into your FTM investment instead of a USDT payout. It is added to your Investment page at once.",
+  "Put your payable commission into your FTM investment instead of a payout. It is added to your Investment page at once.",
   "js"
  ],
  [
-  "Put your payable commission into your FTM investment instead of a payout. It is added to your Investment page at once.",
+  "Put your payable commission into your FTM investment instead of a USDT payout. It is added to your Investment page at once.",
   "js"
  ],
  [
@@ -3004,11 +3148,11 @@
   "js"
  ],
  [
-  "Share of FTM income",
+  "Share of closed trades that ended in profit.",
   "js"
  ],
  [
-  "Share of closed trades that ended in profit.",
+  "Share of FTM income",
   "js"
  ],
  [
@@ -3048,11 +3192,23 @@
   "js"
  ],
  [
+  "since {}",
+  "js"
+ ],
+ [
   "Six-digit code",
   "js"
  ],
  [
+  "smaller than usual for this profile",
+  "js"
+ ],
+ [
   "Smileys",
+  "js"
+ ],
+ [
+  "so far",
   "js"
  ],
  [
@@ -3084,6 +3240,10 @@
   "js"
  ],
  [
+  "Stars in total",
+  "js"
+ ],
+ [
   "Stars today",
   "js"
  ],
@@ -3093,6 +3253,10 @@
  ],
  [
   "Started",
+  "js"
+ ],
+ [
+  "started following you.",
   "js"
  ],
  [
@@ -3168,6 +3332,10 @@
   "js"
  ],
  [
+  "Take my place",
+  "js"
+ ],
+ [
   "Take out profit you are eligible for.",
   "js"
  ],
@@ -3180,15 +3348,19 @@
   "js"
  ],
  [
+  "Tap a sticker to send it.",
+  "js"
+ ],
+ [
   "Tap Watch. FTM’s post opens on that channel, where you like, comment, share and repost.",
   "js"
  ],
  [
-  "Tap Watch. Today’s FTM videos play one after another, and you cannot skip.",
+  "Tap Watch. FTM’s post opens on that channel.",
   "js"
  ],
  [
-  "Tap a sticker to send it.",
+  "Tap Watch. Today’s FTM videos play one after another, and you cannot skip.",
   "js"
  ],
  [
@@ -3208,14 +3380,6 @@
   "js"
  ],
  [
-  "Thank you. Your FTM MACHINE subscription is active and your client area is being set up.",
-  "js"
- ],
- [
-  "Thank you. Your KYC is complete.",
-  "js"
- ],
- [
   "Thank you. Your application is in. We answer within 24 hours.",
   "js"
  ],
@@ -3229,6 +3393,14 @@
  ],
  [
   "Thank you. Your deposit has been received and your investor client area is being set up.",
+  "js"
+ ],
+ [
+  "Thank you. Your FTM MACHINE subscription is active and your client area is being set up.",
+  "js"
+ ],
+ [
+  "Thank you. Your KYC is complete.",
   "js"
  ],
  [
@@ -3316,11 +3488,11 @@
   "js"
  ],
  [
-  "That transaction is not a USDT payment to FTM.",
+  "That transaction is not a payment to FTM.",
   "js"
  ],
  [
-  "That transaction is not a payment to FTM.",
+  "That transaction is not a USDT payment to FTM.",
   "js"
  ],
  [
@@ -3329,14 +3501,6 @@
  ],
  [
   "That way of paying is not available right now. Use the card or USDT.",
-  "js"
- ],
- [
-  "The FTM master account traded today, but no trade opened on your account. If this happens again tomorrow, reply to this email or ask us in Ask here and we will check your connection.",
-  "js"
- ],
- [
-  "The FTM master account traded today. FTM MACHINE sizes every trade to your balance, and on an account of {} some trades come out smaller than your broker's smallest size (0.01 lot). FTM MACHINE then skips the trade rather than take more risk than your profile allows.",
   "js"
  ],
  [
@@ -3376,6 +3540,14 @@
   "js"
  ],
  [
+  "The FTM master account traded today, but no trade opened on your account. If this happens again tomorrow, reply to this email or ask us in Ask here and we will check your connection.",
+  "js"
+ ],
+ [
+  "The FTM master account traded today. FTM MACHINE sizes every trade to your balance, and on an account of {} some trades come out smaller than your broker's smallest size (0.01 lot). FTM MACHINE then skips the trade rather than take more risk than your profile allows.",
+  "js"
+ ],
+ [
   "The largest fall from a high point to a low point. Withdrawals are not counted as losses.",
   "js"
  ],
@@ -3392,11 +3564,11 @@
   "js"
  ],
  [
-  "The live USD rate is not available right now. Try again in a minute.",
+  "The live rate is not available right now. Try again in a minute.",
   "js"
  ],
  [
-  "The live rate is not available right now. Try again in a minute.",
+  "The live USD rate is not available right now. Try again in a minute.",
   "js"
  ],
  [
@@ -3496,11 +3668,11 @@
   "js"
  ],
  [
-  "This is not a valid USDT address for the chosen network.",
+  "This is not a valid address for the chosen network.",
   "js"
  ],
  [
-  "This is not a valid address for the chosen network.",
+  "This is not a valid USDT address for the chosen network.",
   "js"
  ],
  [
@@ -3632,6 +3804,10 @@
   "js"
  ],
  [
+  "trade",
+  "js"
+ ],
+ [
   "Trade closed in profit",
   "js"
  ],
@@ -3665,6 +3841,10 @@
  ],
  [
   "Trades",
+  "js"
+ ],
+ [
+  "trades",
   "js"
  ],
  [
@@ -3768,19 +3948,7 @@
   "js"
  ],
  [
-  "US Tech 100",
-  "js"
- ],
- [
-  "USD/JPY",
-  "js"
- ],
- [
-  "USDT payout wallet",
-  "js"
- ],
- [
-  "USDT wallet address",
+  "typing…",
   "js"
  ],
  [
@@ -3804,6 +3972,14 @@
   "js"
  ],
  [
+  "updated their profile photo.",
+  "js"
+ ],
+ [
+  "updated their profile.",
+  "js"
+ ],
+ [
   "Updated {}",
   "js"
  ],
@@ -3824,6 +4000,22 @@
   "js"
  ],
  [
+  "US Tech 100",
+  "js"
+ ],
+ [
+  "USD/JPY",
+  "js"
+ ],
+ [
+  "USDT payout wallet",
+  "js"
+ ],
+ [
+  "USDT wallet address",
+  "js"
+ ],
+ [
   "Use a real email address you can read; temporary addresses are not accepted.",
   "js"
  ],
@@ -3833,6 +4025,10 @@
  ],
  [
   "Uses about {} of the daily loss the prop firm allows.",
+  "js"
+ ],
+ [
+  "usual for this profile",
   "js"
  ],
  [
@@ -3921,6 +4117,10 @@
  ],
  [
   "Watch it to the end and the star is counted by itself.",
+  "js"
+ ],
+ [
+  "Watch it to the end, then like it, comment on it, share it and repost it there.",
   "js"
  ],
  [
@@ -4064,6 +4264,10 @@
   "js"
  ],
  [
+  "win",
+  "js"
+ ],
+ [
   "Win rate",
   "js"
  ],
@@ -4081,6 +4285,10 @@
  ],
  [
   "Wins",
+  "js"
+ ],
+ [
+  "wins",
   "js"
  ],
  [
@@ -4120,6 +4328,10 @@
   "js"
  ],
  [
+  "won",
+  "js"
+ ],
+ [
   "Works with FTM MACHINE",
   "js"
  ],
@@ -4148,14 +4360,6 @@
   "js"
  ],
  [
-  "YOU",
-  "js"
- ],
- [
-  "YTD",
-  "js"
- ],
- [
   "Year",
   "js"
  ],
@@ -4169,6 +4373,10 @@
  ],
  [
   "Yesterday",
+  "js"
+ ],
+ [
+  "YOU",
   "js"
  ],
  [
@@ -4276,46 +4484,6 @@
   "js"
  ],
  [
-  "Your Earn daily place is closed. Everything you earned is still here.",
-  "js"
- ],
- [
-  "Your Earn daily place is not open yet.",
-  "js"
- ],
- [
-  "Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.",
-  "js"
- ],
- [
-  "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
-  "js"
- ],
- [
-  "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
-  "js"
- ],
- [
-  "Your FTM plan does not include connecting a trading account. Choose a plan to continue.",
-  "js"
- ],
- [
-  "Your FTM plan ended on {} and the one-month grace period is over. Renew with the same email to log in again.",
-  "js"
- ],
- [
-  "Your FTM plan ends soon",
-  "js"
- ],
- [
-  "Your FTM plan has ended",
-  "js"
- ],
- [
-  "Your FTM shares",
-  "js"
- ],
- [
   "Your account cannot connect a trading account right now. Contact support.",
   "js"
  ],
@@ -4408,7 +4576,47 @@
   "js"
  ],
  [
+  "Your Earn daily place is closed. Everything you earned is still here.",
+  "js"
+ ],
+ [
+  "Your Earn daily place is not open yet.",
+  "js"
+ ],
+ [
+  "Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.",
+  "js"
+ ],
+ [
   "Your figures",
+  "js"
+ ],
+ [
+  "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
+  "js"
+ ],
+ [
+  "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
+  "js"
+ ],
+ [
+  "Your FTM plan does not include connecting a trading account. Choose a plan to continue.",
+  "js"
+ ],
+ [
+  "Your FTM plan ended on {} and the one-month grace period is over. Renew with the same email to log in again.",
+  "js"
+ ],
+ [
+  "Your FTM plan ends soon",
+  "js"
+ ],
+ [
+  "Your FTM plan has ended",
+  "js"
+ ],
+ [
+  "Your FTM shares",
   "js"
  ],
  [
@@ -4472,6 +4680,10 @@
   "js"
  ],
  [
+  "Your place is open. Today already counts.",
+  "js"
+ ],
+ [
   "Your plan ended on {}. You can still log in until {}.",
   "js"
  ],
@@ -4512,11 +4724,11 @@
   "js"
  ],
  [
-  "Your share of the FTM account",
+  "Your share of the company",
   "js"
  ],
  [
-  "Your share of the company",
+  "Your share of the FTM account",
   "js"
  ],
  [
@@ -4548,167 +4760,7 @@
   "js"
  ],
  [
-  "a month",
-  "js"
- ],
- [
-  "a year",
-  "js"
- ],
- [
-  "account",
-  "js"
- ],
- [
-  "attempt {}",
-  "js"
- ],
- [
-  "candles",
-  "js"
- ],
- [
-  "commented:",
-  "js"
- ],
- [
-  "day left",
-  "js"
- ],
- [
-  "days left",
-  "js"
- ],
- [
-  "deeper than usual for this profile",
-  "js"
- ],
- [
-  "floating",
-  "js"
- ],
- [
-  "followers",
-  "js"
- ],
- [
-  "following",
-  "js"
- ],
- [
-  "in this period",
-  "js"
- ],
- [
-  "just now",
-  "js"
- ],
- [
-  "liked your post.",
-  "js"
- ],
- [
-  "not traded yet",
-  "js"
- ],
- [
-  "of FTM",
-  "js"
- ],
- [
-  "of every payment, the first and every renewal",
-  "js"
- ],
- [
-  "off the first payment for your customers with your code",
-  "js"
- ],
- [
-  "on {} deposited",
-  "js"
- ],
- [
-  "on {} starting balance",
-  "js"
- ],
- [
-  "once, forever",
-  "js"
- ],
- [
-  "one payment",
-  "js"
- ],
- [
-  "over {} years",
-  "js"
- ],
- [
-  "paid every month, 30 days after each payment",
-  "js"
- ],
- [
-  "paid in crypto every month from €50, 30 days after each payment",
-  "js"
- ],
- [
-  "per year",
-  "js"
- ],
- [
-  "posted:",
-  "js"
- ],
- [
-  "since {}",
-  "js"
- ],
- [
-  "smaller than usual for this profile",
-  "js"
- ],
- [
-  "so far",
-  "js"
- ],
- [
-  "started following you.",
-  "js"
- ],
- [
-  "trade",
-  "js"
- ],
- [
-  "trades",
-  "js"
- ],
- [
-  "typing…",
-  "js"
- ],
- [
-  "updated their profile photo.",
-  "js"
- ],
- [
-  "updated their profile.",
-  "js"
- ],
- [
-  "usual for this profile",
-  "js"
- ],
- [
-  "win",
-  "js"
- ],
- [
-  "wins",
-  "js"
- ],
- [
-  "won",
+  "YTD",
   "js"
  ],
  [
@@ -4725,10 +4777,6 @@
  ],
  [
   "{pct}% of every euro FTM takes",
-  "js"
- ],
- [
-  "{} USDT received so far. Send the remaining {} USDT.",
   "js"
  ],
  [
@@ -4877,6 +4925,10 @@
  ],
  [
   "{} trades closed this week.",
+  "js"
+ ],
+ [
+  "{} USDT received so far. Send the remaining {} USDT.",
   "js"
  ],
  [

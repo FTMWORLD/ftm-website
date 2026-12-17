@@ -1191,6 +1191,16 @@
   "date": "2026-12-17",
   "text": "On phones the trust engine's three filters and the footer links now sit in even rows, and Download statement runs the full width of its line."
  },
-  {"date": "2026-12-17", "text": "The music on the website now follows the day: on a country's national day, at Christmas, at Eid or at a New Year, FTM plays a calm piece made for that day, and on a day when several great things happen at once the home page and the client area each carry their own."},
-  {"on": "2026-12-17", "what": "On a country's national day FTM now plays that country's own anthem, played by FTM itself: France on the 14th of July, the United States on the 4th of July, India on its Republic Day and its Independence Day, and the United Kingdom's whenever it is chosen. Only anthems whose music is free of copyright, and never a recording."}
+ {
+  "date": "2026-12-17",
+  "text": "The music on the website now follows the day: on a country's national day, at Christmas, at Eid or at a New Year, FTM plays a calm piece made for that day, and on a day when several great things happen at once the home page and the client area each carry their own."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "On a country's national day FTM now plays that country's own anthem, played by FTM itself: France on the 14th of July, the United States on the 4th of July, India on its Republic Day and its Independence Day, and the United Kingdom's whenever it is chosen. Only anthems whose music is free of copyright, and never a recording."
+ },
+ {
+  "on": "2026-12-17",
+  "what": "In Subscribe and earn, a star is now the whole task on a channel: watch the video to the end, then like it, comment on it, share it and repost it there. On FTM Community the like and the comment are read from the post itself. Your place opens the moment you take it, with nobody to wait for, and the card now shows your stars in total."
+ }
 ]

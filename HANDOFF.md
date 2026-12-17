@@ -209,6 +209,45 @@ paid for the day.
 - Test: `.github/tests/earn-daily.js` (the arithmetic, the member door and every no-skipping rule, the
   staff ops and permissions, the page, the cards and the player at 1440/390/360). It replaces
   `data/community-schedule.json` with its own plan, so it never depends on what we happen to be posting.
+## 00m. Sub-Earn, 17 December 2026: a star is the whole task, and nobody waits
+
+Two owner instructions of 17 December, both in `api/_lib/earnday.js`, `api/v1/customer/earn-daily.js` and the
+Earn daily script in `index.html`. Test: `.github/tests/earn-daily.js`.
+
+- "Each of those media accounts, first of all, should also have the person should repost, share, like,
+  comment, and as well watch the video." A star is now every step the channel has, not one watch:
+  `stepsFor(k)` = `['watch'].concat(NETWORKS[k].acts)`, and `starsOn` only gives the star when every step is
+  done on every video of that day. The player has two stages: the video and the Watch link first, then the
+  step buttons and a link back to the post.
+- ON FTM COMMUNITY THE MACHINE CHECKS IT. `onOurFeed()` reads the day's post out of `posts.json` in the
+  private bucket and looks for the member's own `mid` in `lk` (likes) and `c` (comments); the step is
+  refused with `LIKE_IT_FIRST` / `COMMENT_FIRST` until it is really there, and is recorded as `state:'auto'`.
+  Everything on another network is `state:'declared'` and a reviewer can still take it back. Nothing we
+  cannot read is ever called proof.
+- "My approval should never hold any application." There is no `pending` status any more: `cleanPerson`
+  maps anything that is not `paused` or `ended` to `active`, `join` writes `active` and the welcome email
+  says the place is open and today already counts. The console's Sub-Earn pane shows "New this week ·
+  nobody waits for you" instead of an approvals queue; an owner can still pause or end a place afterwards.
+- The card shows STARS IN TOTAL next to the day's figures, so a member can see what they have built up.
+
+## 00n. The staff board: red points, not a band (17 December 2026)
+
+Owner, 17 December: "Two things need attention. Remove it. Open problems. Remove that stuff there... you can
+have it as red points there... so that the other down parts can come up also, so that I can also be able to
+see the Growth graph. And that graph, make the candles in green."
+
+- The red band at the top of the board is gone. Anything needing attention is now a red point, exactly like
+  the green points that mark something new: `.app-nav-item.has-alert::after` on the gold FTM staff item in
+  the client-area menu, and `.stf-dot[data-dot="..."]` at the far side of that section's own name inside the
+  console (`marks()` in `ftm-staff.js`). A red point stays until the problem is fixed; it is not cleared by
+  opening the page, unlike the green one.
+- So the menu can carry the point without the console being open, `crawl()` now stores `attention` (the
+  number of problems) on the cached crawl, and `op:'pulse'` returns it with one read and no crawl.
+- The growth candles are green (`#34d07f` to `#16a34a`).
+- Fixed while there: `F.pdFill` filled EVERY `select.pd-sel`, including the Growth card's own "Who"
+  drop-down, which is why the board showed two identical "All time" boxes and no way to choose who. It now
+  fills `select.pd-sel[data-pd]` only.
+
 ## 00i. Everything a member has with FTM, and the founding members (15 December 2026)
 Owner, 15 December: "portfolio should show the total money you have from different places ... from FTM shares, from
 FTM affiliates, from FTM Pro, from FTM staff ... If not, it shows 0 ... It shows everything, categorizing them", and

@@ -13,7 +13,8 @@
    POST {action:'join', name, handles}             apply. Pending until FTM opens the place.
    POST {action:'handles', handles}                change my usernames
    POST {action:'watched', net, vid, secs}         I opened FTM's post there and stayed to the end
-   POST {action:'undo', net, vid}                  take back something I said today
+   POST {action:'step', net, vid, step}            I liked / commented / shared / reposted it there
+   POST {action:'undo', net, vid, step}            take back something I said today
 
    The rules the server keeps, whatever the page sends:
      - only my own rows, only for today, only while my place is open;
@@ -25,9 +26,24 @@
    ended; a visit to somebody else's network is recorded as said, and a reviewer can reject it. NOTHING here
    tells a member what a star is worth: the pot is FTM's own figure (api/_lib/earnday.js). */
 
+const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 const { verifyCustomer } = require('../../_lib/engineClient');
 const E = require('../../_lib/earnday');
+const P = require('../../_lib/push');
+
+/* Did this member really like, or really comment on, FTM's own post of that video on the FTM Community feed?
+   The feed names a member the way the community itself does (api/v1/community.js midOf), so the answer is read
+   from the feed's own rows, never from what the page says. */
+async function onOurFeed(admin, user, vid, step) {
+  const key = crypto.createHmac('sha256', String(process.env.SUPABASE_SERVICE_ROLE_KEY || '')).update('ftm-community-v1').digest();
+  const mid = crypto.createHmac('sha256', key).update(String(user.id)).digest('hex').slice(0, 16);
+  const feed = await P.read(admin, 'posts.json', { posts: [] });
+  const post = (feed.posts || []).filter(x => x && x.sched === vid)[0];
+  if (!post) return false;
+  if (step === 'like') return (post.lk || []).indexOf(mid) !== -1;
+  return (post.c || []).some(c => c && c.a === mid);
+}
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'METHOD_NOT_ALLOWED' });
@@ -59,18 +75,20 @@ module.exports = async function handler(req, res) {
     if (act === 'join') {
       if (me()) return res.status(200).json(E.dashboard(doc, email));
       const now = new Date().toISOString();
+      /* Owner 17 December 2026: "my approval should never hold any application ... I want people to open an
+         account." The place is open the moment it is asked for; the console can pause or end it afterwards. */
       doc.people.push({
         email, name: String(b.name || user.name || '').trim().slice(0, 80), handles: readHandles(b.handles),
-        status: 'pending', joined: now, told: now
+        status: 'active', joined: now, told: now, welcomed: now
       });
       await E.write(admin, doc);
       /* Owner 15 December 2026: "I didn't get any email that says congratulations, you'll be registered for
          ... Such emails should exist." So the application is answered at once, by email. */
       try {
         await require('../../_lib/notices').custom(admin, user, {
-          subject: 'FTM has your Sub-Earn application',
-          title: 'Your Sub-Earn application is with FTM',
-          text: 'Thank you. FTM has your application for Subscribe and earn.\n\nWe open each place by hand, and your first day starts the day we open it. You will get an email the moment it is open.\n\nNothing else is needed from you.',
+          subject: 'Your Sub-Earn place is open',
+          title: 'Your Sub-Earn place is open',
+          text: 'Welcome. Your place in Subscribe and earn is open, and today already counts.\n\nEvery channel FTM is on is worth one star a day: open FTM\u2019s post there, watch it to the end, then like it, comment on it, share it and repost it. Finish a channel and its star is yours.\n\nFTM puts up the same amount every day and shares it between every star earned that day. Your money is in your client area, under Sub-Earn.',
           button: 'Open Sub-Earn', link: 'https://www.ftmwealthnation.com/?open=earn'
         });
       } catch (e) { console.error('FTM earn-daily apply mail:', String(e && e.message || e).slice(0, 120)); }
@@ -95,18 +113,40 @@ module.exports = async function handler(req, res) {
       const at = list.findIndex(v => v.id === id);
       if (at === -1) return res.status(400).json({ ok: false, error: 'NOT_TODAYS_VIDEO' });
 
-      const mine = s => s.email === email && s.date === date && s.net === net && s.vid === id && s.step === 'watch';
+      const step = E.STEPS.indexOf(String(b.step || '')) !== -1 ? String(b.step) : 'watch';
+      const mine = st => s => s.email === email && s.date === date && s.net === net && s.vid === id && s.step === st;
+      const did = (st, v) => doc.steps.some(s => s.email === email && s.date === date && s.net === net && s.vid === (v || id) && s.step === st && s.state !== 'rejected');
 
       if (act === 'undo') {
         const before = doc.steps.length;
-        doc.steps = doc.steps.filter(s => !(mine(s) && s.state === 'declared'));
+        doc.steps = doc.steps.filter(s => !(mine(step)(s) && s.state === 'declared'));
         if (doc.steps.length !== before) await E.write(admin, doc);
         return res.status(200).json(E.dashboard(doc, email));
       }
 
+      /* Everything but the watching happens on FTM's post: liking it, commenting on it, sharing it, reposting
+         it. On the FTM Community feed those are ours, so a machine reads the feed and only records what is
+         really there (owner 17 December 2026: "they should open it in the FTM community page so they can be
+         able to like, comment, and share"). On somebody else's network no API will tell us, so it is what the
+         member says, and a reviewer can reject it. */
+      if (act === 'step') {
+        if (step === 'watch') return res.status(400).json({ ok: false, error: 'STEP_UNKNOWN' });
+        if (E.stepsFor(net).indexOf(step) === -1) return res.status(400).json({ ok: false, error: 'STEP_UNKNOWN' });
+        if (!did('watch')) return res.status(400).json({ ok: false, error: 'WATCH_IT_FIRST' });
+        if (doc.steps.some(mine(step))) return res.status(200).json(E.dashboard(doc, email));
+        let state = 'declared';
+        if ((E.netOf(net) || {}).ours && (step === 'like' || step === 'comment')) {
+          const real = await onOurFeed(admin, user, id, step).catch(() => null);
+          if (real !== true) return res.status(400).json({ ok: false, error: step === 'like' ? 'LIKE_IT_FIRST' : 'COMMENT_FIRST' });
+          state = 'auto';
+        }
+        doc.steps.push(E.cleanStep({ email, date, net, vid: id, step, state, at: new Date().toISOString(), by: state === 'auto' ? 'ftm' : email }));
+        await E.write(admin, doc);
+        return res.status(200).json(E.dashboard(doc, email));
+      }
+
       /* No skipping: every earlier video of the day must be watched on this channel first. */
-      const have = v => doc.steps.some(s => s.email === email && s.date === date && s.net === net && s.vid === v && s.step === 'watch' && s.state !== 'rejected');
-      for (let i = 0; i < at; i++) { if (!have(list[i].id)) return res.status(400).json({ ok: false, error: 'EARLIER_VIDEO_FIRST' }); }
+      for (let i = 0; i < at; i++) { if (!did('watch', list[i].id)) return res.status(400).json({ ok: false, error: 'EARLIER_VIDEO_FIRST' }); }
 
       /* The screen says how long the member was with the post. Shorter than the video is not watching it:
          `dur` is what our own copy of that video lasts. Where the page knows it, that is the bar (a short
@@ -116,7 +156,7 @@ module.exports = async function handler(req, res) {
       const dur = Math.max(0, Math.round(Number(b.dur) || 0));
       const need = dur > 0 ? Math.max(4, Math.min(dur, 600) - 2) : E.MIN_WATCH;
       if (secs < need) return res.status(400).json({ ok: false, error: 'NOT_WATCHED', need: need });
-      if (doc.steps.some(mine)) return res.status(200).json(E.dashboard(doc, email));
+      if (doc.steps.some(mine('watch'))) return res.status(200).json(E.dashboard(doc, email));
 
       /* Our own feed is checked by a machine, because our own player says when the video ended. A visit to
          somebody else's network is what the member says, and the console shows every one for a spot check. */

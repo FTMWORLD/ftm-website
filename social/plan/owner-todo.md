@@ -251,3 +251,10 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   staff console changing who owns FTM, the board, who works for FTM, what FTM pays or writing to every
   member at once. Nothing for you to do now; just know the code arrives at ftm@ftmwealthnation.com and is
   good for 10 minutes. Tell me if you want any of those taken off the list.
+- ⬜ **New: Sub-Earn opens by itself now (17 Dec 2026).** Nobody waits for your approval any more: a place opens
+  the moment a person takes it, and the day counts at once. If you ever want somebody out, Pause or End them in
+  FTM staff > Sub-Earn. Also: one star is now the whole task on a channel (watch, like, comment, share, repost),
+  so it is no longer a star for one watch, and on FTM Community the site itself checks the like and the comment.
+- ⬜ **New: the board page is cleared (17 Dec 2026).** The red "things need attention" band is gone. Anything that
+  needs you is a red point on FTM staff in the menu and beside the section's own name, the Growth graph now sits
+  right under the four figures, and its candles are green. Open it and tell me if anything else should come up.

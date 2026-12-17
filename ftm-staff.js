@@ -58,7 +58,7 @@
     view=document.createElement('section'); view.className='app-view stf'; view.dataset.view='staff'; view.hidden=true; view.setAttribute('translate','no');
     var tabs=TABS.filter(function(t){ if(t[0]==='shareholders') return CAN('shares')||CAN('shares_view'); if(t[0]==='finance') return CAN('finance'); return true; });
     view.innerHTML='<div class="app-main stf-main"><div class="stf-bar"><button type="button" class="stf-menu" id="stfMenu" aria-expanded="false" aria-controls="stfTabs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="stfMenuT">Board</span><i class="stf-fc" aria-hidden="true"></i></button>'+
-      '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+(t[0]==='problems'?'<em id="stfPbN" hidden></em>':'')+'</button>'; }).join('')+'</nav>'+
+      '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+'<em class="stf-dot" data-dot="'+t[0]+'" hidden aria-label="Needs attention"></em>'+'</button>'; }).join('')+'</nav>'+
       '<span class="stf-badge"><i class="stf-live"></i>'+(ROLE==='owner'?'Owner':ROLE==='support'?'Support':'Staff')+'</span></div>'+
       '<div class="stf-shell">'+
       '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','tech','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
@@ -216,9 +216,11 @@
         K.map(function(k){ var p=pay[k]||0; return '<tr><td><b>'+esc(k)+'</b></td><td>'+n0(o[k])+'</td><td>'+n0(p)+'</td><td>'+(o[k]?Math.round(p/o[k]*1000)/10:0)+'%</td></tr>'; }).join('')+
         '</tbody></table></div>':'<p class="stf-note">No sign-ups in this period.</p>')+'</div>';
   }
+  function marks(n){ n=+n||0; if(nav) nav.classList.toggle('has-alert',n>0);
+    var d=view&&view.querySelector('.stf-dot[data-dot="problems"]'); if(d){ d.hidden=!n; d.setAttribute('aria-label',n+' thing'+(n===1?'':'s')+' need attention'); } }
   function render(){
     if(!D||!view) return; var s=D.stats, pb=D.problems||[];
-    var n=$('#stfPbN'); if(n){ n.hidden=!pb.length; n.textContent=pb.length; }
+    marks(pb.length);
     var eurTot=0, eurOk=true, ccy=Object.keys(D.money||{});
     ccy.forEach(function(c){ var v=toEUR(D.money[c].equity,c); if(v==null) eurOk=false; else eurTot+=v; });
     var rev=D.payments, rP=PR('spay','month'), payL=rev&&rev.list?rev.list.filter(function(p){ return inP(rP,p.at); }):null, revM=rev?(payL?sumCur(payL):(Object.keys(rev.mtd).map(function(c){ return m2(rev.mtd[c],c); }).join(' + ')||'EUR 0.00')):'Stripe key not set';
@@ -230,7 +232,6 @@
     pane('board').innerHTML=
       '<div class="stf-upd"><span><i class="stf-live"></i>Updated '+esc(ago(D.at))+' · engine read in '+((D.crawl_ms||0)/1000).toFixed(1)+' s</span><button type="button" class="btn btn-sm btn-dark" data-a="refresh">Refresh now</button></div>'+
       '<div class="stf-hero">'+hero.map(function(h){ return '<div><span>'+esc(h[0])+'</span><b class="fz-nw">'+esc(h[1])+'</b><small>'+esc(h[2])+'</small></div>'; }).join('')+'</div>'+
-      (pb.length?'<button type="button" class="stf-alert" data-a="tab" data-t="problems"><b>'+pb.length+' thing'+(pb.length===1?'':'s')+' need attention</b><span>Open Problems</span></button>':'<div class="stf-alert ok"><b>No problems found</b><span>Every paying customer is connected and trading.</span></div>')+
       growCard()+
       seatsCard()+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Company figures</h3>'+(EV?PDS('sfig'):'')+'</div><div class="stf-tiles">'+(tilesP||tiles).map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>'+
@@ -927,7 +928,8 @@
     var m=function(v){ return '€'+(+v||0).toFixed(2); }, fin=CAN('finance');
     var P=j.people||[], NETS=j.networks||[], live=j.live||[], vids=j.today||[];
     var nm=function(k){ var n=NETS.filter(function(x){ return x.k===k; })[0]; return n?n.name:k; };
-    var pend=P.filter(function(x){ return x.status==='pending'; }), act=P.filter(function(x){ return x.status==='active'; }), off=P.filter(function(x){ return x.status==='paused'||x.status==='ended'; });
+    var act=P.filter(function(x){ return x.status==='active'; }), off=P.filter(function(x){ return x.status==='paused'||x.status==='ended'; });
+    var wk=Date.now()-7*864e5, nu=act.filter(function(x){ return Date.parse(x.joined||'')>=wk; }).sort(function(a,b){ return (b.joined||'')<(a.joined||'')?-1:1; });
     var owed=P.reduce(function(t,x){ return t+(+x.owed||0); },0), paid=P.reduce(function(t,x){ return t+(+x.paid||0); },0);
     var sT=act.reduce(function(t,x){ return t+(((x.today||{}).earned||[]).length); },0);
     var pot=+j.pot||0, starsT=+j.stars||0, perStar=starsT?pot/starsT:0;
@@ -940,13 +942,12 @@
       }).join(' · ')||'nothing posted today';
       return '<details class="stf-afr" data-e="'+esc(x.email)+'" data-q="'+esc(String(x.name+' '+x.email).toLowerCase())+'"><summary><span class="stf-afn"><b>'+esc(x.name||x.email)+'</b><small>'+esc(x.email)+'</small></span>'
         +'<span class="stf-afs">'+((t.earned||[]).length)+'/'+((t.available||[]).length)+' stars today · '+m(x.owed)+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
-        +'<div class="stf-row stf-aff"><div><span class="stf-tag'+(x.status==='active'?' ok':x.status==='pending'?' warn':'')+'">'+esc(x.status)+'</span> <span class="stf-tag">'+m((x.today||{}).euros||0)+' today</span>'
+        +'<div class="stf-row stf-aff"><div><span class="stf-tag'+(x.status==='active'?' ok':' warn')+'">'+esc(x.status)+'</span> <span class="stf-tag">'+m((x.today||{}).euros||0)+' today</span>'
         +'<br><small>'+esc(hand)+'</small>'
         +'<br><small>'+(+x.days||0)+' days worked · '+(+x.fullDays||0)+' full days · '+(+x.stars||0)+' of '+(+x.possible||0)+' stars · earned '+m(x.earned)+' · paid '+m(x.paid)+' · owed '+m(x.owed)+'</small>'
         +'<br><small>Today: '+esc(chans)+'</small>'
         +(x.note?'<br><small>'+esc(x.note)+'</small>':'')
         +'</div><div class="stf-acts">'
-        +(fin&&x.status==='pending'?'<button type="button" class="btn btn-sm btn-red" data-ed="open">Open the place</button> <button type="button" class="btn btn-sm btn-dark" data-ed="end">Decline</button> ':'')
         +(fin&&x.status==='active'?'<button type="button" class="btn btn-sm btn-outline" data-ed="pause">Pause</button> ':'')
         +(fin&&(x.status==='paused'||x.status==='ended')?'<button type="button" class="btn btn-sm btn-gold" data-ed="open">Open again</button> ':'')
         +(fin&&+x.owed>0?'<button type="button" class="btn btn-sm btn-red" data-ed="pay">Mark '+m(x.owed)+' paid</button> ':'')
@@ -963,14 +964,15 @@
         +'<div class="stf-row stf-aff"><div class="stf-edl">'+live.map(function(k){ return '<label>'+esc(nm(k))+'<input type="url" data-lnk="'+esc(k)+'" maxlength="300" placeholder="https://\u2026" value="'+esc((v.links||{})[k]||'')+'"'+(fin?'':' disabled')+'></label>'; }).join('')+'</div>'
         +'<div class="stf-acts">'+(fin?'<button type="button" class="btn btn-sm btn-gold" data-ed="links">Save the addresses</button>':'')+'</div></div></details>'; }).join('');
     p.innerHTML='<div class="app-card stf-card"><h3>Earn daily</h3><p class="stf-note">The paid package inside Subscribe and earn. Every channel FTM is on is worth one star a day. The member taps Watch, FTM\u2019s own post on that channel opens, they watch it to the end and like, comment, share and repost it while they are there. The star is counted by itself when they come back \u2014 nobody presses \u201cI did it\u201d. Finish every video of a channel and its star is theirs. FTM puts up one fixed amount a day; it is shared between every star earned that day, so no member can work out what a day pays. Our own feed is checked by our player; on an outside channel the watch is marked \u201csaid\u201d below and waits for a spot check.</p>'
-      +'<div class="stf-kpis"><div><b>'+act.length+'</b><span>places open</span></div><div><b>'+pend.length+'</b><span>applications waiting</span></div><div><b>'+live.length+'</b><span>stars a day</span></div><div><b>'+vids.length+'</b><span>videos today</span></div><div><b>'+sT+'</b><span>stars won today</span></div><div><b>'+(j.declared||[]).length+'</b><span>waiting for a check</span></div><div><b>'+m(owed)+'</b><span>owed now</span></div><div><b>'+m(paid)+'</b><span>paid out</span></div>'
+      +'<div class="stf-kpis"><div><b>'+act.length+'</b><span>places open</span></div><div><b>'+nu.length+'</b><span>new this week</span></div><div><b>'+live.length+'</b><span>stars a day</span></div><div><b>'+vids.length+'</b><span>videos today</span></div><div><b>'+sT+'</b><span>stars won today</span></div><div><b>'+(j.declared||[]).length+'</b><span>waiting for a check</span></div><div><b>'+m(owed)+'</b><span>owed now</span></div><div><b>'+m(paid)+'</b><span>paid out</span></div>'
       +'<div><b>'+m(perStar)+'</b><span>a star right now</span></div><div><b>'+m(pot*30)+'</b><span>cost a month</span></div></div>'
       +(fin?'<div class="stf-act"><label class="stf-ck" for="stfEdPot">What FTM puts up a day</label><input type="number" id="stfEdPot" step="0.5" min="0" value="'+(pot||1)+'" aria-label="Euro FTM puts up a day"><button type="button" class="btn btn-gold" data-ed="potall">Save the amount</button></div>'+'<p class="stf-note">FTM\u2019s own figure, and no member ever sees it. Whatever stands here is shared between every star earned that day: '+m(pot)+' a day, '+starsT+' star'+(starsT===1?'':'s')+' so far today, so one star is worth '+m(perStar)+' at this moment. One member with seven stars takes the whole amount; a hundred members share the same amount. Change it whenever FTM wants to.</p>'
         +'<div class="stf-edf"><span>Channels that count (one star each):</span>'+NETS.map(function(n){ return '<label class="stf-ck"><input type="checkbox" data-live="'+esc(n.k)+'"'+(live.indexOf(n.k)!==-1?' checked':'')+'>'+esc(n.name)+'</label>'; }).join('')+'</div>'
         +'<p class="stf-note">Switch a channel on the day FTM is really there. A day FTM published nothing has no star at all: the day does not count against anybody, because nobody can watch a video that does not exist.</p>':'')
       +'</div>'
       +fold('Where our posts live',vids.length,vids.length?linkRows:'<p class="stf-note">No video has gone out today yet.</p>',false)
-      +fold('Applications waiting',pend.length,pend.length?pend.map(row).join(''):'<p class="stf-note">No applications waiting.</p>',pend.length>0)
+      +fold('New this week \u00b7 nobody waits for you',nu.length,'<p class="stf-note">A place opens the moment it is asked for. These are the people who took one in the last seven days: look at them when you have a minute, and Pause or End anyone who should not be here.</p>'
+        +(nu.length?nu.map(row).join(''):'<p class="stf-note">Nobody new in the last seven days.</p>'),nu.length>0)
       +fold('Members earning',act.length,act.length?act.map(row).join(''):'<p class="stf-note">Nobody is earning daily yet.</p>',act.length>0)
       +fold('Watched on another channel, waiting for a check',(j.declared||[]).length,said?'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Day</th><th>Member</th><th>Channel</th><th>What</th><th>Video</th><th></th></tr></thead><tbody>'+said+'</tbody></table></div>':'<p class="stf-note">Nothing waiting.</p>',false)
       +(off.length?fold('Paused or ended',off.length,off.map(row).join(''),false):'')
@@ -1261,7 +1263,7 @@
     if(e===who) return; who=e; remove(); if(!e) return;
     C({op:'check'}).then(function(j){ if(j.staff&&who===e){ ROLE=j.role||'staff'; PERMS=j.perms||[]; build(); } }).catch(function(){}); }
   setInterval(tick,2500); setTimeout(tick,600);
-  function pulse(){ if(!nav||document.hidden||!F().navSignal) return; S({op:'pulse'}).then(function(j){ if(j&&j.sig) F().navSignal('staff',j.sig); }).catch(function(){}); }
+  function pulse(){ if(!nav||document.hidden||!F().navSignal) return; S({op:'pulse'}).then(function(j){ if(!j) return; if(j.sig) F().navSignal('staff',j.sig); if(!D&&typeof j.attention==='number') marks(j.attention); }).catch(function(){}); }
   setTimeout(pulse,5000); setInterval(pulse,60000);
   setInterval(function(){ if(view&&!view.hidden&&tab==='board'&&D&&Date.now()-Date.parse(D.at)>5*60e3) load(false); },60000);
 })();

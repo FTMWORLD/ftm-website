@@ -4,9 +4,14 @@
 //  then it will update done by itself." And: "they shouldn't get to know a full day of stars, how much it
 //  pays ... in the background, the engine works with $1 a day for now ... that $1 is divided into the number
 //  of stars that day, and according to how many each has, they see it on their balance."
-// So a star is a CHANNEL: every channel FTM is on is worth one star a day, earned by opening FTM's own post
-// there and watching it to the end. Nobody ticks a box. FTM puts up ONE amount a day and it is shared between
-// every star everybody earned that day, and no member ever sees that amount.
+// And (owner 17 December 2026): "each of those media accounts ... the person should repost, share, like,
+// comment, and as well watch the video for how long it is", and "my approval should never hold any
+// application ... the approval should always go".
+// So a star is a CHANNEL and the WHOLE task on it: watch FTM's post there to the end, then like it, comment on
+// it, share it and repost it. On the FTM Community feed the liking and the commenting are ours and a machine
+// reads them from the feed itself; elsewhere the member says so and a reviewer can reject it. A place opens the
+// moment it is asked for. FTM puts up ONE amount a day, shared between every star everybody earned that day,
+// and no member ever sees that amount.
 // A: the arithmetic (api/_lib/earnday.js). B: the member door. D: the console. C: the page and the player.
 // Run: node .github/tests/earn-daily.js (site on :8765)
 const BASE = process.argv[2] || 'http://localhost:8765';
@@ -21,7 +26,8 @@ const DAY = 86400000, NOWMS = Date.now() - 5000;
 const at = (back, n) => new Date(NOWMS - back * DAY - n * 1000).toISOString();
 const post = (back, n, tag) => ({ id: 'v' + tag, at: at(back, n), text: 'FTM video ' + tag,
   video: '/social/posts/v2/vid-' + tag + '-nc.mp4', poster: '/social/posts/v2/vid-' + tag + '-cover.jpg',
-  links: { instagram: 'https://www.instagram.com/p/' + tag + '/', tiktok: 'https://www.tiktok.com/@ftm/video/' + tag } });
+  links: { instagram: 'https://www.instagram.com/p/' + tag + '/', tiktok: 'https://www.tiktok.com/@ftm/video/' + tag,
+            youtube: 'https://www.youtube.com/shorts/' + tag } });
 const SCHEDULE = [
   post(0, 2, 'a'), post(0, 1, 'b'),          // today: two videos
   post(1, 2, 'c'), post(1, 1, 'd'),          // yesterday: two
@@ -40,12 +46,17 @@ const LIVE = E.NETWORKS.filter(n => n.live).map(n => n.k);
 
 // ---------- the fixture ----------
 const ME = 'sister@ftm.com', OTHER = 'someone@ftm.com';
-function fill(email, back, net, ids, state) {
-  return ids.map(id => ({
-    email, date: D(back), net, vid: id, step: 'watch',
+/* The whole task on that channel, for each of those videos: watching it and then everything the channel asks
+   for. `only` fills just some of the steps, which is how a half-finished channel is made. */
+function fill(email, back, net, ids, state, only) {
+  const steps = only || E.stepsFor(net);
+  const out = [];
+  ids.forEach(id => steps.forEach(step => out.push({
+    email, date: D(back), net, vid: id, step,
     state: state || ((E.netOf(net) || {}).ours ? 'auto' : 'declared'),
     at: D(back) + 'T08:00:00.000Z', by: 'ftm', secs: 30
-  }));
+  })));
+  return out;
 }
 function fixture() {
   let steps = [];
@@ -54,6 +65,7 @@ function fixture() {
   steps = steps.concat(fill(ME, 2, 'community', ['ve']));
   steps = steps.concat(fill(ME, 2, 'facebook', ['ve'], 'rejected'));
   steps = steps.concat(fill(OTHER, 1, 'instagram', ['vc']));                    // started yesterday, never finished
+  steps = steps.concat(fill(ME, 0, 'youtube', ['va', 'vb'], null, ['watch']));   // watched everywhere, nothing else done
   return E.clean({
     pot: 1, live: LIVE.slice(),
     people: [
@@ -69,8 +81,10 @@ const doc = fixture(), me = doc.people.filter(p => p.email === ME)[0];
 // ---------- A: the arithmetic ----------
 ok(E.NETWORKS.length === 8 && LIVE.length === 7 && E.netOf('x').live === false,
   'A: eight channels, seven of them live, because X is not ours yet ' + JSON.stringify({ all: E.NETWORKS.length, live: LIVE.length }));
-ok(E.NETWORK_KEYS.every(k => E.stepsFor(k).join(',') === 'watch'),
-  'A: a channel asks for one thing now: open FTM\u2019s post there and watch it ' + E.stepsFor('instagram').join(','));
+ok(E.stepsFor('instagram').join(',') === 'watch,like,comment,share,repost' &&
+   E.stepsFor('community').join(',') === 'watch,like,comment,share' &&
+   E.NETWORK_KEYS.every(k => E.stepsFor(k)[0] === 'watch'),
+  'A: a star is the whole task on that channel, watching first ' + E.stepsFor('instagram').join(','));
 const pl = E.videosOn(D(0), NOW);
 ok(pl.length === 2 && pl[0].id === 'va' && pl[1].id === 'vb' && pl[0].video === '/social/posts/v2/vid-a-nc.mp4',
   'A: the day\u2019s playlist is what FTM really published that day, in order ' + JSON.stringify(pl.map(v => v.id)));
@@ -91,8 +105,11 @@ const d3 = E.dayFor(doc, me, D(3), NOW);
 ok(d3.available.length === 0 && d3.nets.length === 0 && d3.euros === 0,
   'A: a day FTM published nothing has no star at all, and does not count against anybody ' + JSON.stringify({ a: d3.available, eur: d3.euros }));
 const cm = d0.nets.filter(n => n.net === 'community')[0], tk = d0.nets.filter(n => n.net === 'tiktok')[0];
-ok(cm.done === true && cm.left === 0 && tk.done === false && tk.left === 2,
-  'A: a channel is done only when every video of the day has been watched there ' + JSON.stringify({ cm: cm.left, tk: tk.left }));
+ok(cm.done === true && cm.left === 0 && tk.done === false && tk.left === 10,
+  'A: a channel is done only when every step of every video of the day is done there ' + JSON.stringify({ cm: cm.left, tk: tk.left }));
+const yt = d0.nets.filter(n => n.net === 'youtube')[0];
+ok(yt.done === false && yt.left === 6 && d0.earned.indexOf('youtube') === -1,
+  'A: watching alone is NOT a star: the liking, commenting and sharing are still open ' + JSON.stringify({ left: yt.left }));
 
 /* The owner's own example: the pot is divided by the stars of the day and given out by how many each has. */
 const sh = fixture();
@@ -156,7 +173,7 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   }) } };
   const stub = (mod, exp) => { const f = require.resolve(mod); require.cache[f] = { id: f, filename: f, loaded: true, exports: exp, children: [], paths: [] }; };
   stub('@supabase/supabase-js', { createClient: () => admin });
-  stub(path.join(__dirname, '..', '..', 'api', '_lib', 'engineClient.js'), { verifyCustomer: async () => ({ email: CURRENT, name: 'Member' }) });
+  stub(path.join(__dirname, '..', '..', 'api', '_lib', 'engineClient.js'), { verifyCustomer: async () => ({ email: CURRENT, name: 'Member', id: CURRENT === ME ? 'u-me' : 'u-other' }) });
   stub(path.join(__dirname, '..', '..', 'api', '_lib', 'notices.js'), {
     custom: async (a, u, o) => { MAILS.push({ to: (u && u.email) || '', subject: o.subject }); return { ok: true }; },
     copyingResumed: async () => ({ ok: true }), topup: async () => ({ ok: true })
@@ -175,16 +192,18 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   STORE[E.FILE] = JSON.stringify({ pot: 1, live: LIVE.slice(), people: [], steps: [], payouts: [] });
   ok((await call('GET')).body.joined === false, 'B: someone who has not applied gets an empty page, not an error');
   let r = await call('POST', { action: 'join', name: 'FTM media', handles: { instagram: 'https://instagram.com/ftm.media/', nowhere: 'x' } });
-  ok(r.body.joined === true && r.body.status === 'pending' && r.body.handles.instagram === 'ftm.media' && !r.body.handles.nowhere,
-    'B: applying starts as pending, with the username cleaned and unknown channels dropped ' + JSON.stringify(r.body.handles));
+  ok(r.body.joined === true && r.body.status === 'active' && r.body.handles.instagram === 'ftm.media' && !r.body.handles.nowhere,
+    'B: the place is open the moment it is asked for, nobody waits for an approval ' + JSON.stringify({ s: r.body.status, h: r.body.handles }));
+  ok(E.clean({ people: [{ email: ME, status: 'pending' }] }).people[0].status === 'active',
+    'B: and the people who were left waiting before today are open too');
   /* Owner 15 December 2026: "I didn't get any email that says congratulations ... Such emails should exist." */
   ok(MAILS.length === 1 && MAILS[0].to === ME && /Sub-Earn/.test(MAILS[0].subject),
     'B: applying is answered by email at once ' + JSON.stringify(MAILS));
-  ok((await watch('instagram', 'va')).code === 403, 'B: nothing can be earned before FTM opens the place');
   await call('POST', { action: 'join', name: 'again' });
-  ok(load().people.length === 1 && MAILS.length === 1, 'B: applying twice does not make a second place, and does not mail twice');
-
-  let d = load(); d.people[0].status = 'active'; STORE[E.FILE] = JSON.stringify(d);
+  ok(load().people.length === 1 && MAILS.length === 1, 'B: asking twice does not make a second place, and does not mail twice');
+  let d = load(); d.people[0].status = 'paused'; STORE[E.FILE] = JSON.stringify(d);
+  ok((await watch('instagram', 'va')).code === 403, 'B: a place FTM has paused earns nothing');
+  d = load(); d.people[0].status = 'active'; STORE[E.FILE] = JSON.stringify(d);
   ok((await watch('nowhere', 'va')).body.error === 'CHANNEL_UNKNOWN', 'B: a channel we are not on is refused');
   ok((await watch('x', 'va')).body.error === 'CHANNEL_UNKNOWN', 'B: and a channel that is switched off earns nothing');
   ok((await watch('instagram', 'nothing')).body.error === 'NOT_TODAYS_VIDEO', 'B: only a video FTM really published today counts');
@@ -200,14 +219,39 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   ok((await watch('community', 'vb', 3, 9)).body.error === 'NOT_WATCHED', 'B: a short video still has to be watched to its own end');
   await watch('instagram', 'va', 31);
   ok(has('instagram', 'va').length === 1, 'B: the same video cannot be counted twice');
-  await call('POST', { action: 'undo', net: 'instagram', vid: 'va' });
-  ok(has('instagram', 'va').length === 0, 'B: a member can take back what they said');
-  await call('POST', { action: 'undo', net: 'community', vid: 'va' });
-  ok(has('community', 'va').length === 1, 'B: but not undo what a machine checked');
-  await watch('instagram', 'va', 31); await watch('instagram', 'vb', 31);
+
+  /* Everything else happens on FTM's post itself. */
+  const step = (net, vid, st) => call('POST', { action: 'step', net, vid, step: st });
+  ok((await step('instagram', 'vb', 'like')).body.error === 'WATCH_IT_FIRST', 'B: nothing can be ticked on a video that was never watched');
+  ok((await step('instagram', 'va', 'dance')).body.error === 'STEP_UNKNOWN', 'B: and nothing that is not part of the work');
+  ok((await step('community', 'va', 'repost')).body.error === 'STEP_UNKNOWN', 'B: a channel is never asked for something it does not have');
+  await step('instagram', 'va', 'like');
+  ok(has('instagram', 'va').filter(x => x.step === 'like' && x.state === 'declared').length === 1,
+    'B: on somebody else\u2019s network the liking is what the member says, never proof');
+  await step('instagram', 'va', 'like');
+  ok(has('instagram', 'va').filter(x => x.step === 'like').length === 1, 'B: and it is never counted twice');
+  await call('POST', { action: 'undo', net: 'instagram', vid: 'va', step: 'like' });
+  ok(has('instagram', 'va').filter(x => x.step === 'like').length === 0, 'B: a member can take back what they said');
+  await call('POST', { action: 'undo', net: 'community', vid: 'va', step: 'watch' });
+  ok(has('community', 'va').filter(x => x.step === 'watch').length === 1, 'B: but not undo what a machine checked');
+
+  /* On our own feed a machine reads the feed itself: nothing is taken on trust. */
+  STORE['posts.json'] = JSON.stringify({ posts: [{ id: 'p1', sched: 'va', lk: [], c: [], ftm: true }] });
+  ok((await step('community', 'va', 'like')).body.error === 'LIKE_IT_FIRST', 'B: on FTM Community, saying you liked it is not enough');
+  ok((await step('community', 'va', 'comment')).body.error === 'COMMENT_FIRST', 'B: nor saying you commented');
+  const crypto = require('crypto');
+  const ck = crypto.createHmac('sha256', String(process.env.SUPABASE_SERVICE_ROLE_KEY)).update('ftm-community-v1').digest();
+  const mid = crypto.createHmac('sha256', ck).update('u-me').digest('hex').slice(0, 16);
+  STORE['posts.json'] = JSON.stringify({ posts: [{ id: 'p1', sched: 'va', lk: [mid], c: [{ a: mid, x: 'Well done FTM' }], ftm: true }] });
+  await step('community', 'va', 'like'); await step('community', 'va', 'comment');
+  ok(has('community', 'va').filter(x => (x.step === 'like' || x.step === 'comment') && x.state === 'auto').length === 2,
+    'B: once it is really on the feed, a machine records it as checked');
+
+  await watch('instagram', 'vb', 31);
+  for (const v of ['va', 'vb']) for (const st of ['like', 'comment', 'share', 'repost']) await step('instagram', v, st);
   r = await call('GET');
   ok(r.body.today.earned.indexOf('instagram') !== -1 && r.body.today.euros > 0,
-    'B: the whole day watched on a channel is the star, and the star is money ' + JSON.stringify({ e: r.body.today.earned, eur: r.body.today.euros }));
+    'B: the whole task done on every video of the day is the star, and the star is money ' + JSON.stringify({ e: r.body.today.earned, eur: r.body.today.euros }));
   ok(!/"(pot|rate)"/.test(JSON.stringify(r.body)), 'B: and the answer still never says what FTM puts up');
   d = load(); d.people.push(E.clean({ people: [{ email: OTHER, status: 'active', joined: D(4) + 'T00:00:00.000Z' }] }).people[0]); STORE[E.FILE] = JSON.stringify(d);
   CURRENT = OTHER;
@@ -302,9 +346,12 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
 
   // ---------- C: the page ----------
   const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('/opt/node-tools/node_modules/playwright'); } })();
-  const dp = fixture(); dp.people[0].status = 'pending';
+  const dp = fixture(); dp.people[0].status = 'paused';
   const shown = fixture(); shown.steps = shown.steps.concat(fill(OTHER, 0, 'community', ['va', 'vb']));
-  const FIX = { active: E.dashboard(shown, ME, NOW), pending: E.dashboard(dp, ME, NOW), fresh: E.dashboard(doc, 'nobody@ftm.com', NOW) };
+  /* A channel where the video has been watched and nothing else done yet: this is what the player must turn
+     into the list of things to do on the post (owner 17 December 2026). */
+  const half = fixture(); half.steps = half.steps.concat(fill(OTHER, 0, 'community', ['va', 'vb']));
+  const FIX = { active: E.dashboard(shown, ME, NOW), held: E.dashboard(dp, ME, NOW), mid: E.dashboard(half, ME, NOW), fresh: E.dashboard(doc, 'nobody@ftm.com', NOW) };
   let state = 'fresh';
   const b = await chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}) });
   for (const [label, vp] of [['laptop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }], ['small phone', { width: 360, height: 740 }]]) {
@@ -345,11 +392,15 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
     ok(!/€|\$|a full day pays|per star|a star is worth/i.test(f0.txt),
       '[' + label + '] and nothing on it says what a day or a star pays');
 
-    state = 'pending'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(500);
-    const pend = await p.evaluate(() => { const v = document.getElementById('earnView'); return { apply: !!v.querySelector('[data-ed="join"]'), save: !!v.querySelector('[data-ed="handles"]'),
-      folded: !!v.querySelector('.ed-more') && v.querySelectorAll('[data-handle]').length === 7 && [...v.querySelectorAll('[data-handle]')].every(i => !i.checkVisibility()), chans: v.querySelectorAll('.ed-chan').length, txt: v.textContent }; });
-    ok(!pend.apply && pend.save && pend.folded && pend.chans === 0 && /application is with FTM/.test(pend.txt),
-      '[' + label + '] waiting for FTM: the application is with us, the usernames are folded away and optional, nothing to earn yet ' + JSON.stringify({ folded: pend.folded }));
+    ok(/Today already counts/.test(f0.txt) && !/application|waiting|approve/i.test(f0.txt),
+      '[' + label + '] and nobody is told to wait for an approval');
+    ok(/like it, comment on it, share it and repost it/i.test(f0.txt),
+      '[' + label + '] the work is named in full: watch, like, comment, share, repost');
+
+    state = 'held'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(500);
+    const pend = await p.evaluate(() => { const v = document.getElementById('earnView'); return { apply: !!v.querySelector('[data-ed="join"]'), chans: v.querySelectorAll('.ed-chan').length, txt: v.textContent }; });
+    ok(!pend.apply && pend.chans === 0 && /on hold/.test(pend.txt),
+      '[' + label + '] a place FTM has put on hold says so, and nothing is lost ' + JSON.stringify({ chans: pend.chans }));
 
     state = 'active'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(600);
     const A = await p.evaluate(() => {
@@ -362,23 +413,24 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
         out: [...v.querySelectorAll('.ed-tot > div, .ed-chan, .ed-days, .ed-f input, .ea-card')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).length };
     });
     const tile = n => (A.tiles.filter(t => t[0] === n)[0] || ['', ''])[1];
-    ok(A.tiles.length === 6, '[' + label + '] the dashboard shows the whole business: ' + JSON.stringify(A.tiles.map(t => t[0])));
+    ok(A.tiles.length === 7, '[' + label + '] the dashboard shows the whole business: ' + JSON.stringify(A.tiles.map(t => t[0])));
+    ok(+tile('Stars in total') === 10, '[' + label + '] the member can see how many stars they have won in all ' + tile('Stars in total'));
     ok(tile('Stars today') === '2 / 7' && num(tile('Earned today')) === 0.67 && num(tile('Earned in total')) === 2.67 &&
        num(tile('Paid out')) === 1 && num(tile('Waiting to be paid')) === 1.67,
       '[' + label + '] every figure on it is the engine figure ' + JSON.stringify(A.tiles));
-    ok(A.tiles.every(t => /€/.test(t[1]) || /\//.test(t[1])), '[' + label + '] the money figures carry their currency ' + JSON.stringify(A.tiles.map(t => t[1])));
+    ok(A.tiles.every(t => /Star/i.test(t[0]) || /€/.test(t[1])), '[' + label + '] the money figures carry their currency ' + JSON.stringify(A.tiles.map(t => t[1])));
     ok(A.chans.length === 7, '[' + label + '] today shows one star for each channel we are on ' + A.chans.length);
     const ch = k => A.chans.filter(c => c.k === k)[0];
     ok(ch('community').done && /Star earned/.test(ch('community').s) && ch('community').w === '100%',
       '[' + label + '] a finished channel says the star is earned ' + JSON.stringify(ch('community')));
-    ok(!ch('tiktok').done && /0 of 2/.test(ch('tiktok').s) && ch('tiktok').w === '0%',
+    ok(!ch('tiktok').done && /0 of 10/.test(ch('tiktok').s) && ch('tiktok').w === '0%',
       '[' + label + '] and an open one shows how much of the day is left ' + JSON.stringify(ch('tiktok')));
     ok(A.cards.length === 8 && A.cards.every(c => c.cv) && A.cards.filter(c => c.watch).length === 7,
       '[' + label + '] every channel card wears a real FTM post and opens the day\u2019s videos ' + JSON.stringify({ n: A.cards.length, cv: A.cards.filter(c => c.cv).length, w: A.cards.filter(c => c.watch).length }));
     ok(A.cards.some(c => /Star earned/.test(c.tag)) && A.cards.some(c => /left/.test(c.tag)),
       '[' + label + '] and says on the card itself what is left today ' + JSON.stringify(A.cards.map(c => c.tag)));
     ok(!/\bproof\b|\bproved\b|\bverified\b/i.test(A.txt), '[' + label + '] nothing on the page is called proof');
-    ok(!/I did it|Mark .*done|a full day pays|per star/i.test(A.txt), '[' + label + '] and nothing asks the member to confirm their own work');
+    ok(!/I did it|Mark .*done|a full day pays|per star/i.test(A.txt), '[' + label + '] and nothing on the page is worded as ticking your own box');
     ok(A.rows.length === 4 && A.rows[0][1] === '2 / 7' && num(A.rows[0][2]) === 0.67 && num(A.rows[1][2]) === 1,
       '[' + label + '] every day is listed with its stars and what it paid ' + JSON.stringify(A.rows));
     ok(A.wide <= A.win + 1 && A.out === 0, '[' + label + '] nothing runs out of the screen ' + JSON.stringify({ wide: A.wide, win: A.win, out: A.out }));
@@ -398,8 +450,8 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
       '[' + label + '] Watch opens on the first video of the day ' + JSON.stringify({ src: P.src, head: P.head }));
     ok(P.goto === 'https://www.tiktok.com/@ftm/video/a' && /TikTok/.test(P.gotxt || '') && !P.play,
       '[' + label + '] and sends the member to FTM\u2019s own post on that channel ' + JSON.stringify({ goto: P.goto, go: P.gotxt }));
-    ok(P.acts === 0 && /like, comment, share and repost/i.test(P.note) && !/I did it/i.test(P.note),
-      '[' + label + '] where the liking, commenting, sharing and reposting happen, with nothing to tick here');
+    ok(P.acts === 0 && /like it, comment on it, share it and repost it/i.test(P.note) && !/I did it/i.test(P.note),
+      '[' + label + '] where the liking, commenting, sharing and reposting happen');
     ok(P.wide <= P.win + 1 && P.pv >= P.pw - 4, '[' + label + '] the player fits the screen and the video fills it, centred ' + JSON.stringify({ wide: P.wide, win: P.win, pw: P.pw, pv: P.pv }));
     /* Away long enough and the star counts itself the moment the member comes back. */
     const sent = [];
@@ -424,6 +476,36 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
     await p.click('[data-pl="close"]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.getElementById('edPlay') && !document.documentElement.classList.contains('ed-playing')),
       '[' + label + '] and closes cleanly');
+
+    /* YouTube: watched, nothing else done. The player must now ask for the rest, on the post itself. */
+    state = 'mid'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(500);
+    await p.click('.ed-chan[data-watch="youtube"]'); await p.waitForTimeout(500);
+    const ST = await p.evaluate(() => {
+      const s = document.getElementById('edPlay');
+      const bs = [...s.querySelectorAll('.ed-pst')];
+      return { n: bs.length, names: bs.map(b => b.textContent.trim()), on: bs.filter(b => b.classList.contains('is-on')).length,
+        txt: s.textContent, wide: document.documentElement.scrollWidth, win: innerWidth,
+        out: bs.filter(b => { const r = b.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).length,
+        rows: new Set(bs.map(b => Math.round(b.getBoundingClientRect().top))).size };
+    });
+    ok(ST.n === 3 && /Like it/.test(ST.names.join(' ')) && /Comment on it/.test(ST.names.join(' ')) && /Share it/.test(ST.names.join(' ')) && ST.on === 0,
+      '[' + label + '] once it is watched, the player asks for the rest of the task ' + JSON.stringify(ST.names));
+    ok(/Now do these on the post/.test(ST.txt) && /Open the post on YouTube/.test(ST.txt),
+      '[' + label + '] and sends them back to FTM\u2019s own post to do it');
+    ok(ST.out === 0 && ST.wide <= ST.win + 1 && ST.rows === 2,
+      '[' + label + '] the three buttons stand two and one, in the screen ' + JSON.stringify({ out: ST.out, rows: ST.rows }));
+    await p.click('[data-pl="close"]'); await p.waitForTimeout(200);
+
+    /* FTM Community: the whole task is done, so the star pops out with the celebration FTM uses on its posts. */
+    state = 'active'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(500);
+    await p.click('.ed-chan[data-watch="community"]'); await p.waitForTimeout(700);
+    const WON = await p.evaluate(() => {
+      const s = document.getElementById('edPlay');
+      return { star: !!s.querySelector('.ed-pstar'), boom: (s.querySelectorAll('.ed-boom i') || []).length, txt: s.textContent };
+    });
+    ok(WON.star && WON.boom >= 12 && /Star earned/.test(WON.txt),
+      '[' + label + '] a finished channel pops the star out with a burst ' + JSON.stringify({ star: WON.star, bits: WON.boom }));
+    await p.click('[data-pl="close"]'); await p.waitForTimeout(200);
 
     ok(!errs.length, '[' + label + '] no script errors ' + errs.join(' | '));
     if (process.env.SHOT_DIR) await p.locator('#earnView').screenshot({ path: process.env.SHOT_DIR + '/earnday-' + label.replace(/ /g, '_') + '.png' }).catch(() => {});
