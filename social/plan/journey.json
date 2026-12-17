@@ -3719,6 +3719,68 @@
     ]
    ],
    "note": "Owner 13 Dec 2026: the slide cut had 'no images, no videos, just text and background'. This one is built on the real people footage (ad-ng-1 m1-m4 clips, the fuel queue and market stills) with the ad sound: afro bed from frame 1, light duck, effects on every cut."
+  },
+  {
+   "date": "2026-12-18-1800",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+   "audience": "people who have no time to trade",
+   "pillar": "time",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "8,572 trades. None by hand.",
+   "vote": {
+    "q": "Trades you took yourself?",
+    "a": "Under 100",
+    "b": "Thousands"
+   },
+   "open": "Jon: How many trades could you take yourself? Eight thousand five hundred and seventy-two!",
+   "scenes": [
+    [
+     "explain",
+     "Jon: Five markets. Seven years. Not one of them taken by hand!"
+    ],
+    [
+     "proof",
+     "Jon: All of them taken automatically, while our customers live their life!"
+    ],
+    [
+     "cta",
+     "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f15",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-18-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "29 months above +10%",
+   "vote": {
+    "q": "Your best month ever?",
+    "a": "Under 10%",
+    "b": "Over 10%"
+   },
+   "open": "Jon: Twenty-nine months made more than ten percent. Twenty-nine!",
+   "scenes": [
+    [
+     "proof",
+     "Jon: All taken automatically. Every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: No emotions. Fixed rules. Vote below, and tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f24",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

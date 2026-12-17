@@ -506,6 +506,18 @@
    "id": "f06",
    "angle": "18:12 fact: every month of 2026 in profit (replaces f22, which repeated the 09:30 figure)",
    "file": "social/posts/v2/vid-2026-12-08-1800b.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "f15",
+   "angle": "18:12 fact: 8,572 trades across five markets, not one by hand",
+   "file": "social/posts/v2/vid-2026-12-18-1800.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "f24",
+   "angle": "TikTok-only 20:30 clip: 29 of 83 months above +10%",
+   "file": "social/posts/v2/vid-2026-12-18-2030.mp4"
   }
  ]
 }

@@ -1,0 +1,38 @@
+{
+ "id": "2026-12-18-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "news",
+ "bpm": 126,
+ "chord": 4,
+ "title": "29 months above +10%",
+ "vote": { "q": "Your best month ever?", "a": "Under 10%", "b": "Over 10%" },
+ "cover": { "top": "FTM MACHINE", "big": "29", "title": "Months above<br><b>+10%</b>", "sub": "Watch", "tone": "up" },
+ "applause": "hook:1.8",
+ "fact": "f24",
+ "source": "social/plan/trust-facts.json f24",
+ "scenes": [
+  { "id": "hook", "vo": "Jon: Twenty-nine months made more than ten percent. Twenty-nine!",
+    "type": "text", "hue": "#1d3590",
+    "items": [
+      { "t": "kick", "text": "MONTHS ABOVE +10%", "d": 0 },
+      { "t": "big", "size": 280, "color": "green", "d": 0.6, "count": 29, "dp": 0, "pre": "", "suf": " of 83", "dur": 1.0, "sep": false },
+      { "t": "line", "text": "since 2020", "size": 72, "color": "gold", "d": 1.8 }
+    ], "conf": 1.0, "flash": true },
+  { "id": "proof", "vo": "Jon: All taken automatically. Every trade is on our website!",
+    "type": "text", "hue": "#14506a",
+    "items": [
+      { "t": "line", "text": "Taken automatically.", "size": 104, "color": "white", "d": 0 },
+      { "t": "line", "text": "Every trade on our website.", "size": 88, "color": "gold", "d": 0.4 },
+      { "t": "pill", "text": "ftmwealthnation.com", "d": 0.9 }
+    ] },
+  { "id": "cta", "vo": "Jon: No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+    "type": "cta", "od": 1.0,
+    "items": [
+      { "t": "line", "text": "No emotions. Fixed rules.", "size": 76, "color": "gold", "d": 0 }
+    ] }
+ ]
+}

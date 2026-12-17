@@ -1,0 +1,47 @@
+{
+ "id": "2026-12-18-1800",
+ "slot": "18:12",
+ "stage": "Trust engine fact",
+ "format": "One trust engine statistic (6 p.m., owner 2 Dec)",
+ "audience": "people who have no time to trade",
+ "pillar": "time",
+ "sound": "drive",
+ "bpm": 122,
+ "chord": 3,
+ "title": "8,572 trades. None by hand.",
+ "vote": { "q": "Trades you took yourself?", "a": "Under 100", "b": "Thousands" },
+ "cover": { "top": "Trust engine", "big": "8,572", "title": "Trades taken<br><b>automatically</b>", "sub": "Watch the proof", "tone": "up" },
+ "applause": "hook:2.2",
+ "fact": "f15",
+ "source": "social/plan/trust-facts.json f15",
+ "scenes": [
+  { "id": "hook", "vo": "Jon: How many trades could you take yourself? Eight thousand five hundred and seventy-two!",
+    "type": "text", "hue": "#1d3590",
+    "items": [
+      { "t": "kick", "text": "SINCE 2020", "d": 0 },
+      { "t": "line", "text": "Trades taken for our members", "size": 80, "color": "white", "d": 0.1 },
+      { "t": "big", "size": 240, "color": "green", "d": 1.2, "count": 8572, "dp": 0, "pre": "", "suf": "", "dur": 1.1, "sep": true }
+    ], "conf": 1.0, "flash": true },
+  { "id": "explain", "vo": "Jon: Five markets. Seven years. Not one of them taken by hand!",
+    "type": "text", "hue": "#14506a",
+    "items": [
+      { "t": "kick", "text": "NONE BY HAND", "d": 0 },
+      { "t": "line", "text": "5 markets", "size": 120, "color": "gold", "d": 0.5 },
+      { "t": "line", "text": "7 years", "size": 120, "color": "gold", "d": 0.9 },
+      { "t": "line", "text": "Backtest · real market ticks · 2020–2026", "size": 40, "color": "soft", "d": 1.6 }
+    ] },
+  { "id": "proof", "vo": "Jon: All of them taken automatically, while our customers live their life!",
+    "type": "text",
+    "items": [
+      { "t": "line", "text": "Taken automatically.", "size": 110, "color": "white", "d": 0 },
+      { "t": "line", "text": "While you live your life.", "size": 104, "color": "gold", "d": 0.4 },
+      { "t": "pill", "text": "ftmwealthnation.com", "d": 0.9 }
+    ] },
+  { "id": "cta", "vo": "Jon: All taken by FTM Machine. No emotions. Fixed rules. Vote below, and tap the link in our bio!",
+    "type": "cta", "od": 1.1,
+    "items": [
+      { "t": "line", "text": "All taken by FTM MACHINE.", "size": 76, "color": "white", "d": 0 },
+      { "t": "line", "text": "No emotions. Fixed rules.", "size": 72, "color": "gold", "d": 0.4 }
+    ] }
+ ]
+}
