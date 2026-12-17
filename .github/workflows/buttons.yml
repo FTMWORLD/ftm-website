@@ -25,188 +25,189 @@ jobs:
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 2
-          node .github/tests/buttons.js http://localhost:8765
-          node .github/tests/plan-chooser.js http://localhost:8765
-          node .github/tests/figures.js http://localhost:8765
-          node .github/tests/busy-hero.js http://localhost:8765
-          node .github/tests/hero-frame.js http://localhost:8765
-          node .github/tests/compare-markets.js http://localhost:8765
-          node .github/tests/menu-avatar.js http://localhost:8765
-          node .github/tests/discover-cards.js http://localhost:8765
-          node .github/tests/photo-edit.js http://localhost:8765
-          node .github/tests/view-speed.js http://localhost:8765
-          node .github/tests/layout.js http://localhost:8765
-          node .github/tests/month-popup-card.js http://localhost:8765
-          node .github/tests/headline-figures.js
-          node .github/tests/no-comments.js
-          node .github/tests/no-free.js
-          node .github/tests/no-mockup.js
-          node .github/tests/hero-phone.js http://localhost:8765
-          node .github/tests/first-load.js http://localhost:8765
-          node .github/tests/hero-weight.js http://localhost:8765
-          node .github/tests/price-line.js http://localhost:8765
-          node .github/tests/pay-ways.js http://localhost:8765
-          node .github/tests/birthdays.js http://localhost:8765
-          node .github/tests/shares-popup.js http://localhost:8765
-          node .github/tests/media-cache.js
-          node .github/tests/site-sound.js http://localhost:8765
-          node .github/tests/positions-live.js http://localhost:8765
-          node .github/tests/affiliate-apply-path.js http://localhost:8765
-          node .github/tests/staff-dot.js http://localhost:8765
-          node .github/tests/sticky-cta.js http://localhost:8765
-          node .github/tests/withdraw-checks.js http://localhost:8765
-          node .github/tests/market-links.js http://localhost:8765
-          node .github/tests/community-api.js
-          node .github/tests/feed-like.js http://localhost:8765
-          node .github/tests/day-cache.js
-          node .github/tests/leaderboard-community.js
-          node .github/tests/staff-area.js http://localhost:8765
-          node .github/tests/records.js
-          node .github/tests/comment-emoji.js http://localhost:8765
-          node .github/tests/site-polish.js http://localhost:8765
-          node .github/tests/legal-i18n.js http://localhost:8765
-          node .github/tests/statement-range.js http://localhost:8765
-          node .github/tests/community-as.js http://localhost:8765
-          node .github/tests/password-change.js http://localhost:8765
-          node .github/tests/relogin.js http://localhost:8765
-          node .github/tests/devices.js http://localhost:8765
-          node .github/tests/confirm-code.js http://localhost:8765
-          node .github/tests/free-board.js http://localhost:8765
-          node .github/tests/expired-link.js http://localhost:8765
-          node .github/tests/hero-paint.js http://localhost:8765
-          node .github/tests/staff-geo.js http://localhost:8765
-          node .github/tests/hreflang.js http://localhost:8765
-          node .github/tests/structured-data.js http://localhost:8765
-          node .github/tests/start-panel-fit.js http://localhost:8765
-          node .github/tests/app-ticker.js http://localhost:8765
-          node .github/tests/subscribe-earn.js http://localhost:8765
-          node .github/tests/portfolio.js http://localhost:8765
-          node .github/tests/staff-finance-dates.js
-          node .github/tests/words.js
-          node .github/tests/support-sound.js http://localhost:8765
-          node .github/tests/trustpilot-gate.js http://localhost:8765
-          node .github/tests/dates-live.js http://localhost:8765
-          node .github/tests/perf-sections.js http://localhost:8765
-          node .github/tests/signup-country.js
-          node .github/tests/social-landing.js http://localhost:8765
-          node .github/tests/lazy-images.js http://localhost:8765
-          node .github/tests/start-button.js http://localhost:8765
-          node .github/tests/signup-code.js http://localhost:8765
-          node .github/tests/free-first-screen.js http://localhost:8765
-          node .github/tests/letter.js http://localhost:8765
-          node .github/tests/letter-auto.js
-          node .github/tests/news-results.js http://localhost:8765
-          node .github/tests/community-video.js
-          node .github/tests/community-ads.js
-          node .github/tests/staff-jobs.js
-          node .github/tests/shares-roles.js
-          node .github/tests/staff-growth.js
-          node .github/tests/step2-danger.js
-          node .github/tests/technicals.js http://localhost:8765
-          node .github/tests/day-music.js http://localhost:8765
-          node .github/tests/music-shrink.js http://localhost:8765
-          node .github/tests/period-range.js
-          node .github/tests/period-boxes.js http://localhost:8765
-          node .github/tests/review-dec2.js http://localhost:8765
-          node .github/tests/trust-shares.js http://localhost:8765
-          node .github/tests/shares-webhook.js
-          node .github/tests/realized-rows.js
-          node .github/tests/disposable-email.js
-          node .github/tests/unit-switch.js http://localhost:8765
-          node .github/tests/earn-daily.js http://localhost:8765
-          node .github/tests/own-money.js http://localhost:8765
-          node .github/tests/engine-outage.js http://localhost:8765
-          node .github/tests/lb-unranked.js http://localhost:8765
-          node .github/tests/why-card.js http://localhost:8765
-          node .github/tests/why-no-trade.js http://localhost:8765
-          node .github/tests/welcome-emails.js
-          node .github/tests/start-link.js http://localhost:8765
-          node .github/tests/stripe-locale.js http://localhost:8765
-          node .github/tests/number-format.js http://localhost:8765
-          node .github/tests/local-price.js http://localhost:8765
-          node .github/tests/staff-gate.js http://localhost:8765
-          node .github/tests/section-space.js http://localhost:8765
-          node .github/tests/dial-labels.js http://localhost:8765
-          node .github/tests/hero-layout.js http://localhost:8765
-          node .github/tests/perf-data.js http://localhost:8765
-          node .github/tests/app-script.js http://localhost:8765
-          node .github/tests/self-hosted-font.js http://localhost:8765
-          node .github/tests/first-paint.js http://localhost:8765
-          node .github/tests/paid-traffic.js http://localhost:8765
-          node .github/tests/company-board.js http://localhost:8765
-          node .github/tests/login-hash.js http://localhost:8765
-          node .github/tests/pricing-hash.js http://localhost:8765
-          node .github/tests/signup-proof.js http://localhost:8765
-          node .github/tests/plan-tiles.js http://localhost:8765
-          node .github/tests/trust-dial.js http://localhost:8765
-          node .github/tests/vision-goals.js http://localhost:8765
-          node .github/tests/fits-every-language.js http://localhost:8765
-          node .github/tests/phone-lines.js http://localhost:8765
-          node .github/tests/auto-panel.js http://localhost:8765
-          node .github/tests/perf-how.js http://localhost:8765
-          node .github/tests/legal-no-drafts.js
-          node .github/tests/kyc-banner-lines.js http://localhost:8765
-          node .github/tests/head-speed.js http://localhost:8765
-          node .github/tests/perf-section-profile.js http://localhost:8765
-          node .github/tests/perf-filters.js http://localhost:8765
-          node .github/tests/hero-code-early.js http://localhost:8765
-          node .github/tests/real-reviews.js http://localhost:8765
-          node .github/tests/open-positions-match.js http://localhost:8765
-          node .github/tests/short-copy.js http://localhost:8765
-          node .github/tests/get-started-buy.js http://localhost:8765
-          node .github/tests/app-bar-phone.js http://localhost:8765
-          node .github/tests/rg-foot-wrap.js http://localhost:8765
-          node .github/tests/signup-nudge.js http://localhost:8765
-          node .github/tests/service-status.js http://localhost:8765
-          node .github/tests/official-channels.js http://localhost:8765
-          node .github/tests/affiliate.js http://localhost:8765
-          node .github/tests/prop.js http://localhost:8765
-          node .github/tests/prop-payout.js
-          node .github/tests/usdt.js
-          node .github/tests/crypto-bitcoin.js
-          node .github/tests/no-phone-links.js
-          node .github/tests/profile-names.js
-          node .github/tests/broker-pick.js http://localhost:8765
-          node .github/tests/aligned-buttons.js http://localhost:8765
-          node .github/tests/calendar-day.js http://localhost:8765/
-          node .github/tests/trade-stats.js http://localhost:8765/
-          node .github/tests/year-table.js http://localhost:8765/
+          bash .github/tests/retry-flake.sh node .github/tests/buttons.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/plan-chooser.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/figures.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/busy-hero.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/hero-frame.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/compare-markets.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/menu-avatar.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/discover-cards.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/photo-edit.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/view-speed.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/layout.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/month-popup-card.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/headline-figures.js
+          bash .github/tests/retry-flake.sh node .github/tests/no-comments.js
+          bash .github/tests/retry-flake.sh node .github/tests/retry-flake-check.js
+          bash .github/tests/retry-flake.sh node .github/tests/no-free.js
+          bash .github/tests/retry-flake.sh node .github/tests/no-mockup.js
+          bash .github/tests/retry-flake.sh node .github/tests/hero-phone.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/first-load.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/hero-weight.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/price-line.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/pay-ways.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/birthdays.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/shares-popup.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/media-cache.js
+          bash .github/tests/retry-flake.sh node .github/tests/site-sound.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/positions-live.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/affiliate-apply-path.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/staff-dot.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/sticky-cta.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/withdraw-checks.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/market-links.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/community-api.js
+          bash .github/tests/retry-flake.sh node .github/tests/feed-like.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/day-cache.js
+          bash .github/tests/retry-flake.sh node .github/tests/leaderboard-community.js
+          bash .github/tests/retry-flake.sh node .github/tests/staff-area.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/records.js
+          bash .github/tests/retry-flake.sh node .github/tests/comment-emoji.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/site-polish.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/legal-i18n.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/statement-range.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/community-as.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/password-change.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/relogin.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/devices.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/confirm-code.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/free-board.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/expired-link.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/hero-paint.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/staff-geo.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/hreflang.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/structured-data.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/start-panel-fit.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/app-ticker.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/subscribe-earn.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/portfolio.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/staff-finance-dates.js
+          bash .github/tests/retry-flake.sh node .github/tests/words.js
+          bash .github/tests/retry-flake.sh node .github/tests/support-sound.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/trustpilot-gate.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/dates-live.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-sections.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/signup-country.js
+          bash .github/tests/retry-flake.sh node .github/tests/social-landing.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/lazy-images.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/start-button.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/signup-code.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/free-first-screen.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/letter.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/letter-auto.js
+          bash .github/tests/retry-flake.sh node .github/tests/news-results.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/community-video.js
+          bash .github/tests/retry-flake.sh node .github/tests/community-ads.js
+          bash .github/tests/retry-flake.sh node .github/tests/staff-jobs.js
+          bash .github/tests/retry-flake.sh node .github/tests/shares-roles.js
+          bash .github/tests/retry-flake.sh node .github/tests/staff-growth.js
+          bash .github/tests/retry-flake.sh node .github/tests/step2-danger.js
+          bash .github/tests/retry-flake.sh node .github/tests/technicals.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/day-music.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/music-shrink.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/period-range.js
+          bash .github/tests/retry-flake.sh node .github/tests/period-boxes.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/review-dec2.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/trust-shares.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/shares-webhook.js
+          bash .github/tests/retry-flake.sh node .github/tests/realized-rows.js
+          bash .github/tests/retry-flake.sh node .github/tests/disposable-email.js
+          bash .github/tests/retry-flake.sh node .github/tests/unit-switch.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/earn-daily.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/own-money.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/engine-outage.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/lb-unranked.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/why-card.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/why-no-trade.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/welcome-emails.js
+          bash .github/tests/retry-flake.sh node .github/tests/start-link.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/stripe-locale.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/number-format.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/local-price.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/staff-gate.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/section-space.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/dial-labels.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/hero-layout.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-data.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/app-script.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/self-hosted-font.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/first-paint.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/paid-traffic.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/company-board.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/login-hash.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/pricing-hash.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/signup-proof.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/plan-tiles.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/trust-dial.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/vision-goals.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/fits-every-language.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/phone-lines.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/auto-panel.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-how.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/legal-no-drafts.js
+          bash .github/tests/retry-flake.sh node .github/tests/kyc-banner-lines.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/head-speed.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-section-profile.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-filters.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/hero-code-early.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/real-reviews.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/open-positions-match.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/short-copy.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/get-started-buy.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/app-bar-phone.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/rg-foot-wrap.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/signup-nudge.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/service-status.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/official-channels.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/affiliate.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/prop.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/prop-payout.js
+          bash .github/tests/retry-flake.sh node .github/tests/usdt.js
+          bash .github/tests/retry-flake.sh node .github/tests/crypto-bitcoin.js
+          bash .github/tests/retry-flake.sh node .github/tests/no-phone-links.js
+          bash .github/tests/retry-flake.sh node .github/tests/profile-names.js
+          bash .github/tests/retry-flake.sh node .github/tests/broker-pick.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/aligned-buttons.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/calendar-day.js http://localhost:8765/
+          bash .github/tests/retry-flake.sh node .github/tests/trade-stats.js http://localhost:8765/
+          bash .github/tests/retry-flake.sh node .github/tests/year-table.js http://localhost:8765/
           YT_DIV=0 node .github/tests/year-table.js http://localhost:8765/
-          node .github/tests/fx-api.js
-          node .github/tests/bench-api.js
-          node .github/tests/renewals.js
-          node .github/tests/scripts-pinned.js
-          node .github/tests/no-promises.js
-          node .github/tests/email-fallback.js
-          node .github/tests/reminder-emails.js
-          node .github/tests/notifications.js http://localhost:8765
-          node .github/tests/community-e2e.js http://localhost:8765
-          node .github/tests/kyc-e2e.js http://localhost:8765
-          node .github/tests/nav-dots-e2e.js http://localhost:8765
-          node .github/tests/open-positions.js http://localhost:8765
-          node .github/tests/position-targets.js http://localhost:8765
-          node .github/tests/daily-tip.js http://localhost:8765
-          node .github/tests/renew.js http://localhost:8765
-          node .github/tests/charts-hover.js http://localhost:8765
-          node .github/tests/chart-controls.js http://localhost:8765
-          node .github/tests/phone-tabs.js http://localhost:8765
-          node .github/tests/perf-promo.js http://localhost:8765
-          node .github/tests/live-recovery.js http://localhost:8765
-          node .github/tests/figures-fit.js http://localhost:8765
-          node .github/tests/connect-wait.js http://localhost:8765
-          node .github/tests/compact-lists.js http://localhost:8765
-          node .github/tests/menu.js http://localhost:8765
-          node .github/tests/signup-e2e.js http://localhost:8765
-          node .github/tests/passkey-e2e.js
-          node .github/tests/onboarding-e2e.js http://localhost:8765
-          node .github/tests/perf-idle.js http://localhost:8765
-          node .github/tests/legal-pages.js http://localhost:8765
-          node .github/tests/share-preview.js
-          node .github/tests/email-autofill.js
-          node .github/tests/feed-status.js
-          node .github/tests/feed-down.js
-          node .github/tests/announce-once.js
-          node .github/tests/no-free-word.js
-          node .github/tests/greet-name.js
+          bash .github/tests/retry-flake.sh node .github/tests/fx-api.js
+          bash .github/tests/retry-flake.sh node .github/tests/bench-api.js
+          bash .github/tests/retry-flake.sh node .github/tests/renewals.js
+          bash .github/tests/retry-flake.sh node .github/tests/scripts-pinned.js
+          bash .github/tests/retry-flake.sh node .github/tests/no-promises.js
+          bash .github/tests/retry-flake.sh node .github/tests/email-fallback.js
+          bash .github/tests/retry-flake.sh node .github/tests/reminder-emails.js
+          bash .github/tests/retry-flake.sh node .github/tests/notifications.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/community-e2e.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/kyc-e2e.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/nav-dots-e2e.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/open-positions.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/position-targets.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/daily-tip.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/renew.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/charts-hover.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/chart-controls.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/phone-tabs.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-promo.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/live-recovery.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/figures-fit.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/connect-wait.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/compact-lists.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/menu.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/signup-e2e.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/passkey-e2e.js
+          bash .github/tests/retry-flake.sh node .github/tests/onboarding-e2e.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-idle.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/legal-pages.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/share-preview.js
+          bash .github/tests/retry-flake.sh node .github/tests/email-autofill.js
+          bash .github/tests/retry-flake.sh node .github/tests/feed-status.js
+          bash .github/tests/retry-flake.sh node .github/tests/feed-down.js
+          bash .github/tests/retry-flake.sh node .github/tests/announce-once.js
+          bash .github/tests/retry-flake.sh node .github/tests/no-free-word.js
+          bash .github/tests/retry-flake.sh node .github/tests/greet-name.js
           Z=(Europe/Berlin America/New_York Asia/Kolkata Pacific/Auckland Africa/Lagos Asia/Tokyo); FUZZ_TZ=${Z[$(( $(date +%H) % 6 ))]} node .github/tests/stats-fuzz.js 30 $(( $(date +%j) % 97 + 1 ))
-          node .github/tests/stats-fuzz.js 4 5
+          bash .github/tests/retry-flake.sh node .github/tests/stats-fuzz.js 4 5

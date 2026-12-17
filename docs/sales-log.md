@@ -2,6 +2,29 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - one browser hiccup can no longer fail the whole run and mail the owner, 17 December 2026
+
+The oldest item on the open list, and the one that costs the owner something every time: twice a test has died
+on the GitHub runner with "Execution context was destroyed, most likely because of a navigation" - live-recovery
+on 12 Dec and figures-fit on 10 Dec - forty minutes into the single long job, on commits that had nothing to do
+with either test, neither reproducible here (live-recovery passed 5 of 5 alone and 183 of 183 three times). That
+is the runner tearing the page down under load, not a fault in the page, and it turned the whole run red and sent
+the owner a "Run failed" email, against his standing instruction of 1 December.
+
+Every one of the 184 tests in .github/workflows/buttons.yml now runs through .github/tests/retry-flake.sh, which
+repeats a test ONCE and only when both are true: the log carries that signature (or "Target closed", "Protocol
+error", "browser has disconnected") AND no line of it says BROKEN or FAIL. So a real failure is never retried,
+never hidden, and its output is still printed in full. run-ci.sh reads the same list through the same wrapper, so
+what runs here is still exactly what runs on GitHub.
+
+The wrapper has its own test, .github/tests/retry-flake-check.js: it builds fake tests that count their own runs
+and checks all six cases - a pass runs once, a BROKEN failure runs once and fails, a torn-down browser runs twice,
+a hiccup that passes the second time ends green, an assertion failure is not retried even when the browser also
+died, and every test in the workflow goes through the wrapper with the extraction still finding all 184.
+
+Measured: 184 CI tests, 0 failed. Why it matters for sales: a red run blocks every improvement behind it until
+someone looks, and the owner stops trusting the mails he does need to read.
+
 ## DONE - the homepage stops animating while a member is in the client area, 15 December 2026
 
 Found while a borderline test refused a push. With the client area open on a phone, 32 CSS animations were
@@ -176,15 +199,9 @@ is a separate proposal on the owner's list; the page does not depend on it.
 
 ## Open ideas (biggest expected effect first)
 - Stories, found 13 Dec, CLOSED 14 Dec (not a defect): the "pause 1.2 s" audiocheck reported on some daily stories was the tool being called without --music. A storyvid.js story has no voice at all; its only speech is the signature, so the music bed's own cut at 3.3 s and its 0.8 s fade-out read as pauses against a voice threshold raised by Jon's signature line. audiocheck.py documents exactly this case and the daily job uses the flag: all five stories of 14 Dec return clean with "audiocheck.py <file> --music". Nothing in stories.py to fix.
-- CI fragility, found 12 Dec: one browser hiccup fails all 147 tests and sends the owner a "Run failed" mail.
-  Twice now a test has died with "Execution context was destroyed, most likely because of a navigation" on the
-  GitHub runner, 40+ minutes into the single long job: live-recovery.js on 12 Dec and figures-fit.js on
-  10 Dec, on unrelated commits, neither reproducible locally (live-recovery passed 5 of 5 alone and 147 of 147
-  three times). It is the runner tearing the page down under load, not a fault in the page: a real assertion
-  failure prints BROKEN and counts, while this kills the node process outright. Fix: have the workflow run each
-  test through a small wrapper that repeats it once, and only when the log carries that signature (or "Target
-  closed") and has no BROKEN line, so a genuine failure is never retried and never hidden. buttons.yml calls
-  each test directly today, so the wrapper has to go there, not only in run-ci.sh.
+- (DONE 17 Dec, see above) CI fragility: one browser hiccup no longer fails the whole run. Every test goes
+  through .github/tests/retry-flake.sh, which repeats it once and only when the browser was torn down with no
+  assertion failed.
 - Health note 30 Nov: Vercel's firewall shows a "Security Checkpoint" challenge to scripted requests from cloud networks (curl from this session got 403 on about half the requests); real browsers and GitHub's live check pass. Check with a browser or the Live site check, not curl.
 - (DONE 15 Dec, see above) Splitting the head stylesheet. Moving the whole sheet to a cached file is still
   settled and must not be retried - it makes the first paint worse. The split that worked keeps the complete

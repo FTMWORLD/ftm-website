@@ -6,9 +6,9 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 PORT=8765; JOBS=${JOBS:-4}
 if ! curl -s -o /dev/null "http://localhost:$PORT/index.html"; then python3 -m http.server $PORT --bind 127.0.0.1 >/dev/null 2>&1 & SRV=$!; sleep 2; fi
 LOG=$(mktemp -d)
-awk '/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f&&/^ *node \.github\/tests\//{sub(/^ +/,"");print}' .github/workflows/buttons.yml > "$LOG/cmds"
-one() { local c="$1" name; name=$(basename "$(echo "$c" | awk '{print $2}')" .js)
-  if timeout 300 bash -c "$c" >"$LOG/$name.log" 2>&1; then echo "ok      $name"; else echo "FAILED  $name"; echo "$name" >> "$LOG/failed"; fi; }
+awk '/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f&&/^ *(bash \.github\/tests\/retry-flake\.sh )?node \.github\/tests\//{sub(/^ +/,"");print}' .github/workflows/buttons.yml > "$LOG/cmds"
+one() { local c="$1" name; name=$(basename "$(echo "$c" | tr ' ' '\n' | grep -m1 '\.js$')" .js)
+  if timeout 600 bash -c "$c" >"$LOG/$name.log" 2>&1; then echo "ok      $name"; else echo "FAILED  $name"; echo "$name" >> "$LOG/failed"; fi; }
 export -f one; export LOG
 # Tests that measure milliseconds or seconds fail when several browsers share the CPU (view-speed read
 # 935 ms next to three other tests and 532 ms alone, 8 Dec 2026). They run last, one at a time.

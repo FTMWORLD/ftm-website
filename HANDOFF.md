@@ -310,6 +310,28 @@ panel says "Take a plan and FTM MACHINE begins trading for you." with the button
 say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
 "Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
 
+## 00w. A browser hiccup no longer fails the whole CI run (17 December 2026)
+
+Every test in `.github/workflows/buttons.yml` (184 of them) is called as
+`bash .github/tests/retry-flake.sh node .github/tests/<test>.js [url]`. The wrapper repeats a test ONCE, and only
+when the log carries a torn-down-browser signature ("Execution context was destroyed", "Target closed", "Protocol
+error", "browser has disconnected") AND no line says BROKEN or FAIL. A real failure is never retried and its
+output is printed in full. `run-ci.sh` reads the same list (its awk accepts the wrapper prefix and takes the test
+name from the first `.js` word), so local runs are still exactly the CI commands; its per-test timeout is 600 s,
+since a repeated test may run twice.
+
+When you add a test, add it WITH the wrapper prefix - `.github/tests/retry-flake-check.js` fails if any line in
+that step calls `node .github/tests/...` bare, and it also checks the six behaviours of the wrapper itself.
+
+## 00x. Stale drafts on 18 December in Metricool (17 December 2026)
+
+Three posts (Instagram 454434056, TikTok 454434322, YouTube 454434453) sit at 18 Dec 18:00 as DRAFTS, created on
+4 Dec by the autopilot pre-scheduling. They carry trust fact f19 (every 2-year stretch in profit, weakest +322.6%),
+which ALREADY posted on 4 Dec, and they are on a full hour, which the rules forbid. They will not publish while they
+are drafts. Do not make them live. The evening batch builds 18 Dec's own 18:12 fact posts with an unused fact; if it
+only looks for "a post in this slot on this network", remember these three are at 18:00, not 18:12, and tomorrow's
+evening slot is still empty.
+
 ## 00v. FTM Community is for every member (17 December 2026)
 
 Two reports from the owner, minutes apart: "customers from Nigeria are unable to comment on the community posts or
