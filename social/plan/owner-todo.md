@@ -237,6 +237,8 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 
 ## 17 December 2026
 - ⬜ Send me the employment information you are having compiled (who is employed, role, start date, contract
-  length, pay). The FTM staff records page is being built for it; the moment you send it, it goes in.
+  length, pay). The page is ready: FTM staff > Team > Employment. Send it and I type it in, or you can type
+  it yourself: job title, kind of contract, the day it started and how many months it runs; the end date and
+  the days left work themselves out, and every change is kept for good.
 - ⬜ Still open from 15 Dec: what a full day of Sub-Earn pays (now one field, "What FTM puts up a day"), the
   official FTM handles per network, "change it" for Chimamaka's contract, and the shareholders' emails.

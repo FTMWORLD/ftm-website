@@ -1247,3 +1247,64 @@ moment, and `backFromPost()` (on `visibilitychange` and `focus`) measures how lo
 bar is the same on both sides: `dur > 0 ? max(4, dur - 2) : minWatch`, in the page and in
 api/v1/customer/earn-daily.js, so a short video asks for a short visit and a long one for a long visit.
 Nobody is ever asked to tick a box, and no developer comment goes in index.html (that rule again).
+
+## 00k. What was built for 00j (17 December 2026)
+
+Every point of 00j is in the code now. Where a rule had to live somewhere a reader cannot see it (no
+developer comments in index.html, performance.html, terms.html, privacy.html, ftm-app.js, ftm-staff.js,
+ftm-dash.js), it is written here instead.
+
+**1. The way in leads into the client area (#41).** `intoArea(k)` in ftm-app.js is the single door. The
+"How would you like to join?" cards call it: when nobody is signed in it writes `sessionStorage.ftm_open`
+(`auto` or `invest`) and clicks the log-in button; when somebody is signed in it opens the client area and
+shows that view. After a log in, `enter()` reads `ftm_open` and lands the member on what they chose, or on
+their first product. Become an affiliate still opens the affiliate form. The express buttons on the page
+itself (`.js-activate` in the sections and the sticky bar, `.js-invest` in the Investment section) still go
+straight to payment, which is what the owner kept. The phone top bar has its own gold `Open account`
+(`.nav-mini`, hidden above 640px); the two hide rules for `.js-start` carry `:not(.nav-mini)`, and the whole
+phone-bar block sits at the END of `all-styles` because later rules there set `.lang-wrap{display:block}`.
+Test: .github/tests/get-started-buy.js.
+
+**2. FTM prop is the member's own account (#42).** `holder()` in the prop view builds the name from the
+session (or from the email when no name is set) and nothing else: no provider, no server, no account
+number, in the setting-up card, the running card and the proof card. `api/_lib/services.js` calls the
+provider "Funded account provider"; the real provider and the account number stay in the private staff
+document only.
+
+**3. The plan popup (#43).** `.pp-pays` (USDT and Bitcoin) now sits directly after Continue in index.html;
+the reassurance lines follow underneath.
+
+**4. Phone precision (#44).** The orphan and overflow sweep is repeatable:
+`/tmp/.../lineaudit.js` (homepage) and `cliaudit.js` (client area) in the scratchpad, or the same scan by
+hand: a word split across lines, a last line holding one word, `scrollWidth > clientWidth`. What was fixed:
+`.cta h2` `min(10vw,44px)` on phones (at 44px it broke into three lines with "worldwide" alone),
+`.hw .hw-title .section-title` `min(6.9vw,46px)` (one line on every phone), the mock client-area header
+wraps so its caption has the full width, the support bubble takes the full width, the portfolio row became
+a grid (`"d n v" / "d s s"`) with each pill `white-space:nowrap` AND a space before it so a pill can still
+start a new line, `.bill-list` rows wrap the value under a long label, `(You)` drops below the name on a
+phone, `.why-list` and `.pr-figs` give a lone last card the full row, and the prop proof card got a fourth
+real figure ("Years in profit 5 / 5") so the row is balanced. Big figures already shorten themselves to
+1.5M / 320K: `fitNums()` in index.html shrinks first, then switches to the short form and keeps the exact
+figure in the tap-to-zoom pop-up.
+
+**5. The Ads tab (#45).** `social/tools/adslist.py` writes `data/ads.json` from the post plans and
+`social/posts/v2`, so the tab never goes stale; run it after every evening batch. The tab itself is the
+last script block in index.html: it only plays and offers files that match `/social/...mp4|webm`. Test:
+.github/tests/community-ads.js.
+
+**6. Employment records (#46).** `team_job` in api/v1/staff.js keeps job, kind of contract, start, length in
+months, end date (`StaffLib.jobEnds`, the day before the same date N months later), status and a note on the
+person's own row in the private staff document. Only finance or team rights may read or write it, every
+change goes to the permanent record as `staff_job` with `was` and `now`, and the console shows it under
+Employment. The owner is sending the compiled list of who is employed and for how long; it is typed into the
+console, never into the repository. Test: .github/tests/staff-jobs.js.
+
+**Open trades (#40).** `openCheck` in ftm-app.js no longer hides the list when the engine's counter and its
+trade list disagree: it re-reads `/accounts`, then the positions up to twice more, and the list always wins
+and stays on screen. The disagreement is reported once as the `positions_stale` client log so FTM ENGINE can
+see it. Test: .github/tests/open-positions-match.js.
+
+**FTM prop in the trust engine (#36).** performance.html `#prop-a` now carries "Year by year, funded" (the
+three profiles side by side) and "Month by month, funded" with a Risk profile switch. The monthly figures
+are the backtest's own, in a `<script type="application/json">` block, and the Year column uses the stored
+year figure, never the chained months, so the two tables can never disagree.

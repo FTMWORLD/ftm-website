@@ -770,9 +770,11 @@
       window.FTM=window.FTM||{};
       var keepName=(FTM.session&&FTM.session.email===mail&&FTM.session.name)||'';
       FTM.session={email:mail,products:products,name:name||keepName};
-      if(products && products.length) FTM.openArea(products[0]);
+      var wish=null; try{ wish=sessionStorage.getItem('ftm_open'); }catch(e){}
+      if(wish==='invest') FTM.openArea('invest');
+      else if(products && products.length) FTM.openArea(products[0]);
       else FTM.openArea('auto');
-      if(FTM.showView && !(products && products[0]==='invest')) FTM.showView('metrics');
+      if(FTM.showView && !wish && !(products && products[0]==='invest')) FTM.showView('metrics');
       if(first) toast('Password set. Use it next time you log in. You can change it any time with Change password.');
       if(LIVE && products && products.length && !window.__ftmWelcomed && window.FTM.auth && window.FTM.auth.getAccessToken){
         window.__ftmWelcomed=1;
@@ -1498,9 +1500,9 @@
         var sub=String(t.dir)+' \u00b7 '+t.lots.toFixed(2);
         return '<tr><td><b>'+t.symbol+'</b>'+tlab(t)+'<small>'+sub+'</small></td><td class="'+cls+'">'+plCell+'</td><td>'+money(level(t,'tp'))+'</td><td>'+money(level(t,'sl'))+'</td><td>'+((canClose&&t.positionRef&&window.FTM.remote&&window.FTM.remote.ready()&&window.FTM.session)?'<button type="button" class="conn-btn pos-close" data-ref="'+String(t.positionRef).replace(/"/g,'')+'">Close</button>':'')+'</td></tr>';
       }).join('');
-      var stl=m.open.stale, oN=stl?stl.n:m.open.length;
-      set('mOpenHint', oN+' position'+(oN===1?'':'s')+' currently open.'+(stl?' The trade list is updating.':''));
-      var oe=document.getElementById('mOpenEmpty'); if(oe){ oe.hidden=m.open.length>0||!!stl; var tbl=tb.closest('table'); if(tbl) tbl.hidden=!m.open.length; }
+      var oN=m.open.length;
+      set('mOpenHint', oN+' position'+(oN===1?'':'s')+' currently open.');
+      var oe=document.getElementById('mOpenEmpty'); if(oe){ oe.hidden=m.open.length>0; var tbl=tb.closest('table'); if(tbl) tbl.hidden=!m.open.length; }
       var oa=document.getElementById('mOpenAll'); if(oa){ var tr2o=(window.I18NE&&I18NE.t)?I18NE.t:function(x){return x;}; oa.hidden=m.open.length<=2; oa.textContent=tr2o('See all {} positions').replace('{}',m.open.length); }
     }
 
@@ -1763,19 +1765,37 @@
       }
 
       var num=FTMCalc.num, px=FTMCalc.px, mapAccount=FTMCalc.mapAccount, mapExecution=FTMCalc.mapExecution;
-      var openRow={}, openLogged={};
-      function openCheck(id, L){
+      var openLogged={};
+      function openCheck(id, L, left){
         var a=((window.FTM.data&&window.FTM.data.accounts)||[]).filter(function(x){ return x.accountId===id; })[0];
         if(!a || !a.openKnown || a.openPositions===L.length) return L;
-        var c=openRow[id], got=(c && Date.now()-c.at<15000) ? Promise.resolve(c) : call('/accounts').then(function(j){
+        if(left==null) left=2;
+        return call('/accounts').then(function(j){
           var r=((j&&j.accounts)||[]).map(mapAccount).filter(function(x){ return x.accountId===id; })[0];
-          return (openRow[id]={at:Date.now(), n:(r&&r.openKnown)?r.openPositions:null});
-        }).catch(function(){ return {n:null}; });
-        return got.then(function(c){
-          if(c.n==null || c.n===L.length) return L;
-          var out=[]; out.stale={n:c.n, listed:L.length};
-          if(!openLogged[id+'|'+L.length+'|'+c.n]){ openLogged[id+'|'+L.length+'|'+c.n]=1; try{ navigator.sendBeacon('/api/v1/client-log', JSON.stringify({ev:'positions_stale', reason:'list '+L.length+' acct '+c.n+' '+String(id).slice(0,8), live:true, at:new Date().toISOString()})); }catch(e){} }
-          return out;
+          var n=(r&&r.openKnown)?r.openPositions:null;
+          if(r){ var A=(window.FTM.data&&window.FTM.data.accounts)||[]; for(var i=0;i<A.length;i++) if(A[i].accountId===id){ A[i].openPositions=r.openPositions; A[i].openKnown=r.openKnown; } }
+          if(n==null || n===L.length) return L;
+          if(left>0) return fetchPos(id).then(function(L2){ return openCheck(id, L2, left-1); }, function(){ return L; });
+          L.recount={n:n, listed:L.length};
+          var k=id+'|'+L.length+'|'+n;
+          if(!openLogged[k]){ openLogged[k]=1; try{ navigator.sendBeacon('/api/v1/client-log', JSON.stringify({ev:'positions_stale', reason:'list '+L.length+' acct '+n+' '+String(id).slice(0,8), live:true, at:new Date().toISOString()})); }catch(e){} }
+          return L;
+        }, function(){ return L; });
+      }
+      function fetchPos(accountId){
+        return call('/accounts/'+accountId+'/positions').then(function(j){
+          return (j.positions||[]).map(function(p){
+            return { symbol:p.market||p.symbol, label:(typeof p.label==='string'&&p.label)?p.label:(p.welcome_trade===true?'Welcome trade':null), dir:p.side, lots:num(p.volume),
+              open:px(p.open_price), current:px(p.current_price),
+              pl:p.floating_profit!=null?num(p.floating_profit):null,
+              swap:p.swap!=null?num(p.swap):null,
+              snapshotAt:p.snapshot_at?Date.parse(p.snapshot_at):null,
+              tp:px(p.take_profit!=null?p.take_profit:(p.tp!=null?p.tp:p.tp_price)),
+              sl:px(p.stop_loss!=null?p.stop_loss:(p.sl!=null?p.sl:p.sl_price)),
+              tpMoney:p.target_profit!=null?num(p.target_profit):null,
+              slMoney:p.estimated_loss!=null?num(p.estimated_loss):null,
+              positionRef:p.position_ref||null, openTime:p.opened_at?Date.parse(p.opened_at):null, partialCloses:p.partial_closes||0 };
+          });
         });
       }
 
@@ -1834,21 +1854,7 @@
           });
         },
         fetchPositions: function(accountId){
-          return call('/accounts/'+accountId+'/positions').then(function(j){
-            return (j.positions||[]).map(function(p){
-
-              return { symbol:p.market||p.symbol, label:(typeof p.label==='string'&&p.label)?p.label:(p.welcome_trade===true?'Welcome trade':null), dir:p.side, lots:num(p.volume),
-                open:px(p.open_price), current:px(p.current_price),
-                pl:p.floating_profit!=null?num(p.floating_profit):null,
-                swap:p.swap!=null?num(p.swap):null,
-                snapshotAt:p.snapshot_at?Date.parse(p.snapshot_at):null,
-                tp:px(p.take_profit!=null?p.take_profit:(p.tp!=null?p.tp:p.tp_price)),
-                sl:px(p.stop_loss!=null?p.stop_loss:(p.sl!=null?p.sl:p.sl_price)),
-                tpMoney:p.target_profit!=null?num(p.target_profit):null,
-                slMoney:p.estimated_loss!=null?num(p.estimated_loss):null,
-                positionRef:p.position_ref||null, openTime:p.opened_at?Date.parse(p.opened_at):null, partialCloses:p.partial_closes||0 };
-            });
-          }).then(function(L){ return openCheck(accountId, L); });
+          return fetchPos(accountId).then(function(L){ return openCheck(accountId, L); });
         },
 
         connectAccount: function(brokerServer, accountNumber, password, riskTier){
@@ -4200,6 +4206,7 @@
       if(name==='feed'&&F.feedLoad)F.feedLoad(true);
       if(name==='notifs'&&F.notifsLoad)F.notifsLoad(true);
       if(name==='discover')renderMembers();
+      if(name==='ads'&&F.adsLoad)F.adsLoad();
       if(name==='messages')renderChat();
       if(name==='profile')renderBlocked();
       if(name==='member')renderMember();
@@ -4777,11 +4784,25 @@
     document.querySelectorAll('.js-start').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(); }); });
     document.getElementById('gsClose').addEventListener('click',close);
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden)close(); });
+    function intoArea(k){
+      var F=window.FTM||{}, signed=!!(F.session&&F.session.email);
+      if(signed){
+        if(k==='invest'){ if(F.openArea) F.openArea('invest'); return; }
+        if(F.openArea) F.openArea('auto');
+        if(k!=='auto'&&F.showView) setTimeout(function(){ F.showView(k); },220);
+        return;
+      }
+      try{ sessionStorage.setItem('ftm_open',k); }catch(e){}
+      var l=document.querySelector('.nav-right .js-login')||document.querySelector('.js-login');
+      if(l){ l.click(); return; }
+      if(window.FTM_openSignup) window.FTM_openSignup();
+    }
     ov.querySelectorAll('.gs-card').forEach(function(c){
       c.addEventListener('click',function(e){
         e.preventDefault();
-        if(e.target.closest&&e.target.closest('[data-buy]')&&window.FTM&&FTM.openPlans){ ov.hidden=true; document.body.style.overflow=''; lastFocus=null; FTM.openPlans(); return; }
-        var via=e.target.closest&&(e.target.closest('[data-buy-invest]')?document.querySelector('#invest .js-invest'):e.target.closest('[data-buy-aff]')?document.querySelector('#partner a[href="#affiliate"]'):null);
+        var pick=e.target.closest&&(e.target.closest('[data-buy]')?'auto':e.target.closest('[data-buy-invest]')?'invest':null);
+        if(pick){ ov.hidden=true; document.body.style.overflow=''; lastFocus=null; intoArea(pick); return; }
+        var via=e.target.closest&&(e.target.closest('[data-buy-aff]')?document.querySelector('#partner a[href="#affiliate"]'):null);
         if(via){ ov.hidden=true; document.body.style.overflow=''; lastFocus=null; via.click(); return; }
         var target=document.querySelector(c.getAttribute('href'));
         ov.hidden=true; document.body.style.overflow=''; lastFocus=null;

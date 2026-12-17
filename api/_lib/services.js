@@ -39,7 +39,7 @@ const LIST = [
   { name: 'healthchecks.io', use: '5-minute heartbeat of the server', level: 'optional', plan: 'Free', paid: false, cost: 'Free', key: 'healthchecks.io login; ping address on the server' },
   { name: 'Telegram bot @FTM_Secure_Bot', use: 'Phone alerts from the engine', level: 'optional', plan: 'Free', paid: false, cost: 'Free', key: 'Bot token on the server with the engine team' },
   { name: 'Website watchdog (GitHub Actions + Vercel cron)', use: 'Hourly check of every service and the live site; emails ftmwebnation@gmail.com on a problem', level: 'optional', plan: 'Part of GitHub and Vercel', paid: false, cost: 'Free', key: 'CRON_SECRET in ' + ENV },
-  { name: 'FundedNext', use: 'Prop account 14291250', level: 'important', plan: 'To confirm', paid: false, cost: 'To confirm', key: 'MT5 login on the server; FundedNext portal login' },
+  { name: 'Funded account provider', use: 'The funded account FTM prop runs on', level: 'important', plan: 'To confirm', paid: false, cost: 'To confirm', key: 'MT5 login on the server. The provider and the account number are kept in the private staff file only, never in the code (owner 16 December 2026: no trace of the provider anywhere a customer or the public could reach)' },
   { name: 'MetaQuotes MT5', use: 'Terminals and MetaEditor for the expert advisors', level: 'critical', plan: 'Free software', paid: false, cost: 'Free', key: 'No key needed' },
   { name: 'Apple iCloud', use: 'Backup of the expert-advisor code', level: 'important', plan: 'To confirm', paid: false, cost: 'To confirm', key: 'Apple ID (owner)' },
   { name: 'jsDelivr', use: 'Loads the login library on the website', level: 'optional', plan: 'Public', paid: false, cost: 'Free', key: 'No key needed' },

@@ -1,8 +1,8 @@
-// Open positions never show an old list (owner 6 Dec 2026: the master's open trades on the website were not those in MT5;
-// the engine's /positions answered an old read with a closed HK50 trade while the account row, 4 positions and -1,061
-// floating, matched MT5). The account row is the newest reading: when the trade list does not have the same number of
-// trades, the site reads the account row again and, if it still disagrees, shows the row's count with "The trade list is
-// updating." and no trades. A trade that has just opened (row behind the list) still shows. Phone and laptop, en and de.
+// Open positions are always live and are never hidden (owner 17 December 2026: "most times when I want to check open
+// trades on the website, I don't see them... the trade list is updating. We should always be syncing with the engine").
+// The engine's position list is what the member sees. When the account row's counter disagrees, the site reads the row
+// and the list again, fresh, up to two more times; if they still disagree the list wins, the trades stay on screen, the
+// hint counts the list, and the difference is logged for FTM ENGINE. Phone and laptop, en and de.
 // Run: node .github/tests/open-positions-match.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const {chromium}=pw; const BASE=process.argv[2]||'http://localhost:8765';
@@ -12,7 +12,7 @@ const POS=[['USTEC','BUY',3,'26600.00','26883.00','1155.00'],['USDJPY','BUY',3.0
 (async()=>{
  const b=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{});
  const cases=[
-  {name:'list older than the account (5 listed, account 4)', rows:[4,4], known:true, want:'stale'},
+  {name:'the account counter disagrees (5 listed, account 4)', rows:[4,4], known:true, want:'stale'},
   {name:'list and account agree (5 and 5)', rows:[5,5], known:true, want:'list'},
   {name:'trade just opened (first row read 4, fresh read 5)', rows:[4,5], known:true, want:'list'},
   {name:'engine sends no open count', rows:[0,0], known:false, want:'list'}];
@@ -39,10 +39,11 @@ const POS=[['USTEC','BUY',3,'26600.00','26883.00','1155.00'],['USDJPY','BUY',3.0
     return {rows:tb?tb.querySelectorAll('tr').length:-1, hk:tb?/HK50/.test(tb.textContent):null, hint:h?h.textContent.trim():'', empty:e?!e.hidden:null, all:a?!a.hidden:null}; });
   const L=dev+' '+lang+', '+c.name+': ';
   if(c.want==='stale'){
-   ok(s.rows===0 && !s.hk, L+'no trades from the old list are shown ('+s.rows+' rows)');
-   ok(lang==='en' ? s.hint==='4 positions currently open. The trade list is updating.' : /^4 /.test(s.hint) && !/currently open|updating/.test(s.hint), L+'the account\'s own count with the updating note: '+JSON.stringify(s.hint));
-   ok(!s.empty && !s.all, L+'neither "no open positions" nor "See all" is shown');
-   ok(logs.some(x=>/positions_stale/.test(x)&&/list 5 acct 4/.test(x)), L+'the mismatch is logged for FTM ENGINE');
+   ok(s.rows===5 && s.hk, L+'the trades stay on screen, never blanked ('+s.rows+' rows)');
+   ok(!/updating|aktualisiert/i.test(s.hint), L+'no "the trade list is updating" note: '+JSON.stringify(s.hint));
+   ok(lang==='en' ? s.hint==='5 positions currently open.' : /^5 /.test(s.hint), L+'the hint counts the live list: '+JSON.stringify(s.hint));
+   ok(!s.empty, L+'"no open positions" is not shown');
+   ok(logs.some(x=>/positions_stale/.test(x)&&/list 5 acct 4/.test(x)), L+'the difference is logged for FTM ENGINE');
   } else {
    ok(s.rows===5 && s.hk, L+'the 5 trades are shown ('+s.rows+' rows)');
    ok(lang==='en' ? s.hint==='5 positions currently open.' : /^5 /.test(s.hint) && !/updating|aktualisiert/.test(s.hint), L+'the hint counts the list: '+JSON.stringify(s.hint));

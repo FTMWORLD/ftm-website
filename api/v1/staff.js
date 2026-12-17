@@ -476,10 +476,11 @@ module.exports = async function handler(req, res) {
     if (op === 'team') {
       const T = await StaffLib.team(admin, true), users = await allUsers(admin), byMail = {}; users.forEach(u => { if (u.email) byMail[u.email.toLowerCase()] = u; });
       const row = (e, r, fixed, extra) => { const u = byMail[e]; return Object.assign({ email: e, role: r, fixed: !!fixed, has_login: !!u, confirmed: !!(u && u.email_confirmed_at), last_login: u ? u.last_sign_in_at || null : null }, extra || {}); };
-      const pay = m => can('finance') ? { salary: m.salary || null, paid: Array.isArray(m.paid) ? m.paid : [] } : {};
+      const hr = can('finance') || can('team');
+      const pay = m => Object.assign(can('finance') ? { salary: m.salary || null, paid: Array.isArray(m.paid) ? m.paid : [] } : {}, hr ? { job: m.job || null } : {});
       const list = StaffLib.owners().map(e => row(e, 'owner', true, pay(T.find(m => m.email === e) || {}))).concat(T.filter(m => StaffLib.owners().indexOf(m.email) === -1).map(m => row(m.email, m.role, false, Object.assign({ name: m.name || '', added_by: m.by || '', added_at: m.at || null, perms: m.perms || [] }, pay(m)))));
       users.forEach(u => { const e = String(u.email || '').toLowerCase(); if (/@ftmwealthnation\.com$/.test(e) && !list.some(x => x.email === e)) list.push(row(e, 'staff', true)); });
-      return res.status(200).json({ ok: true, me: by, members: list, perms: StaffLib.PERMS, pay: can('finance') });
+      return res.status(200).json({ ok: true, me: by, members: list, perms: StaffLib.PERMS, pay: can('finance'), hr: hr });
     }
     if (op === 'team_add' || op === 'team_role' || op === 'team_remove') {
       const e = String(body.email || '').trim().toLowerCase(), r = ['owner', 'staff', 'support'].indexOf(body.role) !== -1 ? body.role : 'support';
@@ -542,6 +543,34 @@ module.exports = async function handler(req, res) {
       await logIt(admin, by, 'team_paid', e, amt + ' ' + cur + ' on ' + date);
       await changed(admin, by, 'staff_paid', e, '', amt + ' ' + cur + ' on ' + date, clean(body.note, 200));
       return res.status(200).json({ ok: true, message: 'Paid ' + amt + ' ' + cur + ' to ' + e + ' on ' + date + '.' });
+    }
+
+    /* The employment record (owner 14 December 2026: "records of basically everything ... we were trying to track the
+       people who are employed and how long their contracts were, and we can't even find"). Job, kind of contract, the
+       day it started, how many months it runs, the day it ends and where it stands. It lives on the person's own row
+       in the private staff document, never in the public code, and every change is written to the permanent record. */
+    if (op === 'team_job') {
+      if (!(can('finance') || can('team'))) return res.status(403).json({ ok: false, error: 'HR_ONLY' });
+      const e = String(body.email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return res.status(400).json({ ok: false, error: 'EMAIL_INVALID' });
+      const T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
+      if (i === -1) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      const KIND = ['employee', 'contractor', 'intern', 'advisor', 'volunteer'], ST = ['active', 'notice', 'paused', 'ended'];
+      const kind = KIND.indexOf(body.kind) !== -1 ? body.kind : 'contractor';
+      const status = ST.indexOf(body.status) !== -1 ? body.status : 'active';
+      const started = /^\d{4}-\d{2}-\d{2}$/.test(String(body.started || '')) ? String(body.started) : '';
+      const months = body.months === '' || body.months == null ? null : Math.min(600, Math.max(1, Math.round(+body.months || 0))) || null;
+      const title = clean(body.title, 80), notes = clean(body.notes, 300);
+      const job = (title || started || months || notes || kind !== 'contractor' || status !== 'active')
+        ? { title: title, kind: kind, started: started, months: months, ends: StaffLib.jobEnds(started, months), status: status, notes: notes, by: by, at: new Date().toISOString() }
+        : null;
+      const say = j => !j ? 'no contract on record' : [j.title || j.kind, j.kind, j.started ? 'from ' + j.started : '', j.months ? j.months + ' months' : 'open-ended', j.ends ? 'to ' + j.ends : '', j.status].filter(Boolean).join(' · ');
+      const was = say(T[i].job || null);
+      T[i] = Object.assign({}, T[i], { job: job });
+      await StaffLib.saveTeam(admin, T);
+      await logIt(admin, by, 'team_job', e, say(job));
+      await changed(admin, by, 'staff_job', e, was, say(job), 'The employment record: job, contract and its dates');
+      return res.status(200).json({ ok: true, message: job ? e + ': ' + say(job) + '.' : e + ' has no contract on record now.', job: job });
     }
 
     if (op === 'dashboard') {

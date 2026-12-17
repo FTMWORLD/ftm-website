@@ -38,4 +38,13 @@ async function perms(admin, user, r) {
   let m = null; try { m = (await team(admin)).find(x => x.email === e); } catch (err) { m = null; }
   return ((m && m.perms) || []).filter(x => PERMS.indexOf(x) !== -1);
 }
-module.exports = { role, perms, PERMS, isStaff, team, saveTeam, owners, _reset: () => { cache = { at: 0, members: null }; } };
+// The last day of a contract: the day before the same date N months later (1 Jan + 12 months ends 31 Dec).
+function jobEnds(started, months) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(started || '')) || !months) return '';
+  const [y, m, d] = String(started).split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + Number(months), d));
+  t.setUTCDate(t.getUTCDate() - 1);
+  return t.toISOString().slice(0, 10);
+}
+
+module.exports = { role, perms, PERMS, isStaff, team, saveTeam, owners, jobEnds, _reset: () => { cache = { at: 0, members: null }; } };
