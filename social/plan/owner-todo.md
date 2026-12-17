@@ -292,3 +292,7 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
 - ⬜ **New: your CEO salary is set in FTM staff > Team (17 Dec 2026).** It was never in Finance, which is why you could
   not find it: each person's own row in Team carries the amount, the cycle and Record a payment. Finance now has a card,
   "What FTM pays its people", that shows every salary and takes you there in one tap.
+- ⬜ **New: the images for 18 to 25 December (17 Dec 2026).** The next eight morning videos are written:
+  social/briefs/2026-12-18-to-25.md. Each day has five numbered prompts at the bottom of its section. Send a day's
+  five prompts to ChatGPT, send me the pictures back, and I build that day. A day or two ahead is enough; if a day's
+  pictures are not there in time I build it from the November and December sets instead, so nothing is ever skipped.
