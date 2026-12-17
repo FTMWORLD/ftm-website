@@ -73,12 +73,12 @@ BRAND = [
 
 
 MYTHS = [  # owner 23 Nov 2026: more formats; every fact here is true and shown on the website
-    ('You must watch the charts all day.', 'FTM MACHINE watches them 24/7. <b>You watch the result.</b>'),
-    ('You have to send your money to the platform.', 'Your money stays in <b>your own broker account</b>, in your name.'),
-    ('Once it starts, you can\'t stop it.', 'One tap pauses FTM MACHINE. <b>Any time.</b>'),
-    ('It\'s only for traders.', 'It\'s built for <b>people with jobs, families and no time.</b>'),
-    ('You only see results after you pay.', 'The live account and every trade are <b>open to watch.</b>'),
-    ('One good month proves a strategy.', 'We tested 2020–2026: <b>7 of 7 years profitable.</b>'),
+    ('You must watch the charts all day.', 'It watches. <b>You watch the result.</b>'),
+    ('You send your money to a platform.', 'It stays in <b>your own broker account.</b>'),
+    ('Once it starts, you can\'t stop it.', '<b>One tap pauses it.</b> Any time.'),
+    ('It\'s only for traders.', 'It is for <b>people with no time.</b>'),
+    ('You only see results after you pay.', '<b>Every trade is open to watch.</b>'),
+    ('One good month proves a strategy.', '<b>7 of 7 years</b> profitable, 2020–2026.'),
     ('Automated trading never has a loss day.', 'It does. <b>Every trade is on our website.</b>'),  # owner 27 Nov: never "we post every loss day"
 ]
 POVS = [

@@ -30,7 +30,7 @@ background:radial-gradient(90% 60% at 50% 42%,#1d3590 0%,#122a7a 34%,#0b1640 70%
 #hook{font-size:92px;font-weight:900;letter-spacing:-.045em;line-height:1.02;margin-top:40px;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.45)}
 #hook b,#title b{color:#E3B62F}
 #big{font-size:${Math.min(210, Math.floor(1380 / Math.max(1, String(D.big || '').length)))}px;font-weight:900;letter-spacing:-.055em;line-height:1;margin-top:34px;color:${tone};text-shadow:0 0 80px ${tone}55,0 20px 60px rgba(0,0,0,.45)}
-#bl{font-size:36px;font-weight:700;color:#dfe4ff;margin-top:10px}
+#bl{font-size:36px;font-weight:700;color:#dfe4ff;margin-top:10px;text-wrap:balance}
 #title{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:30px;color:#eef1ff;text-wrap:balance}
 #title b{display:block;white-space:nowrap}
 #chips{display:flex;margin-top:0;flex-wrap:wrap;justify-content:center;gap:0 16px}
@@ -53,7 +53,7 @@ body.th-gold #beam{background:radial-gradient(closest-side,rgba(255,255,255,.35)
 #opts{display:flex;gap:26px;justify-content:center;margin-top:40px;width:100%}.o{flex:1;max-width:420px;padding:30px 20px;border-radius:30px;font-size:52px;font-weight:900;letter-spacing:-.02em;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.3)}
 .o i{display:block;font-style:normal;font-size:28px;font-weight:800;letter-spacing:.16em;opacity:.7;margin-bottom:8px}.o.up{border-color:#5fe39b;color:#5fe39b}.o.dn{border-color:#ff6b74;color:#ff6b74}
 body.th-paper .o,body.th-gold .o{background:#fff;color:#0b1640;border-color:#0b1640}
-#mf{margin-top:34px;width:100%;display:grid;gap:22px}.mf{padding:26px 30px;border-radius:28px;text-align:left;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+#mf{margin-top:34px;width:100%;display:grid;gap:22px}.mf{padding:26px 30px;border-radius:28px;text-align:left;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .mf i{display:inline-block;font-style:normal;font-size:28px;font-weight:900;letter-spacing:.18em;padding:6px 16px;border-radius:12px;margin-bottom:12px}
 .mf.m{background:rgba(229,50,62,.14);border:2px solid rgba(229,50,62,.5)}.mf.m i{background:#E5323E;color:#fff}.mf.m span{text-decoration:line-through;text-decoration-color:#E5323E;text-decoration-thickness:6px;opacity:.85}
 .mf.f{background:rgba(227,182,47,.14);border:2px solid rgba(227,182,47,.6)}.mf.f i{background:#E3B62F;color:#0b1640}
@@ -73,7 +73,7 @@ body.th-paper .o,body.th-gold .o{background:#fff;color:#0b1640;border-color:#0b1
  <div id="hook" class="e">${D.hook || ''}</div>
  ${D.big ? `<div id="big" class="e"></div>${D.bigLabel ? `<div id="bl" class="e">${esc(D.bigLabel)}</div>` : ''}` : ''}
  ${D.title ? `<div id="title" class="e">${D.title}</div>` : ''}
- ${D.myth ? `<div id="mf"><div class="mf m e"><i>MYTH</i><br><span>${esc(D.myth)}</span></div><div class="mf f e"><i>FACT</i><br>${D.fact || ''}</div></div>` : ''}
+ ${D.myth ? `<div id="mf"><div class="mf m e"><i>MYTH</i><br><span>${esc(D.myth)}</span></div><div class="mf f e"><i>FACT</i><br><span>${D.fact || ''}</span></div></div>` : ''}
  ${(D.opts || []).length ? `<div id="opts">${D.opts.map((o, i) => `<div class="o e ${i ? 'dn' : 'up'}"><i>${'AB'[i] || ''}</i>${esc(o)}</div>`).join('')}</div>` : ''}
  ${D.src ? `<div id="src" class="e">${esc(D.src)}</div>` : ''}
  ${(D.chips || []).length ? `<div id="chips">${D.chips.map(c => `<div class="c e">${esc(c)}</div>`).join('')}</div>` : ''}
