@@ -310,6 +310,21 @@ panel says "Take a plan and FTM MACHINE begins trading for you." with the button
 say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
 "Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
 
+## 00s. Sub-Earn opens the video, not the page (17 December 2026)
+
+The owner: "I click open it FTM community ... but then it takes me to FTM community, but the overview of my page.
+That's not what you should show. You show that particular video on FTM community."
+
+A scheduled Community post already carried `sched` (the id of the video in data/community-schedule.json) in storage,
+but the feed never sent it, so the page had no way to find the post. Now `outPost` sends `sched`, `F.openFeedPost(key)`
+in ftm-app.js looks for a post whose id or `sched` matches (loading the feed and retrying up to 7 times, since the
+feed is fetched after the view opens), opens its comments, scrolls it to the middle and rings it in gold for a moment,
+and the Earn daily button carries `data-vid` so it can be handed that very video.
+
+Tests: `.github/tests/earn-daily.js` (a watched FTM Community video asks for the like, the comment and the share, the
+button names the video, and tapping it opens that video and not the overview) and `.github/tests/community-video.js`
+(the published post remembers which video it is, and the feed sends that id to the page).
+
 ## 00q. No line ends alone on a phone (17 December 2026)
 
 The owner's recurring complaint ("one word is cutting to the next line, especially on the phone") is now a test, not a

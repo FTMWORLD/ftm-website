@@ -241,6 +241,9 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - On FTM Community the like and the comment are read from our own feed (`onOurFeed`), so the machine, not the member,
   says it happened. On the other channels the member declares it and a reviewer can take it back. Never call a
   declaration proof.
+- Open it in FTM Community opens THAT video's post on our feed (17 Dec 2026), scrolled to, ringed in gold and with
+  its comments open, never the Community overview: the feed sends each post's `sched` (the video it came from) and
+  `F.openFeedPost` finds it. Any new place that sends a member to a post passes the post, never only the page.
 - The member sees their stars in total, not only the day's. Test: `.github/tests/earn-daily.js`.
 
 ## The staff board: red points, never a band (owner instruction, 17 December 2026)

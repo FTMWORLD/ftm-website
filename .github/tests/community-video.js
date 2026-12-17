@@ -10,7 +10,12 @@ for (const s of S) { const p = path.join(__dirname, '../..', s.video.split('?')[
 if (S.length) { const s = S[0], t = Date.parse(s.at), P = { posts: [] };
   ok(!C._scheduled(P, t - 60e3) && !P.posts.length, 'nothing is published before its time');
   ok(C._scheduled(P, t + 60e3) && P.posts.length === 1 && P.posts[0].ftm && P.posts[0].vid && P.posts[0].t === new Date(t).toISOString(), 'after its time it is published once, as FTM, with the video, dated at its time');
-  ok(!C._scheduled(P, t + 3600e3) && P.posts.length === 1, 'a second feed read does not publish it again'); }
+  ok(!C._scheduled(P, t + 3600e3) && P.posts.length === 1, 'a second feed read does not publish it again');
+  /* Owner 17 December 2026: Sub-Earn must open THAT video's post, so the post keeps the id of the video it came
+     from and the feed hands it to the page (outPost sends `sched`). */
+  ok(P.posts[0].sched === s.id, 'the published post remembers which video it is (' + P.posts[0].sched + ')');
+  const api = fs.readFileSync(path.join(__dirname, '../../api/v1/community.js'), 'utf8');
+  ok(/const outPost = x => \(\{ id: x\.id, sched: x\.sched \|\| null,/.test(api), 'and the feed sends that id to the page, so Sub-Earn can open the post itself'); }
 const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8') + fs.readFileSync(path.join(__dirname, '../../ftm-app.js'), 'utf8')+fs.readFileSync(path.join(__dirname, '../../ftm-staff.js'), 'utf8')+fs.readFileSync(path.join(__dirname, '../../ftm-dash.js'), 'utf8'), m = /function vidHTML\(p\)\{[\s\S]*?\n/.exec(html);
 ok(!!m, 'the feed card has a video player (vidHTML)');
 if (m) { const tr2 = x => x, esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); const vidHTML = eval('(' + m[0].replace(/^function vidHTML/, 'function') + ')');

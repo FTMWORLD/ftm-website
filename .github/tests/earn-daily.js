@@ -351,7 +351,13 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   /* A channel where the video has been watched and nothing else done yet: this is what the player must turn
      into the list of things to do on the post (owner 17 December 2026). */
   const half = fixture(); half.steps = half.steps.concat(fill(OTHER, 0, 'community', ['va', 'vb']));
-  const FIX = { active: E.dashboard(shown, ME, NOW), held: E.dashboard(dp, ME, NOW), mid: E.dashboard(half, ME, NOW), fresh: E.dashboard(doc, 'nobody@ftm.com', NOW) };
+  /* FTM Community watched and nothing else done: the state in which the player must send the member to that very
+     video on our own feed (owner 17 December 2026: "they should open it in the FTM community page so they can be
+     able to like, comment and share"), never to the Community overview. */
+  const comm = fixture();
+  comm.steps = comm.steps.filter(x => !(x.email === ME && x.net === 'community' && x.date === D(0)))
+    .concat(fill(ME, 0, 'community', ['va', 'vb'], null, ['watch']));
+  const FIX = { active: E.dashboard(shown, ME, NOW), held: E.dashboard(dp, ME, NOW), mid: E.dashboard(half, ME, NOW), comm: E.dashboard(comm, ME, NOW), fresh: E.dashboard(doc, 'nobody@ftm.com', NOW) };
   let state = 'fresh';
   const b = await chromium.launch({ ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}) });
   for (const [label, vp] of [['laptop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }], ['small phone', { width: 360, height: 740 }]]) {
@@ -506,6 +512,21 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
     ok(WON.star && WON.boom >= 12 && /Star earned/.test(WON.txt),
       '[' + label + '] a finished channel pops the star out with a burst ' + JSON.stringify({ star: WON.star, bits: WON.boom }));
     await p.click('[data-pl="close"]'); await p.waitForTimeout(200);
+
+    /* Our own feed: the button carries the video, and the page opens THAT post, not the Community overview. */
+    state = 'comm'; await p.evaluate(() => FTM.renderEarn()); await p.waitForTimeout(500);
+    await p.click('.ed-chan[data-watch="community"]'); await p.waitForTimeout(700);
+    const FEEDB = await p.evaluate(() => {
+      const b = document.querySelector('#edPlay [data-pl="feed"]');
+      return { has: !!b, vid: b && b.getAttribute('data-vid'), fn: typeof (window.FTM || {}).openFeedPost,
+        steps: document.querySelectorAll('#edPlay .ed-pst').length };
+    });
+    ok(FEEDB.has && FEEDB.steps === 3 && FEEDB.vid === 'va' && FEEDB.fn === 'function',
+      '[' + label + '] a watched FTM Community video asks for the like, the comment and the share, and names the video ' + JSON.stringify({ vid: FEEDB.vid, steps: FEEDB.steps }));
+    await p.evaluate(() => { window.__fp = null; window.FTM.openFeedPost = function (k) { window.__fp = k; }; });
+    await p.click('#edPlay [data-pl="feed"]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => window.__fp) === 'va',
+      '[' + label + '] and opens that very video on the feed, not the Community overview');
 
     ok(!errs.length, '[' + label + '] no script errors ' + errs.join(' | '));
     if (process.env.SHOT_DIR) await p.locator('#earnView').screenshot({ path: process.env.SHOT_DIR + '/earnday-' + label.replace(/ /g, '_') + '.png' }).catch(() => {});

@@ -6858,7 +6858,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=a2db06db50"></script>
+<script src="/ftm-app.js?v=f84a9e929b"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -9135,7 +9135,7 @@ html.ed-playing{overflow:hidden}
                   +'<i>'+(on?'\u2713':'')+'</i>'+esc(tr(ACTN[k]||k))+'</button>';
               }).join('')+'</div>'
             +'<div class="ed-pgoto">'+(ours
-                ? '<button type="button" class="btn btn-gold" data-pl="feed">'+esc(tr('Open it in FTM Community'))+'</button>'
+                ? '<button type="button" class="btn btn-gold" data-pl="feed" data-vid="'+esc(v.id||'')+'">'+esc(tr('Open it in FTM Community'))+'</button>'
                 : (post?'<a class="btn btn-gold" href="'+esc(post)+'" target="_blank" rel="noopener" data-pl="open">'+esc(tr('Open the post on {}').replace('{}',nm))+'</a>':''))
               +'</div>')
         +'<p class="ed-pmsg" id="edPMsg" aria-live="polite">'+(watched&&left?esc(tr('{n} left').replace('{n}',left)):'')+'</p>'
@@ -9182,7 +9182,8 @@ html.ed-playing{overflow:hidden}
       if(a==='play'){ var el=document.getElementById('edVid'); if(el){ pl.remove(); el.play()['catch'](function(){}); } return; }
       if(a==='post'){ PL.left=Date.now(); window.open(pl.href,'_blank','noopener'); var m=document.getElementById('edPMsg'); if(m) m.textContent=tr('Watch it to the end, then like it, comment on it, share it and repost it there.'); return; }
       if(a==='open'){ window.open(pl.href,'_blank','noopener'); return; }
-      if(a==='feed'){ var F3=window.FTM; playClose(); if(F3&&F3.showView) F3.showView('community'); return; }
+      if(a==='feed'){ var F3=window.FTM, vq=pl.dataset.vid||''; playClose();
+        if(F3&&F3.openFeedPost) F3.openFeedPost(vq); else if(F3&&F3.showView) F3.showView('community'); return; }
       return;
     }
     var st=e.target.closest&&e.target.closest('[data-st]');
