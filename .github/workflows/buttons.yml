@@ -104,6 +104,7 @@ jobs:
           node .github/tests/step2-danger.js
           node .github/tests/technicals.js http://localhost:8765
           node .github/tests/day-music.js http://localhost:8765
+          node .github/tests/music-shrink.js http://localhost:8765
           node .github/tests/period-range.js
           node .github/tests/period-boxes.js http://localhost:8765
           node .github/tests/review-dec2.js http://localhost:8765

@@ -1096,7 +1096,7 @@
     +'<div class="stf-filt"><input id="tcQ" type="search" placeholder="Part of the line you want to change" aria-label="Find a line on the site"><button type="button" class="btn btn-dark" id="tcGo">Find</button></div>'
     +'<div id="tcMine"></div><div id="tcList"><p class="stf-note">Reading every line on the site\u2026</p></div><div class="stf-out" id="tcOut"></div></div>'
     +'<div class="app-card stf-card"><div class="stf-ttl"><h3>The music</h3><span class="stf-tag" id="tcMt">\u2014</span></div>'
-    +'<p class="stf-note">The song follows the day. FTM knows what every day is in the world \u2014 a country\u2019s national day, Christmas, Eid, a New Year \u2014 and plays the piece that belongs to it, softly. On a day when several great things happen at once, the home page, the client area and the other pages each carry a different one. Every piece is FTM\u2019s own, so there is nothing to licence.</p>'
+    +'<p class="stf-note">The song follows the day. FTM knows what every day is in the world \u2014 a country\u2019s national day, Christmas, Eid, a New Year \u2014 and plays the piece that belongs to it, softly. On a day when several great things happen at once, the home page, the client area and the other pages each carry a different one. Every piece is FTM\u2019s own, so there is nothing to licence. Put up any song you like, of any size: FTM makes it small enough for the website by itself before it goes up.</p>'
     +'<div id="tcDay"></div>'
     +'<div id="tcMus"><p class="stf-note">Loading\u2026</p></div><div class="stf-out" id="tcMOut"></div>'
     +'<h4 class="tc-h">Every piece FTM has</h4><div id="tcLib"></div></div>'
@@ -1173,6 +1173,7 @@
     box.innerHTML='<div class="tc-lib">'+L.map(function(x){ var on=m.mode==='pick'&&m.pick===x.id;
       return '<div'+(on?' class="is-on"':'')+'><b>'+esc(x.title)+'</b><audio controls preload="none" src="'+esc(x.src)+'"></audio>'
         +'<button type="button" class="btn btn-sm '+(on?'btn-outline':'btn-dark')+'" data-tc="pin" data-id="'+esc(x.id)+'"'+(on?' disabled':'')+'>'+(on?'Playing now':'Play this one always')+'</button></div>'; }).join('')+'</div>'; }
+  var tcW=null;
   function tcMusic(){ var p=pane('tech'), box=p&&p.querySelector('#tcMus'); if(!box||!TJ) return; var m=TJ.music||{}, own=!!m.on, mode=m.mode||'day';
     var url=own?('/api/v1/site?music='+encodeURIComponent(m.v)):'/sound/site.mp3?v=3';
     p.querySelector('#tcMt').textContent=mode==='day'?'the song of the day':mode==='own'?'your own song':mode==='pick'?'one piece, always':'the FTM song';
@@ -1191,13 +1192,69 @@
       +'<button type="button" class="btn btn-sm btn-outline" data-tc="vol">Save how loud</button></div>'
       +'<input type="file" id="tcF" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/*" hidden>';
     var v=box.querySelector('#tcV'); v.addEventListener('input',function(){ box.querySelector('#tcVo').textContent=this.value+'%'; });
-    box.querySelector('#tcF').addEventListener('change',function(){ var f=this.files&&this.files[0], out=p.querySelector('#tcMOut'); if(!f) return;
-      if(f.size>2.5*1024*1024){ flash(out,'That song is '+Math.round(f.size/1024/1024*10)/10+' MB. Please pick one under 2.5 MB, so every visitor on a slow phone can still hear it.',true); this.value=''; return; }
-      flash(out,'Putting it up\u2026'); var fr=new FileReader();
-      fr.onload=function(){ S({op:'music_set',data:String(fr.result),name:f.name}).then(function(j){ TJ.music=j.music; flash(out,'\u2713 It plays on every page from now on. Listen below.'); tcMusic(); })
-        .catch(function(x){ flash(out,x.code==='TOO_BIG'?'That file is too big. Please pick one under 2.5 MB.':x.code==='NOT_A_SONG'?'That is not a song FTM can play. An .mp3 is safest.':'Not changed ('+esc(x.code||x.message)+').',true); }); };
-      fr.onerror=function(){ flash(out,'That file could not be read.',true); };
-      fr.readAsDataURL(f); this.value=''; }); }
+    box.querySelector('#tcF').addEventListener('change',function(){ var f=this.files&&this.files[0], out=p.querySelector('#tcMOut'); this.value=''; if(!f) return;
+      if(f.size>80*1024*1024){ flash(out,'That file is '+mb(f.size)+' MB. Please pick a song under 80 MB.',true); return; }
+      var say=function(t){ flash(out,t); };
+      say('Reading the song\u2026');
+      tcSmall(f,say).then(function(small){
+        var use=(small&&small.size&&small.size<f.size)?small:f;
+        if(use.size>2.9*1024*1024){
+          flash(out, small
+            ? 'That song is too long for the website even made small ('+mb(use.size)+' MB). Please pick a shorter one, or a part of it.'
+            : 'This browser cannot make a song smaller, and that file is '+mb(f.size)+' MB. Please pick one under 2.9 MB, or put it up from a laptop.', true);
+          return;
+        }
+        say(small?('Putting it up\u2026 '+mb(f.size)+' MB made '+mb(use.size)+' MB'):'Putting it up\u2026');
+        var fr=new FileReader();
+        fr.onload=function(){ S({op:'music_set',data:String(fr.result),name:f.name}).then(function(j){ TJ.music=j.music;
+            flash(out,'\u2713 It plays on every page from now on'+(small?', at '+mb(use.size)+' MB instead of '+mb(f.size)+' MB':'')+'. Listen below.'); tcMusic(); })
+          .catch(function(x){ flash(out,x.code==='TOO_BIG'?'That file is too big for the website. Please pick a shorter song.':x.code==='NOT_A_SONG'?'That is not a song FTM can play. An .mp3 is safest.':'Not changed ('+esc(x.code||x.message)+').',true); }); };
+        fr.onerror=function(){ flash(out,'That file could not be read.',true); };
+        fr.readAsDataURL(use);
+      }); }); }
+
+  function mb(n){ return Math.round((n||0)/1024/1024*10)/10; }
+  function tcWorker(){
+    if(tcW) return tcW;
+    var src="importScripts(location.origin+'/vendor/lamejs-1.2.1.min.js');"
+      +"onmessage=function(e){var d=e.data,f=new Float32Array(d.pcm),rate=d.rate,kbps=d.kbps;"
+      +"var enc=new lamejs.Mp3Encoder(1,rate,kbps),N=f.length,blk=1152,out=[],pcm=new Int16Array(blk),i=0,seen=0;"
+      +"while(i<N){var n=Math.min(blk,N-i);for(var j=0;j<n;j++){var v=f[i+j];pcm[j]=v<0?Math.max(-1,v)*32768:Math.min(1,v)*32767;}"
+      +"var b=enc.encodeBuffer(pcm.subarray(0,n));if(b.length)out.push(new Uint8Array(b));i+=n;"
+      +"if(i-seen>rate*8){seen=i;postMessage({p:i/N});}}"
+      +"var z=enc.flush();if(z.length)out.push(new Uint8Array(z));"
+      +"var tot=0,k;for(k=0;k<out.length;k++)tot+=out[k].length;var all=new Uint8Array(tot),o=0;"
+      +"for(k=0;k<out.length;k++){all.set(out[k],o);o+=out[k].length;}postMessage({done:all.buffer},[all.buffer]);};";
+    tcW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    return tcW;
+  }
+  function tcSmall(f,say){
+    var AC=window.AudioContext||window.webkitAudioContext, OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!AC||!OC||typeof Worker!=='function'||typeof Blob!=='function') return Promise.resolve(null);
+    return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(r.result); }; r.onerror=function(){ no(new Error('read')); }; r.readAsArrayBuffer(f); })
+      .then(function(buf){ var ac=new AC();
+        return new Promise(function(ok,no){ ac.decodeAudioData(buf,ok,no); }).then(function(ab){ try{ac.close();}catch(e){} return ab; }); })
+      .then(function(ab){
+        var secs=Math.max(1,ab.duration||1), rate=secs>420?24000:32000;
+        var oc=new OC(1,Math.ceil(secs*rate),rate), s=oc.createBufferSource();
+        s.buffer=ab; s.connect(oc.destination); s.start();
+        say('Making it small enough for the website\u2026');
+        return oc.startRendering();
+      })
+      .then(function(mono){
+        var secs=Math.max(1,mono.duration||1), lo=mono.sampleRate<32000?16:32;
+        var kbps=Math.max(lo,Math.min(64,Math.round(2000*8/secs)));
+        return new Promise(function(ok,no){
+          var w=tcWorker();
+          w.onmessage=function(e){ if(e.data&&e.data.p!=null){ say('Making it small enough for the website\u2026 '+Math.round(e.data.p*100)+'%'); return; }
+            ok(new Blob([e.data.done],{type:'audio/mpeg'})); };
+          w.onerror=function(){ try{ w.terminate(); }catch(x){} tcW=null; no(new Error('shrink')); };
+          var pcm=new Float32Array(mono.getChannelData(0));
+          w.postMessage({pcm:pcm.buffer,rate:mono.sampleRate,kbps:kbps},[pcm.buffer]);
+        });
+      })
+      .catch(function(){ return null; });
+  }
 
   function tick(){ var f=F(), e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e===who) return; who=e; remove(); if(!e) return;
