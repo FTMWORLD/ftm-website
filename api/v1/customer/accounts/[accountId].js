@@ -38,6 +38,17 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  /* The dangerous moment (owner 16 December 2026): taking a trading account off FTM needs the code FTM emails.
+     ?device=<this device>&code=<six digits>, api/_lib/step2.js. When FTM cannot reach the login store the
+     action is never blocked: the customer is never locked out of their own account by our own outage. */
+  if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const admin = require('@supabase/supabase-js').createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+      const g = await require('../../../_lib/step2').guard(admin, user, { act: 'account_disconnect', dev: req.query.device, code: req.query.code });
+      if (!g.ok) { res.status(g.status).json(g); return; }
+    } catch (e) { console.error('step2 disconnect:', e.message); }
+  }
+
   try {
     var result = await callEngine(
       '/api/v1/customer/accounts/' + encodeURIComponent(accountId),

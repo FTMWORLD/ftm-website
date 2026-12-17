@@ -1308,3 +1308,102 @@ see it. Test: .github/tests/open-positions-match.js.
 three profiles side by side) and "Month by month, funded" with a Risk profile switch. The monthly figures
 are the backtest's own, in a `<script type="application/json">` block, and the Year column uses the stored
 year figure, never the chained months, so the two tables can never disagree.
+
+## 00l. The three older points finished (17 December 2026)
+
+These were the last items from the owner's earlier lists that were still open. They are in the code now,
+with their own CI tests. No developer comment can live in index.html, ftm-app.js or ftm-staff.js, so the
+reasoning sits here.
+
+**1. The staff Sign-ups card is a real growth chart (#18).** The old card was a row of bars of new sign-ups
+and nothing else. `growCard()`, `growLine()` and `growBars()` in ftm-staff.js replace it with the Growth
+card: a gold line of EVERY FTM login there has ever been, climbing day by day, with the new members of the
+day, week or month as bars underneath.
+
+- The line is a running total: the members who joined before the first bucket start it (`before`), then
+  `run += b.signups` for every bucket. A running total can only climb, so the card can never show a fall
+  that did not happen.
+- Four figures stand over it, in four equal columns (`.stf-t4`, two by two on a phone): members now, new in
+  this period, the growth on the members who were already there, and the change against the period before,
+  which is exactly as long as the period shown (`pStart = t0 - span`). Where there is nothing to compare
+  against it prints a dash, never an invented percentage.
+- The card has its own two drop-downs on its title line: WHO (everyone, paying, no subscription yet,
+  investors, with an account) and the period. The Who choice is held in `GRO` and redrawn by the one
+  `change` listener on the staff view; the period keeps the shared `ssig` box.
+- A long period is drawn by week (over 62 days) or by month (over 420), so it is never 400 unreadable days.
+- Every point and every bar carries `data-tip`, so hovering or tapping says the date, the total and how many
+  joined. The SVG works with the shared tooltip because that tooltip uses `closest('[data-tip]')`, which
+  SVG elements answer too.
+- Test: `.github/tests/staff-growth.js`.
+
+**2. The shares list says what each shareholder does and what the money means for them (#20).** `board_get`
+in api/v1/staff.js now hangs two things on every holder row:
+
+- `roles`: read from the board seats (by email, else by name), then the staff team (`StaffLib.team`), then
+  the owner list, then the free-text Role field, then their group. Nothing is typed twice: a seat changed on
+  the Board tab changes the shares list as well.
+- `pot`: `{ groupPct, slicePct, groupName }` straight from `board.groupPctOf` and `board.sliceOf` — the same
+  two functions the member's own shareholder page uses, so the console and the person can never disagree.
+  The answer also carries `money` (what FTM has taken in, per currency, from the real payments, plus the
+  board's split), so the console works out their part on every read instead of storing a figure.
+- ftm-staff.js shows the roles as chips on the row (`shRoles`) and, when the row is opened, "Does for FTM"
+  and "Their part of the money": their euro part of everything FTM has taken in, the rule behind it, what
+  FTM has already paid them, and what is still theirs. When the payments cannot be read it says so rather
+  than guess.
+- Test: `.github/tests/shares-roles.js`.
+
+**3. The security block (#19).** Known devices and the "was this you?" email already existed. What was
+missing was the confirmation of a new device and a second check at the dangerous moment. Both now live in
+ONE place, `api/_lib/step2.js`:
+
+- `guard(admin, user, { act, dev, code, what })` is the only gate. With no code it emails a six-digit code
+  and answers `CODE_SENT`; the website asks for the digits and sends the same request again with `code`.
+  Right code -> through, and the device it came from is marked confirmed. Wrong -> `CODE_WRONG` with the
+  tries left; five wrong tries kill the code (`CODE_DEAD`). After a success the same action does not ask
+  again for five minutes (`KEEPS`), so a form that saves twice does not ask twice.
+- Every code answer is **403, never 401**. ftm-app.js's `call()` fetches a fresh token on a 401 and repeats
+  the request, which would have emailed a second code for every attempt.
+- Only a hash of the code is stored (`HMAC(service key, uid.act.code)`), next to the known devices in the
+  login's own `app_metadata`. So a code read out of the database is useless, and a code for one action can
+  never open another one or another person's.
+- A second request for the same change within a minute reuses the code already on its way, and no account
+  gets more than `MAX_A_DAY` codes.
+- What always asks: the wallet money is paid to, the affiliate payout wallet, a withdrawal, disconnecting a
+  trading account, and the staff actions in `STEP2_OPS` (who owns FTM, the board seats, who works for FTM,
+  employment records, salary payments, what FTM pays for, what Earn daily pays, and writing to every member
+  at once).
+- The withdrawal asks BEFORE anything is sent: ftm-app.js now calls `withdraw_note` through the code flow
+  first and only then asks the engine, so a code is never demanded after the money has already moved.
+- Disconnecting an account carries `?device=&code=`; if FTM cannot reach the login store at that moment the
+  action is let through, because our own outage must never lock a customer out of their own account.
+- A new device is kept with `cf:false` and its own seven-day code. The new-device email now carries the
+  code AND a one-tap "Yes, it was me" (`?yes=` link, the same signature as "This wasn't me"). Until it is
+  confirmed the device can look at everything; it simply cannot do any of the things above without a code.
+- The client area has one shared box: `FTM.codeAsk(err)` and `FTM.withCode(run)`. Every caller wraps its
+  request in `withCode`, so the person sees the same window everywhere. The staff console has its own
+  (`codeBox` in ftm-staff.js) because the console is staff-only and stays in English.
+- Your devices now shows which devices are confirmed and lets the person confirm the one they are on.
+- Tests: `.github/tests/step2-danger.js` (the lib's own behaviour, with a stubbed mailer and login store,
+  plus every wiring point) and `.github/tests/confirm-code.js` (the box in a real browser at 1440, 390 and
+  360: it fits, its two buttons are on one line, the cursor is in it, a phone gets the number pad and can
+  fill the code from the email, a wrong code asks again, the right one confirms the device).
+
+### 00l-1. Two decisions the tests forced out into the open (17 December 2026)
+
+**The code is asked once for a round of console work, every time for money.** `api/_lib/step2.js` keeps a
+`fam()` split: `wallet_set`, `payout`, `withdraw_note` and `account_disconnect` each hold their own five-minute
+proof, so changing the wallet and then asking for a payout are two separate codes - that pair is the attack we
+are guarding. Everything in the console (board, seats, team, employment, salary, finance, Earn daily, writing
+to every member) shares one proof called `console`: the owner saving the board and then adding a team member
+would otherwise be five emails in two minutes, and a check nobody can face is a check people route around.
+The pending code is still tied to the exact action, so a code asked for one thing cannot be typed into another
+before it is used. Counting who a letter would reach (`dry`) changes nothing and is not gated.
+
+**A figure is never shrunk for a screen it was never on.** `fitNums()` in index.html shrinks a long figure
+until it sits inside its box. It treated any box that clips as a box the figure must fit on screen - but the
+sessions strip (`.sess-tick`) is 1,960 px of content inside a 730 px window with `overflow:hidden`, so every
+item waiting its turn off to the right was judged to be spilling off the screen and was shrunk to the 8.5 px
+floor. By the time a person saw it, the strip had moved it into view at that unreadable size. An ancestor now
+counts as a scroller when it clips AND its content is genuinely wider than itself, the same as `auto` or
+`scroll`. Caught by .github/tests/figures-fit.js on a tablet; it is a rule about every moving strip, not about
+sessions.

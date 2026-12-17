@@ -1170,5 +1170,21 @@
  {
   "date": "2026-12-17",
   "text": "Phones: headings, figures and buttons were squared up again so no number runs past its box and no word is left alone on a line."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "When FTM sees a new device, the email now carries a six-digit code and a “Yes, it was me” button, so you can confirm it in one tap."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "Your devices now says which devices you have confirmed, and lets you confirm the one you are on."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "Changing the wallet your money is paid to, asking for a payout or a withdrawal, and taking a trading account off FTM now ask for a code FTM emails you."
+ },
+ {
+  "date": "2026-12-17",
+  "text": "Long figures in the sessions strip are shown at full size again instead of being shrunk to fit a screen they were never on."
  }
 ]

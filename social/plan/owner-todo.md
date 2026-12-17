@@ -242,3 +242,8 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   the days left work themselves out, and every change is kept for good.
 - ⬜ Still open from 15 Dec: what a full day of Sub-Earn pays (now one field, "What FTM puts up a day"), the
   official FTM handles per network, "change it" for Chimamaka's contract, and the shareholders' emails.
+- ⬜ **New: from now on FTM emails you a six-digit code at the dangerous moment (17 Dec 2026).** Changing the
+  wallet money is paid to, asking for a payout or a withdrawal, taking a trading account off FTM, and in the
+  staff console changing who owns FTM, the board, who works for FTM, what FTM pays or writing to every
+  member at once. Nothing for you to do now; just know the code arrives at ftm@ftmwealthnation.com and is
+  good for 10 minutes. Tell me if you want any of those taken off the list.

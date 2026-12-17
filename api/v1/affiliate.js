@@ -72,12 +72,19 @@ module.exports = async function handler(req, res) {
     const me = await userFromToken(admin, req);
     if (!me) return res.status(401).json({ ok: false, error: 'NOT_LOGGED_IN' });
     if (act === 'me') return res.status(200).json(await A.summary(admin, me.email));
-    if (act === 'payout') { const r = await A.setPayout(admin, me.email, b); return res.status(r.ok ? 200 : 400).json(r); }
+    /* The dangerous moments (owner 16 December 2026): changing the wallet money is paid to, or asking for a
+       payout, always needs the code FTM emails, whatever device it comes from. api/_lib/step2.js. */
+    const Step2 = require('../_lib/step2');
+    const guard = act => Step2.guard(admin, me, { act: act, dev: b.device, code: b.code }).catch(e => { console.error('step2 affiliate:', e.message); return { ok: true }; });
+    if (act === 'payout') { const g = await guard('payout'); if (!g.ok) return res.status(g.status).json(g);
+      const r = await A.setPayout(admin, me.email, b); return res.status(r.ok ? 200 : 400).json(r); }
     if (act === 'invest') { const r = await A.invest(admin, me); return res.status(r.ok ? 200 : 400).json(r); }
     const W = require('../_lib/wallet');
     if (act === 'wallet') return res.status(200).json({ ok: true, wallet: await W.get(admin, me.email), networks: Object.keys(W.NETWORKS).map(k => ({ id: k, name: W.NETWORKS[k].name })) });
-    if (act === 'wallet_set') { const r = await W.set(admin, me.email, b.network, b.address); return res.status(r.ok ? 200 : 400).json(r); }
+    if (act === 'wallet_set') { const g = await guard('wallet_set'); if (!g.ok) return res.status(g.status).json(g);
+      const r = await W.set(admin, me.email, b.network, b.address); return res.status(r.ok ? 200 : 400).json(r); }
     if (act === 'withdraw_note') {
+      const g = await guard('withdraw_note'); if (!g.ok) return res.status(g.status).json(g);
       const w = await W.set(admin, me.email, b.network, b.address); if (!w.ok) return res.status(400).json(w);
       const amt = Number(b.amount); const { sendMail } = require('../_lib/mail'), Tpl = require('../_lib/passwordEmail');
       try { await sendMail({ to: process.env.SUPPORT_EMAIL || 'ftmwebnation@gmail.com', subject: 'Investment withdrawal to pay in USDT: ' + me.email,

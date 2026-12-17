@@ -70,6 +70,7 @@ jobs:
           node .github/tests/password-change.js http://localhost:8765
           node .github/tests/relogin.js http://localhost:8765
           node .github/tests/devices.js http://localhost:8765
+          node .github/tests/confirm-code.js http://localhost:8765
           node .github/tests/free-board.js http://localhost:8765
           node .github/tests/expired-link.js http://localhost:8765
           node .github/tests/hero-paint.js http://localhost:8765
@@ -98,6 +99,9 @@ jobs:
           node .github/tests/community-video.js
           node .github/tests/community-ads.js
           node .github/tests/staff-jobs.js
+          node .github/tests/shares-roles.js
+          node .github/tests/staff-growth.js
+          node .github/tests/step2-danger.js
           node .github/tests/period-range.js
           node .github/tests/period-boxes.js http://localhost:8765
           node .github/tests/review-dec2.js http://localhost:8765

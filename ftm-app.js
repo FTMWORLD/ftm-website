@@ -1905,7 +1905,10 @@
         },
 
         removeAccount: function(accountId){
-          var del=function(){ return call('/accounts/'+accountId, { method:'DELETE' }); };
+          var F2=window.FTM||{};
+          var q=function(c){ var d=F2.deviceId?F2.deviceId():''; var s2=(d?'device='+encodeURIComponent(d):'')+(c?(d?'&':'')+'code='+encodeURIComponent(c):''); return s2?'?'+s2:''; };
+          var one=function(c){ return call('/accounts/'+accountId+q(c), { method:'DELETE' }); };
+          var del=function(){ return F2.withCode?F2.withCode(one):one(null); };
           return del().catch(function(e){
             if(e.code!=='ACCOUNT_PROVISIONED') throw e;
             return call('/accounts/'+encodeURIComponent(accountId)+'/pause', { method:'POST', body:{close_open:true} }).catch(function(){})
@@ -4582,11 +4585,15 @@
         if(!row) return bad(amtEl,t('Insufficient funds. You can withdraw up to {} right now.').replace('{}',eur(Math.max.apply(null,m.rows.map(function(r){ return r.withdrawable||0; }).concat([0])),2)));
         btn.disabled=true; say(t('Sending your request…'));
         var rid; try{ rid=crypto.randomUUID(); }catch(e){ rid='w'+Date.now(); }
+        var note=function(c){ return F.auth.getAccessToken().then(function(tk){ return fetch('/api/v1/affiliate',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({action:'withdraw_note',amount:amt,network:wNet,address:wAd,device:F.deviceId?F.deviceId():'',code:c||undefined})}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok||j.ok===false) throw Object.assign(new Error(j.error||'FAILED'),{code:j.error,left:j.left}); return j; }); }); }); };
+        note(null).then(function(){ return 'go'; },function(eN){ if(!(F.needsCode&&F.needsCode(eN))) return 'go';
+          return F.withCode(note).then(function(){ return 'go'; },function(xN){ return xN&&xN.code==='CANCELLED'?'stop':'go'; }); })
+          .then(function(step){ if(step==='stop'){ btn.disabled=false; say(''); return; }
         F.remote.requestInvestmentWithdrawal(row.id, amt, rid).then(function(){
-          try{ F.auth.getAccessToken().then(function(tk){ fetch('/api/v1/affiliate',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({action:'withdraw_note',amount:amt,network:wNet,address:wAd})}).catch(function(){}); }); }catch(eW){}
           btn.disabled=false; amtEl.value=''; say(t('Request received. FTM confirms it and pays it to you.'),'ok');
           F.remote.fetchInvestments().then(function(list){ F.invest.live=list; F.invest.investments=list; F.renderInvest(); }).catch(function(){});
         }).catch(function(e){ btn.disabled=false; say(F.why?F.why(e,'Your request could not be sent. Please try again.'):t('Your request could not be sent. Please try again.'),'bad'); });
+        });
         return;
       }
       F.invest.withdrawals.push({t:Date.now(),amount:Math.round(amt*100)/100,status:t('Pending')});

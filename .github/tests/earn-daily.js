@@ -410,7 +410,10 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
       const go = document.getElementById('edGo');
       window.open = () => null;
       go.click();
-      await new Promise(r => setTimeout(r, 6500));
+      /* Longer than MIN_WATCH (12 s): on a machine whose browser cannot decode the video there is no
+         duration to go by, so the page falls back to that minimum. Waiting past it keeps this check the
+         same on every machine instead of depending on the video loading. */
+      await new Promise(r => setTimeout(r, 13500));
       window.dispatchEvent(new Event('focus'));
       await new Promise(r => setTimeout(r, 900));
     });

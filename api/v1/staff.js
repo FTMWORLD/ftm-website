@@ -225,6 +225,19 @@ module.exports = async function handler(req, res) {
     if (!role) return res.status(403).json({ ok: false, error: 'STAFF_ONLY' });
     const op = String(body.op || ''), by = me.email;
     const my = await StaffLib.perms(admin, me, role), can = p => my.indexOf(p) !== -1;
+    /* The dangerous moment (owner 16 December 2026: "2FA at the dangerous moment"). Being signed in to the
+       console is not enough for the things that cannot be undone: who owns FTM, who sits on the board, who
+       works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
+       six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
+       the same check the client area uses for a wallet or a payout. */
+    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
+    if (STEP2_OPS[op] && !body.dry) {
+      let g = { ok: true };
+      try { g = await require('../_lib/step2').guard(admin, me, { act: STEP2_OPS[op], dev: body.device, code: body.code }); }
+      catch (e) { console.error('step2 staff:', e.message); }
+      if (!g.ok) return res.status(g.status).json(g);
+    }
     if ((op === 'team_add' || op === 'team_role' || op === 'team_remove') && !can('team')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if ((op === 'team_pay' || op === 'team_paid') && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'team_perms') {
@@ -255,7 +268,39 @@ module.exports = async function handler(req, res) {
       const doc = await require('../_lib/board').get(admin);
       const mails = {}; try { (await allUsers(admin)).forEach(u => { if (u.email) mails[String(u.email).toLowerCase()] = true; }); } catch (e) { /* the list still shows without it */ }
       (doc.holders || []).forEach(h => { if (h.email) h.has_login = !!mails[String(h.email).toLowerCase()]; });
-      return res.status(200).json(Object.assign({ ok: true }, doc));
+      /* Owner 16 December 2026: the shares list must also say what each shareholder DOES for FTM and what the
+         money means for them. The roles are read from the board seats and the staff team (never typed twice),
+         and the money is the board's own rule: their group's share of every euro FTM takes in, then their slice
+         inside that group, against what FTM has already paid them. Nothing here is a figure anyone wrote. */
+      const B2 = require('../_lib/board'), Fin2 = require('../_lib/finance');
+      const seatBy = {}, seatNm = {};
+      (doc.seats || []).forEach(s => {
+        const e = String(s.email || '').toLowerCase(), n = String(s.name || '').trim().toLowerCase(), t = s.title || 'Seat';
+        if (e) (seatBy[e] = seatBy[e] || []).push(t);
+        if (n) (seatNm[n] = seatNm[n] || []).push(t);
+      });
+      const teamBy = {};
+      try { (await StaffLib.team(admin, true)).forEach(m => { const e = String(m.email || '').toLowerCase(); if (e) teamBy[e] = m.role || 'staff'; }); } catch (e) { /* roles still show from the seats */ }
+      const ownerMails = StaffLib.owners();
+      const RNAME = { owner: 'Owner', admin: 'Administrator', staff: 'Member of staff', affiliate: 'Affiliate', support: 'Support' };
+      (doc.holders || []).forEach(h => {
+        const e = String(h.email || '').toLowerCase(), n = String(h.name || '').trim().toLowerCase(), r = [];
+        const put = t => { if (t && r.indexOf(t) === -1) r.push(t); };
+        (seatBy[e] || []).forEach(put);
+        if (!(seatBy[e] || []).length) (seatNm[n] || []).forEach(put);
+        if (e && ownerMails.indexOf(e) !== -1) put('Owner');
+        else if (e && teamBy[e]) put(RNAME[teamBy[e]] || teamBy[e]);
+        put(h.role);
+        put(h.group === 'public' ? 'Public shareholder' : h.group === 'early' ? 'Founding member' : 'Principal shareholder');
+        h.roles = r;
+        h.pot = { groupPct: B2.groupPctOf(h.group, Fin2.SPLIT), slicePct: B2.sliceOf(doc.holders, h), groupName: B2.groupName(h.group, Fin2.SPLIT) };
+      });
+      let money = null;
+      try {
+        const rev = await require('../_lib/revenue').payments(admin);
+        if (rev && rev.list) money = { at: rev.at, payments: rev.list.length, byCur: require('../_lib/revenue').byCurrency(rev.list), split: Fin2.SPLIT.map(x => ({ key: x.key, pct: x.pct, name: x.name })) };
+      } catch (e) { console.error('FTM shares money:', e.message); }
+      return res.status(200).json(Object.assign({ ok: true, money: money }, doc));
     }
     if (op === 'board_save') {
       const B = require('../_lib/board'), before = await B.get(admin).catch(() => ({}));

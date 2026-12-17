@@ -35,7 +35,9 @@ const BASE=process.argv[2]||'http://localhost:8765';
   r=await call('tokS',{op:'email',template:'custom',emails:['marine@x.com'],subject:'x',title:'y',text:'z',button:'Click',link:'https://evil.example/'}); ok(!/evil\.example/.test(mails[2].html),'buttons only link to the FTM website');
   r=await call('tokS',{op:'post',text:'Service update: everything is restored.',pin:true}); const P=JSON.parse(files['posts.json']).posts; ok(r[0]===200&&P.length===1&&P[0].ftm&&P[0].pin,'post appears as an official, pinned FTM post');
   const SH=require(path.join(__dirname,'../../api/v1/staff.js'));
-  const sc=(tok,body)=>new Promise(res=>{ const r={s:0,setHeader(){},status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,null]);}}; SH({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });
+  const sc0=(tok,body)=>new Promise(res=>{ const r={s:0,setHeader(){},status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,null]);}}; SH({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });
+  // the dangerous moment: a console change asks for the emailed code once (api/_lib/step2.js)
+  const sc=async(tok,body)=>{ let r=await sc0(tok,body); if(r[1]&&r[1].error==='CODE_SENT'){ const c=/code: (\d{6})/.exec(mails.pop().subject)[1]; r=await sc0(tok,Object.assign({},body,{code:c})); } return r; };
   r=await sc('tokC',{op:'dashboard'}); ok(r[0]===403,'staff console: customers are refused');
   r=await sc('tokS',{op:'dashboard',force:true}); const d=r[1]||{};
   users.tokH.created_at=now;
@@ -235,10 +237,10 @@ const BASE=process.argv[2]||'http://localhost:8765';
       const sel=await p.evaluate(()=>['ssig','sfig','spay'].map(k=>{ const s=document.querySelector('[data-p="board"] select.pd-sel[data-pd="'+k+'"]'); return s?s.options.length:0; }));
       ok(sel.every(n=>n===8),'['+label+'] Board: sign-ups, company figures and payments each have the period drop-down '+JSON.stringify(sel));
       const setPd=async(k,v)=>{ await p.evaluate(([k,v])=>{ const s=document.querySelector('select.pd-sel[data-pd="'+k+'"]'); s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); },[k,v]); await p.waitForTimeout(300); };
-      const rd=()=>p.evaluate(()=>{ const q=document.querySelector('[data-p="board"]'), t=[...q.querySelectorAll('.stf-tiles')][0]; return {first:t.querySelector('div b').textContent,label:t.querySelector('div span').textContent,hero:q.querySelectorAll('.stf-hero>div')[2].innerText.replace(/\s+/g,' '),pay:((([...q.querySelectorAll('.stf-card')].find(c=>/^Payments/.test((c.querySelector('.stf-ttl h3')||{}).textContent||''))||q).querySelector('.stf-t3 b'))||{}).textContent,cols:q.querySelectorAll('.stf-col').length}; });
+      const rd=()=>p.evaluate(()=>{ const q=document.querySelector('[data-p="board"]'), t=[...q.querySelectorAll('.gro-figs>div')].filter(d=>/New in this period/.test(d.textContent))[0]||document.createElement('div'); return {first:(t.querySelector('b')||{}).textContent,label:(t.querySelector('span')||{}).textContent,hero:q.querySelectorAll('.stf-hero>div')[2].innerText.replace(/\s+/g,' '),pay:((([...q.querySelectorAll('.stf-card')].find(c=>/^Payments/.test((c.querySelector('.stf-ttl h3')||{}).textContent||''))||q).querySelector('.stf-t3 b'))||{}).textContent,cols:q.querySelectorAll('.stf-col').length}; });
       await setPd('sfig','month'); await setPd('spay','month'); await setPd('ssig','month'); const m=await rd();
       await setPd('sfig','lyear'); await setPd('spay','lyear'); await setPd('ssig','lyear'); const y=await rd();
-      ok(m.label==='Sign-ups'&&m.first==='3'&&y.first==='2'&&/300/.test(m.pay)&&/50\.00/.test(y.pay)&&/last year/i.test(y.hero)&&/50\.00/.test(y.hero)&&m.cols>=1&&y.cols>=50,'['+label+'] Board: figures follow their period (this month '+JSON.stringify(m)+', last year '+JSON.stringify(y)+')');
+      ok(m.label==='New in this period'&&m.first==='+3'&&y.first==='+2'&&/300/.test(m.pay)&&/50\.00/.test(y.pay)&&/last year/i.test(y.hero)&&/50\.00/.test(y.hero)&&m.cols>=1&&y.cols>=50,'['+label+'] Board: figures follow their period (this month '+JSON.stringify(m)+', last year '+JSON.stringify(y)+')');
       for(const k of ['sfig','spay','ssig']) await setPd(k,k==='sfig'?'all':'month');
       if(process.env.SHOT_DIR){ const vs=p.viewportSize(); await p.setViewportSize({width:vs.width,height:3800}); await p.waitForTimeout(400); await p.locator('[data-p="board"]').screenshot({path:process.env.SHOT_DIR+'/stf-pd-'+label.replace(/ /g,'_')+'.png'}).catch(()=>{}); await p.setViewportSize(vs); }
       ok(await wide(),'['+label+'] Board with periods: no sideways scroll');

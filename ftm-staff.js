@@ -10,8 +10,24 @@
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function $(s){ return view.querySelector(s); }
   function tok(){ var f=F(); return Promise.resolve(f.auth&&f.auth.getAccessToken?f.auth.getAccessToken():null); }
-  function post(url,body){ return tok().then(function(t){ if(!t) throw new Error('NO_SESSION'); var ac=window.AbortController?new AbortController():null; if(ac) setTimeout(function(){ ac.abort(); },70000);
-    return fetch(url,{method:'POST',signal:ac?ac.signal:undefined,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok||!j.ok){ var e=new Error(j.detail||j.error||('HTTP '+r.status)); e.code=j.error||('HTTP_'+r.status); throw e; } return j; }); }); }); }
+  function devId(){ var f=window.FTM||{}; try{ return f.deviceId?f.deviceId():''; }catch(e){ return ''; } }
+  function send(url,body){ return tok().then(function(t){ if(!t) throw new Error('NO_SESSION'); var ac=window.AbortController?new AbortController():null; if(ac) setTimeout(function(){ ac.abort(); },70000);
+    return fetch(url,{method:'POST',signal:ac?ac.signal:undefined,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(Object.assign({device:devId()},body))}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok||!j.ok){ var e=new Error(j.detail||j.error||('HTTP '+r.status)); e.code=j.error||('HTTP_'+r.status); e.what=j.what||''; e.left=j.left; throw e; } return j; }); }); }); }
+  function codeBox(msg){ return new Promise(function(res){
+    var w=document.createElement('div'); w.className='stf-code';
+    w.innerHTML='<div class="stf-code-c" role="dialog" aria-modal="true" aria-label="Confirm it is you"><h3>Confirm it is you</h3><p></p><input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="Six-digit code"><div class="stf-code-b"><button type="button" class="btn btn-sm btn-gold" data-go>Confirm</button><button type="button" class="btn btn-sm btn-dark" data-no>Cancel</button></div></div>';
+    w.querySelector('p').textContent=msg; document.body.appendChild(w);
+    var inp=w.querySelector('input'); setTimeout(function(){ try{ inp.focus(); }catch(e){} },30);
+    function done(v){ try{ w.parentNode.removeChild(w); }catch(e){} res(v); }
+    w.addEventListener('click',function(e){ if(e.target===w||(e.target.closest&&e.target.closest('[data-no]'))) return done(null); if(e.target.closest&&e.target.closest('[data-go]')) return done(inp.value.replace(/\D/g,'')); });
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); done(inp.value.replace(/\D/g,'')); } if(e.key==='Escape') done(null); });
+  }); }
+  function post(url,body){ return send(url,body).catch(function(e){
+    if(e.code!=='CODE_SENT'&&e.code!=='CODE_WRONG'&&e.code!=='CODE_EXPIRED') throw e;
+    var msg=e.code==='CODE_WRONG'?('That code is wrong. Type it again'+(e.left?' ('+e.left+' tries left).':'.'))
+      :e.code==='CODE_EXPIRED'?'That code had run out. FTM has emailed you a new one.'
+      :'FTM has emailed you a six-digit code'+(e.what?' to '+e.what:'')+'. Type it to go on.';
+    return codeBox(msg).then(function(c){ if(!c){ var x=new Error('Nothing was changed.'); x.code='CANCELLED'; throw x; } return post(url,Object.assign({},body,{device:devId(),code:c})); }); }); }
   function S(b){ return post('/api/v1/staff',b); }
   function PDS(box,def){ return '<select class="pd-sel" data-pd="'+box+'"'+(def?' data-def="'+def+'"':'')+' aria-label="Period"></select>'; }
   function PR(box,def){ var f=F(); return f.pdRange&&f.pdGet?f.pdRange(f.pdGet(box,def)):null; }
@@ -48,6 +64,7 @@
       '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
+    view.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('[data-grow]'); if(g){ GRO[g.dataset.grow]=g.value; render(); } });
     view.querySelector('#stfMenu').addEventListener('click',function(){ var bar=view.querySelector('.stf-bar'), op=!bar.classList.contains('open'); bar.classList.toggle('open',op); this.setAttribute('aria-expanded',op?'true':'false'); });
     glide(view.querySelector('.stf-tabs'));
     buildCustomers(); buildMessages(); buildLetter();
@@ -83,6 +100,60 @@
   function flagOf(cc){ return /^[A-Z]{2}$/.test(cc)?cc.replace(/./g,function(c){ return String.fromCodePoint(127397+c.charCodeAt(0)); }):''; }
   function cName(cc){ try{ return new Intl.DisplayNames([],{type:'region'}).of(cc)||cc; }catch(e){ return cc; } }
   var SRC={ig:'Instagram',fb:'Facebook',tt:'TikTok',yt:'YouTube',li:'LinkedIn',tg:'Telegram',wa:'WhatsApp',x:'X',aff:'Affiliate link',direct:'Came straight to the site'};
+  var GRO={who:'all',show:'total'};
+  var GWHO=[['all','Everyone'],['p','Paying members'],['f','No subscription yet'],['i','Investors'],['o','With an account']];
+  function growCard(){
+    var EV=D.ev;
+    if(!EV) return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Growth, last 30 days</h3></div>'+growBars(D.days||[],null)+'</div>';
+    var who=GRO.who, P=PR('ssig','month');
+    var U=EV.users.filter(function(u){ return u[0]&&(who==='all'||u[3]===who); }).slice().sort(function(a,b){ return a[0]-b[0]; });
+    var t1=P&&P[1]?P[1]:Date.now(), t0=P?P[0]:(U.length?U[0][0]:t1-30*864e5);
+    var span=Math.max(t1-t0,864e5), st=span<=62*864e5?'d':(span<=420*864e5?'w':'m');
+    var B=[], c=new Date(t0); c.setHours(0,0,0,0);
+    if(st==='w') c.setDate(c.getDate()-((c.getDay()+6)%7)); if(st==='m') c.setDate(1);
+    while(c.getTime()<t1&&B.length<400){ var a=c.getTime(); if(st==='d') c.setDate(c.getDate()+1); else if(st==='w') c.setDate(c.getDate()+7); else c.setMonth(c.getMonth()+1); B.push({a:a,z:c.getTime(),d:new Date(a).toISOString(),signups:0,st:st}); }
+    if(!B.length) B.push({a:t0,z:t1,d:new Date(t0).toISOString(),signups:0,st:st});
+    var before=0; U.forEach(function(u){ if(u[0]<B[0].a) before++; else B.forEach(function(b){ if(u[0]>=b.a&&u[0]<b.z) b.signups++; }); });
+    var run=before; B.forEach(function(b){ run+=b.signups; b.total=run; });
+    var inPer=B.reduce(function(t,b){ return t+b.signups; },0), nowTot=run;
+    var pStart=t0-span, was=U.filter(function(u){ return u[0]>=pStart&&u[0]<t0; }).length;
+    var days=Math.max(1,Math.round(span/864e5)), best=B.slice().sort(function(a,b){ return b.signups-a.signups; })[0];
+    var gro=before>0?Math.round(inPer/before*1000)/10:null, vs=was>0?Math.round((inPer-was)/was*1000)/10:null;
+    var lb=function(b){ var x=new Date(b.d); return b.st==='m'?x.toLocaleDateString([], {month:'short',year:'numeric'}):(b.st==='w'?'Week of '+x.toLocaleDateString([], {day:'numeric',month:'short'}):x.toLocaleDateString([], {day:'numeric',month:'short'})); };
+    var figs=[['Members now',n0(nowTot),who==='all'?'everyone with an FTM login':esc((GWHO.filter(function(x){ return x[0]===who; })[0]||['','']) [1]).toLowerCase()],
+      ['New in this period','+'+n0(inPer),(inPer/days).toFixed(days>60?2:1)+' a day'],
+      ['Growth',gro==null?'—':'+'+gro+'%',gro==null?'the first members':'on the '+n0(before)+' before it'],
+      ['Against the period before',vs==null?'—':(vs>=0?'+':'')+vs+'%',n0(was)+' then · '+n0(inPer)+' now']];
+    return '<div class="app-card stf-card"><div class="stf-ttl gro-ttl"><h3>Growth <small>'+n0(nowTot)+'</small></h3>'
+      +'<select class="pd-sel" data-grow="who" aria-label="Who">'+GWHO.map(function(x){ return '<option value="'+x[0]+'"'+(who===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select>'
+      +PDS('ssig','month')+'</div>'
+      +'<div class="stf-tiles stf-t4 gro-figs">'+figs.map(function(f){ return '<div><b class="fz-nw">'+f[1]+'</b><span>'+f[0]+'</span><small>'+f[2]+'</small></div>'; }).join('')+'</div>'
+      +growLine(B,lb)+growBars(B,lb)
+      +'<div class="stf-axis"><span>'+esc(lb(B[0]))+'</span><span>'+esc(P&&P[1]?lb(B[B.length-1]):'today')+'</span></div>'
+      +'<p class="stf-note">The line is every FTM login there has ever been, climbing day by day. The bars under it are the new members in each '+(st==='m'?'month':st==='w'?'week':'day')+'. Hover or tap any point for its figures.'+(best&&best.signups?' Best '+(st==='m'?'month':st==='w'?'week':'day')+': '+esc(lb(best))+' with '+best.signups+'.':'')+'</p></div>';
+  }
+  function growLine(B,lb){
+    if(!B.length||!B[0].total&&!B[B.length-1].total) return '';
+    var W=1000, H=220, lo=Math.min.apply(null,B.map(function(b){ return b.total; })), hi=Math.max.apply(null,B.map(function(b){ return b.total; }));
+    var pad=Math.max(1,(hi-lo)*0.12), y0=Math.max(0,lo-pad), y1=hi+pad, n=B.length;
+    var X=function(i){ return n===1?W/2:i/(n-1)*W; }, Y=function(v){ return H-(v-y0)/((y1-y0)||1)*H; };
+    var pts=B.map(function(b,i){ return X(i)+','+Y(b.total).toFixed(1); });
+    var grid=[0,0.5,1].map(function(f){ return '<line x1="0" y1="'+(f*H).toFixed(1)+'" x2="'+W+'" y2="'+(f*H).toFixed(1)+'"/>'; }).join('');
+    var yl=[0,0.5,1].map(function(f){ return '<span>'+n0(Math.round(y0+(y1-y0)*(1-f)))+'</span>'; }).join('');
+    var dots=B.map(function(b,i){ return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(b.total).toFixed(1)+'" r="9" data-tip="'+esc(lb(b)+': '+n0(b.total)+' members'+(b.signups?', +'+b.signups+' new':', none new'))+'"/>'; }).join('');
+    return '<div class="gro-line"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="FTM members over time">'
+      +'<defs><linearGradient id="groFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".42"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs>'
+      +'<g class="gro-grid">'+grid+'</g>'
+      +'<path class="gro-area" d="M0,'+H+' L'+pts.join(' L')+' L'+W+','+H+' Z"/>'
+      +'<polyline class="gro-stroke" points="'+pts.join(' ')+'"/>'
+      +'<g class="gro-dots">'+dots+'</g></svg><div class="gro-y" aria-hidden="true">'+yl+'</div></div>';
+  }
+  function growBars(B,lb){
+    if(!B.length) return '';
+    var mx=Math.max.apply(null,B.map(function(b){ return Math.max(b.signups||0,1); }));
+    return '<div class="stf-chart gro-bars">'+B.map(function(b){ var h=Math.round((b.signups||0)/mx*100);
+      return '<div class="stf-col" data-tip="'+esc((lb?lb(b):String(b.d||'').slice(0,10))+': '+(b.signups||0)+' new member'+((b.signups||0)===1?'':'s'))+'"><i style="height:'+Math.max(h,2)+'%"></i></div>'; }).join('')+'</div>';
+  }
   function geoCard(){
     var EV=D.ev, G=D.geo; if(!EV||!G) return '';
     var P=PR('sgeo'), rows={}, seen=0;
@@ -156,21 +227,11 @@
     var tilesP=U?[['Sign-ups',U.length],['Of them still free',nK('f')],['Of them now paying',nK('p')],['Of them investors',nK('i')],['Last login in this period',EV.users.filter(function(u){ return u[1]&&inP(fP,u[1]); }).length],['Posts',EV.posts.filter(function(t){ return inP(fP,t); }).length]]:null;
     var tilesN=[['Online now',s.online],['Paying with an account',s.paying_with_account],['Paying, no account yet',s.no_account],['Real accounts',s.real],['Demo accounts',s.demo],['Accounts need attention',s.attention],['Community members',s.community]];
     var tiles=[['Logins',s.customers],['No subscriptions',s.free],['Investors',s.investors],['Paying with an account',s.paying_with_account],['New today',s.new_1d],['New 7 days',s.new_7d],['New 30 days',s.new_30d],['Paying, no account yet',s.no_account],['Active today',s.active_1d],['Active 7 days',s.active_7d],['Online now',s.online],['Posts 7 days',s.posts_7d],['Real accounts',s.real],['Demo accounts',s.demo],['Accounts need attention',s.attention],['Community members',s.community]];
-    var sP=PR('ssig','month'), DAYS=D.days;
-    if(EV){ var t0=sP?sP[0]:Math.min.apply(null,EV.users.map(function(u){ return u[0]||Date.now(); }).concat([Date.now()])), t1=sP&&sP[1]?sP[1]:Date.now(), span=t1-t0, st=span<=62*864e5?'d':(span<=420*864e5?'w':'m'), B=[], c=new Date(t0); c.setHours(0,0,0,0);
-      if(st==='w'){ c.setDate(c.getDate()-((c.getDay()+6)%7)); } if(st==='m') c.setDate(1);
-      while(c.getTime()<t1&&B.length<400){ var a=c.getTime(); if(st==='d') c.setDate(c.getDate()+1); else if(st==='w') c.setDate(c.getDate()+7); else c.setMonth(c.getMonth()+1); B.push({a:a,z:c.getTime(),d:new Date(a).toISOString(),signups:0,logins:0,st:st}); }
-      EV.users.forEach(function(u){ B.forEach(function(b){ if(u[0]>=b.a&&u[0]<b.z&&inP(sP,u[0])) b.signups++; if(u[1]>=b.a&&u[1]<b.z&&inP(sP,u[1])) b.logins++; }); });
-      DAYS=B.length?B:[{d:new Date().toISOString(),signups:0,logins:0}]; }
-    var dLb=function(d){ var x=new Date(d.d); return d.st==='m'?x.toLocaleDateString([], {month:'short',year:'numeric'}):(d.st==='w'?'Week of '+x.toLocaleDateString([], {day:'numeric',month:'short'}):x.toLocaleDateString([], {day:'numeric',month:'short'})); };
-    var sigN=DAYS.reduce(function(t,d){ return t+d.signups; },0);
-    var mx=Math.max.apply(null,DAYS.map(function(d){ return Math.max(d.signups,1); }));
-    var chart='<div class="stf-chart">'+DAYS.map(function(d){ var h=Math.round(d.signups/mx*100); return '<div class="stf-col" data-tip="'+esc(dLb(d)+': '+d.signups+' sign-up'+(d.signups===1?'':'s')+', '+d.logins+' last logins')+'"><i style="height:'+Math.max(h,2)+'%"></i></div>'; }).join('')+'</div><div class="stf-axis"><span>'+esc(dLb(DAYS[0]))+'</span><span>'+esc(sP&&sP[1]?dLb(DAYS[DAYS.length-1]):'today')+'</span></div>';
     pane('board').innerHTML=
       '<div class="stf-upd"><span><i class="stf-live"></i>Updated '+esc(ago(D.at))+' · engine read in '+((D.crawl_ms||0)/1000).toFixed(1)+' s</span><button type="button" class="btn btn-sm btn-dark" data-a="refresh">Refresh now</button></div>'+
       '<div class="stf-hero">'+hero.map(function(h){ return '<div><span>'+esc(h[0])+'</span><b class="fz-nw">'+esc(h[1])+'</b><small>'+esc(h[2])+'</small></div>'; }).join('')+'</div>'+
       (pb.length?'<button type="button" class="stf-alert" data-a="tab" data-t="problems"><b>'+pb.length+' thing'+(pb.length===1?'':'s')+' need attention</b><span>Open Problems</span></button>':'<div class="stf-alert ok"><b>No problems found</b><span>Every paying customer is connected and trading.</span></div>')+
-      '<div class="app-card stf-card"><div class="stf-ttl"><h3>'+(EV?'Sign-ups <small>'+n0(sigN)+'</small>':'Sign-ups, last 30 days')+'</h3>'+(EV?PDS('ssig','month'):'')+'</div>'+chart+'</div>'+
+      growCard()+
       seatsCard()+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Company figures</h3>'+(EV?PDS('sfig'):'')+'</div><div class="stf-tiles">'+(tilesP||tiles).map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>'+
         (tilesP?'<h4 class="stf-sub">Right now</h4><div class="stf-tiles">'+tilesN.map(function(x){ return '<div><b>'+n0(x[1])+'</b><span>'+esc(x[0])+'</span></div>'; }).join('')+'</div>':'')+'</div>'+
@@ -703,6 +764,15 @@
     return okk?'<span title="'+esc(parts.join(' + ')+' at today\'s rate')+'">'+shMoney(Math.round(eur),'EUR')+'</span>':parts.join(' + '); }
   function shDay(d){ if(!d) return '—'; var m=d.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/), b=d.match(/^--(\d{2})-(\d{2})$/); try{ if(m) return new Date(+m[1],+m[2]-1,+(m[3]||1)).toLocaleDateString([], m[3]?{day:'numeric',month:'short',year:'numeric'}:{month:'short',year:'numeric'}); if(b) return new Date(2000,+b[1]-1,+b[2]).toLocaleDateString([], {day:'numeric',month:'long'}); }catch(e){} return d; }
   function shLastSat(y){ var d=new Date(y,11,31); while(d.getDay()!==6) d.setDate(d.getDate()-1); return d; }
+  function shInEUR(){ var m=SH&&SH.money; if(!m||!m.byCur) return null; var t=0, ok=true; Object.keys(m.byCur).forEach(function(c){ var e=c==='EUR'?m.byCur[c]:toEUR(m.byCur[c],c); if(e==null) ok=false; else t+=+e; }); return ok?t:null; }
+  function shPart(h){ var inn=shInEUR(); if(inn==null||!h.pot) return null; return Math.round(inn*(+h.pot.groupPct||0)/100*(+h.pot.slicePct||0)/100*100)/100; }
+  function shRoles(h){ var R=h.roles||[]; return R.length?'<span class="sh2-roles">'+R.map(function(r){ return '<span class="sh2-role">'+esc(r)+'</span>'; }).join('')+'</span>':''; }
+  function shPotRow(h,po){ if(!h.pot) return '';
+    var part=shPart(h), paid=0, ok=true; (po||[]).forEach(function(x){ var e=x.cur==='EUR'?+x.amount:toEUR(+x.amount,x.cur); if(e==null) ok=false; else paid+=e; });
+    var left=part==null||!ok?null:Math.round((part-paid)*100)/100;
+    return '<dt>Their part of the money</dt><dd>'+(part==null?'<span class="stf-note">FTM cannot read the payments right now, so this cannot be counted.</span>'
+      :'<b>'+shMoney(part,'EUR')+'</b> of everything FTM has taken in<small class="sh2-pot">'+esc(h.pot.groupName)+' are given '+h.pot.groupPct+'% of every euro; '+h.pot.slicePct+'% of that is theirs'+(ok?' · paid so far '+shMoney(Math.round(paid*100)/100,'EUR')+' · '+(left>0?'still theirs '+shMoney(left,'EUR'):left<0?'paid ahead '+shMoney(-left,'EUR'):'nothing left to pay'):'')+'</small>')+'</dd>';
+  }
   function shName(id){ var h=(SH.holders||[]).filter(function(x){ return x.id===id; })[0]; return h?h.name:'—'; }
   function shForm(col,x,i){ var v=function(k){ return x[k]==null?'':esc(x[k]); }, ed=CAN('shares');
     return '<div class="stf-sh-f" data-col="'+col+'" data-i="'+(i==null?'':i)+'">'+SHF[col].map(function(f){ var k=f[0], t=f[2], inp;
@@ -738,8 +808,8 @@
     pub=srt(pub); top=Math.max.apply(null,units.map(function(u){ return u.share; }).concat(pub.map(function(h){ return +h.share||0; })).concat([1]));
     var price=PR[PR.length-1], yr=new Date().getFullYear(), ev=(D.events||[]);
     var hrow=function(h){ var i=H.indexOf(h), inv=I.filter(function(x){ return x.holder===h.id; }), po=PO.filter(function(x){ return x.holder===h.id; });
-      return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+shWho(h,inv)+'</small><i class="sh2-bar"><i style="width:'+Math.min(100,(+h.share||0)/(top||1)*100)+'%"></i></i></span><span class="sh2-p">'+(h.share!=null?h.share+'<small>%</small>':'—')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
-        +'<div class="stf-fin-ed"><dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+(h.email?' <small class="stf-tag'+(h.has_login?' ok':'')+'">'+(h.has_login?'client area linked':'no FTM login with this email yet')+'</small>':'')+'</dd><dt>Birthday</dt><dd>'+esc(shDay(h.birthday))+'</dd><dt>Invested</dt><dd>'+(inv.length?inv.map(function(x){ return esc(shDay(x.date))+': '+shMoney(x.amount,x.cur); }).join('<br>'):'—')+'</dd><dt>Paid out</dt><dd>'+(po.length?po.map(function(x){ return esc(shDay(x.date))+': '+shMoney(x.amount,x.cur)+' ('+esc(x.kind)+')'; }).join('<br>'):'—')+'</dd>'+(h.note?'<dt>Note</dt><dd>'+esc(h.note)+'</dd>':'')+'</dl>'+(CAN('shares')?shForm('holders',h,i):'')+'</div></details>'; };
+      return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+shWho(h,inv)+'</small>'+shRoles(h)+'<i class="sh2-bar"><i style="width:'+Math.min(100,(+h.share||0)/(top||1)*100)+'%"></i></i></span><span class="sh2-p">'+(h.share!=null?h.share+'<small>%</small>':'—')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
+        +'<div class="stf-fin-ed"><dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+(h.email?' <small class="stf-tag'+(h.has_login?' ok':'')+'">'+(h.has_login?'client area linked':'no FTM login with this email yet')+'</small>':'')+'</dd><dt>Birthday</dt><dd>'+esc(shDay(h.birthday))+'</dd><dt>Invested</dt><dd>'+(inv.length?inv.map(function(x){ return esc(shDay(x.date))+': '+shMoney(x.amount,x.cur); }).join('<br>'):'—')+'</dd><dt>Paid out</dt><dd>'+(po.length?po.map(function(x){ return esc(shDay(x.date))+': '+shMoney(x.amount,x.cur)+' ('+esc(x.kind)+')'; }).join('<br>'):'—')+'</dd><dt>Does for FTM</dt><dd>'+((h.roles||[]).length?esc((h.roles||[]).join(' · ')):'—')+'</dd>'+shPotRow(h,po)+(h.note?'<dt>Note</dt><dd>'+esc(h.note)+'</dd>':'')+'</dl>'+(CAN('shares')?shForm('holders',h,i):'')+'</div></details>'; };
     var list=function(col,L,line){ return L.map(function(x){ var i=(D[col]||[]).indexOf(x); return '<details class="stf-afr stf-shr"><summary><span class="stf-afn">'+line(x)+'</span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed">'+shForm(col,x,i)+'</div></details>'; }).join('')||'<p class="stf-note">Nothing yet.</p>'; };
     var years={}; I.forEach(function(x){ var y=(x.date||'').slice(0,4); if(y){ (years[y]=years[y]||[]).push(x); } });
     var invYears=Object.keys(years).sort().reverse().map(function(y){ var L=years[y], ids=[]; L.forEach(function(x){ if(ids.indexOf(x.holder)===-1) ids.push(x.holder); });
@@ -776,7 +846,7 @@
       +(function(){ var CL=(D.claims||[]).slice(), pend=CL.filter(function(c){ return c.status==='pending'; }), lost=ear.reduce(function(a,h){ return a+(+h.lost||0); },0);
         var slice=function(h){ if(lost>0) return (+h.lost>0?Math.round(+h.lost/lost*10000)/100:0)+'%'; return ear.length?Math.round(1/ear.length*10000)/100+'%':'—'; };
         var row=function(h){ var i=H.indexOf(h);
-          return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+(h.lost!=null?'lost '+shMoney(h.lost,h.lostCur||'EUR'):'no figure recorded')+(h.email?' · '+esc(h.email):'')+'</small></span><span class="sh2-p">'+slice(h)+'</span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed">'+(CAN('shares')?shForm('holders',h,i):'<dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+'</dd></dl>')+'</div></details>'; };
+          return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+(h.lost!=null?'lost '+shMoney(h.lost,h.lostCur||'EUR'):'no figure recorded')+(h.email?' · '+esc(h.email):'')+'</small>'+shRoles(h)+'</span><span class="sh2-p">'+slice(h)+'</span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed"><dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+'</dd>'+shPotRow(h,PO.filter(function(x){ return x.holder===h.id; }))+'</dl>'+(CAN('shares')?shForm('holders',h,i):'')+'</div></details>'; };
         var cl=pend.map(function(c){ return '<div class="stf-shpl stf-clm"><span>'+esc(shDay(c.when))+'</span><b>'+esc(c.name||c.email)+'</b><em>'+shMoney(c.lost,c.cur)+'</em><small>'+esc(c.email)+(c.proof?' · '+esc(c.proof):'')+'</small>'+(CAN('shares')?'<span class="stf-clm-b"><button type="button" class="btn btn-sm btn-gold" data-clm="verify" data-id="'+esc(c.id)+'">Make a founding member</button><button type="button" class="btn btn-sm btn-outline" data-clm="reject" data-id="'+esc(c.id)+'">Not one of them</button></span>':'')+'</div>'; }).join('');
         return fold('Founding members · 10% of the public dividend',ear.length+(pend.length?' · '+pend.length+' waiting':''),
           '<p class="stf-note">The people who were with FTM in the years it failed them. Together they hold a tenth of everything the public shareholders are given, divided by what each of them lost. Their own pages show it as soon as their FTM login email is on their row.</p>'

@@ -11,7 +11,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
     tokE:{id:'c3',email:'jo@x.com',email_confirmed_at:now,created_at:now},tokF:{id:'f1',email:'free@x.com',email_confirmed_at:now,created_at:now}};
   const byId=id=>Object.values(users).find(u=>u.id===id);
   const prof={s1:['auto'],c1:['auto'],c2:['auto'],c3:['auto']};
-  const fake={createClient:()=>({auth:{getUser:async t=>({data:{user:users[t]||null}}),admin:{getUserById:async id=>({data:{user:byId(id)}}),updateUserById:async()=>({data:{},error:null}),listUsers:async()=>({data:{users:Object.values(users)}})}},
+  const fake={createClient:()=>({auth:{getUser:async t=>({data:{user:users[t]||null}}),admin:{getUserById:async id=>({data:{user:byId(id)}}),updateUserById:async(id,o)=>{ Object.assign(byId(id),o); return {data:{},error:null}; },listUsers:async()=>({data:{users:Object.values(users)}})}},
     from:()=>({select:()=>({eq:(c,id)=>({maybeSingle:async()=>({data:{products:prof[id]||[]}})}),range:async()=>({data:Object.keys(prof).map(id=>({id,products:prof[id]}))})})}),
     storage:{getBucket:async()=>({error:null}),createBucket:async()=>({}),from:()=>({download:async p=>files[p]?{data:{text:async()=>files[p]}}:{error:{message:'nf'}},upload:async(p,b)=>{ files[p]=b.toString(); return {error:null}; },remove:async()=>({}),list:async()=>({data:[]})})}})};
   class FakeAnthropic{ constructor(){ this.beta={messages:{create:async o=>{ translations++; const src=JSON.parse(o.messages[0].content), lang=/into ([A-Za-z]+)/.exec(o.system)[1].slice(0,2).toUpperCase(), out={}; Object.keys(src).forEach(k=>{ out[k]=lang+':'+src[k]; }); return {content:[{type:'text',text:JSON.stringify(out)}]}; }}}; } }
@@ -19,6 +19,8 @@ const BASE=process.argv[2]||'http://localhost:8765';
   const Mail=require(path.join(__dirname,'../../api/_lib/mail.js')); Mail.sendMail=async m=>{ mails.push(m); return 'test'; };
   const SH=require(path.join(__dirname,'../../api/v1/staff.js'));
   const sc=(tok,body)=>new Promise(res=>{ const r={s:0,setHeader(){},status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,null]);}}; SH({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });
+  // the dangerous moment: writing to every member asks for the emailed code once (api/_lib/step2.js)
+  const sc2=async(tok,body)=>{ let r=await sc(tok,body); if(r[1]&&r[1].error==='CODE_SENT'){ const c=/code: (\d{6})/.exec(mails.pop().subject)[1]; r=await sc(tok,Object.assign({},body,{code:c})); } return r; };
   let r=await sc('tokC',{op:'letter_list'}); ok(r[0]===403,'customers cannot open letters');
   r=await sc('tokS',{op:'letter_save',month:'2026-10',title:'',intro:''}); ok(r[1].error==='LETTER_INCOMPLETE','a letter needs a headline and a word to members');
   const L0={op:'letter_save',month:'2026-10',title:'October: a steady month',intro:'FTM MACHINE had a calm month.\n\nHere is what happened.',did:'It closed 142 trades.',changed:'We now keep trading through broker maintenance.',next:'More markets.',sign:'Gospel',figs:{month_pct:4.2137,ytd_pct:38.1,trades:142,win_pct:61.3,account:'900',at:now}};
@@ -33,13 +35,13 @@ const BASE=process.argv[2]||'http://localhost:8765';
   r=await sc('tokS',{op:'letter_translate',id:L.id,lang:'fr'}); ok(r[1].cached&&translations===1,'the French translation is reused, not paid for twice');
   await sc('tokS',{op:'letter_translate',id:L.id,lang:'ar'});
   r=await sc('tokS',{op:'letter_preview',id:L.id,lang:'ar'}); ok(r[1].ready&&/dir="rtl"/.test(r[1].html)&&/AR:What FTM MACHINE did/.test(r[1].html),'Arabic reads right to left');
-  r=await sc('tokS',{op:'letter_send',id:L.id,segment:'paying',dry:true}); ok(r[1].total===4&&r[1].left===4&&mails.length===0,'dry run counts without sending');
-  r=await sc('tokS',{op:'letter_send',id:L.id,segment:'paying'}); const to=m=>mails.find(x=>x.to===m)||{};
+  r=await sc2('tokS',{op:'letter_send',id:L.id,segment:'paying',dry:true}); ok(r[1].total===4&&r[1].left===4&&mails.length===0,'dry run counts without sending');
+  r=await sc2('tokS',{op:'letter_send',id:L.id,segment:'paying'}); const to=m=>mails.find(x=>x.to===m)||{};
   ok(r[1].sent===4&&r[1].left===0&&mails.length===4,'sent to every paying member');
   ok(/^FR:Letter from FTM/.test(to('amelie@x.com').subject)&&/FR:Hello Amélie,/.test(to('amelie@x.com').html),'the French member gets it in French, with her first name');
   ok(/^AR:/.test(to('omar@x.com').subject)&&/^Letter from FTM: October 2026$/.test(to('jo@x.com').subject),'Arabic for the Arabic member, English for the rest');
   ok(!mails.some(m=>m.to==='free@x.com'),'free accounts are not in the paying group');
-  r=await sc('tokS',{op:'letter_send',id:L.id,segment:'paying'}); ok(mails.length===4&&r[1].left===0,'sending again sends nobody a second copy');
+  r=await sc2('tokS',{op:'letter_send',id:L.id,segment:'paying'}); ok(mails.length===4&&r[1].left===0,'sending again sends nobody a second copy');
   r=await sc('tokS',Object.assign({},L0,{id:L.id,title:'Changed after sending'})); ok(r[0]===409,'a sent letter cannot be changed');
   r=await sc('tokS',{op:'letter_list'}); ok(r[1].items[0].status==='sent'&&r[1].items[0].sent.sent===4,'archive shows it as sent to 4');
   r=await sc('tokS',{op:'log'}); ok(r[1].items.some(x=>x.op==='letter_send'),'the send is in the staff activity log');
