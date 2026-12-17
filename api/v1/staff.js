@@ -20,6 +20,9 @@
    prop_paid {id, paid, ref?}        mark a prop order's payment claimed | confirmed | refused (check Stripe first)
    prop_stage {id, stage}   move the setting-up forward: paid -> buying (the engine owns credentials and live)
    prop_request {id, state, note?}   a member's stop or withdraw request: done | refused, after FTM did it on the account
+   tech_get                 FTM Technicals: the wording the owner changed, the song the site plays
+   word_set {key, text} | word_clear {key}   change a line of the live site, or put the original back
+   music_set {data, name} | music_clear | music_vol {vol}   the song the website plays, and how loud
    fin_get | fin_save       FTM Services: what FTM pays for
    fin_rev {force?}         FTM Finance: every payment that entered FTM, and the fixed split of every euro
    log                      the last staff actions
@@ -230,7 +233,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
@@ -250,6 +253,8 @@ module.exports = async function handler(req, res) {
     }
     // FTM finance (owner 25 Nov 2026): what FTM pays for; owners only
     if (op === 'fin_save' && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    /* Changing the live site's words or its song is the owner's own hand, not a team member's. */
+    if (/^(word_|music_)/.test(op) && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'fin_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/finance').get(admin), { services: require('../_lib/services').LIST }));
     /* FTM Finance, the board view (owner 14 December 2026): every payment that ever entered FTM, so the
        console can show the revenue of any period and divide it by the fixed split. Money only: no names.
@@ -337,6 +342,69 @@ module.exports = async function handler(req, res) {
         if (d.count) await changed(admin, by, 'services', 'What FTM pays for', d.gone.join(' | '), d.came.join(' | '), d.gone.length + ' stopped or changed, ' + d.came.length + ' added or changed');
       }
       return res.status(r.ok ? 200 : 400).json(r);
+    }
+
+    /* FTM Technicals (owner 17 December 2026): the owner changes the live site himself — its wording, its song —
+       and sees what can be done when something goes wrong. Everything here is one document, staff/site.json. */
+    if (op === 'tech_get') {
+      const S = require('../_lib/site'), doc = await S.read(admin, true);
+      /* What can stop FTM: every service the company cannot run a day without, read from the one list FTM keeps
+         of what it pays for, so this page can never fall behind the real list (owner 17 December 2026 asked what,
+         besides the server, has the power to stop the business). */
+      const crit = require('../_lib/services').LIST.filter(x => x.level === 'critical' && !x.planned).map(x => ({ name: x.name, use: x.use }));
+      return res.status(200).json({ ok: true, words: doc.words, music: doc.music, original: { name: 'The FTM song', size: 640567 }, critical: crit });
+    }
+    if (op === 'word_set' || op === 'word_clear') {
+      const S = require('../_lib/site'), doc = await S.read(admin, true);
+      const key = cleanLong(body.key, 600); if (!key) return res.status(400).json({ ok: false, error: 'NO_TEXT' });
+      const was = doc.words[key] || '';
+      const now = op === 'word_clear' ? '' : cleanLong(body.text, 600);
+      if (op === 'word_set' && !now) return res.status(400).json({ ok: false, error: 'NO_NEW_TEXT' });
+      /* The tags and the {} slots are what makes a line work in 50 languages: a changed set of them would
+         break the sentence everywhere, so the new wording must carry exactly the same ones. */
+      if (now) {
+        const tags = x => (String(x).match(/<[^>]+>/g) || []).map(t => t.replace(/\s[^>]*/, '').toLowerCase()).sort().join(',');
+        const slots = x => (String(x).match(/\{\}/g) || []).length;
+        if (tags(now) !== tags(key)) return res.status(400).json({ ok: false, error: 'TAGS_DIFFER' });
+        if (slots(now) !== slots(key)) return res.status(400).json({ ok: false, error: 'SLOTS_DIFFER' });
+      }
+      if (now) doc.words[key] = now; else delete doc.words[key];
+      if (Object.keys(doc.words).length > 400) return res.status(400).json({ ok: false, error: 'TOO_MANY' });
+      await S.write(admin, doc);
+      await logIt(admin, by, op, key.slice(0, 80), now.slice(0, 80));
+      await changed(admin, by, 'site_words', key.slice(0, 160), was || key, now || key, now ? 'Live in English at once; the other languages keep their wording until it is translated' : 'Back to the wording the site was built with');
+      return res.status(200).json({ ok: true, words: doc.words });
+    }
+    if (op === 'music_set') {
+      const S = require('../_lib/site');
+      const m = String(body.data || '').match(/^data:audio\/(mpeg|mp3|mp4|x-m4a|aac|ogg|wav);base64,([A-Za-z0-9+/=]+)$/);
+      if (!m) return res.status(400).json({ ok: false, error: 'NOT_A_SONG' });
+      const buf = Buffer.from(m[2], 'base64');
+      if (!buf.length) return res.status(400).json({ ok: false, error: 'NOT_A_SONG' });
+      if (buf.length > 3 * 1024 * 1024) return res.status(400).json({ ok: false, error: 'TOO_BIG' });
+      await S.putMusic(admin, buf, 'audio/' + (m[1] === 'mp3' ? 'mpeg' : m[1]));
+      const doc = await S.read(admin, true), was = doc.music.on ? doc.music.name : 'The FTM song';
+      doc.music = { on: true, v: crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10), vol: doc.music.vol, name: clean(body.name, 60) || 'A song from the owner', size: buf.length, at: new Date().toISOString(), by };
+      await S.write(admin, doc);
+      await logIt(admin, by, 'music_set', doc.music.name, Math.round(buf.length / 1024) + ' KB');
+      await changed(admin, by, 'site_music', 'The song the website plays', was, doc.music.name, Math.round(buf.length / 1024) + ' KB');
+      return res.status(200).json({ ok: true, music: doc.music });
+    }
+    if (op === 'music_clear') {
+      const S = require('../_lib/site'), doc = await S.read(admin, true), was = doc.music.on ? doc.music.name : 'The FTM song';
+      doc.music = { on: false, v: '', vol: doc.music.vol };
+      await S.write(admin, doc);
+      await logIt(admin, by, 'music_clear', 'The FTM song', '');
+      await changed(admin, by, 'site_music', 'The song the website plays', was, 'The FTM song', 'Back to the song FTM made');
+      return res.status(200).json({ ok: true, music: doc.music });
+    }
+    if (op === 'music_vol') {
+      const S = require('../_lib/site'), doc = await S.read(admin, true), was = Math.round(doc.music.vol * 100) + '%';
+      doc.music.vol = Math.min(1, Math.max(0.05, num(body.vol)));
+      await S.write(admin, doc);
+      await logIt(admin, by, 'music_vol', 'How loud the song plays', Math.round(doc.music.vol * 100) + '%');
+      await changed(admin, by, 'site_music_volume', 'How loud the song plays', was, Math.round(doc.music.vol * 100) + '%', '');
+      return res.status(200).json({ ok: true, music: doc.music });
     }
 
     // FTM affiliate programme (owner 21 Nov 2026): applications, approval (link + code + Stripe 5% code), money owed, monthly payout

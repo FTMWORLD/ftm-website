@@ -242,6 +242,10 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   the days left work themselves out, and every change is kept for good.
 - ⬜ Still open from 15 Dec: what a full day of Sub-Earn pays (now one field, "What FTM puts up a day"), the
   official FTM handles per network, "change it" for Chimamaka's contract, and the shareholders' emails.
+- ⬜ **New: FTM staff > Technicals is yours now (17 Dec 2026).** Open it and try one thing: change a line of the
+  homepage (search a few of its words, type the new ones, Save), or set how loud the song plays. It is live at
+  once. The same page lists what to do when something goes wrong, and the ten ways the company can be stopped
+  that are not the server. Tell me if a line you want to change is not in the list.
 - ⬜ **New: from now on FTM emails you a six-digit code at the dangerous moment (17 Dec 2026).** Changing the
   wallet money is paid to, asking for a payout or a withdrawal, taking a trading account off FTM, and in the
   staff console changing who owns FTM, the board, who works for FTM, what FTM pays or writing to every

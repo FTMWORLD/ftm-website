@@ -260,7 +260,7 @@
   Object.keys(START_LABEL).forEach(function(k){ if(I18N[k])I18N[k]['btn.start']=START_LABEL[k]; });
 
   const I18NE=(function(){
-    var lang='en', dict={}, cache={}, touched=new Set(), observer=null, queued=[], raf=0;
+    var lang='en', dict={}, cache={}, touched=new Set(), observer=null, queued=[], raf=0, WORDS={}, nW=0;
     var textOrig=new WeakMap(), textLast=new WeakMap(), htmlOrig=new WeakMap(), htmlLast=new WeakMap(), attrOrig=new WeakMap();
     var ATTRS=['placeholder','aria-label','title','alt','label'];
     var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1,PRE:1};
@@ -278,6 +278,8 @@
       });
     }
     function lookup(key){
+      var w=nW&&Object.prototype.hasOwnProperty.call(WORDS,key)?WORDS[key]:null;
+      if(w!=null){ if(lang==='en') return w; var tw=dict[norm(w)]; if(tw) return tw; }
       var t=dict[key]; if(t) return t;
       for(var i=0;i<patterns.length;i++){
         var m=patterns[i].re.exec(key);
@@ -355,7 +357,7 @@
     function watch(){
       if(observer) return;
       observer=new MutationObserver(function(ms){
-        if(lang==='en') return;
+        if(lang==='en' && !nW) return;
         queued=queued.concat(ms); if(!raf) raf=setTimeout(flush,0);
       });
       observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
@@ -367,9 +369,13 @@
     }
     return {
       t:function(msg){ var r=(lang!=='en' && typeof msg==='string') ? lookup(norm(msg)) : null; return r||msg; },
+      words:function(w){
+        WORDS=w||{}; nW=0; for(var k in WORDS){ if(Object.prototype.hasOwnProperty.call(WORDS,k)) nW++; }
+        restoreAll(); if(lang!=='en'||nW){ watch(); translateTree(document.body); }
+      },
       set:function(code){
         lang=code; restoreAll();
-        if(code==='en'){ dict={}; patterns=[]; return Promise.resolve(); }
+        if(code==='en'){ dict={}; patterns=[]; if(nW){ watch(); translateTree(document.body); } return Promise.resolve(); }
         return load(code).then(function(d){
           if(lang!==code) return;
           dict=d; buildPatterns(d); watch(); translateTree(document.body);
@@ -378,6 +384,14 @@
     };
   })();
   window.FTM_I18N=I18NE;
+  (function(){
+    var go=function(){ fetch('/api/v1/site').then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      if(!j) return;
+      if(j.words&&Object.keys(j.words).length) try{ I18NE.words(j.words); }catch(e){}
+      if(j.music){ window.FTM_MUSIC=j.music; try{ if(window.FTMSound&&FTMSound.reload) FTMSound.reload(j.music); }catch(e){} }
+    }).catch(function(){}); };
+    if(document.readyState==='complete') setTimeout(go,0); else addEventListener('load',function(){ setTimeout(go,0); });
+  })();
 
   (function(){
     var a=window.alert, c=window.confirm;

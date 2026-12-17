@@ -43,8 +43,8 @@
   function toEUR(amount,cur){ if(!FX||!FX.rates) return null; var r=FX.rates, c=String(cur||'').toUpperCase(); if(!r[c]||!r.EUR) return null; return amount/r[c]*r.EUR; }
   function flash(el,msg,bad){ el.className='stf-out'+(bad?' bad':''); el.innerHTML=msg; }
   function remove(){ var wasOn=!!(view&&!view.hidden); if(nav) nav.remove(); if(view) view.remove(); nav=view=null; D=null; if(wasOn&&F().showView) F().showView('metrics'); }
-  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['earnday','Earn daily'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['activity','Activity']];
-  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',earnday:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['earnday','Earn daily'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['tech','Technicals'],['activity','Activity']];
+  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',earnday:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',tech:'<path d="M14.7 6.3a4 4 0 0 0 5 5L15 16l-3 3-3-3 4.7-4.7a4 4 0 0 1-5-5z"/><path d="M6 18h.01"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
   function foldCards(root,openRe){ if(!root) return; [].slice.call(root.querySelectorAll('.app-card.stf-card')).forEach(function(c){ if(c.closest('.stf-fold')||c.classList.contains('stf-chc')) return; var h=c.querySelector('.stf-ttl h3')||(c.firstElementChild&&c.firstElementChild.tagName==='H3'?c.firstElementChild:null); if(!h) return;
       var t=h.textContent, d=document.createElement('details'); d.className='stf-fold'; if(openRe&&openRe.test(t)) d.open=true; d.innerHTML='<summary><span class="stf-ft"></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fb"></div>'; d.querySelector('.stf-ft').textContent=t;
       var ttl=h.parentNode.classList&&h.parentNode.classList.contains('stf-ttl')?h.parentNode:null; h.remove(); if(ttl&&!ttl.children.length) ttl.remove(); c.parentNode.insertBefore(d,c); d.lastChild.appendChild(c); }); }
@@ -61,7 +61,7 @@
       '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+(t[0]==='problems'?'<em id="stfPbN" hidden></em>':'')+'</button>'; }).join('')+'</nav>'+
       '<span class="stf-badge"><i class="stf-live"></i>'+(ROLE==='owner'?'Owner':ROLE==='support'?'Support':'Staff')+'</span></div>'+
       '<div class="stf-shell">'+
-      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
+      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','tech','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
     view.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('[data-grow]'); if(g){ GRO[g.dataset.grow]=g.value; render(); } });
@@ -85,7 +85,7 @@
   function go(t){ if(t==='letter') t='messages'; tab=t; view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
     view.querySelectorAll('.stf-pane').forEach(function(p){ p.hidden=p.dataset.p!==t; });
     if(t==='board'||t==='problems'||t==='accounts'){ if(!D) load(false); else render(); }
-    if(t==='health') health(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
+    if(t==='health') health(); if(t==='tech') techLoad(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
   function load(force){
@@ -1050,6 +1050,133 @@
           .then(function(x){ b.disabled=false; flash(o,'✓ '+esc(x.message)); teamList(); }).catch(function(x){ b.disabled=false; flash(o,'Not saved ('+esc(x.code||x.message)+').',true); }); }); });
       box.querySelectorAll('[data-a="tdel"]').forEach(function(b){ b.addEventListener('click',function(ev){ ev.stopPropagation(); var e=b.closest('tr').dataset.e, o=box.querySelector('#stfTLOut'); if(!window.confirm('Remove '+e+' from the FTM team? They are signed out at once.')) return; S({op:'team_remove',email:e}).then(function(x){ flash(o,'✓ '+esc(x.message)); teamList(); }).catch(function(x){ flash(o,'Not removed ('+esc(x.code||x.message)+').',true); }); }); });
     }).catch(function(e){ box.innerHTML='<p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p>'; }); }
+  var RISK=[
+    ['A payment of ours fails','This is what stopped the server in December. Any service FTM pays for \u2014 the hosting, the server, the database \u2014 stops the hour its card is refused, and the site goes with it.',
+     'One card with money on it for every service, auto\u2011renew on everywhere, and the watchdog below emails you within the hour. Finance and services lists every service, what it costs and when it is paid.'],
+    ['The domain is not renewed','ftmwealthnation.com is the company\u2019s address. If it lapses, the website, every email and every payment stop at once, and somebody else can buy the name.',
+     'Auto\u2011renew at the registrar and a card that does not expire. It is the cheapest line in the whole budget and the most expensive to lose.'],
+    ['Card payments are cut off','A payment company can freeze or close an account on its own \u2014 a young business, a chargeback, one wrong word in a text. Everything works, and no money comes in.',
+     'FTM already takes USDT and Bitcoin beside the card, so there is a second road in. Keep the texts honest, answer every chargeback within a week.'],
+    ['The master trading account is closed','FTM MACHINE copies from one master account. Without it there is nothing for customer accounts to follow.',
+     'The engine keeps the strategy, not the broker: a new master can be opened and connected. Nothing is written on the site about which broker it is.'],
+    ['A social account is banned','Instagram, TikTok, YouTube, Facebook and LinkedIn are not ours. One ban and a year of reach is gone overnight.',
+     'What we own grows beside them: this website, the FTM Community feed, the Telegram channel and the email list. Every video also lives in our own Community and Ads tabs.'],
+    ['Our emails are marked as spam','Results, six\u2011digit codes and the monthly letter stop reaching people. The site looks perfect and nobody can sign in.',
+     'The sending domain is verified and the watchdog checks the mail service every hour. Never send to bought lists, never the word "free".'],
+    ['One person holds every login','If the owner cannot be reached, nothing can be renewed, repaired or paid, whoever else is at work.',
+     'A password manager shared with the people who need it. It is still open on your list \u2014 it is the single cheapest thing that can save the company.'],
+    ['The engine\u2019s machine loses its data','One server holds FTM MACHINE, the terminals and the engine database.',
+     'A daily encrypted copy goes off the machine to Backblaze, and a heartbeat every five minutes says it is alive. Ask FTM ENGINE once a month to restore a copy and prove it works.'],
+    ['A key or a login leaks','Anyone holding it could sign in as a member or move money.',
+     'Keys live only in Vercel and in Claude\u2019s network secrets, never in the code, which is public. Dangerous actions ask for a six\u2011digit code, and every action is in the permanent record.'],
+    ['A country or a regulator objects','A rule can change in a market we sell in, and what we do today needs a licence tomorrow.',
+     'The Terms, the risk line in the footer and honest figures. No promise of a result, no refund promise, and every trade published.']
+  ];
+  var SRCW=null, TJ=null, TQ='';
+  var TROUBLE=[
+    ['The website does not open','A page is blank, or it never finishes loading.',
+     'Look at The site right now below. If FTM MACHINE and Supabase are green, the site itself is up and it is the visitor\u2019s own connection or an old page in their browser: ask them to close the tab and open www.ftmwealthnation.com again. If a service is red, nothing on your side can start it; FTM is told automatically and works on it.'],
+    ['Figures are missing or stale','Balances, trades or the calendar show nothing, or yesterday\u2019s numbers.',
+     'The figures come straight from FTM MACHINE, so when it is red here they are not FTM\u2019s to repair. Press Check again below; when it goes green the figures come back by themselves. The board page has its own Refresh, which drops the saved copy and reads every account again.'],
+    ['Nobody gets our emails','A member says no letter, no password email, nothing.',
+     'The mail service is one of the lines below. If it is red, mail is queued, not lost. If it is green, it is almost always the member\u2019s spam folder or a typed address: open Customers, find them, and send the password letter again.'],
+    ['A payment did not arrive','Someone paid and their plan is still not active.',
+     'Open Problems: a payment the engine does not know about appears there with Repair plan, which looks the payment up and puts the plan right. Crypto payments are confirmed by hand in FTM prop or Subscribe and earn.'],
+    ['A word on the site is wrong','A line reads badly, or says something we no longer mean.',
+     'Change it yourself in The words on the site above. It is live in English the moment you save.'],
+    ['The music is wrong','Too loud, too quiet, or simply the wrong song.',
+     'The music card above changes the song and how loud it plays, for every visitor, at once.'],
+    ['Someone is signed in who should not be','A laptop was lost, or a team member left.',
+     'Team removes a team member and signs them out at once. For a member, open Customers, find them and press Sign out everywhere.'],
+    ['Something looks broken on a phone','Text runs out of its box, or a button sits alone on its own line.',
+     'Send FTM a screenshot with the page and the phone. Layout lives in the site\u2019s design files, not here, and every fix is tested at 390 and 360 pixels before it goes live.']
+  ];
+  function tcCard(){ return '<div class="app-card stf-card"><div class="stf-ttl"><h3>The words on the site</h3><span class="stf-tag" id="tcWn">\u2014</span></div>'
+    +'<p class="stf-note">Change any line the website shows. It is live in English the moment you save it. Every other language keeps the wording it has until FTM translates the new line, so no visitor is ever shown English where their own language belongs.</p>'
+    +'<div class="stf-filt"><input id="tcQ" type="search" placeholder="Part of the line you want to change" aria-label="Find a line on the site"><button type="button" class="btn btn-dark" id="tcGo">Find</button></div>'
+    +'<div id="tcMine"></div><div id="tcList"><p class="stf-note">Reading every line on the site\u2026</p></div><div class="stf-out" id="tcOut"></div></div>'
+    +'<div class="app-card stf-card"><div class="stf-ttl"><h3>The music</h3><span class="stf-tag" id="tcMt">\u2014</span></div>'
+    +'<p class="stf-note">One calm song plays softly on every page and in the client area. Save it to your phone, put a different one up, or set how loud it is for everyone.</p>'
+    +'<div id="tcMus"><p class="stf-note">Loading\u2026</p></div><div class="stf-out" id="tcMOut"></div></div>'
+    +'<div class="app-card stf-card"><div class="stf-ttl"><h3>The site right now</h3><button type="button" class="btn btn-sm btn-dark" id="tcHR">Check again</button></div><div id="tcH"><p class="stf-note">Checking every service\u2026</p></div></div>'
+    +'<div class="app-card stf-card"><div class="stf-ttl"><h3>When something happens</h3><span class="stf-tag">'+TROUBLE.length+' things that can go wrong</span></div>'
+    +'<p class="stf-note">What each one looks like, and what you can do about it yourself.</p>'
+    +'<div class="tc-tr">'+TROUBLE.map(function(t,i){ return '<details'+(i?'':' open')+'><summary><b>'+esc(t[0])+'</b><em>'+esc(t[1])+'</em></summary><p>'+esc(t[2])+'</p></details>'; }).join('')+'</div></div>'
+    +'<div class="app-card stf-card"><div class="stf-ttl"><h3>What can stop FTM</h3><span class="stf-tag" id="tcRn">'+RISK.length+'</span></div>'
+    +'<p class="stf-note">Not only the server. Everything the company cannot run a day without, what it would look like, and what stands between us and it.</p>'
+    +'<div class="tc-tr">'+RISK.map(function(t){ return '<details><summary><b>'+esc(t[0])+'</b><em>'+esc(t[1])+'</em></summary><p>'+esc(t[2])+'</p></details>'; }).join('')+'</div>'
+    +'<h4 class="tc-h">The services FTM cannot run a day without</h4><div id="tcCrit"><p class="stf-note">Reading the list of what FTM pays for…</p></div></div>'; }
+  function techLoad(){ var p=pane('tech'); if(!p) return;
+    if(!p.dataset.built){ p.dataset.built='1'; p.innerHTML=tcCard();
+      p.querySelector('#tcGo').addEventListener('click',function(){ TQ=p.querySelector('#tcQ').value||''; tcWords(); });
+      p.querySelector('#tcQ').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); TQ=this.value||''; tcWords(); } });
+      p.querySelector('#tcHR').addEventListener('click',tcHealth);
+      p.addEventListener('click',tcClick); }
+    tcHealth();
+    var need=SRCW?Promise.resolve(SRCW):fetch('/i18n/_tools/source_strings.json').then(function(r){ return r.json(); }).then(function(j){ SRCW=j.map(function(x){ return x[0]; }); return SRCW; }).catch(function(){ SRCW=[]; return SRCW; });
+    Promise.all([S({op:'tech_get'}),need]).then(function(r){ TJ=r[0]; tcWords(); tcMusic(); tcCrit(); })
+      .catch(function(e){ p.querySelector('#tcList').innerHTML='<p class="stf-note bad">Could not read the site settings ('+esc(e.code||e.message)+').</p>'; }); }
+  function tcHealth(){ var p=pane('tech'), box=p&&p.querySelector('#tcH'); if(!box) return; box.innerHTML='<p class="stf-note">Checking every service\u2026</p>';
+    fetch('/api/v1/status',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ var L=j.services||j.checks||[];
+      box.innerHTML='<div class="stf-hl">'+L.map(function(c){ return '<div class="'+(c.ok?'ok':'bad')+'"><i></i><b>'+esc(c.name)+'</b><span>'+esc(c.ok?(c.detail||'ok'):(c.detail||'not answering'))+'</span><small>'+esc(c.ms!=null?c.ms+' ms':'')+'</small></div>'; }).join('')+'</div>'; })
+      .catch(function(){ box.innerHTML='<p class="stf-note bad">The status check did not answer.</p>'; }); }
+  function tcRow(k,v){ var now=v||k;
+    return '<div class="tc-w'+(v?' is-mine':'')+'" data-k="'+esc(k)+'"><div class="tc-wt">'+(v?'<s>'+esc(k)+'</s>':'')+'<b>'+esc(now)+'</b></div>'
+      +'<div class="tc-wb"><button type="button" class="btn btn-sm btn-dark" data-tc="edit">Change these words</button>'+(v?'<button type="button" class="btn btn-sm btn-outline" data-tc="undo">Put the original back</button>':'')+'</div></div>'; }
+  function tcWords(){ var p=pane('tech'), box=p&&p.querySelector('#tcList'); if(!box||!TJ) return;
+    var W=TJ.words||{}, mine=Object.keys(W), q=TQ.trim().toLowerCase();
+    p.querySelector('#tcWn').textContent=mine.length?(mine.length+' changed by you'):'nothing changed yet';
+    p.querySelector('#tcMine').innerHTML=mine.length?'<h4 class="tc-h">Changed by you</h4>'+mine.map(function(k){ return tcRow(k,W[k]); }).join(''):'';
+    if(!q){ box.innerHTML='<p class="stf-note">Type a few words of the line you want to change \u2014 for example <b>busy people</b> \u2014 and press Find. '+(SRCW?SRCW.length:0)+' lines of the site can be changed here.</p>'; return; }
+    var hit=(SRCW||[]).filter(function(k){ return k.toLowerCase().indexOf(q)>-1; });
+    if(!hit.length){ box.innerHTML='<p class="stf-note">No line on the site carries those words. Try fewer words.</p>'; return; }
+    box.innerHTML='<h4 class="tc-h">'+hit.length+' line'+(hit.length===1?'':'s')+' carry those words'+(hit.length>30?' \u2014 the first 30':'')+'</h4>'
+      +hit.slice(0,30).map(function(k){ return tcRow(k,W[k]); }).join(''); }
+  function tcClick(e){ var t=e.target.closest&&e.target.closest('[data-tc]'); if(!t) return; var row=t.closest('.tc-w'), k=row&&row.dataset.k, p=pane('tech'), out=p.querySelector('#tcOut');
+    if(t.dataset.tc==='edit'){ if(row.querySelector('textarea')) return; var cur=(TJ.words||{})[k]||k;
+      var ed=document.createElement('div'); ed.className='tc-ed';
+      ed.innerHTML='<textarea rows="3" aria-label="The new words"></textarea><div class="tc-wb"><button type="button" class="btn btn-sm btn-gold" data-tc="save">Save, live now</button><button type="button" class="btn btn-sm btn-outline" data-tc="cancel">Leave it</button></div>';
+      ed.querySelector('textarea').value=cur; row.appendChild(ed); ed.querySelector('textarea').focus(); return; }
+    if(t.dataset.tc==='cancel'){ var ed2=row.querySelector('.tc-ed'); if(ed2) ed2.remove(); return; }
+    if(t.dataset.tc==='save'){ var tx=row.querySelector('textarea').value.trim(); if(!tx){ flash(out,'Write the new words first.',true); return; }
+      t.disabled=true; S({op:'word_set',key:k,text:tx}).then(function(j){ TJ.words=j.words; flash(out,'\u2713 Live now in English. The other languages keep their wording until FTM translates this line.'); tcWords(); })
+        .catch(function(x){ t.disabled=false; flash(out,x.code==='TAGS_DIFFER'?'Keep the bold and the links exactly as they are in the original line.':x.code==='SLOTS_DIFFER'?'Keep every {} exactly as it is \u2014 that is where a figure goes.':'Not changed ('+esc(x.code||x.message)+').',true); }); return; }
+    if(t.dataset.tc==='undo'){ if(!window.confirm('Put the original words back?')) return;
+      t.disabled=true; S({op:'word_clear',key:k}).then(function(j){ TJ.words=j.words; flash(out,'\u2713 The original words are back.'); tcWords(); })
+        .catch(function(x){ t.disabled=false; flash(out,'Not changed ('+esc(x.code||x.message)+').',true); }); return; }
+    if(t.dataset.tc==='pick'){ p.querySelector('#tcF').click(); return; }
+    if(t.dataset.tc==='orig'){ if(!window.confirm('Play the FTM song again on every page?')) return;
+      t.disabled=true; S({op:'music_clear'}).then(function(j){ TJ.music=j.music; flash(p.querySelector('#tcMOut'),'\u2713 The FTM song is back on every page.'); tcMusic(); })
+        .catch(function(x){ t.disabled=false; flash(p.querySelector('#tcMOut'),'Not changed ('+esc(x.code||x.message)+').',true); }); return; }
+    if(t.dataset.tc==='vol'){ var v=(+p.querySelector('#tcV').value||50)/100; t.disabled=true;
+      S({op:'music_vol',vol:v}).then(function(j){ TJ.music=j.music; flash(p.querySelector('#tcMOut'),'\u2713 The song now plays at '+Math.round(j.music.vol*100)+'% on every page.'); tcMusic(); })
+        .catch(function(x){ t.disabled=false; flash(p.querySelector('#tcMOut'),'Not changed ('+esc(x.code||x.message)+').',true); }); return; } }
+  function tcCrit(){ var p=pane('tech'), box=p&&p.querySelector('#tcCrit'); if(!box||!TJ) return; var L=TJ.critical||[];
+    p.querySelector('#tcRn').textContent=RISK.length+' ways, '+L.length+' services';
+    box.innerHTML=L.length?'<div class="tc-cr">'+L.map(function(x){ return '<div><b>'+esc(x.name)+'</b><span>'+esc(x.use)+'</span></div>'; }).join('')+'</div>'
+      :'<p class="stf-note">The list of what FTM pays for could not be read.</p>'; }
+  function tcMusic(){ var p=pane('tech'), box=p&&p.querySelector('#tcMus'); if(!box||!TJ) return; var m=TJ.music||{}, own=!!m.on;
+    var url=own?('/api/v1/site?music='+encodeURIComponent(m.v)):'/sound/site.mp3?v=3';
+    p.querySelector('#tcMt').textContent=own?'your own song':'the FTM song';
+    box.innerHTML='<div class="tc-mu"><div class="tc-mi"><small>Playing on every page</small><b>'+esc(own?(m.name||'A song from the owner'):'The FTM song')+'</b>'
+      +'<em>'+(own?(Math.round((m.size||0)/1024)+' KB \u00b7 put up '+esc(when(m.at))):'640 KB \u00b7 made by FTM, free of any copyright')+'</em></div>'
+      +'<audio controls preload="none" src="'+url+'"></audio></div>'
+      +'<div class="tc-vol"><label for="tcV">How loud, for everyone</label><input id="tcV" type="range" min="5" max="100" step="5" value="'+Math.round((m.vol||0.5)*100)+'"><output id="tcVo">'+Math.round((m.vol||0.5)*100)+'%</output>'
+      +'<button type="button" class="btn btn-sm btn-gold" data-tc="vol">Save how loud</button></div>'
+      +'<div class="tc-wb tc-4"><a class="btn btn-sm btn-dark" href="'+url+'" download="ftm-website-music.mp3">Save it to this phone</a>'
+      +'<button type="button" class="btn btn-sm btn-dark" data-tc="pick">Put a different song up</button>'
+      +'<button type="button" class="btn btn-sm btn-outline" data-tc="orig"'+(own?'':' disabled')+'>Play the FTM song again</button>'
+      +'<a class="btn btn-sm btn-outline" href="/sound/site.mp3?v=3" download="ftm-song.mp3">Save the FTM song</a></div>'
+      +'<input type="file" id="tcF" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/*" hidden>';
+    var v=box.querySelector('#tcV'); v.addEventListener('input',function(){ box.querySelector('#tcVo').textContent=this.value+'%'; });
+    box.querySelector('#tcF').addEventListener('change',function(){ var f=this.files&&this.files[0], out=p.querySelector('#tcMOut'); if(!f) return;
+      if(f.size>2.5*1024*1024){ flash(out,'That song is '+Math.round(f.size/1024/1024*10)/10+' MB. Please pick one under 2.5 MB, so every visitor on a slow phone can still hear it.',true); this.value=''; return; }
+      flash(out,'Putting it up\u2026'); var fr=new FileReader();
+      fr.onload=function(){ S({op:'music_set',data:String(fr.result),name:f.name}).then(function(j){ TJ.music=j.music; flash(out,'\u2713 It plays on every page from now on. Listen below.'); tcMusic(); })
+        .catch(function(x){ flash(out,x.code==='TOO_BIG'?'That file is too big. Please pick one under 2.5 MB.':x.code==='NOT_A_SONG'?'That is not a song FTM can play. An .mp3 is safest.':'Not changed ('+esc(x.code||x.message)+').',true); }); };
+      fr.onerror=function(){ flash(out,'That file could not be read.',true); };
+      fr.readAsDataURL(f); this.value=''; }); }
+
   function tick(){ var f=F(), e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e===who) return; who=e; remove(); if(!e) return;
     C({op:'check'}).then(function(j){ if(j.staff&&who===e){ ROLE=j.role||'staff'; PERMS=j.perms||[]; build(); } }).catch(function(){}); }

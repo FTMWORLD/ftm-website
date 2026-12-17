@@ -1424,3 +1424,35 @@ card) are deliberate two-line blocks.
   a sixth real link - Create your account - makes three even rows and gives the page its call to action.
 - **Download statement** sat short of the right edge under the period row. The button now fills its line and
   the period select fills the rest of the line above it, so both edges line up.
+
+### 00l-3. FTM Technicals: the owner's own hands on the live site (17 December 2026)
+
+Owner, 17 December: *"in the FTM staff section of the website another section … for FTM technicals. So in there we are
+going to be able to fix anything we want to fix on the website. Make it possible that I can go personally and change
+things, change wordings… For instance, I may want to change the music on the website."* And, the same evening, after the
+9 December outage: *"what else has the strongest force or power to stop our business?"*
+
+Staff console > System > **Technicals**, five cards:
+
+1. **The words on the site.** He searches any of the 616 lines index.html shows, types new words, saves, and they are
+   live. The override is keyed by the English the site was built with, so the i18n engine (ftm-app.js) resolves it in
+   this order: English visitor → his words; any other language → the translation of his words if one exists, else the
+   translation already in that language file. A visitor is therefore never shown English where their own language
+   belongs. The guard that this depends on is the last `return null` in `lookup()`: returning his English there leaked
+   the new line into German during the moment between `set('de')` and the dictionary arriving, which the test caught.
+   New words must carry exactly the same HTML tags and `{}` slots (TAGS_DIFFER / SLOTS_DIFFER), or the sentence would
+   break in 50 languages at once.
+2. **The music.** Save the song to his phone, put a different one up (≤ 2.5 MB, stored at `site/music.mp3` in the
+   private bucket, served by `/api/v1/site?music=<hash>`), set how loud it plays for everyone, or go back to the FTM
+   song. sound.js asks `/api/v1/site` on every page, so it works on performance.html, terms.html and privacy.html too,
+   which do not load the client area.
+3. **The site right now** — the live watchdog, the same checks as Health.
+4. **When something happens** — eight real troubles, what each looks like, and what he can do himself.
+5. **What can stop FTM** — ten ways the company can be stopped that are not the server (a payment of ours failing, the
+   domain, card payments cut off, the master account closed, a social ban, our mail marked as spam, one person holding
+   every login, the engine's machine, a leaked key, a regulator), each with what stands between us and it; then every
+   service marked `critical` in `api/_lib/services.js`, read from that list so this page can never fall behind it.
+
+Everything lives in one document, `staff/site.json` (api/_lib/site.js). Only an owner may write it, it is a dangerous
+moment (six-digit code), and every change is in the permanent record with the words that were there before.
+Test: `.github/tests/technicals.js`.
