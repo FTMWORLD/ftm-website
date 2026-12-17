@@ -310,6 +310,28 @@
     "Days",
     "Years"
    ]
+  },
+  {
+   "id": "2026-12-18-0930",
+   "at": "2026-12-18T09:30:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-18-0930.mp4",
+   "caption": "The last salary of the year lands, and then it sits.\n\nStefan works all day. The market works all night, and nobody can watch it at 09:00, 13:00 and 18:00. FTM MACHINE watches it for him, by fixed rules, with no emotions.\n\nJanuary to November 2026: +81.34%. All trades taken automatically, while he lives his life.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Your last salary of the year?",
+   "poll_options": [
+    "Already paid",
+    "Still waiting"
+   ]
+  },
+  {
+   "id": "2026-12-18-1800",
+   "at": "2026-12-18T18:12:00+01:00",
+   "video": "https://www.ftmwealthnation.com/social/posts/v2/vid-2026-12-18-1800.mp4",
+   "caption": "8,572 trades since 2020. Not one of them taken by hand.\n\nFive markets, seven years, every trade taken automatically by FTM MACHINE while our members live their life. Every trade is on our website.\n\nCreate your account: https://www.ftmwealthnation.com/?start=tg",
+   "poll_question": "Trades you took yourself?",
+   "poll_options": [
+    "Under 100",
+    "Thousands"
+   ]
   }
  ]
 }

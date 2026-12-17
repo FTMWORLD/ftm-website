@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Is this your last salary of the year?",
+  "see": ""
+ },
+ {
+  "id": "work",
+  "vo": "Jon: Stefan works all day. The market works all night!",
+  "see": ""
+ },
+ {
+  "id": "clock",
+  "vo": "Jon: Nine. One. Six. Nobody can watch it!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: So FTM Machine watches it for him. Fixed rules. No emotions!",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: January to November this year: plus eighty-one percent!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: All trades taken automatically, while he lives his life. Tap the link in our bio!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "Jon: FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

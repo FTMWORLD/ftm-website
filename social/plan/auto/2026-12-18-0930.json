@@ -1,0 +1,88 @@
+{
+ "id": "2026-12-18-0930",
+ "format": "A day in one life",
+ "audience": "working people",
+ "pillar": "time",
+ "sound": "drive",
+ "bpm": 104,
+ "chord": 1,
+ "title": "The last salary of the year",
+ "vote": {
+  "q": "Your last salary of the year?",
+  "a": "Already paid",
+  "b": "Still waiting"
+ },
+ "cover": {
+  "top": "December",
+  "title": "The last salary<br><b>of the year</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-30-0930/2026-11-30-0930-01.jpg"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Is this your last salary of the year?",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-01.jpg",
+   "items": [
+    {"t": "line", "text": "The last salary", "size": 112, "color": "white", "d": 0},
+    {"t": "line", "text": "of the year.", "size": 118, "color": "gold", "d": 0.6}
+   ]
+  },
+  {
+   "id": "work",
+   "vo": "Jon: Stefan works all day. The market works all night!",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-02.jpg",
+   "items": [
+    {"t": "line", "text": "He works all day.", "size": 108, "color": "white", "d": 0},
+    {"t": "line", "text": "The market works all night.", "size": 88, "color": "gold", "d": 0.8}
+   ]
+  },
+  {
+   "id": "clock",
+   "vo": "Jon: Nine. One. Six. Nobody can watch it!",
+   "type": "text",
+   "items": [
+    {"t": "big", "size": 150, "color": "gold", "d": 0, "text": "09:00"},
+    {"t": "line", "text": "13:00 · 18:00", "size": 96, "color": "white", "d": 0.5},
+    {"t": "line", "text": "Nobody can watch it.", "size": 96, "color": "white", "d": 1.1}
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: So FTM Machine watches it for him. Fixed rules. No emotions!",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-04.jpg",
+   "items": [
+    {"t": "line", "text": "FTM MACHINE watches it.", "size": 96, "color": "gold", "d": 0},
+    {"t": "line", "text": "Fixed rules.", "size": 104, "color": "white", "d": 1.0},
+    {"t": "line", "text": "No emotions.", "size": 104, "color": "white", "d": 1.8}
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: January to November this year: plus eighty-one percent!",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-05.jpg",
+   "conf": 1.0,
+   "items": [
+    {"t": "line", "text": "January to November 2026", "size": 76, "color": "white", "d": 0},
+    {"t": "big", "size": 190, "color": "green", "d": 0.9, "text": "+81.34%"}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: All trades taken automatically, while he lives his life. Tap the link in our bio!",
+   "type": "cta",
+   "od": 1.2,
+   "items": [
+    {"t": "line", "text": "All trades taken", "size": 80, "color": "white", "d": 0},
+    {"t": "line", "text": "automatically.", "size": 84, "color": "gold", "d": 0.4}
+   ]
+  }
+ ],
+ "slot": "09:30",
+ "stage": "Morning education"
+}

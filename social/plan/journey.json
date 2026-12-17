@@ -3781,6 +3781,47 @@
    ],
    "source": "social/plan/trust-facts.json f24",
    "auto": 1
+  },
+  {
+   "date": "2026-12-18-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "A day in one life",
+   "audience": "working people",
+   "pillar": "time",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The last salary of the year",
+   "vote": {
+    "q": "Your last salary of the year?",
+    "a": "Already paid",
+    "b": "Still waiting"
+   },
+   "open": "Jon: Is this your last salary of the year?",
+   "scenes": [
+    [
+     "work",
+     "Jon: Stefan works all day. The market works all night!"
+    ],
+    [
+     "clock",
+     "Jon: Nine. One. Six. Nobody can watch it!"
+    ],
+    [
+     "machine",
+     "Jon: So FTM Machine watches it for him. Fixed rules. No emotions!"
+    ],
+    [
+     "proof",
+     "Jon: January to November this year: plus eighty-one percent!"
+    ],
+    [
+     "cta",
+     "Jon: All trades taken automatically, while he lives his life. Tap the link in our bio!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
