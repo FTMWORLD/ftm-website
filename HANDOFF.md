@@ -1206,3 +1206,35 @@ Walking all 50 languages at 360 px found 15 broken where English was fine, all a
 Test: `.github/tests/fits-every-language.js` (10 languages at 360, 3 at 390). The tool that found it is
 `/tmp` only; to repeat the sweep, walk every `i18n/<code>.json` at 360 px and look for anything tappable whose
 box leaves the screen or its nearest clipping parent.
+
+## 00j. What the owner left while the session was away (16-17 December 2026)
+
+Six instructions arrived in one stretch. They are tasks #41 to #46 and this is the record of them, in his
+own sense, so nothing is lost if a session restarts again.
+
+1. **Create your account must lead into the client area, not to money.** The flow changes, every design
+   stays. Create your account / Activate auto trading / the investment chooser take the visitor to a log in
+   with email and password, and when there is no account yet they create one there; then they land inside
+   the client area on exactly what they clicked (the FTM MACHINE dashboard, the free account view, or their
+   existing auto-trading account). Only an express "Activate FTM MACHINE" may still go to the plan chooser.
+   Log in and Create your account belong at the TOP of the page, not far below, and a Get started button
+   goes in the menu bar, above all on the phone. His reason: "if they can't pay, they will just leave it and
+   they may never visit again" - we must hold their email from the first visit.
+2. **FTM Prop shows the customer their own name and nothing else.** No broker, no broker account id, no
+   trace anywhere that the account is traded for them, because prop firms forbid copy trading. Every prop
+   view, statement, email and popup. And FTM Prop must be the best on the market in design and technology.
+3. **The plan popup.** Pay with USDT and Pay with Bitcoin go directly under Continue; the reassurance lines
+   (money stays in your own broker account, pause any time, 0% of your profit, Stripe, card/Apple Pay/Google
+   Pay) move below them. A payment button must never be hidden behind text.
+4. **Writing and layout, phone first, everywhere.** No single word wrapping alone to the next line, no row
+   of three statistics with an empty fourth place, big figures shortened (1.5M, 320K) rather than stretching
+   a card. "Precision, excellence, standard, quality, summary of things, designs that are in plumb."
+5. **FTM Community gets an Ads tab.** Every ad video we make is posted there and anyone - staff, affiliates,
+   any member - can download it for their own marketing.
+6. **FTM staff keeps employment records.** He and the COO could not find who is employed or how long each
+   contract runs. The console needs people records (role, start, contract length and end, status, pay,
+   documents) on top of the permanent record in `api/_lib/record.js`. He is having the information compiled
+   and will send it.
+
+And, on Sub-Earn: "finish it, make it very powerful... statistics, how many stars they earn, everything with
+FTM designs, well proportioned, precisioned, with excellence and standard, and highly automated."

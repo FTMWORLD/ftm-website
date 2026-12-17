@@ -98,20 +98,17 @@ function dated(items) {
   return items.map(x => x.since ? x : Object.assign({}, x, { since: startOf(x), since_auto: true }));
 }
 /* The one cost FTM can work out for itself, so nobody has to keep it up to date (owner 15 December 2026,
-   "it should be correct and refresh automatically"): Earn daily is the daily rate x the places that are
-   open x 30 days. `max` adds the applications still waiting, which is what it costs if we open them all.
-   Nothing is guessed: with no place open the cost really is nothing. */
+   "it should be correct and refresh automatically"): Earn daily is one fixed amount a day, shared between every
+   star earned that day (owner 15 December 2026), so a month costs that amount x 30 whatever the number of members.
+   It is nothing while FTM puts up nothing, and nothing is guessed. */
 const EARN_COST = 'Subscribe and earn (Earn daily)';
 async function earnCost(admin) {
   try {
     const E = require('./earnday');
     const doc = await E.read(admin);
-    const rate = p => (p.rate != null ? p.rate : doc.rate);
-    const month = list => Math.round(list.reduce((n, p) => n + rate(p), 0) * 30 * 100) / 100;
-    const open = doc.people.filter(p => p.status === 'active');
-    const asked = doc.people.filter(p => p.status === 'active' || p.status === 'pending');
-    const amount = month(open);
-    return { amount, max: Math.max(month(asked), amount) };
+    const month = Math.round((+doc.pot || 0) * 30 * 100) / 100;
+    const open = doc.people.some(p => p.status === 'active');
+    return { amount: open ? month : 0, max: month };
   } catch (e) { return { amount: 0, max: 0 }; }
 }
 function withEarn(items, live) {

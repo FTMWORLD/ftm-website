@@ -354,12 +354,13 @@ module.exports = async function handler(req, res) {
     if (op === 'aff_paid') { const r = await require('../_lib/affiliate').markPaid(admin, body.code, by, body.tx); return res.status(r.ok ? 200 : 400).json(r); }
     if (op === 'aff_revoke' || op === 'aff_restore') { const Aff = require('../_lib/affiliate'), r = op === 'aff_revoke' ? await Aff.revoke(admin, body.code, by) : await Aff.restore(admin, body.code); if (r.aff) r.aff = { code: r.aff.code, status: r.aff.status }; return res.status(r.ok ? 200 : 400).json(r); }
     /* Earn daily, the paid package inside Subscribe and earn (owner 15 December 2026).
-       Approving a person onto it, setting their daily rate and paying them is money, so those need the
-       finance right. Any staff may read the list and reject a star, which is the spot check. */
+       Approving a person onto it, setting what FTM puts up for a day and paying them is money, so those need
+       the finance right. Any staff may read the list and reject a star, which is the spot check. The amount
+       FTM puts up a day lives HERE and nowhere a member can see it. */
     if (op === 'earn_list' || op === 'earn_person' || op === 'earn_reject' || op === 'earn_live' ||
-        op === 'earn_status' || op === 'earn_pay' || op === 'earn_rate') {
+        op === 'earn_status' || op === 'earn_pay' || op === 'earn_rate' || op === 'earn_pot' || op === 'earn_link') {
       const E = require('../_lib/earnday');
-      if ((op === 'earn_status' || op === 'earn_pay' || op === 'earn_rate' || op === 'earn_live') && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      if ((op === 'earn_status' || op === 'earn_pay' || op === 'earn_rate' || op === 'earn_pot' || op === 'earn_live' || op === 'earn_link') && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
       const doc = await E.read(admin);
       const sum = p => {
         const days = E.history(doc, p, E.today(), 400), t = E.totals(days), paid = E.paidTo(doc, p.email);
@@ -368,16 +369,33 @@ module.exports = async function handler(req, res) {
       if (op === 'earn_list') {
         /* Everything a member only said they did, newest first, so a reviewer can look at it. */
         const said = doc.steps.filter(s => s.state === 'declared').sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 400);
-        return res.status(200).json({ ok: true, rate: doc.rate, live: doc.live, networks: E.NETWORKS, today: E.videosOn(E.today()), people: doc.people.map(sum), declared: said, payouts: doc.payouts.slice(-200).reverse() });
+        const stars = E.starsOn(doc, E.today());
+        return res.status(200).json({ ok: true, pot: doc.pot, stars: stars.total, links: doc.links, live: doc.live, networks: E.NETWORKS, today: E.playlistFor(doc, E.today()), people: doc.people.map(sum), declared: said, payouts: doc.payouts.slice(-200).reverse() });
       }
-      if (op === 'earn_rate') {
-        const was = doc.rate, now = E.money(body.rate);
-        if (!(now > 0)) return res.status(400).json({ ok: false, error: 'RATE_UNKNOWN' });
-        doc.rate = now;
+      if (op === 'earn_pot' || op === 'earn_rate') {
+        /* One fixed amount a day for everybody, shared between every star earned that day (owner 15 Dec 2026).
+           No member ever sees it: it is FTM's own figure and it stays in this console. */
+        const was = doc.pot, now = E.money(body.pot != null ? body.pot : body.rate);
+        if (!(now > 0)) return res.status(400).json({ ok: false, error: 'POT_UNKNOWN' });
+        doc.pot = now;
         await E.write(admin, doc);
-        await logIt(admin, by, 'earn_rate', 'earn-daily', now + ' EUR a full day');
-        await changed(admin, by, 'Earn daily rate for everyone', 'earn-daily', was, now);
-        return res.status(200).json({ ok: true, rate: doc.rate });
+        await logIt(admin, by, 'earn_pot', 'earn-daily', now + ' EUR a day, shared between every star');
+        await changed(admin, by, 'Earn daily: what FTM puts up a day', 'earn-daily', was, now);
+        return res.status(200).json({ ok: true, pot: doc.pot });
+      }
+      if (op === 'earn_link') {
+        /* Where FTM's post of that video lives on that channel. Watch opens this, so the member likes,
+           comments, shares and reposts on the post itself (owner 15 December 2026). */
+        const net = String(body.net || ''), id = E.vid(body.vid), url = String(body.url || '').trim().slice(0, 300);
+        if (E.NETWORK_KEYS.indexOf(net) === -1) return res.status(400).json({ ok: false, error: 'CHANNEL_UNKNOWN' });
+        if (!id) return res.status(400).json({ ok: false, error: 'VIDEO_UNKNOWN' });
+        if (url && !/^https:\/\//.test(url)) return res.status(400).json({ ok: false, error: 'LINK_UNKNOWN' });
+        const key = id + '|' + net, was = doc.links[key] || '';
+        if (url) doc.links[key] = url; else delete doc.links[key];
+        await E.write(admin, doc);
+        await logIt(admin, by, 'earn_link', key, url || 'removed');
+        await changed(admin, by, 'Earn daily post address', key, was, url);
+        return res.status(200).json({ ok: true, links: doc.links });
       }
       if (op === 'earn_live') {
         const net = String(body.net || '');
@@ -390,6 +408,7 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true, live: doc.live });
       }
 
+      if (op === 'earn_pot' || op === 'earn_link') return res.status(400).json({ ok: false, error: 'ACTION_UNKNOWN' });
       const target = E.mail(body.email);
       const person = doc.people.filter(p => p.email === target)[0];
       if (!person) return res.status(400).json({ ok: false, error: 'PERSON_UNKNOWN' });
@@ -397,16 +416,31 @@ module.exports = async function handler(req, res) {
       if (op === 'earn_person') return res.status(200).json({ ok: true, person: sum(person), history: E.history(doc, person, E.today(), 120) });
 
       if (op === 'earn_status') {
-        const wasStatus = person.status, wasRate = person.rate;
+        const wasStatus = person.status;
         if (body.status != null && ['pending', 'active', 'paused', 'ended'].indexOf(String(body.status)) !== -1) person.status = String(body.status);
-        if (body.rate != null) person.rate = String(body.rate) === '' ? null : E.money(body.rate);
         if (body.note != null) person.note = String(body.note).slice(0, 200);
         person.decidedBy = by;
+        /* Owner 15 December 2026: "Such emails should exist." The moment a place is opened, the member is
+           told, once. `welcomed` makes sure a second Active never sends it again. */
+        let mailed = false;
+        if (person.status === 'active' && wasStatus !== 'active' && !person.welcomed) {
+          const u = (await allUsers(admin)).find(x => String(x.email || '').toLowerCase() === target);
+          if (u) {
+            try {
+              await Notices.custom(admin, u, {
+                subject: 'Your Sub-Earn place is open',
+                title: 'Congratulations. You can earn from Sub-Earn today',
+                text: 'Your place in Subscribe and earn is open from today.\n\nOpen Sub-Earn in your client area. Every channel FTM is on is worth one star a day: tap Watch, FTM\'s post opens on that channel, and while you are there you like it, comment, share it and repost it. Stay to the end of the video and the star is counted by itself.\n\nWhat you earn is on your Sub-Earn page and in your Portfolio, and it grows with every star.',
+                button: 'Open Sub-Earn', link: 'https://www.ftmwealthnation.com/?open=earn'
+              });
+              person.welcomed = new Date().toISOString(); mailed = true;
+            } catch (e) { console.error('earn welcome mail', e.message); }
+          }
+        }
         await E.write(admin, doc);
-        await logIt(admin, by, 'earn_status', target, person.status + ' ' + (person.rate == null ? 'the usual rate' : person.rate));
+        await logIt(admin, by, 'earn_status', target, person.status + (mailed ? ' (congratulations email sent)' : ''));
         await changed(admin, by, 'Earn daily status', target, wasStatus, person.status);
-        await changed(admin, by, 'Earn daily rate', target, wasRate == null ? 'the usual rate' : wasRate, person.rate == null ? 'the usual rate' : person.rate);
-        return res.status(200).json({ ok: true, person: sum(person) });
+        return res.status(200).json({ ok: true, person: sum(person), mailed: mailed });
       }
 
       if (op === 'earn_reject') {

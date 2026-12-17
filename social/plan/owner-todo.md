@@ -234,3 +234,9 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   data/prop-results.json without the version number and without the prop firm's name (owner rules), every
   figure unchanged, and I need the funded-phase figures to 30 November 2026 so the prop section covers the
   same period as the rest of the site.
+
+## 17 December 2026
+- ⬜ Send me the employment information you are having compiled (who is employed, role, start date, contract
+  length, pay). The FTM staff records page is being built for it; the moment you send it, it goes in.
+- ⬜ Still open from 15 Dec: what a full day of Sub-Earn pays (now one field, "What FTM puts up a day"), the
+  official FTM handles per network, "change it" for Chimamaka's contract, and the shareholders' emails.

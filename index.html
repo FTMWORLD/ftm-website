@@ -1794,7 +1794,7 @@ body.op-lock{overflow:hidden}
 .stf-card{margin:0 0 18px}.stf-ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}.stf-ttl h3{margin:0;font-size:18px;color:var(--ink)}
 .stf-note{color:var(--muted);font-size:13px;margin:0 0 14px}.stf-sh-e{grid-column:1/-1;margin:0 0 6px;font-weight:600}.stf-note.bad,.stf-out.bad,.stf-out li.bad{color:var(--red-dark,#b4232c)}.stf-out li.ok{color:#15803d}
 .stf label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 12px}.stf input:not([type=checkbox]),.stf select,.stf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:500;font-size:15px;background:#fff;color:var(--ink)}
-.stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf .stf-edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:12.5px;color:#4a5673}.stf .stf-edf>span{font-weight:600}.stf .stf-ck{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#1a2246;text-transform:capitalize}.stf .stf-ck input{margin:0}.stf .stf-rate{width:86px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:7px 9px;font:inherit;font-size:13.5px;color:#0b1640}.stf .stf-act .stf-ck{margin-right:4px}.stf .stf-act #stfEdRate{width:100px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color:#0b1640;margin-right:8px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}
+.stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf .stf-edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:12.5px;color:#4a5673}.stf .stf-edf>span{font-weight:600}.stf .stf-ck{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#1a2246;text-transform:capitalize}.stf .stf-ck input{margin:0}.stf .stf-edl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 12px}.stf .stf-edl label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#4a5673}.stf .stf-edl input{width:100%;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:7px 9px;font:inherit;font-size:13px;color:#0b1640}.stf .stf-act .stf-ck{margin-right:4px}.stf .stf-act #stfEdPot{width:100px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color:#0b1640;margin-right:8px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}
 .stf-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stf-tiles>div{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line)}.stf-tiles b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}.stf-tiles span{font-size:12px;color:var(--muted)}.stf-tiles b span,.stf-hero b span,.shb-fig b span{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0;padding:0}
 .stf-tiles>button.stf-tile-b{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:box-shadow .15s,border-color .15s}.stf-tiles>button.stf-tile-b:hover{border-color:#D4AF37}.stf-tiles>button.stf-tile-b[aria-expanded="true"]{border-color:#D4AF37;box-shadow:inset 0 -3px 0 #D4AF37}.stf-tiles>button.stf-tile-b b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stf-sub{display:grid;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
@@ -8668,6 +8668,7 @@ html.ed-playing{overflow:hidden}
 .ed-ph span{font-size:12.5px;color:rgba(255,255,255,.66);margin-inline-start:auto}
 .ed-px{background:none;border:0;color:rgba(255,255,255,.8);font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
 .ed-pv{position:relative;width:100%;background:#05091c;aspect-ratio:9/16;max-height:58vh;display:grid;place-items:center;overflow:hidden}
+.ed-pgoto{display:grid;margin:4px 0 2px}.ed-pgoto .btn{width:100%;justify-content:center}.ed-pmsg{margin:6px 0 0;font-size:13.5px;color:#E3B62F;min-height:1em;text-align:center}
 .ed-pv video{width:100%;height:100%;object-fit:contain;background:#05091c}
 .ed-pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
 .ed-pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D4AF37,#E3B62F)}
@@ -8750,7 +8751,6 @@ html.ed-playing{overflow:hidden}
   var OURS={k:'community', n:'FTM Community', bg:'linear-gradient(140deg,#152a7a,#0B1440 60%,#D4AF37)', d:'Our own feed. Every FTM post, and the people running it.', app:'community',
     ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>'};
   var STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>';
-  var STEPN={watch:'Watch it',like:'Like it',comment:'Comment',share:'Share it',repost:'Repost it'};
   var NETN={community:'FTM Community',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',linkedin:'LinkedIn',telegram:'Telegram',x:'X'};
   var ERRN={NOT_ACTIVE:'Your Earn daily place is not open yet.',NOT_JOINED:'Apply for Earn daily first.',
     CHANNEL_UNKNOWN:'That channel does not count today.',STEP_UNKNOWN:'That is not part of the work.',
@@ -8797,13 +8797,13 @@ html.ed-playing{overflow:hidden}
       +'<button type="button" class="btn" data-share="'+esc(o.k)+'">'+esc(tr('Share'))+'</button>'
       +'</div></div></div>';
   }
-  function edHow(rate){
+  function edHow(){
     return '<ul class="ed-how">'
       +'<li><i>1</i>'+esc(tr('Every channel we are on is worth one star a day.'))+'</li>'
-      +'<li><i>2</i>'+esc(tr('Tap Watch. Today\u2019s FTM videos play one after another, and you cannot skip.'))+'</li>'
-      +'<li><i>3</i>'+esc(tr('After each video you like, comment, share and repost it on that channel.'))+'</li>'
-      +'<li><i>4</i>'+esc(tr('Finish a channel and its star is yours. All of a day\u2019s stars pay the full {rate}.').replace('{rate}',rate))+'</li>'
-      +'<li><i>5</i>'+esc(tr('FTM checks the work on our own accounts. A step we cannot find is taken off again.'))+'</li>'
+      +'<li><i>2</i>'+esc(tr('Tap Watch. FTM\u2019s post opens on that channel, where you like, comment, share and repost.'))+'</li>'
+      +'<li><i>3</i>'+esc(tr('Watch it to the end and the star is counted by itself.'))+'</li>'
+      +'<li><i>4</i>'+esc(tr('Finish a channel and its star is yours.'))+'</li>'
+      +'<li><i>5</i>'+esc(tr('FTM puts up the same amount every day and shares it between every star earned that day.'))+'</li>'
       +'</ul>';
   }
   function edForm(d){
@@ -8856,19 +8856,18 @@ html.ed-playing{overflow:hidden}
     var head='<header><h4>'+esc(tr('Earn daily'))+'</h4><span>'+esc(tr('Paid every day'))+'</span></header>';
     var lead='<p>'+esc(tr('Support FTM on our own accounts every day, and earn every day.'))+'</p>';
     if(!d) return '<div class="ea-pack is-gold">'+head+lead+'</div>';
-    var rate=eur(d.rate!=null?d.rate:1);
-    if(!d.joined) return '<div class="ea-pack is-gold">'+head+lead+edHow(rate)
+    if(!d.joined) return '<div class="ea-pack is-gold">'+head+lead+edHow()
       +'<p>'+esc(tr('Places are limited. FTM opens each place by hand, and your first day counts from the day we open it.'))+'</p>'
-      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="join">'+esc(tr('Apply for Earn daily'))+'</button></div>'
+      +'<div class="ed-go"><button type="button" class="btn btn-gold" data-ed="join">'+esc(tr('Apply here'))+'</button></div>'
       +'<p class="ea-note">'+esc(tr('Nothing to type. One tap and your application is with FTM.'))+'</p></div>';
     if(d.status==='pending') return '<div class="ea-pack is-gold">'+head+lead
       +'<p>'+esc(tr('Your application is with FTM. We open your first day by hand, and it starts the day we open it.'))+'</p>'
-      +edHow(rate)+edForm(d)+'</div>';
+      +edHow()+edForm(d)+'</div>';
     var state=d.status==='paused'?'<p>'+esc(tr('Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.'))+'</p>'
       :d.status==='ended'?'<p>'+esc(tr('Your Earn daily place is closed. Everything you earned is still here.'))+'</p>':'';
     return '<div class="ea-pack is-gold">'+head+lead+state+edTot(d)
       +(d.status==='active'?'<p class="ed-h">'+esc(tr('Today\u2019s work'))+'</p>'+edWork(d)
-        +'<p class="ea-note">'+esc(tr('A full day of stars pays {rate}.').replace('{rate}',rate))+'</p>':'')
+        +'<p class="ea-note">'+esc(tr('FTM puts up the same amount every day and shares it between every star earned that day.'))+'</p>':'')
       +edHist(d)
       +(d.status==='active'?edForm(d):'')
       +'</div>';
@@ -8928,11 +8927,11 @@ html.ed-playing{overflow:hidden}
     var t=netTask(k); if(!t||t.done) return;
     var first=0;
     for(var i=0;i<t.videos.length;i++){ if(t.videos[i].steps.some(function(s){ return s.state==='open'; })){ first=i; break; } }
-    PL={net:k, i:first, el:null, waiting:false};
+    PL={net:k, i:first, el:null, waiting:false, left:0, dur:0};
     drawPlay();
   }
   function playClose(){
-    PL={net:null,i:0,el:null,waiting:false};
+    PL={net:null,i:0,el:null,waiting:false,left:0,dur:0};
     var s=document.getElementById('edPlay'); if(s) s.remove();
     document.documentElement.classList.remove('ed-playing');
   }
@@ -8950,31 +8949,31 @@ html.ed-playing{overflow:hidden}
       return;
     }
     var v=list.filter(function(x){ return x.id===t.videos[PL.i].id; })[0]||{};
-    var open=stepsLeft(t,PL.i).map(function(x){ return x.step; });
-    var needWatch=open.indexOf('watch')!==-1;
-    var acts=t.need.filter(function(x){ return x!=='watch'; });
+    var post=(v.links&&v.links[PL.net])||'';
+    var ours=(((ED.d&&ED.d.networks)||[]).filter(function(n){ return n.k===PL.net; })[0]||{}).ours;
+    var acts=(((ED.d&&ED.d.networks)||[]).filter(function(n){ return n.k===PL.net; })[0]||{}).acts||[];
+    var nm=tr(NETN[PL.net]||PL.net);
     s.innerHTML='<div class="ed-pw">'
-      +'<div class="ed-ph"><b>'+esc(tr(NETN[PL.net]||PL.net))+'</b>'
+      +'<div class="ed-ph"><b>'+esc(nm)+'</b>'
         +'<span>'+esc(tr('Video {a} of {b}').replace('{a}',PL.i+1).replace('{b}',t.videos.length))+'</span>'
         +'<button type="button" class="ed-px" data-pl="close" aria-label="'+esc(tr('Close'))+'">&times;</button></div>'
       +'<div class="ed-pv"><video id="edVid" playsinline preload="auto"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+' src="'+esc(v.video||'')+'"></video>'
         +'<div class="ed-pbar"><i id="edBar"></i></div>'
-        +(needWatch?'<button type="button" class="ed-pgo" data-pl="play">'+esc(tr('Play'))+'</button>':'')+'</div>'
+        +(post&&!ours?'':'<button type="button" class="ed-pgo" data-pl="play">'+esc(tr('Play'))+'</button>')+'</div>'
       +'<div class="ed-pacts">'
-        +(needWatch?'<p class="ed-pnote">'+esc(tr('Watch it to the end. It moves on by itself.'))+'</p>'
-          :'<p class="ed-pnote">'+esc(tr('Now do these on {net}, then tap each one.').replace('{net}',tr(NETN[PL.net]||PL.net)))+'</p>'
-           +acts.map(function(a){
-             var dn=open.indexOf(a)===-1;
-             return '<div class="ed-pact'+(dn?' is-done':'')+'">'
-               +'<a class="btn btn-dark" href="'+esc(v.links&&v.links[PL.net]||urlFor(PL.net))+'" target="_blank" rel="noopener">'+esc(tr('Open'))+'</a>'
-               +'<b>'+esc(tr(STEPN[a]||a))+'</b>'
-               +'<button type="button" class="btn '+(dn?'btn-outline':'btn-gold')+'" data-pl="'+esc(a)+'"'+(dn?' disabled':'')+'>'+esc(tr(dn?'Done':'I did it'))+'</button>'
-               +'</div>';
-           }).join(''))
+        +(post&&!ours
+          ? '<p class="ed-pnote">'+esc(tr('Watch it to the end and the star is counted by itself.'))+'</p>'
+            +'<div class="ed-pgoto"><a class="btn btn-gold" id="edGo" href="'+esc(post)+'" target="_blank" rel="noopener" data-pl="post">'+esc(tr('Watch on {}').replace('{}',nm))+'</a></div>'
+            +(acts.length?'<p class="ed-pnote">'+esc(tr('Like, comment, share and repost while you are there.'))+'</p>':'')
+          : '<p class="ed-pnote">'+esc(tr('Watch it to the end and the star is counted by itself.'))+'</p>')
+        +'<p class="ed-pmsg" id="edPMsg" aria-live="polite"></p>'
       +'</div></div>';
-    if(needWatch) wire(v);
+    wire(v, post && !ours);
   }
-  function wire(v){
+  /* The star counts itself (owner 15 December 2026). On our own feed the player says when the video ended.
+     On somebody else's network the post opens there and we time how long the member is away: as long as the
+     video, and the star is recorded the moment they come back. Nobody is ever asked to tick a box. */
+  function wire(v, away){
     var el=document.getElementById('edVid'), bar=document.getElementById('edBar'); if(!el) return;
     PL.el=el; var seen=0, last=0;
     el.addEventListener('timeupdate',function(){
@@ -8983,13 +8982,28 @@ html.ed-playing{overflow:hidden}
       last=el.currentTime;
     });
     el.addEventListener('seeking',function(){ if(el.currentTime>seen+1.5) el.currentTime=seen; });
+    el.addEventListener('loadedmetadata',function(){ PL.dur=Math.round(el.duration||0); });
+    if(away){ el.muted=true; el.play()['catch'](function(){}); el.addEventListener('ended',function(){ el.currentTime=0; el.play()['catch'](function(){}); }); return; }
     document.addEventListener('visibilitychange',function(){ if(document.hidden&&!el.paused) el.pause(); });
-    el.addEventListener('ended',function(){
-      if(PL.waiting) return; PL.waiting=true;
-      var t=netTask(PL.net), id=((t||{}).videos||[])[PL.i];
-      edSend({action:'step',net:PL.net,vid:id?id.id:'',step:'watch',secs:Math.round(seen)}).then(function(){ PL.waiting=false; });
-    });
+    el.addEventListener('ended',function(){ sendWatched(Math.round(seen)); });
   }
+  function sendWatched(secs){
+    if(PL.waiting) return; PL.waiting=true;
+    var t=netTask(PL.net), id=((t||{}).videos||[])[PL.i], msg=document.getElementById('edPMsg');
+    edSend({action:'watched',net:PL.net,vid:id?id.id:'',secs:secs,dur:PL.dur||0}).then(function(){ PL.waiting=false; })
+      ['catch'](function(){ PL.waiting=false; if(msg) msg.textContent=tr('You came back before the end. The star is still open.'); });
+  }
+  /* Away and back: did they stay as long as the video lasts? */
+  function backFromPost(){
+    if(!PL.net||!PL.left) return;
+    var secs=Math.round((Date.now()-PL.left)/1000); PL.left=0;
+    var need=Math.max((ED.d&&ED.d.minWatch)||12,(PL.dur||0)-2);
+    var msg=document.getElementById('edPMsg');
+    if(secs>=need) sendWatched(secs);
+    else if(msg) msg.textContent=tr('You came back before the end. The star is still open.');
+  }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(backFromPost,400); });
+  window.addEventListener('focus',function(){ setTimeout(backFromPost,400); });
   document.addEventListener('click',function(e){
     var pl=e.target.closest&&e.target.closest('[data-pl]');
     if(pl){
@@ -8997,8 +9011,7 @@ html.ed-playing{overflow:hidden}
       var a=pl.dataset.pl;
       if(a==='close'){ playClose(); render(); return; }
       if(a==='play'){ var el=document.getElementById('edVid'); if(el){ pl.remove(); el.play()['catch'](function(){}); } return; }
-      var t=netTask(PL.net), vv=((t||{}).videos||[])[PL.i];
-      edSend({action:'step',net:PL.net,vid:vv?vv.id:'',step:a});
+      if(a==='post'){ PL.left=Date.now(); window.open(pl.href,'_blank','noopener'); var m=document.getElementById('edPMsg'); if(m) m.textContent=tr('Watch it to the end and the star is counted by itself.'); return; }
       return;
     }
     var v=document.getElementById('earnView'); if(!v||!e.target.closest||!v.contains(e.target)) return;

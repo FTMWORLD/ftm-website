@@ -860,7 +860,7 @@
     var pend=P.filter(function(x){ return x.status==='pending'; }), act=P.filter(function(x){ return x.status==='active'; }), off=P.filter(function(x){ return x.status==='paused'||x.status==='ended'; });
     var owed=P.reduce(function(t,x){ return t+(+x.owed||0); },0), paid=P.reduce(function(t,x){ return t+(+x.paid||0); },0);
     var sT=act.reduce(function(t,x){ return t+(((x.today||{}).earned||[]).length); },0);
-    var rateOf=function(x){ return x.rate==null?(+j.rate||0):+x.rate; };
+    var pot=+j.pot||0, starsT=+j.stars||0, perStar=starsT?pot/starsT:0;
     var row=function(x){
       var t=x.today||{};
       var hand=NETS.filter(function(n){ return (x.handles||{})[n.k]; }).map(function(n){ return n.name+' @'+x.handles[n.k]; }).join(' · ')||'no username given yet';
@@ -870,13 +870,12 @@
       }).join(' · ')||'nothing posted today';
       return '<details class="stf-afr" data-e="'+esc(x.email)+'" data-q="'+esc(String(x.name+' '+x.email).toLowerCase())+'"><summary><span class="stf-afn"><b>'+esc(x.name||x.email)+'</b><small>'+esc(x.email)+'</small></span>'
         +'<span class="stf-afs">'+((t.earned||[]).length)+'/'+((t.available||[]).length)+' stars today · '+m(x.owed)+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'
-        +'<div class="stf-row stf-aff"><div><span class="stf-tag'+(x.status==='active'?' ok':x.status==='pending'?' warn':'')+'">'+esc(x.status)+'</span> <span class="stf-tag">'+m(rateOf(x))+' a full day'+(x.rate==null?' (the usual rate)':' (own rate)')+'</span>'
+        +'<div class="stf-row stf-aff"><div><span class="stf-tag'+(x.status==='active'?' ok':x.status==='pending'?' warn':'')+'">'+esc(x.status)+'</span> <span class="stf-tag">'+m((x.today||{}).euros||0)+' today</span>'
         +'<br><small>'+esc(hand)+'</small>'
         +'<br><small>'+(+x.days||0)+' days worked · '+(+x.fullDays||0)+' full days · '+(+x.stars||0)+' of '+(+x.possible||0)+' stars · earned '+m(x.earned)+' · paid '+m(x.paid)+' · owed '+m(x.owed)+'</small>'
         +'<br><small>Today: '+esc(chans)+'</small>'
         +(x.note?'<br><small>'+esc(x.note)+'</small>':'')
         +'</div><div class="stf-acts">'
-        +(fin?'<input type="number" class="stf-rate" step="0.5" min="0" value="'+(+rateOf(x)||0)+'" aria-label="Euro for a full day"> <button type="button" class="btn btn-sm btn-dark" data-ed="save">Save</button> ':'')
         +(fin&&x.status==='pending'?'<button type="button" class="btn btn-sm btn-red" data-ed="open">Open the place</button> <button type="button" class="btn btn-sm btn-dark" data-ed="end">Decline</button> ':'')
         +(fin&&x.status==='active'?'<button type="button" class="btn btn-sm btn-outline" data-ed="pause">Pause</button> ':'')
         +(fin&&(x.status==='paused'||x.status==='ended')?'<button type="button" class="btn btn-sm btn-gold" data-ed="open">Open again</button> ':'')
@@ -888,16 +887,22 @@
       return '<tr data-e="'+esc(s.email)+'" data-d="'+esc(s.date)+'" data-n="'+esc(s.net)+'" data-v="'+esc(s.vid)+'" data-w="'+esc(s.step)+'"><td>'+esc(s.date)+'</td><td>'+esc(who)+'</td><td>'+esc(nm(s.net))+'</td><td>'+esc(EDA[s.step]||s.step)+'</td><td>'+esc(s.vid)+'</td><td><button type="button" class="btn btn-sm btn-dark" data-ed="reject">Not done</button></td></tr>'; }).join('');
     var pays=(j.payouts||[]).map(function(x){
       return '<tr><td>'+esc(String(x.paidAt||'').slice(0,10))+'</td><td>'+esc(x.email)+'</td><td>'+(+x.days||0)+'</td><td>'+m(x.euros)+'</td><td>'+esc(x.by||'')+'</td></tr>'; }).join('');
-    p.innerHTML='<div class="app-card stf-card"><h3>Earn daily</h3><p class="stf-note">The paid package inside Subscribe and earn. Every channel we are on is worth one star a day. The member opens Watch, our own player shows every video we published that day one after another with no skipping, and after each one they like, comment, share and repost it on that channel. Finish a channel and the star is theirs. All of a day’s stars pay the full daily rate; part of them pays that part. Watching is checked by our own player, and so is everything on our own FTM Community feed. No other network tells us who liked, shared or reposted, so that is marked “said” and waits here for a spot check; comments are the one outside thing a machine can read, once that platform is connected.</p>'
+    var linkRows=vids.map(function(v){ var on=live.filter(function(k){ return (v.links||{})[k]; }).length;
+      return '<details class="stf-afr" data-v="'+esc(v.id)+'"><summary><span class="stf-afn"><b>'+esc(String(v.at||'').slice(11,16))+' \u00b7 '+esc(v.id)+'</b><small>'+esc(String(v.text||'').slice(0,90))+'</small></span>'
+        +'<span class="stf-afs">'+on+' of '+live.length+' addresses</span><i class="stf-fc" aria-hidden="true"></i></summary>'
+        +'<div class="stf-row stf-aff"><div class="stf-edl">'+live.map(function(k){ return '<label>'+esc(nm(k))+'<input type="url" data-lnk="'+esc(k)+'" maxlength="300" placeholder="https://\u2026" value="'+esc((v.links||{})[k]||'')+'"'+(fin?'':' disabled')+'></label>'; }).join('')+'</div>'
+        +'<div class="stf-acts">'+(fin?'<button type="button" class="btn btn-sm btn-gold" data-ed="links">Save the addresses</button>':'')+'</div></div></details>'; }).join('');
+    p.innerHTML='<div class="app-card stf-card"><h3>Earn daily</h3><p class="stf-note">The paid package inside Subscribe and earn. Every channel FTM is on is worth one star a day. The member taps Watch, FTM\u2019s own post on that channel opens, they watch it to the end and like, comment, share and repost it while they are there. The star is counted by itself when they come back \u2014 nobody presses \u201cI did it\u201d. Finish every video of a channel and its star is theirs. FTM puts up one fixed amount a day; it is shared between every star earned that day, so no member can work out what a day pays. Our own feed is checked by our player; on an outside channel the watch is marked \u201csaid\u201d below and waits for a spot check.</p>'
       +'<div class="stf-kpis"><div><b>'+act.length+'</b><span>places open</span></div><div><b>'+pend.length+'</b><span>applications waiting</span></div><div><b>'+live.length+'</b><span>stars a day</span></div><div><b>'+vids.length+'</b><span>videos today</span></div><div><b>'+sT+'</b><span>stars won today</span></div><div><b>'+(j.declared||[]).length+'</b><span>waiting for a check</span></div><div><b>'+m(owed)+'</b><span>owed now</span></div><div><b>'+m(paid)+'</b><span>paid out</span></div>'
-      +'<div><b>'+m(act.reduce(function(a,x){ return a+rateOf(x); },0)*30)+'</b><span>cost a month at this rate</span></div></div>'
-      +(fin?'<div class="stf-act"><label class="stf-ck" for="stfEdRate">What a full day pays</label><input type="number" id="stfEdRate" step="0.5" min="0" value="'+(+j.rate||1)+'" aria-label="Euro for a full day"><button type="button" class="btn btn-gold" data-ed="rateall">Save the rate</button></div>'
+      +'<div><b>'+m(perStar)+'</b><span>a star right now</span></div><div><b>'+m(pot*30)+'</b><span>cost a month</span></div></div>'
+      +(fin?'<div class="stf-act"><label class="stf-ck" for="stfEdPot">What FTM puts up a day</label><input type="number" id="stfEdPot" step="0.5" min="0" value="'+(pot||1)+'" aria-label="Euro FTM puts up a day"><button type="button" class="btn btn-gold" data-ed="potall">Save the amount</button></div>'+'<p class="stf-note">FTM\u2019s own figure, and no member ever sees it. Whatever stands here is shared between every star earned that day: '+m(pot)+' a day, '+starsT+' star'+(starsT===1?'':'s')+' so far today, so one star is worth '+m(perStar)+' at this moment. One member with seven stars takes the whole amount; a hundred members share the same amount. Change it whenever FTM wants to.</p>'
         +'<div class="stf-edf"><span>Channels that count (one star each):</span>'+NETS.map(function(n){ return '<label class="stf-ck"><input type="checkbox" data-live="'+esc(n.k)+'"'+(live.indexOf(n.k)!==-1?' checked':'')+'>'+esc(n.name)+'</label>'; }).join('')+'</div>'
         +'<p class="stf-note">Switch a channel on the day FTM is really there. A day FTM published nothing has no star at all: the day does not count against anybody, because nobody can watch a video that does not exist.</p>':'')
       +'</div>'
+      +fold('Where our posts live',vids.length,vids.length?linkRows:'<p class="stf-note">No video has gone out today yet.</p>',false)
       +fold('Applications waiting',pend.length,pend.length?pend.map(row).join(''):'<p class="stf-note">No applications waiting.</p>',pend.length>0)
       +fold('Members earning',act.length,act.length?act.map(row).join(''):'<p class="stf-note">Nobody is earning daily yet.</p>',act.length>0)
-      +fold('Said, waiting for a check',(j.declared||[]).length,said?'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Day</th><th>Member</th><th>Channel</th><th>Step</th><th>Video</th><th></th></tr></thead><tbody>'+said+'</tbody></table></div>':'<p class="stf-note">Nothing waiting.</p>',false)
+      +fold('Watched on another channel, waiting for a check',(j.declared||[]).length,said?'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Day</th><th>Member</th><th>Channel</th><th>What</th><th>Video</th><th></th></tr></thead><tbody>'+said+'</tbody></table></div>':'<p class="stf-note">Nothing waiting.</p>',false)
       +(off.length?fold('Paused or ended',off.length,off.map(row).join(''),false):'')
       +(pays?fold('Payments made',(j.payouts||[]).length,'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Paid</th><th>Member</th><th>Days</th><th>Amount</th><th>By</th></tr></thead><tbody>'+pays+'</tbody></table></div>',false):'')
       +'<div class="stf-out" id="stfEdOut"></div>';
@@ -906,17 +911,20 @@
       if(lv){ var out0=p.querySelector('#stfEdOut'); lv.disabled=true; S({op:'earn_live',net:lv.dataset.live}).then(function(){ edLoad(); }).catch(function(er){ lv.disabled=false; if(out0) flash(out0,'Not done ('+esc(er.code||er.message)+').',true); }); return; }
       var b=e.target.closest('[data-ed]'); if(!b) return;
       var k=b.dataset.ed, out=p.querySelector('#stfEdOut'), bad=function(er){ b.disabled=false; if(out) flash(out,'Not done ('+esc(er.code||er.message)+').',true); };
-      if(k==='rateall'){ var ri=p.querySelector('#stfEdRate'); b.disabled=true; S({op:'earn_rate',rate:+ri.value}).then(function(){ edLoad(); }).catch(bad); return; }
+      if(k==='potall'){ var ri=p.querySelector('#stfEdPot'); b.disabled=true; S({op:'earn_pot',pot:+ri.value}).then(function(){ edLoad(); }).catch(bad); return; }
+      if(k==='links'){ var dv=b.closest('[data-v]'); b.disabled=true;
+        var ins=[].slice.call(dv.querySelectorAll('input[data-lnk]'));
+        (function next(i){ if(i>=ins.length){ edLoad(); return; }
+          S({op:'earn_link',vid:dv.dataset.v,net:ins[i].dataset.lnk,url:ins[i].value.trim()}).then(function(){ next(i+1); }).catch(bad); })(0); return; }
       if(k==='reject'){ var r=b.closest('tr'); b.disabled=true; S({op:'earn_reject',email:r.dataset.e,date:r.dataset.d,net:r.dataset.n,vid:r.dataset.v,step:r.dataset.w}).then(function(){ edLoad(); }).catch(bad); return; }
       var d=b.closest('[data-e]'); if(!d) return;
       if(k==='pay'&&!window.confirm('Mark this payment as made? It is written into the record for good.')) return;
       if(k==='end'&&!window.confirm('End this Earn daily place? Nothing already earned is lost.')) return;
       b.disabled=true;
       if(k==='pay'){ S({op:'earn_pay',email:d.dataset.e}).then(function(){ edLoad(); }).catch(bad); return; }
-      var rt=d.querySelector('.stf-rate'), body={op:'earn_status',email:d.dataset.e};
+      var body={op:'earn_status',email:d.dataset.e};
       var st=k==='open'?'active':k==='pause'?'paused':k==='end'?'ended':null;
       if(st) body.status=st;
-      if(rt) body.rate=+rt.value;
       S(body).then(function(){ edLoad(); }).catch(bad);
     }); } }
   function teamLoad(){ var p=pane('team');

@@ -13,16 +13,33 @@
     to like, comment, share and repost... When the person completes the task, they get a star... You can
     get 8 stars. X is not available, so currently 7 stars."
 
-   So the star is not a verb any more, it is a CHANNEL. Every channel we are on is worth one star a day,
-   and the star is earned by doing the whole day's work on that channel: watch every video FTM published
-   that day, and like, comment, share and repost each one where the channel has that action. Eight channels
-   when X is live, seven until then.
+   So the star is not a verb any more, it is a CHANNEL. Every channel we are on is worth one star a day.
 
-       euros for a day = rate x (stars earned / stars available that day)
+   THE STAR COUNTS ITSELF (owner 15 December 2026, third message)
+   "When I click watch, it should be the video posted on Facebook, so that from there the customer can like,
+    share, comment, repost, and do everything that is there ... And they don't need to click I did it. They click
+    on watch and it opens for them to watch. Then the screen can dictate if they waited till the end of the video.
+    Once they come out from the video, then it will update done by itself."
 
-   The rate is the value of a COMPLETE day, stored and changed in the staff console, never typed in code.
-   Stars available can be fewer than the channels on a day FTM published nothing, and then a smaller card
-   still pays the whole day - nobody can watch a video that does not exist.
+   So Watch opens FTM's REAL POST on that channel, where the like, the comment, the share and the repost already
+   live. Nothing is ever clicked to confirm: the page times how long the member is away, and when that is at
+   least as long as the video, the star is recorded by itself. On FTM Community the video is ours, so the player
+   says when it ended and the star is machine-checked. Eight channels when X is live, seven until then.
+
+   HOW A DAY PAYS (owner 15 December 2026, third message)
+   "I said they shouldn't get to know a full day of stars, how much it pays. That is left for FTM staff in the
+    back end ... in the background, the engine works with $1 a day for now. When we change it can change. So that
+    $1 is divided into the stars on that day, the total stars on that day ... according to how many each has, they
+    see it on their balance as this is how much you have. So they don't see how much $1 earns."
+
+   So FTM puts up ONE FIXED AMOUNT A DAY - the pot - and that pot is shared between every star every member
+   earned that day:
+
+       euros for one member's day = pot x (their stars that day / everyone's stars that day)
+
+   The pot is stored and changed in the staff console, never typed in code, and it NEVER reaches a member: the
+   dashboard carries their stars and their money, never the pot, never a price per star. FTM's cost for a day is
+   therefore the pot, whether one member earns a star or two hundred do.
 
    WHAT WE CAN HONESTLY KNOW
    The watching is ours: the video is on our own page, our player decides when it has really been watched,
@@ -65,7 +82,10 @@ const NETWORKS = [
 const NETWORK_KEYS = NETWORKS.map(n => n.k);
 const STEPS = ['watch', 'like', 'comment', 'share', 'repost'];
 
-const DEFAULT_RATE = 1;
+/* What FTM puts up for one day, shared between every star earned that day. Staff change it in the console. */
+const DEFAULT_POT = 1;
+/* The shortest a member can be away and still have watched it, when we do not know the video's length. */
+const MIN_WATCH = 12;
 const STATES = ['auto', 'declared', 'rejected'];
 
 const mail = v => {
@@ -127,8 +147,9 @@ function cleanPerson(r) {
   const st = ['pending', 'active', 'paused', 'ended'].indexOf(String(r && r.status)) !== -1 ? String(r.status) : 'pending';
   return {
     email: mail(r && r.email), name: text(r && r.name, 80), handles: h, status: st,
-    rate: r && r.rate != null ? money(r.rate) : null,
     joined: when(r && r.joined) || new Date().toISOString(),
+    told: when(r && r.told) || null,
+    welcomed: when(r && r.welcomed) || null,
     decidedBy: text(r && r.decidedBy, 120), note: text(r && r.note, 200)
   };
 }
@@ -157,8 +178,18 @@ function cleanPayout(r) {
 function clean(doc) {
   const d = doc && typeof doc === 'object' ? doc : {};
   const live = Array.isArray(d.live) ? d.live.filter(x => NETWORK_KEYS.indexOf(String(x)) !== -1).map(String) : null;
+  const links = {};
+  if (d.links && typeof d.links === 'object') Object.keys(d.links).slice(0, 4000).forEach(k => {
+    const m = String(k).match(/^([A-Za-z0-9._-]{1,80})\|([a-z]{1,16})$/), u = String(d.links[k] || '');
+    if (m && NETWORK_KEYS.indexOf(m[2]) !== -1 && /^https:\/\//.test(u)) links[m[1] + '|' + m[2]] = u.slice(0, 300);
+  });
   return {
-    rate: d.rate != null ? money(d.rate) : DEFAULT_RATE,
+    /* One fixed amount a day, shared between every star earned that day. `rate` is what it was called before
+       15 December 2026, when a day paid one member alone; an older file is read straight into the pot. */
+    pot: d.pot != null ? money(d.pot) : d.rate != null ? money(d.rate) : DEFAULT_POT,
+    /* Where FTM's post of that video lives on that channel: "<video id>|<channel>" to the post's address.
+       Watch opens this, so the member likes, comments, shares and reposts on the post itself. */
+    links: links,
     /* The channels that count today. Stored, so switching X on is a tap in the console, not a release. */
     live: live && live.length ? live : NETWORKS.filter(n => n.live).map(n => n.k),
     people: (Array.isArray(d.people) ? d.people : []).slice(0, 5000).map(cleanPerson).filter(p => p.email),
@@ -172,8 +203,10 @@ const read = admin => P.read(admin, FILE, null).then(clean);
 const write = (admin, doc) => { doc.updated = new Date().toISOString(); return P.write(admin, FILE, doc); };
 
 const netOf = k => NETWORKS.filter(n => n.k === k)[0] || null;
-/* What that channel asks for on one video: watching it, then each action the channel has. */
-const stepsFor = k => { const n = netOf(k); return n ? ['watch'].concat(n.acts) : ['watch']; };
+/* What a channel asks for on one video. Since 15 December 2026 that is one thing: open FTM's post there and
+   watch it to the end. The liking, the commenting, the sharing and the reposting happen on that post, where
+   they belong, and the card says so; no network will confirm them and nobody is asked to tick a box. */
+const stepsFor = k => (netOf(k) ? ['watch'] : ['watch']);
 
 /* The channels that can earn a star on that date: the ones we are on, and only if we published that day. */
 function availableOn(doc, person, date, now) {
@@ -181,8 +214,33 @@ function availableOn(doc, person, date, now) {
   return doc.live.filter(k => !!netOf(k));
 }
 
-/* One day for one member: every channel, every video, what is done and what the day is worth. */
-function dayFor(doc, person, date, now) {
+/* How many stars each member earned on that date, and how many were earned in all. The pot is divided by the
+   total, so one member's money depends on the day as a whole, exactly as the owner set it on 15 December 2026. */
+function starsOn(doc, date, now) {
+  const vids = videosOn(date, now).map(v => v.id);
+  const live = doc.live.filter(k => !!netOf(k));
+  if (!vids.length || !live.length) return { total: 0, per: {} };
+  /* Only the people who did something that day can have a star, so the day is counted from its own rows. */
+  const got = {}, who = [];
+  doc.steps.forEach(s => {
+    if (s.date !== date || s.state === 'rejected' || s.step !== 'watch') return;
+    if (!got[s.email]) { got[s.email] = {}; who.push(s.email); }
+    got[s.email][s.net + '|' + s.vid] = 1;
+  });
+  const known = {}; doc.people.forEach(p => { known[p.email] = 1; });
+  const per = {};
+  who.forEach(e => {
+    if (!known[e]) return;
+    let n = 0;
+    live.forEach(k => { if (vids.every(id => got[e][k + '|' + id])) n++; });
+    if (n) per[e] = n;
+  });
+  return { total: Object.keys(per).reduce((a, e) => a + per[e], 0), per: per };
+}
+
+/* One day for one member: every channel, every video, what is done and what their share of the day is worth.
+   `all` is the whole day's stars, passed in by the caller so a long history is counted once, not once a day. */
+function dayFor(doc, person, date, now, all) {
   const vids = videosOn(date, now);
   const avail = availableOn(doc, person, date, now);
   const mine = doc.steps.filter(s => s.email === person.email && s.date === date && s.state !== 'rejected');
@@ -199,9 +257,9 @@ function dayFor(doc, person, date, now) {
   });
 
   const earned = nets.filter(n => n.done).map(n => n.net);
-  const rate = person.rate != null ? person.rate : doc.rate;
-  const euros = avail.length ? money(rate * earned.length / avail.length) : 0;
-  return { date, rate, available: avail, earned, nets, videos: vids.length, euros };
+  const day = all && all[date] ? all[date] : starsOn(doc, date, now);
+  const euros = day.total > 0 ? money(doc.pot * earned.length / day.total) : 0;
+  return { date, available: avail, earned, nets, videos: vids.length, euros, shared: day.total };
 }
 
 /* Every day from the member's first day to today, newest first, with what each one paid. */
@@ -211,8 +269,11 @@ function history(doc, person, upto, limit, now) {
   const out = [];
   const d = new Date(end + 'T00:00:00Z');
   const first = new Date(start + 'T00:00:00Z');
+  const all = {};
   for (let i = 0; i < (limit || 400) && +d >= +first; i++) {
-    out.push(dayFor(doc, person, d.toISOString().slice(0, 10), now));
+    const k = d.toISOString().slice(0, 10);
+    all[k] = starsOn(doc, k, now);
+    out.push(dayFor(doc, person, k, now, all));
     d.setUTCDate(d.getUTCDate() - 1);
   }
   return out;
@@ -231,28 +292,39 @@ function totals(days) {
 
 function paidTo(doc, email) { return money(doc.payouts.filter(p => p.email === email).reduce((a, p) => a + p.euros, 0)); }
 
-/* What a member sees on their own Earn daily page. */
+/* The day's videos as a member sees them, each one carrying the address of FTM's post on every channel, so
+   Watch opens the post itself. A staff link (the console) wins over one written into the posting plan. */
+function playlistFor(doc, date, now) {
+  return videosOn(date, now).map(v => {
+    const links = Object.assign({}, v.links);
+    NETWORK_KEYS.forEach(k => { const u = doc.links[v.id + '|' + k]; if (u) links[k] = u; });
+    return Object.assign({}, v, { links });
+  });
+}
+
+/* What a member sees on their own Earn daily page. THE POT IS NEVER IN HERE (owner 15 December 2026: "they
+   shouldn't get to know a full day of stars, how much it pays. That is left for FTM staff in the back end").
+   A member sees their stars and their money, and nothing that would let them work the pot out. */
 function dashboard(doc, email, now) {
   const person = doc.people.filter(p => p.email === email)[0] || null;
   const date = today(now);
-  const base = { ok: true, networks: NETWORKS, live: doc.live, rate: doc.rate, steps: STEPS, playlist: videosOn(date, now), covers: recentCovers(now) };
+  const base = { ok: true, networks: NETWORKS, live: doc.live, steps: STEPS, minWatch: MIN_WATCH, playlist: playlistFor(doc, date, now), covers: recentCovers(now) };
   if (!person) return Object.assign(base, { joined: false });
   const days = history(doc, person, date, 400, now);
   const month = days.filter(d => d.date.slice(0, 7) === date.slice(0, 7));
   const paid = paidTo(doc, email);
   const all = totals(days);
+  const strip = d => ({ date: d.date, available: d.available, earned: d.earned, nets: d.nets, videos: d.videos, euros: d.euros });
   return Object.assign(base, {
     joined: true, status: person.status, name: person.name, handles: person.handles,
-    rate: person.rate != null ? person.rate : doc.rate,
-    playlist: videosOn(date, now),
-    today: dayFor(doc, person, date, now),
+    today: strip(dayFor(doc, person, date, now)),
     month: totals(month), all, paid, owed: money(all.euros - paid),
-    history: days.slice(0, 60)
+    history: days.slice(0, 60).map(strip)
   });
 }
 
 module.exports = {
-  FILE, NETWORKS, NETWORK_KEYS, STEPS, DEFAULT_RATE, STATES,
+  FILE, NETWORKS, NETWORK_KEYS, STEPS, DEFAULT_POT, MIN_WATCH, STATES,
   mail, day, handle, money, vid, today, clean, cleanStep, read, write,
-  videosOn, recentCovers, netOf, stepsFor, availableOn, dayFor, history, totals, paidTo, dashboard
+  videosOn, playlistFor, recentCovers, netOf, stepsFor, availableOn, starsOn, dayFor, history, totals, paidTo, dashboard
 };
