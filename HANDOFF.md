@@ -1238,3 +1238,12 @@ own sense, so nothing is lost if a session restarts again.
 
 And, on Sub-Earn: "finish it, make it very powerful... statistics, how many stars they earn, everything with
 FTM designs, well proportioned, precisioned, with excellence and standard, and highly automated."
+
+### How the Sub-Earn star counts itself (index.html, 16 December 2026)
+
+`wire(v, away)` in the Earn daily player: on FTM Community the video is ours, so the player's `ended` event
+records the watch. On any other channel `Watch on <channel>` opens FTM's own post there, `PL.left` notes the
+moment, and `backFromPost()` (on `visibilitychange` and `focus`) measures how long the member was away. The
+bar is the same on both sides: `dur > 0 ? max(4, dur - 2) : minWatch`, in the page and in
+api/v1/customer/earn-daily.js, so a short video asks for a short visit and a long one for a long visit.
+Nobody is ever asked to tick a box, and no developer comment goes in index.html (that rule again).

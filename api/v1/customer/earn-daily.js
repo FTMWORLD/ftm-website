@@ -114,7 +114,7 @@ module.exports = async function handler(req, res) {
          ever recorded as `declared` outside our own feed, so a reviewer still has the last word. */
       const secs = Math.max(0, Math.round(Number(b.secs) || 0));
       const dur = Math.max(0, Math.round(Number(b.dur) || 0));
-      const need = dur > 0 ? Math.max(5, Math.min(dur, 600) - 2) : E.MIN_WATCH;
+      const need = dur > 0 ? Math.max(4, Math.min(dur, 600) - 2) : E.MIN_WATCH;
       if (secs < need) return res.status(400).json({ ok: false, error: 'NOT_WATCHED', need: need });
       if (doc.steps.some(mine)) return res.status(200).json(E.dashboard(doc, email));
 

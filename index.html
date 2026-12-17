@@ -7263,7 +7263,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=203545b54e'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=02ca9b7cc5'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8970,9 +8970,6 @@ html.ed-playing{overflow:hidden}
       +'</div></div>';
     wire(v, post && !ours);
   }
-  /* The star counts itself (owner 15 December 2026). On our own feed the player says when the video ended.
-     On somebody else's network the post opens there and we time how long the member is away: as long as the
-     video, and the star is recorded the moment they come back. Nobody is ever asked to tick a box. */
   function wire(v, away){
     var el=document.getElementById('edVid'), bar=document.getElementById('edBar'); if(!el) return;
     PL.el=el; var seen=0, last=0;
@@ -8993,11 +8990,10 @@ html.ed-playing{overflow:hidden}
     edSend({action:'watched',net:PL.net,vid:id?id.id:'',secs:secs,dur:PL.dur||0}).then(function(){ PL.waiting=false; })
       ['catch'](function(){ PL.waiting=false; if(msg) msg.textContent=tr('You came back before the end. The star is still open.'); });
   }
-  /* Away and back: did they stay as long as the video lasts? */
   function backFromPost(){
     if(!PL.net||!PL.left) return;
     var secs=Math.round((Date.now()-PL.left)/1000); PL.left=0;
-    var need=Math.max((ED.d&&ED.d.minWatch)||12,(PL.dur||0)-2);
+    var need=PL.dur>0?Math.max(4,PL.dur-2):((ED.d&&ED.d.minWatch)||12);
     var msg=document.getElementById('edPMsg');
     if(secs>=need) sendWatched(secs);
     else if(msg) msg.textContent=tr('You came back before the end. The star is still open.');

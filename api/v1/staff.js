@@ -424,9 +424,10 @@ module.exports = async function handler(req, res) {
            told, once. `welcomed` makes sure a second Active never sends it again. */
         let mailed = false;
         if (person.status === 'active' && wasStatus !== 'active' && !person.welcomed) {
-          const u = (await allUsers(admin)).find(x => String(x.email || '').toLowerCase() === target);
-          if (u) {
-            try {
+          /* A mail that cannot be sent never stops a place being opened. */
+          try {
+            const u = (await allUsers(admin)).find(x => String(x.email || '').toLowerCase() === target);
+            if (u) {
               await Notices.custom(admin, u, {
                 subject: 'Your Sub-Earn place is open',
                 title: 'Congratulations. You can earn from Sub-Earn today',
@@ -434,8 +435,8 @@ module.exports = async function handler(req, res) {
                 button: 'Open Sub-Earn', link: 'https://www.ftmwealthnation.com/?open=earn'
               });
               person.welcomed = new Date().toISOString(); mailed = true;
-            } catch (e) { console.error('earn welcome mail', e.message); }
-          }
+            }
+          } catch (e) { console.error('earn welcome mail', String(e && e.message || e).slice(0, 120)); }
         }
         await E.write(admin, doc);
         await logIt(admin, by, 'earn_status', target, person.status + (mailed ? ' (congratulations email sent)' : ''));
