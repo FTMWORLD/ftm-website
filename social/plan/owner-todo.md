@@ -307,3 +307,11 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
      most people leave instead of tapping. May I put the lowest plan's price under the button? No price changes.
   2. "Sale: up to 50% off every plan until 1 January 2028" runs for more than a year, so it reads as the real
      price rather than a sale. Give it a real end date, or take the line off?
+
+- ⬜ **New: two emails of yours do not match (18 Dec 2026).** Your Portfolio shows FTM staff at 0 and your shares page
+  still asks about the early years. Both read the email you log in with, and your records carry a different one.
+  1. FTM staff > **Shares** > open your own row. If the Email line says "no FTM login with this email yet", change it
+     to the address you log in with and Save.
+  2. FTM staff > **Team** > your row. If the Login column says "no login yet", the salary is on the wrong address:
+     change the email, then set the salary again. Every save now shows a green "✓" line under the list.
+  Do the same for every new shareholder row you add, or those shares will not reach that person's portfolio either.

@@ -37,13 +37,20 @@ for(const [name,plan] of SCEN){ for(const [dev,opt] of [['laptop',{viewport:{wid
   if(plan[0]==='401') ok(forced>0, dev+' '+name+': an expired token is renewed and the request repeated');
   ok(!errs.length, dev+' '+name+': no script errors '+(errs[0]||''));
   await c.close(); } }
-// a session that truly ended (token cannot be renewed) goes to the login window, not an empty dashboard
+/* A session that truly ended (the token cannot be renewed, three times over) goes to the login window, not an
+   empty dashboard. Owner 18 December 2026: "Why this thing is always logging out and in?" One refused request and
+   one failed refresh used to be enough, so a blink of the network threw a member out. FTM now tries at 0s, 2.5s
+   and 6s before it ends anything, which is why this waits longer than it used to. */
 { const c=await b.newContext({viewport:{width:1366,height:900}}); const p=await c.newPage();
   await p.route(/(binance|coinbase|gold-api)/,r=>r.abort());
   await p.route('**/api/v1/**',r=>r.request().url().includes('/customer/')?r.fulfill({status:401,contentType:'application/json',body:'{"ok":false,"error":"UNAUTHENTICATED"}'}):r.fulfill({status:204,body:''}));
   await p.goto(BASE+'/?preview=split'); await p.waitForTimeout(800);
   await p.evaluate(()=>{ const F=window.FTM; F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:f=>Promise.resolve(f?null:'t'),signOut:()=>Promise.resolve()}); F.session={email:'r@ftm.com',products:['auto'],name:'R'}; F.openArea('auto'); return F.loadLive(); });
   await p.waitForTimeout(1500);
+  const early=await p.evaluate(()=>({login:!document.getElementById('authOverlay').hidden, app:!document.getElementById('appView').hidden, session:!!FTM.session}));
+  ok(!early.login && early.app && early.session, 'ended session: one failed refresh does not throw anybody out ('+JSON.stringify(early)+')');
+  await p.waitForFunction(()=>!document.getElementById('authOverlay').hidden,null,{timeout:30000}).catch(()=>{});
+  await p.waitForTimeout(500);
   const r=await p.evaluate(()=>({login:!document.getElementById('authOverlay').hidden, msg:(document.getElementById('authError')||{}).textContent, app:!document.getElementById('appView').hidden}));
   ok(r.login && !r.app && /session has ended/.test(r.msg), 'ended session: the login window opens with a clear message instead of an empty dashboard ('+JSON.stringify(r)+')');
   await c.close(); }

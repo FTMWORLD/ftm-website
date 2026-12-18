@@ -22,6 +22,31 @@ ok(/data-view="port"/.test(idx), 'the menu has Portfolio');
 ok(/port:\s*\{t:'Portfolio'/.test(app), 'the page has its own title and line');
 ok(idx.indexOf('class="app-nav-item nav-port"') < idx.indexOf('id="navDash"'), 'Portfolio stands before Dashboard in the menu');
 
+/* Owner 18 December 2026: "This 8,571, why does it show for everyone? ... And when you click on investment, then
+   you don't see anything. So it is wrong." The sample investments that the Investment page draws its empty state
+   around must never be the list the Portfolio adds up, or every member is shown somebody else's money. */
+ok(/investments:\s*\[\s*\]/.test(app) && /sample:\s*\[/.test(app),
+  'the sample investments are a sample, and nobody\u2019s investment list starts with them');
+ok(/F\.investMetrics=function\(list\)/.test(app) && /S\.inv&&S\.inv\.length\)\s*iv=f\.investMetrics\(S\.inv\)/.test(idx),
+  'the Portfolio counts the member\u2019s own investments, the ones it fetched itself');
+
+/* Owner 18 December 2026: "when we receive income, not revenue, income ... it is from there, the profit, that
+   principal shareholders get 10% of." So the share of a period is taken from what came in less what the same days
+   cost to run, and the costs are counted from the cost list itself, never typed. */
+const Fin = require('../../api/_lib/finance.js');
+const COSTS = [
+  { name: 'monthly', amount: 20, cur: 'USD', cycle: 'month', status: 'active', since: '2026-01-01' },
+  { name: 'yearly', amount: 120, cur: 'EUR', cycle: 'year', status: 'active', since: '2026-01-01' },
+  { name: 'one-off', amount: 500, cur: 'EUR', cycle: 'once', status: 'active', since: '2026-06-10' },
+  { name: 'not paid yet', amount: 999, cur: 'EUR', cycle: 'month', status: 'planned', since: '2026-01-01' }
+];
+const YEAR = Fin.spent(COSTS, '2026-01-01', '2026-12-31'), MONTH = Fin.spent(COSTS, '2026-03-01', '2026-03-31');
+ok(Math.abs(YEAR.USD - 240) < 2 && Math.abs(YEAR.EUR - 620) < 3, 'a year of costs is counted from the cost list (' + JSON.stringify(YEAR) + ')');
+ok(Math.abs(MONTH.USD - 20) < 1 && Math.abs(MONTH.EUR - 10) < 1, 'one month counts one month, and the one-off only on its day (' + JSON.stringify(MONTH) + ')');
+ok(!YEAR.NGN && Object.keys(MONTH).length === 2, 'a cost FTM has not started paying counts nothing');
+ok(/paidOut/.test(fs.readFileSync(__dirname + '/../../api/_lib/revenue.js', 'utf8')),
+  'the salaries FTM really paid are costs of the same days too');
+
 const FX = { ok: true, base: 'USD', rates: { USD: 1, EUR: 0.92, GBP: 0.79 } };
 /* Owner 17 December 2026: "every account can be the master, but the master should not be calculated to the
    portfolio of the person", and a member whose dashboard says 587 must not read 107 here. So: one own account with
@@ -85,7 +110,11 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
         wd: !!wd, rdy: num(wd && (wd.querySelector('.po-wdr b') || {}).textContent),
         amt: !!V.querySelector('#poAmt'), addr: !!V.querySelector('#poAddr'), go: !!V.querySelector('#poGo'), nets,
         bk: !!V.querySelector('#poBk'), iv: !!V.querySelector('#poIv'),
-        ivAv: (() => { try { return FTM.investMetrics().available; } catch (e) { return 0; } })() };
+        ivAv: (() => { try { return FTM.investMetrics(FTM.invest.live || []).available; } catch (e) { return 0; } })(),
+        sample: (FTM.invest && FTM.invest.investments || []).length,
+        wbkUnder: (() => { const side = V.querySelector('.po-side'); if (!side) return false;
+          const all = [...side.querySelectorAll('.po-ring, .po-wbk')]; const r = all.indexOf(side.querySelector('.po-ring'));
+          return r >= 0 && all.slice(r + 1).length > 0; })() };
     });
     ok(got.rows.length >= 4, name + ': one row per place the money is (' + got.rows.join(',') + ')');
     ok(got.rows.indexOf('auto') >= 0 && got.rows.indexOf('shares') >= 0 && got.rows.indexOf('aff') >= 0 && got.rows.indexOf('prop') >= 0, name + ': Auto Trading, FTM shares, FTM affiliates and FTM prop are all listed');
@@ -116,6 +145,10 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     ok(got.nets.length > 0 && got.nets.every(t => /USDT|Bitcoin/i.test(t)), name + ': only Bitcoin and USDT (' + got.nets.join(' / ') + ')');
     ok(got.bk, name + ': Auto Trading money is taken out at the broker, from its own button');
     ok(!(got.ivAv > 0) || got.iv, name + ': money in the investment has its own way out too (' + got.ivAv + ')');
+    ok(got.sample === 0, name + ': no member is shown an investment they never made (' + got.sample + ' rows)');
+    /* Owner 18 December 2026: "those words, take them under this where your money is, under the circle, down, so
+       that the circle can come up. I like when it was up a little bit." */
+    ok(got.wbkUnder, name + ': the broker and investment lines sit under the circle, not above it');
 
     // The request is sent with the amount, the network and the wallet, and the page says it is on its way.
     await p.fill('#poAmt', '25');

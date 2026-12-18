@@ -1061,7 +1061,7 @@
     var r=p.querySelector('#stfTR'); r.addEventListener('change',function(){ p.querySelector('#stfTRd').textContent=ROLES[r.value]; });
     p.querySelector('#stfTAdd').addEventListener('click',function(){ var e=p.querySelector('#stfTE').value.trim(), out=p.querySelector('#stfTOut'), btn=this; if(!/@/.test(e)){ flash(out,'Enter their email.',true); return; }
       if(!window.confirm('Give '+e+' '+r.value+' access to the FTM staff console?')) return; btn.disabled=true; flash(out,'Adding…');
-      S({op:'team_add',email:e,role:r.value,name:p.querySelector('#stfTN').value.trim()}).then(function(j){ btn.disabled=false; flash(out,'✓ '+esc(j.message)); p.querySelector('#stfTE').value=''; p.querySelector('#stfTN').value=''; teamList(); })
+      S({op:'team_add',email:e,role:r.value,name:p.querySelector('#stfTN').value.trim()}).then(function(j){ btn.disabled=false; flash(out,'✓ '+esc(j.message)); p.querySelector('#stfTE').value=''; p.querySelector('#stfTN').value=''; teamList('✓ '+esc(j.message)); })
         .catch(function(x){ btn.disabled=false; flash(out,({FIXED_OWNER:'This address is a permanent owner.',NOT_YOURSELF:'You cannot change your own access.',EMAIL_INVALID:'That email is not valid.'}[x.code])||'Not added ('+esc(x.code||x.message)+').',true); }); });
     teamList(); }
   var JKIND=[['employee','Employee'],['contractor','Contractor'],['intern','Intern'],['advisor','Advisor'],['volunteer','Volunteer']];
@@ -1084,7 +1084,7 @@
       +'<button type="button" class="btn btn-sm btn-gold" data-a="jsave">Save</button></label>'
       +'<small>'+esc(jobLine(j))+'</small>';
   }
-  function teamList(){ var box=pane('team').querySelector('#stfTL');
+  function teamList(msg,bad){ var box=pane('team').querySelector('#stfTL');
     var RN={finance:'Change finance',team:'Manage team',shares_view:'Open shares',shares:'Change shares',aff_master:'Make master affiliates'};
     S({op:'team'}).then(function(j){ var edit=CAN('team'); var pay=!!j.pay; var hr=!!j.hr; box.innerHTML='<div class="app-scroll"><table class="stf-tbl stf-team"><thead><tr><th>Member</th><th>Role</th><th>Login</th>'+(pay?'<th>FTM pays</th>':'')+(hr?'<th>Employment</th>':'')+'<th>Rights</th><th></th></tr></thead><tbody>'+j.members.map(function(m){ var self=m.email===String(j.me).toLowerCase(), fx=m.fixed||self||!edit;
       return '<tr data-e="'+esc(m.email)+'"><td><b>'+esc(m.name||m.email)+'</b>'+(m.name?'<small>'+esc(m.email)+'</small>':'')+(m.added_by?'<small>added by '+esc(m.added_by)+'</small>':'')+'</td><td>'+(fx?'<span class="stf-st '+(m.role==='owner'?'ok':'mid')+'">'+esc(m.role)+(m.fixed?' · permanent':'')+'</span>':'<select data-a="trole">'+['support','staff','owner'].map(function(x){ return '<option'+(x===m.role?' selected':'')+'>'+x+'</option>'; }).join('')+'</select>')+'</td>'+
@@ -1093,16 +1093,17 @@
       box.querySelectorAll('select[data-a="trole"]').forEach(function(sel){ sel.addEventListener('change',function(){ var e=sel.closest('tr').dataset.e, o=box.querySelector('#stfTLOut'); S({op:'team_role',email:e,role:sel.value}).then(function(x){ flash(o,'✓ '+esc(x.message)); }).catch(function(x){ flash(o,'Not changed ('+esc(x.code||x.message)+').',true); teamList(); }); }); });
       box.querySelectorAll('[data-a="psave"]').forEach(function(b){ b.addEventListener('click',function(){ var tr=b.closest('tr'), e=tr.dataset.e, o=box.querySelector('#stfTLOut');
         b.disabled=true; S({op:'team_pay',email:e,amount:tr.querySelector('[data-a="psal"]').value,cur:tr.querySelector('[data-a="pcur"]').value,cycle:tr.querySelector('[data-a="pcyc"]').value})
-          .then(function(x){ b.disabled=false; flash(o,'✓ '+esc(x.message)); teamList(); }).catch(function(x){ b.disabled=false; flash(o,'Not changed ('+esc(x.code||x.message)+').',true); }); }); });
+          .then(function(x){ b.disabled=false; teamList('✓ '+esc(x.message)); }).catch(function(x){ b.disabled=false; flash(o,'Not changed ('+esc(x.code||x.message)+').',true); }); }); });
       box.querySelectorAll('[data-a="ppaid"]').forEach(function(b){ b.addEventListener('click',function(){ var tr=b.closest('tr'), e=tr.dataset.e, o=box.querySelector('#stfTLOut'), a=tr.querySelector('[data-a="pamt"]'), d=tr.querySelector('[data-a="pdate"]');
         if(!(+a.value>0)){ flash(o,'Write what was paid.',true); return; }
         if(!window.confirm('Record '+a.value+' '+tr.querySelector('[data-a="pcur"]').value+' paid to '+e+'?')) return;
         b.disabled=true; S({op:'team_paid',email:e,amount:a.value,cur:tr.querySelector('[data-a="pcur"]').value,date:d.value})
-          .then(function(x){ b.disabled=false; flash(o,'✓ '+esc(x.message)); teamList(); }).catch(function(x){ b.disabled=false; flash(o,'Not recorded ('+esc(x.code||x.message)+').',true); }); }); });
+          .then(function(x){ b.disabled=false; teamList('✓ '+esc(x.message)); }).catch(function(x){ b.disabled=false; flash(o,'Not recorded ('+esc(x.code||x.message)+').',true); }); }); });
       box.querySelectorAll('[data-a="jsave"]').forEach(function(b){ b.addEventListener('click',function(){ var tr=b.closest('tr'), e=tr.dataset.e, o=box.querySelector('#stfTLOut');
         b.disabled=true; S({op:'team_job',email:e,title:tr.querySelector('[data-a="jtitle"]').value,kind:tr.querySelector('[data-a="jkind"]').value,status:tr.querySelector('[data-a="jst"]').value,started:tr.querySelector('[data-a="jstart"]').value,months:tr.querySelector('[data-a="jmon"]').value})
-          .then(function(x){ b.disabled=false; flash(o,'✓ '+esc(x.message)); teamList(); }).catch(function(x){ b.disabled=false; flash(o,'Not saved ('+esc(x.code||x.message)+').',true); }); }); });
-      box.querySelectorAll('[data-a="tdel"]').forEach(function(b){ b.addEventListener('click',function(ev){ ev.stopPropagation(); var e=b.closest('tr').dataset.e, o=box.querySelector('#stfTLOut'); if(!window.confirm('Remove '+e+' from the FTM team? They are signed out at once.')) return; S({op:'team_remove',email:e}).then(function(x){ flash(o,'✓ '+esc(x.message)); teamList(); }).catch(function(x){ flash(o,'Not removed ('+esc(x.code||x.message)+').',true); }); }); });
+          .then(function(x){ b.disabled=false; teamList('✓ '+esc(x.message)); }).catch(function(x){ b.disabled=false; flash(o,'Not saved ('+esc(x.code||x.message)+').',true); }); }); });
+      box.querySelectorAll('[data-a="tdel"]').forEach(function(b){ b.addEventListener('click',function(ev){ ev.stopPropagation(); var e=b.closest('tr').dataset.e, o=box.querySelector('#stfTLOut'); if(!window.confirm('Remove '+e+' from the FTM team? They are signed out at once.')) return; S({op:'team_remove',email:e}).then(function(x){ teamList('✓ '+esc(x.message)); }).catch(function(x){ flash(o,'Not removed ('+esc(x.code||x.message)+').',true); }); }); });
+      if(msg){ var fo=box.querySelector('#stfTLOut'); if(fo){ flash(fo,msg,bad); try{ fo.scrollIntoView({block:'nearest'}); }catch(e){} } }
     }).catch(function(e){ box.innerHTML='<p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p>'; }); }
   var RISK=[
     ['A payment of ours fails','This is what stopped the server in December. Any service FTM pays for \u2014 the hosting, the server, the database \u2014 stops the hour its card is refused, and the site goes with it.',

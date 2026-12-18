@@ -1242,5 +1242,9 @@
  {
   "on": "2026-12-18",
   "what": "Every button and link on the site now names what it does instead of promising an explanation: Take a plan, Open performance, Open the results, Open the full record. In all 50 languages."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The Portfolio now counts only what you really hold: the investment figure is your own, it no longer changes when you look at the Investment page, and FTM shares show your part of FTM income after the costs of the same days. Every row opens its own page, and FTM no longer signs you out when the network blinks."
  }
 ]

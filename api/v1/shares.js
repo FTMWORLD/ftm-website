@@ -37,15 +37,8 @@ module.exports = async function handler(req, res) {
     const lost = mine.reduce((a, h) => a + (+h.lost || 0), 0);
     let income = null;
     try {
-      const rev = await Rev.payments(admin);
-      if (rev && rev.list) {
-        const L = rev.list;
-        income = {
-          at: rev.at, payments: L.length, first: L.length ? L[L.length - 1].at : null,
-          byCur: Rev.byCurrency(L), group, groupPct: groupPct, groupName: board.groupName(group, Fin.SPLIT),
-          slicePct: slicePct
-        };
-      }
+      const inc = await Rev.income(admin);
+      if (inc) income = Object.assign({}, inc, { group, groupPct, groupName: board.groupName(group, Fin.SPLIT), slicePct });
     } catch (e) { console.error('FTM shares income:', e.message); }
     res.setHeader('Cache-Control', 'private, no-store');
     return res.status(200).json({ ok: true, holder: {

@@ -1092,6 +1092,10 @@
   "js"
  ],
  [
+  "Every cost of the same days",
+  "js"
+ ],
+ [
   "Every deposit and its dates.",
   "js"
  ],
@@ -1229,6 +1233,10 @@
  ],
  [
   "FTM has emailed you a six-digit code. Type it to go on.",
+  "js"
+ ],
+ [
+  "FTM income",
   "js"
  ],
  [
@@ -2200,6 +2208,10 @@
   "js"
  ],
  [
+  "None on this login",
+  "js"
+ ],
+ [
   "Not available for trading",
   "js"
  ],
@@ -2213,6 +2225,10 @@
  ],
  [
   "Not sent. Tap to try again.",
+  "js"
+ ],
+ [
+  "Not set yet",
   "js"
  ],
  [
@@ -2453,6 +2469,10 @@
  ],
  [
   "Over 100,000",
+  "js"
+ ],
+ [
+  "Own a part of FTM.",
   "js"
  ],
  [
@@ -4124,6 +4144,14 @@
   "js"
  ],
  [
+  "What came in, less what it cost",
+  "js"
+ ],
+ [
+  "What it cost to run",
+  "js"
+ ],
+ [
   "What you get, and when FTM pays it to you.",
   "js"
  ],
@@ -4596,6 +4624,10 @@
   "js"
  ],
  [
+  "Your part of FTM income",
+  "js"
+ ],
+ [
   "Your pay is sent to you, never held here.",
   "js"
  ],
@@ -4657,6 +4689,10 @@
  ],
  [
   "Your share of the company",
+  "js"
+ ],
+ [
+  "Your shares",
   "js"
  ],
  [
@@ -4884,7 +4920,7 @@
   "js"
  ],
  [
-  "{pct}% of every euro FTM takes",
+  "{pct}% of FTM income",
   "js"
  ],
  [

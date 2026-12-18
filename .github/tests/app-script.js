@@ -37,4 +37,12 @@ for(const [f,mark] of [['ftm-staff.js',/var MAINT=/],['ftm-dash.js',/riskCard/]]
     ok(s.auth && s.render && s.gs && !errs.length, name+': homepage runs the client area from the file, no script errors '+JSON.stringify(s)+' '+(errs[0]||''));
     ok(!logs.length, name+': a visitor who is not logged in reports no fault (the error log keeps only real ones) '+logs.join(' | '));
     await c.close(); }
+  /* Owner 18 December 2026: "Why this thing is always logging out and in? What's going on here?" One refused
+     request and one failed token refresh used to end the session. A blink of the network is not proof that a
+     login is over, so FTM now waits, tries again, and never signs anybody out while their phone is offline. */
+  { const src=require('fs').readFileSync(require('path').join(__dirname,'../../ftm-app.js'),'utf8');
+    ok(/function liveExpired\(n\)/.test(src),'a session is only ended after more than one try');
+    ok(/if\(tries<2\)\{ liveLog\('session_wait'/.test(src),'it waits and tries again before it gives up');
+    ok(/navigator\.onLine===false\)\{ F\._expiring=false/.test(src),'nobody is signed out while their phone is offline');
+    ok(/if\(!tries\)\{ if\(F\._expiring\) return; F\._expiring=true; \}/.test(src),'two refused requests do not start two sign-outs'); }
   await b.close(); console.log(fails?'FAILED: '+fails:'APP SCRIPT OK'); process.exit(fails?1:0); })();

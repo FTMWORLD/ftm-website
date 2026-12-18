@@ -288,6 +288,15 @@ const BASE=process.argv[2]||'http://localhost:8765';
     ok(!errs.length,'['+label+'] no script errors '+errs.join(' | '));
     await p.close();
   }
+  /* Owner 18 December 2026: "After I put the code, it does not show me any message that says, okay, salary set
+     or anything. Everything just disappears from the screen." The list redraws itself after every save, so the
+     confirmation has to be written into the list that comes back, not into the one it replaces. */
+  { const stf=require('fs').readFileSync(path.join(__dirname,'../../ftm-staff.js'),'utf8');
+    ok(/function teamList\(msg,bad\)/.test(stf),'Team: the list can carry a message back with it');
+    ok(/if\(msg\)\{ var fo=box\.querySelector\('#stfTLOut'\)/.test(stf),'Team: and writes it into the list it has just drawn');
+    const saves=(stf.match(/teamList\('\u2713 '\+esc\(x\.message\)\)/g)||[]).length;
+    ok(saves>=4,'Team: every save says so afterwards, salary and payment included ('+saves+')');
+    ok(!/flash\(o,'\u2713 '\+esc\(x\.message\)\); teamList\(\)/.test(stf),'Team: no confirmation is written where the redraw would wipe it'); }
   await b.close();
   console.log(fails?'FAILED: '+fails:'STAFF AREA OK'); process.exit(fails?1:0);
 })();

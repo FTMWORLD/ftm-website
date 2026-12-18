@@ -61,4 +61,24 @@ function byCurrency(list) {
   (list || []).forEach(x => { const c = String(x.currency || 'EUR').toUpperCase(); o[c] = Math.round(((o[c] || 0) + (+x.amount || 0)) * 100) / 100; });
   return o;
 }
-module.exports = { payments, byCurrency, planOf, stripePayments, stripeKey, KEY };
+/* FTM's income over a period: what came in, and what the same days cost to run (owner 18 December 2026).
+   One place, so the shareholder page and the portfolio can never disagree. The currencies stay apart: the page
+   adds them up with the exchange rates it already loads. With no dates it covers everything FTM has ever taken. */
+async function income(admin, from, to) {
+  const rev = await payments(admin);
+  if (!rev || !rev.list) return null;
+  const L = rev.list, day = x => String(x.at || '').slice(0, 10);
+  const F = from || (L.length ? day(L[L.length - 1]) : null) || new Date().toISOString().slice(0, 10);
+  const T = to || new Date().toISOString().slice(0, 10);
+  const got = L.filter(x => day(x) >= F && day(x) <= T);
+  let costCur = {};
+  try {
+    const Fin = require('./finance');
+    const fin = await Fin.get(admin);
+    const pay = await Fin.paidOut(admin);
+    costCur = Fin.spent((fin.items || []).concat(pay), F, T);
+  } catch (e) { console.error('FTM income costs:', e.message); }
+  return { at: rev.at, from: F, to: T, payments: got.length, first: got.length ? got[got.length - 1].at : null,
+    inCur: byCurrency(got), byCur: byCurrency(got), costCur };
+}
+module.exports = { payments, byCurrency, income, planOf, stripePayments, stripeKey, KEY };

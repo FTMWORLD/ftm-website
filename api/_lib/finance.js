@@ -87,11 +87,34 @@ function clean(x) {
     until: /^\d{4}-\d{2}-\d{2}$/.test(s(x.until, 10)) ? s(x.until, 10) : null
   };
 }
+const PER_MONTH = { month: 1, year: 1 / 12, week: 52 / 12, day: 365 / 12, once: 0 };
 /* What one item costs per month (a yearly bill is spread over 12 months; one-off costs are not monthly). */
 function monthly(x, high) {
   const v = high && x.max != null ? Math.max(x.max, x.amount || 0) : x.amount;
   if (v == null || x.status === 'ended' || x.status === 'paused') return 0;
-  return { month: 1, year: 1 / 12, week: 52 / 12, day: 365 / 12, once: 0 }[x.cycle] * v;
+  return PER_MONTH[x.cycle] * v;
+}
+/* What FTM really paid between two days (owner 18 December 2026: "when we receive income, not revenue, income
+   ... it is from there, the profit, that principal shareholders get 10% of"). To know the income of a period you
+   must count the costs of the same days, so this walks every cost item over the window: a cost runs from the day
+   it entered the books (since, else added, else the budget date) to its end date, or to the end of the window when
+   it has none; a one-off counts once, on its day; a planned cost has been paid nothing, so it counts nothing.
+   Each currency stays its own, so the page that shows it converts with the rates it already has. */
+function spent(items, from, to) {
+  const F = Date.parse(from + 'T00:00:00Z'), T = Date.parse(to + 'T23:59:59Z'), out = {};
+  if (!isFinite(F) || !isFinite(T) || !(T > F)) return out;
+  (items || []).forEach(x => {
+    if (!x || x.status === 'planned' || x.amount == null) return;
+    const s = Date.parse(startOf(x) + 'T00:00:00Z');
+    if (!isFinite(s)) return;
+    const e = x.until ? Date.parse(x.until + 'T23:59:59Z') : T;
+    const a = Math.max(s, F), b = Math.min(e, T);
+    let v = 0;
+    if (x.cycle === 'once') v = (s >= F && s <= T) ? +x.amount : 0;
+    else if (b > a) v = (PER_MONTH[x.cycle] || 0) * (+x.amount) * ((b - a) / 864e5) / 30.436875;
+    if (v > 0) { const c = x.cur || 'EUR'; out[c] = Math.round(((out[c] || 0) + v) * 100) / 100; }
+  });
+  return out;
 }
 /* A cost with no start date of its own is counted from the day it entered the books, and says so (since_auto). */
 function dated(items) {
@@ -114,6 +137,20 @@ async function earnCost(admin) {
 function withEarn(items, live) {
   return items.map(x => (x.name === EARN_COST ? Object.assign({}, x, { amount: live.amount, max: live.max, status: live.amount > 0 ? 'active' : x.status }) : x));
 }
+/* Salaries FTM has really paid (owner 18 December 2026: the income a shareholder is given a share of must be
+   what is left after everything FTM paid, and the team's pay is not on the cost list above - it lives on each
+   member's own row). Only the money and its day leave this function: never a name, never a role. */
+async function paidOut(admin) {
+  try {
+    const T = await require('./staff').team(admin);
+    const out = [];
+    (T || []).forEach(m => (Array.isArray(m.paid) ? m.paid : []).forEach(x => {
+      const d = String(x.date || '').slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && +x.amount > 0) out.push({ name: 'Pay', amount: +x.amount, cur: x.cur || 'EUR', cycle: 'once', status: 'active', since: d });
+    }));
+    return out;
+  } catch (e) { return []; }
+}
 async function get(admin) {
   const f = await P.read(admin, FILE, null);
   const live = await earnCost(admin);
@@ -130,4 +167,4 @@ async function save(admin, items, by) {
   await P.write(admin, FILE, out);
   return Object.assign({ ok: true }, out);
 }
-module.exports = { get, save, clean, monthly, startOf, dated, splitOf, earnCost, BUDGET_DATE, EARN_COST, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };
+module.exports = { get, save, clean, monthly, spent, paidOut, startOf, dated, splitOf, earnCost, BUDGET_DATE, EARN_COST, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };

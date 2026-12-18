@@ -2167,11 +2167,15 @@
       F._liveRetryT=setTimeout(function go(){ F._liveRetryT=null; if(!F.session) return; if(document.hidden){ F._liveRetryT=setTimeout(go,3000); return; }
         loadLive().then(function(ok){ if(ok){ F.refreshing=false; try{ F.render(); if(F.redrawAllViews) F.redrawAllViews(); if(F.renderAccounts) F.renderAccounts(); if(F.header){ var onI=document.querySelector('.app-nav-item.is-on'); F.header(onI?onI.dataset.view:'metrics'); } }catch(e){} } else if(!F._liveRetryT && F.session && !F._liveEnded) liveRetry(); }); },wait);
     }
-    function liveExpired(){
+    function liveExpired(n){
       if(!(F.session && F.session.email)) return;
       var A=window.FTM.auth; if(!A||!A.getAccessToken){ liveRetry(); return; }
-      A.getAccessToken(true).then(function(t){ if(t){ liveRetry(); return; }
-        F._liveEnded=true; liveLog('session_end','refresh failed'); var mail=F.session&&F.session.email; F.session=null; try{ A.signOut(); }catch(e){}
+      var tries=+n||0;
+      if(!tries){ if(F._expiring) return; F._expiring=true; }
+      if(navigator.onLine===false){ F._expiring=false; F._liveFails=F._liveFails||1; liveLog('session_wait','offline'); return; }
+      A.getAccessToken(true).then(function(t){ if(t){ F._expiring=false; liveRetry(); return; }
+        if(tries<2){ liveLog('session_wait','refresh '+(tries+1)); setTimeout(function(){ liveExpired(tries+1); },tries?6000:2500); return; }
+        F._expiring=false; F._liveEnded=true; liveLog('session_end','refresh failed'); var mail=F.session&&F.session.email; F.session=null; try{ A.signOut(); }catch(e){}
         try{ sessionStorage.removeItem('ftm_in_app'); }catch(e){} var app=document.getElementById('appView'); if(app) app.hidden=true; document.documentElement.classList.remove('app-open');
         var l=document.querySelector('.js-login'); if(l) l.click(); setTimeout(function(){ var em=document.getElementById('authEmail'); if(em&&mail&&!em.value) em.value=mail; var er=document.getElementById('authError'); if(er){ er.classList.remove('ok'); er.textContent=(window.I18NE&&I18NE.t?I18NE.t('Your session has ended. Log in again to see your account.'):'Your session has ended. Log in again to see your account.'); er.hidden=false; } },300); });
     }
@@ -4387,10 +4391,11 @@
       }
       F.invest={
         pool:pool||build(7),
-        investments:[
+        sample:[
           {id:'INV-1042', amount:5000, joined:'2025-06-12'},
           {id:'INV-1187', amount:3000, joined:'2026-01-20'}
         ],
+        investments:[],
         withdrawals:[]
       };
     })();
@@ -4401,8 +4406,20 @@
       for(var j=0;j<s.length;j++){ if(s[j].t<=time)r=s[j].v; else break; }
       return r;
     }
-    F.investMetrics=function(){
-      var now=Date.now(), rows=F.invest.investments.map(function(inv){
+    F.incomeMine=function(inc,conv){
+      if(!inc) return null;
+      var cv=conv||function(v){ return v; }, miss=false, got=false;
+      function sum(o){ var t=0; Object.keys(o||{}).forEach(function(c){ var v=cv(+o[c]||0,c); if(v==null) miss=true; else { t+=v; got=true; } }); return t; }
+      var took=sum(inc.inCur||inc.byCur), cost=sum(inc.costCur);
+      if(miss&&!got) return null;
+      var profit=Math.max(0,Math.round((took-cost)*100)/100), g=+inc.groupPct||0, sl=+inc.slicePct||0;
+      var pot=Math.round(profit*g)/100, mine=Math.round(pot*sl)/100;
+      return {took:took,cost:cost,profit:profit,pot:pot,mine:mine,pct:g,slice:sl,part:Math.round(g*sl)/100,
+        at:inc.at,from:inc.from,to:inc.to,payments:inc.payments,first:inc.first,short:miss};
+    };
+    F.investMetrics=function(list){
+      var IL=(list&&typeof list.length==='number')?list:F.invest.investments;
+      var now=Date.now(), rows=IL.map(function(inv){
         var j=new Date(inv.joined+'T00:00:00'), el=eligibleOn(j), end=now;
         var start=valueAt(j.getTime(),'after'), stop=valueAt(end,'before');
         var ret=(stop/start-1)*100;
@@ -4654,7 +4671,7 @@
       $('noprodB').hidden=true;
       if(p==='invest'){
         var live=!!(window.FTM.auth&&window.FTM.auth.ready()&&F.session);
-        if(!F._ivSample) F._ivSample=F.invest.investments;
+        if(!F._ivSample) F._ivSample=F.invest.sample;
         F.invest.investments = (!has||live) ? (F.invest.live||[]) : F._ivSample;
         $('ivEmpty').hidden = F.invest.investments.length>0;
         document.querySelectorAll('#invView .iv-sample').forEach(function(e){ e.hidden=live; });

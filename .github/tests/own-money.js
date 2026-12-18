@@ -105,9 +105,12 @@ const SALARY = 150 / 0.5, PAID = 300 / 0.5;                                     
     const got = await p.evaluate(() => { const b = document.querySelector('#shpModal .ss-body'); return { txt: b ? b.textContent.replace(/\s+/g, ' ').trim() : '', form: !!(b && b.querySelector('.shp-claim')), inc: !!(b && b.querySelector('.shp-inc')) }; });
     if (holder) {
       ok(/Founding member/i.test(got.txt), name + ': the page says what they are (' + got.txt.slice(0, 90) + ')');
-      // Their own page counts each currency as it came in, so no exchange rate is ever guessed:
-      // 0.5% of every euro FTM takes, all of it theirs, is EUR 1000 x 0.5% = 5 and USD 200 x 0.5% = 1.
-      ok(got.txt.indexOf('\u20ac5 + $1') !== -1, name + ': their part of the founding members\' tenth is counted, not typed (' + got.txt.slice(-220) + ')');
+      // What came in is still shown currency by currency, exactly as it came in.
+      ok(/\u20ac1,000 \+ \$200/.test(got.txt), name + ': what FTM took in is shown as it came in (' + got.txt.slice(0, 220) + ')');
+      // Owner 18 December 2026: a shareholder is given a share of FTM's INCOME, not of the money that came in,
+      // so the page takes the costs of the same days off first and gives one figure their portfolio can match.
+      // EUR 1000 + USD 200 at the day's rate is EUR 1,100; nothing cost anything here; 0.5% of it, all theirs, is 5.50.
+      ok(got.txt.indexOf('\u20ac5.50') !== -1, name + ': their part of the founding members\' tenth is counted, not typed (' + got.txt.slice(-220) + ')');
       ok(got.inc && !got.form, name + ': a founding member is not asked to apply again');
     } else {
       ok(got.form, name + ': can tell FTM they were there in the early years');

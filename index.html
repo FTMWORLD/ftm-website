@@ -6857,7 +6857,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=84b8f00ef0"></script>
+<script src="/ftm-app.js?v=14ec12f02b"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -7345,7 +7345,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=1c78b83413'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=c6c798cea8'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8398,22 +8398,32 @@ tick();setInterval(tick,5000);})();
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box&&!box.hidden) close(); }); }
     var em=me(), buy=LINK?LINK+(LINK.indexOf('?')>-1?'&':'?')+'prefilled_email='+encodeURIComponent(em):'mailto:ftmwebnation@gmail.com?subject='+encodeURIComponent('FTM shares')+'&body='+encodeURIComponent('1 share (1%) · 5,000€ · '+em);
     box.hidden=false; document.body.classList.add('ss-lock');
-    var F=window.FTM; if(em&&F&&F.auth&&F.auth.getAccessToken){ var now=Date.now(); if(own&&own.at>now-60000&&own.em===em){ if(own.j&&own.j.holder){ mine(own.j,buy); return; } }
+    var F=window.FTM; if(em&&F&&F.auth&&F.auth.getAccessToken){ var now=Date.now(); if(own&&own.at>now-60000&&own.em===em){ if(own.j&&own.j.holder){ var oj=own.j; mine(oj,buy); incFxLoad(function(){ if(box&&!box.hidden) mine(oj,buy); }); return; } }
       else { box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><h3 id="shpT">'+esc(tr('FTM shares'))+'</h3><p>…</p></div>';
         F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/shares',{headers:{authorization:'Bearer '+t}}); }).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
-          .then(function(j){ own=j?{at:Date.now(),em:em,j:j}:null; if(j&&j.holder) mine(j,buy); else sell(buy,em); }); return; } }
+          .then(function(j){ own=j?{at:Date.now(),em:em,j:j}:null; if(j&&j.holder){ mine(j,buy); incFxLoad(function(){ if(box&&!box.hidden&&own&&own.j===j) mine(j,buy); }); } else sell(buy,em); }); return; } }
     sell(buy,em);
   }
   var own=null;
   function money(v,c){ var sym=c==='USD'?'$':c==='GBP'?'£':c==='NGN'?'₦':'€'; return sym+(+v).toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); }
   function sumBy(L){ var t={}; L.forEach(function(x){ if(x.amount!=null) t[x.cur||'EUR']=(t[x.cur||'EUR']||0)+(+x.amount); }); var k=Object.keys(t); return k.length?k.map(function(c){ return money(Math.round(t[c]*100)/100,c); }).join(' + '):'—'; }
   function day(d){ if(!d) return '—'; var m=String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); try{ if(m) return new Date(+m[1],+m[2]-1,+(m[3]||1)).toLocaleDateString(window.FTM_LOCALE||undefined,m[3]?{day:'numeric',month:'short',year:'numeric'}:{month:'long',year:'numeric'}); }catch(e){} return d; }
-  function cut(inc,share){ var k=Object.keys(inc.byCur||{}).filter(function(c){ return +inc.byCur[c]>0; }); if(!k.length) return '—';
-    return k.map(function(c){ return money(Math.round(+inc.byCur[c]*share*100)/100,c); }).join(' + '); }
-  function incBlock(j){ var inc=j.income, h=j.holder; if(!(inc&&inc.byCur&&Object.keys(inc.byCur).length)) return '';
-    var g=(+inc.groupPct||0)/100, s=(+inc.slicePct||0)/100;
-    return '<div class="shp-inc"><h4>'+esc(tr('Share of FTM income'))+'</h4><div class="shp-tiles"><div><span>'+esc(tr('Money FTM has taken in'))+'</span><b>'+cut(inc,1)+'</b><small>'+(inc.payments||0)+(inc.first?' · '+esc(day(String(inc.first).slice(0,10))):'')+'</small></div>'
-      +'<div><span>'+esc(tr('Your part'))+'</span><b>'+cut(inc,g*s)+'</b><small>'+esc(tr('{pct}% of every euro FTM takes').replace('{pct}',String(Math.round(g*s*10000)/100)))+'</small></div></div>'
+  var incRates=null, incFxAsked=false;
+  function incFxLoad(cb){ if(incRates){ if(cb) cb(); return; } if(incFxAsked) return; incFxAsked=true;
+    fetch('/api/v1/fx').then(function(r){ return r.json(); }).then(function(j){ if(j&&j.rates){ incRates=j; if(cb) cb(); } })['catch'](function(){}); }
+  function incFx(v,from){ if(v==null||!isFinite(v)) return null; if(!from||from==='EUR') return v;
+    var r=incRates&&incRates.rates; if(!(r&&r[from]&&r.EUR)) return null; return v/r[from]*r.EUR; }
+  function cut(o,share){ var k=Object.keys(o||{}).filter(function(c){ return +o[c]>0; }); if(!k.length) return money(0,'EUR');
+    return k.map(function(c){ return money(Math.round(+o[c]*share*100)/100,c); }).join(' + '); }
+  function incBlock(j){ var inc=j.income, got=inc&&(inc.inCur||inc.byCur);
+    if(!(got&&Object.keys(got).length)) return '';
+    var mine=(window.FTM&&FTM.incomeMine)?FTM.incomeMine(inc,incFx):null;
+    var part=mine?mine.part:Math.round((+inc.groupPct||0)*(+inc.slicePct||0))/100;
+    return '<div class="shp-inc"><h4>'+esc(tr('Share of FTM income'))+'</h4><div class="shp-tiles">'
+      +'<div><span>'+esc(tr('Money FTM has taken in'))+'</span><b>'+cut(got,1)+'</b><small>'+(inc.payments||0)+(inc.first?' · '+esc(day(String(inc.first).slice(0,10))):'')+'</small></div>'
+      +'<div><span>'+esc(tr('What it cost to run'))+'</span><b>'+cut(inc.costCur,1)+'</b><small>'+esc(tr('Every cost of the same days'))+'</small></div>'
+      +'<div><span>'+esc(tr('FTM income'))+'</span><b>'+(mine?money(mine.profit,'EUR'):'—')+'</b><small>'+esc(tr('What came in, less what it cost'))+'</small></div>'
+      +'<div><span>'+esc(tr('Your part'))+'</span><b>'+(mine?money(mine.mine,'EUR'):'—')+'</b><small>'+esc(tr('{pct}% of FTM income').replace('{pct}',String(part)))+'</small></div></div>'
       +'<p class="shp-rule">'+esc(tr('Counted again every time you open this page.'))+'</p></div>'; }
   function mine(j,buy){ var h=j.holder, I=j.investments||[], P=j.payouts||[], yr=String(new Date().getFullYear()), pr=(j.prices||[]).filter(function(x){ return x.price>0&&x.year<=yr; }).sort(function(a,b){ return a.year<b.year?1:-1; })[0];
     var val=pr?money(Math.round(h.share*pr.price*100)/100,pr.cur):'—', kinds={dividend:'Dividend','birthday bonus':'Birthday bonus',payout:'Payout'};
@@ -9257,7 +9267,7 @@ html.ed-playing{overflow:hidden}
   function F(){ return window.FTM||{}; }
   function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var S={fx:null,shares:null,aff:null,orders:null,stars:null,ed:null,pay:null,asked:false};
+  var S={fx:null,shares:null,aff:null,orders:null,stars:null,ed:null,pay:null,inv:null,asked:false};
   var ICON={
     auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>',
     invest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>',
@@ -9288,12 +9298,9 @@ html.ed-playing{overflow:hidden}
 
   function incomeOf(){
     try{
-      var j=S.shares, inc=j&&j.income; if(!(inc&&inc.byCur)) return null;
-      var tot=0, miss=false;
-      Object.keys(inc.byCur).forEach(function(c){ var v=conv(inc.byCur[c],c); if(v==null){ miss=true; return; } tot+=v; });
-      if(miss&&!tot) return null;
-      var pot=tot*(+inc.groupPct||0)/100, mine=pot*(+inc.slicePct||0)/100;
-      return {all:tot,pot:pot,mine:mine,pct:+inc.groupPct||0,slice:+inc.slicePct||0,at:inc.at,payments:inc.payments,first:inc.first};
+      var j=S.shares, inc=j&&j.income, f=F();
+      if(!(inc&&(inc.inCur||inc.byCur))||!f.incomeMine) return null;
+      return f.incomeMine(inc,conv);
     }catch(e){ return null; }
   }
   function sources(){
@@ -9310,7 +9317,7 @@ html.ed-playing{overflow:hidden}
     out.push({k:'auto',n:tr('Auto Trading'),v:miss?null:eq,c:'#2547d0',d:tr('Your own trading account'),
       s:[[tr('Balance'),mShort(miss?null:bal)],[tr('Accounts'),String(acc.length)]],go:function(){ if(f.showView) f.showView('accounts'); }});
 
-    var iv=null; try{ if(f.investMetrics&&f.invest&&f.invest.investments&&f.invest.investments.length) iv=f.investMetrics(); }catch(e){}
+    var iv=null; try{ if(f.investMetrics&&S.inv&&S.inv.length) iv=f.investMetrics(S.inv); }catch(e){}
     out.push({k:'invest',n:tr('Investment'),v:iv?conv(iv.rows.reduce(function(a,r){ return a+(+r.payable||0); },0),'EUR'):0,c:'#0b1640',d:tr('Your share of the FTM account'),
       s:[[tr('Invested'),mShort(iv?conv(iv.total,'EUR'):0)],[tr('Available now'),mShort(iv?conv(iv.available,'EUR'):0)]],
       go:function(){ if(f.openArea) f.openArea('invest'); }});
@@ -9320,11 +9327,17 @@ html.ed-playing{overflow:hidden}
     var pr=null; try{ pr=((S.shares&&S.shares.prices)||[]).filter(function(x){ return +x.price>0; }).sort(function(a,b){ return b.year-a.year; })[0]; }catch(e){}
     var shOut=0; try{ ((S.shares&&S.shares.payouts)||[]).forEach(function(x){ var v=conv(+x.amount||0,x.cur||'EUR'); if(v!=null) shOut+=v; }); }catch(e){}
     var shLeft=(h&&inc)?Math.max(0,Math.round((inc.mine-shOut)*100)/100):0;
-    var shs=[[tr('Your share'),((h&&+h.share)||0).toFixed(2)+'%']];
-    if(h&&inc) shs.push([tr('Paid out'),mShort(shOut)]);
-    else if(h&&pr) shs.push([tr('Shares worth'),mShort(conv(+h.share*+pr.price,pr.cur||'EUR'))]);
-    else shs.push([tr('Member since'),esc((h&&h.since)||'—')]);
-    out.push({k:'shares',n:tr('FTM shares'),v:shLeft,c:'#D4AF37',d:tr('What your shares have earned, still with FTM.'),s:shs,
+    var shs, shd;
+    if(h){
+      shs=[[tr('Your share'),(+h.share||0).toFixed(2)+'%']];
+      if(inc) shs.push([tr('Your part of FTM income'),(+inc.part||0).toFixed(2)+'%']);
+      shs.push(pr?[tr('Shares worth'),mShort(conv(+h.share*+pr.price,pr.cur||'EUR'))]:[tr('Paid out'),mShort(shOut)]);
+      shd=tr('What your shares have earned, still with FTM.');
+    }else{
+      shs=[[tr('Your shares'),tr('None on this login')]];
+      shd=tr('Own a part of FTM.');
+    }
+    out.push({k:'shares',n:tr('FTM shares'),v:h?shLeft:null,c:'#D4AF37',d:shd,s:shs,
       go:function(){ if(f.showView) f.showView('shares'); }});
 
     var a2=null; try{ a2=S.aff&&S.aff.stats; }catch(e){}
@@ -9341,7 +9354,7 @@ html.ed-playing{overflow:hidden}
     var sp=null; try{ sp=S.pay; }catch(e){}
     var spv=0; if(sp&&sp.byCur) Object.keys(sp.byCur).forEach(function(c){ var v=conv(sp.byCur[c],c); if(v!=null) spv+=v; });
     out.push({k:'staff',n:tr('FTM staff'),v:0,c:'#1F3A93',d:tr('Your pay is sent to you, never held here.'),
-      s:[[tr('Salary'),(sp&&sp.salary)?mShort(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):mShort(0)],
+      s:[[tr('Salary'),(sp&&sp.salary)?mShort(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):((sp&&sp.staff)?tr('Not set yet'):mShort(0))],
          [tr('Paid so far'),mShort(spv)]],go:function(){ if(f.showView) f.showView('metrics'); }});
 
     var ed=null; try{ ed=S.ed; }catch(e){}
@@ -9381,9 +9394,12 @@ html.ed-playing{overflow:hidden}
         :'<p class="po-wnote">'+esc(tr('Your earnings appear here the moment they are yours to take.'))+'</p>')
       +'<p class="po-wmsg" id="poMsg" hidden aria-live="polite"></p>'
       +(q?'<p class="po-wnote">'+esc(tr('{} on the way to you.').replace('{}',q+' '+tr(q===1?'request':'requests')))+'</p>':'')
-      +(bk?'<button type="button" class="po-wbk" id="poBk">'+esc(tr('Auto Trading sits with your broker'))+'<i>'+esc(tr('Take it out there'))+'</i></button>':'')
-      +(ivAv>0?'<button type="button" class="po-wbk" id="poIv">'+esc(tr('Your investment has its own page'))+'<i>'+esc(m(ivAv))+' \u00b7 '+esc(tr('Take it out there'))+'</i></button>':'')
       +'</div>';
+  }
+  function elsewhere(ivAv){
+    var bk=broker();
+    return (bk?'<button type="button" class="po-wbk" id="poBk">'+esc(tr('Auto Trading sits with your broker'))+'<i>'+esc(tr('Take it out there'))+'</i></button>':'')
+      +(ivAv>0?'<button type="button" class="po-wbk" id="poIv">'+esc(tr('Your investment has its own page'))+'<i>'+esc(m(ivAv))+' \u00b7 '+esc(tr('Take it out there'))+'</i></button>':'');
   }
   function render(){
     var V=document.getElementById('portView'); if(!V) return;
@@ -9396,7 +9412,7 @@ html.ed-playing{overflow:hidden}
       return;
     }
     var put=null, ivAv=0;
-    try{ var im=F().investMetrics&&F().invest&&F().invest.investments&&F().invest.investments.length?F().investMetrics():null;
+    try{ var im=(F().investMetrics&&S.inv&&S.inv.length)?F().investMetrics(S.inv):null;
       if(im){ put=conv(im.total,'EUR'); ivAv=conv(im.available,'EUR')||0; } }catch(e){}
     var legend=money.map(function(r){ return '<div><i style="background:'+r.c+'"></i>'+esc(r.n)+'<b>'+esc(pctMode()?pctOf(r.v,tot):mShort(r.v))+'</b></div>'; }).join('');
     var list=rows.map(function(r){
@@ -9417,6 +9433,7 @@ html.ed-playing{overflow:hidden}
         +'<div class="po-side">'+takeOut(ivAv)
         +'<div class="po-card"><h4>'+esc(tr('Where your money is'))+'</h4>'
           +(money.length?ring(money,tot)+'<div class="po-leg">'+legend+'</div>':'')
+          +elsewhere(ivAv)
         +'</div></div>'
         +'<div class="po-rows">'+list+'</div>'
       +'</div>'
@@ -9426,6 +9443,9 @@ html.ed-playing{overflow:hidden}
 
   function load(){
     var f=F(), tk=f.auth&&f.auth.getAccessToken?f.auth.getAccessToken():null;
+    if(f.invest&&f.invest.live) S.inv=f.invest.live;
+    else { S.inv=[]; try{ if(f.remote&&f.remote.fetchInvestments)
+      f.remote.fetchInvestments().then(function(l){ S.inv=l||[]; if(f.invest) f.invest.live=S.inv; render(); })['catch'](function(){ render(); }); }catch(e){} }
     fetch('/api/v1/fx').then(function(r){ return r.json(); }).then(function(j){ if(j&&j.rates) S.fx=j; render(); })['catch'](function(){});
     if(!tk||!tk.then) return;
     tk.then(function(t){

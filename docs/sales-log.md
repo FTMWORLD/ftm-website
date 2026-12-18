@@ -13,6 +13,29 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    as a sale; it reads as the real price, and it makes the rest of the page look less serious. Either give it a
    real end date or take the line off. His decision, so nothing was touched.
 
+## DONE - the Portfolio counts only what is really yours, 18 December 2026
+
+The owner went through the Portfolio and found four figures that were not his. All four had one cause each, all in
+shared code, all fixed for every account past and future (HANDOFF.md section 00A3):
+
+- **The phantom 8,571.** `ftm-app.js` seeded every member's `F.invest.investments` with two demo rows so the
+  Investment page had something to draw. The Portfolio added them up, so everybody was shown an investment that was
+  not theirs, and one member's total read five figures against a real balance in the hundreds. The seed is now `F.invest.sample`, the list starts
+  empty, and the Portfolio fetches the member's own investments itself.
+- **FTM shares at 0.0%.** A login with no shareholder row now says so plainly instead of printing a percentage, and a
+  holder sees their part of FTM income.
+- **Income, not revenue.** The 10% for principal shareholders and the 5% for public shareholders were being taken off
+  the gross payments. They are now taken off income: what came in, less every cost of the same days (the cost list and
+  the salaries FTM really paid). One formula, `F.incomeMine`, used by the shares page and the Portfolio.
+- **The circle sits higher.** The broker and investment lines moved under the "Where your money is" ring.
+
+Also: the staff console confirms every save again (the list used to redraw over its own message), and one refused
+request no longer signs a member out - FTM waits, tries three times, and never signs anybody out while they are
+offline. That one was costing sign-ups quietly: a member thrown back to the login screen mid-session often does not
+come back.
+
+Applies to all accounts, past and future: yes
+
 ## DONE - every button now says what it does, 18 December 2026
 
 The owner's rule of 17 December ("Each one takes you straight to a section that's active or activates it, not to

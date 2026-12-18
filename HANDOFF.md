@@ -331,6 +331,62 @@ a full stop is prose, not a label (so "See each day's profit and loss on your ac
 is allowed because it is the name of a Community tab, not a promise to explain. A label longer than 90
 characters is prose too and is skipped.
 
+## 00A3. The Portfolio tells the truth about every figure (18 December 2026)
+
+The owner opened the Portfolio and found four figures that were not his.
+
+1. **"This 8,571, why does it show for everyone?"** `ftm-app.js` seeded `F.invest.investments` with two demo rows
+   (INV-1042 5,000 and INV-1187 3,000) so the Investment page had something to draw. The Portfolio read that same
+   list, so every member was shown a payable investment that was not theirs, and one member's total read five
+   figures against a real trading balance in the hundreds. Opening the Investment page swapped the real (empty) list in, which
+   is why the figure disappeared after visiting it and coming back.
+   Fixed: the seed is now `F.invest.sample`, `investments` starts empty, `F._ivSample` points at the sample, and
+   `F.investMetrics(list)` takes the list to count. The Portfolio fetches the member's own investments in `load()`
+   (`F.remote.fetchInvestments()`, cached on `F.invest.live`) and counts only `S.inv`. Nothing in the Portfolio
+   reads the global list any more.
+2. **"For my FTM shares, it says 0.0%. It should show my percentage of earnings."** With no shareholder row on the
+   login the row printed `0.00%`. Now a login with no holder row says "Your shares - None on this login" and
+   "Own a part of FTM."; a holder sees their share, **their part of FTM income** (groupPct x slicePct) and what
+   the shares are worth.
+3. **Income, not revenue.** The owner: *"when we receive income, not revenue, income ... So inside, for instance, a
+   500 euro subscription for a year, how much is our income inside there, or profits? So it is from there, the
+   profit that principal shareholders get 10% of."* The 10% and 5% were being taken from gross payments.
+   Now: `Fin.spent(items, from, to)` walks every cost over the window (a cost runs from `since`/`added`/the budget
+   date to `until` or the end of the window; a one-off counts once, on its day; a planned cost counts nothing), and
+   `Fin.paidOut(admin)` adds the salaries FTM has really paid, from each team row's `paid` list - money and dates
+   only, never a name. `Rev.income(admin, from, to)` returns `{inCur, costCur, payments, first, from, to}` and
+   `api/v1/shares.js` hands it to the client with the group's percentage and the member's slice.
+   One formula for both places: `F.incomeMine(inc, conv)` in ftm-app.js, used by the Portfolio (`incomeOf`, with the
+   fx it already loads) and by the shares pop-up (`incBlock`, which now loads `/api/v1/fx` itself through
+   `incFxLoad`). The pop-up shows four tiles: money taken in (per currency, as it came in), what it cost to run,
+   FTM income, and your part.
+4. **The circle sits higher.** The two "Auto Trading sits with your broker" / "Your investment has its own page"
+   buttons left `takeOut()` for their own `elsewhere(ivAv)` and now render inside the "Where your money is" card,
+   under the ring and its legend.
+
+Also in this round:
+
+- **The staff console confirmed nothing.** `teamList()` rewrote `box.innerHTML` straight after `flash(o, ...)`, so
+  the "salary set" message the owner was looking for was destroyed in the same tick. `teamList(msg, bad)` now
+  carries the message into the list it has just drawn, and every save (`team_pay`, `team_paid`, `team_job`,
+  `team_add`, `team_remove`) passes it instead of flashing first.
+- **"Why this thing is always logging out and in?"** One 401 from the engine called `liveExpired()`, which made one
+  forced `refreshSession()` and signed the member out if that single call came back empty. A network blink is not
+  proof a login is over. `liveExpired(n)` now tries three times (0s, 2.5s, 6s), never signs anybody out while
+  `navigator.onLine` is false, and `F._expiring` stops two refused requests starting two sign-outs.
+- The FTM staff row stays on the page for everyone (owner, 15 December: "if you are a paid staff. If not, it shows
+  0") but its Salary line now says "Not set yet" when the person is staff with no salary on their row, so a CEO
+  who has set a salary and sees nothing knows it is the row, not the page.
+
+Tests: `.github/tests/portfolio.js` (the sample never reaches a member, the Portfolio counts its own fetch, the
+cost maths over a year and a month, the buttons under the circle), `.github/tests/own-money.js` (the part of FTM
+income is one figure the portfolio can match), `.github/tests/staff-area.js` (every save says so afterwards),
+`.github/tests/app-script.js` (a session is not ended by one blink).
+
+Still open for the owner: his own shareholder row carries an email that is not the login he uses, which is why the
+shares pop-up still asks him about the early years; and the team row holding his salary has to carry that
+same login email before the Portfolio can show it.
+
 ## 00y. day-music.js must not need ffmpeg (17 December 2026)
 
 The first push of the evening turned "Client area buttons" red on GitHub with
