@@ -22,6 +22,50 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    a few seconds of scrolling. That is a change to the funnel, so nothing was touched. Shall we let social
    visitors see the homepage first?
 
+4. **The first screen never says what FTM is.** The hero reads "Invest Today, Secure Tomorrow" over a photo of
+   a nurse, a pilot and two professionals holding phones, and its only sentence is "Built for busy people:
+   workers, doctors, pilots, students, professionals... anyone". The photo already shows exactly those people,
+   so the one sentence a visitor reads repeats the picture instead of answering what FTM does. A stranger from
+   TikTok sees a slogan and a crowd; "Invest today, secure tomorrow" could be a bank, an insurer or a savings
+   app. The answer comes one screen later ("Your money, working 24/7"), which is one screen too late for
+   somebody who is still deciding whether to scroll. The sub-line could say what it is and keep the welcome in
+   fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
+   is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
+
+## DONE - the best trust sentence we had was written only for Google, 18 December 2026
+
+The sentence that answers a first-time visitor's biggest fear -
+
+    Your money stays with your broker. FTM only places the trades.
+
+- appeared six times in index.html, and every one of them was inside a `<meta>` tag: `description`,
+`og:description` and `twitter:description`. It was written for search results and for link previews. A person
+who actually opened the page never saw it anywhere.
+
+Measured on the live site at 360 px, 390 px and 1280 px, reading the page as a cold visitor arriving from
+TikTok. The first screen says who FTM is for ("workers, doctors, pilots, students, professionals... anyone")
+and the second says what it does ("Your money, working 24/7 / Automate your trading and investments with
+proven strategies."). Neither says where the money sits. For somebody in Lagos or Lisbon deciding whether an
+automated trading service is a scam, that is THE question, and the page left it to a section three screens
+further down ("traded automatically in your own account") in small supporting type.
+
+The sentence now sits in gold under "Automate your trading and investments with proven strategies.", in the
+section where the visitor is already asking it. Nothing else changed: no price, no plan, no figure, no claim
+about results. The wording is the one already published in the meta tags, so it is not a new claim.
+
+It was live in all 50 languages the moment it went live in English without a single new translation: the whole
+sentence was already translated in every `i18n/<code>.json` from the meta description, so keeping it as ONE
+string instead of splitting it into two spans left the checker at "0 strings missing". Splitting it would have
+needed 49 hand-written halves and a sentence-boundary guess in Chinese, Japanese, Thai, Hindi, Burmese, Khmer
+and Amharic.
+
+Checked: 360, 390 and 1280 px (two balanced lines, the break falls at the sentence, nothing past its box, no
+sideways scroll), gold on every width - the first attempt put the rule inside an existing
+`@media (max-width:760px)` block, so it was invisible on laptops until it was moved to the top level -
+first-screen rebuilt, scripts parse, translation checker 0 missing, 188 CI tests green.
+
+How we measure it: sign-ups from ig/tt/yt/li/tg in the staff console, against the days before.
+
 ## DONE - the client area was getting heavier the longer a member stayed, 18 December 2026
 
 Measured on a 390 px phone at four times the CPU slowdown. Opening the client area blocked the main thread for

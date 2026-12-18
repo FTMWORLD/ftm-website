@@ -1342,5 +1342,9 @@
  {
   "on": "2026-12-18",
   "what": "Your phone does about half the work while you are in your client area: the moving parts of the home page are now held still behind it, instead of being drawn for nobody. The Ask here button keeps its gentle movement."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The home page now says plainly, where everyone can read it, that your money stays with your broker and FTM only places the trades. Until today that sentence existed only in the hidden text search engines read."
  }
 ]

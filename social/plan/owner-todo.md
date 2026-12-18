@@ -349,3 +349,9 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   dashboard is bigger; the Portfolio opens with "What FTM holds for you" instead of repeating the line above it;
   and Subscribe and earn goes straight to "Take my place". Please open the client area on your phone and tell me
   the next places that still look wrong - one line each is enough, I will fix them in order.
+- ⬜ **New: may the first screen say what FTM MACHINE does? (18 Dec 2026).** Your hero line is "Invest Today,
+  Secure Tomorrow" over the photo of the nurse, the pilot and the two professionals, and the sentence under it
+  is "Built for busy people: workers, doctors, pilots, students, professionals… anyone". The photo already shows
+  those people, so that sentence repeats the picture, and the first screen never says what FTM actually does.
+  A stranger from TikTok has to scroll one more screen to find out. I did not touch it because it is your
+  positioning. Answer with one line: **"leave the hero as it is"** or **"say what FTM MACHINE does"**.
