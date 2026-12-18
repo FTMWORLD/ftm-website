@@ -3338,8 +3338,7 @@
         if(v && v.hidden){ drawn[name]=false; return; }
         want.push(name);
       });
-      want.forEach(function(n){ if(rq.indexOf(n)<0) rq.push(n); });
-      queueDraw([]);
+      want.forEach(function(n){ var i=rq.indexOf(n); if(i>=0) rq.splice(i,1); forceDraw(n); });
     };
 
     var VIEW_ORDER=['metrics','accounts','perf','calendar','sessions','board','community','charts'];

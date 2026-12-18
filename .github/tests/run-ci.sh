@@ -6,8 +6,11 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 PORT=8765; JOBS=${JOBS:-4}
 if ! curl -s -o /dev/null "http://localhost:$PORT/index.html"; then python3 -m http.server $PORT --bind 127.0.0.1 >/dev/null 2>&1 & SRV=$!; sleep 2; fi
 LOG=$(mktemp -d)
-awk '/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f&&/^ *(bash \.github\/tests\/retry-flake\.sh )?node \.github\/tests\//{sub(/^ +/,"");print}' .github/workflows/buttons.yml > "$LOG/cmds"
+# Every line of the step that runs a test, not only the ones that start with "node": the 30-account
+# stats fuzz begins with its own time zone and seed, and was slipping through (18 December 2026).
+awk '/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f&&/node \.github\/tests\//{sub(/^ +/,"");print}' .github/workflows/buttons.yml > "$LOG/cmds"
 one() { local c="$1" name; name=$(basename "$(echo "$c" | tr ' ' '\n' | grep -m1 '\.js$')" .js)
+  if [ "$(grep -c "tests/$name\.js" "$LOG/cmds")" -gt 1 ]; then name="$name-$(printf '%s' "$c" | md5sum | cut -c1-4)"; fi
   if timeout 600 bash -c "$c" >"$LOG/$name.log" 2>&1; then echo "ok      $name"; else echo "FAILED  $name"; echo "$name" >> "$LOG/failed"; fi; }
 export -f one; export LOG
 # Tests that measure milliseconds or seconds fail when several browsers share the CPU (view-speed read

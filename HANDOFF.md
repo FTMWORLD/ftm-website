@@ -2074,3 +2074,23 @@ batch were: eight block comments left in index.html and ftm-staff.js; `.lbl-slim
 every pop-up outside the client area and freezing its entry transform 14 px low (it is now scoped to
 `#top`, the footer and the risk line, and `app-speed.js` checks no overlay is ever frozen); and the
 menu test still expecting the old four-item Dashboard group.
+
+## 00B0 What run-ci.sh was not running (18 December 2026)
+
+GitHub turned the 18 December push red on 20 checks of `stats-fuzz.js` ("Month by month in %" still
+showing money after the unit was switched), while `bash .github/tests/run-ci.sh` said 186 of 186 green.
+Two things were wrong, and both are fixed:
+
+- **The local runner read only the lines of the CI step that begin with `node` or with
+  `retry-flake.sh node`.** The 30-account fuzz line begins with its own time zone and seed
+  (`Z=(…); FUZZ_TZ=… node .github/tests/stats-fuzz.js 30 …`), so it was never run here, and neither was
+  `YT_DIV=0 node .github/tests/year-table.js`. The awk now takes every line that runs a test, and a
+  basename used twice gets four characters of the command's md5 after it. The suite is 188 locally.
+- **`F.redrawAllViews` had been made lazy** with the rest of the drawing work, so a switch between money
+  and % queued the eight sections one per 16 ms. On a slower machine the table was still in money when it
+  was read. It draws synchronously again: a member asking for % must see % at once. The staged drawing
+  stays where it belongs, on the first opening of the client area, and the real speed fix (the chart
+  wiring its listeners once instead of on every redraw) is untouched.
+
+Reproduce the CI run exactly with `FUZZ_TZ=America/New_York node .github/tests/stats-fuzz.js 30 62`
+(6,835 checks on 30 accounts).
