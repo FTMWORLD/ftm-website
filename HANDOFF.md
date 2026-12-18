@@ -331,6 +331,47 @@ a full stop is prose, not a label (so "See each day's profit and loss on your ac
 is allowed because it is the name of a Community tab, not a promise to explain. A label longer than 90
 characters is prose too and is skipped.
 
+## 00A4. One member's figures never reach another's page (18 December 2026)
+
+The owner signed into a member's account and her Portfolio showed a shareholding, a part of FTM income and a
+six-figure share value. None of it was hers; all of it belonged to the account he had been signed into before. *"Are we seeing figures that are not meant for someone
+else in somebody else's portfolio?"*
+
+The server was right: `/api/v1/shares` matches on the login email and returned `holder: null` for her. The page was
+wrong, in two layers:
+
+1. **The Portfolio's store was never cleared.** `var S={...}` in the Portfolio's IIFE held the shares, pay,
+   affiliate, prop, earn and payout answers, with `S.asked` so `load()` ran once. Signing into a second account in
+   the same tab left every one of those answers in place. The prop section had the same shape (`S.acct`, `S.order`).
+2. **Drawn views were never rebuilt.** `drawn[name]` in ftm-app.js marks a view as rendered. A second member in the
+   same tab got the first member's DOM back untouched, because `draw()` returns early on a drawn view.
+
+The rule now, in one place: a per-member store is stamped with the member it belongs to and dropped the moment that
+changes.
+- `F.whoseData()` is the signed-in email, lower case. `F.forget(fn)` registers a store, `F.forgetAll()` drops them
+  all and also clears `F.invest`. It runs on sign-out and when a session ends.
+- `fresh()` in ftm-app.js runs at the top of `draw()` and `redrawAllViews()`: when `F.whoseData()` differs from
+  `F._drawnFor` it calls `forgetAll()` and marks every view undrawn, so the whole client area is rebuilt for the new
+  member. This covers every view, not only the Portfolio.
+- The Portfolio and the prop section also check their own stamp in `renderPort` / `renderProp`, so they are right
+  even if something reaches them another way.
+- `api/v1/shares.js` sets `Cache-Control: private, no-store` before any answer, not only the holder one.
+
+Any new per-member store must call `F.forget(...)` and carry its own `em` stamp, or it will leak the same way.
+
+Also in this round, from the same message:
+
+- **The total is live and green** (owner: *"that amount there should always be green and be floating ... it's an
+  equity"*). `.po-tot b` is #4ade9b with a `po-live` mark beside the currency, and it flashes up or down whenever the
+  figure moves, which it does on every live refresh because it is the equity of the member's own accounts.
+- **Take money out carries the trading account** (owner: *"their trading money should also reflect in the money that
+  can be taken out ... we advise them to not take more than 50%"*). The headline is what they could take today: what
+  FTM holds, plus half the trading equity, plus anything available in the investment, with one line each saying where
+  it comes from and how it is taken. The request form still only asks for the part FTM holds, and the server still
+  recomputes that itself.
+
+Tests: the switching-member block and the three source checks at the end of `.github/tests/portfolio.js`.
+
 ## 00A3. The Portfolio tells the truth about every figure (18 December 2026)
 
 The owner opened the Portfolio and found four figures that were not his.

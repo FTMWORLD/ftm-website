@@ -6857,7 +6857,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=14ec12f02b"></script>
+<script src="/ftm-app.js?v=ade364118e"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -8405,6 +8405,7 @@ tick();setInterval(tick,5000);})();
     sell(buy,em);
   }
   var own=null;
+  try{ if(window.FTM&&FTM.forget) FTM.forget(function(){ own=null; }); }catch(e){}
   function money(v,c){ var sym=c==='USD'?'$':c==='GBP'?'£':c==='NGN'?'₦':'€'; return sym+(+v).toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); }
   function sumBy(L){ var t={}; L.forEach(function(x){ if(x.amount!=null) t[x.cur||'EUR']=(t[x.cur||'EUR']||0)+(+x.amount); }); var k=Object.keys(t); return k.length?k.map(function(c){ return money(Math.round(t[c]*100)/100,c); }).join(' + '):'—'; }
   function day(d){ if(!d) return '—'; var m=String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); try{ if(m) return new Date(+m[1],+m[2]-1,+(m[3]||1)).toLocaleDateString(window.FTM_LOCALE||undefined,m[3]?{day:'numeric',month:'short',year:'numeric'}:{month:'long',year:'numeric'}); }catch(e){} return d; }
@@ -8742,7 +8743,14 @@ tick();setInterval(tick,5000);})();
 .po-hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.26),transparent 68%)}
 .po-hero h3{margin:0 0 2px;font-size:15px;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:.04em;text-transform:uppercase}
 .po-tot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
-.po-tot b{font-size:40px;letter-spacing:-.03em;line-height:1.05}
+.po-tot b{font-size:40px;letter-spacing:-.03em;line-height:1.05;color:#4ade9b;transition:color .5s ease}
+.po-tot b.po-up{animation:poUp .9s ease}
+.po-tot b.po-dn{animation:poDn .9s ease}
+@keyframes poUp{0%{color:#fff;transform:translateY(3px)}40%{color:#7cf3bd}100%{color:#4ade9b;transform:none}}
+@keyframes poDn{0%{color:#fff;transform:translateY(-3px)}40%{color:#ffb4ba}100%{color:#4ade9b;transform:none}}
+.po-live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:rgba(255,255,255,.78);font-style:normal}
+.po-live i{width:7px;height:7px;border-radius:50%;background:#4ade9b;animation:poBeat 2.2s ease-in-out infinite}
+@keyframes poBeat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
 .po-tot i{font-style:normal;font-size:14px;color:rgba(255,255,255,.72)}
 .po-sub{margin:12px 0 0;display:flex;gap:22px;flex-wrap:wrap;position:relative;z-index:1}
 .po-sub div{font-size:13px;color:rgba(255,255,255,.72)}
@@ -8786,6 +8794,11 @@ tick();setInterval(tick,5000);})();
 .po-wmsg{margin:10px 0 0;font-size:12.5px;color:#5a6a86}
 .po-wmsg.bad{color:#9b1c25}.po-wmsg.ok{color:#166534}
 .po-wnote{margin:10px 0 0;font-size:12.5px;color:#5a6a86}
+.po-wdp{display:grid;gap:8px;margin:0 0 13px}
+.po-wdp div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:9px 11px;border:1px solid #e6ebf4;border-radius:11px;background:#f7f9fd}
+.po-wdp span{font-size:13px;color:#0b1640;font-weight:600;min-width:0}
+.po-wdp b{font-size:15px;color:#0b1640;letter-spacing:-.01em;justify-self:end}
+.po-wdp small{grid-column:1/-1;font-size:11.5px;color:#5a6a86;margin-top:-2px}
 .po-wbk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:14px 0 0;padding:11px 13px;border:1px solid rgba(11,20,64,.12);border-radius:13px;background:#f6f8fc;font:inherit;font-size:12.5px;font-weight:600;color:#1a2246;cursor:pointer;text-align:left}
 .po-wbk:hover{border-color:rgba(37,71,208,.35);background:#eef2fb}
 .po-wbk i{font-style:normal;font-weight:700;color:#2547d0}
@@ -9267,7 +9280,11 @@ html.ed-playing{overflow:hidden}
   function F(){ return window.FTM||{}; }
   function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var S={fx:null,shares:null,aff:null,orders:null,stars:null,ed:null,pay:null,inv:null,asked:false};
+  function meNow(){ try{ var f=F(); return f.whoseData?f.whoseData():''; }catch(e){ return ''; } }
+  function blank(em){ return {fx:null,shares:null,aff:null,orders:null,stars:null,ed:null,pay:null,po:null,inv:null,asked:false,em:em}; }
+  var S=blank(meNow());
+  function wipe(){ var fx=S.fx; S=blank(meNow()); S.fx=fx; }
+  try{ if(F().forget) F().forget(wipe); }catch(e){}
   var ICON={
     auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>',
     invest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7h6a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>',
@@ -9314,6 +9331,7 @@ html.ed-playing{overflow:hidden}
       if(e==null||b==null){ miss=true; return; }
       eq+=e; bal+=b; held++; });
     if(!held) miss=false;
+    S.autoEq=miss?null:eq;
     out.push({k:'auto',n:tr('Auto Trading'),v:miss?null:eq,c:'#2547d0',d:tr('Your own trading account'),
       s:[[tr('Balance'),mShort(miss?null:bal)],[tr('Accounts'),String(acc.length)]],go:function(){ if(f.showView) f.showView('accounts'); }});
 
@@ -9380,18 +9398,27 @@ html.ed-playing{overflow:hidden}
 
   var ERRP={PICK_A_NETWORK:'Choose how you want to be paid.',BAD_ADDRESS:'That address does not fit the network you chose.',ENTER_AN_AMOUNT:'Enter the amount you want.',TOO_MUCH:'You can take out {} right now.'};
   function broker(){ var a=document.getElementById('dxWithdraw'); var u=a&&(a.dataset.broker||a.getAttribute('href')); return (u&&u!=='#')?u:''; }
+  function part(name,v,note){
+    return '<div><span>'+esc(name)+'</span><b'+figAttr(v,name)+'>'+esc(mShort(v))+'</b><small>'+esc(note)+'</small></div>';
+  }
   function takeOut(ivAv){
     var po=S.po, rdy=po?+po.ready||0:0, nets=(po&&po.networks)||{};
+    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdy+half+(ivAv>0?ivAv:0);
     var opts=Object.keys(nets).map(function(k){ return '<option value="'+esc(k)+'">'+esc(nets[k].name)+'</option>'; }).join('');
     var bk=broker(), q=(S.po&&S.po.requests||[]).filter(function(r){ return r.state==='open'; }).length;
     return '<div class="po-card po-wd"><h4>'+esc(tr('Take money out'))+'</h4>'
-      +'<div class="po-wdr"><b class="fz-nw'+(mShort(rdy)===m(rdy)?'':' fz-on" data-full="'+esc(m(rdy))+'" data-label="'+esc(tr('Take money out')))+'">'+esc(mShort(rdy))+'</b><span>'+esc(tr('ready for you'))+'</span></div>'
+      +'<div class="po-wdr"><b class="fz-nw'+(mShort(all)===m(all)?'':' fz-on" data-full="'+esc(m(all))+'" data-label="'+esc(tr('Take money out')))+'">'+esc(mShort(all))+'</b><span>'+esc(tr('ready for you'))+'</span></div>'
+      +(all>0?'<div class="po-wdp">'
+        +(rdy>0?part(tr('From FTM'),rdy,tr('Ask for it below')):'')
+        +(half>0?part(tr('From your trading account'),half,tr('Up to half, as we advise')):'')
+        +(ivAv>0?part(tr('From your investment'),ivAv,tr('On its own page')):'')
+      +'</div>':'')
       +(rdy>0?'<div class="po-wdf">'
         +'<label><span>'+esc(tr('Amount'))+'</span><input type="number" id="poAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>'
         +'<label><span>'+esc(tr('Pay me in'))+'</span><select id="poNet">'+opts+'</select></label>'
         +'<label class="po-wfull"><span>'+esc(tr('Your wallet'))+'</span><input type="text" id="poAddr" autocomplete="off" spellcheck="false" placeholder="T… / 0x… / bc1…"></label>'
         +'<button type="button" class="btn btn-red po-wgo" id="poGo">'+esc(tr('Send my request'))+'</button></div>'
-        :'<p class="po-wnote">'+esc(tr('Your earnings appear here the moment they are yours to take.'))+'</p>')
+        :(all>0?'':'<p class="po-wnote">'+esc(tr('Your earnings appear here the moment they are yours to take.'))+'</p>'))
       +'<p class="po-wmsg" id="poMsg" hidden aria-live="polite"></p>'
       +(q?'<p class="po-wnote">'+esc(tr('{} on the way to you.').replace('{}',q+' '+tr(q===1?'request':'requests')))+'</p>':'')
       +'</div>';
@@ -9424,7 +9451,7 @@ html.ed-playing{overflow:hidden}
     }).join('');
     V.innerHTML='<div class="po-wrap">'
       +'<div class="po-hero"><h3>'+esc(tr('Everything you have with FTM, in one place.'))+'</h3>'
-      +'<div class="po-tot"><b'+figAttr(tot,tr('Portfolio'))+'>'+esc(mShort(tot))+'</b><i>'+esc(ccy())+'</i></div>'
+      +'<div class="po-tot"><b'+figAttr(tot,tr('Portfolio'))+'>'+esc(mShort(tot))+'</b><i>'+esc(ccy())+'</i><em class="po-live"><i></i>'+esc(tr('Live'))+'</em></div>'
       +'<div class="po-sub">'
         +'<div>'+esc(tr('Income'))+'<b>'+money.length+'</b></div>'
         +(put!=null?'<div>'+esc(tr('Invested'))+'<b>'+esc(mShort(put))+'</b></div>':'')
@@ -9439,6 +9466,12 @@ html.ed-playing{overflow:hidden}
       +'</div>'
       +'<p class="po-note">'+esc(tr('Each part keeps its own figures and its own rules. This page only adds them up.'))+'</p>'
       +'</div>';
+    var tb=V.querySelector('.po-tot b');
+    if(tb&&S.lastTot!=null&&Math.abs(tot-S.lastTot)>0.004){
+      var up=tot>S.lastTot; tb.classList.add(up?'po-up':'po-dn');
+      setTimeout(function(){ tb.classList.remove('po-up','po-dn'); },950);
+    }
+    S.lastTot=tot;
   }
 
   function load(){
@@ -9496,7 +9529,7 @@ html.ed-playing{overflow:hidden}
   });
 
   window.FTM=window.FTM||{};
-  window.FTM.renderPort=function(){ render(); if(!S.asked){ S.asked=true; load(); } };
+  window.FTM.renderPort=function(){ if(S.em!==meNow()) wipe(); render(); if(!S.asked){ S.asked=true; load(); } };
 })();</script>
 
 <script>(function(){
@@ -9601,7 +9634,10 @@ html.ed-playing{overflow:hidden}
   var STYLE=[{k:'cons',n:'Conservative',use:40},{k:'bal',n:'Balanced',use:60},{k:'grow',n:'Growth',use:80}];
   var PAY={'100':'https://buy.stripe.com/3cI8wOfyr7Jq3t80Be7wA0o','200':'https://buy.stripe.com/4gM3cu85ZbZG4xc1Fi7wA0p'};
   var AFF_MIN=1000;
-  var S={size:'200',style:'bal',stand:null,acct:null,order:null,asked:false};
+  var S={size:'200',style:'bal',stand:null,acct:null,order:null,asked:false,em:''};
+  function propMe(){ try{ var f=window.FTM||{}; return f.whoseData?f.whoseData():''; }catch(e){ return ''; } }
+  function propWipe(){ S.acct=null; S.order=null; S.asked=false; S.em=propMe(); }
+  try{ if(window.FTM&&FTM.forget) FTM.forget(propWipe); }catch(e){}
   function api(path,body){
     var F=window.FTM||{}; if(!(F.auth&&F.auth.getAccessToken)) return Promise.reject(new Error('auth'));
     return F.auth.getAccessToken().then(function(tk){
@@ -9775,6 +9811,7 @@ html.ed-playing{overflow:hidden}
   }
   window.FTM=window.FTM||{};
   window.FTM.renderProp=function(){
+    if(S.em!==propMe()) propWipe();
     render();
     standing().then(function(){ render(); if(S.stand&&S.stand.ok&&!S.asked){ S.asked=true; orders().then(render); } });
   };

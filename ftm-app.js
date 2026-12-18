@@ -1070,7 +1070,7 @@
     document.getElementById('appLogout').addEventListener('click',function(){
       app.hidden=true;document.body.style.overflow='';
       try{ sessionStorage.removeItem('ftm_in_app'); }catch(e){}
-      if(window.FTM){ FTM.session=null; FTM._liveLoaded=false; FTM._acctsKnown=false; clearTimeout(FTM._liveRetryT); FTM._liveRetryT=null; FTM._liveFails=0; FTM.refreshing=false; FTM._snapTried=false; FTM._fromSnap=false; FTM._dataAt=null; if(FTM.clearSnaps) FTM.clearSnaps(); if(FTM.resetPlan) FTM.resetPlan(); if(FTM.liveBar) FTM.liveBar(false); }
+      if(window.FTM){ FTM.session=null; if(FTM.forgetAll) FTM.forgetAll(); FTM._liveLoaded=false; FTM._acctsKnown=false; clearTimeout(FTM._liveRetryT); FTM._liveRetryT=null; FTM._liveFails=0; FTM.refreshing=false; FTM._snapTried=false; FTM._fromSnap=false; FTM._dataAt=null; if(FTM.clearSnaps) FTM.clearSnaps(); if(FTM.resetPlan) FTM.resetPlan(); if(FTM.liveBar) FTM.liveBar(false); }
       window.__ftmWelcomed=0;
       if(LIVE) window.FTM.auth.signOut().catch(function(e){console.warn('FTM.auth: sign out failed:',e);});
     });
@@ -2175,7 +2175,7 @@
       if(navigator.onLine===false){ F._expiring=false; F._liveFails=F._liveFails||1; liveLog('session_wait','offline'); return; }
       A.getAccessToken(true).then(function(t){ if(t){ F._expiring=false; liveRetry(); return; }
         if(tries<2){ liveLog('session_wait','refresh '+(tries+1)); setTimeout(function(){ liveExpired(tries+1); },tries?6000:2500); return; }
-        F._expiring=false; F._liveEnded=true; liveLog('session_end','refresh failed'); var mail=F.session&&F.session.email; F.session=null; try{ A.signOut(); }catch(e){}
+        F._expiring=false; F._liveEnded=true; liveLog('session_end','refresh failed'); var mail=F.session&&F.session.email; F.session=null; try{ if(F.forgetAll) F.forgetAll(); }catch(e){} try{ A.signOut(); }catch(e){}
         try{ sessionStorage.removeItem('ftm_in_app'); }catch(e){} var app=document.getElementById('appView'); if(app) app.hidden=true; document.documentElement.classList.remove('app-open');
         var l=document.querySelector('.js-login'); if(l) l.click(); setTimeout(function(){ var em=document.getElementById('authEmail'); if(em&&mail&&!em.value) em.value=mail; var er=document.getElementById('authError'); if(er){ er.classList.remove('ok'); er.textContent=(window.I18NE&&I18NE.t?I18NE.t('Your session has ended. Log in again to see your account.'):'Your session has ended. Log in again to see your account.'); er.hidden=false; } },300); });
     }
@@ -3310,11 +3310,20 @@
         console.error('FTM: '+name+' failed to render, other sections unaffected:', e);
       }
     }
-    function draw(name){ if(!drawn[name]) forceDraw(name); var i=rq.indexOf(name); if(i>=0) rq.splice(i,1); }
+    function draw(name){ fresh(); if(!drawn[name]) forceDraw(name); var i=rq.indexOf(name); if(i>=0) rq.splice(i,1); }
     var drawn={metrics:true};
+    function fresh(){
+      var em=F.whoseData?F.whoseData():'';
+      if(F._drawnFor===em) return;
+      F._drawnFor=em;
+      try{ if(F.forgetAll) F.forgetAll(); }catch(e){}
+      Object.keys(drawn).forEach(function(k){ if(k!=='metrics') drawn[k]=false; });
+    }
+    F.freshForMember=fresh;
 
     var rq=[], rqT=null;
     F.redrawAllViews = function(){
+      fresh();
       Object.keys(drawn).forEach(function(name){
         if(name==='metrics') return;
         var v=document.querySelector('.app-view[data-view="'+name+'"]');
@@ -4406,6 +4415,10 @@
       for(var j=0;j<s.length;j++){ if(s[j].t<=time)r=s[j].v; else break; }
       return r;
     }
+    F.whoseData=function(){ try{ var se=F.session; return (se&&se.email)?String(se.email).toLowerCase():''; }catch(e){ return ''; } };
+    F.forget=function(fn){ if(typeof fn==='function') (F._forget=F._forget||[]).push(fn); };
+    F.forgetAll=function(){ (F._forget||[]).forEach(function(fn){ try{ fn(); }catch(e){} });
+      try{ if(F.invest){ F.invest.live=null; F.invest.investments=[]; F.invest._loaded=false; F._ivSample=null; } }catch(e){} };
     F.incomeMine=function(inc,conv){
       if(!inc) return null;
       var cv=conv||function(v){ return v; }, miss=false, got=false;

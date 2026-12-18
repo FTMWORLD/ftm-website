@@ -256,6 +256,61 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     ok(!errs.length, 'small phone: no script errors ' + (errs[0] || ''));
     await c.close();
   }
+  /* Owner 18 December 2026: "I log into Tana's account ... it's saying your share ... She doesn't have that.
+     Those are figures from another account. Are we seeing figures that are not meant for someone else in somebody else's
+     portfolio?" The page kept its answers in one module-level store that nothing ever cleared, so signing into a
+     second account in the same tab showed the first member's shares, pay, commission and prop. Every per-member
+     store is now stamped with the member it belongs to and dropped the moment that changes. */
+  {
+    const errs = [];
+    const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await c.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
+    let who = 'ceo@ftm.com';
+    const SHARE_A = { ok: true, holder: { name: 'A', group: 'principal', share: 42, since: '2021-01' },
+      income: { inCur: { EUR: 240000 }, costCur: {}, groupPct: 10, slicePct: 42, payments: 40 },
+      payouts: [], prices: [{ year: 2026, price: 5357, cur: 'EUR' }] };
+    await p.route('**/api/v1/**', r => {
+      const u = r.request().url(), J = o => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
+      if (/\/fx(\?|$)/.test(u)) return J(FX);
+      if (/\/customer\/accounts(\?|$)/.test(u)) return J(ACC);
+      if (/\/shares/.test(u)) return J(who === 'ceo@ftm.com' ? SHARE_A : { ok: true, holder: null });
+      if (/\/customer\/pay(\?|$)/.test(u)) return J(who === 'ceo@ftm.com'
+        ? { ok: true, staff: true, salary: { amount: 1234, cur: 'EUR', cycle: 'month' }, paid: [], byCur: {} }
+        : { ok: true, staff: false, salary: null, paid: [], byCur: {} });
+      if (/\/affiliate/.test(u)) return J({ ok: true, stats: { payable: 0, total: 0, currency: 'EUR' } });
+      if (/\/customer\/payout(\?|$)/.test(u)) return J({ ok: true, ready: 0, parts: {}, open: 0, requests: [], networks: { TRC20: { name: 'USDT \u00b7 TRON (TRC-20)', coin: 'USDT' } } });
+      return J({ ok: true });
+    });
+    await p.goto(BASE + '/?preview=split', { waitUntil: 'load' });
+    await p.waitForTimeout(900);
+    const open = (em) => p.evaluate((e) => { const F = window.FTM;
+      F.auth = Object.assign(F.auth || {}, { ready: () => true, getAccessToken: () => Promise.resolve('t'), signOut: () => Promise.resolve() });
+      F.session = { email: e, products: ['auto'], name: 'X' };
+      const a = document.getElementById('appView'); if (a) { a.hidden = false; a.style.display = ''; }
+      F.showView('port'); }, em);
+    const shares = () => p.evaluate(() => { const r = document.querySelector('#portView .po-row[data-go="shares"]'); return r ? r.textContent.replace(/\s+/g, ' ') : ''; });
+    const staff = () => p.evaluate(() => { const r = document.querySelector('#portView .po-row[data-go="staff"]'); return r ? r.textContent.replace(/\s+/g, ' ') : ''; });
+    await open('ceo@ftm.com'); await p.waitForTimeout(2200);
+    const a1 = await shares(), s1 = await staff();
+    ok(/42\.00%/.test(a1), 'the first member sees their own shareholding (' + a1.slice(0, 90) + ')');
+    ok(/1,234/.test(s1), 'and their own salary (' + s1.slice(0, 90) + ')');
+    who = 'tana@ftm.com';
+    await open('tana@ftm.com'); await p.waitForTimeout(2200);
+    const a2 = await shares(), s2 = await staff();
+    ok(!/42\.00%/.test(a2) && !/4\.20%/.test(a2), 'the next member never sees the first one\u2019s shareholding (' + a2.slice(0, 110) + ')');
+    ok(!/1,234/.test(s2), 'nor the first one\u2019s salary (' + s2.slice(0, 90) + ')');
+    ok(!errs.length, 'switching member: no script errors ' + (errs[0] || ''));
+    await c.close();
+  }
+  /* Owner 18 December 2026: "their trading money should also reflect in the money that can be taken out. And we
+     advise them to not take more than 50%." */
+  ok(/half=Math\.max\(0,Math\.round\(\(\(S\.autoEq\|\|0\)\/2\)/.test(idx), 'Take money out carries half of the trading account');
+  ok(/po-tot b\{[^}]*color:#4ade9b/.test(idx), 'the total everything-you-have figure is green');
+  ok(/po-up/.test(idx) && /po-live/.test(idx), 'and it moves when the figure moves, with a live mark');
+  ok(/F\.forgetAll=function/.test(app) && /FTM\.session=null; if\(FTM\.forgetAll\) FTM\.forgetAll\(\)/.test(app),
+    'signing out drops every figure the page was holding');
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PORTFOLIO OK');
   process.exit(fails ? 1 : 0);

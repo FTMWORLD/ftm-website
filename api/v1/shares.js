@@ -21,6 +21,7 @@ module.exports = async function handler(req, res) {
   if (!user || !user.email) return res.status(401).json({ ok: false, error: 'UNAUTHENTICATED' });
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(200).json({ ok: true, holder: null });
   try {
+    res.setHeader('Cache-Control', 'private, no-store');
     const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
     const d = await board.get(admin), me = String(user.email).toLowerCase();
     const mine = (d.holders || []).filter(h => h.email && String(h.email).toLowerCase() === me);
@@ -40,7 +41,6 @@ module.exports = async function handler(req, res) {
       const inc = await Rev.income(admin);
       if (inc) income = Object.assign({}, inc, { group, groupPct, groupName: board.groupName(group, Fin.SPLIT), slicePct });
     } catch (e) { console.error('FTM shares income:', e.message); }
-    res.setHeader('Cache-Control', 'private, no-store');
     return res.status(200).json({ ok: true, holder: {
       name: h0.name, group, share, since, serial: mine.map(h => h.serial).filter(Boolean).join(', '), role: h0.role || '', unit: h0.unit || '',
       lost: lost > 0 ? lost : null, lostCur: lost > 0 ? (mine.filter(h => +h.lost > 0)[0] || {}).lostCur || 'EUR' : null

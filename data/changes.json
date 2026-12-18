@@ -1246,5 +1246,9 @@
  {
   "on": "2026-12-18",
   "what": "The Portfolio now counts only what you really hold: the investment figure is your own, it no longer changes when you look at the Investment page, and FTM shares show your part of FTM income after the costs of the same days. Every row opens its own page, and FTM no longer signs you out when the network blinks."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Your Portfolio total is now live and green: it moves with your open trades, because it is your equity. Take money out also carries half of your trading account, the share we advise you never go beyond, and says where each part comes from."
  }
 ]
