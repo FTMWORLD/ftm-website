@@ -1919,3 +1919,21 @@ recording: a recording is in copyright even where the anthem is not.
   the owner can still pick it in Technicals.
 - Test: `.github/tests/day-music.js`.
 
+
+## 00A5 Every Portfolio row opens the place it belongs to (18 December 2026)
+
+Owner, 18 December: "When I click on shares, it should take me to the shares page also and show, okay, how much
+shares. Every of those places should lead to the page if you click them to show you what you have in them."
+
+Seven of the eight rows already opened the right place. FTM staff opened the trading metrics view, which says
+nothing about anybody's pay. It now opens the staff console (it clicks `.nav-staff`, so the console also lands on
+its own tab; `showView('staff')` is the fallback).
+
+Only people who are on the FTM team have that console, so only their row is a button. For everyone else the row is
+drawn as a flat `div.po-row.po-flat` instead: still there, still showing nothing, but it does not pretend to lead
+anywhere. That keeps both rules at once — own-money.js's "every part of FTM is on the page, every time" and "a part
+with nothing in it shows nothing, it is not hidden", and the 17 December rule that every label names what happens
+when it is tapped. An earlier attempt hid the row for non-staff and own-money.js caught it; the row must stay.
+
+The row's value stays 0 either way: pay already sent to you is not money in hand, so it never enters the total or
+the donut.

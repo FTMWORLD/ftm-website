@@ -1250,5 +1250,9 @@
  {
   "on": "2026-12-18",
   "what": "Your Portfolio total is now live and green: it moves with your open trades, because it is your equity. Take money out also carries half of your trading account, the share we advise you never go beyond, and says where each part comes from."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Every row of your Portfolio now opens the place it belongs to: FTM staff opens the staff console, where your pay record is kept. A part you have nothing in is still listed, so you can see everything FTM offers."
  }
 ]

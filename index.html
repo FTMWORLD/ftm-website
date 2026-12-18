@@ -8770,6 +8770,8 @@ tick();setInterval(tick,5000);})();
 .po-rows{display:grid;gap:10px}
 .po-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:14px;align-items:center;grid-template-areas:"d n v" "d s s";width:100%;text-align:left;background:#fff;border:1px solid rgba(11,20,64,.09);border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
 .po-row:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,20,64,.09);border-color:rgba(37,71,208,.3)}
+.po-row.po-flat{cursor:default}
+.po-row.po-flat:hover{transform:none;box-shadow:none;border-color:rgba(11,20,64,.09)}
 .po-dot{grid-area:d;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
 .po-dot svg{width:19px;height:19px}
 .po-nm{grid-area:n;min-width:0}
@@ -9371,9 +9373,11 @@ html.ed-playing{overflow:hidden}
 
     var sp=null; try{ sp=S.pay; }catch(e){}
     var spv=0; if(sp&&sp.byCur) Object.keys(sp.byCur).forEach(function(c){ var v=conv(sp.byCur[c],c); if(v!=null) spv+=v; });
+    var onTeam=!!(sp&&(sp.staff||spv>0));
     out.push({k:'staff',n:tr('FTM staff'),v:0,c:'#1F3A93',d:tr('Your pay is sent to you, never held here.'),
-      s:[[tr('Salary'),(sp&&sp.salary)?mShort(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):((sp&&sp.staff)?tr('Not set yet'):mShort(0))],
-         [tr('Paid so far'),mShort(spv)]],go:function(){ if(f.showView) f.showView('metrics'); }});
+      s:[[tr('Salary'),(sp&&sp.salary)?mShort(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):(onTeam?tr('Not set yet'):mShort(0))],
+         [tr('Paid so far'),mShort(spv)]],
+      go:onTeam?function(){ var n=document.querySelector('.nav-staff'); if(n){ n.click(); return; } if(f.showView) f.showView('staff'); }:null});
 
     var ed=null; try{ ed=S.ed; }catch(e){}
     out.push({k:'earnday',n:tr('Earn daily'),v:(ed&&ed.joined)?conv(+ed.owed||0,'EUR'):0,c:'#0ea5a0',d:tr('What your daily media support has earned.'),
@@ -9443,11 +9447,11 @@ html.ed-playing{overflow:hidden}
       if(im){ put=conv(im.total,'EUR'); ivAv=conv(im.available,'EUR')||0; } }catch(e){}
     var legend=money.map(function(r){ return '<div><i style="background:'+r.c+'"></i>'+esc(r.n)+'<b>'+esc(pctMode()?pctOf(r.v,tot):mShort(r.v))+'</b></div>'; }).join('');
     var list=rows.map(function(r){
-      return '<button type="button" class="po-row" data-go="'+esc(r.k)+'">'
+      return (r.go?'<button type="button" class="po-row" data-go="'+esc(r.k)+'">':'<div class="po-row po-flat" data-go="'+esc(r.k)+'">')
         +'<span class="po-dot" style="background:'+r.c+'">'+ICON[r.k]+'</span>'
         +'<span class="po-nm"><b>'+esc(r.n)+'</b></span>'
         +'<span class="po-val"><b'+(pctMode()?'':figAttr(r.v))+'>'+esc(r.v==null?'—':(pctMode()?pctOf(r.v,tot):mShort(r.v)))+'</b></span>'
-        +'<span class="po-d">'+esc(r.d)+r.s.map(function(x){ return ' <i>'+esc(x[0])+'\u00a0'+esc(x[1])+'</i>'; }).join('')+'</span></button>';
+        +'<span class="po-d">'+esc(r.d)+r.s.map(function(x){ return ' <i>'+esc(x[0])+'\u00a0'+esc(x[1])+'</i>'; }).join('')+'</span>'+(r.go?'</button>':'</div>');
     }).join('');
     V.innerHTML='<div class="po-wrap">'
       +'<div class="po-hero"><h3>'+esc(tr('Everything you have with FTM, in one place.'))+'</h3>'

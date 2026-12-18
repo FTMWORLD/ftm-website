@@ -130,7 +130,10 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     // A share of the company is not money in hand: 1.5% of a 52,000 share price must never land on this page.
     ok(got.vals.shares != null && got.vals.shares > 500 && got.vals.shares < 2000,
       name + ': FTM shares shows what the shares have earned, not the price of the shares (' + got.vals.shares + ')');
-    ok(got.vals.staff === 0 && got.vals.prop === 0,
+    /* Owner 17 December 2026: "every row must be a figure the member could actually be paid". Pay that has already
+       been sent is not money in hand, so the staff row carries nothing, and someone who is not on the FTM team has
+       no staff row at all. */
+    ok((got.vals.staff === 0 || got.vals.staff == null) && got.vals.prop === 0,
       name + ': pay already sent and FTM\u2019s own prop capital add nothing (' + got.vals.staff + '/' + got.vals.prop + ')');
     /* The master account is everybody's to look at and nobody's to spend: it never enters a member's portfolio,
        and an own account the engine has not priced yet counts at its balance rather than at nothing. */
@@ -311,6 +314,11 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
   ok(/po-up/.test(idx) && /po-live/.test(idx), 'and it moves when the figure moves, with a live mark');
   ok(/F\.forgetAll=function/.test(app) && /FTM\.session=null; if\(FTM\.forgetAll\) FTM\.forgetAll\(\)/.test(app),
     'signing out drops every figure the page was holding');
+  /* Owner 18 December 2026: "when I click on shares, it should take me to the shares page also ... Every of those
+     places should lead to the page if you click them to show you what you have in them." The FTM staff row used to
+     open the trading metrics view, which says nothing about pay. */
+  ok(/k:'staff'[\s\S]{0,420}?nav-staff/.test(idx) && !/k:'staff'[\s\S]{0,420}?showView\('metrics'\)/.test(idx),
+    'the FTM staff row opens the staff console, not the trading figures');
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PORTFOLIO OK');
   process.exit(fails ? 1 : 0);
