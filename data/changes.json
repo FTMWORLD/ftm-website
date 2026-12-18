@@ -1330,5 +1330,9 @@
  {
   "on": "2026-12-18",
   "what": "FTM staff now opens one page per account with every detail of that person: their shares in FTM, their seat, their job and pay, Subscribe and earn, the affiliate programme, FTM prop and the money they took out."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "On a phone every statistics card now lines its period and money/% choices up under its title, the account figure on the dashboard is larger, the Portfolio opens with what FTM holds for you, and Subscribe and earn goes straight to what you can do."
  }
 ]

@@ -2051,3 +2051,26 @@ instead of sixteen; and `html.ftm-in-app` stops everything outside the client ar
 
 **Still for the owner** (social/plan/owner-todo.md): the Instagram bio link, confirming the founding members'
 rows, and whether social visitors should see the homepage before the sign-up panel.
+
+## 00A9 The phone pass after the account page (18 December 2026)
+
+Four things the owner would have seen on his phone, found by taking a screenshot of every client-area
+view at 390 px and looking at them rather than only running the tests:
+
+- **Every statistics card's filters floated on the right of their own line**, leaving a hole under the
+  title. On a phone they now take the whole line and line up with the title
+  (`#appView .pd-row>.pd-ctl{flex:1 0 100%;margin-left:0;justify-content:flex-start}`).
+- **The account figure in the dashboard hero was 28 px** in a band of 86 px. It is now
+  `clamp(30px,9vw,38px)`, so the most important number on the screen reads like one.
+- **The Portfolio hero repeated the page's own subtitle.** It now says what the Portfolio IS -
+  "What FTM holds for you" - and the count beside it is named "Income sources", not "Income".
+- **Subscribe and earn said its own title twice and its subtitle three times.** The hero now carries
+  only "Two ways to earn." and the one line that explains Earn daily, so "Take my place" is on the
+  first screen.
+
+Both new strings are live in all 49 languages. The four CI failures that came out of the 18 December
+batch were: eight block comments left in index.html and ftm-staff.js; `.lbl-slim` clipped at 320 px
+(the label could shrink below its text, so the row now wraps instead); the animation pause reaching
+every pop-up outside the client area and freezing its entry transform 14 px low (it is now scoped to
+`#top`, the footer and the risk line, and `app-speed.js` checks no overlay is ever frozen); and the
+menu test still expecting the old four-item Dashboard group.

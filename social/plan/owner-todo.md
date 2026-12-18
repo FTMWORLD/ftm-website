@@ -338,3 +338,14 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   set their job or set their pay. Each form asks for the six-digit code and shows a green line when it is saved.
   Please open one account and check the figures read the same as that member sees in their own client area.
 
+- ⬜ **New: one question only you can answer about the shares (18 Dec 2026).** When a number is typed for a
+  principal or public shareholder, say 8, the site reads it as **8% of the whole company**. A founding member's
+  figure is worked out differently: the founding members share one pot that is 0.5% of FTM, split by how much
+  each of them put in. So a person who is both is shown 8% + 0.4% = 8.4%. Please confirm this is what you mean,
+  because the other reading ("8% of the 5% that is public" = 0.4% of FTM) would change what every shareholder is
+  told they own. Answer with one line: **"of the whole company"** or **"of the public shares"**.
+- ⬜ **New: the phone went through another pass (18 Dec 2026).** On a phone, every statistics card now lines its
+  period and money/% choices up under its title instead of floating them on the right; the account figure on the
+  dashboard is bigger; the Portfolio opens with "What FTM holds for you" instead of repeating the line above it;
+  and Subscribe and earn goes straight to "Take my place". Please open the client area on your phone and tell me
+  the next places that still look wrong - one line each is enough, I will fix them in order.

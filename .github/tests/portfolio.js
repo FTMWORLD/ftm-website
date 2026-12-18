@@ -168,8 +168,8 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
        and an own account the engine has not priced yet counts at its balance rather than at nothing. */
     ok(got.vals.auto != null && Math.abs(got.vals.auto - (OWN_EQ + OWN_BAL2)) <= 2,
       name + ': Auto Trading is the member\u2019s own accounts only, the FTM master left out (' + got.vals.auto + ' of ' + (OWN_EQ + OWN_BAL2 + MASTER_EQ).toFixed(2) + ')');
-    ok(got.income === String([...Object.keys(got.vals)].filter(k => got.vals[k] > 0).length) && got.incomeLbl === 'Income',
-      name + ': the hero counts the places the money comes from and calls them Income (' + got.incomeLbl + ' ' + got.income + ')');
+    ok(got.income === String([...Object.keys(got.vals)].filter(k => got.vals[k] > 0).length) && got.incomeLbl === 'Income sources',
+      name + ': the hero counts the places the money comes from and names them (' + got.incomeLbl + ' ' + got.income + ')');
 
     // Take money out: only Bitcoin and USDT, and Auto Trading goes to the broker instead.
     ok(got.wd && got.rdy != null, name + ': the Portfolio can take money out, with the ready figure (' + got.rdy + ')');
