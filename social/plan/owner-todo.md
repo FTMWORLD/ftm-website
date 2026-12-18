@@ -301,3 +301,9 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   the year", evening 18:12 "8,572 trades, none by hand", the 20:30 TikTok clip, five stories and Telegram. The
   morning video was built from the November pictures because the ChatGPT images have not arrived. Say "hold" or tell
   me the change any time up to two hours before a post and I change it.
+
+- ⬜ **New: two things on the FTM MACHINE price screen only you can decide (18 Dec 2026).**
+  1. The section never shows a price. A visitor has to tap "Activate FTM MACHINE" to find out what it costs, and
+     most people leave instead of tapping. May I put the lowest plan's price under the button? No price changes.
+  2. "Sale: up to 50% off every plan until 1 January 2028" runs for more than a year, so it reads as the real
+     price rather than a sale. Give it a real end date, or take the line off?

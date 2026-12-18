@@ -2,6 +2,17 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
+
+1. **The FTM MACHINE section never shows a price.** On a 360 px phone the whole pricing screen reads "FTM AUTO
+   TRADING SUBSCRIPTION / FTM MACHINE trades for you / One plan for every market / 24/7 / Activate FTM MACHINE /
+   Pay by card, USDT or Bitcoin". A visitor has to tap the red button to find out what it costs, and most people
+   do not tap a button to learn a price - they leave. Every serious finance house puts a figure on the page
+   ("from X a month"). May we show the lowest plan's price under the button? No price would change.
+2. **"Sale: up to 50% off every plan until 1 January 2028."** A sale that lasts more than a year does not read
+   as a sale; it reads as the real price, and it makes the rest of the page look less serious. Either give it a
+   real end date or take the line off. His decision, so nothing was touched.
+
 ## DONE - every button now says what it does, 18 December 2026
 
 The owner's rule of 17 December ("Each one takes you straight to a section that's active or activates it, not to
