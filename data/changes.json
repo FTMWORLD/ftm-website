@@ -1254,5 +1254,9 @@
  {
   "on": "2026-12-18",
   "what": "Every row of your Portfolio now opens the place it belongs to: FTM staff opens the staff console, where your pay record is kept. A part you have nothing in is still listed, so you can see everything FTM offers."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "On a phone the FTM MACHINE name is never cut in half across two lines any more, and the price screen and the three steps to your account read in fewer, clearer words."
  }
 ]

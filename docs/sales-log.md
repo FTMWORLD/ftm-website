@@ -13,6 +13,36 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    as a sale; it reads as the real price, and it makes the rest of the page look less serious. Either give it a
    real end date or take the line off. His decision, so nothing was touched.
 
+## DONE - the company's own name was being cut in half on every phone, 18 December 2026
+
+Measured on the live site at 360 px with a real browser: the words **FTM MACHINE** were broken across two lines in
+five places, one of them the price screen, which read
+
+    One plan for every market FTM
+    MACHINE trades.
+
+That is the screen where a visitor decides to pay, and the product's name arrives split in two. Four of the five
+were bound with a non-breaking space, which costs nothing and creates no new translation key (the runtime's `norm()`
+and the checker both collapse it). The other two were fixed by writing less:
+
+- The price screen's line is now **"One plan. Every market, every risk profile."** - shorter, no name to split, and
+  it no longer repeats the "All markets and all 3 risk profiles" line directly beneath it. New in all 49 languages.
+- **"How FTM MACHINE works"** could not be bound: held on one line it ran past its box at 360 px, and allowed to
+  wrap it left "works" alone on a line. Shrinking the heading enough to fit would have taken it to 24 px against
+  37 px for every other section title. So it is now **"Your account in three steps"** - the owner's own approved
+  wording (CLAUDE.md, 14 December), shorter, and it leads instead of promising an explanation. The eyebrow above it
+  already says "How it works", so nothing is lost. All 49 languages already had the phrase; `how.title` in
+  `i18n/_keyed_english.json` now points at it.
+
+Guarded by a new check in `.github/tests/phone-lines.js`: at 360 px and 390 px no FTM name may be cut across two
+lines. It caught both of my own first attempts - the bound heading overflowing its box, and a sixth split at 390 px
+that 360 px had not shown.
+
+What it is measured by: sign-ups from the homepage (staff console sources). This is the price screen, so it is the
+screen where polish is worth the most.
+
+Applies to all accounts, past and future: yes
+
 ## DONE - the Portfolio counts only what is really yours, 18 December 2026
 
 The owner went through the Portfolio and found four figures that were not his. All four had one cause each, all in

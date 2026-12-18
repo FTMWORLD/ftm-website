@@ -1937,3 +1937,25 @@ when it is tapped. An earlier attempt hid the row for non-staff and own-money.js
 
 The row's value stays 0 either way: pay already sent to you is not money in hand, so it never enters the total or
 the donut.
+
+## 00A6 The FTM name is never cut across two lines (18 December 2026)
+
+Measured at 360 px on the live site: "FTM MACHINE" broke across two lines in five places, the price screen among
+them ("One plan for every market FTM / MACHINE trades.").
+
+How to bind a name safely: put a real non-breaking space (U+00A0, or `&nbsp;` in the markup) inside it. The runtime
+`norm()` in ftm-app.js collapses `\s+`, which in JavaScript includes U+00A0, and `check_translations.py` does the
+same, so the translation key is unchanged and no language file needs touching. The ONE exception is a block whose
+whole innerHTML is the key: there the browser re-serialises U+00A0 as `&nbsp;` and the key really does change. A
+blanket replacement over all 73 visible occurrences was tried and reverted for that reason - it created 3 new keys
+and would have broken the 28 test files that match on the plain text.
+
+Two places could not be bound and were rewritten instead:
+- The price screen: "One plan. Every market, every risk profile." (new key, 49 languages).
+- "How FTM MACHINE works" -> "Your account in three steps". Bound on one line it overflowed at 360 px; allowed to
+  wrap it left "works" alone. Fitting it would have meant 24 px against 37 px for every other section title. The
+  new words are the owner's own approved wording (CLAUDE.md 14 Dec) and `i18n/_keyed_english.json` `how.title` now
+  points at them; every language already had the phrase.
+
+Test: `.github/tests/phone-lines.js` fails if any FTM name is cut across two lines at 360 px or 390 px. It caught
+both of the first attempts.

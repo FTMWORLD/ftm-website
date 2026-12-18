@@ -74,6 +74,29 @@ function look(sel){
     ok(!home.over.length, W+'px home: no figure or word runs past its box '+(home.over.slice(0,3).join(' \u00b7 ')||''));
     ok(!home.tight.length, W+'px home: nothing ends with one lone word on its own line '+(home.tight.slice(0,3).join(' \u00b7 ')||''));
 
+    /* Owner 17 December 2026: no heading, button, label or figure may break badly on a phone. The company's own
+       name is the worst case: on 18 December the price screen read "One plan for every market FTM" / "MACHINE
+       trades." Bind a brand with a non-breaking space (or shorten the line) so it is never cut in two. */
+    const split=await p.evaluate(()=>{
+      const bad=[], NAMES=['FTM MACHINE','FTM Wealth Nation','FTM ENGINE'];
+      const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      let n;
+      while((n=w.nextNode())){
+        const t=n.nodeValue; if(!t) continue;
+        const el=n.parentElement;
+        if(!el||el.closest('#appView,[hidden],script,style')||el.offsetParent===null) continue;
+        for(const name of NAMES){
+          for(let i=t.indexOf(name); i!==-1; i=t.indexOf(name,i+1)){
+            const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+name.length);
+            if([...r.getClientRects()].filter(x=>x.height>4&&x.width>0).length>1)
+              bad.push(name+' in "'+t.slice(Math.max(0,i-18),i+name.length+12).replace(/\s+/g,' ').trim()+'"');
+          }
+        }
+      }
+      return [...new Set(bad)];
+    });
+    ok(!split.length, W+'px home: the FTM name is never cut across two lines '+(split.slice(0,3).join(' \u00b7 ')||''));
+
     // the create-your-account panel: the owner's own example
     await p.evaluate(()=>{ const o=document.getElementById('gsOverlay'); if(o){ o.hidden=false; } });
     await p.waitForTimeout(600);
