@@ -3822,6 +3822,117 @@
    ],
    "source": "",
    "auto": 1
+  },
+  {
+   "date": "2026-12-19-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "A question at the family table",
+   "audience": "families at the end of the year",
+   "pillar": "time",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "What did your money do this year?",
+   "vote": {
+    "q": "Your money this year?",
+    "a": "It grew",
+    "b": "It just sat there"
+   },
+   "open": "Jon: What did your money do this year?",
+   "scenes": [
+    [
+     "ask",
+     "Jon: My father asked me that. I had no answer!"
+    ],
+    [
+     "time",
+     "Jon: I work. I sleep. The market does not wait!"
+    ],
+    [
+     "machine",
+     "Jon: So FTM Machine runs it. Fixed rules. No emotions!"
+    ],
+    [
+     "proof",
+     "Jon: Take any twelve months since twenty twenty. Seventy-two out of seventy-two in profit!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken automatically, while you live your life!"
+    ],
+    [
+     "cta",
+     "Jon: Give your money a job this year. Create your account. Tap the link in our bio!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-19-1800",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "One figure, counted up",
+   "audience": "people who want proof before they start",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The best year was 2023",
+   "vote": {
+    "q": "Your best year ever?",
+    "a": "Under 50%",
+    "b": "Over 50%"
+   },
+   "open": "Jon: In twenty twenty-three, FTM Machine grew six hundred and thirty-eight percent!",
+   "scenes": [
+    [
+     "years",
+     "Jon: And not one losing year. Seven out of seven!"
+    ],
+    [
+     "auto",
+     "Jon: All taken automatically, in our customers' accounts!"
+    ],
+    [
+     "proof",
+     "Jon: Every trade is on our website. Go and look!"
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f07",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-19-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "62 of 83 months in profit",
+   "vote": {
+    "q": "Your last 3 months?",
+    "a": "Mostly up",
+    "b": "Mostly down"
+   },
+   "open": "Jon: Sixty-two months in profit. Out of eighty-three!",
+   "scenes": [
+    [
+     "proof",
+     "Jon: All taken automatically. Every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f14",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

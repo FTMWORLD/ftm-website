@@ -1,0 +1,100 @@
+{
+ "id": "2026-12-19-0930",
+ "slot": "09:30",
+ "stage": "Morning education",
+ "format": "A question at the family table",
+ "audience": "families at the end of the year",
+ "pillar": "time",
+ "sound": "cinema",
+ "bpm": 96,
+ "chord": 2,
+ "title": "What did your money do this year?",
+ "vote": {
+  "q": "Your money this year?",
+  "a": "It grew",
+  "b": "It just sat there"
+ },
+ "cover": {
+  "top": "December",
+  "title": "What did your money<br><b>do this year?</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-26-1300/2026-11-26-1300-01.jpg"
+ },
+ "applause": "proof:1.1",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: What did your money do this year?",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-01.jpg",
+   "items": [
+    {"t": "line", "text": "What did your money", "size": 96, "color": "white", "d": 0},
+    {"t": "line", "text": "do this year?", "size": 112, "color": "gold", "d": 0.6}
+   ]
+  },
+  {
+   "id": "ask",
+   "vo": "Jon: My father asked me that. I had no answer!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-02.jpg",
+   "items": [
+    {"t": "line", "text": "My father asked me that.", "size": 88, "color": "white", "d": 0},
+    {"t": "line", "text": "I had no answer.", "size": 104, "color": "gold", "d": 0.9}
+   ]
+  },
+  {
+   "id": "time",
+   "vo": "Jon: I work. I sleep. The market does not wait!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "kick", "text": "I WORK. I SLEEP.", "d": 0},
+    {"t": "line", "text": "The market does not wait.", "size": 96, "color": "gold", "d": 0.9}
+   ],
+   "flash": true
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: So FTM Machine runs it. Fixed rules. No emotions!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-04.jpg",
+   "items": [
+    {"t": "line", "text": "FTM MACHINE runs it.", "size": 96, "color": "gold", "d": 0},
+    {"t": "line", "text": "Fixed rules. No emotions.", "size": 88, "color": "white", "d": 1.0}
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Take any twelve months since twenty twenty. Seventy-two out of seventy-two in profit!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-05.jpg",
+   "conf": 1.0,
+   "items": [
+    {"t": "line", "text": "Any 12 months since 2020", "size": 76, "color": "white", "d": 0},
+    {"t": "big", "size": 200, "color": "green", "d": 0.9, "count": 72, "dp": 0, "pre": "", "suf": " of 72", "dur": 1.1, "sep": false},
+    {"t": "line", "text": "ended in profit", "size": 80, "color": "gold", "d": 2.2}
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken automatically, while you live your life!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-06.jpg",
+   "items": [
+    {"t": "line", "text": "All trades taken", "size": 84, "color": "white", "d": 0},
+    {"t": "line", "text": "automatically.", "size": 100, "color": "gold", "d": 0.5}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Give your money a job this year. Create your account. Tap the link in our bio!",
+   "type": "cta",
+   "od": 1.2,
+   "items": [
+    {"t": "line", "text": "Give your money a job.", "size": 88, "color": "white", "d": 0},
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0.5}
+   ]
+  }
+ ]
+}

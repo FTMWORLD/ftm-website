@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-19-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "news",
+ "bpm": 128,
+ "chord": 5,
+ "title": "62 of 83 months in profit",
+ "vote": {
+  "q": "Your last 3 months?",
+  "a": "Mostly up",
+  "b": "Mostly down"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "62",
+  "title": "Months in profit<br><b>out of 83</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.7",
+ "fact": "f14",
+ "source": "social/plan/trust-facts.json f14",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Sixty-two months in profit. Out of eighty-three!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "kick", "text": "MONTHS IN PROFIT", "d": 0},
+    {"t": "big", "size": 270, "color": "green", "d": 0.6, "count": 62, "dp": 0, "pre": "", "suf": " of 83", "dur": 1.0, "sep": false},
+    {"t": "line", "text": "since January 2020", "size": 72, "color": "gold", "d": 1.9}
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: All taken automatically. Every trade is on our website!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Taken automatically.", "size": 100, "color": "white", "d": 0},
+    {"t": "line", "text": "Every trade on our website.", "size": 84, "color": "gold", "d": 0.7}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Create your account. Link in bio!",
+   "type": "cta",
+   "od": 1.0,
+   "items": [
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0}
+   ]
+  }
+ ]
+}
