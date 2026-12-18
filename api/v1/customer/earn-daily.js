@@ -9,16 +9,25 @@
    api/_lib/earnday.js holds the model and does the arithmetic; this route is the door a member comes
    through, and it never lets anyone see or write another person's rows.
 
-   GET                                             my page: today's posts, today's channels, my money
-   POST {action:'join', name, handles}             apply. Pending until FTM opens the place.
+   GET                                             my page: the open days, their posts, my money
+   POST {action:'join', name, handles}             apply. The place is open at once.
    POST {action:'handles', handles}                change my usernames
-   POST {action:'watched', net, vid, secs}         I opened FTM's post there and stayed to the end
-   POST {action:'step', net, vid, step}            I liked / commented / shared / reposted it there
-   POST {action:'undo', net, vid, step}            take back something I said today
+   POST {action:'watched', net, vid, secs, date}   I opened FTM's post there and stayed to the end
+   POST {action:'step', net, vid, step, date}      I liked / commented / shared / reposted it there
+   POST {action:'undo', net, vid, step, date}      take back something I said
+
+   THE WHOLE WEEK, NOT THE DAY (owner 18 December 2026)
+   "If I miss completing yesterday's task the day before yesterday, I should be able to complete it anytime
+    within the week ... payments are made at the end of the week, Saturdays ... as long as payment has not been
+    made, the money allocated can still be distributed to how many stars we have."
+   So `date` may be any day of the pay week that is still unpaid (api/_lib/earnday.js openOn): Saturday to
+   Friday, paid at 18:00 FTM time on the Saturday after it, the same edge as the week's result post and the
+   week's member email. It defaults to today. A day's pot is divided by the stars that day really holds, so a
+   star finished on Friday for Monday simply re-divides Monday: nothing was paid, nothing is taken back.
 
    The rules the server keeps, whatever the page sends:
-     - only my own rows, only for today, only while my place is open;
-     - only a video FTM really published today, and only a channel FTM is on;
+     - only my own rows, only a day of the open pay week, only while my place is open;
+     - only a video FTM really published on that day, and only a channel FTM is on;
      - the videos are done in order: nothing counts on video two until video one is watched on that
        channel. That is the "you cannot skip" rule, kept on the server and not only in the player;
      - a visit shorter than the video does not count, so coming straight back earns nothing.
@@ -106,7 +115,9 @@ module.exports = async function handler(req, res) {
 
     if (act === 'watched' || act === 'step' || act === 'undo') {
       if (person.status !== 'active') return res.status(403).json({ ok: false, error: 'NOT_ACTIVE' });
-      const date = E.today();
+      /* Any day of the week that has not been paid yet, today when the page says nothing (owner 18 Dec 2026). */
+      const date = E.day(b.date) || E.today();
+      if (!E.openOn(date)) return res.status(400).json({ ok: false, error: 'WEEK_PAID' });
       const net = String(b.net || ''), id = E.vid(b.vid);
       if (doc.live.indexOf(net) === -1) return res.status(400).json({ ok: false, error: 'CHANNEL_UNKNOWN' });
       const list = E.videosOn(date);
@@ -145,7 +156,7 @@ module.exports = async function handler(req, res) {
         return res.status(200).json(E.dashboard(doc, email));
       }
 
-      /* No skipping: every earlier video of the day must be watched on this channel first. */
+      /* No skipping: every earlier video of that day must be watched on this channel first. */
       for (let i = 0; i < at; i++) { if (!did('watch', list[i].id)) return res.status(400).json({ ok: false, error: 'EARLIER_VIDEO_FIRST' }); }
 
       /* The screen says how long the member was with the post. Shorter than the video is not watching it:

@@ -101,10 +101,51 @@ const money = v => { const n = Math.round(Number(v) * 100) / 100; return isFinit
 const vid = v => text(String(v == null ? '' : v).replace(/[^A-Za-z0-9._-]/g, ''), 80);
 
 /* Berlin, the clock the rest of FTM runs on, so a day here is the same day as the posts and the emails. */
+const TZ = () => process.env.FTM_TZ || 'Europe/Berlin';
 function today(now) {
   const d = now instanceof Date ? now : new Date();
-  try { return new Intl.DateTimeFormat('en-CA', { timeZone: process.env.FTM_TZ || 'Europe/Berlin' }).format(d); }
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ() }).format(d); }
   catch (e) { return d.toISOString().slice(0, 10); }
+}
+
+/* THE PAY WEEK (owner 18 December 2026)
+   "If I miss completing yesterday's task the day before yesterday, I should be able to complete it anytime
+    within the week. So obviously, payments are made at the end of the week, Saturdays. So every day from this
+    Saturday 6 p.m. to Saturday next Saturday 6 p.m. anyone can complete any task that week. Because as long as
+    payment has not been made, the money allocated can still be distributed to how many stars we have."
+
+   So a day's work is no longer locked to that day. A day belongs to a pay week, the week runs Saturday to
+   Friday, and it is paid at 18:00 FTM time on the Saturday that follows it - the same 18:00 Saturday edge the
+   week's result post and the week's member email use (api/_lib/results.js). Until that moment every day in the
+   week is still open, and because the day's pot is divided by the stars the day really holds, a star finished
+   late simply re-divides that day: nothing has been paid yet, so nothing has to be taken back. */
+const PAY_HOUR = 18;
+/* What a clock in FTM time shows at that instant, as a comparable number. */
+function shownAt(ms) {
+  const f = new Intl.DateTimeFormat('en-GB', { timeZone: TZ(), year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const o = {}; f.formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; });
+  return Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour, +o.minute);
+}
+/* The instant 18:00 FTM time falls on that calendar date, summer time included. */
+function payInstant(date) {
+  const d = day(date); if (!d) return 0;
+  const [y, m, dd] = d.split('-').map(Number), want = Date.UTC(y, m - 1, dd, PAY_HOUR, 0);
+  let t = want;
+  for (let i = 0; i < 3; i++) t -= shownAt(t) - want;
+  return t;
+}
+const addDay = (date, n) => { const t = new Date(String(date) + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+/* The Saturday that opened the pay week a day belongs to. Saturday opens its own week, Sunday to Friday
+   belong to the Saturday before them, so every day belongs to exactly one week and none falls between two. */
+function weekOf(date) { const d = day(date); if (!d) return ''; const wd = new Date(d + 'T00:00:00Z').getUTCDay(); return addDay(d, -((wd + 1) % 7)); }
+/* The seven days of a pay week, Saturday first. */
+function weekDays(start) { const s = day(weekOf(start)); return s ? [0, 1, 2, 3, 4, 5, 6].map(i => addDay(s, i)) : []; }
+/* When that day's week is paid: 18:00 FTM time on the Saturday after it. */
+function paidAt(date) { const w = weekOf(date); return w ? payInstant(addDay(w, 7)) : 0; }
+/* Can this day still be worked on? Only a day that has happened, and only while its week is unpaid. */
+function openOn(date, now) {
+  const d = day(date); if (!d) return false;
+  return d <= today(now) && (now ? +now : Date.now()) < paidAt(d);
 }
 
 /* Everything FTM published on that date, newest last, straight from the posting plan the socials run on
@@ -221,6 +262,17 @@ function availableOn(doc, person, date, now) {
   return doc.live.filter(k => !!netOf(k));
 }
 
+/* Every day a member can still finish, newest first: a day FTM published on whose week is not paid yet. The
+   longest this can be is the Saturday of a week plus the Saturday that closes it, so a fortnight is plenty. */
+function openDays(now) {
+  const out = [];
+  let d = today(now);
+  for (let i = 0; i < 15; i++, d = addDay(d, -1)) {
+    if (openOn(d, now) && videosOn(d, now).length) out.push(d);
+  }
+  return out;
+}
+
 /* How many stars each member earned on that date, and how many were earned in all. The pot is divided by the
    total, so one member's money depends on the day as a whole, exactly as the owner set it on 15 December 2026. */
 function starsOn(doc, date, now) {
@@ -266,13 +318,19 @@ function dayFor(doc, person, date, now, all) {
   const earned = nets.filter(n => n.done).map(n => n.net);
   const day = all && all[date] ? all[date] : starsOn(doc, date, now);
   const euros = day.total > 0 ? money(doc.pot * earned.length / day.total) : 0;
-  return { date, available: avail, earned, nets, videos: vids.length, euros, shared: day.total };
+  /* `open` is what the owner asked for on 18 December 2026: the day is workable until its week is paid. */
+  return { date, available: avail, earned, nets, videos: vids.length, euros, shared: day.total,
+    week: weekOf(date), closes: paidAt(date) ? new Date(paidAt(date)).toISOString() : null, open: openOn(date, now) };
 }
 
 /* Every day from the member's first day to today, newest first, with what each one paid. */
 function history(doc, person, upto, limit, now) {
   const end = upto || today(now);
-  const start = day(person.joined ? String(person.joined).slice(0, 10) : '') || end;
+  const joined = day(person.joined ? String(person.joined).slice(0, 10) : '') || end;
+  /* A member who took their place in the middle of the week can still finish the days before it, so the
+     history always reaches back to the first day that is still open (owner 18 December 2026). */
+  const op = openDays(now), earliest = op.length ? op[op.length - 1] : end;
+  const start = joined <= earliest ? joined : earliest;
   const out = [];
   const d = new Date(end + 'T00:00:00Z');
   const first = new Date(start + 'T00:00:00Z');
@@ -297,6 +355,21 @@ function totals(days) {
   };
 }
 
+/* The pay week as the member reads it: its first and last day, when it is paid, and what it holds so far.
+   Days still open are marked, because until the week is paid a day's share can still change. */
+function weekFor(days, start, now) {
+  const from = weekOf(start), list = weekDays(from);
+  const mine = days.filter(d => list.indexOf(d.date) !== -1);
+  return {
+    from, to: list[6], closes: new Date(payInstant(addDay(from, 7))).toISOString(),
+    stars: mine.reduce((a, d) => a + d.earned.length, 0),
+    possible: mine.reduce((a, d) => a + d.available.length, 0),
+    euros: money(mine.reduce((a, d) => a + d.euros, 0)),
+    open: mine.filter(d => d.open && d.available.length).map(d => d.date),
+    paid: !((now ? +now : Date.now()) < payInstant(addDay(from, 7)))
+  };
+}
+
 function paidTo(doc, email) { return money(doc.payouts.filter(p => p.email === email).reduce((a, p) => a + p.euros, 0)); }
 
 /* The day's videos as a member sees them, each one carrying the address of FTM's post on every channel, so
@@ -315,16 +388,24 @@ function playlistFor(doc, date, now) {
 function dashboard(doc, email, now) {
   const person = doc.people.filter(p => p.email === email)[0] || null;
   const date = today(now);
-  const base = { ok: true, networks: NETWORKS, live: doc.live, steps: STEPS, minWatch: MIN_WATCH, playlist: playlistFor(doc, date, now), covers: recentCovers(now) };
+  /* Every day that is still open carries its own playlist, so the page can open any of them without asking
+     again (owner 18 December 2026: any task of the week, any time in the week). */
+  const open = openDays(now), lists = {};
+  open.forEach(d => { lists[d] = playlistFor(doc, d, now); });
+  const base = { ok: true, networks: NETWORKS, live: doc.live, steps: STEPS, minWatch: MIN_WATCH,
+    playlist: playlistFor(doc, date, now), playlists: lists, open, covers: recentCovers(now) };
   if (!person) return Object.assign(base, { joined: false });
   const days = history(doc, person, date, 400, now);
   const month = days.filter(d => d.date.slice(0, 7) === date.slice(0, 7));
   const paid = paidTo(doc, email);
   const all = totals(days);
-  const strip = d => ({ date: d.date, available: d.available, earned: d.earned, nets: d.nets, videos: d.videos, euros: d.euros });
+  const strip = d => ({ date: d.date, available: d.available, earned: d.earned, nets: d.nets, videos: d.videos,
+    euros: d.euros, week: d.week, closes: d.closes, open: d.open });
   return Object.assign(base, {
     joined: true, status: person.status, name: person.name, handles: person.handles,
-    today: strip(dayFor(doc, person, date, now)),
+    today: strip(days[0] && days[0].date === date ? days[0] : dayFor(doc, person, date, now)),
+    week: weekFor(days, date, now),
+    days: days.filter(d => d.open && d.available.length).map(strip),
     month: totals(month), all, paid, owed: money(all.euros - paid),
     history: days.slice(0, 60).map(strip)
   });
@@ -333,5 +414,6 @@ function dashboard(doc, email, now) {
 module.exports = {
   FILE, NETWORKS, NETWORK_KEYS, STEPS, DEFAULT_POT, MIN_WATCH, STATES,
   mail, day, handle, money, vid, today, clean, cleanStep, read, write,
-  videosOn, playlistFor, recentCovers, netOf, stepsFor, availableOn, starsOn, dayFor, history, totals, paidTo, dashboard
+  videosOn, playlistFor, recentCovers, netOf, stepsFor, availableOn, starsOn, dayFor, history, totals, paidTo, dashboard,
+  PAY_HOUR, payInstant, addDay, weekOf, weekDays, paidAt, openOn, openDays, weekFor
 };

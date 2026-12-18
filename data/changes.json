@@ -1258,5 +1258,21 @@
  {
   "on": "2026-12-18",
   "what": "On a phone the FTM MACHINE name is never cut in half across two lines any more, and the price screen and the three steps to your account read in fewer, clearer words."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Subscribe and earn now runs on a pay week: every day from Saturday to Friday stays open until that week is paid, at 18:00 on the Saturday after it. A day you missed can still be finished, and finishing it late simply shares that day's pot again."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Your Portfolio now shows what FTM still owes you for your work, and what you can take out is called Withdrawable, with every part of it listed underneath."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The FTM shares page now reads as a company's accounts: FTM revenue, the running costs the board's rule allows, the shareholders' portion (principal and public shares together) and your own dividend. Every figure is one amount, never two currencies added with a plus, and each one can be read for any period you choose."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Withdraw says a word about letting your money keep working before it opens your Portfolio, as it did before. Continue takes you straight there."
  }
 ]

@@ -9,7 +9,7 @@ const { createClient } = require('@supabase/supabase-js');
 const { verifyCustomer } = require('../../_lib/engineClient');
 const StaffLib = require('../../_lib/staff');
 
-const EMPTY = { ok: true, staff: false, salary: null, paid: [], byCur: {} };
+const EMPTY = { ok: true, staff: false, salary: null, paid: [], byCur: {}, job: null, due: 0, owed: 0, owedCur: 'EUR' };
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'METHOD_NOT_ALLOWED' });
@@ -27,8 +27,13 @@ module.exports = async function handler(req, res) {
     const paid = (Array.isArray(row.paid) ? row.paid : []).map(x => ({ date: x.date || null, amount: +x.amount || 0, cur: x.cur || 'EUR', note: x.note || '' }));
     const byCur = {};
     paid.forEach(x => { byCur[x.cur] = Math.round(((byCur[x.cur] || 0) + x.amount) * 100) / 100; });
-    const s = row.pay && +row.pay.amount > 0 ? { amount: +row.pay.amount, cur: row.pay.cur || 'EUR', cycle: row.pay.cycle || 'month' } : null;
-    return res.status(200).json({ ok: true, staff: isStaff, role: row.role || 'support', salary: s, paid, byCur });
+    /* The console writes the salary to `salary` on the row; `pay` is what an older file called it. Reading the
+       wrong name is why a salary that was set showed here as nothing (owner 18 December 2026). What FTM still
+       owes comes from the one shared formula, the same one the console's Withdrawals page reads. */
+    const w = StaffLib.owedFor(row);
+    return res.status(200).json({ ok: true, staff: isStaff, role: row.role || 'support', salary: w.salary, paid, byCur,
+      job: row.job ? { title: String(row.job.title || ''), kind: row.job.kind || '', status: row.job.status || '', started: row.job.started || '' } : null,
+      since: w.since, due: w.due, owed: w.owed, owedCur: w.cur });
   } catch (e) {
     console.error('FTM customer pay:', e.message);
     return res.status(200).json(EMPTY);

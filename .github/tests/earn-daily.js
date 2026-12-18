@@ -12,6 +12,13 @@
 // reads them from the feed itself; elsewhere the member says so and a reviewer can reject it. A place opens the
 // moment it is asked for. FTM puts up ONE amount a day, shared between every star everybody earned that day,
 // and no member ever sees that amount.
+// And (owner 18 December 2026): "If I miss completing yesterday's task the day before yesterday, I should be
+// able to complete it anytime within the week ... payments are made at the end of the week, Saturdays ... every
+// day from this Saturday 6 p.m. to Saturday next Saturday 6 p.m. anyone can complete any task that week ...
+// as long as payment has not been made, the money allocated can still be distributed to how many stars we have."
+// So a day is no longer locked to itself: it belongs to a pay week, Saturday to Friday, paid at 18:00 FTM time
+// on the Saturday after it, and every day of an unpaid week can still be finished. A star finished late simply
+// re-divides that day, because nothing has been paid out yet.
 // A: the arithmetic (api/_lib/earnday.js). B: the member door. D: the console. C: the page and the player.
 // Run: node .github/tests/earn-daily.js (site on :8765)
 const BASE = process.argv[2] || 'http://localhost:8765';
@@ -164,6 +171,65 @@ const dirty = E.clean({ steps: [
 ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot === 1 && dirty.live.length === 7,
   'A: anything unknown is dropped and an unknown state falls back to declared ' + JSON.stringify(dirty.steps));
 
+// ---------- A2: the pay week (owner 18 December 2026) ----------
+/* The week edge is read back off the clock itself, so summer time cannot move it: every deadline must land on
+   a Saturday at 18:00 in FTM time, which is exactly the edge the week's result post and the week's member email
+   use (api/_lib/results.js). */
+const berlin = ms => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+ok(['2026-12-18', '2026-12-19', '2026-06-15', '2027-03-30'].every(d => berlin(E.paidAt(d)) === 'Sat 18:00'),
+  'A2: a week is always paid at 18:00 on a Saturday in FTM time, winter and summer ' +
+  JSON.stringify(['2026-12-18', '2026-06-15'].map(d => d + ' -> ' + new Date(E.paidAt(d)).toISOString())));
+ok(E.weekOf('2026-12-19') === '2026-12-19' && E.weekOf('2026-12-20') === '2026-12-19' && E.weekOf('2026-12-18') === '2026-12-12',
+  'A2: a Saturday opens its own pay week and Sunday to Friday belong to the Saturday before them ' +
+  JSON.stringify(['2026-12-18', '2026-12-19', '2026-12-20'].map(E.weekOf)));
+ok(E.weekDays('2026-12-16').join(' ') === '2026-12-12 2026-12-13 2026-12-14 2026-12-15 2026-12-16 2026-12-17 2026-12-18',
+  'A2: the week is seven days, Saturday to Friday ' + E.weekDays('2026-12-16').join(' '));
+ok(E.weekDays('2026-12-16').every(d => E.paidAt(d) === E.paidAt('2026-12-12')) && E.paidAt('2026-12-19') > E.paidAt('2026-12-18'),
+  'A2: every day of one week is paid at the same moment, and the next week is paid a week later');
+/* The owner's own example: Saturday 6 p.m. to Saturday 6 p.m., and until then every day of it is open. */
+const sat = Date.parse('2026-12-19T17:00:00Z');
+ok(E.openOn('2026-12-18', new Date(sat - 1000)) === true && E.openOn('2026-12-18', new Date(sat + 1000)) === false,
+  'A2: Friday can still be finished until Saturday 18:00, and not one second after it');
+ok(E.openOn('2026-12-19', new Date(sat + 1000)) === true && E.openOn('2026-12-13', new Date(sat - 1000)) === true,
+  'A2: the new week opens at the same moment, and last Sunday was open right up to it');
+ok(E.openOn(E.today(new Date(sat)), new Date(sat)) === true && E.openOn('2026-12-20', new Date(sat)) === false &&
+   E.openOn('nonsense', new Date(sat)) === false,
+  'A2: today is open, a day that has not happened is not, and a date we cannot read is not');
+const openNow = E.openDays(NOW), withVideo = [0, 1, 2, 4].map(D);
+ok(openNow.every(d => E.videosOn(d, NOW).length && d <= D(0)) &&
+   withVideo.filter(d => E.openOn(d, NOW)).join(',') === openNow.join(','),
+  'A2: the open days are every day of the unpaid week FTM published on, newest first ' + JSON.stringify(openNow));
+ok(E.dayFor(doc, me, D(1), NOW).closes === new Date(E.paidAt(D(1))).toISOString() &&
+   E.dayFor(doc, me, D(1), NOW).week === E.weekOf(D(1)),
+  'A2: every day carries the week it belongs to and the moment that week is paid');
+
+/* "As long as payment has not been made, the money allocated can still be distributed to how many stars we
+   have." So a star finished late re-divides that day: nothing was paid, so nothing has to be taken back. */
+const late = fixture();
+const beforeLate = E.dayFor(late, late.people[0], D(1), NOW);
+late.steps = late.steps.concat(fill(OTHER, 1, 'community', ['vc', 'vd']));
+const afterMe = E.dayFor(late, late.people[0], D(1), NOW), afterYou = E.dayFor(late, late.people[1], D(1), NOW);
+ok(beforeLate.euros === 1 && afterMe.shared === 8 && afterMe.euros === 0.88 && afterYou.euros === 0.13,
+  'A2: a star finished later in the week re-divides that day between everybody who holds one ' +
+  JSON.stringify({ before: beforeLate.euros, mine: afterMe.euros, theirs: afterYou.euros }));
+
+/* A member who takes their place in the middle of the week can still finish the days before it. */
+const mid = fixture(); mid.people[0].joined = D(0) + 'T07:00:00.000Z';
+const midDays = E.history(mid, mid.people[0], D(0), 400, NOW).map(d => d.date);
+ok(openNow.every(d => midDays.indexOf(d) !== -1),
+  'A2: somebody who joined today still has every open day of the week in front of them ' + JSON.stringify({ open: openNow, has: midDays }));
+
+const wk = E.weekFor(days, D(0), NOW);
+ok(wk.from === E.weekOf(D(0)) && wk.to === E.weekDays(D(0))[6] && wk.closes === new Date(E.paidAt(D(0))).toISOString() && wk.paid === false,
+  'A2: the week a member reads runs Saturday to Friday and says when it is paid ' + JSON.stringify({ f: wk.from, t: wk.to, c: wk.closes }));
+const dashW = E.dashboard(doc, ME, NOW);
+ok(dashW.week && dashW.week.stars >= 0 && dashW.days.length === openNow.length &&
+   dashW.days.every(d => d.open === true) && openNow.every(d => dashW.playlists[d] && dashW.playlists[d].length),
+  'A2: the page is sent every day it may still work on, with that day\u2019s own playlist ' +
+  JSON.stringify({ days: dashW.days.map(d => d.date), lists: Object.keys(dashW.playlists) }));
+ok(!/"(pot|rate|perStar)"/.test(JSON.stringify(dashW)) && dashW.week.euros === E.money(dashW.week.euros),
+  'A2: and still nothing that says what FTM puts up');
+
 // ---------- B: the member door ----------
 (async () => {
   let CURRENT = ME, STORE = {}, MAILS = [];
@@ -206,8 +272,8 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   d = load(); d.people[0].status = 'active'; STORE[E.FILE] = JSON.stringify(d);
   ok((await watch('nowhere', 'va')).body.error === 'CHANNEL_UNKNOWN', 'B: a channel we are not on is refused');
   ok((await watch('x', 'va')).body.error === 'CHANNEL_UNKNOWN', 'B: and a channel that is switched off earns nothing');
-  ok((await watch('instagram', 'nothing')).body.error === 'NOT_TODAYS_VIDEO', 'B: only a video FTM really published today counts');
-  ok((await watch('instagram', 'vc')).body.error === 'NOT_TODAYS_VIDEO', 'B: yesterday\u2019s video cannot be watched for today');
+  ok((await watch('instagram', 'nothing')).body.error === 'NOT_TODAYS_VIDEO', 'B: only a video FTM really published that day counts');
+  ok((await watch('instagram', 'vc')).body.error === 'NOT_TODAYS_VIDEO', 'B: yesterday\u2019s video cannot be counted as today\u2019s');
   ok((await watch('instagram', 'va', 2)).body.error === 'NOT_WATCHED', 'B: a visit of two seconds is not watching it');
   ok((await watch('instagram', 'vb')).body.error === 'EARLIER_VIDEO_FIRST', 'B: you cannot skip to the second video');
   r = await watch('instagram', 'va', 31);
@@ -219,6 +285,24 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   ok((await watch('community', 'vb', 3, 9)).body.error === 'NOT_WATCHED', 'B: a short video still has to be watched to its own end');
   await watch('instagram', 'va', 31);
   ok(has('instagram', 'va').length === 1, 'B: the same video cannot be counted twice');
+
+  /* Owner 18 December 2026: a day missed is finished later in the same week, never lost. */
+  const onDay = (date, net, vid) => load().steps.filter(s => s.email === ME && s.date === date && s.net === net && s.vid === vid);
+  const yOpen = E.openOn(D(1));
+  const yr = await call('POST', { action: 'watched', net: 'instagram', vid: 'vc', secs: 31, dur: 0, date: D(1) });
+  ok(yOpen ? (yr.body.ok !== false && onDay(D(1), 'instagram', 'vc').length === 1)
+           : yr.body.error === 'WEEK_PAID',
+    'B: a day of this week that was missed can still be finished, and a day whose week is paid cannot ' +
+    JSON.stringify({ day: D(1), stillOpen: yOpen, answer: yr.body.error || 'recorded' }));
+  if (yOpen) {
+    await call('POST', { action: 'step', net: 'instagram', vid: 'vc', step: 'like', date: D(1) });
+    ok(onDay(D(1), 'instagram', 'vc').filter(x => x.step === 'like').length === 1 && onDay(TODAY, 'instagram', 'vc').length === 0,
+      'B: and what is done for that day is written on that day, never on today');
+  } else ok(true, 'B: (the week turned over while the test ran, so the missed day is already paid)');
+  ok((await call('POST', { action: 'watched', net: 'instagram', vid: 'va', secs: 31, date: D(9) })).body.error === 'WEEK_PAID',
+    'B: a day from a week FTM has already paid is closed for good');
+  ok((await call('POST', { action: 'watched', net: 'instagram', vid: 'va', secs: 31, date: E.today(new Date(Date.now() + 86400000)) })).body.error === 'WEEK_PAID',
+    'B: and a day that has not happened cannot be worked on either');
 
   /* Everything else happens on FTM's post itself. */
   const step = (net, vid, st) => call('POST', { action: 'step', net, vid, step: st });
@@ -255,9 +339,12 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
   ok(!/"(pot|rate)"/.test(JSON.stringify(r.body)), 'B: and the answer still never says what FTM puts up');
   d = load(); d.people.push(E.clean({ people: [{ email: OTHER, status: 'active', joined: D(4) + 'T00:00:00.000Z' }] }).people[0]); STORE[E.FILE] = JSON.stringify(d);
   CURRENT = OTHER;
-  r = await call('POST', { action: 'watched', net: 'tiktok', vid: 'va', secs: 30, email: ME, date: D(4) });
-  ok(load().steps.filter(s => s.email === ME && s.net === 'tiktok').length === 0 && load().steps.filter(s => s.email === OTHER && s.date === TODAY).length === 1,
-    'B: a member only ever writes their own rows, and only today, whatever they send');
+  r = await call('POST', { action: 'watched', net: 'tiktok', vid: 'vf', secs: 30, email: ME, date: D(4) });
+  const mineOnly = load().steps.filter(s => s.email === ME && s.net === 'tiktok').length === 0;
+  if (E.openOn(D(4))) ok(mineOnly && load().steps.filter(s => s.email === OTHER && s.date === D(4)).length === 1,
+    'B: a member only ever writes their own rows, whatever email they send, and a day of the open week takes the work');
+  else ok(mineOnly && r.body.error === 'WEEK_PAID' && load().steps.filter(s => s.email === OTHER).length === 0,
+    'B: a member only ever writes their own rows, and a day whose week is paid takes nothing');
   ok(JSON.stringify(r.body).indexOf(ME) === -1, 'B: and never sees another person in their own answer');
   CURRENT = ME;
   ok((await call('DELETE')).code === 405, 'B: nothing else is allowed through the door');
@@ -415,11 +502,13 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
       const chans = [...v.querySelectorAll('.ed-chan')].map(c => ({ k: c.dataset.watch, done: c.classList.contains('is-done'), s: c.querySelector('.ed-cs').textContent, w: (c.querySelector('.ed-cb i') || {}).style.width }));
       const cards = [...v.querySelectorAll('.ea-card')].map(c => ({ cv: !!c.querySelector('.ea-post.has-cv'), tag: (c.querySelector('.ea-tag') || {}).textContent || '', watch: !!c.querySelector('[data-watch]') }));
       const rows = [...v.querySelectorAll('.ed-days tbody tr')].map(r => [...r.cells].map(c => c.textContent));
-      return { tiles, chans, cards, rows, txt: v.textContent, wide: document.documentElement.scrollWidth, win: innerWidth,
-        out: [...v.querySelectorAll('.ed-tot > div, .ed-chan, .ed-days, .ed-f input, .ea-card')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).length };
+      const pick = [...v.querySelectorAll('.ed-dp')].map(d => ({ day: d.dataset.day, on: d.classList.contains('is-on'), t: d.textContent }));
+      return { tiles, chans, cards, rows, pick, txt: v.textContent, wide: document.documentElement.scrollWidth, win: innerWidth,
+        out: [...v.querySelectorAll('.ed-tot > div, .ed-chan, .ed-days, .ed-f input, .ea-card, .ed-dp')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).length };
     });
     const tile = n => (A.tiles.filter(t => t[0] === n)[0] || ['', ''])[1];
-    ok(A.tiles.length === 7, '[' + label + '] the dashboard shows the whole business: ' + JSON.stringify(A.tiles.map(t => t[0])));
+    ok(A.tiles.length === 8 && A.tiles.some(t => t[0] === 'This week'),
+      '[' + label + '] the dashboard shows the whole business, the week included: ' + JSON.stringify(A.tiles.map(t => t[0])));
     ok(+tile('Stars in total') === 10, '[' + label + '] the member can see how many stars they have won in all ' + tile('Stars in total'));
     ok(tile('Stars today') === '2 / 7' && num(tile('Earned today')) === 0.67 && num(tile('Earned in total')) === 2.67 &&
        num(tile('Paid out')) === 1 && num(tile('Waiting to be paid')) === 1.67,
@@ -440,6 +529,24 @@ ok(dirty.steps.length === 1 && dirty.steps[0].state === 'declared' && dirty.pot 
     ok(A.rows.length === 4 && A.rows[0][1] === '2 / 7' && num(A.rows[0][2]) === 0.67 && num(A.rows[1][2]) === 1,
       '[' + label + '] every day is listed with its stars and what it paid ' + JSON.stringify(A.rows));
     ok(A.wide <= A.win + 1 && A.out === 0, '[' + label + '] nothing runs out of the screen ' + JSON.stringify({ wide: A.wide, win: A.win, out: A.out }));
+
+    /* Owner 18 December 2026: every day of the week that is still open is there to be taken, not only today. */
+    const want = FIX.active.days.map(d => d.date);
+    ok(A.pick.length === (want.length > 1 ? want.length : 0) && A.pick.every((d, i) => d.day === want[i]) &&
+       A.pick.filter(d => d.on).length === (want.length > 1 ? 1 : 0),
+      '[' + label + '] every day of the week that is still open can be taken, today first ' + JSON.stringify({ want, got: A.pick.map(d => d.day) }));
+    if (want.length > 1) {
+      ok(/Today/.test((A.pick[0] || {}).t || ''), '[' + label + '] and the day being worked on is named ' + JSON.stringify(A.pick.map(d => d.t)));
+      await p.click('.ed-dp[data-day="' + want[1] + '"]'); await p.waitForTimeout(400);
+      const other = await p.evaluate(() => {
+        const v = document.getElementById('earnView');
+        return { on: [...v.querySelectorAll('.ed-dp')].filter(d => d.classList.contains('is-on')).map(d => d.dataset.day),
+          chans: [...v.querySelectorAll('.ed-chan')].map(c => (c.querySelector('.ed-cs') || {}).textContent) };
+      });
+      ok(other.on.join(',') === want[1] && other.chans.length === 7,
+        '[' + label + '] taking another day of the week shows that day\u2019s channels ' + JSON.stringify(other));
+      await p.click('.ed-dp[data-day="' + want[0] + '"]'); await p.waitForTimeout(400);
+    } else ok(true, '[' + label + '] (only today is open in this pay week)');
 
     /* TikTok has the address of FTM's post, so Watch sends the member there, not to a player of ours. */
     await p.click('.ed-chan[data-watch="tiktok"]'); await p.waitForTimeout(500);

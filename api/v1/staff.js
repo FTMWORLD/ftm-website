@@ -47,6 +47,21 @@ function cleanLong(s, n) { return Array.from(String(s == null ? '' : s).replace(
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 const day = 864e5;
 
+/* A person's own row in staff/team.json (owner 18 December 2026: "I tried to set my salary again, and my job
+   title and everything. But when I click set ... nothing works"). FTM's owners, and every @ftmwealthnation.com
+   login, are shown in Team without ever having a row in that file, so a salary, a payment or an employment
+   record saved on their own row answered NOT_FOUND and nothing was ever stored. The row the list already shows
+   becomes a real row the moment something is saved for it. Anybody else still has to be added to the team
+   first, so this can never invent a seat for a stranger. */
+function seatIn(T, e) {
+  const i = T.findIndex(m => m.email === e);
+  if (i !== -1) return i;
+  const own = StaffLib.owners().indexOf(e) !== -1;
+  if (!own && !/@ftmwealthnation\.com$/.test(e)) return -1;
+  T.push({ email: e, role: own ? 'owner' : 'staff', name: '', perms: [], at: new Date().toISOString() });
+  return T.length - 1;
+}
+
 async function userFromToken(admin, req) {
   const h = String(req.headers.authorization || ''); const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
   if (!tok) return null; const r = await admin.auth.getUser(tok); return (r && r.data && r.data.user) || null;
@@ -294,8 +309,27 @@ module.exports = async function handler(req, res) {
       if (op === 'payout_list') {
         const rows = (doc.requests || []).slice().reverse().slice(0, 400);
         const open = rows.filter(r => r.state === 'open');
+        /* The money FTM owes its own people, on the same page as the money members asked for (owner 18 Dec
+           2026: "we can then see, okay, this is the amount we have to pay this week"; same day, after seeing
+           the card: "you don't need to do the withdrawal page anymore. You just need to advance this one ...
+           they have the record of past, present, and future"). Marking it paid is the team_paid op, which
+           clears it everywhere at once. Each row carries every payment FTM has made to that person, so the
+           page can show the whole record and filter it by period. */
+        const T = await StaffLib.team(admin, true);
+        const staff = (T || []).map(m => {
+          const w = StaffLib.owedFor(m);
+          if (!w.salary) return null;
+          return { email: m.email, name: m.name || '', role: m.role || 'support', salary: w.salary, since: w.since,
+            due: w.due, paidTotal: w.paid, owed: w.owed, cur: w.cur,
+            paid: (Array.isArray(m.paid) ? m.paid : []).map(x => ({ date: x.date || '', amount: +x.amount || 0, cur: x.cur || 'EUR', note: String(x.note || '') })),
+            last: (Array.isArray(m.paid) && m.paid.length) ? m.paid[m.paid.length - 1] : null,
+            job: m.job ? { title: String(m.job.title || ''), status: m.job.status || '' } : null };
+        }).filter(Boolean).sort((a, b) => b.owed - a.owed);
+        const byCur = {};
+        staff.forEach(x => { if (x.owed > 0) byCur[x.cur] = Math.round(((byCur[x.cur] || 0) + x.owed) * 100) / 100; });
         return res.status(200).json({ ok: true, rows, networks: Pay.NETWORKS,
-          waiting: open.length, waitingEur: Math.round(open.reduce((a, r) => a + r.amount, 0) * 100) / 100 });
+          waiting: open.length, waitingEur: Math.round(open.reduce((a, r) => a + r.amount, 0) * 100) / 100,
+          staff, staffOwed: byCur, staffWaiting: staff.filter(x => x.owed > 0).length });
       }
       const rid = String(body.id || ''), state = String(body.state || '');
       if (Pay.STATES.indexOf(state) === -1) return res.status(400).json({ ok: false, error: 'BAD_STATE' });
@@ -539,13 +573,19 @@ module.exports = async function handler(req, res) {
       const doc = await E.read(admin);
       const sum = p => {
         const days = E.history(doc, p, E.today(), 400), t = E.totals(days), paid = E.paidTo(doc, p.email);
-        return Object.assign({}, p, { earned: t.euros, days: t.days, fullDays: t.fullDays, stars: t.stars, possible: t.possible, paid, owed: E.money(t.euros - paid), today: E.dayFor(doc, p, E.today()) });
+        /* Owner 18 December 2026: paid at the end of the week, so the console reads the week, not the day. */
+        return Object.assign({}, p, { earned: t.euros, days: t.days, fullDays: t.fullDays, stars: t.stars, possible: t.possible, paid, owed: E.money(t.euros - paid), today: E.dayFor(doc, p, E.today()), week: E.weekFor(days, E.today()) });
       };
       if (op === 'earn_list') {
         /* Everything a member only said they did, newest first, so a reviewer can look at it. */
         const said = doc.steps.filter(s => s.state === 'declared').sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 400);
         const stars = E.starsOn(doc, E.today());
-        return res.status(200).json({ ok: true, pot: doc.pot, stars: stars.total, links: doc.links, live: doc.live, networks: E.NETWORKS, today: E.playlistFor(doc, E.today()), people: doc.people.map(sum), declared: said, payouts: doc.payouts.slice(-200).reverse() });
+        /* The open pay week: every day of it that members can still finish, and what each of those days holds
+           so far, so the console can see what the week will cost before it is paid (owner 18 December 2026). */
+        const openDays = E.openDays();
+        const week = { from: E.weekOf(E.today()), to: E.weekDays(E.today())[6], closes: new Date(E.paidAt(E.today())).toISOString(),
+          open: openDays, days: openDays.map(d => ({ date: d, stars: E.starsOn(doc, d).total, week: E.weekOf(d), closes: new Date(E.paidAt(d)).toISOString() })) };
+        return res.status(200).json({ ok: true, pot: doc.pot, stars: stars.total, week, links: doc.links, live: doc.live, networks: E.NETWORKS, today: E.playlistFor(doc, E.today()), people: doc.people.map(sum), declared: said, payouts: doc.payouts.slice(-200).reverse() });
       }
       if (op === 'earn_pot' || op === 'earn_rate') {
         /* One fixed amount a day for everybody, shared between every star earned that day (owner 15 Dec 2026).
@@ -694,7 +734,7 @@ module.exports = async function handler(req, res) {
     if (op === 'team_pay' || op === 'team_paid') {
       const e = String(body.email || '').trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return res.status(400).json({ ok: false, error: 'EMAIL_INVALID' });
-      const T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
+      const T = (await StaffLib.team(admin, true)).slice(), i = seatIn(T, e);
       if (i === -1) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
       const cur = ['EUR', 'USD', 'GBP', 'NGN'].indexOf(String(body.cur || '').toUpperCase()) !== -1 ? String(body.cur).toUpperCase() : 'EUR';
       const amt = body.amount === '' || body.amount == null ? null : Math.round(Math.max(0, +body.amount || 0) * 100) / 100;
@@ -728,7 +768,7 @@ module.exports = async function handler(req, res) {
       if (!(can('finance') || can('team'))) return res.status(403).json({ ok: false, error: 'HR_ONLY' });
       const e = String(body.email || '').trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return res.status(400).json({ ok: false, error: 'EMAIL_INVALID' });
-      const T = (await StaffLib.team(admin, true)).slice(), i = T.findIndex(m => m.email === e);
+      const T = (await StaffLib.team(admin, true)).slice(), i = seatIn(T, e);
       if (i === -1) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
       const KIND = ['employee', 'contractor', 'intern', 'advisor', 'volunteer'], ST = ['active', 'notice', 'paused', 'ended'];
       const kind = KIND.indexOf(body.kind) !== -1 ? body.kind : 'contractor';

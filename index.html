@@ -6857,7 +6857,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=ade364118e"></script>
+<script src="/ftm-app.js?v=e3fa22d251"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -7345,7 +7345,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=c6c798cea8'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=37d0ccae86'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -7890,7 +7890,9 @@ tick();setInterval(tick,5000);})();
   $('wnGo').addEventListener('click',function(){ var f=cb; close(); if(f) f(); });
   $('wnModal').addEventListener('click',function(e){ if(e.target===this) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!$('wnModal').hidden) close(); });
-  document.addEventListener('click',function(e){ var a=e.target.closest('#dxWithdraw'); if(!a) return; e.preventDefault(); e.stopPropagation(); if(F.showView) F.showView('port'); },true);
+  document.addEventListener('click',function(e){ var a=e.target.closest('#dxWithdraw'); if(!a) return; e.preventDefault(); e.stopPropagation();
+    var go=function(){ if(F.showView) F.showView('port'); };
+    if(F.warnFirst) F.warnFirst('withdraw',go); else go(); },true);
 })();
 </script>
 <div class="pk-sheet op-sheet" id="opModal" hidden>
@@ -8398,33 +8400,50 @@ tick();setInterval(tick,5000);})();
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box&&!box.hidden) close(); }); }
     var em=me(), buy=LINK?LINK+(LINK.indexOf('?')>-1?'&':'?')+'prefilled_email='+encodeURIComponent(em):'mailto:ftmwebnation@gmail.com?subject='+encodeURIComponent('FTM shares')+'&body='+encodeURIComponent('1 share (1%) · 5,000€ · '+em);
     box.hidden=false; document.body.classList.add('ss-lock');
-    var F=window.FTM; if(em&&F&&F.auth&&F.auth.getAccessToken){ var now=Date.now(); if(own&&own.at>now-60000&&own.em===em){ if(own.j&&own.j.holder){ var oj=own.j; mine(oj,buy); incFxLoad(function(){ if(box&&!box.hidden) mine(oj,buy); }); return; } }
+    var F=window.FTM; if(em&&F&&F.auth&&F.auth.getAccessToken){ var now=Date.now(); if(own&&own.at>now-60000&&own.em===em&&own.pd===incKey()){ if(own.j&&own.j.holder){ var oj=own.j; mine(oj,buy); incFxLoad(function(){ if(box&&!box.hidden) mine(oj,buy); }); return; } }
       else { box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><h3 id="shpT">'+esc(tr('FTM shares'))+'</h3><p>…</p></div>';
-        F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/shares',{headers:{authorization:'Bearer '+t}}); }).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
-          .then(function(j){ own=j?{at:Date.now(),em:em,j:j}:null; if(j&&j.holder){ mine(j,buy); incFxLoad(function(){ if(box&&!box.hidden&&own&&own.j===j) mine(j,buy); }); } else sell(buy,em); }); return; } }
+        F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/shares'+incQ(),{headers:{authorization:'Bearer '+t}}); }).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+          .then(function(j){ own=j?{at:Date.now(),em:em,pd:incKey(),j:j}:null; if(j&&j.holder){ mine(j,buy); incFxLoad(function(){ if(box&&!box.hidden&&own&&own.j===j) mine(j,buy); }); } else sell(buy,em); }); return; } }
     sell(buy,em);
   }
   var own=null;
   try{ if(window.FTM&&FTM.forget) FTM.forget(function(){ own=null; }); }catch(e){}
   function money(v,c){ var sym=c==='USD'?'$':c==='GBP'?'£':c==='NGN'?'₦':'€'; return sym+(+v).toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); }
-  function sumBy(L){ var t={}; L.forEach(function(x){ if(x.amount!=null) t[x.cur||'EUR']=(t[x.cur||'EUR']||0)+(+x.amount); }); var k=Object.keys(t); return k.length?k.map(function(c){ return money(Math.round(t[c]*100)/100,c); }).join(' + '):'—'; }
+  function one(o){ var k=Object.keys(o||{}).filter(function(c){ return +o[c]; }); if(!k.length) return money(0,'EUR');
+    var t=0, miss=false; k.forEach(function(c){ var v=incFx(+o[c],c); if(v==null) miss=true; else t+=v; });
+    return miss?'\u2026':money(Math.round(t*100)/100,'EUR'); }
+  function sumBy(L){ var t={}; L.forEach(function(x){ if(x.amount!=null) t[x.cur||'EUR']=(t[x.cur||'EUR']||0)+(+x.amount); }); return one(t); }
   function day(d){ if(!d) return '—'; var m=String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); try{ if(m) return new Date(+m[1],+m[2]-1,+(m[3]||1)).toLocaleDateString(window.FTM_LOCALE||undefined,m[3]?{day:'numeric',month:'short',year:'numeric'}:{month:'long',year:'numeric'}); }catch(e){} return d; }
   var incRates=null, incFxAsked=false;
   function incFxLoad(cb){ if(incRates){ if(cb) cb(); return; } if(incFxAsked) return; incFxAsked=true;
-    fetch('/api/v1/fx').then(function(r){ return r.json(); }).then(function(j){ if(j&&j.rates){ incRates=j; if(cb) cb(); } })['catch'](function(){}); }
+    fetch('/api/v1/fx').then(function(r){ return r.json(); }).then(function(j){ if(j&&j.rates){ incRates=j; if(cb) cb(); } else incFxAsked=false; })['catch'](function(){ incFxAsked=false; }); }
   function incFx(v,from){ if(v==null||!isFinite(v)) return null; if(!from||from==='EUR') return v;
     var r=incRates&&incRates.rates; if(!(r&&r[from]&&r.EUR)) return null; return v/r[from]*r.EUR; }
-  function cut(o,share){ var k=Object.keys(o||{}).filter(function(c){ return +o[c]>0; }); if(!k.length) return money(0,'EUR');
-    return k.map(function(c){ return money(Math.round(+o[c]*share*100)/100,c); }).join(' + '); }
+  function incKey(){ var F=window.FTM; return (F&&F.pdGet)?F.pdGet('shinc','all'):'all'; }
+  function isoDay(ms){ var d=new Date(ms); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function incQ(){ var F=window.FTM, r=(F&&F.pdRange)?F.pdRange(incKey()):null;
+    return r?'?from='+isoDay(r[0])+'&to='+isoDay(r[1]==null?Date.now():r[1]-864e5):''; }
+  function incWire(buy){ var F=window.FTM;
+    if(!incRates) incFxLoad(function(){ if(box&&!box.hidden&&own&&own.j) mine(own.j,buy); });
+    if(!(F&&F.pdFill)) return; F.pdFill(box);
+    if(F.pdHook) F.pdHook('shinc',function(){ incReload(buy); }); }
+  function incReload(buy){ var F=window.FTM; if(!(F&&F.auth&&F.auth.getAccessToken)) return;
+    var b=box&&box.querySelector('.shp-inc'); if(b) b.classList.add('is-busy');
+    F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/shares'+incQ(),{headers:{authorization:'Bearer '+t}}); })
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j&&j.holder&&box&&!box.hidden){ own={at:Date.now(),em:me(),pd:incKey(),j:j}; mine(j,buy); } })['catch'](function(){ if(b) b.classList.remove('is-busy'); }); }
   function incBlock(j){ var inc=j.income, got=inc&&(inc.inCur||inc.byCur);
     if(!(got&&Object.keys(got).length)) return '';
-    var mine=(window.FTM&&FTM.incomeMine)?FTM.incomeMine(inc,incFx):null;
-    var part=mine?mine.part:Math.round((+inc.groupPct||0)*(+inc.slicePct||0))/100;
-    return '<div class="shp-inc"><h4>'+esc(tr('Share of FTM income'))+'</h4><div class="shp-tiles">'
-      +'<div><span>'+esc(tr('Money FTM has taken in'))+'</span><b>'+cut(got,1)+'</b><small>'+(inc.payments||0)+(inc.first?' · '+esc(day(String(inc.first).slice(0,10))):'')+'</small></div>'
-      +'<div><span>'+esc(tr('What it cost to run'))+'</span><b>'+cut(inc.costCur,1)+'</b><small>'+esc(tr('Every cost of the same days'))+'</small></div>'
-      +'<div><span>'+esc(tr('FTM income'))+'</span><b>'+(mine?money(mine.profit,'EUR'):'—')+'</b><small>'+esc(tr('What came in, less what it cost'))+'</small></div>'
-      +'<div><span>'+esc(tr('Your part'))+'</span><b>'+(mine?money(mine.mine,'EUR'):'—')+'</b><small>'+esc(tr('{pct}% of FTM income').replace('{pct}',String(part)))+'</small></div></div>'
+    var mn=(window.FTM&&FTM.incomeMine)?FTM.incomeMine(inc,incFx):null;
+    var part=mn?mn.part:Math.round((+inc.groupPct||0)*(+inc.slicePct||0))/100;
+    var pc=function(v){ return String(Math.round((+v||0)*100)/100); };
+    var eur=function(v){ return v==null?'\u2014':money(v,'EUR'); };
+    return '<div class="shp-inc"><div class="shp-ih"><h4>'+esc(tr('Your share of FTM revenue'))+'</h4>'
+      +'<select class="pd-sel shp-pd" data-pd="shinc" data-def="all" aria-label="'+esc(tr('Period'))+'"></select></div><div class="shp-tiles">'
+      +'<div><span>'+esc(tr('FTM revenue'))+'</span><b>'+one(got)+'</b><small>'+esc(tr('{n} payments since {date}').replace('{n}',String(inc.payments||0)).replace('{date}',day(String(inc.first||'').slice(0,10))))+'</small></div>'
+      +'<div><span>'+esc(tr('Running costs'))+'</span><b>'+eur(mn?mn.run:null)+'</b><small>'+esc(tr('{pct}% of revenue, by the board\u2019s rule').replace('{pct}',pc(mn&&mn.runPct)))+'</small></div>'
+      +'<div><span>'+esc(tr('Shareholders portion'))+'</span><b>'+eur(mn?mn.holders:null)+'</b><small>'+esc(tr('{pct}% of revenue: principal and public shares together').replace('{pct}',pc(mn&&mn.holdersPct)))+'</small></div>'
+      +'<div><span>'+esc(tr('Your dividend'))+'</span><b>'+eur(mn?mn.mine:null)+'</b><small>'+esc(tr('{pct}% of revenue').replace('{pct}',String(part)))+'</small></div></div>'
       +'<p class="shp-rule">'+esc(tr('Counted again every time you open this page.'))+'</p></div>'; }
   function mine(j,buy){ var h=j.holder, I=j.investments||[], P=j.payouts||[], yr=String(new Date().getFullYear()), pr=(j.prices||[]).filter(function(x){ return x.price>0&&x.year<=yr; }).sort(function(a,b){ return a.year<b.year?1:-1; })[0];
     var val=pr?money(Math.round(h.share*pr.price*100)/100,pr.cur):'—', kinds={dividend:'Dividend','birthday bonus':'Birthday bonus',payout:'Payout'};
@@ -8437,7 +8456,7 @@ tick();setInterval(tick,5000);})();
       +'<details class="shp-fold" open><summary>'+esc(tr('Investments'))+' <i>'+I.length+'</i></summary>'+rows(I)+'</details>'
       +'<details class="shp-fold"><summary>'+esc(tr('Payouts and dividends'))+' <i>'+P.length+'</i></summary>'+rows(P,1)+'</details>'
       +(rules||ev?'<details class="shp-fold"><summary>'+esc(tr('Rules and events'))+'</summary>'+rules+ev+'</details>':'')
-      +'<a class="btn btn-red shp-buy" href="'+esc(buy)+'"'+(LINK?' target="_blank" rel="noopener"':'')+'>'+esc(tr('Buy another share · 5,000€'))+'</a><a class="btn btn-outline shp-perf" href="/performance.html">'+esc(tr('Open performance'))+'</a>'; }
+      +'<a class="btn btn-red shp-buy" href="'+esc(buy)+'"'+(LINK?' target="_blank" rel="noopener"':'')+'>'+esc(tr('Buy another share · 5,000€'))+'</a><a class="btn btn-outline shp-perf" href="/performance.html">'+esc(tr('Open performance'))+'</a>'; incWire(buy); }
   function monOpts(){ var o='<option value="">\u2014</option>', L=document.documentElement.lang||undefined, i;
     for(i=1;i<=12;i++){ var nm=new Date(Date.UTC(2020,i-1,15)).toLocaleDateString(L,{month:'long',timeZone:'UTC'});
       o+='<option value="'+(i<10?'0':'')+i+'">'+esc(nm.charAt(0).toUpperCase()+nm.slice(1))+'</option>'; }
@@ -8543,6 +8562,10 @@ tick();setInterval(tick,5000);})();
 .af-hero h3{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;color:#fff}.af-hero p{margin:0;color:#dfe4ff;max-width:60ch}.af-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(227,182,47,.35),transparent 70%);animation:afGlow 6s ease-in-out infinite}
 @media (max-width:430px){.af-hero{padding:22px 18px}.af-hero h3{font-size:21px}}
 @keyframes afGlow{50%{transform:translate(-14px,10px) scale(1.08)}}@media (prefers-reduced-motion:reduce){.af-hero::after{animation:none}}
+.shp-ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.shp-ih h4{flex:1 1 auto;min-width:0}
+.shp-ih .pd-sel{flex:0 0 auto;max-width:48%}
+.shp-inc .shp-tiles b{white-space:nowrap}
+.shp-inc.is-busy{opacity:.55;transition:opacity .15s}
 .af-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.af-pts div{background:rgba(255,255,255,.08);border:1px solid rgba(227,182,47,.35);border-radius:14px;padding:12px 14px;font-size:14px;min-width:0}.af-pts b{display:block;color:#E3B62F;font-size:20px}
 .af-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.af-form label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#0b1640}.af-form input,.af-form select,.af-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #cfd5ea;border-radius:12px;font:inherit;background:#fff;color:#0b1640}
 .af-form textarea{min-height:84px;resize:vertical}.af-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.af-chk{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px;font-weight:500!important}.af-chk input{width:18px;height:18px;margin-top:2px;flex:none}
@@ -8896,6 +8919,16 @@ html.ed-playing{overflow:hidden}
 .ed-tot div span{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#5a6a86;line-height:1.35}
 .ed-tot div b{display:block;font-size:20px;letter-spacing:-.02em;color:#0b1640;margin-top:3px;overflow-wrap:anywhere}
 .ed-tot div b.gold{color:#8a6b11}
+.ed-pick{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;scrollbar-width:none;justify-content:center}
+.ed-pick::-webkit-scrollbar{display:none}
+.ed-dp{flex:0 0 auto;min-width:72px;background:#fff;border:1px solid rgba(11,20,64,.12);border-radius:14px;padding:8px 10px;font:inherit;cursor:pointer;text-align:center;transition:border-color .15s,background .15s,transform .15s}
+.ed-dp:hover{transform:translateY(-1px);border-color:rgba(212,175,55,.6)}
+.ed-dp b{display:block;font-size:12.5px;color:#0b1640;white-space:nowrap}
+.ed-dp i{display:block;font-style:normal;font-size:11px;color:#5a6a86;margin-top:2px;white-space:nowrap}
+.ed-dp.is-on{border-color:#D4AF37;background:rgba(212,175,55,.12)}
+.ed-dp.is-on b{color:#8a6b11}
+.ed-dp.is-done i{color:#1a7f54}
+@media (max-width:430px){.ed-pick{justify-content:flex-start}.ed-dp{min-width:64px;padding:7px 8px}.ed-dp b{font-size:12px}}
 .ed-stars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
 .ed-star{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:#fff;border:1px solid rgba(11,20,64,.12);border-radius:14px;padding:11px 13px;font:inherit;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s}
 .ed-star:hover{transform:translateY(-1px);border-color:rgba(212,175,55,.6);box-shadow:0 10px 20px -14px rgba(11,20,64,.75)}
@@ -8943,7 +8976,8 @@ html.ed-playing{overflow:hidden}
   var NETN={community:'FTM Community',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',youtube:'YouTube',linkedin:'LinkedIn',telegram:'Telegram',x:'X'};
   var ERRN={NOT_ACTIVE:'Your Earn daily place is not open yet.',NOT_JOINED:'Apply for Earn daily first.',
     CHANNEL_UNKNOWN:'That channel does not count today.',STEP_UNKNOWN:'That is not part of the work.',
-    NOT_TODAYS_VIDEO:'That is not one of today\u2019s videos.',EARLIER_VIDEO_FIRST:'Finish the video before this one first.',
+    NOT_TODAYS_VIDEO:'That is not one of that day\u2019s videos.',EARLIER_VIDEO_FIRST:'Finish the video before this one first.',
+    WEEK_PAID:'That week is already paid. Take a day from this week.',
     WATCH_IT_FIRST:'Watch the video to the end first.',NOT_WATCHED:'Watch the video to the end first.',
     LIKE_IT_FIRST:'Like it on the post first.',COMMENT_FIRST:'Leave a comment on the post first.',
     ACTION_UNKNOWN:'That did not go through. Please try again.'};
@@ -8965,7 +8999,7 @@ html.ed-playing{overflow:hidden}
     setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); },1600);
   }
   var done={}, sent={};
-  var ED={d:null, busy:false, msg:'', loaded:false};
+  var ED={d:null, busy:false, msg:'', loaded:false, day:''};
   var PL={net:null, i:0, el:null, waiting:false};
   function lang(){ try{ return document.documentElement.getAttribute('lang')||'en'; }catch(e){ return 'en'; } }
   function eur(v){
@@ -8991,7 +9025,27 @@ html.ed-playing{overflow:hidden}
   }
   function urlFor(k){ var o=links().filter(function(x){ return x.k===k; })[0]; return o?o.url:'/'; }
   function cover(i){ var c=(ED.d&&ED.d.covers)||[]; return c.length?c[i%c.length]:''; }
-  function netTask(k){ var t=(ED.d&&ED.d.today)||{}; return (t.nets||[]).filter(function(x){ return x.net===k; })[0]||null; }
+  function openList(){ var d=ED.d; return (d&&d.days)||[]; }
+  function curDay(){
+    var d=ED.d; if(!d) return '';
+    var open=openList().map(function(x){ return x.date; });
+    if(ED.day&&open.indexOf(ED.day)!==-1) return ED.day;
+    if(d.today&&d.today.open&&(d.today.available||[]).length) return d.today.date;
+    return open[0]||((d.today&&d.today.date)||'');
+  }
+  function dayObj(date){
+    var d=ED.d; if(!d||!date) return null;
+    return openList().filter(function(x){ return x.date===date; })[0]
+      || ((d.today&&d.today.date===date)?d.today:null)
+      || (d.history||[]).filter(function(x){ return x.date===date; })[0] || null;
+  }
+  function dayName(s2){
+    var t=(ED.d&&ED.d.today&&ED.d.today.date)||'';
+    if(s2===t) return tr('Today');
+    try{ return new Date(s2+'T00:00:00Z').toLocaleDateString(lang(),{weekday:'short',day:'numeric',timeZone:'UTC'}); }
+    catch(e){ return s2; }
+  }
+  function netTask(k){ var t=dayObj(curDay())||{}; return (t.nets||[]).filter(function(x){ return x.net===k; })[0]||null; }
   function card(o,i){
     var on=done[o.k], t=netTask(o.k), cv=cover(i);
     var bg=cv?('background:linear-gradient(180deg,rgba(11,20,64,.30),rgba(11,20,64,.80)),url('+cv+') center/cover'):('background:'+o.bg);
@@ -9027,10 +9081,11 @@ html.ed-playing{overflow:hidden}
       +'<div class="ed-go"><button type="button" class="btn" data-ed="handles">'+esc(tr('Save my usernames'))+'</button></div></details>';
   }
   function edTot(d){
-    var t=d.today||{}, mo=d.month||{}, al=d.all||{};
+    var t=d.today||{}, mo=d.month||{}, al=d.all||{}, wk=d.week||{};
     return '<div class="ed-tot">'
       +'<div><span>'+esc(tr('Stars today'))+'</span><b>'+((t.earned||[]).length)+' / '+((t.available||[]).length)+'</b></div>'
       +'<div><span>'+esc(tr('Earned today'))+'</span><b class="gold">'+esc(eur(t.euros))+'</b></div>'
+      +'<div><span>'+esc(tr('This week'))+'</span><b class="gold">'+esc(eur(wk.euros))+'</b></div>'
       +'<div><span>'+esc(tr('This month'))+'</span><b>'+esc(eur(mo.euros))+'</b></div>'
       +'<div><span>'+esc(tr('Stars in total'))+'</span><b>'+(al.stars||0)+'</b></div>'
       +'<div><span>'+esc(tr('Earned in total'))+'</span><b>'+esc(eur(al.euros))+'</b></div>'
@@ -9038,8 +9093,17 @@ html.ed-playing{overflow:hidden}
       +'<div><span>'+esc(tr('Waiting to be paid'))+'</span><b class="gold">'+esc(eur(d.owed))+'</b></div>'
       +'</div>';
   }
+  function edPick(d){
+    var open=openList(), cur=curDay();
+    if(open.length<2) return '';
+    return '<div class="ed-pick">'+open.map(function(x){
+      var got=(x.earned||[]).length, all=(x.available||[]).length;
+      return '<button type="button" class="ed-dp'+(x.date===cur?' is-on':'')+((all&&got===all)?' is-done':'')+'" data-day="'+esc(x.date)+'">'
+        +'<b>'+esc(dayName(x.date))+'</b><i>'+got+' / '+all+'</i></button>';
+    }).join('')+'</div>';
+  }
   function edWork(d){
-    var t=d.today||{}, nets=t.nets||[];
+    var t=dayObj(curDay())||{}, nets=t.nets||[];
     if(!nets.length) return '<p class="ea-note">'+esc(tr('FTM published nothing today, so there is no star to earn. The day does not count against you.'))+'</p>';
     return '<div class="ed-chans">'+nets.map(function(n){
       var tot=n.videos.reduce(function(a,v){ return a+v.steps.length; },0), did=tot-n.left;
@@ -9070,8 +9134,8 @@ html.ed-playing{overflow:hidden}
     var state=d.status==='paused'?'<p>'+esc(tr('Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.'))+'</p>'
       :d.status==='ended'?'<p>'+esc(tr('Your Earn daily place is closed. Everything you earned is still here.'))+'</p>':'';
     return '<div class="ea-pack is-gold">'+head+lead+state+edTot(d)
-      +(d.status==='active'?'<p class="ed-h">'+esc(tr('Today\u2019s work'))+'</p>'+edWork(d)
-        +'<p class="ea-note">'+esc(tr('FTM puts up the same amount every day and shares it between every star earned that day.'))+'</p>':'')
+      +(d.status==='active'?'<p class="ed-h">'+esc(tr(openList().length>1?'This week':'Today\u2019s work'))+'</p>'+edPick(d)+edWork(d)
+        +'<p class="ea-note">'+esc(tr('Every day of this week stays open until Saturday 18:00.'))+' '+esc(tr('FTM puts up the same amount every day and shares it between every star earned that day.'))+'</p>':'')
       +edHist(d)
       +(d.status==='active'?edForm(d):'')
       +'</div>';
@@ -9141,14 +9205,14 @@ html.ed-playing{overflow:hidden}
   }
   function stepsLeft(t,i){ return (t.videos[i]||{steps:[]}).steps.filter(function(s){ return s.state==='open'; }); }
   function drawPlay(){
-    var t=netTask(PL.net), list=(ED.d&&ED.d.playlist)||[];
+    var t=netTask(PL.net), day=curDay(), ls=(ED.d&&ED.d.playlists)||{}, list=ls[day]||(ED.d&&ED.d.playlist)||[];
     if(!t){ playClose(); return; }
     var s=document.getElementById('edPlay');
     if(!s){ s=document.createElement('div'); s.id='edPlay'; s.className='ed-play'; document.body.appendChild(s); document.documentElement.classList.add('ed-playing'); }
     while(PL.i<t.videos.length && !stepsLeft(t,PL.i).length) PL.i++;
     if(PL.i>=t.videos.length){
       s.innerHTML='<div class="ed-pw"><div class="ed-ph"><b>'+esc(tr(NETN[PL.net]||PL.net))+'</b><button type="button" class="ed-px" data-pl="close" aria-label="'+esc(tr('Close'))+'">&times;</button></div>'
-        +'<div class="ed-pdone"><span class="ed-pstar">'+STAR+'</span><b>'+esc(tr('Star earned'))+'</b><p>'+esc(tr('Everything we published today is done on this channel.'))+'</p>'
+        +'<div class="ed-pdone"><span class="ed-pstar">'+STAR+'</span><b>'+esc(tr('Star earned'))+'</b><p>'+esc(tr('Everything we published that day is done on this channel.'))+'</p>'
         +'<button type="button" class="btn btn-gold" data-pl="close">'+esc(tr('Back to Earn daily'))+'</button></div></div>';
       boom(s.querySelector('.ed-pdone'));
       return;
@@ -9205,7 +9269,7 @@ html.ed-playing{overflow:hidden}
   function sendWatched(secs){
     if(PL.waiting) return; PL.waiting=true;
     var t=netTask(PL.net), id=((t||{}).videos||[])[PL.i], msg=document.getElementById('edPMsg');
-    edSend({action:'watched',net:PL.net,vid:id?id.id:'',secs:secs,dur:PL.dur||0}).then(function(){ PL.waiting=false; })
+    edSend({action:'watched',net:PL.net,vid:id?id.id:'',secs:secs,dur:PL.dur||0,date:curDay()}).then(function(){ PL.waiting=false; })
       ['catch'](function(){ PL.waiting=false; if(msg) msg.textContent=tr('You came back before the end. The star is still open.'); });
   }
   function backFromPost(){
@@ -9236,13 +9300,15 @@ html.ed-playing{overflow:hidden}
       e.preventDefault();
       var tk=netTask(PL.net), vd=((tk||{}).videos||[])[PL.i]; if(!vd) return;
       st.disabled=true;
-      edSend({action:'step',net:PL.net,vid:vd.id,step:st.dataset.st}).then(function(j){
+      edSend({action:'step',net:PL.net,vid:vd.id,step:st.dataset.st,date:curDay()}).then(function(j){
         if(!j){ st.disabled=false; var m2=document.getElementById('edPMsg'); if(m2) m2.textContent=ED.msg; return; }
         drawPlay();
       });
       return;
     }
     var v=document.getElementById('earnView'); if(!v||!e.target.closest||!v.contains(e.target)) return;
+    var dp=e.target.closest('[data-day]');
+    if(dp){ e.preventDefault(); ED.day=dp.dataset.day; playClose(); render(); return; }
     var w=e.target.closest('[data-watch]');
     if(w){ e.preventDefault(); playOpen(w.dataset.watch); return; }
     var ed=e.target.closest('[data-ed]');
@@ -9349,9 +9415,8 @@ html.ed-playing{overflow:hidden}
     var shLeft=(h&&inc)?Math.max(0,Math.round((inc.mine-shOut)*100)/100):0;
     var shs, shd;
     if(h){
-      shs=[[tr('Your share'),(+h.share||0).toFixed(2)+'%']];
-      if(inc) shs.push([tr('Your part of FTM income'),(+inc.part||0).toFixed(2)+'%']);
-      shs.push(pr?[tr('Shares worth'),mShort(conv(+h.share*+pr.price,pr.cur||'EUR'))]:[tr('Paid out'),mShort(shOut)]);
+      shs=[[tr('Your dividend'),mShort(inc?inc.mine:0)],[tr('Paid out'),mShort(shOut)]];
+      shs.push([tr('Your share'),(+h.share||0).toFixed(2)+'%'+(inc?' \u00b7 '+(+inc.part||0).toFixed(2)+'%':'')]);
       shd=tr('What your shares have earned, still with FTM.');
     }else{
       shs=[[tr('Your shares'),tr('None on this login')]];
@@ -9374,7 +9439,8 @@ html.ed-playing{overflow:hidden}
     var sp=null; try{ sp=S.pay; }catch(e){}
     var spv=0; if(sp&&sp.byCur) Object.keys(sp.byCur).forEach(function(c){ var v=conv(sp.byCur[c],c); if(v!=null) spv+=v; });
     var onTeam=!!(sp&&(sp.staff||spv>0));
-    out.push({k:'staff',n:tr('FTM staff'),v:0,c:'#1F3A93',d:tr('Your pay is sent to you, never held here.'),
+    var spOwed=(sp&&sp.salary&&+sp.owed>0)?conv(+sp.owed,sp.owedCur||sp.salary.cur||'EUR'):0;
+    out.push({k:'staff',n:tr('FTM staff'),v:spOwed,c:'#1F3A93',d:tr('What FTM still owes you for your work.'),
       s:[[tr('Salary'),(sp&&sp.salary)?mShort(conv(sp.salary.amount,sp.salary.cur))+' '+tr(sp.salary.cycle==='year'?'a year':'a month'):(onTeam?tr('Not set yet'):mShort(0))],
          [tr('Paid so far'),mShort(spv)]],
       go:onTeam?function(){ var n=document.querySelector('.nav-staff'); if(n){ n.click(); return; } if(f.showView) f.showView('staff'); }:null});
@@ -9407,14 +9473,16 @@ html.ed-playing{overflow:hidden}
   }
   function takeOut(ivAv){
     var po=S.po, rdy=po?+po.ready||0:0, nets=(po&&po.networks)||{};
-    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdy+half+(ivAv>0?ivAv:0);
+    var sal=0; try{ var sp2=S.pay; if(sp2&&sp2.salary&&+sp2.owed>0) sal=conv(+sp2.owed,sp2.owedCur||sp2.salary.cur||'EUR')||0; }catch(e){}
+    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdy+half+sal+(ivAv>0?ivAv:0);
     var opts=Object.keys(nets).map(function(k){ return '<option value="'+esc(k)+'">'+esc(nets[k].name)+'</option>'; }).join('');
     var bk=broker(), q=(S.po&&S.po.requests||[]).filter(function(r){ return r.state==='open'; }).length;
-    return '<div class="po-card po-wd"><h4>'+esc(tr('Take money out'))+'</h4>'
-      +'<div class="po-wdr"><b class="fz-nw'+(mShort(all)===m(all)?'':' fz-on" data-full="'+esc(m(all))+'" data-label="'+esc(tr('Take money out')))+'">'+esc(mShort(all))+'</b><span>'+esc(tr('ready for you'))+'</span></div>'
+    return '<div class="po-card po-wd"><h4>'+esc(tr('Withdrawable'))+'</h4>'
+      +'<div class="po-wdr"><b class="fz-nw'+(mShort(all)===m(all)?'':' fz-on" data-full="'+esc(m(all))+'" data-label="'+esc(tr('Withdrawable')))+'">'+esc(mShort(all))+'</b><span>'+esc(tr('ready for you'))+'</span></div>'
       +(all>0?'<div class="po-wdp">'
         +(rdy>0?part(tr('From FTM'),rdy,tr('Ask for it below')):'')
         +(half>0?part(tr('From your trading account'),half,tr('Up to half, as we advise')):'')
+        +(sal>0?part(tr('FTM staff'),sal,tr('FTM pays this to you')):'')
         +(ivAv>0?part(tr('From your investment'),ivAv,tr('On its own page')):'')
       +'</div>':'')
       +(rdy>0?'<div class="po-wdf">'

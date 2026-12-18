@@ -1096,7 +1096,7 @@
   "js"
  ],
  [
-  "Every cost of the same days",
+  "Every day of this week stays open until Saturday 18:00.",
   "js"
  ],
  [
@@ -1132,7 +1132,7 @@
   "js"
  ],
  [
-  "Everything we published today is done on this channel.",
+  "Everything we published that day is done on this channel.",
   "js"
  ],
  [
@@ -1240,10 +1240,6 @@
   "js"
  ],
  [
-  "FTM income",
-  "js"
- ],
- [
   "FTM is briefly in maintenance. Try again in a few minutes.",
   "js"
  ],
@@ -1280,6 +1276,10 @@
   "js"
  ],
  [
+  "FTM pays this to you",
+  "js"
+ ],
+ [
   "FTM prop is for members who already run FTM.",
   "js"
  ],
@@ -1293,6 +1293,10 @@
  ],
  [
   "FTM requires a hedging account; please open one with your broker and connect that.",
+  "js"
+ ],
+ [
+  "FTM revenue",
   "js"
  ],
  [
@@ -1965,10 +1969,6 @@
  ],
  [
   "Money & markets",
-  "js"
- ],
- [
-  "Money FTM has taken in",
   "js"
  ],
  [
@@ -2972,6 +2972,10 @@
   "js"
  ],
  [
+  "Running costs",
+  "js"
+ ],
+ [
   "Salary",
   "js"
  ],
@@ -3112,15 +3116,15 @@
   "js"
  ],
  [
-  "Share of FTM income",
-  "js"
- ],
- [
   "Share of closed trades that ended in profit.",
   "js"
  ],
  [
   "Share on WhatsApp",
+  "js"
+ ],
+ [
+  "Shareholders portion",
   "js"
  ],
  [
@@ -3428,7 +3432,7 @@
   "js"
  ],
  [
-  "That is not one of today’s videos.",
+  "That is not one of that day’s videos.",
   "js"
  ],
  [
@@ -3477,6 +3481,10 @@
  ],
  [
   "That way of paying is not available right now. Use the card or USDT.",
+  "js"
+ ],
+ [
+  "That week is already paid. Take a day from this week.",
   "js"
  ],
  [
@@ -4168,11 +4176,7 @@
   "js"
  ],
  [
-  "What came in, less what it cost",
-  "js"
- ],
- [
-  "What it cost to run",
+  "What FTM still owes you for your work.",
   "js"
  ],
  [
@@ -4257,6 +4261,10 @@
  ],
  [
   "With Auto Trading your money stays in your own broker account. FTM only places trades and never has withdrawal access.",
+  "js"
+ ],
+ [
+  "Withdrawable",
   "js"
  ],
  [
@@ -4584,6 +4592,10 @@
   "js"
  ],
  [
+  "Your dividend",
+  "js"
+ ],
+ [
   "Your earnings appear here the moment they are yours to take.",
   "js"
  ],
@@ -4644,10 +4656,6 @@
   "js"
  ],
  [
-  "Your part",
-  "js"
- ],
- [
   "Your part of FTM income",
   "js"
  ],
@@ -4705,6 +4713,10 @@
  ],
  [
   "Your share",
+  "js"
+ ],
+ [
+  "Your share of FTM revenue",
   "js"
  ],
  [
@@ -4944,7 +4956,19 @@
   "js"
  ],
  [
-  "{pct}% of FTM income",
+  "{n} payments since {date}",
+  "js"
+ ],
+ [
+  "{pct}% of revenue",
+  "js"
+ ],
+ [
+  "{pct}% of revenue, by the board’s rule",
+  "js"
+ ],
+ [
+  "{pct}% of revenue: principal and public shares together",
   "js"
  ],
  [

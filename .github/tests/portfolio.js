@@ -194,13 +194,29 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     ok(nav.first === 'port', name + ': Portfolio is the first thing in the menu (' + nav.first + ')');
     ok(/212,\s*175,\s*55|227,\s*182,\s*47/.test(nav.colour), name + ': Portfolio is written in gold (' + nav.colour + ')');
 
-    // Withdraw anywhere in the client area leads here (owner 17 December 2026).
+    /* Withdraw anywhere in the client area leads here (owner 17 December 2026), but the word about letting the
+       money work comes first (owner 18 December 2026: "bring back that step that shows that pop-up before it
+       takes you to the portfolio ... after you click continue, then it takes you to portfolio"). */
     await p.evaluate(() => FTM.showView('metrics'));
     await p.waitForTimeout(400);
     await p.evaluate(() => { const c = document.querySelector('.dx-cash'); if (c) c.hidden = false; document.getElementById('dxWithdraw').click(); });
+    await p.waitForTimeout(500);
+    const warn = await p.evaluate(() => { const m = document.getElementById('wnModal');
+      return { open: !!(m && !m.hidden), t: (document.getElementById('wnT') || {}).textContent || '',
+        stay: (document.getElementById('wnStay') || {}).textContent || '', go: (document.getElementById('wnGo') || {}).textContent || '',
+        port: !!(document.querySelector('.app-view[data-view="port"]') || {}).hidden }; });
+    ok(warn.open && /Before you withdraw/i.test(warn.t) && /Continue/i.test(warn.go) && warn.port,
+      name + ': Withdraw first says a word about letting the money work ' + JSON.stringify(warn));
+    await p.evaluate(() => document.getElementById('wnStay').click());
+    await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !!document.getElementById('wnModal').hidden && !!(document.querySelector('.app-view[data-view="port"]') || {}).hidden),
+      name + ': and keeping the money working closes it without going anywhere');
+    await p.evaluate(() => { document.getElementById('dxWithdraw').click(); });
+    await p.waitForTimeout(400);
+    await p.evaluate(() => document.getElementById('wnGo').click());
     await p.waitForTimeout(700);
-    const led = await p.evaluate(() => { const v = document.querySelector('.app-view[data-view="port"]'); return !!(v && !v.hidden); });
-    ok(led, name + ': Withdraw on the dashboard leads to the Portfolio');
+    const led = await p.evaluate(() => { const v = document.querySelector('.app-view[data-view="port"]'); return !!(v && !v.hidden) && !!document.getElementById('wnModal').hidden; });
+    ok(led, name + ': and Continue leads to the Portfolio');
     await p.evaluate(() => FTM.showView('port'));
     await p.waitForTimeout(600);
 

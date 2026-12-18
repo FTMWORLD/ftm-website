@@ -8,7 +8,14 @@
    in their portfolios." So the answer also carries the income side: what FTM has taken in (money only, never a
    payer), the share of it their group is given by the board's rule in api/_lib/finance.js (principal 10%,
    public 5%, of which a tenth belongs to the founding members), and what part of that group's pot is theirs — their shareholding inside their own group. It is
-   counted again every time the page is opened, so nobody types a figure and it can never go out of date. */
+   counted again every time the page is opened, so nobody types a figure and it can never go out of date.
+
+   Owner 18 December 2026: the shareholder's figures come off the REVENUE by the board's rule, not off what is
+   left after costs ("my part should be 58% of the 10% of the revenue"). So the answer carries the whole rule
+   (api/_lib/finance.js SPLIT) and the page works every tile out of it: running costs are the 30% the rule
+   allows, the shareholders' portion is principal + public together, and the member's dividend is their slice
+   of their own group's share. ?from=&to= (YYYY-MM-DD) count the same figures over one period only, so every
+   figure on the page can be read for a time frame the member chooses. */
 const { createClient } = require('@supabase/supabase-js');
 const { verifyCustomer } = require('../_lib/engineClient');
 const board = require('../_lib/board');
@@ -38,8 +45,11 @@ module.exports = async function handler(req, res) {
     const lost = mine.reduce((a, h) => a + (+h.lost || 0), 0);
     let income = null;
     try {
-      const inc = await Rev.income(admin);
-      if (inc) income = Object.assign({}, inc, { group, groupPct, groupName: board.groupName(group, Fin.SPLIT), slicePct });
+      const dt = v => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
+      const q = req.query || {};
+      const inc = await Rev.income(admin, dt(q.from), dt(q.to));
+      if (inc) income = Object.assign({}, inc, { group, groupPct, groupName: board.groupName(group, Fin.SPLIT), slicePct,
+        split: Fin.SPLIT.map(x => ({ key: x.key, pct: x.pct, name: x.name })) });
     } catch (e) { console.error('FTM shares income:', e.message); }
     return res.status(200).json({ ok: true, holder: {
       name: h0.name, group, share, since, serial: mine.map(h => h.serial).filter(Boolean).join(', '), role: h0.role || '', unit: h0.unit || '',

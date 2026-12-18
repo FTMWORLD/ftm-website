@@ -82,6 +82,26 @@ const BASE=process.argv[2]||'http://localhost:8765';
   r=await sc('tokS',{op:'team_add',email:'ftmwebnation@gmail.com',role:'support'}); ok(r[1].error==='FIXED_OWNER','team: the FTM mailbox owner can never be removed or demoted');
   r=await sc('tokS',{op:'team_role',email:'helper@x.com',role:'staff'}); r=await sc('tokH',{op:'broadcast',segment:'paying',channel:'email',dry:true}); ok(r[0]===200,'team: promoted to staff, group tools open');
   r=await sc('tokS',{op:'team'}); ok(r[1].members.some(m=>m.email==='ftmwebnation@gmail.com'&&m.fixed)&&r[1].members.some(m=>m.email==='helper@x.com'&&m.role==='staff'&&m.name==='Ada'),'team: list shows permanent owner and members');
+  /* Owner 18 December 2026: "I tried to set my salary again, and my job title and everything. But when I click
+     set, even after putting the code from the email, it doesn't show anything ... nothing works." The FTM owner
+     has no stored row at all - the Team list draws him from the owners list - so every save on his own row
+     answered NOT_FOUND and the page said nothing. A seat is made the moment one is needed. */
+  r=await sc('tokS',{op:'team_pay',email:'ftmwebnation@gmail.com',amount:1234,cur:'EUR',cycle:'month'});
+  ok(r[0]===200&&/1234 EUR a month/.test(r[1].message||''),'team: the FTM owner can set his own salary although he has no stored row '+JSON.stringify(r[1]));
+  r=await sc('tokS',{op:'team_job',email:'ftmwebnation@gmail.com',title:'Chief executive',kind:'employee',status:'active',started:'2026-10-05'});
+  ok(r[0]===200,'team: and his job title and start date save too '+JSON.stringify(r[1]));
+  r=await sc('tokS',{op:'team'});
+  { const m0=(r[1].members||[]).filter(m=>m.email==='ftmwebnation@gmail.com')[0]||{};
+    ok(m0.salary&&+m0.salary.amount===1234&&m0.job&&m0.job.title==='Chief executive','team: the salary and the contract are on his row afterwards '+JSON.stringify({s:m0.salary,j:m0.job&&m0.job.title})); }
+  r=await sc('tokS',{op:'payout_list'});
+  { const row=((r[1]||{}).staff||[]).filter(x=>x.email==='ftmwebnation@gmail.com')[0]||{};
+    ok(r[0]===200&&row.due>0&&row.owed>0&&Array.isArray(row.paid)&&row.cur==='EUR','Finance: the pay FTM still owes its own people is counted for the money-out record '+JSON.stringify({due:row.due,owed:row.owed})); }
+  r=await sc('tokS',{op:'team_paid',email:'ftmwebnation@gmail.com',amount:1234,cur:'EUR',date:new Date().toISOString().slice(0,10),note:'Paid from Finance'});
+  ok(r[0]===200&&/Paid 1234 EUR/.test(r[1].message||''),'Finance: marking the salary paid is recorded on his row '+JSON.stringify(r[1]));
+  r=await sc('tokS',{op:'payout_list'});
+  { const row=((r[1]||{}).staff||[]).filter(x=>x.email==='ftmwebnation@gmail.com')[0]||{};
+    ok(row.paidTotal===1234&&row.paid.length===1&&row.paid[0].note==='Paid from Finance','Finance: and the payment stays in the record of what FTM has paid '+JSON.stringify({t:row.paidTotal,n:(row.paid||[]).length})); }
+  r=await sc('tokS',{op:'team_pay',email:'ftmwebnation@gmail.com',amount:'',cur:'EUR'});
   r=await sc('tokS',{op:'team_remove',email:'helper@x.com'}); ok(r[0]===200&&users.tokH.app_metadata&&users.tokH.app_metadata.ftm_revoked_at,'team: removing a member signs them out');
   r=await call('tokH',{op:'check'}); ok(r[0]===403,'team: a removed member has no access');
   // upgrade-to-2,000 email
