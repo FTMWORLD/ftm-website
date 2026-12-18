@@ -2124,3 +2124,32 @@ their reserved height), and `#floatSupport` (Ask here and the sound button), `#m
 payment pop-ups away from the client area. Do not try it again without moving those out first.
 
 Test: `.github/tests/app-speed.js` now checks both the lock and the overscroll containment.
+
+## 00B2 The autopilot window ran out on 17 December (18 December 2026)
+
+Metricool had NOTHING scheduled for Saturday 19 December: the 4-17 December pre-scheduled batch covered
+its last day on the 17th, and 18 December was the last day with posts in the calendar. From now on the
+evening batch (trig_013m8D2c62UhsFQgc7Du28Fu, 21:37 Berlin) has to build and schedule the whole of the
+next day, not only fill gaps. Check `getScheduledPosts` for tomorrow at the start of every evening batch.
+
+What went out for 19 December, all built tonight:
+
+- 09:30, five separate posts (Instagram, Facebook, TikTok, YouTube, LinkedIn): a father's question at the
+  family table at the end of the year, `social/plan/auto/2026-12-19-0930.json`, proof figure 72 of 72
+  twelve-month stretches in profit. The brief asked for Christmas-lights photographs that the owner has
+  not sent yet, so the story was rewritten around the father-and-son set we have
+  (`social/videos/assets/2026-11-26-1300/`) rather than putting a lights line over pictures of a dinner.
+- 18:12, five separate posts: the trust engine fact f07, the best year on record, 2023 at +638.56%.
+- 18:42: the LinkedIn poll, "Your best year ever?", three days.
+- 20:30: the TikTok-only clip on fact f14, 62 of 83 months in profit.
+- Five stories at 08:00, 10:30, 12:00, 15:30 and 20:30 (Instagram and Facebook together).
+- Telegram goes by itself from `social/plan/telegram-schedule.json`; the two feed videos have their
+  Community entries in `data/community-schedule.json`.
+
+Saturday 18:12 belongs to the weekly job (trig_011VpKJHSauRkmJ1yLbo9KxT). Its first step sets "today's
+five pre-scheduled 18:12 fact posts" to draft and puts the week's result into those same posts, and it is
+told never to create posts next to them - so the five fact posts have to EXIST for it to work. That is
+why they were scheduled tonight even though the weekly will probably replace them.
+
+Facts f07 and f14 are logged as used in `social/plan/trust-facts.json` at scheduling time, which is what
+the autopilot did, so a later day cannot pick them again.

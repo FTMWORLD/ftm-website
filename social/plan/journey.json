@@ -3866,7 +3866,36 @@
     ]
    ],
    "source": "",
-   "auto": 1
+   "auto": 1,
+   "tags": {
+    "instagram": [
+     "#WealthBuilding",
+     "#PassiveIncome",
+     "#FinancialFreedom",
+     "#FTMWealthNation"
+    ],
+    "tiktok": [
+     "#investing",
+     "#wealthbuilding",
+     "#passiveincome",
+     "#ftmwealthnation"
+    ],
+    "youtube": [
+     "#Investing",
+     "#WealthBuilding",
+     "#FTMWealthNation",
+     "#shorts"
+    ],
+    "facebook": [
+     "#WealthBuilding",
+     "#FTMWealthNation"
+    ],
+    "linkedin": [
+     "#FinTech",
+     "#Investing",
+     "#FTMWealthNation"
+    ]
+   }
   },
   {
    "date": "2026-12-19-1800",
@@ -3903,7 +3932,36 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f07",
-   "auto": 1
+   "auto": 1,
+   "tags": {
+    "instagram": [
+     "#Investing",
+     "#AlgoTrading",
+     "#CompoundInterest",
+     "#FTMWealthNation"
+    ],
+    "tiktok": [
+     "#trading",
+     "#algotrading",
+     "#investing",
+     "#ftmwealthnation"
+    ],
+    "youtube": [
+     "#Investing",
+     "#AlgoTrading",
+     "#FTMWealthNation",
+     "#shorts"
+    ],
+    "facebook": [
+     "#Investing",
+     "#FTMWealthNation"
+    ],
+    "linkedin": [
+     "#FinTech",
+     "#Investing",
+     "#FTMWealthNation"
+    ]
+   }
   },
   {
    "date": "2026-12-19-2030",
@@ -3932,7 +3990,15 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f14",
-   "auto": 1
+   "auto": 1,
+   "tags": {
+    "tiktok": [
+     "#trading",
+     "#riskmanagement",
+     "#investing",
+     "#ftmwealthnation"
+    ]
+   }
   }
  ],
  "2026-11-24-1800": {
