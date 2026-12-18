@@ -2094,3 +2094,33 @@ Two things were wrong, and both are fixed:
 
 Reproduce the CI run exactly with `FUZZ_TZ=America/New_York node .github/tests/stats-fuzz.js 30 62`
 (6,835 checks on 30 accounts).
+
+## 00B1 Why the client area felt heavy on a phone (18 December 2026)
+
+Two measured causes, both fixed:
+
+- **The home page scrolled behind the client area.** `#appView` is `position:fixed` with its own
+  scroller, but `html` and `body` kept the whole 2,516 px home page scrollable underneath, so a swipe
+  that reached the end of a list carried on into the page behind (scroll chaining), which reads as a
+  jump or a drag. `html.ftm-in-app,html.ftm-in-app body{overflow:hidden}` holds the page still while a
+  member is inside, and `#appView,#invView{overscroll-behavior:contain}` stops the chaining itself.
+  Programmatic scrolling still works, so nothing in the tests or the code had to change.
+- **The calendar sized its figures one half-pixel at a time.** `fitCal` ran a loop of up to 24 steps per
+  cell, each step writing a font size and then reading `scrollWidth`, which forces a full layout: about
+  1,500 forced layouts for one month. It is now a binary search over the same half-pixel steps (about
+  five reads instead of twenty-four) and lands on exactly the same size.
+
+How it was measured, so the next session can repeat it: Chromium at 360x740 with
+`Emulation.setCPUThrottlingRate 4`, a CPU profile around `FTM.openArea('auto')`, and a counter that
+wraps `Element.prototype.getBoundingClientRect` to see who forces layout. Opening the client area was
+one blocking task of about 790 ms at 4x; `getBoundingClientRect` was 593 ms of it, in only about 330
+calls - four of them from `drawCurve` at about 87 ms each, because each one forces the whole document
+to lay out again.
+
+What was tried and dropped: `content-visibility:hidden` on the home page's sections while in the client
+area. It changed nothing measurable (the sections already carry `contain-intrinsic-size`, so they keep
+their reserved height), and `#floatSupport` (Ask here and the sound button), `#mCtaBar`, `#planPick`,
+`#investPay` and `#usdtPay` all live inside `#top`, so hiding `#top` itself would take the chat and the
+payment pop-ups away from the client area. Do not try it again without moving those out first.
+
+Test: `.github/tests/app-speed.js` now checks both the lock and the overscroll containment.

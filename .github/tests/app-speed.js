@@ -66,6 +66,15 @@ const stats={ok:true,history:hist.slice().reverse(),history_total:hist.length,de
   ok(paused.playingVideos===0,'no video keeps playing behind the client area');
   ok(paused.overlays>5&&paused.frozen===0,'a pop-up over the client area is never frozen by the pause ('+paused.overlays+' overlays, '+paused.frozen+' frozen'+(paused.firstFrozen?': '+paused.firstFrozen:'')+')');
 
+  const lock=await p.evaluate(()=>{
+    const cs=getComputedStyle(document.documentElement), bs=getComputedStyle(document.body);
+    const a=document.getElementById('appView');
+    const before=window.scrollY; window.dispatchEvent(new Event('scroll'));
+    return { html:cs.overflowY, body:bs.overflowY, chain:a?getComputedStyle(a).overscrollBehaviorY:'', fixed:a?getComputedStyle(a).position:'', at:before };
+  });
+  ok(lock.html==='hidden'&&lock.body==='hidden','the home page behind the client area cannot be scrolled by hand (html '+lock.html+', body '+lock.body+')');
+  ok(lock.chain==='contain','scrolling the client area never drags the page behind it (overscroll '+lock.chain+')');
+
   const drawn=await p.evaluate(()=>{
     const v=n=>document.querySelector('.app-view[data-view="'+n+'"]');
     const full=n=>{ const x=v(n); return !!(x && x.textContent.replace(/\s+/g,'').length>60); };

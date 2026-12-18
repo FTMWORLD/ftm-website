@@ -2375,11 +2375,20 @@
         requestAnimationFrame(function(){ if(!g.offsetParent) return;
           var VS=[].slice.call(g.querySelectorAll('.cal-cell .v,.cal-cell .q'));
           VS.forEach(function(v){ if(v.dataset.l){ if(v.textContent!==v.dataset.l) v.textContent=v.dataset.l; } else v.dataset.l=v.textContent; if(v.style.fontSize) v.style.removeProperty('font-size'); });
+          var tight=function(v,floor){
+            var f0=parseFloat(getComputedStyle(v).fontSize);
+            var at=function(k){ if(k>0) v.style.setProperty('font-size',(f0-k*0.5)+'px','important'); else v.style.removeProperty('font-size');
+              return v.clientWidth>0 && v.scrollWidth>v.clientWidth+1; };
+            if(!at(0)) return false;
+            var K=Math.min(24,Math.max(0,Math.floor((f0-floor)/0.5-1e-9)+1));
+            if(!K) return true;
+            var lo=1, hi=K, best=-1;
+            while(lo<=hi){ var mid=(lo+hi)>>1; if(at(mid)) lo=mid+1; else { best=mid; hi=mid-1; } }
+            if(best<0) return at(K);
+            at(best); return false;
+          };
           VS.filter(function(v){ return v.clientWidth>0 && v.scrollWidth>v.clientWidth+1; }).forEach(function(v){
-            var fs=parseFloat(getComputedStyle(v).fontSize), n=0;
-            while(v.clientWidth>0 && v.scrollWidth>v.clientWidth+1 && fs>9 && n++<24){ fs-=0.5; v.style.setProperty('font-size',fs+'px','important'); }
-            if(v.clientWidth>0 && v.scrollWidth>v.clientWidth+1 && v.dataset.s){ v.textContent=v.dataset.s; v.style.removeProperty('font-size'); fs=parseFloat(getComputedStyle(v).fontSize); n=0;
-              while(v.scrollWidth>v.clientWidth+1 && fs>8.5 && n++<24){ fs-=0.5; v.style.setProperty('font-size',fs+'px','important'); } }
+            if(tight(v,9) && v.dataset.s){ v.textContent=v.dataset.s; v.style.removeProperty('font-size'); tight(v,8.5); }
           });
         });
       }

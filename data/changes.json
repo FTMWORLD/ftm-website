@@ -1334,5 +1334,9 @@
  {
   "on": "2026-12-18",
   "what": "On a phone every statistics card now lines its period and money/% choices up under its title, the account figure on the dashboard is larger, the Portfolio opens with what FTM holds for you, and Subscribe and earn goes straight to what you can do."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The client area no longer drags the page behind it on a phone: the home page stays still while you scroll your dashboard, and the calendar sizes its figures in one step instead of twenty, so opening and moving around is quicker."
  }
 ]
