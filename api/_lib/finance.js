@@ -30,6 +30,30 @@ function splitOf(amount) {
   return SPLIT.reduce((o, s) => { o[s.key] = a * s.pct / 100; return o; }, {});
 }
 
+/* When FTM starts paying (owner 18 December 2026): "FTM will start paying shareholders after we hit 50,000 euros.
+   In income, not revenue, in income... Also, staff salaries will also begin paying after we hit 50K revenue."
+   Dividends on FTM shares wait on INCOME (what came in, less what the same days cost to run). FTM staff pay waits
+   on REVENUE (what came in). Everything a member earns for themselves - Sub-Earn, FTM affiliates, FTM prop, Auto
+   Trading at the broker and an investment under its own contract - is theirs to take out now and is never held by
+   this rule. One place: the Portfolio, /api/v1/customer/payout, /api/v1/customer/pay and the shares page all read
+   the gates from here. */
+const GATE = [
+  { key: 'dividends', on: 'income', need: 50000, cur: 'EUR', name: 'Dividends on FTM shares' },
+  { key: 'salaries', on: 'revenue', need: 50000, cur: 'EUR', name: 'FTM staff pay' }
+];
+/* The state of one gate. `have` is null when FTM cannot read its own payments yet, and a gate FTM cannot measure
+   stays shut: money is never released on a figure nobody has. */
+function gateOf(key, totals) {
+  const g = GATE.filter(x => x.key === key)[0];
+  if (!g) throw new Error('FTM has no gate called ' + key);
+  const raw = totals ? totals[g.on] : null;
+  const have = (raw == null || !isFinite(+raw)) ? null : Math.round(+raw * 100) / 100;
+  const left = have == null ? null : Math.max(0, Math.round((g.need - have) * 100) / 100);
+  return { key: g.key, on: g.on, need: g.need, cur: g.cur, name: g.name, have: have, left: left,
+    pct: have == null ? 0 : Math.min(100, Math.round(have / g.need * 1000) / 10), open: have != null && have >= g.need };
+}
+function gates(totals) { const o = {}; GATE.forEach(g => { o[g.key] = gateOf(g.key, totals); }); return o; }
+
 const SEED_V = 3;
 /* Owner 14 Dec 2026: "Automatic updates or remove." Every cost counts in every period on its own, with nobody
    typing anything: a cost with no start date is counted from the day it entered FTM's books (its "added" date),
@@ -167,4 +191,4 @@ async function save(admin, items, by) {
   await P.write(admin, FILE, out);
   return Object.assign({ ok: true }, out);
 }
-module.exports = { get, save, clean, monthly, spent, paidOut, startOf, dated, splitOf, earnCost, BUDGET_DATE, EARN_COST, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };
+module.exports = { get, save, clean, monthly, spent, paidOut, startOf, dated, splitOf, earnCost, gateOf, gates, GATE, BUDGET_DATE, EARN_COST, SPLIT, SEED, SEED_V, GROUPS, KINDS, CYCLES, STATUS, CURS };

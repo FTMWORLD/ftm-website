@@ -23,30 +23,46 @@ const Earn = require('../../_lib/earnday');
 const Board = require('../../_lib/board');
 const Fin = require('../../_lib/finance');
 const Rev = require('../../_lib/revenue');
+const Fx = require('../../_lib/fx');
+const Staff = require('../../_lib/staff');
 const Mail = require('../../_lib/mail');
 
 const n2 = v => Math.round((+v || 0) * 100) / 100;
 
-async function sharesOwed(admin, email) {
+/* A shareholder's dividend: their share of every euro FTM has taken in, less what FTM has already paid them.
+   Every group the member belongs to is counted (Board.partsFor, the same formula the shares page reads), and
+   every currency is turned into euros by the server's own rates, so a dollar payment is not quietly dropped. */
+async function sharesOwed(admin, email, T) {
   try {
     const d = await Board.get(admin);
     const me = String(email || '').toLowerCase();
     const mine = (d.holders || []).filter(h => h.email && String(h.email).toLowerCase() === me);
     if (!mine.length) return 0;
-    const group = mine.some(h => h.group === 'principal') ? 'principal' : mine.some(h => h.group === 'early') ? 'early' : 'public';
-    const groupPct = Board.groupPctOf(group, Fin.SPLIT);
-    const slicePct = mine.filter(h => h.group === group).reduce((a, h) => a + Board.sliceOf(d.holders, h), 0);
-    const rev = await Rev.payments(admin);
-    if (!(rev && rev.list)) return 0;
-    const byCur = Rev.byCurrency(rev.list);
-    // Only euros are counted here; another currency is a figure FTM has not converted, and we never guess one.
-    const income = +byCur.EUR || 0;
-    const earned = income * (groupPct / 100) * (slicePct / 100);
+    const pct = Board.revPctOf(Board.partsFor(d.holders, mine, Fin.SPLIT));
+    if (!(T && T.revenue > 0) || !(pct > 0)) return 0;
+    const earned = T.revenue * pct / 100;
     const ids = mine.map(h => h.id);
-    const out = (d.payouts || []).filter(x => ids.indexOf(x.holder) !== -1 && (x.cur || 'EUR') === 'EUR')
-      .reduce((a, x) => a + (+x.amount || 0), 0);
+    const paidCur = {};
+    (d.payouts || []).filter(x => ids.indexOf(x.holder) !== -1).forEach(x => {
+      const c = String(x.cur || 'EUR').toUpperCase();
+      paidCur[c] = (paidCur[c] || 0) + (+x.amount || 0);
+    });
+    const out = (await Fx.toEur(admin, paidCur)).amount;
     return Math.max(0, n2(earned - out));
   } catch (e) { console.error('payout shares:', e.message); return 0; }
+}
+
+/* What FTM still owes someone it employs, from the one salary formula the staff console writes and reads. */
+async function payOwed(admin, email) {
+  try {
+    const T = await Staff.team(admin);
+    const row = (T || []).filter(m => String(m.email || '').toLowerCase() === String(email || '').toLowerCase())[0];
+    if (!row) return 0;
+    const o = Staff.owedFor(row);
+    if (!o || !(o.owed > 0)) return 0;
+    const e = await Fx.toEur(admin, { [String(o.cur || 'EUR').toUpperCase()]: o.owed });
+    return Math.max(0, n2(e.amount));
+  } catch (e) { console.error('payout staff pay:', e.message); return 0; }
 }
 
 async function affOwed(admin, email) {
@@ -59,13 +75,29 @@ async function earnOwed(admin, email) {
   catch (e) { console.error('payout earn daily:', e.message); return 0; }
 }
 
+/* What a member may take out right now, and what FTM holds back until it has grown (owner 18 December 2026:
+   "FTM will start paying shareholders after we hit 50,000 euros. In income, not revenue, in income... Also, staff
+   salaries will also begin paying after we hit 50K revenue"). A member's own earnings - Sub-Earn, affiliates,
+   FTM prop - are never held back. The gates are measured on FTM's whole life, by the one rule in finance.js. */
 async function readyFor(admin, email) {
-  const [shares, aff, earn] = await Promise.all([sharesOwed(admin, email), affOwed(admin, email), earnOwed(admin, email)]);
-  const from = [];
-  if (shares > 0) from.push({ k: 'shares', amount: shares });
-  if (aff > 0) from.push({ k: 'aff', amount: aff });
-  if (earn > 0) from.push({ k: 'earnday', amount: earn });
-  return { shares, aff, earn, total: n2(shares + aff + earn), from };
+  const T = await Rev.totals(admin).catch(() => null);
+  const gates = Fin.gates(T);
+  const [shares, aff, earn, pay] = await Promise.all([
+    sharesOwed(admin, email, T), affOwed(admin, email), earnOwed(admin, email), payOwed(admin, email)
+  ]);
+  const from = [], held = [];
+  const part = (k, amount, gate) => {
+    if (!(amount > 0)) return;
+    if (gate && !gate.open) held.push({ k, amount, gate: gate.key });
+    else from.push({ k, amount });
+  };
+  part('shares', shares, gates.dividends);
+  part('aff', aff, null);
+  part('earnday', earn, null);
+  part('pay', pay, gates.salaries);
+  const total = n2(from.reduce((a, x) => a + x.amount, 0));
+  return { shares, aff, earn, pay, total, from, held, gates,
+    locked: n2(held.reduce((a, x) => a + x.amount, 0)), earned: n2(shares + aff + earn + pay) };
 }
 
 module.exports = async function handler(req, res) {
@@ -89,7 +121,9 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'private, no-store');
 
     if (req.method === 'GET') {
-      return res.status(200).json({ ok: true, ready: left, earned: R.total, open, parts: { shares: R.shares, aff: R.aff, earnday: R.earn }, requests: mine, networks: Pay.NETWORKS });
+      return res.status(200).json({ ok: true, ready: left, earned: R.earned, open,
+        parts: { shares: R.shares, aff: R.aff, earnday: R.earn, pay: R.pay }, held: R.held, locked: R.locked,
+        gates: R.gates, requests: mine, networks: Pay.NETWORKS });
     }
 
     const b = req.body || {};

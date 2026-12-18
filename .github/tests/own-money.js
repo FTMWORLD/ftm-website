@@ -83,7 +83,8 @@ const SALARY = 150 / 0.5, PAID = 300 / 0.5;                                     
   /* The founding members (owner 15 December 2026): a person who was with FTM in the years it failed them can say
      so from their own client area, and once the owner has made them a founding member their page says what they
      hold. Nobody can claim twice and nothing is decided here. */
-  for (const [name, holder] of [['a founding member', { name: 'E Member', group: 'early', share: 0, since: '2021-03', lost: 400, lostCur: 'EUR' }], ['someone who is not a shareholder', null]]) {
+  for (const [name, holder] of [['a founding member', { name: 'E Member', group: 'early', share: 0.5, since: '2021-03', lost: 400, lostCur: 'EUR',
+      parts: [{ group: 'early', name: 'Founding members', groupPct: 0.5, slicePct: 100, pct: 0.5, own: 0.5 }] }], ['someone who is not a shareholder', null]]) {
     const errs = [];
     const c = await b.newContext({ viewport: { width: 390, height: 844 } });
     const p = await c.newPage();
@@ -105,8 +106,14 @@ const SALARY = 150 / 0.5, PAID = 300 / 0.5;                                     
     const got = await p.evaluate(() => { const b = document.querySelector('#shpModal .ss-body'); return { txt: b ? b.textContent.replace(/\s+/g, ' ').trim() : '', form: !!(b && b.querySelector('.shp-claim')), inc: !!(b && b.querySelector('.shp-inc')) }; });
     if (holder) {
       ok(/Founding member/i.test(got.txt), name + ': the page says what they are (' + got.txt.slice(0, 90) + ')');
-      // What came in is still shown currency by currency, exactly as it came in.
-      ok(/\u20ac1,000 \+ \$200/.test(got.txt), name + ': what FTM took in is shown as it came in (' + got.txt.slice(0, 220) + ')');
+      /* Owner 18 December 2026: "it says paid out 243 plus 400. Why the fuck is he writing 243 plus 400? Why not
+         just write 643 there?" Money that came in in more than one currency is converted at the day's rate and
+         shown as ONE figure. EUR 1,000 and USD 200 are EUR 1,100 together. */
+      ok(/\u20ac1,100/.test(got.txt) && !/ \+ /.test(got.txt),
+        name + ': what FTM took in is one figure, never two amounts with a plus (' + got.txt.slice(0, 220) + ')');
+      /* And a founding member's own share of FTM is a real figure, never 0%, with a value behind it. */
+      ok(/Your share\s*0\.5%/.test(got.txt) && /\u20ac2,500/.test(got.txt),
+        name + ': their share of FTM and what it is worth are real figures (' + got.txt.slice(0, 160) + ')');
       // Owner 18 December 2026: a shareholder is given a share of FTM's INCOME, not of the money that came in,
       // so the page takes the costs of the same days off first and gives one figure their portfolio can match.
       // EUR 1000 + USD 200 at the day's rate is EUR 1,100; nothing cost anything here; 0.5% of it, all theirs, is 5.50.

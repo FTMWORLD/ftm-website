@@ -4419,10 +4419,6 @@
     F.forget=function(fn){ if(typeof fn==='function') (F._forget=F._forget||[]).push(fn); };
     F.forgetAll=function(){ (F._forget||[]).forEach(function(fn){ try{ fn(); }catch(e){} });
       try{ if(F.invest){ F.invest.live=null; F.invest.investments=[]; F.invest._loaded=false; F._ivSample=null; } }catch(e){} };
-    /* What FTM took in, and the member's own part of it by the board's rule (owner 18 December 2026: "my part
-       should be 58% of the 10% of the revenue"). Every share comes off the REVENUE, never off what is left
-       after costs, and the rule itself (api/_lib/finance.js SPLIT) travels with the figures, so no percentage
-       is ever typed here. One place: the shares page and the Portfolio read the same numbers. */
     F.incomeMine=function(inc,conv){
       if(!inc) return null;
       var cv=conv||function(v){ return v; }, miss=false, got=false;
@@ -4432,11 +4428,13 @@
       var SP=inc.split||[], hasSP=SP.length>0, pct=function(k){ var r=SP.filter(function(s){ return s.key===k; })[0]; return r?+r.pct||0:0; };
       var g=+inc.groupPct||0, sl=+inc.slicePct||0, rev=Math.round(took*100)/100;
       var runPct=hasSP?pct('expenditure'):null, holdersPct=hasSP?pct('principal')+pct('public'):null;
-      var pot=Math.round(rev*g)/100, mine=Math.round(pot*sl)/100;
+      var PS=(inc.parts&&inc.parts.length)?inc.parts:[{groupPct:g,slicePct:sl}];
+      var partPct=Math.round(PS.reduce(function(a,q){ return a+(+q.groupPct||0)*(+q.slicePct||0); },0))/100;
+      var pot=Math.round(PS.reduce(function(a,q){ return a+rev*(+q.groupPct||0); },0))/100, mine=Math.round(rev*partPct)/100;
       return {took:took,rev:rev,cost:cost,profit:Math.max(0,Math.round((took-cost)*100)/100),
         run:runPct==null?null:Math.round(rev*runPct)/100, runPct:runPct,
         holders:holdersPct==null?null:Math.round(rev*holdersPct)/100, holdersPct:holdersPct,
-        pot:pot,mine:mine,pct:g,slice:sl,part:Math.round(g*sl)/100,
+        pot:pot,mine:mine,pct:g,slice:sl,part:partPct,parts:PS,
         at:inc.at,from:inc.from,to:inc.to,payments:inc.payments,first:inc.first,short:miss};
     };
     F.investMetrics=function(list){

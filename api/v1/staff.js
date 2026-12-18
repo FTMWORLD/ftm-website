@@ -327,7 +327,11 @@ module.exports = async function handler(req, res) {
         }).filter(Boolean).sort((a, b) => b.owed - a.owed);
         const byCur = {};
         staff.forEach(x => { if (x.owed > 0) byCur[x.cur] = Math.round(((byCur[x.cur] || 0) + x.owed) * 100) / 100; });
-        return res.status(200).json({ ok: true, rows, networks: Pay.NETWORKS,
+        /* When the money starts moving (owner 18 December 2026): FTM staff pay begins once FTM revenue reaches
+           50,000, dividends once FTM income reaches 50,000. One rule, read from finance.js. */
+        let gates = null;
+        try { gates = require('../_lib/finance').gates(await require('../_lib/revenue').totals(admin)); } catch (err) { console.error('FTM gates:', err.message); }
+        return res.status(200).json({ ok: true, rows, networks: Pay.NETWORKS, gates,
           waiting: open.length, waitingEur: Math.round(open.reduce((a, r) => a + r.amount, 0) * 100) / 100,
           staff, staffOwed: byCur, staffWaiting: staff.filter(x => x.owed > 0).length });
       }

@@ -81,4 +81,18 @@ async function income(admin, from, to) {
   return { at: rev.at, from: F, to: T, payments: got.length, first: got.length ? got[got.length - 1].at : null,
     inCur: byCurrency(got), byCur: byCurrency(got), costCur };
 }
-module.exports = { payments, byCurrency, income, planOf, stripePayments, stripeKey, KEY };
+/* FTM's revenue and its income as ONE euro figure each (owner 18 December 2026: dividends start at 50,000 of
+   income, salaries at 50,000 of revenue). The currencies are added up with the server's own rates, and `exact`
+   says whether every one of them had a rate. Null when FTM cannot read its payments yet. */
+async function totals(admin, from, to) {
+  const inc = await income(admin, from, to);
+  if (!inc) return null;
+  const Fx = require('./fx');
+  const R = await Fx.rates(admin).catch(() => null);
+  const rev = Fx.eur(inc.inCur, R), cost = Fx.eur(inc.costCur, R);
+  const net = Math.round((rev.amount - cost.amount) * 100) / 100;
+  return { at: inc.at, from: inc.from, to: inc.to, payments: inc.payments, cur: 'EUR',
+    revenue: rev.amount, cost: cost.amount, income: net, exact: rev.exact && cost.exact };
+}
+
+module.exports = { payments, byCurrency, income, totals, planOf, stripePayments, stripeKey, KEY };

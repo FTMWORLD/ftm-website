@@ -69,6 +69,36 @@ function groupName(group, split) {
   if (Array.isArray(split)) { const r = split.filter(s => s.key === k)[0]; return r ? r.name : k; }
   return k;
 }
+/* What one holder really owns of FTM, as a percentage of the whole company, counted and never typed.
+   A principal or public shareholder carries that figure on their own row. A founding member does not: the
+   founding members hold a tenth of the public shares together and divide it by what each of them put in, so
+   their percentage is their slice of that pot (owner 18 December 2026: "they share it according to how much
+   they invested ... what is 2.5% of 10%? That's what you should be showing there for them"). Without this a
+   founding member's page said 0% and valued their shares at nothing. */
+function pctOfFtm(holders, h, split) {
+  if (!h) return 0;
+  if (h.group === 'early') return Math.round(groupPctOf('early', split) * sliceOf(holders, h)) / 100;
+  return +h.share || 0;
+}
+/* Every group a member belongs to, with their slice of each (owner 18 December 2026: a member who is both a
+   founding member and a public shareholder is counted in BOTH, "I don't know how you calculated that her share
+   having 8% as public shareholder, and also some percentage as founding member resulted to her having 0.6%").
+   ONE formula: the shares page, the Portfolio and the payout API all read their figures from here.
+   `pct` is that part's share of every euro that enters FTM. */
+function partsFor(holders, mine, split) {
+  const keys = [];
+  (mine || []).forEach(h => { const g = GROUPS.indexOf(h.group) !== -1 ? h.group : 'public'; if (keys.indexOf(g) === -1) keys.push(g); });
+  return keys.map(g => {
+    const rows = mine.filter(h => (GROUPS.indexOf(h.group) !== -1 ? h.group : 'public') === g);
+    const gp = groupPctOf(g, split);
+    const sl = Math.round(rows.reduce((a, h) => a + sliceOf(holders, h), 0) * 100) / 100;
+    return { group: g, name: groupName(g, split), groupPct: gp, slicePct: sl, pct: Math.round(gp * sl) / 100,
+      own: rows.reduce((a, h) => a + pctOfFtm(holders, h, split), 0) };
+  }).sort((a, b) => b.pct - a.pct);
+}
+/* The share of every euro FTM takes in that these parts are given, as one percentage. */
+function revPctOf(parts) { return Math.round((parts || []).reduce((a, q) => a + (+q.groupPct || 0) * (+q.slicePct || 0), 0)) / 100; }
+
 function clean(doc) { const out = {}; KEYS.forEach(k => { out[k] = (Array.isArray(doc && doc[k]) ? doc[k] : []).slice(0, 2000).map(CLEAN[k]); }); return out; }
 /* The seats FTM is run from (owner 13 Dec 2026). Titles only. No person is ever named in this file: THIS
    REPOSITORY IS PUBLIC, and the board, its candidates and its late members are the company's own business. The
@@ -104,4 +134,4 @@ async function save(admin, doc, by) {
 async function people(admin) { const d = await get(admin); return (d.holders || []).filter(h => h.email && h.birthday).map(h => ({ name: h.name, email: h.email, birthday: h.birthday })); }
 /* The Board tab shows the seats to every member of staff; share figures stay behind the "shares" right. */
 async function seats(admin) { const d = await get(admin); return (d.seats || []).slice().sort((a, b) => a.order - b.order); }
-module.exports = { get, save, clean, people, seats, sliceOf, groupPctOf, groupName, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };
+module.exports = { get, save, clean, people, seats, sliceOf, groupPctOf, groupName, pctOfFtm, partsFor, revPctOf, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };

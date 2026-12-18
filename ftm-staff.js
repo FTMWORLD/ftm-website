@@ -820,7 +820,16 @@
       +fold('Every payment FTM has made',hist.length,'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Note</th></tr></thead><tbody>'
         +(hist.length?hist.slice(0,200).map(function(h){ return '<tr><td>'+esc(h.x.date||'')+'</td><td>'+esc(h.who)+'</td><td><b>'+bfCur(h.x.amount,h.x.cur||'EUR')+'</b></td><td>'+esc(h.x.note||'')+'</td></tr>'; }).join(''):'<tr><td colspan="4">Nothing in this period.</td></tr>')
         +'</tbody></table></div>',false)
+      +bfGate('salaries')
       +'<p class="stf-note">Earned counts every whole pay period since the work started, the first one included. Marking it paid records the payment on that person\u2019s row in Team, and their Portfolio stops showing it as money FTM holds for them.</p></div>'; }
+  function bfGate(k){
+    var g=(POUT&&POUT.gates)?POUT.gates[k]:null; if(!g) return '';
+    var w=k==='salaries'?'FTM staff pay starts when FTM revenue reaches ':'Dividends start when FTM income reaches ';
+    return '<p class="stf-gate fz-skip'+(g.open?' is-open':'')+'"><b>'+esc(w+bfCur(g.need,g.cur))+'</b>'
+      +(g.have==null?'<span>FTM cannot read its payments right now.</span>'
+        :'<span>'+esc(bfCur(g.have,g.cur)+' of '+bfCur(g.need,g.cur)+(g.open?' \u00b7 open':' \u00b7 '+g.pct+'%'))+'</span>')
+      +'<i class="stf-gbar"><i style="width:'+Math.max(2,Math.min(100,+g.pct||0))+'%"></i></i>'
+      +'<small>Everything a member earns for themselves \u2014 Sub-Earn, affiliates, FTM prop \u2014 is never held back by this.</small></p>'; }
   function bfOwedPaid(btn){
     var out=document.getElementById('bfPayOut'), who=btn.dataset.wdp, amt=btn.dataset.amt, cur=btn.dataset.cur;
     if(!window.confirm('Record '+bfCur(amt,cur)+' paid to '+who+'? Their Portfolio stops showing it as money FTM holds for them.')) return;
@@ -942,9 +951,11 @@
       +fold('Principal shareholders · '+sum(pri)+'%',units.length,units.map(function(u){ if(u.one) return hrow(u.one); var mi=I.filter(function(x){ return u.members.some(function(h){ return h.id===x.holder; }); }); return '<details class="stf-shr2 sh2-unit"><summary><span class="sh2-av">'+esc(u.unit.replace(/^the\s+/i,'').charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(u.unit)+'</b><small>'+u.members.length+' people · '+shSum(mi)+' invested</small><i class="sh2-bar"><i style="width:'+Math.min(100,u.share/(top||1)*100)+'%"></i></i></span><span class="sh2-p">'+u.share+'<small>%</small></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="sh2-members">'+srt(u.members).map(hrow).join('')+'</div></details>'; }).join('')+shAdd('holders','Add a shareholder'),true)
       +fold('Public shareholders · '+sum(pub)+'% sold',pub.length,pub.map(hrow).join('')||'<p class="stf-note">No public shareholders yet.</p>',true)
       +(function(){ var CL=(D.claims||[]).slice(), pend=CL.filter(function(c){ return c.status==='pending'; }), lost=ear.reduce(function(a,h){ return a+(+h.lost||0); },0);
-        var slice=function(h){ if(lost>0) return (+h.lost>0?Math.round(+h.lost/lost*10000)/100:0)+'%'; return ear.length?Math.round(1/ear.length*10000)/100+'%':'—'; };
+        var sl=function(h){ if(lost>0) return +h.lost>0?Math.round(+h.lost/lost*10000)/100:0; return ear.length?Math.round(1/ear.length*10000)/100:0; };
+        var early=(function(){ var S=(RSP&&RSP.length?RSP:[]).filter(function(x){ return x.key==='public'; })[0]; return S?Math.round((+S.pct||0)*10)/100:0.5; })();
+        var slice=function(h){ return (Math.round(early*sl(h))/100)+'%'; };
         var row=function(h){ var i=H.indexOf(h);
-          return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+(h.lost!=null?'lost '+shMoney(h.lost,h.lostCur||'EUR'):'no figure recorded')+(h.email?' · '+esc(h.email):'')+'</small>'+shRoles(h)+'</span><span class="sh2-p">'+slice(h)+'</span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed"><dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+'</dd>'+shPotRow(h,PO.filter(function(x){ return x.holder===h.id; }))+'</dl>'+(CAN('shares')?shForm('holders',h,i):'')+'</div></details>'; };
+          return '<details class="stf-shr2"><summary><span class="sh2-av">'+esc((h.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="sh2-n"><b>'+esc(h.name)+'</b><small>'+(h.lost!=null?'lost '+shMoney(h.lost,h.lostCur||'EUR'):'no figure recorded')+(h.email?' · '+esc(h.email):'')+'</small>'+shRoles(h)+'</span><span class="sh2-p">'+slice(h)+'<small>of FTM</small></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fin-ed"><dl class="stf-svc-d"><dt>Email</dt><dd>'+esc(h.email||'—')+'</dd><dt>Their part of the founding members</dt><dd><b>'+sl(h)+'%</b> of the pot the founding members share, which is '+early+'% of FTM</dd>'+shPotRow(h,PO.filter(function(x){ return x.holder===h.id; }))+'</dl>'+(CAN('shares')?shForm('holders',h,i):'')+'</div></details>'; };
         var cl=pend.map(function(c){ return '<div class="stf-shpl stf-clm"><span>'+esc(shDay(c.when))+'</span><b>'+esc(c.name||c.email)+'</b><em>'+shMoney(c.lost,c.cur)+'</em><small>'+esc(c.email)+(c.proof?' · '+esc(c.proof):'')+'</small>'+(CAN('shares')?'<span class="stf-clm-b"><button type="button" class="btn btn-sm btn-gold" data-clm="verify" data-id="'+esc(c.id)+'">Make a founding member</button><button type="button" class="btn btn-sm btn-outline" data-clm="reject" data-id="'+esc(c.id)+'">Not one of them</button></span>':'')+'</div>'; }).join('');
         return fold('Founding members · 10% of the public dividend',ear.length+(pend.length?' · '+pend.length+' waiting':''),
           '<p class="stf-note">The people who were with FTM in the years it failed them. Together they hold a tenth of everything the public shareholders are given, divided by what each of them lost. Their own pages show it as soon as their FTM login email is on their row.</p>'

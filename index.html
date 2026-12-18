@@ -6857,7 +6857,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=e3fa22d251"></script>
+<script src="/ftm-app.js?v=eb27d5e991"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -7345,7 +7345,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=37d0ccae86'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=b178bd15f2'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8444,14 +8444,27 @@ tick();setInterval(tick,5000);})();
       +'<div><span>'+esc(tr('Running costs'))+'</span><b>'+eur(mn?mn.run:null)+'</b><small>'+esc(tr('{pct}% of revenue, by the board\u2019s rule').replace('{pct}',pc(mn&&mn.runPct)))+'</small></div>'
       +'<div><span>'+esc(tr('Shareholders portion'))+'</span><b>'+eur(mn?mn.holders:null)+'</b><small>'+esc(tr('{pct}% of revenue: principal and public shares together').replace('{pct}',pc(mn&&mn.holdersPct)))+'</small></div>'
       +'<div><span>'+esc(tr('Your dividend'))+'</span><b>'+eur(mn?mn.mine:null)+'</b><small>'+esc(tr('{pct}% of revenue').replace('{pct}',String(part)))+'</small></div></div>'
+      +gateNote(j.gate)
       +'<p class="shp-rule">'+esc(tr('Counted again every time you open this page.'))+'</p></div>'; }
+  function gateNote(g){
+    if(!g||g.open) return '';
+    var need=money(+g.need||0,g.cur||'EUR'), have=g.have==null?null:money(+g.have||0,g.cur||'EUR');
+    return '<p class="shp-gate fz-skip"><b>'+esc(tr('Dividends start when FTM income reaches {amount}.').replace('{amount}',need))+'</b>'
+      +(have?' <span>'+esc(tr('{have} of {need}').replace('{have}',have).replace('{need}',need))+'</span>':'')
+      +'<i class="shp-gbar"><i style="width:'+Math.max(2,Math.min(100,+g.pct||0))+'%"></i></i></p>'; }
+  function gLab(g){ return tr(g==='public'?'Public shareholder':g==='early'?'Founding member':'Principal shareholder'); }
+  function gName(g){ return tr(g==='public'?'public shareholders':g==='early'?'founding members':'principal shareholders'); }
   function mine(j,buy){ var h=j.holder, I=j.investments||[], P=j.payouts||[], yr=String(new Date().getFullYear()), pr=(j.prices||[]).filter(function(x){ return x.price>0&&x.year<=yr; }).sort(function(a,b){ return a.year<b.year?1:-1; })[0];
+    var PT=(h.parts&&h.parts.length)?h.parts:[{group:h.group,slicePct:null}];
+    var inB=I.length?sumBy(I):(+h.lost>0?one((function(o){ o[h.lostCur||'EUR']=+h.lost; return o; })({})):sumBy(I));
+    var inS=I.length?String(I.length):(+h.lost>0?esc(tr('in the early years')):'0');
     var val=pr?money(Math.round(h.share*pr.price*100)/100,pr.cur):'—', kinds={dividend:'Dividend','birthday bonus':'Birthday bonus',payout:'Payout'};
     var rows=function(L,k){ return L.length?L.slice().sort(function(a,b){ return (b.date||'')<(a.date||'')?-1:1; }).map(function(x){ return '<div class="shp-row"><span>'+esc(day(x.date))+'</span><b>'+money(x.amount,x.cur)+'</b><em>'+esc(k?tr(kinds[x.kind]||x.kind||''):(x.note||'').replace(/\s*·?\s*Stripe \S+$/,''))+'</em></div>'; }).join(''):'<p class="shp-none">'+esc(tr('Nothing yet'))+'</p>'; };
     var ev=(j.events||[]).filter(function(e){ return e.status!=='done'; }).map(function(e){ var d=e.rule==='last-saturday-december'?(function(){ var x=new Date(+yr,11,31); while(x.getDay()!==6) x.setDate(x.getDate()-1); return x.toLocaleDateString(window.FTM_LOCALE||undefined,{day:'numeric',month:'short',year:'numeric'}); })():day(e.date); return '<div class="shp-row"><span>'+esc(d)+'</span><b>'+esc(e.title)+'</b></div>'; }).join('');
     var rules=(j.rules||[]).map(function(r){ return '<p class="shp-rule">'+esc(r)+'</p>'; }).join('');
-    box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#152a7a"/><path d="M12 32l8-8 6 5 10-12" stroke="#E3B62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="shpT">'+esc(tr('Your FTM shares'))+'</h3><p>'+esc(h.name)+' · '+esc(tr(h.group==='public'?'Public shareholder':h.group==='early'?'Founding member':'Principal shareholder'))+(h.since?' · '+esc(tr('Member since'))+' '+esc(day(h.since)):'')+(h.serial?' · '+esc(tr('Share number'))+' '+esc(h.serial):'')+'</p></div>'
-      +'<div class="shp-tiles"><div><span>'+esc(tr('Your share'))+'</span><b>'+(h.share!=null?h.share+'%':'—')+'</b><small>'+esc(tr('of FTM'))+'</small></div><div><span>'+esc(tr('Value today'))+'</span><b>'+val+'</b><small>'+(pr?'1% = '+money(pr.price,pr.cur)+' · '+esc(pr.year):'')+'</small></div><div><span>'+esc(tr('Invested'))+'</span><b>'+sumBy(I)+'</b><small>'+I.length+'</small></div><div><span>'+esc(tr('Paid out'))+'</span><b>'+sumBy(P)+'</b><small>'+P.length+'</small></div></div>'
+    box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#152a7a"/><path d="M12 32l8-8 6 5 10-12" stroke="#E3B62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="shpT">'+esc(tr('Your FTM shares'))+'</h3><p>'+esc(h.name)+' · '+PT.map(function(q){ return esc(gLab(q.group)); }).join(' · ')+(h.since?' · '+esc(tr('Member since'))+' '+esc(day(h.since)):'')+(h.serial?' · '+esc(tr('Share number'))+' '+esc(h.serial):'')+'</p></div>'
+      +'<div class="shp-tiles"><div><span>'+esc(tr('Your share'))+'</span><b>'+(h.share!=null?h.share+'%':'—')+'</b><small>'+esc(tr('of FTM'))+'</small></div><div><span>'+esc(tr('Value today'))+'</span><b>'+val+'</b><small>'+(pr?'1% = '+money(pr.price,pr.cur)+' · '+esc(pr.year):'')+'</small></div><div><span>'+esc(tr('Invested'))+'</span><b>'+inB+'</b><small>'+inS+'</small></div><div><span>'+esc(tr('Paid out'))+'</span><b>'+sumBy(P)+'</b><small>'+P.length+'</small></div></div>'
+      +'<p class="shp-rule">'+esc(tr('Your share'))+': '+PT.map(function(q){ return esc(q.slicePct==null?gName(q.group):tr('{pct}% of the {group}').replace('{pct}',String(q.slicePct)).replace('{group}',gName(q.group))); }).join(' · ')+'</p>'
       +incBlock(j)
       +'<details class="shp-fold" open><summary>'+esc(tr('Investments'))+' <i>'+I.length+'</i></summary>'+rows(I)+'</details>'
       +'<details class="shp-fold"><summary>'+esc(tr('Payouts and dividends'))+' <i>'+P.length+'</i></summary>'+rows(P,1)+'</details>'
@@ -8565,6 +8578,10 @@ tick();setInterval(tick,5000);})();
 .shp-ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.shp-ih h4{flex:1 1 auto;min-width:0}
 .shp-ih .pd-sel{flex:0 0 auto;max-width:48%}
 .shp-inc .shp-tiles b{white-space:nowrap}
+.shp-gate{margin:10px 0 0;padding:10px 12px;border:1px dashed #d9c48a;border-radius:11px;background:#fffaf0;font-size:12.5px;color:#5a6a86}
+.shp-gate b{display:block;font-size:13px;color:#0b1640}
+.shp-gbar{display:block;height:5px;border-radius:99px;background:#efe3c4;overflow:hidden;margin-top:7px}
+.shp-gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D4AF37,#E3B62F)}
 .shp-inc.is-busy{opacity:.55;transition:opacity .15s}
 .af-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.af-pts div{background:rgba(255,255,255,.08);border:1px solid rgba(227,182,47,.35);border-radius:14px;padding:12px 14px;font-size:14px;min-width:0}.af-pts b{display:block;color:#E3B62F;font-size:20px}
 .af-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.af-form label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#0b1640}.af-form input,.af-form select,.af-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #cfd5ea;border-radius:12px;font:inherit;background:#fff;color:#0b1640}
@@ -8824,6 +8841,24 @@ tick();setInterval(tick,5000);})();
 .po-wdp span{font-size:13px;color:#0b1640;font-weight:600;min-width:0}
 .po-wdp b{font-size:15px;color:#0b1640;letter-spacing:-.01em;justify-self:end}
 .po-wdp small{grid-column:1/-1;font-size:11.5px;color:#5a6a86;margin-top:-2px}
+.po-wdh{margin:0 0 13px}
+.po-wdh h5{margin:0 0 7px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#5a6a86}
+.po-wdh div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:9px 11px;border:1px dashed #d9c48a;border-radius:11px;background:#fffaf0}
+.po-wdh div+div{margin-top:7px}
+.po-wdh span{font-size:13px;color:#0b1640;font-weight:600;min-width:0}
+.po-wdh b{font-size:15px;color:#8a6d16;letter-spacing:-.01em;justify-self:end}
+.po-wdh small{grid-column:1/-1;font-size:11.5px;color:#5a6a86;margin-top:-2px}
+.po-wbar{grid-column:1/-1;display:block;height:5px;border-radius:99px;background:#efe3c4;overflow:hidden;margin-top:6px}
+.po-wbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D4AF37,#E3B62F)}
+.stf-gate{margin:0 0 14px;padding:11px 13px;border:1px dashed #d9c48a;border-radius:12px;background:#fffaf0}
+.stf-gate b{display:block;font-size:13.5px;color:#0b1640}
+.stf-gate span{display:block;font-size:12.5px;color:#5a6a86;margin-top:2px}
+.stf-gate small{display:block;font-size:11.5px;color:#5a6a86;margin-top:7px}
+.stf-gate.is-open{border-style:solid;border-color:#bfe3cd;background:#f3fbf6}
+.stf-gbar{display:block;height:5px;border-radius:99px;background:#efe3c4;overflow:hidden;margin-top:7px}
+.stf-gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D4AF37,#E3B62F)}
+.stf-gate.is-open .stf-gbar{background:#d8efe1}
+.stf-gate.is-open .stf-gbar i{background:linear-gradient(90deg,#2fa66b,#3fbf7f)}
 .po-wbk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:14px 0 0;padding:11px 13px;border:1px solid rgba(11,20,64,.12);border-radius:13px;background:#f6f8fc;font:inherit;font-size:12.5px;font-weight:600;color:#1a2246;cursor:pointer;text-align:left}
 .po-wbk:hover{border-color:rgba(37,71,208,.35);background:#eef2fb}
 .po-wbk i{font-style:normal;font-weight:700;color:#2547d0}
@@ -9471,10 +9506,26 @@ html.ed-playing{overflow:hidden}
   function part(name,v,note){
     return '<div><span>'+esc(name)+'</span><b'+figAttr(v,name)+'>'+esc(mShort(v))+'</b><small>'+esc(note)+'</small></div>';
   }
+  var GNAME={shares:'FTM shares',pay:'FTM staff'};
+  function gateWhy(g){
+    if(!g) return '';
+    var need=conv(+g.need||0,g.cur||'EUR'), have=conv(+g.have||0,g.cur||'EUR');
+    var s=tr(g.key==='salaries'?'FTM staff pay starts when FTM revenue reaches {amount}.':'Dividends start when FTM income reaches {amount}.').replace('{amount}',m(need));
+    return esc(s)+(g.have!=null?' '+esc(tr('{have} of {need}').replace('{have}',mShort(have)).replace('{need}',mShort(need))):'');
+  }
+  function heldBlock(held,gates){
+    var L=(held||[]).filter(function(x){ return +x.amount>0; });
+    if(!L.length) return '';
+    return '<div class="po-wdh"><h5>'+esc(tr('Held until FTM grows'))+'</h5>'+L.map(function(x){
+      var g=(gates||{})[x.gate], v=conv(+x.amount||0,'EUR');
+      return '<div><span>'+esc(tr(GNAME[x.k]||x.k))+'</span><b'+figAttr(v,tr(GNAME[x.k]||x.k))+'>'+esc(mShort(v))+'</b>'
+        +'<small class="fz-skip">'+gateWhy(g)+'</small>'
+        +(g?'<i class="po-wbar"><i style="width:'+Math.max(2,Math.min(100,+g.pct||0))+'%"></i></i>':'')+'</div>';
+    }).join('')+'</div>';
+  }
   function takeOut(ivAv){
     var po=S.po, rdy=po?+po.ready||0:0, nets=(po&&po.networks)||{};
-    var sal=0; try{ var sp2=S.pay; if(sp2&&sp2.salary&&+sp2.owed>0) sal=conv(+sp2.owed,sp2.owedCur||sp2.salary.cur||'EUR')||0; }catch(e){}
-    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdy+half+sal+(ivAv>0?ivAv:0);
+    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdy+half+(ivAv>0?ivAv:0);
     var opts=Object.keys(nets).map(function(k){ return '<option value="'+esc(k)+'">'+esc(nets[k].name)+'</option>'; }).join('');
     var bk=broker(), q=(S.po&&S.po.requests||[]).filter(function(r){ return r.state==='open'; }).length;
     return '<div class="po-card po-wd"><h4>'+esc(tr('Withdrawable'))+'</h4>'
@@ -9482,9 +9533,9 @@ html.ed-playing{overflow:hidden}
       +(all>0?'<div class="po-wdp">'
         +(rdy>0?part(tr('From FTM'),rdy,tr('Ask for it below')):'')
         +(half>0?part(tr('From your trading account'),half,tr('Up to half, as we advise')):'')
-        +(sal>0?part(tr('FTM staff'),sal,tr('FTM pays this to you')):'')
         +(ivAv>0?part(tr('From your investment'),ivAv,tr('On its own page')):'')
       +'</div>':'')
+      +heldBlock(po&&po.held,po&&po.gates)
       +(rdy>0?'<div class="po-wdf">'
         +'<label><span>'+esc(tr('Amount'))+'</span><input type="number" id="poAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>'
         +'<label><span>'+esc(tr('Pay me in'))+'</span><select id="poNet">'+opts+'</select></label>'

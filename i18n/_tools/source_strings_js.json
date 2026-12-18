@@ -912,6 +912,10 @@
   "js"
  ],
  [
+  "Dividends start when FTM income reaches {amount}.",
+  "js"
+ ],
+ [
   "Dividends, tax & adjustments",
   "js"
  ],
@@ -1300,7 +1304,15 @@
   "js"
  ],
  [
+  "FTM shares",
+  "js"
+ ],
+ [
   "FTM staff",
+  "js"
+ ],
+ [
+  "FTM staff pay starts when FTM revenue reaches {amount}.",
   "js"
  ],
  [
@@ -1513,6 +1525,10 @@
  ],
  [
   "Healthy",
+  "js"
+ ],
+ [
+  "Held until FTM grows",
   "js"
  ],
  [
@@ -4816,6 +4832,14 @@
   "js"
  ],
  [
+  "founding members",
+  "js"
+ ],
+ [
+  "in the early years",
+  "js"
+ ],
+ [
   "in this period",
   "js"
  ],
@@ -4877,6 +4901,14 @@
  ],
  [
   "posted:",
+  "js"
+ ],
+ [
+  "principal shareholders",
+  "js"
+ ],
+ [
+  "public shareholders",
   "js"
  ],
  [
@@ -4948,6 +4980,10 @@
   "js"
  ],
  [
+  "{have} of {need}",
+  "js"
+ ],
+ [
   "{n} given",
   "js"
  ],
@@ -4969,6 +5005,10 @@
  ],
  [
   "{pct}% of revenue: principal and public shares together",
+  "js"
+ ],
+ [
+  "{pct}% of the {group}",
   "js"
  ],
  [

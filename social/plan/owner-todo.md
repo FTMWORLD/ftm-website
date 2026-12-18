@@ -315,3 +315,13 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   2. FTM staff > **Team** > your row. If the Login column says "no login yet", the salary is on the wrong address:
      change the email, then set the salary again. Every save now shows a green "✓" line under the list.
   Do the same for every new shareholder row you add, or those shares will not reach that person's portfolio either.
+
+- ⬜ **New: our link is missing from the Instagram bio (18 Dec 2026).** A founding member could not tap through from
+  our profile, because the bio carries no link at all. Instagram app > your profile > **Edit profile** > **Links** >
+  Add external link > `https://www.ftmwealthnation.com/?start=ig`. Check TikTok and YouTube carry it too.
+  Nobody outside FTM can set this for you; every post that says "link in our bio" is wasted until it is there.
+
+- ⬜ **New: confirm the founding members' rows (18 Dec 2026).** FTM staff > Shares > Founding members. For each
+  person, the row needs the FTM login email they use and the amount they put in. Their page then fills itself:
+  their share of FTM, what it is worth today and what they put in. A row without the login email shows them
+  nothing.

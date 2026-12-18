@@ -78,7 +78,8 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
         costCur:{EUR:151,USD:110},group:'principal',groupPct:10,groupName:'Principal shareholders',slicePct:58,split:SPLIT},
       investments:[{date:'2023-06',amount:5000,cur:'EUR',note:'1%'}],
       payouts:[{date:'2026-11',amount:243,cur:'EUR',kind:'dividend'},{date:'2026-12',amount:400,cur:'USD',kind:'dividend'}],
-      prices:[{year:'2026',price:5000,cur:'EUR'}],rules:[],events:[]});
+      prices:[{year:'2026',price:5000,cur:'EUR'}],rules:[],events:[],
+      gate:{key:'dividends',on:'income',need:50000,cur:'EUR',have:1859.64,left:48140.36,pct:3.7,open:false}});
     await p.route('**/api/v1/fx*',rt=>rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,rates:{EUR:1,USD:1.1,GBP:0.85,NGN:1700}})}));
     let askedQ=[];
     await p.unroute('**/api/v1/shares');
@@ -113,6 +114,44 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
       n+': choosing a period reads the same figures for those days only '+JSON.stringify({q:askedQ[0],rev:inc2.rev,div:inc2.div}));
     await p.evaluate(()=>{ try{ localStorage.removeItem('ftm-pd-shinc'); }catch(e){} });
     await p.unroute('**/api/v1/shares*'); await p.unroute('**/api/v1/fx*');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+
+    /* Owner 18 December 2026: "FTM will start paying shareholders after we hit 50,000 euros. In income, not
+       revenue, in income." The page says it plainly, with how far FTM is. */
+    ok(/Dividends start when FTM income reaches \u20AC50,000/.test(inc.t)&&/\u20AC1,859.64 of \u20AC50,000/.test(inc.t),
+      n+': the page says when the dividends start, and how far FTM is');
+
+    /* Owner 18 December 2026, about a founding member's page: the share of FTM, the value of it and the amount put
+       in all read as nothing. A founding member holds a slice of the founding members' tenth of the public shares,
+       so every one of those is a real figure. And a member who is in two groups is counted in BOTH, rather than in
+       the larger one only. */
+    const B=require('../../api/_lib/board.js'), FIN=require('../../api/_lib/finance.js');
+    const HOLDERS=[{id:'a',group:'early',lost:4000},{id:'b',group:'early',lost:1000},{id:'c',group:'public',share:0.6,email:'t@x.com'}];
+    ok(Math.abs(B.sliceOf(HOLDERS,HOLDERS[0])-80)<0.01&&Math.abs(B.pctOfFtm(HOLDERS,HOLDERS[0],FIN.SPLIT)-0.4)<0.01,
+      n+': a founding member who put in four fifths of the total holds 80% of the founding members\u2019 pot, which is 0.4% of FTM');
+    const TWO=B.partsFor(HOLDERS,[HOLDERS[1],HOLDERS[2]],FIN.SPLIT);
+    ok(TWO.length===2&&Math.abs(B.revPctOf(TWO)-4.6)<0.01,
+      n+': a member in two groups is counted in both ('+JSON.stringify(TWO.map(x=>x.group+' '+x.pct))+')');
+
+    const EARLY={ok:true,holder:{name:'E Member',group:'early',share:0.4,since:'2020-01',serial:'',
+        parts:[{group:'early',name:'Founding members',groupPct:0.5,slicePct:80,pct:0.4,own:0.4}],
+        lost:4000,lostCur:'EUR'},
+      investments:[],payouts:[],prices:[{year:'2026',price:5000,cur:'EUR'}],rules:[],events:[]};
+    await p.route('**/api/v1/shares*',rt=>rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify(EARLY)}));
+    await p.evaluate(()=>{ if(FTM.forgetAll) FTM.forgetAll(); window.FTM.session={email:'early@example.com',products:[]}; FTM.openShares(); });
+    await p.waitForTimeout(900);
+    const ear=await p.evaluate(()=>{ const m=document.getElementById('shpModal');
+      const tile=t=>{ const d=[...m.querySelectorAll('.shp-tiles>div')].find(x=>x.querySelector('span').textContent.trim()===t);
+        return d?{v:d.querySelector('b').textContent.trim(),s:(d.querySelector('small')||{}).textContent.trim()}:null; };
+      return { who:(m.querySelector('.shp-hero p')||{}).textContent||'', share:tile('Your share'), val:tile('Value today'),
+        inv:tile('Invested'), rule:(m.querySelector('.shp-rule')||{}).textContent||'' }; });
+    ok(ear.share&&ear.share.v==='0.4%',n+': a founding member\u2019s share of FTM is a real figure, never 0% ('+(ear.share||{}).v+')');
+    ok(ear.val&&/2,000/.test(ear.val.v),n+': and the value of it follows the share price ('+(ear.val||{}).v+')');
+    ok(ear.inv&&/4,000/.test(ear.inv.v)&&/early years/.test(ear.inv.s),
+      n+': what they put in in the early years is shown as what they invested ('+JSON.stringify(ear.inv)+')');
+    ok(/Founding member/.test(ear.who)&&/80% of the founding members/.test(ear.rule),
+      n+': the page names the group and the slice they hold of it ('+ear.rule+')');
+    await p.unroute('**/api/v1/shares*');
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
 
     ok(!errs.length,n+': no script errors '+(errs[0]||'')); await p.close(); }

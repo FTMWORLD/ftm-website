@@ -1959,3 +1959,53 @@ Two places could not be bound and were rewritten instead:
 
 Test: `.github/tests/phone-lines.js` fails if any FTM name is cut across two lines at 360 px or 390 px. It caught
 both of the first attempts.
+
+## 00A7 The 50,000 gate, and a founding member's real figures (18 December 2026)
+
+**The gate.** Owner, 18 December: "FTM will start paying shareholders after we hit 50,000 euros. In income, not
+revenue, in income... Also, staff salaries will also begin paying after we hit 50K revenue... all this should
+determine when money unlocks for them to withdraw from portfolio."
+
+ONE rule, `GATE` with `gateOf()` and `gates()` in `api/_lib/finance.js`:
+- `dividends` waits on **income** - what came in, less what the same days cost to run.
+- `salaries` waits on **revenue** - what came in.
+- Both 50,000 EUR. A gate FTM cannot measure stays shut: money is never released on a figure nobody has.
+- Everything a member earns for themselves - Subscribe and earn, FTM affiliates, FTM prop, their own trading
+  account - rides no gate at all. An investment follows its own contract.
+
+What reads it:
+- `api/_lib/revenue.js` `totals(admin)` gives revenue, cost and income as ONE euro figure each, plus `exact`.
+- `api/_lib/fx.js` (new) is the server's own exchange rates: the same two public sources as `/api/v1/fx`, an hour
+  in memory and a copy in the private bucket (`staff/fx.json`). `eur(byCur, R)` returns `{amount, exact}`; a
+  currency with no rate counts one for one and `exact` goes false, so a page can say the figure is still being
+  converted rather than show a guess.
+- `api/v1/customer/payout.js` is the truth about what may leave. `readyFor()` now builds `from` (free to take) and
+  `held` (behind a gate) and returns the gates themselves. `sharesOwed()` counts EVERY group the member belongs to
+  and every currency; `payOwed()` (new) is the salary, from the one shared formula in `api/_lib/staff.js`.
+- The Portfolio's Withdrawable card lists only what is free, and `heldBlock()` names the held money with the rule
+  and a progress bar. The shares popup carries the same sentence (`gateNote`). FTM staff > Finance shows it on the
+  pay card (`bfGate`, from `payout_list`'s new `gates`).
+- `/api/v1/customer/pay` and `/api/v1/shares` each carry their own gate, so no page has to work it out.
+
+A trap worth remembering: `fitNums` in index.html shrinks any text holding a five-digit number, so a SENTENCE
+with a figure in it ("...reaches 50,000.") gets treated as a figure. Mark such sentences `fz-skip`.
+
+**The founding members.** Owner, same day, about a founding member's own page: the share of FTM, the value of it
+and the amount put in all read as nothing, when the person had put real money into FTM in the early years. And
+about a member who belongs to two groups: the page showed one share where two were owed, and nobody could see how
+the figure had been arrived at.
+
+- `Board.partsFor(holders, mine, split)` and `Board.revPctOf(parts)` are now the ONE formula: every group a member
+  belongs to, their slice of each, and the share of revenue the whole lot comes to. `api/v1/shares.js`, the
+  Portfolio and the payout API all read it, so a member who is both a founding member and a public shareholder is
+  counted in both instead of one.
+- `Board.pctOfFtm` gives a founding member a real share of FTM: their slice of the founding members' tenth of the
+  public shares, so one who put in four fifths of the total holds 80% of that pot and 0.4% of FTM. YOUR SHARE and
+  VALUE TODAY are real figures again, and the Invested tile falls back to what they put in in the early years
+  (`lost`), with the small text "in the early years".
+- The popup's hero names every group, and a line under the tiles says which slice they hold of each.
+
+Tests: `.github/tests/portfolio.js` (both gates, and the withdrawable figure is only the parts free to take),
+`.github/tests/shares-popup.js` (a real share of FTM, a real value today, the amount put in in the early years, a
+member in two groups, and the sentence that says when dividends start), `.github/tests/own-money.js` (one figure, never two
+amounts with a plus; a founding member's share is never 0%).

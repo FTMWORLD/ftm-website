@@ -37,22 +37,29 @@ module.exports = async function handler(req, res) {
     const own = L => (L || []).filter(x => ids.indexOf(x.holder) !== -1).map(x => ({ date: x.date, amount: x.amount, cur: x.cur, kind: x.kind, note: x.note }));
     const since = mine.map(h => h.since).filter(Boolean).sort()[0] || null;
     const h0 = mine.slice().sort((a, b) => (+b.share || 0) - (+a.share || 0))[0];
-    const share = Math.round(mine.reduce((a, h) => a + (+h.share || 0), 0) * 100) / 100;
-    const group = mine.some(h => h.group === 'principal') ? 'principal' : mine.some(h => h.group === 'early') ? 'early' : 'public';
-    /* the board's rule, never a number typed here; the founding members hold a tenth of the public pot */
-    const groupPct = board.groupPctOf(group, Fin.SPLIT);
-    const slicePct = Math.round(mine.filter(h => h.group === group).reduce((a, h) => a + board.sliceOf(d.holders, h), 0) * 100) / 100;
+    /* Every group the member belongs to, not one of them (owner 18 December 2026: a member who is both a public
+       shareholder and a founding member was counted in one group only, so half of what is theirs was dropped).
+       Their share of FTM is counted the same way for all three groups, so a founding member is never 0%. */
+    const share = Math.round(mine.reduce((a, h) => a + board.pctOfFtm(d.holders, h, Fin.SPLIT), 0) * 100) / 100;
+    const parts = board.partsFor(d.holders, mine, Fin.SPLIT).map(q => Object.assign({}, q, { own: Math.round(q.own * 100) / 100 }));
+    const group = parts.length ? parts[0].group : 'public';
+    const groupPct = parts.length ? parts[0].groupPct : 0;
+    const slicePct = parts.length ? parts[0].slicePct : 0;
     const lost = mine.reduce((a, h) => a + (+h.lost || 0), 0);
     let income = null;
     try {
       const dt = v => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null);
       const q = req.query || {};
       const inc = await Rev.income(admin, dt(q.from), dt(q.to));
-      if (inc) income = Object.assign({}, inc, { group, groupPct, groupName: board.groupName(group, Fin.SPLIT), slicePct,
+      if (inc) income = Object.assign({}, inc, { group, groupPct, groupName: board.groupName(group, Fin.SPLIT), slicePct, parts,
         split: Fin.SPLIT.map(x => ({ key: x.key, pct: x.pct, name: x.name })) });
     } catch (e) { console.error('FTM shares income:', e.message); }
-    return res.status(200).json({ ok: true, holder: {
-      name: h0.name, group, share, since, serial: mine.map(h => h.serial).filter(Boolean).join(', '), role: h0.role || '', unit: h0.unit || '',
+    /* When the dividends start (owner 18 December 2026): FTM pays its shareholders once FTM income reaches
+       50,000. Always measured on everything FTM has ever taken in, never on the period the member is looking at. */
+    let gate = null;
+    try { gate = Fin.gateOf('dividends', await Rev.totals(admin)); } catch (e) { console.error('FTM shares gate:', e.message); }
+    return res.status(200).json({ ok: true, gate, holder: {
+      name: h0.name, group, parts, share, since, serial: mine.map(h => h.serial).filter(Boolean).join(', '), role: h0.role || '', unit: h0.unit || '',
       lost: lost > 0 ? lost : null, lostCur: lost > 0 ? (mine.filter(h => +h.lost > 0)[0] || {}).lostCur || 'EUR' : null
     }, income, investments: own(d.investments), payouts: own(d.payouts), prices: (d.prices || []).map(p => ({ year: p.year, price: p.price, cur: p.cur })),
       rules: (d.rules || []).map(r => r.text), events: (d.events || []).map(e => ({ title: e.title, date: e.date, rule: e.rule, status: e.status })) });

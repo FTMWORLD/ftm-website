@@ -1042,3 +1042,23 @@ What that changes for sales, and why it is worth the build:
 
 What it still needs: the owner to fix what a full day pays (he said "$50, $30, please ... €30?" and then
 that FTM decides it). It is one field in the console and nothing in the code depends on the number.
+
+## 18 December 2026 — the 50,000 gate, and the founding members' real figures
+
+What the owner asked: "FTM will start paying shareholders after we hit 50,000 euros. In income, not revenue, in
+income... Also, staff salaries will also begin paying after we hit 50K revenue... all this should determine when
+money unlocks for them to withdraw from portfolio."
+
+What it means for sign-ups:
+- Nothing a member earns for themselves waits for anything: Subscribe and earn, FTM affiliates, FTM prop and
+  their own trading account are withdrawable today. That is the money a new member actually comes for, and the
+  Portfolio now says so in plain words instead of showing one figure that quietly held part of itself back.
+- What FTM does hold back - a shareholder's dividend and FTM's own salaries - is shown with the figure, the rule
+  and how far FTM is from the 50,000. A company that says when it will pay is trusted more than one that is
+  silent; a figure a member cannot explain is the fastest way to lose them.
+- A founding member's page was showing 0% and 0 invested to people who had put thousands into FTM in the years it
+  failed them. It now shows their real share of FTM, what it is worth at today's share price, and what they put
+  in. These are the members most likely to speak for FTM to other people.
+
+One rule in one place (api/_lib/finance.js), the server decides and not the page, and both gates are tested, so
+nobody can quietly change when FTM pays.

@@ -47,6 +47,28 @@ ok(!YEAR.NGN && Object.keys(MONTH).length === 2, 'a cost FTM has not started pay
 ok(/paidOut/.test(fs.readFileSync(__dirname + '/../../api/_lib/revenue.js', 'utf8')),
   'the salaries FTM really paid are costs of the same days too');
 
+/* Owner 18 December 2026: "FTM will start paying shareholders after we hit 50,000 euros. In income, not revenue,
+   in income ... Also, staff salaries will also begin paying after we hit 50K revenue ... all this should determine
+   when money unlocks for them to withdraw from portfolio." So the dividend and the salary are shown, but they are
+   not withdrawable until FTM is there, and a member's own earnings are never held back. */
+const GATES = { dividends: { key: 'dividends', on: 'income', need: 50000, cur: 'EUR', have: 1859.64, left: 48140.36, pct: 3.7, open: false },
+  salaries: { key: 'salaries', on: 'revenue', need: 50000, cur: 'EUR', have: 2101, left: 47899, pct: 4.2, open: false } };
+ok(Fin.gateOf('dividends', { income: 49999.99 }).open === false && Fin.gateOf('dividends', { income: 50000 }).open === true,
+  'the dividend gate opens at exactly 50,000 of income, not before');
+ok(Fin.gateOf('salaries', { revenue: 50000 }).open === true && Fin.gateOf('salaries', null).open === false,
+  'the salary gate reads revenue, and stays shut while FTM cannot read its own payments');
+ok(Fin.gateOf('dividends', { income: 1859.64 }).on === 'income' && Fin.gateOf('salaries', { revenue: 2101 }).on === 'revenue',
+  'dividends wait on income and salaries on revenue, never the other way round');
+{
+  const po = fs.readFileSync(__dirname + '/../../api/v1/customer/payout.js', 'utf8');
+  ok(/part\('shares', shares, gates\.dividends\)/.test(po) && /part\('pay', pay, gates\.salaries\)/.test(po)
+    && /part\('aff', aff, null\)/.test(po) && /part\('earnday', earn, null\)/.test(po),
+    'the server holds the dividend and the salary behind their gates and never holds a member\u2019s own earnings');
+  ok(/if \(amount > left \+ 0.001\)/.test(po) && /const left = Math\.max\(0, n2\(R\.total - open\)\)/.test(po)
+    && /const total = n2\(from\.reduce/.test(po),
+    'what may be asked for is only what is not held, worked out on the server');
+}
+
 const FX = { ok: true, base: 'USD', rates: { USD: 1, EUR: 0.92, GBP: 0.79 } };
 /* Owner 17 December 2026: "every account can be the master, but the master should not be calculated to the
    portfolio of the person", and a member whose dashboard says 587 must not read 107 here. So: one own account with
@@ -74,8 +96,10 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
       if (/\/shares/.test(u)) return J({ ok: true, holder: { share: 1.5, since: '2026-03-04' }, income: { byCur: { EUR: 240000 }, groupPct: 10, slicePct: 5, payments: 12 }, payouts: [{ amount: 200, cur: 'EUR' }], prices: [{ year: 2025, price: 40000, cur: 'EUR' }, { year: 2026, price: 52000, cur: 'EUR' }] });
       if (/\/affiliate/.test(u)) return J({ ok: true, stats: { payable: 310, pending: 40, paid: 150, total: 500, currency: 'EUR' } });
       if (/\/customer\/payout(\?|$)/.test(u)) {
-        if (r.request().method() === 'POST') { const b = JSON.parse(r.request().postData() || '{}'); sent.push(b); return J({ ok: true, request: { id: 'r1', at: '2026-12-17T10:00:00Z', amount: b.amount, cur: 'EUR', network: b.network, state: 'open' }, ready: 1086.96 - b.amount }); }
-        return J({ ok: true, ready: 1086.96, earned: 1086.96, open: 0, parts: { shares: 1000, aff: 310, earnday: 0 }, requests: [], networks: { TRC20: { name: 'USDT \u00b7 TRON (TRC-20)', coin: 'USDT' }, BTC: { name: 'Bitcoin', coin: 'BTC' } } });
+        if (r.request().method() === 'POST') { const b = JSON.parse(r.request().postData() || '{}'); sent.push(b); return J({ ok: true, request: { id: 'r1', at: '2026-12-17T10:00:00Z', amount: b.amount, cur: 'EUR', network: b.network, state: 'open' }, ready: 310 - b.amount }); }
+        return J({ ok: true, ready: 310, earned: 1310, open: 0, parts: { shares: 1000, aff: 310, earnday: 0, pay: 0 },
+          held: [{ k: 'shares', amount: 1000, gate: 'dividends' }], locked: 1000, gates: GATES,
+          requests: [], networks: { TRC20: { name: 'USDT \u00b7 TRON (TRC-20)', coin: 'USDT' }, BTC: { name: 'Bitcoin', coin: 'BTC' } } });
       }
       if (/\/customer\/prop-order/.test(u)) return J({ ok: true, orders: [{ size: 100, style: 'GROWTH', fee: 1000, paid: 'confirmed', stage: 'VERIFICATION' }] });
       if (/\/customer\/earn/.test(u)) return J({ ok: true, follows: [{ network: 'community' }, { network: 'tiktok' }] });
@@ -112,6 +136,11 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
         bk: !!V.querySelector('#poBk'), iv: !!V.querySelector('#poIv'),
         ivAv: (() => { try { return FTM.investMetrics(FTM.invest.live || []).available; } catch (e) { return 0; } })(),
         sample: (FTM.invest && FTM.invest.investments || []).length,
+        held: [...V.querySelectorAll('.po-wdh > div')].map(d => ({ n: (d.querySelector('span') || {}).textContent || '',
+          v: num((d.querySelector('b') || {}).textContent), why: (d.querySelector('small') || {}).textContent || '',
+          bar: !!d.querySelector('.po-wbar i') })),
+        heldTitle: (V.querySelector('.po-wdh h5') || {}).textContent || '',
+        wdp: [...V.querySelectorAll('.po-wdp > div')].map(d => ({ n: (d.querySelector('span') || {}).textContent || '', v: num((d.querySelector('b') || {}).textContent) })),
         wbkUnder: (() => { const side = V.querySelector('.po-side'); if (!side) return false;
           const all = [...side.querySelectorAll('.po-ring, .po-wbk')]; const r = all.indexOf(side.querySelector('.po-ring'));
           return r >= 0 && all.slice(r + 1).length > 0; })() };
@@ -152,6 +181,14 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     /* Owner 18 December 2026: "those words, take them under this where your money is, under the circle, down, so
        that the circle can come up. I like when it was up a little bit." */
     ok(got.wbkUnder, name + ': the broker and investment lines sit under the circle, not above it');
+    /* The money FTM is holding back is named, with the figure, the rule and how far FTM is. */
+    ok(got.held.length === 1 && got.held[0].v >= 1000 && got.held[0].v < 1200 && /FTM shares/.test(got.held[0].n),
+      name + ': the held dividend is shown with its figure (' + JSON.stringify(got.held) + ')');
+    ok(/5[04],\d\d\d/.test(got.held[0].why || '') && /income/i.test(got.held[0].why || '') && got.held[0].bar,
+      name + ': it says what has to happen first, and how far FTM is (' + (got.held[0].why || '') + ')');
+    ok(!!got.heldTitle && got.wdp.length > 0 && !got.wdp.some(x => /FTM shares/.test(x.n))
+      && Math.abs(got.rdy - got.wdp.reduce((a, x) => a + (x.v || 0), 0)) <= 2,
+      name + ': the withdrawable figure is only the parts free to take (' + got.rdy + ' = ' + JSON.stringify(got.wdp) + ')');
 
     // The request is sent with the amount, the network and the wallet, and the page says it is on its way.
     await p.fill('#poAmt', '25');
