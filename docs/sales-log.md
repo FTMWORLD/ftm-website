@@ -13,6 +13,35 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    as a sale; it reads as the real price, and it makes the rest of the page look less serious. Either give it a
    real end date or take the line off. His decision, so nothing was touched.
 
+3. **A visitor from a social link never sees the site before being asked to sign up.** Arriving on
+   `?start=ig`, `?start=tt` or any other social link opens the full-screen sign-up panel at once, over a page
+   the visitor cannot scroll (the body is locked). They are asked for an email before they have seen one word
+   about FTM. The plain homepage does not do this. Instagram and TikTok traffic is cold traffic: people tap out
+   of curiosity, and a wall is the easiest thing in the world to close. The alternative is to let them land on
+   the hero, read the figure and the proof band, and meet the panel on the first tap of a red button, or after
+   a few seconds of scrolling. That is a change to the funnel, so nothing was touched. Shall we let social
+   visitors see the homepage first?
+
+## DONE - the sign-up panel never said what FTM MACHINE is, 18 December 2026
+
+Measured on a 360 px phone against the live site. A visitor coming from Instagram or TikTok meets the sign-up
+panel before anything else, and the panel showed a figure (+132,410%), where the figure comes from, and the line
+about the broker. Nowhere did it say what FTM MACHINE actually does. A cold visitor was being asked for an email
+on the strength of a percentage alone.
+
+One line now sits between the figure and the broker line:
+
+    FTM MACHINE trades five markets for you, day and night, by fixed rules.
+
+It answers the three things a first-time visitor needs in eleven words: what it is (a machine that trades), what
+it covers (five markets), and why it can be trusted (fixed rules, no person deciding). It uses the three pillars
+the owner and his wife set on 22 November - time, emotion, system - without naming them.
+
+Checked: 360 px and 390 px (two lines, no lone last word, nothing past its box, no sideways scroll), all 49 other
+languages through fits-every-language, first-screen rebuilt, 184 CI tests green.
+
+How we measure it: sign-ups from ig/tt/yt/li/tg in the staff console, against the days before.
+
 ## DONE - the company's own name was being cut in half on every phone, 18 December 2026
 
 Measured on the live site at 360 px with a real browser: the words **FTM MACHINE** were broken across two lines in

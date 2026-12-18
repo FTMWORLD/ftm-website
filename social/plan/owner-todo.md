@@ -325,3 +325,8 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   person, the row needs the FTM login email they use and the amount they put in. Their page then fills itself:
   their share of FTM, what it is worth today and what they put in. A row without the login email shows them
   nothing.
+
+- ⬜ **New: shall social visitors see the homepage first? (18 Dec 2026).** When someone taps our Instagram or TikTok
+  link, the sign-up panel opens at once, on top of a page they cannot scroll. They are asked for an email before
+  they have seen one word about FTM. Reply **"let them see the site first"** and they will land on the homepage,
+  with the panel coming on their first tap of a red button. Reply **"keep it as it is"** and nothing changes.
