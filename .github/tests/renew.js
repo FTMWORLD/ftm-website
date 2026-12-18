@@ -16,7 +16,7 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
       ok(/You can still log in until/.test(g.t)&&g.kept, tag+': plan ended 10 days ago: still logged in, the bar says until when ('+g.t+')'); }
     { const g=await p.evaluate(()=>new Promise(res=>{ const F=FTM; F.auth=Object.assign(F.auth||{},{signOut:()=>Promise.resolve()}); F.session={email:'g@x.com',products:['auto']}; F.planStatus='EXPIRED'; F.planEnd=new Date(Date.now()-31*864e5).toISOString(); const out=F.graceCheck();
         setTimeout(()=>{ const er=document.getElementById('authError'); res({out, session:!!F.session, msg:er&&!er.hidden?er.textContent:''}); },700); }));
-      ok(g.out&&!g.session&&/grace period is over/.test(g.msg)&&/See plans/.test(g.msg), tag+': one month after the plan ended: logged out with the reason and See plans ('+g.msg+')'); }
+      ok(g.out&&!g.session&&/grace period is over/.test(g.msg)&&/Take a plan/.test(g.msg), tag+': one month after the plan ended: logged out with the reason and Take a plan ('+g.msg+')'); }
     { const g=await p.evaluate(()=>{ const F=FTM; F.session={email:'i@x.com',products:['auto','invest']}; F.planStatus='EXPIRED'; F.planEnd=new Date(Date.now()-60*864e5).toISOString(); const a=F.graceCheck(); F.session={email:'l@x.com',products:['auto']}; F.planLifetime=true; const b=F.graceCheck(); F.planLifetime=false; F.planStatus='ACTIVE'; const c=F.graceCheck(); return [a,b,c]; });
       ok(!g[0]&&!g[1]&&!g[2], tag+': investors, Lifetime and active plans are never logged out ('+g.join(',')+')'); }
     await p.evaluate(()=>{ const x=document.getElementById('authClose'); if(x) x.click(); });

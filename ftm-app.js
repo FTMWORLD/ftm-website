@@ -1516,7 +1516,7 @@
       var oN=m.open.length;
       set('mOpenHint', oN+' position'+(oN===1?'':'s')+' currently open.');
       var oe=document.getElementById('mOpenEmpty'); if(oe){ oe.hidden=m.open.length>0; var tbl=tb.closest('table'); if(tbl) tbl.hidden=!m.open.length; }
-      var oa=document.getElementById('mOpenAll'); if(oa){ var tr2o=(window.I18NE&&I18NE.t)?I18NE.t:function(x){return x;}; oa.hidden=m.open.length<=2; oa.textContent=tr2o('See all {} positions').replace('{}',m.open.length); }
+      var oa=document.getElementById('mOpenAll'); if(oa){ var tr2o=(window.I18NE&&I18NE.t)?I18NE.t:function(x){return x;}; oa.hidden=m.open.length<=2; oa.textContent=tr2o('All {} positions').replace('{}',m.open.length); }
     }
 
     var closedRowsCache=[], clShow=5;
@@ -3762,7 +3762,7 @@
       if(FD.owner) meAv='<button type="button" class="fd-asflip" data-asflip title="'+esc(tr2('Switch profile'))+'" aria-label="'+esc(tr2('Switch profile'))+' · '+esc(asF?'FTM':(P.handle||''))+'">'+meAv+'</button>';
       return '<article class="fd-post'+(p.author.ftm?' ftm':'')+'" data-pid="'+esc(p.id)+'">'+
         '<div class="fd-h">'+auAv(p.author,'')+'<div class="who">'+auName(p.author)+'<small>'+esc(ago(p.t))+(p.edited?' · '+esc(tr2('Edited')):'')+(p.pinned?' · <span class="fd-pin">'+esc(tr2('Pinned'))+'</span>':'')+'</small></div><button type="button" class="fd-kebab" data-pmenu aria-label="'+esc(tr2('More options'))+'">&#8943;</button></div>'+
-        rcHTML(p.card)+(p.text&&!p.card?'<div class="fd-text'+(long&&!FD.full[p.id]?' clamp':'')+'">'+tagify(p.text)+'</div>'+(long?'<button type="button" class="fd-seemore" data-see>'+esc(tr2(FD.full[p.id]?'See less':'See more'))+'</button>':''):'')+
+        rcHTML(p.card)+(p.text&&!p.card?'<div class="fd-text'+(long&&!FD.full[p.id]?' clamp':'')+'">'+tagify(p.text)+'</div>'+(long?'<button type="button" class="fd-seemore" data-see>'+esc(tr2(FD.full[p.id]?'Less':'More'))+'</button>':''):'')+
         vidHTML(p)+galHTML(p)+pollHTML(p)+
         '<div class="fd-stats">'+(p.likes?'<span>&#10084;&#65039; '+p.likes+'</span>':'')+(cm.length?'<span>&#128172; '+cm.length+'</span>':'')+'</div>'+
         '<div class="fd-acts"><button type="button" data-like class="'+(p.liked?'on':'')+'" aria-pressed="'+(p.liked?'true':'false')+'">'+HEART+'<span>'+esc(tr2('Like'))+'</span></button><button type="button" data-cmt>'+BUBBLE+'<span>'+esc(tr2('Comment'))+'</span></button><button type="button" data-share>'+SHARE+'<span>'+esc(tr2('Share'))+'</span></button><button type="button" class="fd-save'+(p.saved?' on':'')+'" data-save aria-label="'+esc(tr2('Save'))+'" aria-pressed="'+(p.saved?'true':'false')+'">'+SAVE+'</button></div>'+

@@ -2,6 +2,43 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## DONE - every button now says what it does, 18 December 2026
+
+The owner's rule of 17 December ("Each one takes you straight to a section that's active or activates it, not to
+explain. Our wording should always be directional") was written down but never enforced, and the site was still
+full of the exact words he banned. A first-time visitor on a 360 px phone met "See subscription plans" twice on
+one screen, and the markets section offered "Learn more" five times.
+
+Changed everywhere, in all 50 languages in the same commit:
+
+- "See the plans", "See subscription plans", "See plans" (11 places) -> **Take a plan**, his own wording. It is
+  also half the width, so the button stops being the widest thing on a phone screen.
+- "See performance", "See the performance" (4) -> **Open performance**.
+- "See the full performance record ->" (2) -> **Open the full record ->**.
+- "Learn more" in the five market cards -> **Open the results** (they open that market's record).
+- "See the full test" -> **Open the full test**; "See all {} positions" -> **All {} positions**;
+  "See less"/"See more" -> **Less**/**More**; "See our support desk" (terms, privacy, performance) ->
+  **Open our support desk**; staff console "See it in Community"/"See shares" -> **Open ...**.
+
+It cannot come back: `.github/tests/words.js` now reads every `<a>` and `<button>` on the four public pages
+(694 labels) and every label the scripts build with `tr(...)`, and fails on any that opens with See, Learn more,
+Read more, Find out, Click here or "Choose a plan to". A full sentence is prose and is left alone, which is why
+"See section 6.5 of the Terms" still stands.
+
+What it is measured by: sign-ups from the homepage (staff console sources). A label that names the next step is
+the cheapest conversion work there is; nothing else on the page changed, so the comparison is clean.
+
+## MEASURED, nothing to fix - the homepage is already fast, 18 December 2026
+
+Before picking the work above, the loop measured the live site on a 360 px phone at 4x CPU throttle:
+
+- Fast 4G: first paint 388-660 ms, largest paint ~1.0 s, load 3.2-3.5 s.
+- Slow 3G: first paint 824 ms, largest paint 1.5 s.
+- The document is 1.16 MB raw and 267 KB over the wire (brotli); the rest of a first visit is 525 KB.
+
+The head/hero split of 15 December is doing its job: the first screen does not wait for the 457 KB stylesheet.
+Speed is not what is losing visitors, so the remaining layout idea below is not worth its risk.
+
 ## NOT SHIPPED, and now we know why - laying out the homepage only as far as the visitor has reached, 18 December 2026
 
 Built it, measured it, found a second problem and took it back out. The page on main is unchanged.
@@ -27,9 +64,12 @@ not go out unattended. It was the price-line test that caught it, which is the t
 answer is to fix the page, never to make the test wait longer. `site-sound` also reported the floating button
 overlapping the risk note at 360 px at the foot of the page, which was not chased down.
 
-Next run, in daylight: leave `content-visibility` off the sections the menu can jump to (#auto, #performance,
-#pricing, #how, #invest, #partner, #markets, #company, #support) and keep it on the rest, measure what is left of
-the 83 ms, and settle `site-sound` before anything is pushed.
+CLOSED on 18 December, after the measurement above. The win is 83 ms of layout on a throttled phone, once, on a
+page whose first paint is already 388-660 ms. Against that: the nine sections the menu jumps to are most of the
+page's height, so excluding them leaves little; keeping them in means a section can be blank for a moment on a
+jump; and `contain-intrinsic-size` would have to be re-measured per breakpoint AND per language, because a
+translated section is not the height of the English one. The cost/benefit is poor and the risk lands on the first
+impression. Do not reopen it without a new reason - a real speed complaint, or the page growing much longer.
 
 ## DONE - the red run of tonight: a test was measuring with a tool the runner does not have, 17 December 2026
 

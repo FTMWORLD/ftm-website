@@ -236,6 +236,10 @@
   "js"
  ],
  [
+  "All {} positions",
+  "js"
+ ],
+ [
   "Always say that you are an FTM affiliate.",
   "js"
  ],
@@ -1728,6 +1732,10 @@
   "js"
  ],
  [
+  "Less",
+  "js"
+ ],
+ [
   "Letter from FTM",
   "js"
  ],
@@ -1969,6 +1977,10 @@
  ],
  [
   "Months on FTM",
+  "js"
+ ],
+ [
+  "More",
   "js"
  ],
  [
@@ -2380,11 +2392,19 @@
   "js"
  ],
  [
+  "Open performance",
+  "js"
+ ],
+ [
   "Open profile in Community",
   "js"
  ],
  [
   "Open the calculator",
+  "js"
+ ],
+ [
+  "Open the full test",
   "js"
  ],
  [
@@ -2972,30 +2992,6 @@
   "js"
  ],
  [
-  "See all {} positions",
-  "js"
- ],
- [
-  "See less",
-  "js"
- ],
- [
-  "See more",
-  "js"
- ],
- [
-  "See plans",
-  "js"
- ],
- [
-  "See the full test",
-  "js"
- ],
- [
-  "See the plans",
-  "js"
- ],
- [
   "Seen",
   "js"
  ],
@@ -3249,6 +3245,10 @@
  ],
  [
   "Switching the trading account is not available yet. Contact FTM support and we will switch it for you.",
+  "js"
+ ],
+ [
+  "Take a plan",
   "js"
  ],
  [

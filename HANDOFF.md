@@ -310,6 +310,27 @@ panel says "Take a plan and FTM MACHINE begins trading for you." with the button
 say "Choose a plan to get started", which the 14 December rule already forbade. The Portfolio hero says "Places", not
 "Places your money is", because on a 360 px phone the long label wrapped to two lines beside a one-line "Invested".
 
+## 00A2. The rest of the "See" labels, and the test that keeps them out (18 December 2026)
+
+00p fixed the Create your account panel. The rule was not carried through the rest of the site, so on 18 December
+the homepage still said "See subscription plans" twice on one phone screen and "Learn more" five times in the
+markets cards. Every tappable label now names what happens:
+
+Take a plan (was See the plans / See subscription plans / See plans, 11 places) · Open performance (was See
+performance / See the performance, 4) · Open the full record → (was See the full performance record →, 2) ·
+Open the results (was Learn more, the five market cards, which open that market on performance.html) · Open the
+full test · All {} positions (was See all {} positions) · Less / More (was See less / See more) · Open our
+support desk (performance.html, terms.html, privacy.html) · Open it in Community and Open shares in the staff
+console. All seven new customer-facing strings went into the 49 other languages and i18n/legal in the same
+commit, and "Open the results" replaced the English of the keyed string link.learn.
+
+The guard is in `.github/tests/words.js`: it reads every `<a>` and `<button>` on index, performance, terms and
+privacy (694 labels) and every string the scripts hand to `tr(...)`, and fails on a label that opens with See,
+Learn more, Read more, Find out, Click here or "Choose a plan to". Two deliberate exceptions: a label ending in
+a full stop is prose, not a label (so "See each day's profit and loss on your account." stands), and "Discover"
+is allowed because it is the name of a Community tab, not a promise to explain. A label longer than 90
+characters is prose too and is skipped.
+
 ## 00y. day-music.js must not need ffmpeg (17 December 2026)
 
 The first push of the evening turned "Client area buttons" red on GitHub with
