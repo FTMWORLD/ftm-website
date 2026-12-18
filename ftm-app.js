@@ -4943,9 +4943,13 @@
 
   (function(){
     function sync(){
+      var pend=[];
       document.querySelectorAll('.app').forEach(function(app){
         var bar=app.querySelector('.app-bar');
-        if(bar) app.style.setProperty('--barH', Math.round(bar.getBoundingClientRect().height)+'px');
+        if(bar) pend.push([app, Math.round(bar.getBoundingClientRect().height)+'px']);
+      });
+      pend.forEach(function(p){
+        if(p[0].style.getPropertyValue('--barH')!==p[1]) p[0].style.setProperty('--barH', p[1]);
       });
     }
     sync();

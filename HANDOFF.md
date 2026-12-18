@@ -2153,3 +2153,54 @@ why they were scheduled tonight even though the weekly will probably replace the
 
 Facts f07 and f14 are logged as used in `social/plan/trust-facts.json` at scheduling time, which is what
 the autopilot did, so a later day cannot pick them again.
+
+## 00B3 The page behind the client area was still animating (18 December 2026)
+
+Second measured pass on the phone, after 00B1. Measured with `.github/tests/perf-idle.js`, which watches
+ten idle seconds on a slowed phone with the client area open and reports Chromium's `RecalcStyleDuration`.
+
+Before: 760-830 ms of style work in that idle window. After: 350-385 ms. Roughly half the work the phone
+was doing for a page nobody could see.
+
+What was wrong. `html.app-open` hid the marketing page behind the client area and paused its animations,
+but the pause selector only reached the DIRECT children of `main#top` that are `section` or `.hero-shell`
+(`html.app-open main#top>section *`). Anything else inside `#top`, and everything in `footer` and
+`.nav-wrap`, kept animating under the overlay. The JavaScript block that walks `document.getAnimations()`
+caught the ones that existed at the moment the area opened, and ran again 1500 ms later, but an animation
+started after that stayed running.
+
+The fix is declarative, so it also covers animations created later:
+`html.app-open main#top,html.app-open main#top *,html.app-open footer,html.app-open footer *,html.app-open
+.nav-wrap,html.app-open .nav-wrap *{animation-play-state:paused!important}`.
+
+The Ask here button is the one exception. `#floatSupport` (the support circle and the sound button) lives
+INSIDE `#top`, so the broad rule would stop its gentle pulse - and commit 9e15a97d had already stopped it
+that morning through the `ftm-in-app` rule, which nobody noticed. Both classes now carry an exemption at
+higher specificity: `html.app-open #top .float-support`, `html.ftm-in-app #top .float-support` and their
+descendants are forced back to `running`. The JavaScript walk always exempted `.float-support`; the CSS
+now matches it.
+
+A dead end worth recording. The `getAnimations()` walk looks redundant once the CSS pauses everything, and
+removing it saves 208 ms of self time at 4x CPU throttle. It is NOT redundant: a CSS animation paused with
+`animation-play-state:paused` keeps `Animation.playState === 'running'` in Chromium, even with
+`visibility:hidden` and the computed `animation-play-state` reading `paused`. perf-idle.js checks
+`playState`, and 19 animations inside `#top` still read as running with the walk removed. It was restored.
+Do not take it out again without first proving, in Chromium, that the CSS pause really detaches the
+animation from the frame loop.
+
+Also in this pass: the `--barH` block (the inline script near the end of `ftm-app.js` that measures each
+`.app-bar`) read a height and wrote a CSS variable inside the same loop, which forces a layout flush per
+iteration, and it is itself driven by a `ResizeObserver` on those bars - so the write fed the observer.
+It now reads every height first, writes afterwards, and skips a write when the value has not changed. The
+measured cost of `sync` fell from 198 ms to 73 ms.
+
+Honest note on wall clock: the blocking task when the client area opens still measures 724-832 ms across
+runs at 4x throttle, and the spread between runs is bigger than any of these changes, so none of them can
+be claimed as a stopwatch improvement in opening speed. What is proven is the idle style work above and
+the removed layout flushes. The one large remaining cost is `drawCurve`, 416 ms of
+`getBoundingClientRect` across only FOUR calls: one rect read per call, each forcing a full layout of the
+client area. Three of those four draws happen while `#appView` is still hidden or still resizing, so the
+chart is drawn at the wrong width and then redrawn by the `ResizeObserver` at ftm-app.js:1443. Skipping a
+draw while the SVG has no usable width is the obvious fix and was NOT done: that observer only re-renders
+when `F._cv` is already set, so skipping the first draw can leave the chart never drawn at all. Anyone
+taking it on must make the "a draw is owed" state explicit first.

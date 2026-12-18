@@ -1338,5 +1338,9 @@
  {
   "on": "2026-12-18",
   "what": "The client area no longer drags the page behind it on a phone: the home page stays still while you scroll your dashboard, and the calendar sizes its figures in one step instead of twenty, so opening and moving around is quicker."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Your phone does about half the work while you are in your client area: the moving parts of the home page are now held still behind it, instead of being drawn for nobody. The Ask here button keeps its gentle movement."
  }
 ]
