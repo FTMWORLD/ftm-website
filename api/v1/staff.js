@@ -349,9 +349,13 @@ module.exports = async function handler(req, res) {
     // FTM board (owner 2 Dec 2026): shareholders; owners only
     if (op === 'board_get' && !(can('shares') || can('shares_view'))) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op.indexOf('board_') === 0 && op !== 'board_get' && !can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
-    if (op === 'board_get') {
+    /* The shareholder list as every page needs it: who they are, whether that email already has an FTM
+       login, what they do for FTM and what the board's rule gives them. A SAVE answers with exactly this
+       too (owner 18 December 2026: after adding a shareholder's email the console still said there was no
+       FTM login with it, because a save used to answer with the bare document). */
+    const boardFull = async (doc) => {
+
       // owner 3 Dec 2026: each holder says whether their email already has an FTM login (then their client area shows the shareholder page)
-      const doc = await require('../_lib/board').get(admin);
       const mails = {}; try { (await allUsers(admin)).forEach(u => { if (u.email) mails[String(u.email).toLowerCase()] = true; }); } catch (e) { /* the list still shows without it */ }
       (doc.holders || []).forEach(h => { if (h.email) h.has_login = !!mails[String(h.email).toLowerCase()]; });
       /* Owner 16 December 2026: the shares list must also say what each shareholder DOES for FTM and what the
@@ -386,7 +390,10 @@ module.exports = async function handler(req, res) {
         const rev = await require('../_lib/revenue').payments(admin);
         if (rev && rev.list) money = { at: rev.at, payments: rev.list.length, byCur: require('../_lib/revenue').byCurrency(rev.list), split: Fin2.SPLIT.map(x => ({ key: x.key, pct: x.pct, name: x.name })) };
       } catch (e) { console.error('FTM shares money:', e.message); }
-      return res.status(200).json(Object.assign({ ok: true, money: money }, doc));
+      return Object.assign({ ok: true, money: money }, doc);
+    };
+    if (op === 'board_get') {
+      return res.status(200).json(await boardFull(await require('../_lib/board').get(admin)));
     }
     if (op === 'board_save') {
       const B = require('../_lib/board'), before = await B.get(admin).catch(() => ({}));
@@ -396,7 +403,8 @@ module.exports = async function handler(req, res) {
         const d = diffLines(h(before), h(body.doc));
         if (d.count) await changed(admin, by, 'shareholders', 'FTM shareholders', d.gone.join(' | '), d.came.join(' | '), d.gone.length + ' removed or changed, ' + d.came.length + ' added or changed');
       }
-      return res.status(r.ok ? 200 : 400).json(r);
+      if (!r.ok) return res.status(400).json(r);
+      return res.status(200).json(Object.assign(await boardFull(await B.get(admin)), { message: 'Saved.' }));
     }
     // The executive board (owner 13 Dec 2026): who runs FTM. Every member of staff sees the seats at the top of
     // the Board tab; only the owner (the "shares" right, the same document) writes them.

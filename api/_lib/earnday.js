@@ -80,6 +80,28 @@ const NETWORKS = [
   { k: 'x',         name: 'X',             live: false, ours: false, readable: false, acts: ['like', 'comment', 'share', 'repost'] }
 ];
 const NETWORK_KEYS = NETWORKS.map(n => n.k);
+/* FTM's own page on each channel. Owner 18 December 2026: "I clicked Facebook and it opened the Facebook video
+   there. It should take me to the Facebook page where the video is posted, exactly there ... We are trying to
+   get them to watch our posts on social media, not just to watch it on the website here." Where we know the
+   exact post we open the post; where we do not yet, we open OUR PAGE on that channel, never our own player.
+   The console can overwrite any of these (doc.profiles), so a new handle is a tap, not a release. */
+const PROFILES = {
+  community: '',
+  facebook: 'https://www.facebook.com/1317460198120687',
+  instagram: 'https://www.instagram.com/ftm_wealth_nation',
+  tiktok: 'https://www.tiktok.com/@ftm_wealth_nation',
+  youtube: 'https://www.youtube.com/channel/UCZGQ7Mx-qpDOF-JF6St1qOQ',
+  linkedin: 'https://www.linkedin.com/in/ftm-wealth-nation-14a6b5451',
+  telegram: 'https://t.me/FTMstrategy',
+  x: 'https://x.com/ftmwealthnation'
+};
+function profilesOf(doc) {
+  const out = {};
+  NETWORK_KEYS.forEach(k => { if (PROFILES[k]) out[k] = PROFILES[k]; });
+  const d = doc && doc.profiles;
+  if (d && typeof d === 'object') NETWORK_KEYS.forEach(k => { const u = String(d[k] || ''); if (/^https:\/\//.test(u)) out[k] = u.slice(0, 300); });
+  return out;
+}
 const STEPS = ['watch', 'like', 'comment', 'share', 'repost'];
 
 /* What FTM puts up for one day, shared between every star earned that day. Staff change it in the console. */
@@ -236,6 +258,10 @@ function clean(doc) {
     /* Where FTM's post of that video lives on that channel: "<video id>|<channel>" to the post's address.
        Watch opens this, so the member likes, comments, shares and reposts on the post itself. */
     links: links,
+    /* FTM's own page per channel, when the console has set one; otherwise the built-in address is used. */
+    profiles: (d.profiles && typeof d.profiles === 'object')
+      ? NETWORK_KEYS.reduce((o, k) => { const u = String(d.profiles[k] || ''); if (/^https:\/\//.test(u)) o[k] = u.slice(0, 300); return o; }, {})
+      : {},
     /* The channels that count today. Stored, so switching X on is a tap in the console, not a release. */
     live: live && live.length ? live : NETWORKS.filter(n => n.live).map(n => n.k),
     people: (Array.isArray(d.people) ? d.people : []).slice(0, 5000).map(cleanPerson).filter(p => p.email),
@@ -393,7 +419,7 @@ function dashboard(doc, email, now) {
   const open = openDays(now), lists = {};
   open.forEach(d => { lists[d] = playlistFor(doc, d, now); });
   const base = { ok: true, networks: NETWORKS, live: doc.live, steps: STEPS, minWatch: MIN_WATCH,
-    playlist: playlistFor(doc, date, now), playlists: lists, open, covers: recentCovers(now) };
+    playlist: playlistFor(doc, date, now), playlists: lists, open, covers: recentCovers(now), profiles: profilesOf(doc) };
   if (!person) return Object.assign(base, { joined: false });
   const days = history(doc, person, date, 400, now);
   const month = days.filter(d => d.date.slice(0, 7) === date.slice(0, 7));
@@ -415,5 +441,5 @@ module.exports = {
   FILE, NETWORKS, NETWORK_KEYS, STEPS, DEFAULT_POT, MIN_WATCH, STATES,
   mail, day, handle, money, vid, today, clean, cleanStep, read, write,
   videosOn, playlistFor, recentCovers, netOf, stepsFor, availableOn, starsOn, dayFor, history, totals, paidTo, dashboard,
-  PAY_HOUR, payInstant, addDay, weekOf, weekDays, paidAt, openOn, openDays, weekFor
+  PAY_HOUR, payInstant, addDay, weekOf, weekDays, paidAt, openOn, openDays, weekFor, PROFILES, profilesOf
 };

@@ -100,6 +100,16 @@
     if(t==='health') health(); if(t==='tech') techLoad(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
+  /* Owner 18 December 2026: "when I click set ... it doesn't show anything like done or anything. Please ensure
+     that everything works. Every process flow, ensure that they work from beginning till the end." Every save in
+     the console says so where the eye already is, not only in a line at the foot of the page. */
+  function done(msg,bad){
+    var t=document.getElementById('stfToast');
+    if(!t){ t=document.createElement('div'); t.id='stfToast'; t.className='stf-toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
+    t.className='stf-toast'+(bad?' is-bad':'')+' is-on';
+    t.innerHTML='<i aria-hidden="true">'+(bad?'!':'\u2713')+'</i><span>'+esc(msg||'Saved.')+'</span>';
+    clearTimeout(t._t); t._t=setTimeout(function(){ t.className='stf-toast'+(bad?' is-bad':''); },3200);
+  }
   function load(force){
     ['board','problems','accounts'].forEach(function(n){ if(!D) pane(n).innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every connected account from the engine… This takes a few seconds.</p></div>'; });
     var fx=FX?Promise.resolve(FX):fetch('/api/v1/fx').then(function(r){ return r.json(); }).catch(function(){ return null; });
@@ -979,12 +989,12 @@
           var doc={}; Object.keys(SHF).concat(['seats','claims']).forEach(function(k){ doc[k]=(SH[k]||[]).slice(); });
           doc.claims[j]=Object.assign({},c,{status:yes?'verified':'rejected'});
           if(yes) doc.holders.push({name:c.name||c.email,group:'early',email:c.email,since:c.when,lost:c.lost,lostCur:c.cur,note:'Founding member. '+(c.proof||'')});
-          cb.disabled=true; S({op:'board_save',doc:doc}).then(function(r){ SH=r; shRender(); }).catch(function(er){ cb.disabled=false; alert('Could not save ('+(er.code||er.message)+').'); }); return; }
+          cb.disabled=true; S({op:'board_save',doc:doc}).then(function(r){ SH=r; shRender(); done('Saved.'); }).catch(function(er){ cb.disabled=false; done('Could not save ('+(er.code||er.message)+').',1); }); return; }
         var b=e.target.closest('[data-sh]'); if(!b) return; var f=b.closest('.stf-sh-f'), col=f.dataset.col, i=f.dataset.i===''?-1:+f.dataset.i, doc={}; Object.keys(SHF).concat(['seats','claims']).forEach(function(k){ doc[k]=(SH[k]||[]).slice(); });
         if(b.dataset.sh==='cancel'){ f.parentNode.innerHTML=''; return; }
         if(b.dataset.sh==='del'){ if(!window.confirm('Remove this entry?')) return; doc[col].splice(i,1); }
         else { var x={}; f.querySelectorAll('[data-k]').forEach(function(q){ x[q.dataset.k]=q.value.trim(); }); var bad=shCheck(col,x); if(bad){ shBad(f,bad[0],bad[1]); return; } shBad(f,''); if(i>-1){ x.id=doc[col][i].id; doc[col][i]=x; } else doc[col].push(x); }
-        b.disabled=true; S({op:'board_save',doc:doc}).then(function(r){ SH=r; shRender(); var o=pane('shareholders').querySelector('#shOut'); if(o){ o.textContent='Saved.'; o.className='stf-out ok'; } }).catch(function(er){ b.disabled=false; var o=p.querySelector('#shOut'); if(o){ o.textContent='Could not save ('+(er.code||er.message)+').'; o.className='stf-out bad'; } }); }); }
+        b.disabled=true; S({op:'board_save',doc:doc}).then(function(r){ SH=r; shRender(); done('Saved.'); var o=pane('shareholders').querySelector('#shOut'); if(o){ o.textContent='Saved.'; o.className='stf-out ok'; } }).catch(function(er){ b.disabled=false; done('Could not save ('+(er.code||er.message)+').',1); var o=p.querySelector('#shOut'); if(o){ o.textContent='Could not save ('+(er.code||er.message)+').'; o.className='stf-out bad'; } }); }); }
   }
   function finSvc(L){ if(!L.length) return ''; var lv={critical:['mandatory','Critical'],important:['important','Important'],optional:['optional','Optional']};
     var row=function(x){ var g=lv[x.level]||lv.important; return '<details class="stf-afr stf-svc"><summary><span class="stf-fin-dot g-'+g[0]+'" aria-hidden="true"></span><span class="stf-afn"><b>'+esc(x.name)+'</b><small>'+esc(x.use)+'</small></span><span class="stf-tag'+(x.level==='critical'?' warn':'')+'">'+g[1]+'</span><span class="stf-fin-p">'+esc(x.paid?x.cost:'Free')+'</span><i class="stf-fc" aria-hidden="true"></i></summary>'

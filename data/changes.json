@@ -1286,5 +1286,41 @@
  {
   "on": "2026-12-18",
   "what": "The sign-up panel now says in one line what FTM MACHINE does: it trades five markets for you, day and night, by fixed rules. Live in all 50 languages."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The FTM shares page now writes out how a founding share is counted: the pot the founding members hold together, your part of everything they put in, and the two multiplied into your own share of FTM."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Every figure on the FTM shares page is now shown in your own account currency, so your dividend reads the same there as in your Portfolio."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The Portfolio's FTM shares row now says in words why it shows nothing waiting: held until FTM grows, fully paid out, or nothing yet."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "Subscribe and earn now reads your like and your comment on the FTM Community feed itself and ticks those steps for you; only the share and the repost are still declared."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "A Subscribe and earn video on Facebook, Instagram, TikTok, YouTube, LinkedIn or Telegram now opens our real post or our page on that network, instead of playing our own copy."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "A gold arrow now takes you straight back to the Subscribe and earn task after you have been sent to a post."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "On a phone the client-area Dashboard now carries an arrow that opens Accounts, Performance, Calendar, Sessions and Charts, so the menu row stays short."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "A save in FTM staff now always answers on the screen, and the team list creates a row the moment one is needed, so a salary or a job title can be set."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "On a phone the dashboard heading, the period buttons, the initial deposit and the time of the last update now sit on balanced lines, and the currency arrow has a tap target of its own."
  }
 ]

@@ -1464,8 +1464,11 @@ body.op-lock{overflow:hidden}
     .app-main{padding:24px 16px 64px}
     .app-crumb,.app-title{padding-inline:16px}
     .app-nav-item{white-space:nowrap;width:auto}
-    .app-nav-grp,.app-nav-sub{display:contents;overflow:visible;max-height:none;opacity:1}
-    .nav-ar{display:none}
+    .app-nav-grp{display:contents}
+    .app-nav-sub{position:fixed;left:0;right:0;top:var(--navB,110px);z-index:30;display:grid;gap:4px;margin:0;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:#0E1A52;box-shadow:0 16px 32px rgba(0,0,0,.34);max-height:0;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .16s}
+    .app-nav-grp.is-open>.app-nav-sub{max-height:60vh;overflow:auto;opacity:1;pointer-events:auto;padding:10px 12px}
+    .app-nav-sub .app-nav-item{padding:12px 14px;font-size:14px;width:100%}
+    .app-nav-grp>.app-nav-item .nav-ar{display:inline-block;margin-left:2px}
     .app-nav-item.is-on::before{left:14px;right:14px;top:auto;bottom:3px;transform:none;width:auto;height:2.5px;border-radius:2px}
   }
 
@@ -1606,7 +1609,10 @@ body.op-lock{overflow:hidden}
   }
   .unit-sw{display:inline-flex;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
   .ccy-b{display:inline-flex!important;align-items:center;gap:2px}
-  .ccy-car{display:inline-grid;place-items:center;width:20px;height:20px;margin:-4px -8px -4px 2px;border-radius:50%;cursor:pointer;opacity:.75;transition:background .2s,opacity .2s,transform .2s}
+  .ccy-car{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin:-4px -6px -4px 6px;border-radius:50%;cursor:pointer;opacity:.85;background:rgba(11,20,64,.10);transition:background .2s,opacity .2s,transform .2s}
+  .dx-tagrow .ccy-car,.dx-unitrow .ccy-car,.hx .ccy-car{background:rgba(255,255,255,.16)}
+  .ccy-b{gap:0}
+  @media (pointer:coarse){.ccy-car::after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}}
   .ccy-car svg{width:12px;height:12px}
   .ccy-car:hover,.ccy-open .ccy-car{opacity:1;background:rgba(11,20,64,.08)}
   .ccy-open .ccy-car{transform:rotate(180deg)}
@@ -1804,7 +1810,7 @@ body.op-lock{overflow:hidden}
 .stf-card{margin:0 0 18px}.stf-ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}.stf-ttl h3{margin:0;font-size:18px;color:var(--ink)}
 .stf-note{color:var(--muted);font-size:13px;margin:0 0 14px}.stf-sh-e{grid-column:1/-1;margin:0 0 6px;font-weight:600}.stf-note.bad,.stf-out.bad,.stf-out li.bad{color:var(--red-dark,#b4232c)}.stf-out li.ok{color:#15803d}
 .stf label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:0 0 12px}.stf input:not([type=checkbox]),.stf select,.stf textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:500;font-size:15px;background:#fff;color:var(--ink)}
-.stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf .stf-edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:12.5px;color:#4a5673}.stf .stf-edf>span{font-weight:600}.stf .stf-ck{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#1a2246;text-transform:capitalize}.stf .stf-ck input{margin:0}.stf .stf-edl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 12px}.stf .stf-edl label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#4a5673}.stf .stf-edl input{width:100%;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:7px 9px;font:inherit;font-size:13px;color:#0b1640}.stf .stf-act .stf-ck{margin-right:4px}.stf .stf-act #stfEdPot{width:100px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color:#0b1640;margin-right:8px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}
+.stf textarea{resize:vertical}.stf .stf-chk{display:flex;align-items:center;gap:8px;font-weight:600}.stf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stf-act{margin-top:6px}.stf .stf-edf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:12.5px;color:#4a5673}.stf .stf-edf>span{font-weight:600}.stf .stf-ck{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#1a2246;text-transform:capitalize}.stf .stf-ck input{margin:0}.stf .stf-edl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 12px}.stf .stf-edl label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#4a5673}.stf .stf-edl input{width:100%;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:7px 9px;font:inherit;font-size:13px;color:#0b1640}.stf .stf-act .stf-ck{margin-right:4px}.stf .stf-act #stfEdPot{width:100px;box-sizing:border-box;border:1px solid rgba(11,20,64,.18);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;color:#0b1640;margin-right:8px}.stf-out{margin-top:12px;font-size:14px}.stf-out ul{margin:0;padding-left:18px}.stf-out a{color:#152a7a;font-weight:700;text-decoration:underline;text-decoration-color:#D4AF37;text-underline-offset:3px}.stf-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:#0b1640;color:#fff;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 14px 34px rgba(11,20,64,.3);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}.stf-toast.is-on{opacity:1;transform:translate(-50%,0)}.stf-toast i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#2fa66b;color:#fff;font-style:normal;font-size:13px;font-weight:800}.stf-toast.is-bad i{background:#E5323E}
 .stf-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stf-tiles>div{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line)}.stf-tiles b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}.stf-tiles span{font-size:12px;color:var(--muted)}.stf-tiles b span,.stf-hero b span,.shb-fig b span{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0;padding:0}
 .stf-tiles>button.stf-tile-b{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border-radius:14px;padding:14px 12px;border:1px solid var(--line);font:inherit;text-align:left;cursor:pointer;min-width:0;transition:box-shadow .15s,border-color .15s}.stf-tiles>button.stf-tile-b:hover{border-color:#D4AF37}.stf-tiles>button.stf-tile-b[aria-expanded="true"]{border-color:#D4AF37;box-shadow:inset 0 -3px 0 #D4AF37}.stf-tiles>button.stf-tile-b b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stf-sub{display:grid;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
@@ -4476,6 +4482,9 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
 #appView .dx-hero.hx,.dx-hero.hx{display:grid!important;grid-template-columns:1fr;gap:18px;align-items:stretch!important;padding:26px 26px 18px!important}
 .hx .hx-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .hx .hx-top .dx-lbl{font-size:clamp(17px,1.6vw,22px)!important;font-weight:800;color:#dfe6ff;letter-spacing:-.01em;margin-inline-end:auto}
+.dx-lbl b{font-weight:inherit;font-size:inherit;letter-spacing:inherit}
+.dx-lbl .lbl-slim{display:none}
+@media (max-width:430px){.dx-lbl .lbl-wide{display:none}.dx-lbl .lbl-slim{display:inline}}
 .hx .dx-unitrow{display:flex!important;margin:0!important}
 .hx .unit-sw{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;padding:3px!important}
 .hx .unit-sw button{font-size:15px!important;font-weight:800!important;padding:7px 18px!important;border-radius:999px!important}
@@ -4508,7 +4517,18 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
 .hx .dx-go{justify-self:start}
 
 
-@media (max-width:560px){#appView .dx-hero.hx,.dx-hero.hx{padding:18px 16px 14px!important;gap:14px}.hx .hx-top{gap:10px}.hx .hx-top .dx-lbl{flex:1 1 100%;order:0}.hx .dx-tagrow{order:1}.hx-tf{order:2;margin-inline-start:auto}.hx-tf button{padding:6px 9px;font-size:13px}
+@media (max-width:560px){#appView .dx-hero.hx,.dx-hero.hx{padding:18px 16px 14px!important;gap:14px}.hx .hx-top{gap:8px}
+  
+  #appView .hx .hx-top{flex-wrap:wrap!important}
+  #appView .hx .hx-top .dx-lbl,.hx .hx-top .dx-lbl{flex:1 1 40px!important;order:0;margin-inline-end:0!important;font-size:15px!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #appView .hx .dx-tagrow,.hx .dx-tagrow{order:2;width:100%;margin:0!important}
+  #appView .hx-tf,.hx-tf{order:1;margin-inline-start:auto!important;flex:none}
+  #appView .hx-tf button,.hx-tf button{padding:6px 6px;font-size:11.5px}#appView .hx-tf,.hx-tf{gap:2px}
+  #appView .hx .hx-bot,.hx .hx-bot{flex-wrap:wrap;align-items:center;row-gap:10px}
+  #appView .hx .hx-stats,.hx .hx-stats{flex:0 1 auto;order:1;min-width:0}
+  #appView .hx .hx-bot>.dx-upd,.hx .hx-bot>.dx-upd{order:2;flex:0 0 auto;margin-inline-start:auto;align-self:center}
+  #appView .hx .hx-sep,.hx .hx-sep{display:none}
+  #appView .hx .dx-cash,.hx .dx-cash{order:3;flex:1 1 100%;width:100%;align-self:stretch}
   #appView .hx .dx-val,.hx .dx-val{font-size:44px}.hx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hx-stat{padding:8px 10px}.hx-stat em{font-size:11.5px}.hx-stat b{font-size:16px}.hx-stat small{font-size:11px}
   .hx .dx-cash{gap:8px}.hx .dx-cbtn{padding:10px 10px!important;font-size:13.5px!important;gap:6px!important}.hx .hx-bot{padding:10px;border-radius:16px}}
 @media (max-width:380px){.hx-stats{grid-template-columns:1fr 1fr}.hx-stats>#dxInit{grid-column:1/-1}.hx .dx-cash{flex-wrap:wrap}.hx .dx-cash .dx-cbtn{flex:1 1 40%}}
@@ -5711,11 +5731,11 @@ body.op-lock{overflow:hidden}
         <button class="app-nav-item" data-view="perf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg><span>Performance</span></button>
         <button class="app-nav-item" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
         <button class="app-nav-item" data-view="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sessions</span></button>
+        <button class="app-nav-item" data-view="charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M4 9h6M14 14h6"/></svg><span>Charts</span></button>
         </div>
       </div>
       <button class="app-nav-item" data-view="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M10 17h4M9 21h6M12 13v4"/></svg><span>Leaderboard</span></button>
       <button class="app-nav-item" data-view="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/></svg><span>Community</span></button>
-      <button class="app-nav-item" data-view="charts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16M4 9h6M14 14h6"/></svg><span>Charts</span></button>
       <button class="app-nav-item nav-shares" data-view="shares"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>FTM shares</span></button>
       <button class="app-nav-item nav-aff" data-view="aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0"/><path d="M16 7h5M18.5 4.5v5"/><path d="M15 14.5h6M15 18h4"/></svg><span>FTM affiliates</span></button>
       <button class="app-nav-item nav-prop" data-view="prop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22"/></svg><span>FTM prop</span></button>
@@ -5777,7 +5797,7 @@ body.op-lock{overflow:hidden}
       <div class="dx-hero hx">
         <div class="hx-top">
           <div class="dx-tagrow"><span class="dx-tag" id="dxTag">Auto Trading</span><span class="dx-tag dx-risk-tag" id="dxRiskTag" hidden><em>Risk profile</em> <b id="dxRiskTagV"></b></span><div class="unit-sw" id="unitSw" role="group" aria-label="Show figures as"><button type="button" data-unit="amount" aria-pressed="true">€ $</button><button type="button" data-unit="percent" aria-pressed="false">%</button></div></div>
-          <span class="dx-lbl">Total account value</span>
+          <span class="dx-lbl"><b class="lbl-wide">Total account value</b><b class="lbl-slim">Total value</b></span>
           <div class="dx-unitrow" id="dxUnitRow"></div>
           <div class="hx-tf" id="hxTf" role="group" aria-label="Period"><button type="button" data-tf="1D">1D</button><button type="button" data-tf="1W">1W</button><button type="button" data-tf="1M">1M</button><button type="button" data-tf="1Y">1Y</button><button type="button" data-tf="ALL" class="on">All</button></div>
         </div>
@@ -7346,7 +7366,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=b178bd15f2'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=04b94a83f1'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8410,9 +8430,14 @@ tick();setInterval(tick,5000);})();
   var own=null;
   try{ if(window.FTM&&FTM.forget) FTM.forget(function(){ own=null; }); }catch(e){}
   function money(v,c){ var sym=c==='USD'?'$':c==='GBP'?'£':c==='NGN'?'₦':'€'; return sym+(+v).toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); }
+  function myCur(){ try{ var F=window.FTM, d=F&&F.data; var c=d&&d.account&&d.account.currency; return (c==='USD'||c==='GBP'||c==='NGN')?c:'EUR'; }catch(e){ return 'EUR'; } }
+  function fromEur(v){ if(v==null||!isFinite(v)) return null; var c=myCur(); if(c==='EUR') return v; var r=incRates&&incRates.rates; if(!(r&&r.EUR&&r[c])) return null; return v/r.EUR*r[c]; }
+  function myMoney(v){ var x=fromEur(v); return x==null?'\u2026':money(Math.round(x*100)/100,myCur()); }
+  function conv2(v,from){ if(v==null||!isFinite(v)) return null; var c=myCur(); if(!from||from===c) return v; var r=incRates&&incRates.rates; if(!(r&&r[from]&&r[c])) return null; return v/r[from]*r[c]; }
+  function myFrom(v,from){ var x=conv2(v,from); return x==null?'\u2026':money(Math.round(x*100)/100,myCur()); }
   function one(o){ var k=Object.keys(o||{}).filter(function(c){ return +o[c]; }); if(!k.length) return money(0,'EUR');
     var t=0, miss=false; k.forEach(function(c){ var v=incFx(+o[c],c); if(v==null) miss=true; else t+=v; });
-    return miss?'\u2026':money(Math.round(t*100)/100,'EUR'); }
+    return miss?'\u2026':myMoney(Math.round(t*100)/100); }
   function sumBy(L){ var t={}; L.forEach(function(x){ if(x.amount!=null) t[x.cur||'EUR']=(t[x.cur||'EUR']||0)+(+x.amount); }); return one(t); }
   function day(d){ if(!d) return '—'; var m=String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); try{ if(m) return new Date(+m[1],+m[2]-1,+(m[3]||1)).toLocaleDateString(window.FTM_LOCALE||undefined,m[3]?{day:'numeric',month:'short',year:'numeric'}:{month:'long',year:'numeric'}); }catch(e){} return d; }
   var incRates=null, incFxAsked=false;
@@ -8438,7 +8463,7 @@ tick();setInterval(tick,5000);})();
     var mn=(window.FTM&&FTM.incomeMine)?FTM.incomeMine(inc,incFx):null;
     var part=mn?mn.part:Math.round((+inc.groupPct||0)*(+inc.slicePct||0))/100;
     var pc=function(v){ return String(Math.round((+v||0)*100)/100); };
-    var eur=function(v){ return v==null?'\u2014':money(v,'EUR'); };
+    var eur=function(v){ return v==null?'\u2014':myMoney(v); };
     return '<div class="shp-inc"><div class="shp-ih"><h4>'+esc(tr('Your share of FTM revenue'))+'</h4>'
       +'<select class="pd-sel shp-pd" data-pd="shinc" data-def="all" aria-label="'+esc(tr('Period'))+'"></select></div><div class="shp-tiles">'
       +'<div><span>'+esc(tr('FTM revenue'))+'</span><b>'+one(got)+'</b><small>'+esc(tr('{n} payments since {date}').replace('{n}',String(inc.payments||0)).replace('{date}',day(String(inc.first||'').slice(0,10))))+'</small></div>'
@@ -8449,23 +8474,34 @@ tick();setInterval(tick,5000);})();
       +'<p class="shp-rule">'+esc(tr('Counted again every time you open this page.'))+'</p></div>'; }
   function gateNote(g){
     if(!g||g.open) return '';
-    var need=money(+g.need||0,g.cur||'EUR'), have=g.have==null?null:money(+g.have||0,g.cur||'EUR');
+    var need=myFrom(+g.need||0,g.cur||'EUR'), have=g.have==null?null:myFrom(+g.have||0,g.cur||'EUR');
     return '<p class="shp-gate fz-skip"><b>'+esc(tr('Dividends start when FTM income reaches {amount}.').replace('{amount}',need))+'</b>'
       +(have?' <span>'+esc(tr('{have} of {need}').replace('{have}',have).replace('{need}',need))+'</span>':'')
       +'<i class="shp-gbar"><i style="width:'+Math.max(2,Math.min(100,+g.pct||0))+'%"></i></i></p>'; }
   function gLab(g){ return tr(g==='public'?'Public shareholder':g==='early'?'Founding member':'Principal shareholder'); }
   function gName(g){ return tr(g==='public'?'public shareholders':g==='early'?'founding members':'principal shareholders'); }
+  function earlyChain(PT){
+    var q=(PT||[]).filter(function(x){ return x.group==='early'&&x.slicePct!=null; })[0]; if(!q) return '';
+    var pot=Math.round((+q.groupPct||0)*100)/100, sl=Math.round((+q.slicePct||0)*100)/100, own=Math.round((+q.own||0)*100)/100;
+    return '<p class="shp-chain fz-skip">'
+      +'<b>'+esc(tr('How your founding share is counted'))+'</b>'
+      +'<span>'+esc(tr('The founding members together hold {pot}% of FTM, a tenth of the public shares.').replace('{pot}',String(pot)))+'</span>'
+      +'<span>'+esc(tr('What you put in is {slice}% of everything the founding members put in.').replace('{slice}',String(sl)))+'</span>'
+      +'<span>'+esc(tr('{slice}% of {pot}% is your {own}%.').replace('{slice}',String(sl)).replace('{pot}',String(pot)).replace('{own}',String(own)))+'</span>'
+      +'<span>'+esc(tr('It is counted again every time somebody is added, so the founding members always come to {pot}% together.').replace('{pot}',String(pot)))+'</span></p>';
+  }
   function mine(j,buy){ var h=j.holder, I=j.investments||[], P=j.payouts||[], yr=String(new Date().getFullYear()), pr=(j.prices||[]).filter(function(x){ return x.price>0&&x.year<=yr; }).sort(function(a,b){ return a.year<b.year?1:-1; })[0];
     var PT=(h.parts&&h.parts.length)?h.parts:[{group:h.group,slicePct:null}];
     var inB=I.length?sumBy(I):(+h.lost>0?one((function(o){ o[h.lostCur||'EUR']=+h.lost; return o; })({})):sumBy(I));
     var inS=I.length?String(I.length):(+h.lost>0?esc(tr('in the early years')):'0');
-    var val=pr?money(Math.round(h.share*pr.price*100)/100,pr.cur):'—', kinds={dividend:'Dividend','birthday bonus':'Birthday bonus',payout:'Payout'};
+    var val=pr?myFrom(Math.round(h.share*pr.price*100)/100,pr.cur):'—', kinds={dividend:'Dividend','birthday bonus':'Birthday bonus',payout:'Payout'};
     var rows=function(L,k){ return L.length?L.slice().sort(function(a,b){ return (b.date||'')<(a.date||'')?-1:1; }).map(function(x){ return '<div class="shp-row"><span>'+esc(day(x.date))+'</span><b>'+money(x.amount,x.cur)+'</b><em>'+esc(k?tr(kinds[x.kind]||x.kind||''):(x.note||'').replace(/\s*·?\s*Stripe \S+$/,''))+'</em></div>'; }).join(''):'<p class="shp-none">'+esc(tr('Nothing yet'))+'</p>'; };
     var ev=(j.events||[]).filter(function(e){ return e.status!=='done'; }).map(function(e){ var d=e.rule==='last-saturday-december'?(function(){ var x=new Date(+yr,11,31); while(x.getDay()!==6) x.setDate(x.getDate()-1); return x.toLocaleDateString(window.FTM_LOCALE||undefined,{day:'numeric',month:'short',year:'numeric'}); })():day(e.date); return '<div class="shp-row"><span>'+esc(d)+'</span><b>'+esc(e.title)+'</b></div>'; }).join('');
     var rules=(j.rules||[]).map(function(r){ return '<p class="shp-rule">'+esc(r)+'</p>'; }).join('');
     box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#152a7a"/><path d="M12 32l8-8 6 5 10-12" stroke="#E3B62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="shpT">'+esc(tr('Your FTM shares'))+'</h3><p>'+esc(h.name)+' · '+PT.map(function(q){ return esc(gLab(q.group)); }).join(' · ')+(h.since?' · '+esc(tr('Member since'))+' '+esc(day(h.since)):'')+(h.serial?' · '+esc(tr('Share number'))+' '+esc(h.serial):'')+'</p></div>'
       +'<div class="shp-tiles"><div><span>'+esc(tr('Your share'))+'</span><b>'+(h.share!=null?h.share+'%':'—')+'</b><small>'+esc(tr('of FTM'))+'</small></div><div><span>'+esc(tr('Value today'))+'</span><b>'+val+'</b><small>'+(pr?'1% = '+money(pr.price,pr.cur)+' · '+esc(pr.year):'')+'</small></div><div><span>'+esc(tr('Invested'))+'</span><b>'+inB+'</b><small>'+inS+'</small></div><div><span>'+esc(tr('Paid out'))+'</span><b>'+sumBy(P)+'</b><small>'+P.length+'</small></div></div>'
       +'<p class="shp-rule">'+esc(tr('Your share'))+': '+PT.map(function(q){ return esc(q.slicePct==null?gName(q.group):tr('{pct}% of the {group}').replace('{pct}',String(q.slicePct)).replace('{group}',gName(q.group))); }).join(' · ')+'</p>'
+      +earlyChain(PT)
       +incBlock(j)
       +'<details class="shp-fold" open><summary>'+esc(tr('Investments'))+' <i>'+I.length+'</i></summary>'+rows(I)+'</details>'
       +'<details class="shp-fold"><summary>'+esc(tr('Payouts and dividends'))+' <i>'+P.length+'</i></summary>'+rows(P,1)+'</details>'
@@ -8579,6 +8615,9 @@ tick();setInterval(tick,5000);})();
 .shp-ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.shp-ih h4{flex:1 1 auto;min-width:0}
 .shp-ih .pd-sel{flex:0 0 auto;max-width:48%}
 .shp-inc .shp-tiles b{white-space:nowrap}
+.shp-chain{margin:8px 0 0;padding:11px 13px;border:1px solid rgba(21,42,122,.12);border-radius:12px;background:#f7f9ff;font-size:12.5px;line-height:1.45;color:#44546f;display:grid;gap:3px}
+.shp-chain b{color:#0B1440;font-size:12.5px;letter-spacing:.01em}
+.shp-chain span{display:block}
 .shp-gate{margin:10px 0 0;padding:10px 12px;border:1px dashed #d9c48a;border-radius:11px;background:#fffaf0;font-size:12.5px;color:#5a6a86}
 .shp-gate b{display:block;font-size:13px;color:#0b1640}
 .shp-gbar{display:block;height:5px;border-radius:99px;background:#efe3c4;overflow:hidden;margin-top:7px}
@@ -8902,7 +8941,7 @@ html.ed-playing{overflow:hidden}
 .ed-ph span{font-size:12.5px;color:rgba(255,255,255,.66);margin-inline-start:auto}
 .ed-px{background:none;border:0;color:rgba(255,255,255,.8);font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
 .ed-pv{position:relative;width:100%;background:#05091c;aspect-ratio:9/16;max-height:58vh;display:grid;place-items:center;overflow:hidden}
-.ed-pgoto{display:grid;margin:4px 0 2px}.ed-pgoto .btn{width:100%;justify-content:center}.ed-pmsg{margin:6px 0 0;font-size:13.5px;color:#E3B62F;min-height:1em;text-align:center}
+.ed-pgoto{display:grid;margin:4px 0 2px}.ed-pwhere{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:rgba(255,255,255,.7);text-align:center}.ed-pwait{color:#E3B62F}.ed-back{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147482000;display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border:0;border-radius:999px;background:#D4AF37;color:#0B1440;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(11,20,64,.32)}.ed-back i{font-style:normal;font-size:16px;line-height:1}.ed-back:active{transform:translateX(-50%) scale(.97)}.ed-pgoto .btn{width:100%;justify-content:center}.ed-pmsg{margin:6px 0 0;font-size:13.5px;color:#E3B62F;min-height:1em;text-align:center}
 .ed-pv video{width:100%;height:100%;object-fit:contain;background:#05091c}
 .ed-pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
 .ed-pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D4AF37,#E3B62F)}
@@ -9256,6 +9295,10 @@ html.ed-playing{overflow:hidden}
     var v=list.filter(function(x){ return x.id===t.videos[PL.i].id; })[0]||{};
     var post=(v.links&&v.links[PL.net])||'';
     var ours=(((ED.d&&ED.d.networks)||[]).filter(function(n){ return n.k===PL.net; })[0]||{}).ours;
+    /* Owner 18 December 2026: a channel that is not ours always takes the member TO that channel - the post
+       itself where we know it, our own page there where we do not. Our player never stands in for it. */
+    var prof=((ED.d&&ED.d.profiles)||{})[PL.net]||'';
+    var dest=ours?'':(post||prof), away=!!dest;
     var acts=(((ED.d&&ED.d.networks)||[]).filter(function(n){ return n.k===PL.net; })[0]||{}).acts||[];
     var nm=tr(NETN[PL.net]||PL.net);
     var mine=(t.videos[PL.i]||{steps:[]}).steps, st={};
@@ -9268,11 +9311,13 @@ html.ed-playing{overflow:hidden}
         +'<button type="button" class="ed-px" data-pl="close" aria-label="'+esc(tr('Close'))+'">&times;</button></div>'
       +'<div class="ed-pv"><video id="edVid" playsinline preload="auto"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+' src="'+esc(v.video||'')+'"></video>'
         +'<div class="ed-pbar"><i id="edBar"></i></div>'
-        +((post&&!ours)||watched?'':'<button type="button" class="ed-pgo" data-pl="play">'+esc(tr('Play'))+'</button>')+'</div>'
+        +(away||watched?'':'<button type="button" class="ed-pgo" data-pl="play">'+esc(tr('Play'))+'</button>')+'</div>'
       +'<div class="ed-pacts">'
         +(!watched
           ? '<p class="ed-pnote">'+esc(tr('Watch it to the end, then like it, comment on it, share it and repost it there.'))+'</p>'
-            +(post&&!ours?'<div class="ed-pgoto"><a class="btn btn-gold" id="edGo" href="'+esc(post)+'" target="_blank" rel="noopener" data-pl="post">'+esc(tr('Watch on {}').replace('{}',nm))+'</a></div>':'')
+            +(away?'<div class="ed-pgoto"><a class="btn btn-gold" id="edGo" href="'+esc(dest)+'" target="_blank" rel="noopener" data-pl="post">'+esc(tr('Watch on {}').replace('{}',nm))+'</a>'
+              +'<small class="ed-pwhere">'+esc(post?tr('This opens our post on {}. Come back here when you are done.').replace('{}',nm):tr('This opens our {} page. Open today\u2019s video there, then come back here.').replace('{}',nm))+'</small></div>'
+              :(ours?'':'<p class="ed-pnote ed-pwait">'+esc(tr('Our {} address is coming. This channel opens shortly.').replace('{}',nm))+'</p>'))
           : '<p class="ed-pnote">'+esc(tr('Now do these on the post'))+'</p>'
             +'<div class="ed-psteps">'+acts.map(function(k){
                 var on=st[k]&&st[k]!=='open';
@@ -9281,11 +9326,11 @@ html.ed-playing{overflow:hidden}
               }).join('')+'</div>'
             +'<div class="ed-pgoto">'+(ours
                 ? '<button type="button" class="btn btn-gold" data-pl="feed" data-vid="'+esc(v.id||'')+'">'+esc(tr('Open it in FTM Community'))+'</button>'
-                : (post?'<a class="btn btn-gold" href="'+esc(post)+'" target="_blank" rel="noopener" data-pl="open">'+esc(tr('Open the post on {}').replace('{}',nm))+'</a>':''))
+                : (dest?'<a class="btn btn-gold" href="'+esc(dest)+'" target="_blank" rel="noopener" data-pl="open">'+esc(tr('Open the post on {}').replace('{}',nm))+'</a>':''))
               +'</div>')
         +'<p class="ed-pmsg" id="edPMsg" aria-live="polite">'+(watched&&left?esc(tr('{n} left').replace('{n}',left)):'')+'</p>'
       +'</div></div>';
-    if(!watched) wire(v, post && !ours);
+    if(!watched) wire(v, away);
     else { var e2=document.getElementById('edVid'); if(e2){ e2.muted=true; e2.loop=true; e2.play()['catch'](function(){}); } }
   }
   function wire(v, away){
@@ -9308,6 +9353,29 @@ html.ed-playing{overflow:hidden}
     edSend({action:'watched',net:PL.net,vid:id?id.id:'',secs:secs,dur:PL.dur||0,date:curDay()}).then(function(){ PL.waiting=false; })
       ['catch'](function(){ PL.waiting=false; if(msg) msg.textContent=tr('You came back before the end. The star is still open.'); });
   }
+  /* Owner 18 December 2026: "when I finish liking, how do I easily go back to the sub and earn? ... I want
+     this free move sequence of a thing." Opening the post on our own feed leaves a gold way back on the
+     screen, which returns to the very task the member was on and reloads it, so the like and the comment the
+     machine has just confirmed are already ticked. */
+  var BACK=null; try{ BACK=JSON.parse(sessionStorage.getItem('ftm_ed_back')||'null'); }catch(e){}
+  function backOff(){ BACK=null; try{ sessionStorage.removeItem('ftm_ed_back'); }catch(e){} var b=document.getElementById('edBack'); if(b) b.remove(); }
+  function backPill(){
+    if(!BACK) return;
+    var b=document.getElementById('edBack');
+    if(!b){ b=document.createElement('button'); b.type='button'; b.id='edBack'; b.className='ed-back'; document.body.appendChild(b); }
+    b.innerHTML='<i aria-hidden="true">\u2190</i><span>'+esc(tr('Back to Sub-Earn'))+'</span>';
+  }
+  function backGo(){
+    if(!BACK) return;
+    var B=BACK, F4=window.FTM||{};
+    backOff();
+    if(F4.showView) F4.showView('earn');
+    ED.day=B.day; render();
+    edLoad();
+    setTimeout(function(){ playOpen(B.net); if(PL.net===B.net&&B.i>0&&B.i<((netTask(B.net)||{videos:[]}).videos.length)) { PL.i=B.i; drawPlay(); } },260);
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#edBack'); if(b){ e.preventDefault(); backGo(); } },true);
+  if(BACK) setTimeout(backPill,900);
   function backFromPost(){
     if(!PL.net||!PL.left) return;
     var secs=Math.round((Date.now()-PL.left)/1000); PL.left=0;
@@ -9327,7 +9395,9 @@ html.ed-playing{overflow:hidden}
       if(a==='play'){ var el=document.getElementById('edVid'); if(el){ pl.remove(); el.play()['catch'](function(){}); } return; }
       if(a==='post'){ PL.left=Date.now(); window.open(pl.href,'_blank','noopener'); var m=document.getElementById('edPMsg'); if(m) m.textContent=tr('Watch it to the end, then like it, comment on it, share it and repost it there.'); return; }
       if(a==='open'){ window.open(pl.href,'_blank','noopener'); return; }
-      if(a==='feed'){ var F3=window.FTM, vq=pl.dataset.vid||''; playClose();
+      if(a==='feed'){ var F3=window.FTM, vq=pl.dataset.vid||'';
+        BACK={net:PL.net,i:PL.i,day:curDay()}; try{ sessionStorage.setItem('ftm_ed_back',JSON.stringify(BACK)); }catch(e4){}
+        playClose(); backPill();
         if(F3&&F3.openFeedPost) F3.openFeedPost(vq); else if(F3&&F3.showView) F3.showView('community'); return; }
       return;
     }
@@ -9343,6 +9413,7 @@ html.ed-playing{overflow:hidden}
       return;
     }
     var v=document.getElementById('earnView'); if(!v||!e.target.closest||!v.contains(e.target)) return;
+    if(BACK) backOff();
     var dp=e.target.closest('[data-day]');
     if(dp){ e.preventDefault(); ED.day=dp.dataset.day; playClose(); render(); return; }
     var w=e.target.closest('[data-watch]');
@@ -9453,7 +9524,11 @@ html.ed-playing{overflow:hidden}
     if(h){
       shs=[[tr('Your dividend'),mShort(inc?inc.mine:0)],[tr('Paid out'),mShort(shOut)]];
       shs.push([tr('Your share'),(+h.share||0).toFixed(2)+'%'+(inc?' \u00b7 '+(+inc.part||0).toFixed(2)+'%':'')]);
-      shd=tr('What your shares have earned, still with FTM.');
+      var shG=(S.shares&&S.shares.gate)||null;
+      shd=shLeft>0?tr('What your shares have earned, still with FTM.')
+        :(shG&&!shG.open&&inc&&inc.mine>shOut)?tr('Your dividend is held until FTM grows.')
+        :(inc&&inc.mine>0&&shOut>=inc.mine)?tr('Your dividend is fully paid out. Nothing is waiting.')
+        :tr('Nothing is waiting for you here yet.');
     }else{
       shs=[[tr('Your shares'),tr('None on this login')]];
       shd=tr('Own a part of FTM.');
@@ -9702,14 +9777,25 @@ html.ed-playing{overflow:hidden}
   var head=G.querySelector('.app-nav-item[data-view="metrics"]'), sub=document.getElementById('navDashSub');
   if(!head||!sub) return;
   var ar=head.querySelector('.nav-ar');
-  function set(on){ G.classList.toggle('is-open',!!on); head.setAttribute('aria-expanded',on?'true':'false'); try{ localStorage.setItem('ftm_nav_dash',on?'1':'0'); }catch(e){} }
+  /* Owner 18 December 2026: "from the mobile view on the client area, the dashboard should have an arrow
+     beside it, and the arrow is for the drop down ... accounts, performance, calendar, sessions and charts.
+     Leaderboard and community should still be on that row." On a phone the row scrolls sideways, so the list
+     cannot hang inside it: it drops as a panel right under the row, and closes the moment something is chosen. */
+  var phone=function(){ return window.matchMedia('(max-width:860px)').matches; };
+  function place(){ if(!phone()) return; var nav=G.closest('.app-nav'); if(nav) document.documentElement.style.setProperty('--navB',Math.round(nav.getBoundingClientRect().bottom)+'px'); }
+  function set(on){ G.classList.toggle('is-open',!!on); head.setAttribute('aria-expanded',on?'true':'false');
+    if(on) place();
+    if(!phone()){ try{ localStorage.setItem('ftm_nav_dash',on?'1':'0'); }catch(e){} } }
   head.setAttribute('aria-controls','navDashSub');
   var want=true; try{ var v=localStorage.getItem('ftm_nav_dash'); if(v==='0') want=false; }catch(e){}
-  set(want);
+  set(phone()?false:want);
   if(ar) ar.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); set(!G.classList.contains('is-open')); });
-  head.addEventListener('click',function(){ set(true); });
-  sub.addEventListener('click',function(){ set(true); });
-  document.addEventListener('ftm:view',function(){ if(sub.querySelector('.app-nav-item.is-on')) set(true); });
+  head.addEventListener('click',function(){ set(!phone()); });
+  sub.addEventListener('click',function(){ set(!phone()); });
+  document.addEventListener('click',function(e){ if(!phone()||!G.classList.contains('is-open')) return; if(!G.contains(e.target)) set(false); },true);
+  window.addEventListener('resize',function(){ if(phone()) set(false); else set(want); place(); });
+  window.addEventListener('scroll',place,{passive:true});
+  document.addEventListener('ftm:view',function(){ if(phone()){ set(false); return; } if(sub.querySelector('.app-nav-item.is-on')) set(true); });
 })();</script>
 
 <script>(function(){

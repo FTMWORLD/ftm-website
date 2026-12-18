@@ -54,6 +54,45 @@ async function onOurFeed(admin, user, vid, step) {
   return (post.c || []).some(c => c && c.a === mid);
 }
 
+/* Owner 18 December 2026: "I liked, I commented, I shared also to my WhatsApp. But yes, it doesn't write
+   completed. My task also doesn't write, like it says 2/4." On our own feed the machine, not the member, says
+   the like and the comment happened, so the page must never wait for a second tap in Sub-Earn. Every time the
+   member opens their Sub-Earn page we read our own feed once and write in whatever is already true there.
+   It only ever ADDS what the feed itself proves, for this member, on days still open. */
+async function syncOurFeed(admin, user, doc, email, now) {
+  const net = 'community', acts = (E.netOf(net) || { acts: [] }).acts.filter(a => a === 'like' || a === 'comment');
+  const person = doc.people.filter(p => p.email === email)[0];
+  if (!person || person.status !== 'active' || !acts.length) return false;
+  const days = E.openDays(now);
+  if (!days.length) return false;
+  const want = [];
+  days.forEach(date => {
+    E.videosOn(date, now).forEach(v => {
+      acts.forEach(step => {
+        const has = doc.steps.some(r => r.email === email && r.date === date && r.net === net && r.vid === v.id && r.step === step);
+        if (!has) want.push({ date, vid: v.id, step });
+      });
+    });
+  });
+  if (!want.length) return false;
+  const key = crypto.createHmac('sha256', String(process.env.SUPABASE_SERVICE_ROLE_KEY || '')).update('ftm-community-v1').digest();
+  const mid = crypto.createHmac('sha256', key).update(String(user.id)).digest('hex').slice(0, 16);
+  const feed = await P.read(admin, 'posts.json', { posts: [] }).catch(() => null);
+  if (!feed) return false;
+  const by = {};
+  (feed.posts || []).forEach(x => { if (x && x.sched) by[x.sched] = x; });
+  let added = 0;
+  want.forEach(w => {
+    const post = by[w.vid]; if (!post) return;
+    const real = w.step === 'like' ? (post.lk || []).indexOf(mid) !== -1 : (post.c || []).some(c => c && c.a === mid);
+    if (!real) return;
+    doc.steps.push(E.cleanStep({ email, date: w.date, net, vid: w.vid, step: w.step, state: 'auto', at: new Date().toISOString(), by: 'ftm' }));
+    added++;
+  });
+  if (added) await E.write(admin, doc);
+  return added > 0;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'METHOD_NOT_ALLOWED' });
   const user = await verifyCustomer(req).catch(() => null);
@@ -71,7 +110,10 @@ module.exports = async function handler(req, res) {
     const doc = await E.read(admin);
     const me = () => doc.people.filter(p => p.email === email)[0] || null;
 
-    if (req.method === 'GET') return res.status(200).json(E.dashboard(doc, email));
+    if (req.method === 'GET') {
+      await syncOurFeed(admin, user, doc, email).catch(e => console.error('FTM earn feed sync:', e.message));
+      return res.status(200).json(E.dashboard(doc, email));
+    }
 
     const b = (req.body && typeof req.body === 'object') ? req.body : {};
     const act = String(b.action || '');

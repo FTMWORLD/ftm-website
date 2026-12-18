@@ -360,6 +360,10 @@
   "js"
  ],
  [
+  "Back to Sub-Earn",
+  "js"
+ ],
+ [
   "Back to all chats",
   "js"
  ],
@@ -1560,6 +1564,10 @@
   "js"
  ],
  [
+  "How your founding share is counted",
+  "js"
+ ],
+ [
   "How your investment is doing.",
   "js"
  ],
@@ -1665,6 +1673,10 @@
  ],
  [
   "Is it really FTM?",
+  "js"
+ ],
+ [
+  "It is counted again every time somebody is added, so the founding members always come to {pot}% together.",
   "js"
  ],
  [
@@ -2288,6 +2300,10 @@
   "js"
  ],
  [
+  "Nothing is waiting for you here yet.",
+  "js"
+ ],
+ [
   "Nothing to type. One tap and your application is with FTM.",
   "js"
  ],
@@ -2501,6 +2517,10 @@
  ],
  [
   "Our own feed. Every FTM post, and the people running it.",
+  "js"
+ ],
+ [
+  "Our {} address is coming. This channel opens shortly.",
   "js"
  ],
  [
@@ -3548,6 +3568,10 @@
   "js"
  ],
  [
+  "The founding members together hold {pot}% of FTM, a tenth of the public shares.",
+  "js"
+ ],
+ [
   "The largest fall from a high point to a low point. Withdrawals are not counted as losses.",
   "js"
  ],
@@ -3705,6 +3729,14 @@
  ],
  [
   "This month’s letter from FTM is in your inbox.",
+  "js"
+ ],
+ [
+  "This opens our post on {}. Come back here when you are done.",
+  "js"
+ ],
+ [
+  "This opens our {} page. Open today’s video there, then come back here.",
   "js"
  ],
  [
@@ -4200,6 +4232,10 @@
   "js"
  ],
  [
+  "What you put in is {slice}% of everything the founding members put in.",
+  "js"
+ ],
+ [
   "What your daily media support has earned.",
   "js"
  ],
@@ -4612,6 +4648,14 @@
   "js"
  ],
  [
+  "Your dividend is fully paid out. Nothing is waiting.",
+  "js"
+ ],
+ [
+  "Your dividend is held until FTM grows.",
+  "js"
+ ],
+ [
   "Your earnings appear here the moment they are yours to take.",
   "js"
  ],
@@ -5009,6 +5053,10 @@
  ],
  [
   "{pct}% of the {group}",
+  "js"
+ ],
+ [
+  "{slice}% of {pot}% is your {own}%.",
   "js"
  ],
  [
