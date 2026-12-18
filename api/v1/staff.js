@@ -3,6 +3,11 @@
    dashboard {force?}       board figures: customers, sign-ups per day, plans, payments (Stripe), connected accounts (engine,
                             read for every paying customer as that customer), money under copy, problems with suggested fixes
    lookup {q}               one customer: email, account number, client ID (FTM-...), Community or leaderboard nickname
+                            plus `company`: their shares in FTM, seat, job and pay, Subscribe and earn, affiliate,
+                            FTM prop and the money they took out - every figure read where the member reads it
+   person_shares {email, group, share|lost, lostCur, since, serial, role, unit, note, id?, remove?}
+                            owners only: what one person holds of FTM, from their own account page. One row per
+                            group, so a founding member who is also a public shareholder keeps both.
    account_stats {uid, account_id}   the engine statistics of one account
    export_trades {uid, account_id}   every closed position with balance at open (owners and staff; read-only)
    act {uid, do, ...}       reset_email | login_email | password_email | confirm_email | signout_all | repair_plan |
@@ -251,6 +256,81 @@ async function customer360(admin, u) {
     payments: pay };
 }
 
+
+/* Everything this person is inside FTM, in one answer (owner 17 December 2026: "if the person has shares, the
+   person has a post in the company, every single detail about that account should be able to be seen"). Nothing
+   here is typed: the shares come from the board's own rule (api/_lib/board.js with api/_lib/finance.js), the
+   seat and the job from the private staff document, Subscribe and earn, the affiliate programme and the money
+   taken out from their own files. Every figure is the one the member reads on their own page, so the console
+   and the client area can never disagree. */
+async function company360(admin, email, opts) {
+  const e = String(email || '').toLowerCase(), o = opts || {};
+  const B = require('../_lib/board'), Fin = require('../_lib/finance'), Rev = require('../_lib/revenue');
+  const out = { shares: null, seats: [], team: null, earn: null, aff: null, payouts: null, prop: null };
+  const jobs = [];
+  jobs.push((async () => {
+    const d = await B.get(admin);
+    out.seats = (d.seats || []).filter(x => String(x.email || '').toLowerCase() === e).map(x => ({ title: x.title, unit: x.unit || '', note: x.note || '' }));
+    const mine = (d.holders || []).filter(h => h.email && String(h.email).toLowerCase() === e);
+    if (!mine.length) return;
+    const ids = mine.map(h => h.id);
+    const parts = B.partsFor(d.holders, mine, Fin.SPLIT).map(q => Object.assign({}, q, { own: Math.round(q.own * 100) / 100 }));
+    const share = Math.round(mine.reduce((a, h) => a + B.pctOfFtm(d.holders, h, Fin.SPLIT), 0) * 100) / 100;
+    const sum = L => Math.round((L || []).filter(x => ids.indexOf(x.holder) !== -1).reduce((a, x) => a + (+x.amount || 0), 0) * 100) / 100;
+    const h0 = mine.slice().sort((a, b) => (+b.share || 0) - (+a.share || 0))[0];
+    const price = (d.prices || []).slice().sort((a, b) => String(b.year).localeCompare(String(a.year)))[0] || null;
+    let revenue = null, gate = null;
+    try { const t = await Rev.totals(admin); revenue = t && t.revenue != null ? t.revenue : null; gate = Fin.gateOf('dividends', t); } catch (x) { console.error('FTM person revenue:', x.message); }
+    const revPct = B.revPctOf(parts);
+    out.shares = { rows: mine.map(h => ({ id: h.id, name: h.name, group: h.group, groupName: B.groupName(h.group, Fin.SPLIT), share: h.share, lost: h.lost, lostCur: h.lostCur, since: h.since, serial: h.serial, role: h.role, unit: h.unit, note: h.note })),
+      parts, share, revPct, since: mine.map(h => h.since).filter(Boolean).sort()[0] || null,
+      serial: mine.map(h => h.serial).filter(Boolean).join(', '), role: h0.role || '', unit: h0.unit || '',
+      invested: sum(d.investments), paid_out: sum(d.payouts), lost: mine.reduce((a, h) => a + (+h.lost || 0), 0) || null,
+      price: price ? { year: price.year, price: price.price, cur: price.cur } : null,
+      value: price && price.price != null ? Math.round(share * price.price * 100) / 100 : null,
+      dividend: revenue != null ? Math.round(revenue * revPct) / 100 : null, revenue, gate };
+  })().catch(x => { out.shares = { error: x.message }; }));
+  jobs.push((async () => {
+    const T = await StaffLib.team(admin, true), row = T.filter(m => String(m.email || '').toLowerCase() === e)[0] || null;
+    const owner = StaffLib.owners().indexOf(e) !== -1;
+    if (!row && !owner) return;
+    const r = row || {};
+    out.team = { role: owner ? 'owner' : (r.role || 'staff'), fixed: owner, on_list: !!row, name: r.name || '', added_by: r.by || '', added_at: r.at || null,
+      perms: r.perms || [], job: r.job || null };
+    if (o.finance) { const w = StaffLib.owedFor(r); out.team.pay = { salary: w.salary, since: w.since, due: w.due, paid: w.paid, owed: w.owed, cur: w.cur, payments: (Array.isArray(r.paid) ? r.paid : []).slice(-20).reverse() }; }
+  })().catch(x => { out.team = { error: x.message }; }));
+  jobs.push((async () => {
+    const E = require('../_lib/earnday'), doc = await E.read(admin), p = doc.people.filter(x => x.email === e)[0] || null;
+    if (!p) return;
+    const dash = E.dashboard(doc, e);
+    out.earn = { status: p.status, name: p.name || '', since: p.joined || null, handles: p.handles || {},
+      stars: dash.all ? dash.all.stars : 0, possible: dash.all ? dash.all.possible : 0, days: dash.all ? dash.all.days : 0,
+      earned: dash.all ? dash.all.euros : 0, paid: dash.paid || 0, owed: dash.owed || 0 };
+  })().catch(x => { out.earn = { error: x.message }; }));
+  jobs.push((async () => {
+    const A = require('../_lib/affiliate'), sm = await A.summary(admin, e);
+    if (!sm || !sm.aff) return;
+    const a = sm.aff, st = sm.stats || null;
+    out.aff = { code: a.code, status: a.status || 'active', master: !!a.master, since: a.approved || a.applied || null,
+      link: a.link || null, members: st ? st.paying : null, signups: st ? st.signups : null,
+      earned: st ? st.total : null, paid: st ? st.paid : null, ready: st ? st.payable : null, cur: st ? st.currency : 'EUR' };
+  })().catch(x => { out.aff = { error: x.message }; }));
+  jobs.push((async () => {
+    const Pay = require('../_lib/payout'), doc = await Pay.get(admin), mine = Pay.mineOf(doc, e);
+    if (!mine.length) return;
+    const by = st => Math.round(mine.filter(r => r.state === st).reduce((a, r) => a + r.amount, 0) * 100) / 100;
+    out.payouts = { open: by('open'), paid: by('paid'), refused: by('refused'), count: mine.length,
+      list: mine.slice(-20).reverse().map(r => ({ at: r.at, amount: r.amount, network: r.network, state: r.state, note: r.note || '' })) };
+  })().catch(x => { out.payouts = { error: x.message }; }));
+  jobs.push((async () => {
+    const Prop = require('../_lib/prop'), m = Prop.mine(await Prop.get(admin), e);
+    if (!m.orders.length && !m.requests.length) return;
+    out.prop = { orders: m.orders.slice(-10).reverse(), requests: m.requests.slice(-10).reverse() };
+  })().catch(x => { out.prop = { error: x.message }; }));
+  await Promise.all(jobs);
+  return out;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'METHOD_NOT_ALLOWED' });
   let body = req.body || {}; if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
@@ -267,7 +347,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
@@ -858,7 +938,62 @@ module.exports = async function handler(req, res) {
 
     if (op === 'lookup') {
       const u = await findUser(admin, body.q); if (!u) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
-      return res.status(200).json({ ok: true, customer: await customer360(admin, u) });
+      const hr = can('finance') || can('team');
+      const [c, company] = await Promise.all([customer360(admin, u), company360(admin, u.email, { finance: can('finance') })]);
+      c.company = company;
+      c.can = { owner: role === 'owner', shares: can('shares'), finance: can('finance'), team: can('team'), hr: hr };
+      return res.status(200).json({ ok: true, customer: c });
+    }
+    /* What this person IS inside FTM, changed from their own page (owner 17 December 2026: "to make the person
+       things, it remains the outright right of the owner"). Only an owner writes it, only with the six-digit
+       code, and the change goes into the permanent record with the words that were there before. The share
+       figures themselves are never typed: the row carries what the owner gives it (the percentage for a
+       principal or public shareholder, the amount lost for a founding member) and the board's rule works out
+       the rest, so this page and the member's own page can never disagree. */
+    if (op === 'person_shares') {
+      if (role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const e = String(body.email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return res.status(400).json({ ok: false, error: 'EMAIL_INVALID' });
+      const B = require('../_lib/board'), Fin2 = require('../_lib/finance'), doc = await B.get(admin);
+      const holders = (doc.holders || []).slice();
+      const idx = holders.map((h, i) => [h, i]).filter(x => x[0].email && String(x[0].email).toLowerCase() === e).map(x => x[1]);
+      const say = h => !h ? 'no shareholder row' : [B.groupName(h.group, Fin2.SPLIT), h.share != null ? h.share + '%' : '', +h.lost > 0 ? 'put in ' + h.lost + ' ' + (h.lostCur || 'EUR') : '', h.since || '', h.role || ''].filter(Boolean).join(' · ');
+      const was = idx.length ? idx.map(i => say(holders[i])).join(' | ') : 'no shareholder row';
+      if (body.remove) {
+        if (!idx.length) return res.status(404).json({ ok: false, error: 'NOT_A_SHAREHOLDER' });
+        const want = String(body.id || '');
+        const kill = want ? idx.filter(i => holders[i].id === want) : idx;
+        if (!kill.length) return res.status(404).json({ ok: false, error: 'NOT_A_SHAREHOLDER' });
+        kill.sort((a, b) => b - a).forEach(i => holders.splice(i, 1));
+        doc.holders = holders;
+        const r = await B.save(admin, doc, by); if (!r.ok) return res.status(400).json(r);
+        await logIt(admin, by, 'person_shares', e, 'removed');
+        await changed(admin, by, 'shareholders', e, was, 'no shareholder row', 'Taken off the FTM shareholders');
+        return res.status(200).json({ ok: true, message: 'This person is no longer a shareholder.', company: await company360(admin, e, { finance: can('finance') }) });
+      }
+      const group = B.GROUPS.indexOf(body.group) !== -1 ? body.group : 'public';
+      const n = v => { if (v === '' || v == null) return null; const x = +v; return isFinite(x) ? Math.round(x * 100) / 100 : null; };
+      const share = group === 'early' ? null : n(body.share);
+      const lost = group === 'early' ? n(body.lost) : null;
+      if (group !== 'early' && (share == null || share <= 0 || share > 100)) return res.status(400).json({ ok: false, error: 'SHARE_NEEDED' });
+      if (group === 'early' && (lost == null || lost <= 0)) return res.status(400).json({ ok: false, error: 'AMOUNT_NEEDED' });
+      const want = String(body.id || '');
+      /* One row per group: a person can hold shares as a principal or public shareholder AND as a founding
+         member, so saving one group never overwrites the other (owner 18 December 2026). */
+      const i = want ? idx.filter(x => holders[x].id === want)[0] : idx.filter(x => holders[x].group === group)[0];
+      const name = clean(body.name, 80) || (i != null ? holders[i].name : '') || e.split('@')[0];
+      const row = Object.assign({}, i != null ? holders[i] : {}, { email: e, name: name, group: group, share: share, lost: lost,
+        lostCur: String(body.lostCur || (i != null && holders[i].lostCur) || 'EUR'),
+        since: String(body.since || (i != null && holders[i].since) || ''), serial: clean(body.serial, 12) || (i != null ? holders[i].serial : ''),
+        role: clean(body.role, 60), unit: clean(body.unit, 60), note: clean(body.note, 400) });
+      if (i != null) holders[i] = row; else holders.push(row);
+      doc.holders = holders;
+      const r = await B.save(admin, doc, by); if (!r.ok) return res.status(400).json(r);
+      const saved = (r.holders || []).filter(h => String(h.email || '').toLowerCase() === e);
+      const now = saved.map(say).join(' | ');
+      await logIt(admin, by, 'person_shares', e, now);
+      await changed(admin, by, 'shareholders', e, was, now, 'What this person holds of FTM');
+      return res.status(200).json({ ok: true, message: 'Saved. ' + now, company: await company360(admin, e, { finance: can('finance') }) });
     }
 
     if (op === 'export_trades') {

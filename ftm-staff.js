@@ -100,9 +100,6 @@
     if(t==='health') health(); if(t==='tech') techLoad(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
-  /* Owner 18 December 2026: "when I click set ... it doesn't show anything like done or anything. Please ensure
-     that everything works. Every process flow, ensure that they work from beginning till the end." Every save in
-     the console says so where the eye already is, not only in a line at the foot of the page. */
   function done(msg,bad){
     var t=document.getElementById('stfToast');
     if(!t){ t=document.createElement('div'); t.id='stfToast'; t.className='stf-toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
@@ -314,6 +311,94 @@
   var FIXES=[['Access',[['reset_email','Send password reset','A link to choose a new password'],['login_email','Send login code','A 6-digit code and a one-tap login link'],['password_email','Send create-password link','For customers who never set a password'],['confirm_email','Mark email confirmed','When the confirmation email never arrived'],['signout_all','Sign out every device','After a lost phone or a "This wasn\'t me"',1]]],
     ['Plan',[['repair_plan','Check payment & repair plan','Looks for a Stripe payment from this email'],['email_topup','Send upgrade email (2,000)','For an account below 2,000: why and how to top up']]],
     ['Notifications',[['push_test','Send test notification','Checks the phone receives FTM notifications'],['push_clear','Reset phone notifications','The phone asks again at the next login',1]]]];
+  function coMoney(v,cur){ return v==null?'—':m2(v,cur||'EUR'); }
+  function coShares(q){
+    if(!q) return '<p class="stf-note">Not a shareholder. An owner can make this person one on the right.</p>';
+    if(q.error) return '<p class="stf-note bad">Could not read the shares ('+esc(q.error)+').</p>';
+    var r=[['Share of FTM',(q.share!=null?q.share+'%':'—')],['Value at today\u2019s price',coMoney(q.value,q.price&&q.price.cur)+(q.price?' <small>'+esc(q.price.year)+'</small>':''),1],
+      ['Dividend earned',coMoney(q.dividend)],['Paid out',coMoney(q.paid_out)],['Still with FTM',q.dividend==null?'—':coMoney(Math.max(0,Math.round((q.dividend-(q.paid_out||0))*100)/100))],
+      ['Put in',q.invested?coMoney(q.invested):(q.lost?coMoney(q.lost):'—')],['Shareholder since',q.since||'—'],['Certificate',q.serial||'—'],['Their part of every euro',q.revPct!=null?q.revPct+'%':'—']];
+    var g=(q.parts||[]).map(function(x){ return '<div><span>'+esc(x.name)+'</span><b>'+esc(x.own+'% of FTM')+'<small>'+esc(x.slicePct+'% of a pot of '+x.groupPct+'%')+'</small></b></div>'; }).join('');
+    var gate=q.gate&&!q.gate.open?'<p class="stf-note">Dividends open at '+n0(q.gate.need)+' '+esc(q.gate.cur)+' of '+esc(q.gate.name||'income')+'. FTM is at '+coMoney(q.gate.have)+'.</p>':'';
+    return '<div class="stf-rows">'+g+'</div>'+rows(r)+gate;
+  }
+  function coTeam(t){
+    if(!t) return '<p class="stf-note">Not on the FTM team.</p>';
+    if(t.error) return '<p class="stf-note bad">Could not read the team row ('+esc(t.error)+').</p>';
+    var j=t.job||null, p=t.pay||null;
+    var r=[['On the team',t.role+(t.fixed?' · fixed':'')],['Job',j?(j.title||j.kind):'no contract on record'],['Kind of contract',j?j.kind:'—'],
+      ['Started',j&&j.started?j.started:'—'],['Runs for',j&&j.months?j.months+' months':(j?'open-ended':'—')],['Ends',j&&j.ends?j.ends:'—'],['Where it stands',j?j.status:'—']];
+    if(p) r=r.concat([['Salary',p.salary?m2(p.salary.amount,p.salary.cur)+' a '+p.salary.cycle:'not set yet'],['Earned so far',p.salary?m2(p.due,p.cur):'—'],['Paid so far',m2(p.paid,p.cur)],['FTM still owes',p.salary?m2(p.owed,p.cur):'—']]);
+    return rows(r)+(j&&j.notes?'<p class="stf-note">'+esc(j.notes)+'</p>':'');
+  }
+  function coEarn(x){
+    if(!x) return '<p class="stf-note">Has not taken a place in Subscribe and earn.</p>';
+    if(x.error) return '<p class="stf-note bad">Could not read Subscribe and earn ('+esc(x.error)+').</p>';
+    return rows([['Place',x.status||'open'],['Stars',n0(x.stars)+' of '+n0(x.possible)],['Days worked',n0(x.days)],['Earned',coMoney(x.earned)],['Paid',coMoney(x.paid)],['Waiting',coMoney(x.owed)],['Since',x.since||'—']]);
+  }
+  function coAff(a){
+    if(!a) return '<p class="stf-note">Not an FTM affiliate.</p>';
+    if(a.error) return '<p class="stf-note bad">Could not read the affiliate record ('+esc(a.error)+').</p>';
+    return rows([['Code',a.code],['Where it stands',a.status+(a.master?' · master':'')],['People who pay',a.members==null?'—':n0(a.members)],['Sign-ups',a.signups==null?'—':n0(a.signups)],['Earned',coMoney(a.earned,a.cur)],['Ready to pay',coMoney(a.ready,a.cur)],['Paid',coMoney(a.paid,a.cur)]]);
+  }
+  function coOut(o){
+    if(!o) return '<p class="stf-note">Has never asked for money out.</p>';
+    if(o.error) return '<p class="stf-note bad">Could not read the requests ('+esc(o.error)+').</p>';
+    return rows([['Waiting',coMoney(o.open)],['Paid',coMoney(o.paid)],['Refused',coMoney(o.refused)],['Requests',n0(o.count)]])+
+      '<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Asked</th><th>Amount</th><th>To</th><th>State</th></tr></thead><tbody>'+
+      (o.list||[]).map(function(r){ return '<tr><td>'+esc(when(r.at))+'</td><td>'+m2(r.amount)+'</td><td>'+esc(r.network||'—')+'</td><td><span class="stf-st '+(r.state==='paid'?'ok':r.state==='refused'?'bad':'mid')+'">'+esc(r.state)+'</span></td></tr>'; }).join('')+'</tbody></table></div>';
+  }
+  function coProp(p){
+    if(!p) return '<p class="stf-note">No FTM prop account.</p>';
+    if(p.error) return '<p class="stf-note bad">Could not read FTM prop ('+esc(p.error)+').</p>';
+    return '<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Taken</th><th>Size</th><th>Payment</th><th>Where it stands</th></tr></thead><tbody>'+
+      (p.orders||[]).map(function(o){ return '<tr><td>'+esc(when(o.at))+'</td><td>'+esc(o.size||'—')+'</td><td>'+esc(o.paid||'—')+'</td><td>'+esc(o.stage||'—')+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+      ((p.requests||[]).length?rows((p.requests||[]).map(function(r){ return [r.kind+' · '+esc(r.account||''),r.state+(r.amount?' · '+m2(r.amount,r.cur):'')]; })):'');
+  }
+  function companyCards(c){
+    var co=c.company||{}, can=c.can||{};
+    var seat=(co.seats||[]).length?'<div class="app-card stf-card"><div class="stf-ttl"><h3>Seat on the board</h3></div>'+rows((co.seats||[]).map(function(s){ return [s.title,s.unit||'—']; }))+'</div>':'';
+    return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Shares in FTM</h3></div>'+coShares(co.shares)+'</div>'+seat+
+      '<div class="app-card stf-card"><div class="stf-ttl"><h3>Work for FTM</h3></div>'+coTeam(co.team)+'</div>'+
+      '<div class="app-card stf-card"><div class="stf-ttl"><h3>Subscribe and earn</h3></div>'+coEarn(co.earn)+'</div>'+
+      '<div class="app-card stf-card"><div class="stf-ttl"><h3>FTM affiliate</h3></div>'+coAff(co.aff)+'</div>'+
+      '<div class="app-card stf-card"><div class="stf-ttl"><h3>FTM prop</h3></div>'+coProp(co.prop)+'</div>'+
+      '<div class="app-card stf-card"><div class="stf-ttl"><h3>Money taken out</h3></div>'+coOut(co.payouts)+'</div>';
+  }
+  var MKROWS=[];
+  function makeCards(c){
+    if(!(c.can&&c.can.owner)) return '';
+    var co=c.company||{}, sh=(co.shares&&co.shares.rows&&co.shares.rows[0])||null, t=co.team||{}, j=(t&&t.job)||{}, p=(t&&t.pay&&t.pay.salary)||null;
+    MKROWS=(co.shares&&co.shares.rows)||[];
+    var g=sh?sh.group:'public';
+    var opt=function(v,l,cur){ return '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+l+'</option>'; };
+    return '<div class="app-card stf-card stf-make"><div class="stf-ttl"><h3>Make this person</h3></div>'+
+      '<p class="stf-note">Only you can change these. FTM asks for the six-digit code, and every change stays in the record.</p>'+
+      '<h4 class="stf-sub">Shares in FTM</h4><div class="stf-mini" data-f="shares">'+
+        '<label>Group<select data-k="group">'+opt('principal','Principal shareholder',g)+opt('public','Public shareholder',g)+opt('early','Founding member',g)+'</select></label>'+
+        '<label data-only="share">Share of FTM (%)<input data-k="share" type="number" step="0.01" min="0" max="100" value="'+esc(sh&&sh.share!=null?sh.share:'')+'"></label>'+
+        '<label data-only="lost">What they put in<input data-k="lost" type="number" step="0.01" min="0" value="'+esc(sh&&sh.lost!=null?sh.lost:'')+'"></label>'+
+        '<label data-only="lost">Currency<select data-k="lostCur">'+['EUR','USD','GBP','NGN'].map(function(x){ return opt(x,x,(sh&&sh.lostCur)||'EUR'); }).join('')+'</select></label>'+
+        '<label>Shareholder since<input data-k="since" type="month" value="'+esc(sh&&sh.since?String(sh.since).slice(0,7):'')+'"></label>'+
+        '<label>What they do for FTM<input data-k="role" maxlength="60" value="'+esc(sh&&sh.role||'')+'"></label>'+
+        '<div class="stf-two"><button type="button" class="btn btn-sm btn-gold" data-a="shset">Save the shares</button><button type="button" class="btn btn-sm btn-dark" data-a="shdel"'+(sh?'':' hidden')+'>Take off the list</button></div><div class="stf-out"></div></div>'+
+      '<h4 class="stf-sub">On the FTM team</h4><div class="stf-mini" data-f="role">'+
+        '<label>Role<select data-k="role">'+opt('none','Not staff',t.on_list?'':'none')+opt('support','Support',t.role)+opt('staff','Member of staff',t.role)+opt('owner','Owner',t.role)+'</select></label>'+
+        '<button type="button" class="btn btn-sm btn-gold" data-a="roleset">Save the role</button><div class="stf-out"></div></div>'+
+      '<h4 class="stf-sub">Their job</h4><div class="stf-mini" data-f="job">'+
+        '<label>Job title<input data-k="title" maxlength="80" value="'+esc(j.title||'')+'"></label>'+
+        '<label>Kind<select data-k="kind">'+['employee','contractor','intern','advisor','volunteer'].map(function(x){ return opt(x,x.charAt(0).toUpperCase()+x.slice(1),j.kind||'contractor'); }).join('')+'</select></label>'+
+        '<label>Started<input data-k="started" type="date" value="'+esc(j.started||'')+'"></label>'+
+        '<label>Runs for (months)<input data-k="months" type="number" min="1" max="600" value="'+esc(j.months!=null?j.months:'')+'"></label>'+
+        '<label>Where it stands<select data-k="status">'+['active','notice','paused','ended'].map(function(x){ return opt(x,x.charAt(0).toUpperCase()+x.slice(1),j.status||'active'); }).join('')+'</select></label>'+
+        '<button type="button" class="btn btn-sm btn-gold" data-a="jobset">Save the job</button><div class="stf-out"></div></div>'+
+      '<h4 class="stf-sub">What FTM pays them</h4><div class="stf-mini" data-f="pay">'+
+        '<label>Amount<input data-k="amount" type="number" step="0.01" min="0" value="'+esc(p&&p.amount!=null?p.amount:'')+'"></label>'+
+        '<label>Currency<select data-k="cur">'+['EUR','USD','GBP','NGN'].map(function(x){ return opt(x,x,(p&&p.cur)||'EUR'); }).join('')+'</select></label>'+
+        '<label>Every<select data-k="cycle">'+[['month','Month'],['week','Week'],['year','Year'],['once','Once']].map(function(x){ return opt(x[0],x[1],(p&&p.cycle)||'month'); }).join('')+'</select></label>'+
+        '<button type="button" class="btn btn-sm btn-gold" data-a="payset">Save the pay</button><div class="stf-out"></div></div>'+
+      '</div>';
+  }
   function renderCustomer(c){
     var box=$('#stfCust'), b=c.billing||{}, acc=Array.isArray(c.accounts)?c.accounts:[], own=acc.filter(function(a){ return !a.view_only; });
     var eq={}; own.forEach(function(a){ var k=a.currency||'?'; eq[k]=(eq[k]||0)+a.equity; });
@@ -331,13 +416,48 @@
           '<button type="button" class="btn btn-sm btn-dark" data-a="astats" data-id="'+esc(a.id)+'">Full statistics</button><div class="stf-astats" hidden></div>'+(ROLE!=='support'?'<button type="button" class="btn btn-sm btn-dark" data-a="xtrades" data-id="'+esc(a.id)+'">Export trades (CSV)</button>':'')+'</div>'; }).join('')+'</div>':'<p class="stf-note">No trading account connected yet.</p>'))+'</div>'+
         '<div class="app-card stf-card"><div class="stf-ttl"><h3>Payments</h3></div>'+(c.payments==null?'<p class="stf-note">Stripe is not connected.</p>':(c.payments.length?'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+c.payments.map(function(p){ return '<tr><td>'+esc(when(p.at))+'</td><td>'+m2(p.amount,p.currency)+'</td><td><span class="stf-st '+(p.paid==='paid'?'ok':'mid')+'">'+esc(p.paid==='paid'?'Paid':(p.paid||p.status))+'</span></td></tr>'; }).join('')+'</tbody></table></div>':'<p class="stf-note">No payments from this email.</p>'))+'</div>'+
         '<div class="app-card stf-card"><div class="stf-ttl"><h3>Profile</h3></div>'+rows([['Name (KYC)',c.kyc&&c.kyc.full_name],['Country (KYC)',c.kyc&&c.kyc.country],['Goal (KYC)',c.kyc&&c.kyc.goal],['Community',c.community?c.community.nickname+(c.community.visible?' · visible':' · hidden'):'no profile'],['Leaderboard',c.leaderboard?(c.leaderboard.nickname||'—')+(c.leaderboard.opted_in?' · shown':' · not shown'):'—'],['Phone notifications',c.push.devices+' device'+(c.push.devices===1?'':'s')+((Object.keys(c.push.prefs||{}).filter(function(k){ return !c.push.prefs[k]; }).length)?' · off: '+Object.keys(c.push.prefs).filter(function(k){ return !c.push.prefs[k]; }).join(', '):'')],['Known devices',dev,1],['Signed out remotely',c.signed_out_at?when(c.signed_out_at):'no'],['Customer since',when(c.created)],['Last login',when(c.last_login)]])+'</div>'+
+      companyCards(c)+
       '</div><div class="stf-cside">'+
         '<div class="app-card stf-card"><div class="stf-ttl"><h3>Fix it</h3></div>'+fixes.map(function(g){ return '<h4 class="stf-sub">'+esc(g[0])+'</h4><div class="stf-fixes">'+g[1].map(function(f){ return '<button type="button" class="stf-fix'+(f[3]?' warn':'')+'" data-a="act" data-do="'+f[0]+'"><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></button>'; }).join('')+'</div>'; }).join('')+'<div class="stf-out" id="stfActOut"></div></div>'+
         '<div class="app-card stf-card"><div class="stf-ttl"><h3>Email this customer</h3></div><div class="stf-mini"><select data-k="tpl"><option value="">Own message</option><option value="connect">Connect your account</option><option value="renew">Renewal reminder</option><option value="welcome">Welcome</option></select><input data-k="subject" placeholder="Subject" maxlength="120"><input data-k="title" placeholder="Headline" maxlength="80"><textarea data-k="text" rows="5" placeholder="Message"></textarea><input data-k="button" placeholder="Button text (optional)" maxlength="40"><input data-k="link" placeholder="https://www.ftmwealthnation.com/…" maxlength="300"><button type="button" class="btn btn-gold" data-a="mail1">Send email</button><div class="stf-out"></div></div></div>'+
+        makeCards(c)+
       '</div></div></div>';
     foldCards(box.querySelector('.stf-cust'),/^(Trading accounts|Fix it)$/);
+    makeGroup(box);
     var sel=box.querySelector('.stf-mini select'); sel.addEventListener('change',function(){ var t=TPL[sel.value]; if(!t) return; ['subject','title','text','button','link'].forEach(function(k){ box.querySelector('.stf-mini [data-k="'+k+'"]').value=t[k]||''; }); });
     box.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+  function makeDo(a,btn,cust){
+    var mini=btn.closest('.stf-mini'), out=mini.querySelector('.stf-out'), email=cust.dataset.email, v={};
+    [].slice.call(mini.querySelectorAll('[data-k]')).forEach(function(el){ v[el.dataset.k]=el.value; });
+    var body=null, ask='';
+    if(a==='shset'){ body=Object.assign({op:'person_shares',email:email},v); ask='Save these shares for '+email+'?'; }
+    else if(a==='shdel'){ var row=MKROWS.filter(function(x){ return x.group===v.group; })[0]||null; if(!row){ flash(out,'There is no row in that group to take off.',true); return; }
+      body={op:'person_shares',email:email,remove:1,id:row.id}; ask='Take '+email+' off the '+(row.groupName||row.group)+'?'; }
+    else if(a==='roleset'){ var r=v.role; body=r==='none'?{op:'team_remove',email:email}:{op:'team_add',email:email,role:r}; ask=r==='none'?'Take '+email+' off the FTM team?':'Make '+email+' '+r+'?'; }
+    else if(a==='jobset'){ body=Object.assign({op:'team_job',email:email},v); ask='Save this job for '+email+'?'; }
+    else if(a==='payset'){ body=Object.assign({op:'team_pay',email:email},v); ask='Save what FTM pays '+email+'?'; }
+    if(!body) return;
+    if(!window.confirm(ask)) return;
+    btn.disabled=true; flash(out,'Saving…');
+    S(body).then(function(j){ flash(out,'✓ '+esc(j.message||'Saved.')); done(j.message||'Saved.'); btn.disabled=false; lookup(email); })
+      .catch(function(e){ btn.disabled=false; var m=e.code==='NOT_FOUND'?'This person is not on the FTM team yet. Save the role first, then the job and the pay.':e.code==='SHARE_NEEDED'?'Type the share of FTM as a percentage.':e.code==='AMOUNT_NEEDED'?'Type what they put in.':e.code==='EMAIL_INVALID'?'This login has no usable email address.':e.code==='OWNERS_ONLY'?'Only an owner can change this.':e.code==='NOT_A_SHAREHOLDER'?'This person is not on the shareholders list.':e.code==='CANCELLED'?'Nothing was changed.':('Not saved ('+(e.code||e.message)+').');
+        flash(out,esc(m),true); done(m,true); });
+  }
+  function makeGroup(box){
+    var f=box&&box.querySelector('[data-f="shares"]'); if(!f) return;
+    var g=f.querySelector('[data-k="group"]'), del=f.querySelector('[data-a="shdel"]');
+    function fld(k){ return f.querySelector('[data-k="'+k+'"]'); }
+    function show(fill){
+      var early=g.value==='early';
+      [].slice.call(f.querySelectorAll('[data-only]')).forEach(function(l){ l.hidden=(l.dataset.only==='lost')!==early; });
+      var row=MKROWS.filter(function(x){ return x.group===g.value; })[0]||null;
+      if(fill){ fld('share').value=row&&row.share!=null?row.share:''; fld('lost').value=row&&row.lost!=null?row.lost:'';
+        fld('lostCur').value=(row&&row.lostCur)||'EUR'; fld('since').value=row&&row.since?String(row.since).slice(0,7):'';
+        fld('role').value=(row&&row.role)||''; }
+      if(del) del.hidden=!row;
+    }
+    g.addEventListener('change',function(){ show(true); }); show(false);
   }
   var ACT_CONFIRM={signout_all:'Sign this customer out on every device?',push_clear:'Remove every phone from notifications for this customer?',community_hide:'Hide this Community profile?',repair_plan:'Check Stripe for a payment and add the plan if one is found?',confirm_email:'Mark this email as confirmed?'};
   function act(uid,what,out,extra){ if(ACT_CONFIRM[what]&&!window.confirm(ACT_CONFIRM[what])) return Promise.resolve();
@@ -405,6 +525,7 @@
         .catch(function(e){ t.disabled=false; t.textContent=lbl; if(ob&&ob.classList&&ob.classList.contains('stf-out')) flash(ob,'Export failed ('+esc(e.code||e.message)+').',true); else window.alert('Export failed ('+(e.code||e.message)+').'); }); return; }
     if(a==='astats'&&cust){ var bx=t.nextElementSibling; if(!bx.hidden){ bx.hidden=true; return; } bx.hidden=false; bx.innerHTML='<p class="stf-note">Loading…</p>';
       S({op:'account_stats',uid:cust.dataset.uid,account_id:t.dataset.id}).then(function(j){ var k=Object.keys(j.stats||{}); bx.innerHTML=k.length?rows(k.map(function(x){ var v=j.stats[x]; return [x.replace(/_/g,' '),typeof v==='number'?(Math.round(v*100)/100).toLocaleString('en-US'):v]; })):'<p class="stf-note">No statistics yet.</p>'; }).catch(function(x){ bx.innerHTML='<p class="stf-note bad">Engine: '+esc(x.code||x.message)+'</p>'; }); return; }
+    if((a==='shset'||a==='shdel'||a==='roleset'||a==='jobset'||a==='payset')&&cust){ makeDo(a,t,cust); return; }
     if(a==='mail1'&&cust){ var m=t.closest('.stf-mini'), o=m.querySelector('.stf-out'), v={}; ['subject','title','text','button','link'].forEach(function(k){ v[k]=m.querySelector('[data-k="'+k+'"]').value.trim(); });
       if(!v.subject||!v.title||!v.text){ flash(o,'Fill in subject, headline and message.',true); return; } if(!window.confirm('Send this email to '+cust.dataset.email+'?')) return;
       flash(o,'Sending…'); S(Object.assign({op:'act',uid:cust.dataset.uid,do:'email'},v)).then(function(j){ flash(o,'✓ '+esc(j.message)); }).catch(function(x){ flash(o,'Not sent ('+esc(x.code||x.message)+').',true); }); return; }

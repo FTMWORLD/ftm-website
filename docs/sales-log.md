@@ -22,6 +22,22 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    a few seconds of scrolling. That is a change to the funnel, so nothing was touched. Shall we let social
    visitors see the homepage first?
 
+## DONE - the client area was getting heavier the longer a member stayed, 18 December 2026
+
+Measured on a 390 px phone at four times the CPU slowdown. Opening the client area blocked the main thread for
+about 0.7 s, and the page kept getting slower the longer a visit ran. The cause: every redraw of the equity
+chart (and `F.render()` runs on every live refresh, unit switch, period change and language change) created a
+NEW ResizeObserver on the chart, a NEW two-second interval and ten more pointer listeners on the same element.
+After twenty redraws, twenty intervals were firing every two seconds and one finger move over the chart ran
+twenty handlers, each one able to call `F.render()` again. On top of that the whole home page - 224 animations,
+marquees, SVG draws and two looping videos - kept running behind the client area where nobody could see it.
+
+Fixed at the root: the chart wires its listeners once (`svg._cvWired`); the dashboard's eight sections are drawn
+in steps instead of in one 0.7 s block; long figures are measured on the part of the page the member is looking
+at first and the rest follow in 22 ms slices; and everything outside the client area stops moving while it is
+open, videos included. Test: `.github/tests/app-speed.js` fails if a redraw ever adds a second observer, timer
+or listener again, or if the home page keeps animating behind the client area.
+
 ## DONE - the sign-up panel never said what FTM MACHINE is, 18 December 2026
 
 Measured on a 360 px phone against the live site. A visitor coming from Instagram or TikTok meets the sign-up

@@ -62,6 +62,8 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/day-cache.js
           bash .github/tests/retry-flake.sh node .github/tests/leaderboard-community.js
           bash .github/tests/retry-flake.sh node .github/tests/staff-area.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/person-page.js
+          bash .github/tests/retry-flake.sh node .github/tests/app-speed.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/records.js
           bash .github/tests/retry-flake.sh node .github/tests/comment-emoji.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/site-polish.js http://localhost:8765

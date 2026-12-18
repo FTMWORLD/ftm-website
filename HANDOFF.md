@@ -2009,3 +2009,45 @@ Tests: `.github/tests/portfolio.js` (both gates, and the withdrawable figure is 
 `.github/tests/shares-popup.js` (a real share of FTM, a real value today, the amount put in in the early years, a
 member in two groups, and the sentence that says when dividends start), `.github/tests/own-money.js` (one figure, never two
 amounts with a plus; a founding member's share is never 0%).
+
+## 00A8 The figures agree, one page per account, and the phone stops lagging (18 December 2026)
+
+**The owner's words.** "I really need the calculations and mathematical back end of everything working properly.
+I do not want any mistakes"; "all these calculations should always correlate"; "every single detail about that
+account should be able to be seen ... And I should be able to make the person anything I want"; "I'm still
+experiencing some hiccup and lagging on the website, especially on the mobile."
+
+**The founding-member arithmetic was already right.** The founding members hold a tenth of the public shares
+(`board.groupPctOf('early')` = the public 5% × 10% = 0.5% of FTM) and divide it by what each of them put in. A
+member with 4,000 of 5,000 holds 80% of that pot, which is 0.40% of FTM; the other, with 1,000, holds 0.10%, and
+the two always add up to the whole pot. What was missing was the page saying so, which is why it looked wrong.
+`earlyChain()` in index.html now writes the chain out in four lines, and `.github/tests/person-page.js` checks the
+slices always sum to the pot.
+
+**Why one figure read 121 and the other 130.56.** Both were the same dividend: euros on the FTM shares page and
+the member's own account currency in the Portfolio. The shares popup now converts every figure into the member's
+currency (`myCur`, `fromEur`, `myMoney`), so the two pages read the same number.
+
+**Why the Portfolio said FTM shares 0.0% beside a dividend.** `shLeft = max(0, earned − paid out)`: the dividend
+had already been paid out, so nothing was waiting, and share VALUE is deliberately left out of the Portfolio by
+the 17 December rule ("a share of the company is not money in hand"). The row now says which of the three it is:
+waiting, held until FTM grows, or fully paid out.
+
+**One page per account.** `company360()` in `api/v1/staff.js` reads a person's shares, board seat, team row with
+job and pay, Subscribe and earn, affiliate record, FTM prop and money taken out, each from the same file the
+member's own page reads. `ftm-staff.js` draws them as cards every member of staff can read, and a "Make this
+person" card only an owner is shown. The new op `person_shares` (owners only, behind the six-digit code, written
+to the permanent record) holds ONE ROW PER GROUP, so saving a public shareholding never overwrites a founding
+membership. Role, job and pay reuse `team_add`, `team_job` and `team_pay` from the same page.
+
+**The lag, found by measuring.** On a 390 px phone at 4× CPU slowdown, opening the client area blocked for about
+0.7 s and the page grew heavier the longer a visit ran. `drawCurve()` wired a NEW ResizeObserver, a NEW
+two-second interval and ten more pointer listeners on every call, and it is called by every `F.render()`. The
+whole home page - 224 animations and two looping videos - also kept running behind the client area. Fixed:
+`svg._cvWired` wires the chart once; `queueDraw()` draws the dashboard's eight sections in steps; `fitNums()`
+measures what is on screen first and queues the rest in 22 ms slices; the hero figure fits in one measurement
+instead of sixteen; and `html.ftm-in-app` stops everything outside the client area, videos included. Test:
+`.github/tests/app-speed.js`.
+
+**Still for the owner** (social/plan/owner-todo.md): the Instagram bio link, confirming the founding members'
+rows, and whether social visitors should see the homepage before the sign-up panel.

@@ -1439,6 +1439,7 @@
         if(hv){ hv.textContent=date+' \u00B7 '+fmtV(pt.v); hv.className='cv-read'; }
         if(F.cvHead) F.cvHead(best);
       }
+      if(!svg._cvWired){ svg._cvWired=1;
       if(window.ResizeObserver){ var rw=0; new ResizeObserver(function(){ var w=Math.round(svg.getBoundingClientRect().width); if(w&&Math.abs(w-rw)>2&&F._cv&&!svg.closest('[hidden]')){ rw=w; clearTimeout(F._cvRs); F._cvRs=setTimeout(function(){ F.render(); },150); } }).observe(svg); }
       wrap.addEventListener('pointermove',function(e){ move(e.clientX); });
       wrap.addEventListener('pointerdown',function(e){ move(e.clientX); });
@@ -1471,6 +1472,7 @@
           if(F._bench[sym] && Date.now()-F._benchAt[sym]<600000){ F.render(); return; }
           var pub=cmp.options[cmp.selectedIndex]&&cmp.options[cmp.selectedIndex].getAttribute('data-pub'); (pub?fetch('/api/v1/bench?symbol='+sym).then(function(r){ if(!r.ok) throw new Error('bench'); return r.json(); }):F.remote.api('/market/candles?symbol='+sym+'&tf=1d&limit=300')).then(function(j){ var c=((j&&j.candles)||[]).map(function(x){ return {t:pub?+x.t:(Date.parse(x.t)||(+x.t*1000)),o:+x.o,c:+x.c}; }).filter(function(k){ return isFinite(k.t)&&k.c>0; }); if(!c.length) throw new Error('empty'); F._bench[sym]=c; F._benchAt[sym]=Date.now(); F.render(); }).catch(function(){ cmp.value=''; F.cmpSym=null; F.render(); });
         });
+      }
       }
     })();
 
@@ -3322,16 +3324,22 @@
     F.freshForMember=fresh;
 
     var rq=[], rqT=null;
+    function queueDraw(list){
+      (list||[]).forEach(function(n){ if(!drawn[n] && rq.indexOf(n)<0) rq.push(n); });
+      if(rqT || !rq.length) return;
+      rqT=setTimeout(function step(){ rqT=null; var n=rq.shift(); if(!n) return; forceDraw(n); if(rq.length) rqT=setTimeout(step,16); },0);
+    }
     F.redrawAllViews = function(){
       fresh();
+      var want=[];
       Object.keys(drawn).forEach(function(name){
         if(name==='metrics') return;
         var v=document.querySelector('.app-view[data-view="'+name+'"]');
         if(v && v.hidden){ drawn[name]=false; return; }
-        if(rq.indexOf(name)<0) rq.push(name);
+        want.push(name);
       });
-      if(rqT) return;
-      (function step(){ rqT=null; var n=rq.shift(); if(!n) return; forceDraw(n); if(rq.length) rqT=setTimeout(step,16); })();
+      want.forEach(function(n){ if(rq.indexOf(n)<0) rq.push(n); });
+      queueDraw([]);
     };
 
     var VIEW_ORDER=['metrics','accounts','perf','calendar','sessions','board','community','charts'];
@@ -3341,12 +3349,15 @@
 
       if(name==='metrics'){
         document.querySelectorAll('.app-view').forEach(function(v){ if(VIEW_ORDER.indexOf(v.dataset.view)===-1) v.hidden=true; });
+        var later=[];
         VIEW_ORDER.forEach(function(vname){
           var v=document.querySelector('.app-view[data-view="'+vname+'"]');
           if(!v)return;
           v.parentNode.appendChild(v);
-          v.hidden=false; draw(vname);
+          v.hidden=false;
+          if(vname==='metrics'||vname==='accounts') draw(vname); else later.push(vname);
         });
+        fresh(); queueDraw(later);
       } else {
         document.querySelectorAll('.app-view').forEach(function(v){ v.hidden = v.dataset.view!==name; });
         draw(name);
@@ -5008,4 +5019,31 @@
     if(h==='#paid-auto')activate('auto');
     else if(h==='#paid-invest')activate('invest');
     else if(h==='#paid')activate('');
+  })();
+
+  (function(){
+    var R=document.documentElement, last=null, vids=null;
+    function outside(){
+      if(vids) return vids;
+      vids=[].slice.call(document.querySelectorAll('#top video'));
+      return vids;
+    }
+    function sync(){
+      var a=document.getElementById('appView'), i=document.getElementById('invView');
+      var on=!!((a&&!a.hidden)||(i&&!i.hidden));
+      if(on===last) return;
+      last=on;
+      R.classList.toggle('ftm-in-app',on);
+      outside().forEach(function(v){
+        try{ if(on){ if(!v.paused){ v.dataset.ftmRan='1'; v.pause(); } } else if(v.dataset.ftmRan){ delete v.dataset.ftmRan; var q=v.play(); if(q&&q.catch) q.catch(function(){}); } }catch(e){}
+      });
+    }
+    function watch(){
+      ['appView','invView'].forEach(function(id){
+        var el=document.getElementById(id); if(!el) return;
+        new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['hidden']});
+      });
+      sync();
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
   })();

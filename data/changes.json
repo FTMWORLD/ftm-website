@@ -1322,5 +1322,13 @@
  {
   "on": "2026-12-18",
   "what": "On a phone the dashboard heading, the period buttons, the initial deposit and the time of the last update now sit on balanced lines, and the currency arrow has a tap target of its own."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "The client area is quicker on a phone: the equity chart now wires its listeners once instead of on every redraw, the dashboard is drawn in steps, and the home page stops moving while you are inside."
+ },
+ {
+  "on": "2026-12-18",
+  "what": "FTM staff now opens one page per account with every detail of that person: their shares in FTM, their seat, their job and pay, Subscribe and earn, the affiliate programme, FTM prop and the money they took out."
  }
 ]

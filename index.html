@@ -285,6 +285,7 @@ section{padding-block:72px}
 @keyframes stfPulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 @keyframes stfGlow{50%{transform:translate(-10px,10px)}}
 @keyframes shbGrow{from{transform:scaleX(.02);opacity:0}to{transform:scaleX(1);opacity:1}}
+html.ftm-in-app #top,html.ftm-in-app #top *,html.ftm-in-app body>footer,html.ftm-in-app body>footer *,html.ftm-in-app body>.risk,html.ftm-in-app body>.risk *{animation-play-state:paused!important}
 @media (min-width:760px){@media (max-width:760px){.tc-pg{grid-template-columns:minmax(0,1fr)}}@media (max-width:420px){.tc-lib{grid-template-columns:minmax(0,1fr)}}@media (max-width:600px){.tc-cr{grid-template-columns:minmax(0,1fr)}}}
 @keyframes drawin{to{stroke-dashoffset:0}}
 @keyframes fadein{to{opacity:1}}
@@ -1880,7 +1881,7 @@ body.op-lock{overflow:hidden}
 .stf-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0B1440,#152a7a);color:#E3B62F;font-weight:800;font-size:18px}
 .stf-2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.stf-kv{display:grid;grid-template-columns:minmax(80px,40%) minmax(0,1fr);gap:6px 12px;margin:0;font-size:13px}.stf-kv dt{color:var(--muted)}.stf-kv dd{margin:0;color:var(--ink);font-weight:600;word-break:break-word}
 .stf-accs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.stf-acct{border:1px solid var(--line);border-radius:14px;padding:14px}.stf-ah{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.stf-acct .btn{margin-top:12px;margin-right:8px}.stf-astats{margin-top:12px;max-height:340px;overflow:auto}
-.stf-acts{display:flex;flex-wrap:wrap;gap:8px}.stf-tag.stf-master{background:linear-gradient(180deg,#F1CF62,#D4AF37);color:#0b1640;font-weight:800}.stf-aff{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.2));min-width:0}.stf-aff>div:first-child{min-width:0;overflow-wrap:anywhere}.stf-aff small{color:var(--muted)}.stf-aff .bad{color:#E5323E}.stf-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.15)}.stf-tag.ok{background:rgba(47,191,113,.18);color:#1f9d55}.stf-tag.warn{background:rgba(227,182,47,.2);color:#9a7612}.stf-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.stf-kpis>div{border:1px solid var(--line,rgba(127,127,127,.2));border-radius:12px;padding:10px 12px}.stf-kpis b{display:block;font-size:20px}.stf-kpis span{font-size:12px;color:var(--muted)}@media (max-width:600px){.stf-aff{flex-direction:column}.stf-kpis{grid-template-columns:1fr}}.stf-mini{display:grid;gap:10px}.stf-mini input,.stf-mini select,.stf-mini textarea{margin:0!important}.stf-mini .btn{justify-self:start}
+.stf-acts{display:flex;flex-wrap:wrap;gap:8px}.stf-tag.stf-master{background:linear-gradient(180deg,#F1CF62,#D4AF37);color:#0b1640;font-weight:800}.stf-aff{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.2));min-width:0}.stf-aff>div:first-child{min-width:0;overflow-wrap:anywhere}.stf-aff small{color:var(--muted)}.stf-aff .bad{color:#E5323E}.stf-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.15)}.stf-tag.ok{background:rgba(47,191,113,.18);color:#1f9d55}.stf-tag.warn{background:rgba(227,182,47,.2);color:#9a7612}.stf-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.stf-kpis>div{border:1px solid var(--line,rgba(127,127,127,.2));border-radius:12px;padding:10px 12px}.stf-kpis b{display:block;font-size:20px}.stf-kpis span{font-size:12px;color:var(--muted)}@media (max-width:600px){.stf-aff{flex-direction:column}.stf-kpis{grid-template-columns:1fr}}html.ftm-in-app #top,html.ftm-in-app #top *,html.ftm-in-app body>footer,html.ftm-in-app body>footer *,html.ftm-in-app body>.risk,html.ftm-in-app body>.risk *{animation-play-state:paused!important}.stf-mini{display:grid;gap:10px}.stf-mini input,.stf-mini select,.stf-mini textarea{margin:0!important}.stf-mini .btn{justify-self:start}.stf-mini label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}.stf-mini label[hidden]{display:none}.stf-make .stf-sub{margin:14px 0 2px}.stf-make .stf-mini{padding-bottom:4px;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.stf-make .stf-mini:last-of-type{border-bottom:0}.stf-make .stf-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stf-make .stf-two .btn{justify-self:stretch;text-align:center}@media (max-width:480px){.stf-make .stf-two{grid-template-columns:1fr}}
 .stf-t3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stf-prog{height:6px;border-radius:6px;background:#EEF1F8;overflow:hidden;margin-top:10px}.stf-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#152a7a,#D4AF37);transition:width .4s}
 .stf-chc .stf-ch{background:none;padding:0;margin:0 0 18px}.stf-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .stf-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.stf-facts>div{background:#F7F8FB;padding:12px 14px;min-width:0}.stf-facts span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}.stf-facts b{display:block;margin-top:4px;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
@@ -4520,7 +4521,7 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
 @media (max-width:560px){#appView .dx-hero.hx,.dx-hero.hx{padding:18px 16px 14px!important;gap:14px}.hx .hx-top{gap:8px}
   
   #appView .hx .hx-top{flex-wrap:wrap!important}
-  #appView .hx .hx-top .dx-lbl,.hx .hx-top .dx-lbl{flex:1 1 40px!important;order:0;margin-inline-end:0!important;font-size:15px!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #appView .hx .hx-top .dx-lbl,.hx .hx-top .dx-lbl{flex:0 1 auto!important;order:0;margin-inline-end:0!important;font-size:15px!important;white-space:nowrap}
   #appView .hx .dx-tagrow,.hx .dx-tagrow{order:2;width:100%;margin:0!important}
   #appView .hx-tf,.hx-tf{order:1;margin-inline-start:auto!important;flex:none}
   #appView .hx-tf button,.hx-tf button{padding:6px 6px;font-size:11.5px}#appView .hx-tf,.hx-tf{gap:2px}
@@ -6878,7 +6879,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <style>.ux-link{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-all;font-weight:600}.fd-text .ux-link,.fd-cb .ux-link{color:#152a7a}</style>
 <script src="/vendor/supabase-2.119.0.min.js"></script>
 <script src="/ftm-calc.js"></script>
-<script src="/ftm-app.js?v=eb27d5e991"></script>
+<script src="/ftm-app.js?v=6830457942"></script>
 <script>
 
 (function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
@@ -7018,7 +7019,7 @@ tick();setInterval(tick,5000);})();
     var sm=document.querySelector('.sb-user small'); if(sm&&window.FTM&&FTM.session&&FTM.session.email) T(sm,FTM.session.email);
     var bal=tx('mEquity'); if(!bal||bal==='\u2014') bal=tx('hdrBal'); T($('dxBal'),bal);
     (function(el){ var tgt=null; try{ tgt=FTM.metrics().equity; }catch(e){}
-      var fit=function(){ el.style.fontSize=''; var pe=el.parentElement; if(!pe) return; var cs=getComputedStyle(pe), w=pe.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); if(!(w>0)) return; var rg=document.createRange(), tw=function(){ rg.selectNodeContents(el); return rg.getBoundingClientRect().width; }; var fs=parseFloat(getComputedStyle(el).fontSize)||44; for(var k=0;k<16 && tw()>w+0.5;k++){ fs*=0.94; el.style.fontSize=fs.toFixed(1)+'px'; } };
+      var fit=function(){ el.style.fontSize=''; var pe=el.parentElement; if(!pe) return; var cs=getComputedStyle(pe), w=pe.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0); if(!(w>0)) return; var rg=document.createRange(), tw=function(){ rg.selectNodeContents(el); return rg.getBoundingClientRect().width; }; var fs=parseFloat(getComputedStyle(el).fontSize)||44, cw=tw(); if(!(cw>w+0.5)) return; var lo=fs*0.37; fs=Math.max(lo,fs*(w/cw)); el.style.fontSize=fs.toFixed(1)+'px'; for(var k=0;k<6 && fs>lo && tw()>w+0.5;k++){ fs=Math.max(lo,fs*0.94); el.style.fontSize=fs.toFixed(1)+'px'; } };
       if(!window.__dxFitOn){ window.__dxFitOn=1; window.addEventListener('resize',function(){ if(window.__dxFit) window.__dxFit(); }); } window.__dxFit=fit;
       var fin=function(){ var mm=String(bal).match(/^(.*?)([.,]\d{2})(\D*)$/); if(mm){ el.textContent=''; el.appendChild(document.createTextNode(mm[1])); var c=document.createElement('small'); c.className='dx-c'; c.textContent=mm[2]+mm[3]; el.appendChild(c); } else el.textContent=bal; fit(); };
       if(tgt==null||!isFinite(tgt)||!bal||bal==='\u2014'||matchMedia('(prefers-reduced-motion:reduce)').matches){ fin(); el._v=tgt; return; }
@@ -7366,7 +7367,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=04b94a83f1'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=65a00ddcd3'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -7963,7 +7964,7 @@ tick();setInterval(tick,5000);})();
       starts.forEach(function(st){ var tw=document.createTreeWalker(st,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,acc);
       while((n=tw.nextNode())){ var t=n.textContent; if(t.length<5||!/\d{2}/.test(t)) continue; NUM.lastIndex=0; var m, long=false; while((m=NUM.exec(t))){ if(m[0].replace(/\D/g,'').length>=5){ long=true; break; } } if(!long) continue;
         var e=n.parentElement; if(!e||seenS.has(e)||e.closest(SKIP)||!e.offsetParent) continue; seenS.add(e); seen.push(e); } });
-      seen.forEach(function(e){ var B=blockOf(e)||e, short=!!(e._fzShort && e.textContent===e._fzShort), full=short?e._fzFull:e.textContent, key=full+'|'+B.clientWidth+'|'+document.documentElement.clientWidth; if(e._fzk===key && e.classList.contains('fz-nw') && (e._fzOk || (short && Date.now()-(e._fzAt||0)<5000))) return; e._fzOk = (e._fzk===key);
+      var one=function(e){ var B=blockOf(e)||e, short=!!(e._fzShort && e.textContent===e._fzShort), full=short?e._fzFull:e.textContent, key=full+'|'+B.clientWidth+'|'+document.documentElement.clientWidth; if(e._fzk===key && e.classList.contains('fz-nw') && (e._fzOk || (short && Date.now()-(e._fzAt||0)<5000))) return; e._fzOk = (e._fzk===key);
         if(short){ e.textContent=full; e._fzShort=null; e.removeAttribute('title'); }
         e.style.removeProperty('font-size'); e.classList.add('fz-nw'); e.classList.remove('fz-on');
         var f0=parseFloat(getComputedStyle(e).fontSize), f=f0, min=Math.max(8.5,f0*0.5), k=0;
@@ -7978,7 +7979,14 @@ tick();setInterval(tick,5000);})();
             return v>=1e9?(v/1e9).toFixed(v>=1e11?0:1)+'B':(v>=1e6?(v/1e6).toFixed(v>=1e8?0:1)+'M':(v/1e3).toFixed(v>=1e5?0:1)+'K'); });
           if(done){ e._fzAt=Date.now(); e._fzFull=tx; e._fzShort=sm; e.textContent=sm; e.title=tx; e.style.removeProperty('font-size'); f=f0; k=0; if(over()){ var lo=min, hi=f; e.style.setProperty('font-size',lo.toFixed(2)+'px','important'); if(over()){ f=lo; k=1; } else { while(hi-lo>0.35 && k<8){ var mid=(lo+hi)/2; e.style.setProperty('font-size',mid.toFixed(2)+'px','important'); if(over()) hi=mid; else lo=mid; k++; } f=lo; e.style.setProperty('font-size',f.toFixed(2)+'px','important'); } } e.classList.add('fz-on'); } }
         if(f<f0-0.5 && f0>=14) e.classList.add('fz-on');
-        if(!e._fzOk){ setTimeout(fitSoon,1500); } e._fzk=key; }); }); }
+        if(!e._fzOk){ setTimeout(fitSoon,1500); } e._fzk=key; };
+      if(seen.length<13){ seen.forEach(one); return; }
+      var vpH=document.documentElement.clientHeight||800, pad=vpH*1.2, rr=seen.map(function(e){ return e.getBoundingClientRect(); }), far=[];
+      seen.forEach(function(e,i){ var q=rr[i]; if(q.bottom>-pad && q.top<vpH+pad) one(e); else far.push(e); });
+      far.forEach(function(e){ fzLater(function(){ if(e.isConnected && e.offsetParent) one(e); }); }); }); }
+  var fzQ=[], fzQT=null;
+  function fzRun(){ fzQT=null; var t0=performance.now(); while(fzQ.length && performance.now()-t0<22){ var j=fzQ.shift(); try{ j(); }catch(x){} } if(fzQ.length) fzQT=setTimeout(fzRun,16); }
+  function fzLater(fn){ fzQ.push(fn); if(!fzQT) fzQT=setTimeout(fzRun,16); }
   var fzT=null; function fitSoon(){ if(fzT) return; fzT=setTimeout(function(){ fzT=null; try{ fitNums(); }catch(x){} },60); }
   var fzSig=''; setInterval(function(){ if(document.hidden) return; var a=document.getElementById('appView'), v=document.getElementById('invView'), sig=document.documentElement.clientWidth+'|'+(a&&!a.hidden?a.clientWidth:0)+'|'+(v&&!v.hidden?v.clientWidth:0)+'|'+(document.fonts?document.fonts.status:''); if(sig!==fzSig||Date.now()-fzFull>20000){ fzSig=sig; fitSoon(); } },4000); window.addEventListener('resize',function(){ fitSoon(); });
   document.addEventListener('click',function(){ setTimeout(fitSoon,80); },true);
@@ -9295,8 +9303,6 @@ html.ed-playing{overflow:hidden}
     var v=list.filter(function(x){ return x.id===t.videos[PL.i].id; })[0]||{};
     var post=(v.links&&v.links[PL.net])||'';
     var ours=(((ED.d&&ED.d.networks)||[]).filter(function(n){ return n.k===PL.net; })[0]||{}).ours;
-    /* Owner 18 December 2026: a channel that is not ours always takes the member TO that channel - the post
-       itself where we know it, our own page there where we do not. Our player never stands in for it. */
     var prof=((ED.d&&ED.d.profiles)||{})[PL.net]||'';
     var dest=ours?'':(post||prof), away=!!dest;
     var acts=(((ED.d&&ED.d.networks)||[]).filter(function(n){ return n.k===PL.net; })[0]||{}).acts||[];
@@ -9353,10 +9359,6 @@ html.ed-playing{overflow:hidden}
     edSend({action:'watched',net:PL.net,vid:id?id.id:'',secs:secs,dur:PL.dur||0,date:curDay()}).then(function(){ PL.waiting=false; })
       ['catch'](function(){ PL.waiting=false; if(msg) msg.textContent=tr('You came back before the end. The star is still open.'); });
   }
-  /* Owner 18 December 2026: "when I finish liking, how do I easily go back to the sub and earn? ... I want
-     this free move sequence of a thing." Opening the post on our own feed leaves a gold way back on the
-     screen, which returns to the very task the member was on and reloads it, so the like and the comment the
-     machine has just confirmed are already ticked. */
   var BACK=null; try{ BACK=JSON.parse(sessionStorage.getItem('ftm_ed_back')||'null'); }catch(e){}
   function backOff(){ BACK=null; try{ sessionStorage.removeItem('ftm_ed_back'); }catch(e){} var b=document.getElementById('edBack'); if(b) b.remove(); }
   function backPill(){
@@ -9777,10 +9779,6 @@ html.ed-playing{overflow:hidden}
   var head=G.querySelector('.app-nav-item[data-view="metrics"]'), sub=document.getElementById('navDashSub');
   if(!head||!sub) return;
   var ar=head.querySelector('.nav-ar');
-  /* Owner 18 December 2026: "from the mobile view on the client area, the dashboard should have an arrow
-     beside it, and the arrow is for the drop down ... accounts, performance, calendar, sessions and charts.
-     Leaderboard and community should still be on that row." On a phone the row scrolls sideways, so the list
-     cannot hang inside it: it drops as a panel right under the row, and closes the moment something is chosen. */
   var phone=function(){ return window.matchMedia('(max-width:860px)').matches; };
   function place(){ if(!phone()) return; var nav=G.closest('.app-nav'); if(nav) document.documentElement.style.setProperty('--navB',Math.round(nav.getBoundingClientRect().bottom)+'px'); }
   function set(on){ G.classList.toggle('is-open',!!on); head.setAttribute('aria-expanded',on?'true':'false');

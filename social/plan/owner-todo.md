@@ -330,3 +330,11 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   link, the sign-up panel opens at once, on top of a page they cannot scroll. They are asked for an email before
   they have seen one word about FTM. Reply **"let them see the site first"** and they will land on the homepage,
   with the panel coming on their first tap of a red button. Reply **"keep it as it is"** and nothing changes.
+
+- ⬜ **New: one page per account in FTM staff (18 Dec 2026).** FTM staff > **Find a customer** > type an email,
+  account number or client ID. That person's page now shows everything: their shares in FTM, their seat, their job
+  and pay, Subscribe and earn, the affiliate programme, FTM prop and the money they took out. At the bottom right,
+  **Make this person** lets you (and only you) give them shares, add them to the founding members, make them staff,
+  set their job or set their pay. Each form asks for the six-digit code and shows a green line when it is saved.
+  Please open one account and check the figures read the same as that member sees in their own client area.
+

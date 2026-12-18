@@ -90,7 +90,10 @@ const GOLD = /#D4AF37|#E3B62F/;
 
     /* Owner, 14 December 2026: "dashboard should have an arrow, this drop down arrow. When you drop it
        down, then you can see accounts, performance ... so that it can give space for other things below."
-       On a phone the menu is one scrolling row, so the group stays flat there. */
+       Owner, 18 December 2026: "from the mobile view on the client area, the dashboard should have an arrow
+       beside it ... a drop down of account, performance, calendar, sessions, okay, and charts. Leaderboard
+       and community should still be on that row with FTM shares, affiliate, pro." So the group carries five
+       items on both, and on a phone it starts closed to give the row its space back. */
     const nav = await p.evaluate(async () => {
       const g = document.getElementById('navDash'), sub = document.getElementById('navDashSub');
       if (!g || !sub) return { err: 'no group' };
@@ -107,10 +110,13 @@ const GOLD = /#D4AF37|#E3B62F/;
       }
       return { kids, all, open0, shut, again, phone: !(ar && getComputedStyle(ar).display !== 'none') };
     });
-    ok(nav.kids.join(',') === 'accounts,perf,calendar,sessions', name + ': Accounts, Performance, Calendar and Sessions sit under Dashboard (' + nav.kids.join(',') + ')');
-    ok(nav.all.indexOf('port') === 0 && nav.all.indexOf('metrics') === 1 && nav.all.indexOf('board') === 6, name + ': the menu keeps its order (' + nav.all.slice(0, 7).join(',') + ')');
-    if (nav.phone) ok(nav.all.length >= 12, name + ': on a phone every item stays in the one scrolling row (' + nav.all.length + ')');
-    else ok(nav.open0 > 40 && nav.shut === 0 && nav.again > 40, name + ': the arrow closes and opens the group (' + [nav.open0, nav.shut, nav.again].join(' > ') + ')');
+    ok(nav.kids.join(',') === 'accounts,perf,calendar,sessions,charts', name + ': Accounts, Performance, Calendar, Sessions and Charts sit under Dashboard (' + nav.kids.join(',') + ')');
+    ok(nav.all.indexOf('port') === 0 && nav.all.indexOf('metrics') === 1 && nav.all.indexOf('charts') === 6 && nav.all.indexOf('board') === 7, name + ': the menu keeps its order (' + nav.all.slice(0, 8).join(',') + ')');
+    ok(nav.all.length >= 12, name + ': every item is still in the menu (' + nav.all.length + ')');
+    const shutH = Math.min(nav.open0, nav.shut), openH = Math.max(nav.open0, nav.shut);
+    ok(nav.shut !== null && shutH <= 2 && openH > 40 && nav.again === nav.open0, name + ': the arrow closes and opens the group (' + [nav.open0, nav.shut, nav.again].join(' > ') + ')');
+    if (name === 'phone') ok(nav.open0 <= 2, name + ': the group starts closed, so the row keeps its space (' + nav.open0 + ')');
+    else ok(nav.open0 > 40, name + ': the group starts open on a laptop (' + nav.open0 + ')');
     await c.close();
   }
   await b.close();
