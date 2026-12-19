@@ -54,7 +54,7 @@ if os.environ.get('SFX'):
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
 # owner 1 Dec 2026: every video ends with our signature: "FTM Wealth Nation. Invest today, secure tomorrow." (graphic = base.html SCN.sig; NOSIG=1 skips)
-if not os.environ.get('NOSIG') and not any(a == 'sig' for a, b in lines): lines.append(['sig', 'Jon: FTM Wealth Nation. Invest today, secure tomorrow.'])
+if not os.environ.get('NOSIG') and not any(a == 'sig' for a, b in lines): lines.append(['sig', 'FTM Wealth Nation. Invest today, secure tomorrow.'])
 # VO_KEEP=1: a line whose text is unchanged since the last build keeps its recorded voice (owner 1 Dec: change one line, keep the others exactly as heard)
 try: OLDVO = {x['id']: x['vo'] for x in json.load(open(os.path.join(D, 'script.json')))} if os.environ.get('VO_KEEP') else {}
 except Exception: OLDVO = {}
@@ -156,7 +156,7 @@ def heard(wav, said):
     return not why, '; '.join(why), (0 if miss else 1) + lo - max(0, wps - 4.2) * .2
 OWN = os.environ.get('OWN_VO')  # owner 22 Nov: folder of the owner's own recordings, one <scene id>.wav each
 for sid, vo in lines:
-    txt = re.sub(r'\b([Ll])ive (your|the|life|well|it|a|more)\b', r'\1iv \2', vo)  # owner 22 Nov: verb 'live' = /lɪv/, not 'lyve'
+    txt = re.sub(r'\b([Ll])ive (your|their|our|his|her|the|life|lives|well|it|a|more)\b', r'\1iv \2', vo)  # owner 22 Nov: verb 'live' = /lɪv/, not 'lyve'
     # owner 23 Nov ("where Nvidia lives" was read with a long i): verbs the voice engine reads wrongly are respelled for the voice only
     txt = re.sub(r'\b([A-Z][A-Za-z0-9]+|it|he|she|money|nobody|everyone|who|that) lives\b', r'\1 livs', txt)
     txt = re.sub(r'\b([Cc])lose (the|a|your|it|all|every|positions|trades?|out)\b', r'\1loze \2', txt)
