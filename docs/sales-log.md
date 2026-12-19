@@ -32,6 +32,56 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## CHECKED, nothing shipped - the whole way in, end to end, 19 December 2026
+
+A run spent looking for the next thing worth building, after the join funnel was repaired. Seven things were
+measured on a phone and found sound, so no change was made. Writing them down so no later run pays for them
+again:
+
+- **Sign-up form.** One field. After the email it does NOT send the visitor out to their mail app: a 6-digit
+  code is typed on the page, with "Open my email", "Send the code again" and a spam note. That is already the
+  shape that loses fewest people.
+- **The second, unlabelled box under Email** is a bot honeypot (`name="website"`, `.hp-f`). Measured: it sits
+  at x -9,988 with opacity 0, so no person can see or fill it. Correct as built.
+- **Language.** Detected from the browser. fr, pt, hi all arrive translated; ar arrives translated AND in
+  right-to-left. A visitor never has to find a language menu.
+- **The sticky "Activate FTM MACHINE" bar.** Scanned every 250 px down the whole page: shown for 76% of it,
+  hidden only on the first screen and across `#pricing`, `#partner` and the footer, which carry their own
+  buttons. Working as designed.
+- **The social links** (`?start=ig|tt|fb|yt|li|tg`) all land on "Create your account", and the wall closes by
+  the x, by Escape and by tapping outside, at 320 px as well as 360. Whether that wall should greet a social
+  visitor at all is the owner's open question above; that it traps nobody is now checked.
+- **The support button does not cover the sticky CTA.** They sit side by side with an 18 px gap at 320, 360,
+  390 and 412 px.
+- **Health.** Home 0.49 s, performance.html 0.46 s, terms 0.29 s, /api/v1/site 0.60 s; every GitHub check green.
+
+## TRIED AND TAKEN BACK OUT - lifting the support button off the risk note, 19 December 2026
+
+The 18 December entry left one thread: "`site-sound` also reported the floating button overlapping the risk
+note at 360 px at the foot of the page, which was not chased down." Chased down now.
+
+It is real, and it is narrower than it sounded. At the TRUE end of the page there is no overlap: the band's
+`padding-bottom:80px` holds the last line at y 698 and the button starts at 710. The overlap happens only
+while the last ~44 px of the page are still unscrolled - which is exactly when somebody is reading the note.
+A picture at that scroll position shows the circle sitting on "...work before / engaging your money."
+
+Two further facts found while fixing it, worth keeping:
+
+- The circle over the text is NOT `.float-support`. It is `.snd-btn`, a separate `position:fixed` element at
+  z-index 89 that sound.js positions with an INLINE `bottom`, so a stylesheet change cannot move it. Anything
+  that tries to move the bottom-right controls has to go through sound.js's own positioning, which is
+  owner-specified (14 Dec: the small sound button sits on the big support circle) and guarded by site-sound.js.
+- Lifting both controls clear of the risk band works - 0 covered lines at 320, 360, 390, 412 and 1280 px, with
+  both buttons still fully on screen - but a picture shows why that is not a fix: raised by the band's height,
+  the button lands on the footer text instead, covering "...this website prevails" and the copyright line. A
+  fixed button over a page of text covers SOMETHING wherever it is put; Binance, Revolut and Stripe all behave
+  this way.
+
+So it was reverted, whole, and the page on main is unchanged. It is not worth changing owner-specified,
+test-guarded button positioning to move an overlap from one line of small print to another. Reopen only if the
+owner asks for the foot of the page to be clear, in which case the honest answer is to hide the controls while
+the risk band is on screen, not to shuffle them upward.
+
 ## DONE - the join funnel ended on "Client log in", 19 December 2026
 
 A visitor with no account who taps **Create your account** in the hero gets the chooser "How would you like
@@ -460,11 +510,9 @@ is a separate proposal on the owner's list; the page does not depend on it.
 - (DONE 15 Dec, see above) Splitting the head stylesheet. Moving the whole sheet to a cached file is still
   settled and must not be retried - it makes the first paint worse. The split that worked keeps the complete
   sheet in the document, after the hero, so the cascade cannot change.
-- Speed, next (tried 18 Dec, NOT shipped, see the entry above): laying out the sections below the fold only
-  when they are reached. 105 ms becomes 22 ms at 390 px and the page length is unchanged to the pixel once
-  `contain-intrinsic-size` is given CONTENT-box heights (the 1,586 px of the 15 Dec trial was a border-box
-  height). What is left to solve: a section the menu JUMPS to is blank for about a second, so the next attempt
-  leaves the nine menu targets out of the rule, and `site-sound` must be settled before anything is pushed.
+- (CLOSED 18 Dec, do not reopen without a new reason - a real speed complaint or a much longer page) Laying
+  out the sections below the fold only when they are reached. The full reasoning is in the 18 December entry
+  below. This bullet used to read as an instruction to try again; it is not one.
 - The hidden overlays are NOT a speed problem: #appView (the client area, 3,229 nodes) and the rest are
   already `display:none` and cost nothing in layout (measured 15 Dec). Do not spend a run moving them.
 - Speed: load the login library (supabase, 220 KB) later. Checked 30 Nov: the auth code calls it synchronously in many places (FTM.auth.ready() at parse time); deferring it risks breaking login for a small first-visit gain (it is cached afterwards). Only with a careful refactor.
