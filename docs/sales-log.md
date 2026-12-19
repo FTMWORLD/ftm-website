@@ -32,6 +32,19 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## NEXT, measured but not built - performance.html is a single English page to search, 19 December 2026
+
+While fixing the home page's head, the same question was asked of the other public pages. terms.html and
+privacy.html are already handled: legal-i18n.js translates their title from i18n/legal/<code>.json.
+performance.html is not. It has its own title ("FTM Trust engine | FTM MACHINE results") and its own
+description, carries ZERO hreflang links, and appears in sitemap.xml once, as the bare URL with no
+?lang= variants - while the home page has 52 hreflang lines and 50 sitemap entries.
+
+So the whole trust engine, which is the page that answers "is this real", exists for search in English
+only. That is the natural next piece of the same work: the 50 hreflang links, the 49 sitemap entries and
+its two head strings through the same headMeta() path. Not started, so nothing is claimed for it; it is
+written down so the next run does not have to measure it again.
+
 ## DONE - CI was failing every morning between 08:00 and 09:59, 19 December 2026
 
 Found by the health check at the top of this run, which is the first one in weeks to happen during that
