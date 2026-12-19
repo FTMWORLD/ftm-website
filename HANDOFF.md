@@ -2204,3 +2204,24 @@ chart is drawn at the wrong width and then redrawn by the `ResizeObserver` at ft
 draw while the SVG has no usable width is the obvious fix and was NOT done: that observer only re-renders
 when `F._cv` is already set, so skipping the first draw can leave the chart never drawn at all. Anyone
 taking it on must make the "a draw is owed" state explicit first.
+
+## 00B4 The join funnel ended on "Client log in" (19 December 2026)
+
+Walked the funnel as a first-time visitor on a 360 px phone and on a laptop: hero **Create your account**
+-> the chooser "How would you like to join?" -> **Activate FTM MACHINE** -> a panel headed **Client log
+in**. Somebody who has just said they want to join was asked for a password they have never had. The same
+on the investment card, so every route through the chooser ended there.
+
+Cause, in `intoArea()` in `ftm-app.js`: it stored the choice in `sessionStorage` and then clicked the
+header's `.js-login` button, whose handler only un-hides the log-in pane. The `FTM_openSignup()` branch
+written underneath it was unreachable, because the header always has a `.js-login`. So the only path the
+function could take was the wrong one.
+
+It now calls `window.FTM_openSignup()` first (same panel, create-account pane, `#suEmail` focused) and
+falls back to the log-in click only if that function is missing. `intoArea` has exactly one caller, the
+chooser card handler at ftm-app.js:4893, so no other route changed. Returning members lose nothing: the
+signup pane carries `#signupToLogin` ("Already have an account? Log in") and the header's own Log in
+button is untouched - both are asserted by the test.
+
+Test: `.github/tests/join-route.js`, laptop and Pixel 7, both cards. It was proven against the old code
+first, where it printed four FAIL lines naming "Client log in". The CI list is now 189 tests.
