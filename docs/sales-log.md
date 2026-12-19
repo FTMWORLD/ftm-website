@@ -32,6 +32,42 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - 49 translated pages that no search engine could find, 19 December 2026
+
+The site is translated into 49 languages. Every one of them is advertised to Google in sitemap.xml
+(`/?lang=es`, `/?lang=hi`, ...), each has its own hreflang line, and the rendered page already fixes
+`<html lang>`, the text direction and the canonical so each language URL points at itself. All of that
+was right. The two things a search engine actually shows a person were not: the `<title>` and the
+`<meta name="description">` stayed English on all 49.
+
+What that cost: a person in Lagos, Lima or Lahore searching in their own language cannot match a page
+whose title reads "Automated trading on your own account" in English, so the page does not come up at
+all; and on the rare query where it did, the blue link and the two lines under it arrived in a language
+they had not asked for, which is the cheapest click in the world to not make. The same English text was
+what appeared whenever anyone shared our link on WhatsApp, Telegram or LinkedIn. Measured by fetching
+`/?lang=es`, `/?lang=fr`, `/?lang=hi`, `/?lang=ar` and reading the rendered head: title, description,
+og:title, og:description, twitter:title and twitter:description, all six in English on all four.
+
+The cause is that the translation checker deliberately skips everything inside `<head>`, so these three
+strings were never on anyone's list. They are now in `i18n/_tools/source_strings_js.json`, which means
+the checker will refuse a push that leaves a language behind, the same as for any line on the page.
+
+Shipped: the three head strings translated into all 49 languages, and `headMeta()` in ftm-app.js, which
+runs inside `applyLang` the moment the catalogue finishes loading and writes the title, the description
+and both social cards. English is untouched: `I18NE.t` returns the key unchanged for `en`. The brand
+stays English in every language - the title keeps "FTM - Follow The Market | " and only the half that
+describes what we do is translated. The description reuses the broker sentence already published in
+every language file, so the two halves cannot drift apart. No new claim, no figure, no price.
+
+How measured: `.github/tests/head-i18n.js` reads all 49 language files, then loads six languages in a
+real browser and asserts the title, the description and both social cards are the translated ones, that
+English is unchanged, and that each language page still points search engines at itself. Proven on the
+old code first: it printed 18 BROKEN lines. Now 49 ok lines, HEAD I18N OK. In the CI list (190 tests).
+
+How we judge it: non-English sign-ups in the staff console, and whether Search Console starts showing
+impressions on non-English queries. This one is slow - search takes weeks, not days - so it will not
+show in tomorrow's numbers.
+
 ## CHECKED, nothing shipped - the whole way in, end to end, 19 December 2026
 
 A run spent looking for the next thing worth building, after the join funnel was repaired. Seven things were

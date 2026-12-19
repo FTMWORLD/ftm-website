@@ -1350,5 +1350,9 @@
  {
   "on": "2026-12-19",
   "what": "Choosing how you want to join now opens the create-account step itself. Until today, tapping Activate FTM MACHINE asked you to log in first, even if you had never had an account. If you already have one, the log in is still one tap away."
+ },
+ {
+  "on": "2026-12-19",
+  "what": "The page now introduces itself in your own language. The name in your browser tab, the few lines a search engine shows about FTM and the text that appears when someone shares our link were in English in every language until today; they are now live in all 50."
  }
 ]
