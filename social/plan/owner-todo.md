@@ -373,3 +373,7 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   only the message body and leaves the timestamp unsigned, so a captured payment notice can be replayed later. The
   fix is one line in the design (sign the timestamp and the body together). Say **"fix the document"** and I will
   correct it and re-send; it changes nothing on the live site, which does not use webhooks at all today.
+  Two other things in that same document are out of date and would be corrected in the same pass: it says BNB Smart
+  Chain has three-second blocks (checked against BNB Chain's own blog and the launch reports: 0.45 seconds since
+  14 January 2026, and under a second to final settlement since April 2026 - so faster than we promised, not slower),
+  and it says FTM runs 151 automatic tests, which is now 189.
