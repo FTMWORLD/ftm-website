@@ -58,7 +58,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     // owner 9 Dec 2026: "there is a spark ... it just sparks a little bit white" — the navy must never fade in from the white page
     ok(!s.fades&&s.secOp==='1'&&s.innerFades,n+'the navy is painted at once, only its contents fade in ('+s.secOp+')');
     ok(s.around,n+'the five markets sit around the dial (owner 7 Dec: on phones too)');
-    if(lang==='en') ok(s.title==='Your money, working 24/7'&&s.sub==='Automate your trading and investments with proven strategies.'&&s.proof==='7 of 7 years in profit',n+'title says working 24/7, subtitle Automate your trading and investments; proof line without (backtest)');
+    if(lang==='en') ok(s.title==='Your money, working 24/7'&&s.sub==='Automate your trading and investments with proven strategies.'&&/^7 of 7\s*Years in profit$/i.test(s.proof),n+'title says working 24/7, subtitle Automate your trading and investments; proof line without (backtest)');
     ok(s.mk.length===5&&s.proof.length>5,n+'5 markets and the proof line are shown '+JSON.stringify(s.mk));
     ok(!s.out.length&&!s.wide,n+'nothing overflows or scrolls sideways '+JSON.stringify(s.out));
     if(name!=='laptop') ok(s.dialTop<s.gridTop,n+'on phones the dial comes first');

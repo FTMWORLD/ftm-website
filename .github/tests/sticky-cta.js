@@ -34,7 +34,7 @@ const BASE = process.argv[2] || 'http://localhost:8765';
   }
   for (const vp of [{ w: 360, h: 640, n: 'short phone (Moto G4)' }, { w: 375, h: 667, n: 'short phone (iPhone SE)' }]) {
     const p = await b.newPage({ viewport: { width: vp.w, height: vp.h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await p.goto(BASE + '/index.html'); await p.waitForTimeout(800);
-    const r = await p.evaluate(() => { const c = document.querySelector('.hero .js-start').getBoundingClientRect(), s = document.querySelector('.hero .sub').getBoundingClientRect(), ph = document.querySelector('.hero-photo').getBoundingClientRect(), im = document.querySelector('.hero-photo img').getBoundingClientRect(); return { cta: c.bottom, sub: s.top, vh: innerHeight, cover: im.left <= ph.left + 1 && im.right >= ph.right - 1 }; });
+    const r = await p.evaluate(() => { const c = document.querySelector('.hero .hero-cta .btn').getBoundingClientRect(), s = document.querySelector('.hero .sub').getBoundingClientRect(), ph = document.querySelector('.hero-photo').getBoundingClientRect(), im = document.querySelector('.hero-photo img').getBoundingClientRect(); return { cta: c.bottom, sub: s.top, vh: innerHeight, cover: im.left <= ph.left + 1 && im.right >= ph.right - 1 }; });
     ok(r.cta <= r.vh + 1 && r.sub < r.vh, vp.n + ': what FTM MACHINE does and Get started are on the first screen ' + JSON.stringify(r));
     ok(r.cover, vp.n + ': the hero photo covers its box (no empty edge)'); await p.close();
   }

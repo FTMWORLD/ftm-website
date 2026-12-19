@@ -12,7 +12,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(900);
     const measure=()=>p.evaluate(()=>{ const r=s=>{ const q=document.querySelector(s).getBoundingClientRect(); return {l:Math.round(q.left),r:Math.round(q.right),t:Math.round(q.top)}; };
-      return {h1:r('.hero h1'), sub:r('.hero .sub'), btn:r('.hero .js-start'), proof:!!document.querySelector('.hero-proof'), vw:document.documentElement.clientWidth}; });
+      return {h1:r('.hero h1'), sub:r('.hero .sub'), btn:r('.hero .hero-cta .btn'), proof:!!document.querySelector('.hero-proof'), vw:document.documentElement.clientWidth}; });
     const a=await measure();
     ok(!a.proof, w+'px: no proof line under Get started');
     ok(a.sub.r<=a.vw && a.btn.r<=a.vw, w+'px: the line and the button stay on the screen '+JSON.stringify(a.sub));

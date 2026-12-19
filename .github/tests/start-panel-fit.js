@@ -24,7 +24,7 @@ const SIZES=[
     const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.route(/(binance|coinbase|gold-api)/,r=>r.abort());
     await p.goto(BASE+'/',{waitUntil:'load'});
-    await p.evaluate(()=>document.querySelector('.hero-cta .js-start').click());
+    await p.evaluate(()=>document.querySelector('.nav-right .js-start').click());
     await p.waitForTimeout(400);
     const m=await p.evaluate(()=>{
       const o=document.getElementById('gsOverlay');

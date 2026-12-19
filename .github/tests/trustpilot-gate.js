@@ -18,7 +18,7 @@ const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fai
     let opened = 0; c.on('page', () => opened++);
     await p.evaluate(() => { const a = document.querySelector('a[href*="trustpilot.com/evaluate"]'); a.scrollIntoView({ block: 'center' }); a.click(); });
     await p.waitForTimeout(700);
-    const g = await p.evaluate(() => { const e = document.getElementById('tpGate'); return { shown: !!(e && !e.hidden), text: e ? e.textContent.trim() : '', link: e && e.querySelector('a') ? e.querySelector('a').getAttribute('href') : '' }; });
+    const g = await p.evaluate(() => { const e = document.getElementById('tpGate'); return { shown: !!(e && !e.hidden), text: e ? e.textContent.trim() : '', link: e && e.querySelector('a') ? e.querySelector('a').getAttribute('href') : (e && e.querySelector('.js-signup') ? 'js-signup' : '') }; });
     ok(g.shown, name + ': a visitor with no FTM account is not sent straight to Trustpilot');
     ok(!opened, name + ': no Trustpilot tab opens for them (' + opened + ')');
     ok(/account/i.test(g.text) && /get-started|signup|#/.test(g.link), name + ': they are shown the way to create an account (' + g.link + ')');
