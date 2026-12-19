@@ -19,10 +19,19 @@ const BANNED = [
   [/\bmake money fast\b/i, '"make money fast" — FTM promises no results'],
   [/\bget rich\b/i, '"get rich" — FTM promises no results']
 ];
+// Owner 19 December 2026: "the create account beside the login, just rename it to get started... that open account,
+// and click it, so it should be get started". The two buttons that open the chooser (the header one beside Log in and
+// the one in the mobile menu) carry that exact label by his instruction. Nothing else on the site may say it, so only
+// those two elements are lifted out before the scan, not the words themselves.
+const OWNER_SAID = [
+  '<a class="btn btn-red btn-sm js-start" href="#get-started">Get started</a>',
+  '<a class="btn btn-red js-start mm-start" href="#get-started">Get started</a>'
+];
 const FILES = ['index.html', 'performance.html', 'terms.html', 'privacy.html', 'i18n/en.json'].filter(f => fs.existsSync(root + f));
 
 FILES.forEach(f => {
-  const t = fs.readFileSync(root + f, 'utf8');
+  let t = fs.readFileSync(root + f, 'utf8');
+  OWNER_SAID.forEach(x => { t = t.split(x).join(''); });
   BANNED.forEach(([re, why]) => {
     const m = t.match(new RegExp(re.source, re.flags.replace('g', '') + 'g'));
     ok(!m, f + ': ' + why + (m ? ' — found ' + m.length + ' (' + m.slice(0, 3).join(', ') + ')' : ''));

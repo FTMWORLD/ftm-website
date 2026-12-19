@@ -162,7 +162,6 @@ section{padding-block:72px}
 .nav-links a svg{width:14px;height:14px;opacity:.7}
 .nav-links .dd-toggle svg{width:9px;height:9px;opacity:.5;stroke-width:3.2}
 .nav-right{display:flex;align-items:center;gap:12px}
-@media (max-width:330px){.nav-right .nav-mini{display:none}}
 @media (max-width:860px){.btn{white-space:normal;line-height:1.15;max-width:100%;overflow-wrap:normal}.nav-right .btn{white-space:nowrap;min-width:0;padding:14px 17px}}
 .nav-right .btn-outline.js-login{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .nav-right .btn-outline.js-login:hover{background:var(--gold-light);border-color:var(--gold-light)}
@@ -195,7 +194,7 @@ section{padding-block:72px}
 .nav.on-hero .burger{color:#fff}
 .mobile-menu{display:none}
 @media (max-width:1240px){.nav-links,.lang-wrap,.nav .btn-outline{display:none}.burger{display:block;color:var(--ink)}.mobile-menu{display:none;position:fixed;top:84px;bottom:16px;left:16px;right:16px;background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.18);padding:24px;z-index:49;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.mobile-menu a{display:block;padding:14px 8px;font-weight:600;border-bottom:1px solid var(--line);color:var(--ink)}.mobile-menu a:last-of-type{border-bottom:0}.mobile-menu .btn{width:100%;margin-top:16px}}
-@media (max-width:640px){.nav-right .js-start:not(.nav-mini){display:none}@keyframes startWait{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.28)}}@media (prefers-reduced-motion:reduce){.js-start.is-busy{animation:none}}.nav-right .btn-outline.js-login{display:inline-flex;background:var(--red);color:var(--white);border-color:var(--red)}.nav-right .btn-outline.js-login:hover{background:var(--red-dark);border-color:var(--red-dark)}.nav-right .lang-wrap{display:block}.nav-right .lang{padding:10px 12px;gap:6px}}
+@media (max-width:640px){.nav-right .js-start{display:none}@keyframes startWait{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.28)}}@media (prefers-reduced-motion:reduce){.js-start.is-busy{animation:none}}.nav-right .btn-outline.js-login{display:inline-flex;background:var(--red);color:var(--white);border-color:var(--red)}.nav-right .btn-outline.js-login:hover{background:var(--red-dark);border-color:var(--red-dark)}.nav-right .lang-wrap{display:block}.nav-right .lang{padding:10px 12px;gap:6px}}
 @media (max-width:400px){.nav{gap:10px;padding:8px 6px 8px 14px}.nav-right{gap:8px;flex:none;margin-left:auto}.nav-right .lang{padding:9px 10px}.nav-right .btn-outline.js-login{padding:10px 16px}.burger{padding:8px 6px}}
 @media (max-width:520px){.nav{gap:8px;padding-left:12px}.nav .logo{font-size:22px;gap:8px}.nav-right{flex:0 1 auto;min-width:0}.nav-right .lang-wrap{min-width:0}.nav-right .lang{flex:0 0 auto;gap:5px;padding:9px 11px;font-size:13.5px}.nav-right .lang svg{width:17px;height:17px}.nav-right .btn-outline.js-login{flex:0 1 auto;min-width:0;padding:10px 11px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:1.35}.nav-right .burger{flex:0 0 auto;padding:10px 6px}}
 @media (max-width:345px){.nav{gap:6px;padding-left:10px}.nav .logo{font-size:22px;gap:8px}.nav-right{gap:6px}.nav-right .lang{padding:8px 8px;gap:4px}.nav-right .btn-outline.js-login{padding:9px 12px;font-size:14px}}
@@ -682,10 +681,9 @@ body.op-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.shell-code pre,.shell-tape span{animation:none}}
 .hero{border-radius:clamp(18px,1.6vw,28px) clamp(18px,1.6vw,28px) 0 0}
 @media (max-width:820px){.hero-shell::before,.shell-code,.shell-tape{display:none}.hero{border-radius:0}}
-.nav-right .nav-mini{display:none}
-@media (max-width:640px){.nav-right .nav-mini{display:inline-flex;background:var(--gold);color:var(--ink);border:1px solid var(--gold);white-space:nowrap;padding:10px 13px;font-size:13px;font-weight:700;flex:none}.nav-right .nav-mini:hover{background:var(--gold-light);border-color:var(--gold-light)}.nav-right .lang #langCode{display:none}.nav-right .lang{padding:9px 10px;gap:0}}
-@media (max-width:430px){.nav-right .lang-wrap{display:none}.nav-right .nav-mini{padding:9px 11px;font-size:12.5px}.nav-right .btn-outline.js-login{padding:9px 12px;font-size:12.5px;flex:none}.nav .logo{font-size:21px}}
-@media (max-width:375px){.nav-right .nav-mini{padding:8px 10px;font-size:12px}.nav-right .btn-outline.js-login{padding:8px 9px;font-size:11.5px}.nav .logo{font-size:19px;gap:6px}.nav .logo .mark{width:22px;height:22px}}</style>
+@media (max-width:640px){.nav-right .lang #langCode{display:none}.nav-right .lang{padding:9px 10px;gap:0}}
+@media (max-width:430px){.nav-right .lang-wrap{display:none}.nav-right .btn-outline.js-login{padding:9px 12px;font-size:12.5px;flex:none}.nav .logo{font-size:21px}}
+@media (max-width:375px){.nav-right .btn-outline.js-login{padding:8px 9px;font-size:11.5px}.nav .logo{font-size:19px;gap:6px}.nav .logo .mark{width:22px;height:22px}}</style>
 <script>
 (function(){
   try{ if(/[?&]diag=1/.test(location.search)) sessionStorage.setItem('ftm_diag','1'); if(sessionStorage.getItem('ftm_diag')!=='1') return; }catch(e){ return; }
@@ -787,7 +785,7 @@ body.op-lock{overflow:hidden}
           <div class="dd-cta"><span class="gs-reel dx-reel dd-reel r1" aria-hidden="true"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path class="gr-a" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3 L120 50 L0 50 Z"/><path class="gr-l" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3"/></svg><span class="gr-s" style="animation-delay:0.0s"><b>+132,410%</b><small>Portfolio, 2020 to 2026</small></span><span class="gr-s" style="animation-delay:2.5s"><b>5 markets</b><small>on one account</small></span><span class="gr-s" style="animation-delay:5.0s"><b>24/7</b><small>trades while you sleep</small></span><span class="gr-s" style="animation-delay:7.5s"><b>$13.3M</b><small>from $10k, Portfolio</small></span><i class="gr-live">FTM</i></span>
             <b>No installation needed</b>
             <p>Subscribe first, link an account after, and FTM MACHINE runs on our infrastructure.</p>
-            <a class="btn btn-red btn-sm" href="#how">Create your account</a>
+            <button type="button" class="btn btn-red btn-sm js-signup">Create your account</button>
           </div>
         </div>
       </div>
@@ -910,8 +908,7 @@ body.op-lock{overflow:hidden}
         </div>
       </div>
       <button class="btn btn-outline btn-sm js-login" data-i18n="btn.login">Log in</button>
-      <a class="btn btn-red btn-sm js-start" href="#get-started" data-i18n="btn.start">Create your account</a>
-      <a class="btn btn-sm js-start nav-mini" href="#get-started"><span class="nm-l">Open account</span><span class="nm-s" hidden>Account</span></a>
+      <a class="btn btn-red btn-sm js-start" href="#get-started">Get started</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -927,7 +924,7 @@ body.op-lock{overflow:hidden}
   <details class="mm-sec mm-lang"><summary>Language</summary>
   <div class="mobile-lang" id="mobileLang"><label class="lang-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="mobileLangSearch" placeholder="Search language" autocomplete="off" spellcheck="false" aria-label="Search language"></label></div>
   </details>
-  <a class="btn btn-red js-start mm-start" href="#get-started">Open account</a>
+  <a class="btn btn-red js-start mm-start" href="#get-started">Get started</a>
   <button type="button" class="btn mm-free js-signup" data-i18n="btn.start">Create your account</button>
 </div>
 
@@ -975,7 +972,7 @@ body.op-lock{overflow:hidden}
   <div class="container">
     <h1><span data-i18n="hero.l1">Invest Today,</span><br><span data-i18n="hero.l2">Secure Tomorrow</span></h1>
     <p class="sub" data-i18n="hero.sub">Built for busy people: workers, doctors, pilots, students, professionals… <b>anyone</b></p>
-    <div class="hero-cta"><a class="btn btn-red js-start" href="#get-started" data-i18n="btn.start">Create your account</a><svg class="hero-mini" viewBox="0 0 200 60" aria-hidden="true"><defs><linearGradient id="hmg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".4"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C20 46 30 36 50 38 S80 28 100 30 S130 16 150 20 S180 8 200 4 V60 H0Z" fill="url(#hmg)"/><path class="hm-line" d="M0 50 C20 46 30 36 50 38 S80 28 100 30 S130 16 150 20 S180 8 200 4" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/><g fill="#5ad48b"><rect x="38" y="30" width="5" height="14"/><rect x="88" y="22" width="5" height="13"/><rect x="138" y="12" width="5" height="12"/></g><g fill="#FF3E4A"><rect x="63" y="32" width="5" height="11"/><rect x="113" y="24" width="5" height="10"/><rect x="163" y="10" width="5" height="10"/></g></svg></div>
+    <div class="hero-cta"><button type="button" class="btn btn-red js-signup" data-i18n="btn.start">Create your account</button><svg class="hero-mini" viewBox="0 0 200 60" aria-hidden="true"><defs><linearGradient id="hmg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".4"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs><path d="M0 50 C20 46 30 36 50 38 S80 28 100 30 S130 16 150 20 S180 8 200 4 V60 H0Z" fill="url(#hmg)"/><path class="hm-line" d="M0 50 C20 46 30 36 50 38 S80 28 100 30 S130 16 150 20 S180 8 200 4" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/><g fill="#5ad48b"><rect x="38" y="30" width="5" height="14"/><rect x="88" y="22" width="5" height="13"/><rect x="138" y="12" width="5" height="12"/></g><g fill="#FF3E4A"><rect x="63" y="32" width="5" height="11"/><rect x="113" y="24" width="5" height="10"/><rect x="163" y="10" width="5" height="10"/></g></svg></div>
   </div>
 </section>
 
@@ -1069,7 +1066,7 @@ body.op-lock{overflow:hidden}
   .nav-links a svg{width:14px;height:14px;opacity:.7}
   .nav-links .dd-toggle svg{width:9px;height:9px;opacity:.5;stroke-width:3.2}
   .nav-right{display:flex;align-items:center;gap:12px}
-  @media (max-width:330px){.nav-right .nav-mini{display:none}}
+  
   @media (max-width:860px){
     .btn{white-space:normal;line-height:1.15;max-width:100%;overflow-wrap:normal}
     .nav-right .btn{white-space:nowrap;min-width:0;padding:14px 17px}
@@ -1121,7 +1118,7 @@ body.op-lock{overflow:hidden}
   }
 
   @media (max-width:640px){
-    .nav-right .js-start:not(.nav-mini){display:none}
+    .nav-right .js-start{display:none}
     .js-start.is-busy{opacity:.82;animation:startWait 1s ease-in-out infinite}
     @keyframes startWait{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 0 6px rgba(212,175,55,.28)}}
     @media (prefers-reduced-motion:reduce){.js-start.is-busy{animation:none}}
@@ -2691,7 +2688,7 @@ body.op-lock{overflow:hidden}
 .td-core b{font-size:15.4cqw;font-weight:800;letter-spacing:-.05em;line-height:1}
 .td-auto{display:inline-flex;align-items:center;gap:6px;padding:.9cqw 2.4cqw;border-radius:999px;background:rgba(46,204,113,.16);color:#7CE3A6;font-size:clamp(9px,2.3cqw,12px);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.td-auto::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ECC71;animation:tdPulse 2.4s ease-in-out infinite}
 .td-brand{font-size:clamp(10px,2.7cqw,14px);font-weight:700;letter-spacing:.16em;color:#E3B62F}
-.td-proof{position:absolute;left:28%;top:75%;width:44%;margin:0;text-align:center;font-size:clamp(9px,2.3cqw,12px);font-weight:700;line-height:1.3;color:#7CE3A6}
+.td-proof{position:absolute;left:37%;top:68.2%;width:26%;margin:0;display:flex;flex-direction:column;align-items:center;gap:.3cqw;text-align:center;line-height:1}.td-proof b{font-size:clamp(12px,3.6cqw,19px);font-weight:900;color:#fff;letter-spacing:-.01em}.td-proof span{font-size:clamp(7.5px,2.1cqw,11px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#7CE3A6;white-space:nowrap}
 .td-mk{list-style:none;margin:0;padding:0}.td-mk li{position:absolute;transform:translate(-50%,-50%);font-size:clamp(13px,3cqw,16px);font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#E3B62F;text-shadow:0 1px 10px rgba(5,10,35,.85);animation:tdBobC 4s ease-in-out infinite}
 .td-mk .m1{left:19%;top:32.3%}.td-mk .m2{left:78.5%;top:29.5%;animation-delay:-1s}.td-mk .m3{left:82%;top:57.7%;animation-delay:-2s}.td-mk .m4{left:68.9%;top:80.7%;animation-delay:-3s}.td-mk .m5{left:19.5%;top:67.6%;animation-delay:-1.5s}
 .trust .stats-marquee{margin-top:40px}
@@ -2699,7 +2696,7 @@ body.op-lock{overflow:hidden}
 .td-dial:not(.td-run) *,.td-dial:not(.td-run) *::before{animation-play-state:paused!important}
 @keyframes tdSpin{to{transform:rotate(360deg)}}@keyframes tdSpinR{to{transform:rotate(-360deg)}}@keyframes tdPulse{0%,100%{opacity:.35}50%{opacity:1}}@keyframes tdRise{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}@keyframes tdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes tdBobC{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 4px))}}
 @media (max-width:1023px){.td-grid{display:flex;flex-direction:column;gap:28px}.td-dial-col{order:-1;width:100%}.td-dial{max-width:460px}.td-p,.td-p1,.td-p3{flex-direction:row;align-items:flex-start;text-align:left;gap:16px;width:100%;max-width:560px;margin:0 auto;padding:20px;border-radius:20px;background:#fff;border:1px solid #E3E6EF;box-sizing:border-box}.td-p1 p{margin-left:0}.td-p p{max-width:none}.td-p h3,.td-p3 h3{font-size:20px}.td-p3{margin-top:16px}.td-p3>div{display:block}.td-p3 p{margin-top:6px}.td-ic,.td-p3 .td-ic{width:44px;height:44px;border-radius:13px}.td-ic svg{width:20px;height:20px}}
-@media (max-width:640px){.td-under{position:static;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px}.td-proof{position:static;width:auto;font-size:13px;color:#1f8a5b}.td-mk{position:absolute;left:0;right:0;top:0;aspect-ratio:1}.td-mk li{font-size:11.5px}.td-mk .m1{left:20%;top:32.3%}.td-mk .m2{left:78%;top:29.5%}.td-mk .m3{left:81%;top:57.7%}.td-mk .m4{left:68.9%;top:80.7%}.td-mk .m5{left:20.5%;top:67.6%}}
+@media (max-width:640px){.td-mk{position:absolute;left:0;right:0;top:0;aspect-ratio:1}.td-mk li{font-size:11.5px}.td-mk .m1{left:20%;top:32.3%}.td-mk .m2{left:78%;top:29.5%}.td-mk .m3{left:81%;top:57.7%}.td-mk .m4{left:68.9%;top:80.7%}.td-mk .m5{left:20.5%;top:67.6%}}
 @media (prefers-reduced-motion:reduce){.td-dial *,.td-dial *::before{animation:none!important}}
 
   .trust-head{text-align:center;max-width:720px;margin:0 auto 56px}.trust .trust-head .trust-safe{margin-top:12px;font-size:16.5px;font-weight:700;color:var(--gold-light,#E3B62F);text-wrap:balance;max-width:38ch;margin-inline:auto}@media (max-width:430px){.trust .trust-head .trust-safe{font-size:15px;margin-top:10px}}
@@ -4819,21 +4816,21 @@ body.op-lock{overflow:hidden}
   .hero{border-radius:clamp(18px,1.6vw,28px) clamp(18px,1.6vw,28px) 0 0}
   @media (max-width:820px){.hero-shell::before,.shell-code,.shell-tape{display:none}.hero{border-radius:0}}
 
-.nav-right .nav-mini{display:none}
+
 @media (max-width:640px){
-  .nav-right .nav-mini{display:inline-flex;background:var(--gold);color:var(--ink);border:1px solid var(--gold);white-space:nowrap;padding:10px 13px;font-size:13px;font-weight:700;flex:none}
-  .nav-right .nav-mini:hover{background:var(--gold-light);border-color:var(--gold-light)}
+  
+  
   .nav-right .lang #langCode{display:none}
   .nav-right .lang{padding:9px 10px;gap:0}
 }
 @media (max-width:430px){
   .nav-right .lang-wrap{display:none}
-  .nav-right .nav-mini{padding:9px 11px;font-size:12.5px}
+  
   .nav-right .btn-outline.js-login{padding:9px 12px;font-size:12.5px;flex:none}
   .nav .logo{font-size:21px}
 }
 @media (max-width:375px){
-  .nav-right .nav-mini{padding:8px 10px;font-size:12px}
+  
   .nav-right .btn-outline.js-login{padding:8px 9px;font-size:11.5px}
   .nav .logo{font-size:19px;gap:6px}
   .nav .logo .mark{width:22px;height:22px}
@@ -4902,7 +4899,6 @@ body.op-lock{overflow:hidden}
     <div class="trust-head">
       <h2 class="section-title trust-title" data-i18n="trust.title">Your money, working 24/7</h2>
       <p data-i18n="trust.sub">Automate your trading and investments with proven strategies.</p>
-      <p class="trust-safe" data-i18n="trust.safe">Your money stays with your broker. FTM only places the trades.</p>
     </div>
     <div class="td-grid">
       <div class="td-p td-p1"><span class="td-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><h3 data-i18n="trust.c1">Verified Performance</h3><p>Every result published, drawdown included.</p></div></div>
@@ -4910,7 +4906,7 @@ body.op-lock{overflow:hidden}
         <div class="td-dial" id="tdDial">
           <div class="td-face"><svg class="td-svg" viewBox="0 0 520 520" role="img" aria-label="24/7 FTM MACHINE"><circle cx="260" cy="260" r="260" fill="#0B1440"/><circle cx="260" cy="260" r="236" fill="none" stroke="#5B7CFA" stroke-width="7" stroke-linecap="round" stroke-dasharray="556 1483" transform="rotate(240 260 260)"/><circle cx="260" cy="260" r="226" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-linecap="round" stroke-dasharray="532 1420" transform="rotate(-90 260 260)"/><circle cx="260" cy="260" r="236" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-dasharray="556 1483" transform="rotate(30 260 260)"/><circle cx="260" cy="260" r="226" fill="none" stroke="#E5323E" stroke-width="7" stroke-linecap="round" stroke-dasharray="532 1420" transform="rotate(105 260 260)"/><circle cx="260" cy="260" r="208" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10" stroke-dasharray="2 52.45" transform="rotate(-90.3 260 260)"/><circle cx="260" cy="260" r="208" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="14" stroke-dasharray="3 323.7" transform="rotate(-90.4 260 260)"/><defs><path id="tdArcT" d="M 16 260 A 244 244 0 1 1 504 260 A 244 244 0 1 1 16 260"/><path id="tdArcB" d="M 8.5 260 A 251.5 251.5 0 1 0 511.5 260 A 251.5 251.5 0 1 0 8.5 260"/></defs><g class="td-zone" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1.2"><text fill="#5B7CFA"><textPath href="#tdArcT" startOffset="35.42%" text-anchor="middle">Sydney</textPath></text><text fill="#2EC4B6"><textPath href="#tdArcT" startOffset="43.75%" text-anchor="middle">Tokyo</textPath></text><text fill="#FFFFFF"><textPath href="#tdArcB" startOffset="22.92%" text-anchor="middle">London</textPath></text><text fill="#E5323E"><textPath href="#tdArcB" startOffset="12.5%" text-anchor="middle">New York</textPath></text></g><g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="rgba(255,255,255,.6)"><text x="260" y="78" text-anchor="middle">00:00</text><text x="446" y="265" text-anchor="end">06:00</text><text x="260" y="452" text-anchor="middle">12:00</text><text x="74" y="265">18:00</text></g><g class="td-gear"><circle cx="260" cy="260" r="160" fill="none" stroke="rgba(227,182,47,.28)" stroke-width="10" stroke-dasharray="7 9"/></g><g class="td-hand"><circle cx="260" cy="260" r="100" fill="none" stroke="rgba(227,182,47,.10)" stroke-width="200" stroke-dasharray="70 558" transform="rotate(-130 260 260)"/><line x1="260" y1="260" x2="260" y2="46" stroke="#E3B62F" stroke-width="3" stroke-linecap="round"/><circle cx="260" cy="30" r="10" fill="#E3B62F"/></g><circle cx="260" cy="260" r="146" fill="#0E1A52"/><clipPath id="tdIn"><circle cx="260" cy="260" r="146"/></clipPath><g clip-path="url(#tdIn)"><path d="M150 376 L184 362 L210 366 L238 344 L264 350 L292 322 L320 326 L370 282 L370 410 L150 410 Z" fill="rgba(46,204,113,.10)"/><path class="td-rise" d="M150 376 L184 362 L210 366 L238 344 L264 350 L292 322 L320 326 L370 282" fill="none" stroke="#2ECC71" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="td-pulse" cx="370" cy="282" r="6" fill="#2ECC71"/></g></svg>
           <div class="td-core"><span class="td-auto">Automatic</span><b>24/7</b><span class="td-brand">FTM MACHINE</span></div></div>
-          <div class="td-under"><p class="td-proof">7 of 7 years in profit</p>
+          <div class="td-under"><p class="td-proof"><b>7 of 7</b><span>Years in profit</span></p>
           <ul class="td-mk"><li class="m1">Gold</li><li class="m2">Forex</li><li class="m3">Crypto</li><li class="m4">Stocks</li><li class="m5">Indices</li></ul></div>
         </div>
       </div>
@@ -4979,7 +4975,7 @@ body.op-lock{overflow:hidden}
   <div class="container busy-txt">
     <h2>Automated trading and investment profitable across Gold, Crypto, Stocks, Forex, and Indices since 2020.</h2>
     <p>No 4 a.m. signals to chase, unlike copy trading</p>
-    <a class="btn btn-red js-start busy-cta" href="#get-started" data-i18n="btn.start">Create your account</a>
+    <button type="button" class="btn btn-red js-signup busy-cta" data-i18n="btn.start">Create your account</button>
   </div>
   <ul class="busy-strip"><li>Every trade on our website</li><li>Every year in profit (backtest)</li><li>24/7, nothing to install</li></ul>
   <div class="busy-chart auto" hidden><div class="container"></div></div>
@@ -5323,7 +5319,7 @@ body.op-lock{overflow:hidden}
         </div>
         <div class="lt-cta">
           <a class="btn btn-gold compound-cta" href="/performance.html">Open performance</a>
-          <a class="btn btn-red js-start" href="#get-started" data-i18n="btn.start">Create your account</a>
+          <button type="button" class="btn btn-red js-signup" data-i18n="btn.start">Create your account</button>
         </div>
         <p class="compound-note">Move the sliders to see how a balance could grow.</p>
       </div>
@@ -5530,7 +5526,7 @@ body.op-lock{overflow:hidden}
   <div class="container">
     <h2 data-i18n="allday.title">Awake all day</h2>
     <p>FTM MACHINE trades 24/7. Markets never sleep, and neither does FTM.</p>
-    <a class="btn btn-red js-start" href="#get-started" data-i18n="btn.start">Create your account</a>
+    <button type="button" class="btn btn-red js-signup" data-i18n="btn.start">Create your account</button>
   </div>
 </section>
 
@@ -5538,7 +5534,7 @@ body.op-lock{overflow:hidden}
 <section class="reviews">
   <div class="container">
     <h2 class="section-title" data-i18n="reviews.title">What our customers say</h2>
-    <div class="tp-rate"><a class="tp-btn" href="https://www.trustpilot.com/evaluate/ftmwealthnation.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg><span>Rate us on Trustpilot</span></a><p>Using FTM? Tell others how it works for you.</p><p class="tp-gate" id="tpGate" hidden>Reviews on Trustpilot are written by FTM members. Create your account first, then write your review. <a class="tp-go" href="#get-started">Create your account</a></p></div>
+    <div class="tp-rate"><a class="tp-btn" href="https://www.trustpilot.com/evaluate/ftmwealthnation.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg><span>Rate us on Trustpilot</span></a><p>Using FTM? Tell others how it works for you.</p><p class="tp-gate" id="tpGate" hidden>Reviews on Trustpilot are written by FTM members. Create your account first, then write your review. <button type="button" class="tp-go js-signup">Create your account</button></p></div>
   </div>
   <div class="marquee" id="reviewMarquee"><div class="marquee-track"><div class="review rv-real" data-real="trustpilot"><div class="rv-stars" role="img" aria-label="5 out of 5 stars on Trustpilot"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i></div><p><b>"Very good website"</b> "Very good website, user friendly and perfect for investing."</p><div class="who"><i style="background:#00b67a"></i><div><b>Chiagozie U. <span aria-hidden="true">🇳🇬</span></b><small>Trustpilot review · 21 November 2026</small></div><a class="rv-link" href="https://www.trustpilot.com/reviews/6b05fe8de3cab64a37969245" target="_blank" rel="noopener">Read it on Trustpilot</a></div></div><div class="review"><p>"Deposits and withdrawals are smooth, and support actually replies at 2am. That matters when you trade indices overnight."</p><div class="who"><i style="background:#1F3A93"></i><div><b>Lukas B.</b></div></div></div><div class="review"><p>"I started on the demo account and moved to live within a week. The learning material got me there."</p><div class="who"><i style="background:#D4AF37"></i><div><b>Priya S.</b></div></div></div><div class="review"><p>"Execution is fast and I've never had a requote on gold. Solid trading conditions."</p><div class="who"><i style="background:#2fa66b"></i><div><b>Mateo R.</b></div></div></div><div class="review"><p>"The daily account statements and transparent fees are why I recommend FTM to friends."</p><div class="who"><i style="background:#F7931A"></i><div><b>Chloé D.</b></div></div></div><div class="review"><p>"FTM MACHINE has run on my account for eight months. I check the dashboard, not the charts."</p><div class="who"><i style="background:#60A5FA"></i><div><b>Tunde A.</b></div></div></div><div class="review"><p>"The 5-year plan paid for itself in the first quarter. Best decision I made this year."</p><div class="who"><i style="background:#A855F7"></i><div><b>Yuki T.</b></div></div></div><div class="review"><p>"Knowing my maximum risk before every trade is what sold me. No surprises, no drama."</p><div class="who"><i style="background:#14B8A6"></i><div><b>Sofia M.</b></div></div></div><div class="review"><p>"Onboarding took a day. I connected my MT5 account and the machine was live by evening."</p><div class="who"><i style="background:#EC4899"></i><div><b>Daniel K.</b></div></div></div><div class="review"><p>"Support walked me through the risk profiles patiently. I'm on Balanced and sleeping well."</p><div class="who"><i style="background:#E8B923"></i><div><b>Fatima Z.</b></div></div></div><div class="review"><p>"Switched from manual trading to FTM MACHINE in March. My equity curve finally looks like a staircase, not a rollercoaster."</p><div class="who"><i style="background:#E5323E"></i><div><b>Kwame N.</b></div></div></div><div class="review"><p>"The risk profile explanation was the clearest I've seen from any broker or bot provider."</p><div class="who"><i style="background:#1F3A93"></i><div><b>Elena V.</b></div></div></div><div class="review"><p>"I run the Conservative profile on a small account. Slow, steady, and I've never had a margin call."</p><div class="who"><i style="background:#D4AF37"></i><div><b>Hassan I.</b></div></div></div><div class="review"><p>"Withdrew my first profits after six weeks. It landed in my bank the next business day."</p><div class="who"><i style="background:#2fa66b"></i><div><b>Nadia P.</b></div></div></div><div class="review"><p>"Their support team speaks my language, literally. Got help in Portuguese at midnight."</p><div class="who"><i style="background:#F7931A"></i><div><b>Rafael C.</b></div></div></div><div class="review"><p>"I like that I can pause the machine before big news events with one tap."</p><div class="who"><i style="background:#60A5FA"></i><div><b>Mei L.</b></div></div></div><div class="review"><p>"Signed up through the affiliate programme too. Now my community earns while they trade."</p><div class="who"><i style="background:#A855F7"></i><div><b>Obi E.</b></div></div></div><div class="review"><p>"The dashboard shows exactly what's open and why. No black box feeling."</p><div class="who"><i style="background:#14B8A6"></i><div><b>Ingrid H.</b></div></div></div><div class="review"><p>"Gold trades are where FTM MACHINE shines. Consistent entries, tight stops."</p><div class="who"><i style="background:#EC4899"></i><div><b>Arjun M.</b></div></div></div><div class="review"><p>"Onboarding video, a quick call, and I was live. Simplest setup I've done."</p><div class="who"><i style="background:#E8B923"></i><div><b>Leila A.</b></div></div></div><div class="review"><p>"Two years in, still on the same annual plan. Renewed without thinking twice."</p><div class="who"><i style="background:#E5323E"></i><div><b>Marco F.</b></div></div></div><div class="review"><p>"The drawdown they publish matches what I see on my own account. That honesty matters."</p><div class="who"><i style="background:#1F3A93"></i><div><b>Zanele M.</b></div></div></div><div class="review"><p>"I was sceptical about auto trading. FTM changed my mind with transparency, not promises."</p><div class="who"><i style="background:#D4AF37"></i><div><b>Piotr W.</b></div></div></div><div class="review"><p>"Balanced profile, 10k start, and I'm ahead every quarter so far."</p><div class="who"><i style="background:#2fa66b"></i><div><b>Sana R.</b></div></div></div><div class="review"><p>"Their FTM MT5 setup was seamless with my existing broker account."</p><div class="who"><i style="background:#F7931A"></i><div><b>Diego S.</b></div></div></div><div class="review"><p>"Love that the machine trades while I sleep and I wake up to a summary."</p><div class="who"><i style="background:#60A5FA"></i><div><b>Aisha B.</b></div></div></div><div class="review"><p>"The 5-year plan felt like a big commitment until I did the maths. It's under 70 a month."</p><div class="who"><i style="background:#A855F7"></i><div><b>Tom G.</b></div></div></div><div class="review"><p>"Crypto weekends used to stress me. Now FTM MACHINE handles them and I go hiking."</p><div class="who"><i style="background:#14B8A6"></i><div><b>Hana K.</b></div></div></div><div class="review"><p>"No withdrawal credentials asked for, ever. That's why I trusted them with my account."</p><div class="who"><i style="background:#EC4899"></i><div><b>Samuel O.</b></div></div></div><div class="review"><p>"Recommended FTM to my brother. He's on Growth and loving it."</p><div class="who"><i style="background:#E8B923"></i><div><b>Valeria T.</b></div></div></div><div class="review rv-real" data-real="trustpilot"><div class="rv-stars" role="img" aria-label="5 out of 5 stars on Trustpilot"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.5-5.4 4.6 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.4l7.1-.5z"/></svg></i></div><p><b>"Very good website"</b> "Very good website, user friendly and perfect for investing."</p><div class="who"><i style="background:#00b67a"></i><div><b>Chiagozie U. <span aria-hidden="true">🇳🇬</span></b><small>Trustpilot review · 21 November 2026</small></div><a class="rv-link" href="https://www.trustpilot.com/reviews/6b05fe8de3cab64a37969245" target="_blank" rel="noopener">Read it on Trustpilot</a></div></div><div class="review"><p>"Deposits and withdrawals are smooth, and support actually replies at 2am. That matters when you trade indices overnight."</p><div class="who"><i style="background:#1F3A93"></i><div><b>Lukas B.</b></div></div></div><div class="review"><p>"I started on the demo account and moved to live within a week. The learning material got me there."</p><div class="who"><i style="background:#D4AF37"></i><div><b>Priya S.</b></div></div></div><div class="review"><p>"Execution is fast and I've never had a requote on gold. Solid trading conditions."</p><div class="who"><i style="background:#2fa66b"></i><div><b>Mateo R.</b></div></div></div><div class="review"><p>"The daily account statements and transparent fees are why I recommend FTM to friends."</p><div class="who"><i style="background:#F7931A"></i><div><b>Chloé D.</b></div></div></div><div class="review"><p>"FTM MACHINE has run on my account for eight months. I check the dashboard, not the charts."</p><div class="who"><i style="background:#60A5FA"></i><div><b>Tunde A.</b></div></div></div><div class="review"><p>"The 5-year plan paid for itself in the first quarter. Best decision I made this year."</p><div class="who"><i style="background:#A855F7"></i><div><b>Yuki T.</b></div></div></div><div class="review"><p>"Knowing my maximum risk before every trade is what sold me. No surprises, no drama."</p><div class="who"><i style="background:#14B8A6"></i><div><b>Sofia M.</b></div></div></div><div class="review"><p>"Onboarding took a day. I connected my MT5 account and the machine was live by evening."</p><div class="who"><i style="background:#EC4899"></i><div><b>Daniel K.</b></div></div></div><div class="review"><p>"Support walked me through the risk profiles patiently. I'm on Balanced and sleeping well."</p><div class="who"><i style="background:#E8B923"></i><div><b>Fatima Z.</b></div></div></div><div class="review"><p>"Switched from manual trading to FTM MACHINE in March. My equity curve finally looks like a staircase, not a rollercoaster."</p><div class="who"><i style="background:#E5323E"></i><div><b>Kwame N.</b></div></div></div><div class="review"><p>"The risk profile explanation was the clearest I've seen from any broker or bot provider."</p><div class="who"><i style="background:#1F3A93"></i><div><b>Elena V.</b></div></div></div><div class="review"><p>"I run the Conservative profile on a small account. Slow, steady, and I've never had a margin call."</p><div class="who"><i style="background:#D4AF37"></i><div><b>Hassan I.</b></div></div></div><div class="review"><p>"Withdrew my first profits after six weeks. It landed in my bank the next business day."</p><div class="who"><i style="background:#2fa66b"></i><div><b>Nadia P.</b></div></div></div><div class="review"><p>"Their support team speaks my language, literally. Got help in Portuguese at midnight."</p><div class="who"><i style="background:#F7931A"></i><div><b>Rafael C.</b></div></div></div><div class="review"><p>"I like that I can pause the machine before big news events with one tap."</p><div class="who"><i style="background:#60A5FA"></i><div><b>Mei L.</b></div></div></div><div class="review"><p>"Signed up through the affiliate programme too. Now my community earns while they trade."</p><div class="who"><i style="background:#A855F7"></i><div><b>Obi E.</b></div></div></div><div class="review"><p>"The dashboard shows exactly what's open and why. No black box feeling."</p><div class="who"><i style="background:#14B8A6"></i><div><b>Ingrid H.</b></div></div></div><div class="review"><p>"Gold trades are where FTM MACHINE shines. Consistent entries, tight stops."</p><div class="who"><i style="background:#EC4899"></i><div><b>Arjun M.</b></div></div></div><div class="review"><p>"Onboarding video, a quick call, and I was live. Simplest setup I've done."</p><div class="who"><i style="background:#E8B923"></i><div><b>Leila A.</b></div></div></div><div class="review"><p>"Two years in, still on the same annual plan. Renewed without thinking twice."</p><div class="who"><i style="background:#E5323E"></i><div><b>Marco F.</b></div></div></div><div class="review"><p>"The drawdown they publish matches what I see on my own account. That honesty matters."</p><div class="who"><i style="background:#1F3A93"></i><div><b>Zanele M.</b></div></div></div><div class="review"><p>"I was sceptical about auto trading. FTM changed my mind with transparency, not promises."</p><div class="who"><i style="background:#D4AF37"></i><div><b>Piotr W.</b></div></div></div><div class="review"><p>"Balanced profile, 10k start, and I'm ahead every quarter so far."</p><div class="who"><i style="background:#2fa66b"></i><div><b>Sana R.</b></div></div></div><div class="review"><p>"Their FTM MT5 setup was seamless with my existing broker account."</p><div class="who"><i style="background:#F7931A"></i><div><b>Diego S.</b></div></div></div><div class="review"><p>"Love that the machine trades while I sleep and I wake up to a summary."</p><div class="who"><i style="background:#60A5FA"></i><div><b>Aisha B.</b></div></div></div><div class="review"><p>"The 5-year plan felt like a big commitment until I did the maths. It's under 70 a month."</p><div class="who"><i style="background:#A855F7"></i><div><b>Tom G.</b></div></div></div><div class="review"><p>"Crypto weekends used to stress me. Now FTM MACHINE handles them and I go hiking."</p><div class="who"><i style="background:#14B8A6"></i><div><b>Hana K.</b></div></div></div><div class="review"><p>"No withdrawal credentials asked for, ever. That's why I trusted them with my account."</p><div class="who"><i style="background:#EC4899"></i><div><b>Samuel O.</b></div></div></div><div class="review"><p>"Recommended FTM to my brother. He's on Growth and loving it."</p><div class="who"><i style="background:#E8B923"></i><div><b>Valeria T.</b></div></div></div></div></div>
 </section>
@@ -5586,7 +5582,7 @@ body.op-lock{overflow:hidden}
   <span class="tile face f1" style="left:4%;top:10%"><img src="/faces/1.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f2" style="left:13%;top:43%"><img src="/faces/2.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f3" style="left:5%;bottom:9%"><img src="/faces/3.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f4" style="left:21%;bottom:4%"><img src="/faces/4.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f5" style="left:20%;top:5%"><img src="/faces/5.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f6" style="right:4%;top:12%"><img src="/faces/6.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f7" style="right:13%;top:45%"><img src="/faces/7.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f8" style="right:5%;bottom:7%"><img src="/faces/8.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f9" style="right:21%;bottom:5%"><img src="/faces/9.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span><span class="tile face f10" style="right:20%;top:4%"><img src="/faces/10.webp" alt="" width="104" height="104" loading="lazy" decoding="async"></span>
   <div class="container">
     <h2>Join other people worldwide</h2>
-    <a class="btn btn-dark js-start" href="#get-started" data-i18n="btn.start">Create your account</a>
+    <button type="button" class="btn btn-dark js-signup" data-i18n="btn.start">Create your account</button>
   </div>
 </section>
 </main>
@@ -10083,28 +10079,6 @@ html.ed-playing{overflow:hidden}
     return;
   }
   if(document.readyState==='complete') setTimeout(load,0); else window.addEventListener('load',function(){ setTimeout(load,0); });
-})();
-</script>
-<script>
-(function(){
-  var bar=document.querySelector('.nav'), mini=document.querySelector('.nav-mini');
-  if(!bar||!mini) return;
-  var L=mini.querySelector('.nm-l'), S=mini.querySelector('.nm-s'), last=null;
-  if(!L||!S) return;
-  function edge(){ var b=bar.querySelector('.burger')||bar.querySelector('.nav-right'); return b?b.getBoundingClientRect().right:0; }
-  function fit(){
-    var room=document.documentElement.clientWidth-6;
-    L.hidden=false; S.hidden=true;
-    if(edge()>room){ L.hidden=true; S.hidden=false; }
-    if(edge()>room){ mini.hidden=true; } else { mini.hidden=false; }
-    last=room;
-  }
-  var busy=false;
-  function run(){ if(busy) return; busy=true; try{ fit(); }catch(e){} setTimeout(function(){ busy=false; },120); }
-  run();
-  addEventListener('resize',run);
-  if(window.ResizeObserver){ var ro=new ResizeObserver(run); ro.observe(bar); }
-  setTimeout(run,600); setTimeout(run,2000);
 })();
 </script>
 <script src="/live.js?v=1" defer></script>
