@@ -32,6 +32,31 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - CI was failing every morning between 08:00 and 09:59, 19 December 2026
+
+Found by the health check at the top of this run, which is the first one in weeks to happen during that
+hour. The 30-account statistics fuzz is started from the clock:
+
+    FUZZ_TZ=${Z[$(( $(date +%H) % 6 ))]} node .github/tests/stats-fuzz.js 30 $(( $(date +%j) % 97 + 1 ))
+
+`date +%H` is zero-padded, and bash reads a leading zero as octal, so at 08:xx and 09:xx the whole step
+died before the test ran: `09: value too great for base (error token is "09")`. Any push in those two
+hours turned CI red and mailed the owner "Run failed", which he has asked twice never to receive.
+
+The day-of-year was wrong rather than fatal, and had been all year: `019` was read as octal 17, so the
+fuzz seed was off on every zero-padded day, and on days 080-099 (21 March to 8 April) it would have
+failed outright too.
+
+Fixed by forcing base ten, `10#$(date +%H)` and `10#$(date +%j)`. Checked every padded case (00, 07, 08,
+09, 10, 23 against 008, 019, 080, 099, 365): all 30 compute, and the seed is now the real day number.
+The line itself was then run at 09:xx: 6,733 checks on 30 accounts, ALL STATISTICS OK.
+
+Worth remembering: two other tests failed in that same run (sticky-cta, signup-e2e) and neither was
+real. Both are timing assertions - "appears after the first screen" waits 500 ms, "shows at once" wants
+under 1000 ms and read 1057 - and both failed only because this session was running extra browsers
+beside the suite. sticky-cta passed 6 times out of 6 alone on this commit and 6 out of 6 on the one
+before it. Never judge a timing test while something else is using the CPU.
+
 ## DONE - 49 translated pages that no search engine could find, 19 December 2026
 
 The site is translated into 49 languages. Every one of them is advertised to Google in sitemap.xml

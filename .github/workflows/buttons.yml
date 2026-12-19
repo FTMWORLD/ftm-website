@@ -213,5 +213,5 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/announce-once.js
           bash .github/tests/retry-flake.sh node .github/tests/no-free-word.js
           bash .github/tests/retry-flake.sh node .github/tests/greet-name.js
-          Z=(Europe/Berlin America/New_York Asia/Kolkata Pacific/Auckland Africa/Lagos Asia/Tokyo); FUZZ_TZ=${Z[$(( $(date +%H) % 6 ))]} node .github/tests/stats-fuzz.js 30 $(( $(date +%j) % 97 + 1 ))
+          Z=(Europe/Berlin America/New_York Asia/Kolkata Pacific/Auckland Africa/Lagos Asia/Tokyo); FUZZ_TZ=${Z[$(( 10#$(date +%H) % 6 ))]} node .github/tests/stats-fuzz.js 30 $(( 10#$(date +%j) % 97 + 1 ))
           bash .github/tests/retry-flake.sh node .github/tests/stats-fuzz.js 4 5
