@@ -1310,3 +1310,7 @@ once tickers, formulas and market names are set aside. A visitor reading the hom
 49 languages taps "see every trade" and lands on English. This is the largest conversion hole we can still
 close ourselves, and it must be done in one clear run: a half-translated proof page is worse than an
 English one. The hreflang and sitemap gap recorded on 18 December is the second half of the same job.
+
+### 19 Dec 2026 (owner)
+- Home page: the gold Open account beside Log in is gone on a phone (two buttons left: Log in and Create your account); the two chooser buttons are named Get started; every Create your account (9 of them) opens the e-mail form itself, measured on laptop and phone with ftm-app.js blocked. Why: three identical calls to action and a chooser between the visitor and the form both cost sign-ups. Measure: sign-ups by source in the staff console.
+- The trust head lost a line of text and the 24/7 watch carries "7 of 7 / Years in profit" inside it.

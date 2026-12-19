@@ -1358,5 +1358,9 @@
  {
   "on": "2026-12-19",
   "what": "The caption under the big figure on the trust engine now balances its two lines on a phone instead of leaving the year alone at the end, and the whole page is checked on a 360 and a 390 pixel phone before every release."
+ },
+ {
+  "date": "2026-12-19",
+  "text": "The home page now shows two buttons on a phone instead of three, and Create your account opens the e-mail form straight away instead of asking first how you would like to join. The 24/7 watch carries its own proof inside it, and the line of text above it is gone."
  }
 ]
