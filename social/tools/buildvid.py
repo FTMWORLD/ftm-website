@@ -54,11 +54,13 @@ if os.environ.get('SFX'):
 open(os.path.join(D, 'mix.py'), 'w').write(mix)
 lines = [['hook', day['open']]] + day['scenes']
 # owner 1 Dec 2026: every video ends with our signature: "FTM Wealth Nation. Invest today, secure tomorrow." (graphic = base.html SCN.sig; NOSIG=1 skips)
-if not os.environ.get('NOSIG') and not any(a == 'sig' for a, b in lines): lines.append(['sig', 'FTM Wealth Nation. Invest today, secure tomorrow.'])
+if not os.environ.get('NOSIG') and not any(l[0] == 'sig' for l in lines): lines.append(['sig', 'FTM Wealth Nation. Invest today, secure tomorrow.'])
 # VO_KEEP=1: a line whose text is unchanged since the last build keeps its recorded voice (owner 1 Dec: change one line, keep the others exactly as heard)
 try: OLDVO = {x['id']: x['vo'] for x in json.load(open(os.path.join(D, 'script.json')))} if os.environ.get('VO_KEEP') else {}
 except Exception: OLDVO = {}
-json.dump([{'id': a, 'vo': b, 'see': ''} for a, b in lines], open(os.path.join(D, 'script.json'), 'w'), indent=1)
+# A line may carry a third item: what the SCREEN shows while that line is spoken. The voice has to say a figure the
+# way a person says it ("plus 6 point 45 percent"); the caption must not print it that way (19 December 2026).
+json.dump([{'id': l[0], 'vo': l[1], 'see': (l[2] if len(l) > 2 else '')} for l in lines], open(os.path.join(D, 'script.json'), 'w'), indent=1)
 T = os.environ.get('TTS_DIR', '/tmp/claude-0/-home-user-ftm-website/bf2cab86-488a-5b85-ae97-884fa7cab310/scratchpad/tts')
 import soundfile as sf
 k = None
@@ -155,7 +157,7 @@ def heard(wav, said):
     if wps > 4.2: why.append('rushed (%.1f words/s)' % wps)
     return not why, '; '.join(why), (0 if miss else 1) + lo - max(0, wps - 4.2) * .2
 OWN = os.environ.get('OWN_VO')  # owner 22 Nov: folder of the owner's own recordings, one <scene id>.wav each
-for sid, vo in lines:
+for sid, vo in [(l[0], l[1]) for l in lines]:
     txt = re.sub(r'\b([Ll])ive (your|their|our|his|her|the|life|lives|well|it|a|more)\b', r'\1iv \2', vo)  # owner 22 Nov: verb 'live' = /lɪv/, not 'lyve'
     # owner 23 Nov ("where Nvidia lives" was read with a long i): verbs the voice engine reads wrongly are respelled for the voice only
     txt = re.sub(r'\b([A-Z][A-Za-z0-9]+|it|he|she|money|nobody|everyone|who|that) lives\b', r'\1 livs', txt)
@@ -226,7 +228,13 @@ for sid, vo in lines:
         open(wav, 'wb').write(_best[1])
         # owner 3 Dec 2026 ("speak a little bit faster"): eleven_v3 has no speed setting, so every line is sped up here
         # without changing the pitch (VO_TEMPO, default 1.12; 1 = as recorded)
-        _tp = float(os.environ.get('VO_TEMPO', '1.12'))
+        # owner 19 Dec 2026 ("the voicing also seems still very AI... I like the way it is fast, okay, but not too fast...
+        # especially towards the end of it when you said FTM nation, invest today, secure tomorrow. That style really
+        # sounded AI"): ONE speed stretched over every line is what makes it machine-made - a person speeds through the
+        # middle of a thought and slows at its end. VO_TEMPO_BY="sig:1.0,cta:1.05" gives a line its own speed; by default
+        # the signature is left exactly as recorded, never stretched.
+        _by = dict(x.split(':') for x in os.environ.get('VO_TEMPO_BY', 'sig:1.0').split(',') if ':' in x)
+        _tp = float(_by.get(sid, os.environ.get('VO_TEMPO', '1.12')))
         if abs(_tp - 1) > .001:
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', 'atempo=%.3f' % _tp, '-ac', '1', '-ar', '24000', wav + '.t.wav'], check=True, timeout=120, stdin=subprocess.DEVNULL); os.replace(wav + '.t.wav', wav)
         if not _best[2] and not os.environ.get('VOICE_OK'): raise SystemExit('STOP: line %s is still unclear after 4 takes (%s). Reword it: a few more words, no run-together sounds (VOICE_OK=1 only after listening).' % (sid, _best[3]))
@@ -251,7 +259,7 @@ subprocess.run(['node', 'frames.js', 'full'], cwd=D, env=dict(env, OUT='video.mp
 # match, and nothing said a word. A finished video must be long enough to hold every line the voice recorded.
 _t = json.load(open(os.path.join(D, 'video.mp4.timing.json')))
 _want, _got = sum(durs), float(_t.get('TOTAL') or 0)
-_missing = [a for a, b in lines if a not in (_t.get('ids') or [])]
+_missing = [l[0] for l in lines if l[0] not in (_t.get('ids') or [])]
 if _missing or _got < _want:
     raise SystemExit('RENDER SHORT: %.1f s rendered, %.1f s of voice recorded%s. The video lost scenes; build it again.'
                      % (_got, _want, '; scenes missing: ' + ' '.join(_missing) if _missing else ''))

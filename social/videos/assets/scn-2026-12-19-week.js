@@ -9,6 +9,13 @@
    above the caption card (#cap, top 1330). */
 const DEC = window.DEC || /*__DEC__*/[];
 const WEEKPCT = window.WEEKPCT || 0, MTD = window.MTD || 0, FLOAT = window.FLOAT || 0;
+/* Owner, 19 Dec: "around the middle of the video you could show something... buys and sells, how much you made
+   from buy trades and how much from sell trades... or the pair we traded". SIDE and MKTS are that, taken from the
+   week's own closed trades: each trade's % on the balance at that moment, chained inside its group, exactly as
+   social/tools/render.js groups them. Percentages only, no money, no lot size, no entry time, and never the whole
+   trade list - the full list stays on the website, which is where we want the person to go. */
+const SIDE = window.SIDE || /*__SIDE__*/{BUY:{n:0,pct:0},SELL:{n:0,pct:0}};
+const MKTS = window.MKTS || /*__MKTS__*/[];
 
 const CUM = (() => { let f = 1, o = []; DEC.forEach(([d, p]) => { f *= 1 + p / 100; o.push([d, (f - 1) * 100]); }); return o; })();
 const LOWI = CUM.reduce((b, x, i) => (x[1] < CUM[b][1] ? i : b), 0);
@@ -96,6 +103,30 @@ const SCN = {
     const g = ease(t / 1.2);
     return board(t) + curve(CUM.length - 1, t, { zero: 1 }) + PANEL('THIS WEEK', fmt(WEEKPCT * g), '#2fbf71') +
       UNDER(`${fmt(LOW)} to ${fmt(MTD)} this month.`, ease((t - 1.2) / .5)) + '</svg>';
+  },
+  side(t) {
+    const g = ease(t / 1.0), card = (x, kick, v, n, col) => {
+      const h = 236, w = 368;
+      return `<g transform="translate(${x},470)"><rect x="${-w / 2}" y="-118" width="${w}" height="${h}" rx="30" fill="#0b1640" stroke="${col}" stroke-width="4" opacity=".96"/>
+       <text x="0" y="-56" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="${col}" letter-spacing="5">${kick}</text>
+       <text x="0" y="40" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${Math.abs(v) >= 10 ? 76 : 86}" fill="${col}">${fmt(v * g)}</text>
+       <text x="0" y="90" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#aeb7dc">${n} trades</text></g>`;
+    };
+    return board(t) + curve(CUM.length - 1, t, {}) +
+      card(296, 'SELLS', SIDE.SELL.pct, SIDE.SELL.n, SIDE.SELL.pct >= 0 ? '#2fbf71' : '#ff6b74') +
+      card(784, 'BUYS', SIDE.BUY.pct, SIDE.BUY.n, SIDE.BUY.pct >= 0 ? '#2fbf71' : '#ff6b74') +
+      UNDER(SIDE.SELL.n + SIDE.BUY.n + ' trades. Same rules on both sides.', ease((t - .9) / .5)) + '</svg>';
+  },
+  mkts(t) {
+    const rows = MKTS.slice(0, 3).map((m, i) => {
+      const p = ease((t - i * .45) / .5), y = 390 + i * 86, col = m.pct >= 0 ? '#2fbf71' : '#ff6b74';
+      return `<g opacity="${p}" transform="translate(0,${(1 - p) * 18})">
+        <rect x="112" y="${y - 44}" width="736" height="72" rx="20" fill="#0b1640" stroke="rgba(227,182,47,.45)" stroke-width="2"/>
+        <text x="140" y="${y + 4}" font-family="Inter" font-weight="800" font-size="40" fill="#fff">${m.market} · ${m.dir}</text>
+        <text x="820" y="${y + 4}" text-anchor="end" font-family="Inter" font-weight="900" font-size="44" fill="${col}">${fmt(m.pct)}</text></g>`;
+    }).join('');
+    return board(t) + curve(CUM.length - 1, t, {}) + rows +
+      `<text x="540" y="700" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#E3B62F" opacity="${ease((t - 1.3) / .5)}">Every trade is on our website.</text>` + '</svg>';
   },
   flo(t) {
     const g = ease(t / 1.2);
