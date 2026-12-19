@@ -32,6 +32,28 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the join funnel ended on "Client log in", 19 December 2026
+
+A visitor with no account who taps **Create your account** in the hero gets the chooser "How would you like
+to join?". Tapping **Activate FTM MACHINE** (or the investment card) then opened a panel headed **Client log
+in** - asking a person who has just said they want to join for a password they have never had. Walked on a
+360 px phone and on a laptop: the dead end was on every route through the chooser.
+
+Cause: `intoArea()` in `ftm-app.js` remembered the choice and then clicked the header's `.js-login` button,
+whose handler only un-hides the log-in pane. The `FTM_openSignup()` branch underneath it was dead code,
+because the header always has a `.js-login`. So the only path it could ever take was the wrong one.
+
+Fix: `intoArea()` now calls `window.FTM_openSignup()` first, which opens the same panel on the **create your
+account** pane with the email box focused, and only falls back to the log-in click if that function is
+missing. Returning members lose nothing: the signup pane already carries "Already have an account? Log in"
+one tap away, and the header's own Log in button is untouched.
+
+How measured: `.github/tests/join-route.js` walks the real funnel on a laptop and a Pixel 7, for both the
+Auto Trading and the Investment card, and asserts the create-account pane is the one that opens, that log in
+is one tap from there, and that the header Log in button still opens the log in. Proven on the old code
+first: it printed four FAIL lines naming "Client log in". Now 15 ok lines, JOIN ROUTE OK. In the CI list
+(189 tests).
+
 ## DONE - the best trust sentence we had was written only for Google, 18 December 2026
 
 The sentence that answers a first-time visitor's biggest fear -

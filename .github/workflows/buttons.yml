@@ -27,6 +27,7 @@ jobs:
           sleep 2
           bash .github/tests/retry-flake.sh node .github/tests/buttons.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/plan-chooser.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/join-route.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/figures.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/busy-hero.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/hero-frame.js http://localhost:8765

@@ -1346,5 +1346,9 @@
  {
   "on": "2026-12-18",
   "what": "The home page now says plainly, where everyone can read it, that your money stays with your broker and FTM only places the trades. Until today that sentence existed only in the hidden text search engines read."
+ },
+ {
+  "on": "2026-12-19",
+  "what": "Choosing how you want to join now opens the create-account step itself. Until today, tapping Activate FTM MACHINE asked you to log in first, even if you had never had an account. If you already have one, the log in is still one tap away."
  }
 ]

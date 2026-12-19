@@ -4882,9 +4882,9 @@
         return;
       }
       try{ sessionStorage.setItem('ftm_open',k); }catch(e){}
+      if(window.FTM_openSignup){ window.FTM_openSignup(); return; }
       var l=document.querySelector('.nav-right .js-login')||document.querySelector('.js-login');
-      if(l){ l.click(); return; }
-      if(window.FTM_openSignup) window.FTM_openSignup();
+      if(l) l.click();
     }
     ov.querySelectorAll('.gs-card').forEach(function(c){
       c.addEventListener('click',function(e){
