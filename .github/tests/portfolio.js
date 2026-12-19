@@ -372,6 +372,64 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
      open the trading metrics view, which says nothing about pay. */
   ok(/k:'staff'[\s\S]{0,420}?nav-staff/.test(idx) && !/k:'staff'[\s\S]{0,420}?showView\('metrics'\)/.test(idx),
     'the FTM staff row opens the staff console, not the trading figures');
+
+  /* Owner 20 December 2026: "it says income source is 3 ... but it doesn't show anything for Earn daily, which I
+     have EUR 1 in. So it's either it's not transmitting properly or what." A money row must never read as nothing.
+     Until the figure has arrived the row shows nothing is known, never a zero; and when it IS zero it says which
+     zero it is: paid out, waiting for Saturday, or nothing earned yet. */
+  {
+    const ED = { ok: true, joined: true, status: 'active', name: 'T', handles: {}, networks: [], live: ['community'],
+      steps: ['watch', 'like', 'comment', 'share'], minWatch: 10, playlist: [], playlists: {}, open: [], covers: [], profiles: [],
+      today: { date: '2026-12-20', available: ['community', 'facebook'], earned: ['community'], nets: [], videos: 1, euros: 1, week: '2026-12-20', closes: null, open: true },
+      week: { from: '2026-12-20', to: '2026-12-26', closes: '2026-12-27T17:00:00Z', stars: 1, possible: 2, euros: 1, open: [], paid: false },
+      days: [], month: { euros: 1 }, all: { euros: 1, days: 1, fullDays: 1, stars: 1, possible: 2 }, paid: 0, owed: 1, history: [] };
+    const CASES = [
+      ['a euro waiting is a euro shown', ED, v => v.val !== '\u2014' && /[1-9]/.test(v.val), d => /daily media support/.test(d)],
+      ['paid out says so, with the figure that was paid',
+        Object.assign({}, ED, { paid: 1, owed: 0, week: Object.assign({}, ED.week, { stars: 0, euros: 0 }) }),
+        v => /0[.,]00/.test(v.val), d => /fully paid out/.test(d) && /Paid out/.test(d)],
+      ['stars earned this week say when they are paid',
+        Object.assign({}, ED, { owed: 0, all: { euros: 0, stars: 1, possible: 2, days: 0, fullDays: 0 } }),
+        v => /0[.,]00/.test(v.val), d => /paid on Saturday/.test(d)],
+      ['a figure that has not arrived is never a zero', null, v => v.val === '\u2014', d => true]
+    ];
+    for (const [what, DOC, vOk, dOk] of CASES) {
+      const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
+      const p = await c.newPage();
+      const errs = []; p.on('pageerror', e => errs.push(e.message));
+      await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
+      await p.route('**/api/v1/**', r => {
+        const u = r.request().url(), J = o => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) });
+        if (/\/fx(\?|$)/.test(u)) return J(FX);
+        if (/\/customer\/accounts(\?|$)/.test(u)) return J(ACC);
+        if (/\/customer\/earn-daily(\?|$)/.test(u)) return DOC ? J(DOC) : r.fulfill({ status: 500, body: '{}' });
+        if (/\/customer\/earn(\?|$)/.test(u)) return J({ ok: true, follows: [] });
+        if (/\/shares/.test(u)) return J({ ok: true, holder: null, payouts: [], prices: [] });
+        if (/\/affiliate/.test(u)) return J({ ok: true, stats: { payable: 0, total: 0, currency: 'EUR' } });
+        if (/\/customer\/payout(\?|$)/.test(u)) return J({ ok: true, ready: 0, earned: 0, open: 0, parts: {}, held: [], locked: 0, gates: {}, requests: [], networks: { BTC: { name: 'Bitcoin', coin: 'BTC' } } });
+        if (/\/customer\/pay(\?|$)/.test(u)) return J({ ok: true, staff: false, byCur: {} });
+        if (/\/customer\/prop-order/.test(u)) return J({ ok: true, orders: [] });
+        if (/\/billing/.test(u)) return J({ status: 'ACTIVE', plan: 'ANNUAL' });
+        if (/\/history/.test(u)) return J({ ok: true, trades: [], page: { offset: 0, limit: 200, total: 0 } });
+        return J({ ok: true, positions: [] });
+      });
+      await p.goto(BASE + '/?preview=split', { waitUntil: 'load' });
+      await p.waitForTimeout(1100);
+      await p.evaluate(() => { const F = window.FTM; F.auth = Object.assign(F.auth || {}, { ready: () => true, getAccessToken: () => Promise.resolve('t'), signOut: () => Promise.resolve() }); F.session = { email: 't@ftm.com', products: ['auto'], name: 'T' }; });
+      await p.evaluate(() => FTM.loadLive().then(() => FTM.openArea('auto'))).catch(() => {});
+      await p.waitForTimeout(2300);
+      await p.evaluate(() => { const a = document.getElementById('appView'); if (a) { a.hidden = false; a.style.display = ''; } });
+      await p.evaluate(() => FTM.showView('port'));
+      await p.waitForTimeout(2300);
+      const got = await p.evaluate(() => {
+        const r = document.querySelector('#portView .po-row[data-go="earnday"]');
+        return r ? { val: (r.querySelector('.po-val b') || {}).textContent.trim(), why: (r.querySelector('.po-d') || {}).textContent } : null;
+      });
+      ok(!!got && vOk(got) && dOk(got.why), 'Earn daily: ' + what + ' (' + (got ? got.val + ' \u00b7 ' + got.why.slice(0, 70) : 'no row') + ')');
+      ok(!errs.length, 'Earn daily ' + what + ': no script errors ' + (errs[0] || ''));
+      await c.close();
+    }
+  }
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PORTFOLIO OK');
   process.exit(fails ? 1 : 0);

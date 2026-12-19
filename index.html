@@ -9557,9 +9557,20 @@ html.ed-playing{overflow:hidden}
       go:onTeam?function(){ var n=document.querySelector('.nav-staff'); if(n){ n.click(); return; } if(f.showView) f.showView('staff'); }:null});
 
     var ed=null; try{ ed=S.ed; }catch(e){}
-    out.push({k:'earnday',n:tr('Earn daily'),v:(ed&&ed.joined)?conv(+ed.owed||0,'EUR'):0,c:'#0ea5a0',d:tr('What your daily media support has earned.'),
-      s:[[tr('Stars today'),(((ed&&ed.today||{}).earned||[]).length)+' / '+(((ed&&ed.today||{}).available||[]).length)],
-         [tr('Earned in total'),mShort(conv(((ed&&ed.all)||{}).euros||0,'EUR'))]],
+    var edAll=(ed&&ed.all)?conv(+ed.all.euros||0,'EUR'):null, edPaid=ed?conv(+ed.paid||0,'EUR'):null;
+    var edLeft=ed?((ed.joined?conv(+ed.owed||0,'EUR'):0)):null, edWk=(ed&&ed.week)||null;
+    var edD=tr('What your daily media support has earned.');
+    if(ed&&!ed.joined) edD=tr('Nothing is waiting for you here yet.');
+    else if(ed&&!(edLeft>0)){
+      if(edAll>0&&edPaid!=null&&edPaid>=edAll) edD=tr('Your Earn daily is fully paid out. Nothing is waiting.');
+      else if(edWk&&+edWk.stars>0) edD=tr('This week\u2019s stars are paid on Saturday.');
+      else edD=tr('Nothing is waiting for you here yet.');
+    }
+    var edS=[[tr('Stars today'),(((ed&&ed.today||{}).earned||[]).length)+' / '+(((ed&&ed.today||{}).available||[]).length)]];
+    if(edWk) edS.push([tr('This week'),(+edWk.stars||0)+' \u00b7 '+mShort(conv(+edWk.euros||0,'EUR'))]);
+    edS.push([tr('Earned in total'),mShort(edAll)]);
+    if(edPaid>0) edS.push([tr('Paid out'),mShort(edPaid)]);
+    out.push({k:'earnday',n:tr('Earn daily'),v:edLeft,c:'#0ea5a0',d:edD,s:edS,
       go:function(){ if(f.showView) f.showView('earn'); }});
 
     out.push({k:'earn',n:tr('Subscribe and earn'),v:0,c:'#E5323E',d:tr('Paid out when our channels start earning.'),

@@ -1366,5 +1366,9 @@
   {
     "date": "2026-12-19",
     "text": "The site now remembers the language you arrived in. If you open FTM from a search result or an advert in Spanish, Portuguese or any of our 50 languages, the page stays in that language the next time you come back, on the home page, the client area and the legal pages."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "In your Portfolio, Earn daily now shows its stars this week, what you have earned in total and what has already been paid out, and it says in plain words when a figure is nil: paid out, waiting for Saturday, or nothing earned yet. A figure the page has not yet received is shown as a dash, never as a zero."
   }
 ]
