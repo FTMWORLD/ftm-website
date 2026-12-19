@@ -495,7 +495,7 @@
     return 'en';
   };
   let saved='en';try{saved=localStorage.getItem('ftm-lang-manual')==='1'?(localStorage.getItem('ftm-lang')||'en'):detectLang()}catch(e){saved=detectLang()}
-  try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q])saved=q;}catch(e){}
+  try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q]){saved=q;try{localStorage.setItem('ftm-lang',q);localStorage.setItem('ftm-lang-manual','1')}catch(e){}}}catch(e){}
   applyLang(LANGS[saved]?saved:'en');
 
   (()=>{

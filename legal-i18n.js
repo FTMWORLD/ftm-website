@@ -90,7 +90,7 @@
     picker();
     var code='en';
     try{ code=localStorage.getItem('ftm-lang-manual')==='1'?(localStorage.getItem('ftm-lang')||'en'):detect(); }catch(e){ code=detect(); }
-    try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&langs[q]) code=q; }catch(e){}
+    try{ var q=new URLSearchParams(location.search).get('lang'); if(q&&langs[q]){ code=q; try{ localStorage.setItem('ftm-lang',q); localStorage.setItem('ftm-lang-manual','1'); }catch(e){} } }catch(e){}
     apply(langs[code]?code:'en');
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
