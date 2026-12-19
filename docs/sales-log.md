@@ -32,6 +32,31 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the site forgot the language a visitor arrived in, 19 December 2026
+
+**What was wrong.** FTM publishes 50 language addresses and lists all of them in sitemap.xml, so a person in
+Madrid who finds us on Google arrives on `/?lang=es` and reads the whole page in Spanish. The choice was
+written down (`localStorage ftm-lang = es`) but it was only ever read back when a second flag,
+`ftm-lang-manual`, was set - and that flag was set by one thing only: the language picker in the menu. So the
+moment that visitor opened a second page, or came back the next day on the plain address, FTM opened in
+English. Every advert, every share and every search result we send to a `?lang=` address was spending its
+welcome once and losing it. terms.html and privacy.html were worse: legal-i18n.js read the `?lang=` in the
+address but never stored anything at all.
+
+**How it was measured.** Live, on the real site, in a fresh browser: `/?lang=es` gave `html lang="es"` and the
+Spanish headline, and `ftm-lang` did read `es`; `/performance.html` opened in English; going back to `/` gave
+`lang="en"` and "Invest Today, Secure Tomorrow". Three pages, one visitor, two of them wrong.
+
+**The fix.** An arrival on `?lang=` is now kept as the visitor's own choice - the language is stored and the
+"this person chose it" flag is set with it - in ftm-app.js (home page and client area) and in legal-i18n.js
+(terms and privacy). Nothing else changed: a first-time visitor is still read from their browser's own
+language, and a language picked by hand still wins over everything.
+
+**Guarded.** .github/tests/lang-remembered.js, eight checks across three separate browsers. It was run against
+the OLD code first and failed four of them, so it is known to test the thing it claims to test. 191 CI tests,
+0 failed. Checked on a laptop and on a Pixel 5, in Spanish and in Arabic: no layout change and the Arabic page
+still turns right to left.
+
 ## NEXT, measured but not built - performance.html is a single English page to search, 19 December 2026
 
 While fixing the home page's head, the same question was asked of the other public pages. terms.html and
@@ -44,6 +69,13 @@ So the whole trust engine, which is the page that answers "is this real", exists
 only. That is the natural next piece of the same work: the 50 hreflang links, the 49 sitemap entries and
 its two head strings through the same headMeta() path. Not started, so nothing is claimed for it; it is
 written down so the next run does not have to measure it again.
+
+Measured again on 19 December, and it is NOT a one-run job: performance.html carries 231 distinct visible
+strings, of which 50 are already in the language files and 181 are not - 139 real phrases plus 42 tickers and
+formulas that stay English. 139 phrases x 49 languages is about 6,800 hand-written lines, and there is no
+machine-translation path in this repository. So it needs its own planned run (or several), not a four-hour
+slot, and shipping the hreflang links and the sitemap entries BEFORE the text is translated would point 49
+search engines at an English page - worse than leaving it alone. The next run should not re-measure this.
 
 ## DONE - CI was failing every morning between 08:00 and 09:59, 19 December 2026
 
