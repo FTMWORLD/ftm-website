@@ -124,6 +124,17 @@ function look(sel){
       r.tight.slice(0,2).forEach(x=>bad.push(v+' lone word: '+x));
     }
     ok(!bad.length, W+'px client area: every view fits and reads cleanly '+(bad.slice(0,4).join(' \u00b7 ')||'('+VIEWS.length+' views)'));
+
+    /* The trust engine is the page that proves FTM, and 27 links on the homepage lead to it, so it is held to the
+       same phone standard as the homepage and the client area (19 December 2026: it had never been checked here). */
+    await p.goto(BASE+'/performance.html',{waitUntil:'load'});
+    await p.waitForTimeout(2500);
+    await p.evaluate(async()=>{ for(let y=0;y<document.body.scrollHeight;y+=700){ window.scrollTo(0,y); await new Promise(r=>setTimeout(r,45)); } window.scrollTo(0,0); });
+    await p.waitForTimeout(1500);
+    const perf=await p.evaluate(look,TIGHT);
+    ok(!perf.side, W+'px trust engine: the page never scrolls sideways');
+    ok(!perf.over.length, W+'px trust engine: no figure or word runs past its box '+(perf.over.slice(0,3).join(' \u00b7 ')||''));
+    ok(!perf.tight.length, W+'px trust engine: nothing ends with one lone word on its own line '+(perf.tight.slice(0,3).join(' \u00b7 ')||''));
     await c.close();
   }
   await b.close();

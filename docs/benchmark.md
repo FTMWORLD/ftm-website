@@ -459,3 +459,28 @@ allowed for the 10 Dec review because the owner had allowed it; these two are no
 Nothing is written here from memory: a benchmark that is not freshly read is worth less than none.
 Asked the owner to allow ig.com and revolut.com (social/plan/owner-todo.md). Until then the rotation skips
 them rather than inventing a verdict; the review time went to the client area and to the red CI run instead.
+
+### 19 Dec 2026 (daily review): rotation still blocked, so the hour went into our own proof page
+Bridgewater, Citadel, Man Group and AQR were all refused by this container's network policy
+("this session's network settings don't allow this host"), as IG and Revolut were on 11 December.
+Nothing is written here from memory. The review time went to the one page the rotation keeps
+pointing at anyway: our trust engine.
+
+- **Measured.** `performance.html` is the page 27 links on the homepage lead to, and it is the page
+  that actually convinces anyone. On a 360 px and a 390 px phone it is clean: nothing runs past its
+  box, the page never scrolls sideways, and nothing ends with a lone word on a line of its own.
+  It had simply never been checked, because `.github/tests/phone-lines.js` only ever looked at the
+  homepage and the client area.
+- **Built today.** That test now walks the trust engine too, at both widths, with the same standard,
+  so the page cannot quietly drift. The calculator's caption under the big figure balances its two
+  lines instead of dropping the year alone onto the second one.
+- **The honest gap, measured and not yet built.** The trust engine is English only. It carries no
+  translation engine at all: 203 distinct visible strings, of which 45 already exist in the
+  catalogue (22%) because the homepage uses the same words, and 158 do not; about 130 of those are
+  real sentences once tickers, formulas and market names are set aside. So a visitor who reads the
+  homepage in Hindi, Arabic or Portuguese and taps through to the proof lands on an English page.
+  Our strongest asset is unreadable to most of the people we are trying to reach. It needs a clear
+  run, not a half pass: a part-translated page reads worse than an English one. Next build.
+- **Not done, and why.** The hreflang and sitemap gap recorded on 18 December stays open on purpose:
+  pointing Google at 49 language URLs of a page whose body is English would be worse than the gap.
+  It is the second half of the translation job, not a separate task.

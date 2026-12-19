@@ -1295,3 +1295,18 @@ What it means for sign-ups:
 
 One rule in one place (api/_lib/finance.js), the server decides and not the page, and both gates are tested, so
 nobody can quietly change when FTM pays.
+
+## 19 December 2026 - DONE: the trust engine is held to the phone standard
+
+The page 27 homepage links lead to had never been checked on a phone. It passes - nothing past its box,
+no sideways scroll, no lone last word at 360 px or 390 px - and `.github/tests/phone-lines.js` now walks
+it at both widths so it stays that way. The calculator caption balances its two lines.
+
+## NEXT, measured: the trust engine speaks only English
+
+`performance.html` loads no translation engine. 203 distinct visible strings; 45 (22%) already exist in
+`i18n/<code>.json` because the homepage shares the wording; 158 do not, about 130 of them real sentences
+once tickers, formulas and market names are set aside. A visitor reading the homepage in one of the other
+49 languages taps "see every trade" and lands on English. This is the largest conversion hole we can still
+close ourselves, and it must be done in one clear run: a half-translated proof page is worse than an
+English one. The hreflang and sitemap gap recorded on 18 December is the second half of the same job.

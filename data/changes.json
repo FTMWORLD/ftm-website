@@ -1354,5 +1354,9 @@
  {
   "on": "2026-12-19",
   "what": "The page now introduces itself in your own language. The name in your browser tab, the few lines a search engine shows about FTM and the text that appears when someone shares our link were in English in every language until today; they are now live in all 50."
+ },
+ {
+  "on": "2026-12-19",
+  "what": "The caption under the big figure on the trust engine now balances its two lines on a phone instead of leaving the year alone at the end, and the whole page is checked on a 360 and a 390 pixel phone before every release."
  }
 ]
