@@ -355,3 +355,21 @@ A5. [ ] Know the risk: Nigeria's Investments and Securities Act 2025 makes promo
   those people, so that sentence repeats the picture, and the first screen never says what FTM actually does.
   A stranger from TikTok has to scroll one more screen to find out. I did not touch it because it is your
   positioning. Answer with one line: **"leave the hero as it is"** or **"say what FTM MACHINE does"**.
+
+- ⬜ **The crypto payment partner's own engineers reviewed our design (19 Dec 2026)** and sent back ten points. Three
+  need you, and nothing was changed in the code while they wait:
+  (a) **The underpayment tolerance.** If somebody sends $49.60 for a $50 plan, do we credit it in full? Answer with a
+  figure, for example "credit anything within 50 cents or 1%", and say whether investments get the same tolerance or
+  a stricter one.
+  (b) **Overpayments.** If somebody sends $70 for a $50 plan, who sends the $20 back, to which address, and who pays
+  the network fee - FTM or the customer?
+  (c) **Bitcoin in the first quarter: yes or no.** We already take Bitcoin to our own address today, so this is only
+  about whether the partner must support it in the first build.
+- ⬜ **One legal question before investment money moves through crypto.** Their legal flag: Nigeria's Investments and
+  Securities Act 2025 treats digital assets as securities, so taking **investment funding** (not subscriptions) in
+  crypto may fall under securities rules. Subscriptions are not affected. Say whether our lawyer should look at this
+  before the investment flow goes live.
+- ⬜ **A security hole in the document we sent them, which they found and we agree with.** Our webhook design signs
+  only the message body and leaves the timestamp unsigned, so a captured payment notice can be replayed later. The
+  fix is one line in the design (sign the timestamp and the body together). Say **"fix the document"** and I will
+  correct it and re-send; it changes nothing on the live site, which does not use webhooks at all today.
