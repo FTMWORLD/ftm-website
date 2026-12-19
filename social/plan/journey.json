@@ -4049,6 +4049,145 @@
     "#Investing",
     "#FTMWealthNation"
    ]
+  },
+  {
+   "date": "2026-12-20-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "A letter to my future self",
+   "audience": "young workers in East Africa",
+   "pillar": "time",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Dear me, December 2027",
+   "vote": {
+    "q": "December 2027, you are…",
+    "a": "Glad I started",
+    "b": "Still waiting"
+   },
+   "open": "Jon: Dear me. December twenty twenty-seven.",
+   "scenes": [
+    [
+     "ask",
+     "Jon: Did you start? Or are you still waiting?"
+    ],
+    [
+     "wait",
+     "Jon: Waiting for more money. More time. The right moment!"
+    ],
+    [
+     "moment",
+     "Jon: The moment was a year ago!"
+    ],
+    [
+     "machine",
+     "Jon: FTM Machine starts on your own account. Fixed rules!"
+    ],
+    [
+     "proof",
+     "Jon: This year, January to November. Plus eighty-one percent!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken automatically, while you live your life!"
+    ],
+    [
+     "cta",
+     "Jon: Write a better letter next year. Create your account!"
+    ]
+   ],
+   "source": "",
+   "auto": 1,
+   "angle": "a letter to yourself one year from now: waiting is the only thing that costs nothing and takes everything",
+   "hashtags": {
+    "ig": "#FinancialFreedom #PassiveIncome #MoneyTips #FTMWealthNation",
+    "fb": "#FinancialFreedom #FTMWealthNation",
+    "tt": "#financialfreedom #passiveincome #moneytips #ftmwealthnation",
+    "yt": "#PassiveIncome #FinancialFreedom #FTMWealthNation #shorts",
+    "li": "#FinTech #Investing #FTMWealthNation"
+   }
+  },
+  {
+   "date": "2026-12-20-1800",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "One figure, counted up",
+   "audience": "people who walked away from a strategy after a drop",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Every deep drop came back",
+   "vote": {
+    "q": "Your longest losing run?",
+    "a": "Weeks",
+    "b": "Months"
+   },
+   "open": "Jon: Six drops of twenty percent or more. All six came back!",
+   "scenes": [
+    [
+     "wait",
+     "Jon: The longest wait? A hundred and twenty-seven days!"
+    ],
+    [
+     "rules",
+     "Jon: The rules never changed. Not once!"
+    ],
+    [
+     "auto",
+     "Jon: All taken automatically, in our customers' accounts!"
+    ],
+    [
+     "proof",
+     "Jon: Every trade is on our website. Go and look!"
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f43",
+   "auto": 1,
+   "angle": "the drop is not the end: six deep falls, six new highs, same rules",
+   "hashtags": {
+    "ig": "#Investing #CompoundInterest #AlgoTrading #FTMWealthNation",
+    "fb": "#Investing #FTMWealthNation",
+    "tt": "#algotrading #investing #automatedtrading #ftmwealthnation",
+    "yt": "#AlgoTrading #Investing #FTMWealthNation #shorts",
+    "li": "#FinTech #AlgoTrading #FTMWealthNation"
+   }
+  },
+  {
+   "date": "2026-12-20-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The typical month: +5.99%",
+   "vote": {
+    "q": "Your typical month?",
+    "a": "In profit",
+    "b": "In loss"
+   },
+   "open": "Jon: The typical month? Plus five point nine nine percent!",
+   "scenes": [
+    [
+     "proof",
+     "Jon: All taken automatically. Every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f36",
+   "auto": 1,
+   "angle": "not the best month, the typical one",
+   "hashtags": {
+    "tt": "#compoundinterest #tradingbot #investingtips #ftmwealthnation"
+   }
   }
  ],
  "2026-11-24-1800": {

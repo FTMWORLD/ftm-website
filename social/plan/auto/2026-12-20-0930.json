@@ -1,0 +1,111 @@
+{
+ "id": "2026-12-20-0930",
+ "slot": "09:30",
+ "stage": "Morning education",
+ "format": "A letter to my future self",
+ "audience": "young workers in East Africa",
+ "pillar": "time",
+ "sound": "lofi",
+ "bpm": 84,
+ "chord": 4,
+ "title": "Dear me, December 2027",
+ "vote": {
+  "q": "December 2027, you are…",
+  "a": "Glad I started",
+  "b": "Still waiting"
+ },
+ "cover": {
+  "top": "A letter",
+  "title": "Dear me,<br><b>December 2027</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-27-0930/2026-11-27-0930-03.jpg"
+ },
+ "applause": "proof:1.2",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Dear me. December twenty twenty-seven.",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-03.jpg",
+   "items": [
+    {"t": "line", "text": "Dear me,", "size": 104, "color": "white", "d": 0},
+    {"t": "line", "text": "December 2027.", "size": 104, "color": "gold", "d": 0.7}
+   ]
+  },
+  {
+   "id": "ask",
+   "vo": "Jon: Did you start? Or are you still waiting?",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-02.jpg",
+   "items": [
+    {"t": "line", "text": "Did you start?", "size": 96, "color": "white", "d": 0},
+    {"t": "line", "text": "Or still waiting?", "size": 104, "color": "gold", "d": 0.8}
+   ]
+  },
+  {
+   "id": "wait",
+   "vo": "Jon: Waiting for more money. More time. The right moment!",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-01.jpg",
+   "items": [
+    {"t": "kick", "text": "MORE MONEY. MORE TIME.", "d": 0},
+    {"t": "line", "text": "The right moment.", "size": 96, "color": "gold", "d": 0.9}
+   ],
+   "flash": true
+  },
+  {
+   "id": "moment",
+   "vo": "Jon: The moment was a year ago!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "kick", "text": "THE MOMENT WAS", "d": 0},
+    {"t": "line", "text": "a year ago.", "size": 116, "color": "gold", "d": 0.6}
+   ],
+   "flash": true
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: FTM Machine starts on your own account. Fixed rules!",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-04.jpg",
+   "items": [
+    {"t": "line", "text": "FTM MACHINE starts on", "size": 84, "color": "white", "d": 0},
+    {"t": "line", "text": "your own account.", "size": 96, "color": "gold", "d": 0.7}
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: This year, January to November. Plus eighty-one percent!",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-05.jpg",
+   "conf": 1.0,
+   "items": [
+    {"t": "line", "text": "2026, January to November", "size": 74, "color": "white", "d": 0},
+    {"t": "big", "size": 210, "color": "green", "d": 0.9, "count": 81.34, "dp": 2, "pre": "+", "suf": "%", "dur": 1.2, "sep": true},
+    {"t": "line", "text": "every trade on our website", "size": 72, "color": "gold", "d": 2.3}
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken automatically, while you live your life!",
+   "type": "photo",
+   "img": "2026-11-27-0930/2026-11-27-0930-06.jpg",
+   "items": [
+    {"t": "line", "text": "All trades taken", "size": 84, "color": "white", "d": 0},
+    {"t": "line", "text": "automatically.", "size": 100, "color": "gold", "d": 0.5}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Write a better letter next year. Create your account!",
+   "type": "cta",
+   "od": 1.2,
+   "items": [
+    {"t": "line", "text": "Write a better letter.", "size": 88, "color": "white", "d": 0},
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0.5}
+   ]
+  }
+ ]
+}

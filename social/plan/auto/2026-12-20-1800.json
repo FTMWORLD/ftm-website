@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-20-1800",
+ "slot": "18:12",
+ "stage": "Trust engine fact",
+ "format": "One figure, counted up",
+ "audience": "people who walked away from a strategy after a drop",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 112,
+ "chord": 1,
+ "title": "Every deep drop came back",
+ "vote": {
+  "q": "Your longest losing run?",
+  "a": "Weeks",
+  "b": "Months"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "6 of 6",
+  "title": "Every deep drop<br><b>came back</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.7",
+ "fact": "f43",
+ "source": "social/plan/trust-facts.json f43",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Six drops of twenty percent or more. All six came back!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "kick", "text": "DROPS OF 20% OR MORE", "d": 0},
+    {"t": "big", "size": 240, "color": "green", "d": 0.7, "count": 6, "dp": 0, "pre": "", "suf": " of 6", "dur": 0.9, "sep": false},
+    {"t": "line", "text": "came back to a new high", "size": 76, "color": "gold", "d": 2.0}
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "wait",
+   "vo": "Jon: The longest wait? A hundred and twenty-seven days!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Longest wait for a new high", "size": 74, "color": "white", "d": 0},
+    {"t": "big", "size": 230, "color": "gold", "d": 0.6, "count": 127, "dp": 0, "pre": "", "suf": " days", "dur": 1.0, "sep": false},
+    {"t": "line", "text": "then a new record", "size": 76, "color": "white", "d": 1.9}
+   ]
+  },
+  {
+   "id": "rules",
+   "vo": "Jon: The rules never changed. Not once!",
+   "type": "text",
+   "hue": "#122a6b",
+   "items": [
+    {"t": "line", "text": "The rules never changed.", "size": 92, "color": "white", "d": 0},
+    {"t": "line", "text": "Not once.", "size": 108, "color": "gold", "d": 0.7}
+   ],
+   "flash": true
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All taken automatically, in our customers' accounts!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "line", "text": "All trades taken", "size": 88, "color": "white", "d": 0},
+    {"t": "line", "text": "automatically.", "size": 100, "color": "gold", "d": 0.5}
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Every trade is on our website. Go and look!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Every trade", "size": 100, "color": "white", "d": 0},
+    {"t": "line", "text": "is on our website.", "size": 92, "color": "gold", "d": 0.6}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Create your account. Tap the link in our bio!",
+   "type": "cta",
+   "od": 1.2,
+   "items": [
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0}
+   ]
+  }
+ ]
+}

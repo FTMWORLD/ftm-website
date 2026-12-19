@@ -1,0 +1,47 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Dear me. December twenty twenty-seven.",
+  "see": ""
+ },
+ {
+  "id": "ask",
+  "vo": "Jon: Did you start? Or are you still waiting?",
+  "see": ""
+ },
+ {
+  "id": "wait",
+  "vo": "Jon: Waiting for more money. More time. The right moment!",
+  "see": ""
+ },
+ {
+  "id": "moment",
+  "vo": "Jon: The moment was a year ago!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: FTM Machine starts on your own account. Fixed rules!",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: This year, January to November. Plus eighty-one percent!",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All trades taken automatically, while you live your life!",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Write a better letter next year. Create your account!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]
