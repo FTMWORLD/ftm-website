@@ -306,6 +306,31 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Big figures are written short (1.5M, 240K) and a tap shows the exact amount with its name (`mShort`, `data-full`,
   `fz-on`). Apply this wherever a money figure can run long.
 
+## The 2030 goal belongs on a member's own shares page (owner instruction, 20 December 2026)
+- "They can see how much their shares would worth when ftm hits its 2030 goal of being a $1 trillion company ... so they
+  can actually see that, okay, this is actually a small amount that can grow so big in 3 years ... Don't go writing too
+  much, just estimate and values."
+- The member's FTM shares page carries, right under their share and today's value, their own percentage of a $1 trillion
+  company: the short figure (`$18.2B`), the exact amount on a tap (`fz-on`, `data-full`), and how many times today's
+  value that is. Four short lines, no paragraph.
+- It is FTM's GOAL, and the page says so in the same block ("FTM's goal for 2030, not today's value."). Never a promise,
+  never a risk warning (those live only in the homepage footer and terms.html).
+- The figure is the member's share applied to $1,000,000,000,000, shown in the member's own currency when FTM has a rate
+  and in dollars when it has none, so the block never disappears and never shows a guess.
+- Test: `.github/tests/shares-popup.js`.
+
+## A founding member's note stops at 5,000 (owner instruction, 20 December 2026)
+- "Make it that in the button nobody can fill more than 5,000 because none of them have invested more than that ... so
+  that somebody doesn't go there and write 100,000 and it gets approved and almost all the shares are with the person."
+- The founding members' tenth of the public shares is split by the amounts in those notes, so the ceiling is what keeps
+  one invented figure from taking the pot. It is held in BOTH places: the form (max, the line that says it, and typing
+  more is brought back) and `api/v1/customer/claim.js`, which is the one that decides.
+- The ceiling binds on VALUE, not on digits: 5,000 euros, or what that is worth in the currency the person chose, so a
+  note in naira is neither blocked nor a way round it. With no rate read, foreign money counts one for one, which
+  refuses rather than lets anything through.
+- Every refusal has its own sentence on the page, this one included.
+- Tests: `.github/tests/claim-cap.js`, `.github/tests/shares-popup.js`.
+
 ## Records of everything (owner instruction, 14 December 2026)
 - "There should be records of basically everything. Everything. Every single thing." and "the board, let's say a board
   retires or is changed, records of all that should always remain", and "everything the user does should record in that

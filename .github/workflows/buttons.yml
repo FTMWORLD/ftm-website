@@ -121,6 +121,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/review-dec2.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/trust-shares.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/shares-webhook.js
+          bash .github/tests/retry-flake.sh node .github/tests/claim-cap.js
           bash .github/tests/retry-flake.sh node .github/tests/realized-rows.js
           bash .github/tests/retry-flake.sh node .github/tests/disposable-email.js
           bash .github/tests/retry-flake.sh node .github/tests/unit-switch.js http://localhost:8765

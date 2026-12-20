@@ -15,8 +15,16 @@
 const { createClient } = require('@supabase/supabase-js');
 const { verifyCustomer } = require('../../_lib/engineClient');
 const board = require('../../_lib/board');
+const FX = require('../../_lib/fx');
 
 const CURS = ['EUR', 'USD', 'GBP', 'NGN'];
+/* Owner 20 December 2026: "make it that in the button nobody can fill more than 5,000 because none of them have
+   invested more than that ... so that somebody doesn't go there and write 100,000 and it gets approved and almost
+   all the shares are with the person." The founding members' tenth is split by the amounts in these notes, so an
+   invented figure would take the whole pot. The ceiling binds on VALUE, not on digits: 5,000 euros or what that
+   is worth in the currency the person chose, so a claim in naira is neither blocked nor a way round it. If FTM
+   has never read a rate, fx counts foreign money one for one, which refuses rather than lets anything through. */
+const CAP_EUR = 5000;
 const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 
 module.exports = async function handler(req, res) {
@@ -39,11 +47,15 @@ module.exports = async function handler(req, res) {
     if (!lost) return res.status(400).json({ ok: false, error: 'AMOUNT_NEEDED' });
     const when = /^\d{4}-\d{2}(-\d{2})?$/.test(String(body.when || '')) ? String(body.when) : '';
     if (!when) return res.status(400).json({ ok: false, error: 'DATE_NEEDED' });
+    const cur = CURS.indexOf(String(body.cur || '').toUpperCase()) !== -1 ? String(body.cur).toUpperCase() : 'EUR';
+    /* One percent either way, because the page and the server can hold rates read a few minutes apart. */
+    const inEur = await FX.toEur(admin, { [cur]: lost }).catch(() => ({ amount: lost, exact: false }));
+    if (inEur.amount > (cur === 'EUR' ? CAP_EUR : CAP_EUR * 1.01)) return res.status(400).json({ ok: false, error: 'TOO_MUCH' });
     const i = claims.findIndex(x => x.email === me);
     if (i !== -1 && claims[i].status !== 'pending') return res.status(400).json({ ok: false, error: 'ALREADY_DECIDED' });
     const row = {
       id: i !== -1 ? claims[i].id : undefined, name: s(user.user_metadata && user.user_metadata.full_name, 80) || me.split('@')[0],
-      email: me, lost: lost, cur: CURS.indexOf(String(body.cur || '').toUpperCase()) !== -1 ? String(body.cur).toUpperCase() : 'EUR',
+      email: me, lost: lost, cur: cur,
       when: when, proof: s(body.proof, 300), status: 'pending', by: me, at: new Date().toISOString()
     };
     if (i !== -1) claims[i] = row; else claims.push(row);

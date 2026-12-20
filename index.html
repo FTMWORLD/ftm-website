@@ -645,6 +645,7 @@ body.op-lock{overflow:hidden}
 @container hx (max-width:600px){#appView .hx .hx-bot{flex-wrap:wrap}#appView .hx-sep{display:none}#appView .hx-stats{flex:1 1 100%}#appView .hx .dx-cash{flex:1 1 100%}#appView .hx .dx-cash .dx-cbtn{flex:1 1 0;justify-content:center}}
 @container hx (max-width:470px){#appView .hx .hx-top{flex-wrap:wrap}#appView .hx .hx-top .dx-lbl{flex:1 1 100%}#appView .hx-tf{margin-inline-start:auto}#appView .hx .hx-mid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px}#appView .hx .dx-right,#appView .hx .dx-spark:not([hidden]){height:86px!important}#appView .hx .dx-val{font-size:clamp(30px,9vw,38px)}#appView .hx .dx-upd{font-size:11px}}
 @container hx (max-width:470px){#appView .hx .dx-right,#appView .hx .dx-spark:not([hidden]){height:86px!important}#appView .hx .dx-val{font-size:28px}#appView .dx-hero.hx{gap:8px!important}#appView .hx .dx-cbtn{padding:7px 6px!important}}
+@keyframes shpGlow{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.75}50%{transform:translate3d(-14px,12px,0) scale(1.14);opacity:1}}
 .btn-blue{background:#2450d6;color:#fff;border:1px solid #2450d6;box-shadow:0 8px 22px rgba(36,80,214,.4)}
 .btn-blue:hover{background:#2d5ef0;border-color:#2d5ef0;color:#fff}
 :root{--fm:clamp(16px,2.85vw,56px)}
@@ -4770,7 +4771,7 @@ body.op-lock{overflow:hidden}
 .um-sup{display:flex!important;align-items:center;justify-content:space-between}.um-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:4px}.um-sup[aria-expanded="true"] .um-chev{transform:rotate(-135deg)}
 .um-sub{margin:0 0 4px 12px;padding-left:8px;border-left:2px solid #e3e6f0}.um-sub[hidden]{display:none}.um-sub .um-i{font-size:13.5px;padding:8px 10px}
 .shp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 12px}.shp-tiles>div{background:linear-gradient(135deg,#F7F8FB,#EEF1F8);border:1px solid #e3e7f2;border-radius:14px;padding:12px 12px 10px;min-width:0}.shp-tiles span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;font-weight:700}.shp-tiles b{display:block;font-size:22px;color:#0B1440;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.shp-tiles small{display:block;font-size:11px;color:#5b6478;margin-top:2px;min-height:14px}.shp-fold{border:1px solid #e3e7f2;border-radius:12px;padding:0 12px;margin:0 0 8px}.shp-fold summary{cursor:pointer;font-weight:800;color:#0B1440;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}.shp-fold summary::-webkit-details-marker{display:none}.shp-fold summary::after{content:'';width:8px;height:8px;border-right:2px solid #B8901F;border-bottom:2px solid #B8901F;transform:rotate(45deg);margin-left:auto;transition:transform .2s}.shp-fold[open] summary::after{transform:rotate(-135deg)}.shp-fold summary i{font-style:normal;font-size:12px;color:#fff;background:#152a7a;border-radius:999px;padding:1px 8px}.shp-row{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:8px 0;border-top:1px solid #eef0f5;font-size:13px}.shp-row span{color:#5b6478;font-variant-numeric:tabular-nums}.shp-row b{color:#0B1440;font-variant-numeric:tabular-nums}.shp-row em{grid-column:2;font-style:normal;color:#5b6478}.shp-none{color:#5b6478;font-size:13px;margin:4px 0 10px}.shp-rule{font-size:13px;color:#0B1440;margin:6px 0;padding:8px 10px;background:#f6f7fb;border-radius:8px}.shp-modal .shp-buy{margin-top:12px}.shp-inc{border:1px solid rgba(212,175,55,.5);background:linear-gradient(135deg,#FFFBF0,#fff);border-radius:16px;padding:12px 14px 4px;margin:0 0 10px}.shp-inc h4{margin:0;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#8a6a10;font-weight:800}.shp-inc .shp-tiles{margin:10px 0 6px}.shp-inc .shp-tiles b{white-space:normal}.shp-inc .shp-rule{background:#fff;margin:0 0 8px}.shp-claim{margin-top:12px}.shp-cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:0 0 12px}.shp-cf label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:#0B1440;min-width:0}.shp-cf label:nth-child(3){grid-column:1/-1}.shp-cf input,.shp-cf select{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cfd5ea;border-radius:10px;font:inherit;background:#fff;color:#0b1640;min-width:0}.shp-cf .btn{grid-column:1/-1}.shp-cm{grid-column:1/-1;margin:0;font-size:13px;color:#E5323E;min-height:1em}
-.shp-hero{text-align:center}.shp-hero svg{width:56px;height:56px}.shp-hero h3{margin:10px 0 4px;font-size:24px;color:#0B1440}.shp-hero p{margin:0;color:#5b6478}.shp-vision{margin:16px 0;padding:12px 14px;border-radius:12px;background:#0B1440;color:#E3B62F;font-weight:700;text-align:center;line-height:1.4}.shp-price{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px}.shp-price b{font-size:34px;color:#0B1440}.shp-price span{color:#5b6478}.shp-modal .btn{display:flex;justify-content:center;width:100%;margin:8px 0 0}.shp-safe,.shp-need{text-align:center;font-size:13px;color:#5b6478;margin:8px 0 0}
+.shp-hero{text-align:center}.shp-hero svg{width:56px;height:56px}.shp-hero h3{margin:10px 0 4px;font-size:24px;color:#0B1440}.shp-hero p{margin:0;color:#5b6478}.shp-vision{margin:16px 0;padding:12px 14px;border-radius:12px;background:#0B1440;color:#E3B62F;font-weight:700;text-align:center;line-height:1.4}.shp-price{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 14px}.shp-price b{font-size:34px;color:#0B1440}.shp-price span{color:#5b6478}.shp-modal .btn{display:flex;justify-content:center;width:100%;margin:8px 0 0}.shp-safe,.shp-need{text-align:center;font-size:13px;color:#5b6478;margin:8px 0 0}.shp-goal{position:relative;overflow:hidden;margin:0 0 12px;padding:18px 16px 14px;border-radius:18px;background:linear-gradient(135deg,#0B1440,#152a7a);text-align:center}.shp-goal::after{content:'';position:absolute;top:-70px;right:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(227,182,47,.30),rgba(227,182,47,0) 70%);animation:shpGlow 7s ease-in-out infinite}@keyframes shpGlow{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.75}50%{transform:translate3d(-14px,12px,0) scale(1.14);opacity:1}}.shp-goal h4,.shp-goal b,.shp-goal span,.shp-goal i,.shp-goal p{position:relative;z-index:1}.shp-goal h4{margin:0;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#E3B62F;font-weight:800}.shp-goal b{display:block;margin:7px 0 3px;font-size:clamp(28px,8vw,38px);line-height:1.04;color:#E3B62F;font-variant-numeric:tabular-nums}.shp-goal span{display:block;font-size:13px;color:rgba(255,255,255,.88)}.shp-goal i{display:inline-block;margin-top:9px;padding:3px 11px;border-radius:999px;background:rgba(227,182,47,.16);border:1px solid rgba(227,182,47,.55);color:#E3B62F;font-style:normal;font-weight:800;font-size:12px}.shp-goal p{margin:9px 0 0;font-size:11.5px;color:rgba(255,255,255,.62)}@media (prefers-reduced-motion:reduce){.shp-goal::after{animation:none}}.shp-cf .shp-cmax{font-size:11px;font-weight:700;color:#5b6478;line-height:1.3}
 .btn-blue{background:#2450d6;color:#fff;border:1px solid #2450d6;box-shadow:0 8px 22px rgba(36,80,214,.4)}.btn-blue:hover{background:#2d5ef0;border-color:#2d5ef0;color:#fff}
 .stf-shr2{border-bottom:1px solid #eef0f5}.stf-shr2>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 12px;cursor:pointer}.stf-shr2>summary::-webkit-details-marker{display:none}.stf-shr2>summary:hover{background:#f7f8fc}.sh2-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#152a7a,#0B1440);color:#E3B62F;font-weight:800;font-size:16px}.sh2-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.sh2-n b{font-size:15px;color:#0B1440;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh2-n small{font-size:12px;color:#6b7394;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh2-bar{display:block;height:4px;border-radius:4px;background:#eef1fb;overflow:hidden;margin-top:3px;max-width:220px}.sh2-bar>i{display:block;height:100%;background:linear-gradient(90deg,#D4AF37,#E3B62F);border-radius:4px}.sh2-p{flex:none;font-size:22px;font-weight:800;color:#0B1440;font-variant-numeric:tabular-nums}.sh2-p small{font-size:14px;color:#D4AF37;margin-left:1px}.stf-shr2[open]>summary{background:#f7f8fc}.sh2-members{padding:4px 0 8px 22px;border-left:3px solid #E3B62F;margin:0 0 8px 30px}.sh2-members .sh2-p{font-size:18px}.sh2-members .sh2-n b{white-space:normal}.sh2-bar-top{display:flex;justify-content:flex-end;margin:0 0 10px}.sh2-bar-top label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#5b6478}.sh2-bar-top select{font:inherit;font-size:13px;font-weight:600;color:#0B1440;padding:7px 10px;border:1px solid #d9deea;border-radius:10px;background:#fff}.sh2-roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}.sh2-role{font-size:10.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#152a7a;background:#eef1fb;border:1px solid #dde3f5;border-radius:999px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh2-role:first-child{color:#7a5c05;background:#fdf6e0;border-color:#f0e2b0}.sh2-pot{display:block;font-size:12px;color:#6b7394;margin-top:2px;line-height:1.45}
   :root{--fm:clamp(16px,2.85vw,56px)}
@@ -8614,6 +8615,21 @@ tick();setInterval(tick,5000);})();
       +'<span>'+esc(tr('{slice}% of {pot}% is your {own}%.').replace('{slice}',String(sl)).replace('{pot}',String(pot)).replace('{own}',String(own)))+'</span>'
       +'<span>'+esc(tr('It is counted again every time somebody is added, so the founding members always come to {pot}% together.').replace('{pot}',String(pot)))+'</span></p>';
   }
+  function shortM(x,c){ var A=Math.abs(x); if(A<1e6) return money(Math.round(x),c);
+    var sc=A>=1e9?[1e9,'B']:[1e6,'M'], q=x/sc[0], dp=Math.abs(q)>=100?0:1;
+    return money(0,c).replace(/[0-9.,\s]/g,'')+q.toFixed(dp)+sc[1]; }
+  function xShort(n){ return n>=1e6?(Math.round(n/1e5)/10)+'M':n>=1e3?(Math.round(n/100)/10)+'K':String(n); }
+  function goalBlock(h,pr){
+    if(!(+h.share>0)) return '';
+    var raw=+h.share/100*1e12, cu=myCur(), x=conv2(raw,'USD');
+    if(x==null){ cu='USD'; x=raw; }
+    var sh=shortM(x,cu), full=money(Math.round(x),cu), lab=tr('If FTM reaches its 2030 goal'),
+        t=(pr&&cu===myCur())?conv2(+h.share*(+pr.price||0),pr.cur):null, mult=(t&&t>0)?Math.round(x/t):0;
+    return '<div class="shp-goal"><h4>'+esc(lab)+'</h4>'
+      +'<b'+(sh===full?'':' class="fz-on" data-full="'+esc(full)+'" data-label="'+esc(lab)+'"')+'>'+esc(sh)+'</b>'
+      +'<span>'+esc(tr('your {pct}% of a $1 trillion company').replace('{pct}',String(h.share)))+'</span>'
+      +(mult>1?'<i>'+esc(tr('{x}\u00d7 the value today').replace('{x}',xShort(mult)))+'</i>':'')
+      +'<p>'+esc(tr('FTM\'s goal for 2030, not today\'s value.'))+'</p></div>'; }
   function mine(j,buy){ var h=j.holder, I=j.investments||[], P=j.payouts||[], yr=String(new Date().getFullYear()), pr=(j.prices||[]).filter(function(x){ return x.price>0&&x.year<=yr; }).sort(function(a,b){ return a.year<b.year?1:-1; })[0];
     var PT=(h.parts&&h.parts.length)?h.parts:[{group:h.group,slicePct:null}];
     var inB=I.length?sumBy(I):(+h.lost>0?one((function(o){ o[h.lostCur||'EUR']=+h.lost; return o; })({})):sumBy(I));
@@ -8624,6 +8640,7 @@ tick();setInterval(tick,5000);})();
     var rules=(j.rules||[]).map(function(r){ return '<p class="shp-rule">'+esc(r)+'</p>'; }).join('');
     box.querySelector('.ss-body').innerHTML='<div class="shp-hero"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#152a7a"/><path d="M12 32l8-8 6 5 10-12" stroke="#E3B62F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="shpT">'+esc(tr('Your FTM shares'))+'</h3><p>'+esc(h.name)+' · '+PT.map(function(q){ return esc(gLab(q.group)); }).join(' · ')+(h.since?' · '+esc(tr('Member since'))+' '+esc(day(h.since)):'')+(h.serial?' · '+esc(tr('Share number'))+' '+esc(h.serial):'')+'</p></div>'
       +'<div class="shp-tiles"><div><span>'+esc(tr('Your share'))+'</span><b>'+(h.share!=null?h.share+'%':'—')+'</b><small>'+esc(tr('of FTM'))+'</small></div><div><span>'+esc(tr('Value today'))+'</span><b>'+val+'</b><small>'+(pr?'1% = '+money(pr.price,pr.cur)+' · '+esc(pr.year):'')+'</small></div><div><span>'+esc(tr('Invested'))+'</span><b>'+inB+'</b><small>'+inS+'</small></div><div><span>'+esc(tr('Paid out'))+'</span><b>'+sumBy(P)+'</b><small>'+P.length+'</small></div></div>'
+      +goalBlock(h,pr)
       +'<p class="shp-rule">'+esc(tr('Your share'))+': '+PT.map(function(q){ return esc(q.slicePct==null?gName(q.group):tr('{pct}% of the {group}').replace('{pct}',String(q.slicePct)).replace('{group}',gName(q.group))); }).join(' · ')+'</p>'
       +earlyChain(PT)
       +incBlock(j)
@@ -8641,7 +8658,7 @@ tick();setInterval(tick,5000);})();
   function claimBox(em){ if(!em) return '';
     return '<details class="shp-fold shp-claim"><summary>'+esc(tr('Were you with FTM in the early years?'))+'</summary>'
       +'<p class="shp-none">'+esc(tr('If you put money into FTM in those years, tell us. The founding members together hold a tenth of what the public shareholders are given.'))+'</p>'
-      +'<div class="shp-cf"><label><span>'+esc(tr('Amount'))+'</span><input type="number" min="1" step="0.01" id="clAmt" inputmode="decimal"></label>'
+      +'<div class="shp-cf"><label><span>'+esc(tr('Amount'))+'</span><input type="number" min="1" max="'+CLMAX+'" step="0.01" id="clAmt" inputmode="decimal"><small class="shp-cmax"></small></label>'
       +'<label><span>'+esc(tr('Currency'))+'</span><select id="clCur"><option>EUR</option><option>USD</option><option>GBP</option><option>NGN</option></select></label>'
       +'<label><span>'+esc(tr('Month'))+'</span><select id="clMon">'+monOpts()+'</select></label>'
       +'<label><span>'+esc(tr('Year'))+'</span><select id="clYr">'+yrOpts()+'</select></label>'
@@ -8653,7 +8670,21 @@ tick();setInterval(tick,5000);})();
         if(j.holder) claimSaid(tr('You already hold FTM shares.'));
         else if(j.claim&&j.claim.status==='pending') claimSaid(tr('FTM is checking your note. Every one is checked by hand.')); })['catch'](function(){});
   }
+  var CLMAX=5000;
+  function capIn(c){ if(!c||c==='EUR') return CLMAX; var r=incRates&&incRates.rates; if(!(r&&r.EUR&&r[c])) return null; return Math.floor(CLMAX/r.EUR*r[c]); }
+  function capTxt(c){ var cap=capIn(c); return tr(CLERR.TOO_MUCH).replace('{amount}',cap==null?money(CLMAX,'EUR'):money(cap,c)); }
+  function capSay(){ if(!box) return; var a=box.querySelector('#clAmt'), c=box.querySelector('#clCur'), h=box.querySelector('.shp-cmax'); if(!(a&&c&&h)) return;
+    var cap=capIn(c.value);
+    h.textContent=capTxt(c.value);
+    if(cap==null) a.removeAttribute('max'); else a.setAttribute('max',String(cap));
+    if(cap!=null&&parseFloat(a.value)>cap) a.value=String(cap); }
+  function claimWire(){ if(!box) return; var a=box.querySelector('#clAmt'), c=box.querySelector('#clCur'); if(!(a&&c)) return;
+    c.addEventListener('change',capSay);
+    a.addEventListener('input',function(){ var cap=capIn(c.value), m=box.querySelector('.shp-cm');
+      if(cap!=null&&parseFloat(a.value)>cap){ a.value=String(cap); if(m) m.textContent=capTxt(c.value); } });
+    capSay(); if(!incRates) incFxLoad(capSay); }
   var CLERR={AMOUNT_NEEDED:'Tell us how much you put in.',DATE_NEEDED:'Choose the month and the year.',
+    TOO_MUCH:'The most that can be entered is {amount}.',
     ALREADY_A_SHAREHOLDER:'You already hold FTM shares.',ALREADY_DECIDED:'FTM has already answered this note.',
     UNAUTHENTICATED:'Sign in again, then send it.'};
   function claimSend(b){ var F=window.FTM, mo=box.querySelector('#clMon'), yr=box.querySelector('#clYr'),
@@ -8661,13 +8692,15 @@ tick();setInterval(tick,5000);})();
     if(!(F&&F.auth&&F.auth.getAccessToken)) return;
     m.textContent='';
     if(!(parseFloat(a.value)>0)){ a.focus(); m.textContent=tr(CLERR.AMOUNT_NEEDED); return; }
+    var cap=capIn(c.value);
+    if(cap!=null&&parseFloat(a.value)>cap){ a.value=String(cap); a.focus(); m.textContent=capTxt(c.value); return; }
     if(!(mo.value&&yr.value)){ (mo.value?yr:mo).focus(); m.textContent=tr(CLERR.DATE_NEEDED); return; }
     var when=yr.value+'-'+mo.value;
     b.disabled=true;
     F.auth.getAccessToken().then(function(t){ return fetch('/api/v1/customer/claim',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({lost:a.value,cur:c.value,when:when})}); })
       .then(function(r){ return r.json()['catch'](function(){ return {}; }); })
       .then(function(j){ if(j&&j.ok){ claimSaid(tr('FTM is checking your note. Every one is checked by hand.')); return; }
-        b.disabled=false; m.textContent=tr(CLERR[(j&&j.error)||'']||'That did not work. Please try again.'); })
+        b.disabled=false; m.textContent=tr(CLERR[(j&&j.error)||'']||'That did not work. Please try again.').replace('{amount}',capIn(c.value)==null?money(CLMAX,'EUR'):money(capIn(c.value),c.value)); })
       ['catch'](function(){ b.disabled=false; m.textContent=tr('That did not work. Please try again.'); });
   }
   function sell(buy,em){
@@ -8677,7 +8710,7 @@ tick();setInterval(tick,5000);})();
       +(em?'<a class="btn btn-red shp-buy" href="'+esc(buy)+'"'+(LINK?' target="_blank" rel="noopener"':'')+'>'+esc(tr('Buy 1 share · 5,000€'))+'</a>'+(LINK?'<p class="shp-safe">'+esc(tr('Secure payment by Stripe'))+'</p>':'')
           :'<p class="shp-need">'+esc(tr('You need an FTM account to buy shares. It takes one minute.'))+'</p><button type="button" class="btn btn-red shp-join">'+esc(tr('Create your account to buy shares'))+'</button>')
       +'<a class="btn btn-outline shp-perf" href="/performance.html">'+esc(tr('Open performance'))+'</a>'+claimBox(em);
-    claimState();
+    claimWire(); claimState();
   }
   document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.js-shares'); if(!t) return; e.preventDefault(); open(); });
   window.FTM=window.FTM||{}; window.FTM.openShares=open;

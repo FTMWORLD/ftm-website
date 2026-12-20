@@ -5302,5 +5302,25 @@
   [
     "{}× your subscription",
     "js"
+  ],
+  [
+    "If FTM reaches its 2030 goal",
+    "js"
+  ],
+  [
+    "your {pct}% of a $1 trillion company",
+    "js"
+  ],
+  [
+    "{x}× the value today",
+    "js"
+  ],
+  [
+    "FTM's goal for 2030, not today's value.",
+    "js"
+  ],
+  [
+    "The most that can be entered is {amount}.",
+    "js"
   ]
 ]

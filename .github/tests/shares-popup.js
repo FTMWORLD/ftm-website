@@ -18,10 +18,25 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
     ok(await p.evaluate(()=>!!document.querySelector('#appView .app-nav-item.nav-shares')),n+': the client area menu has "FTM shares"');
     // owner 3 Dec 2026: a shareholder (email on the staff Shares list) sees their own page instead of the buy pop-up
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    await p.route('**/api/v1/fx',rt=>rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,rates:{EUR:1,USD:1.1,GBP:0.85,NGN:1700}})}));
     await p.route('**/api/v1/shares',rt=>rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,holder:{name:'Ada Obi',group:'public',share:2,since:'2026-11',serial:'P-12'},investments:[{date:'2026-11-05',amount:5000,cur:'EUR',note:'1% · Stripe cs_1'},{date:'2026-12-01',amount:5000,cur:'EUR',note:'1% · Stripe cs_2'}],payouts:[{date:'2026-12-02',amount:120,cur:'EUR',kind:'dividend'}],prices:[{year:'2026',price:5000,cur:'EUR'}],rules:['Dividends are paid every December.'],events:[{title:'End of year meeting',rule:'last-saturday-december',status:'planned'}]})}));
     await p.evaluate(()=>{ window.FTM.auth=Object.assign(window.FTM.auth||{},{getAccessToken:()=>Promise.resolve('t')}); window.FTM.session={email:'ada@example.com',products:[]}; FTM.openShares(); }); await p.waitForTimeout(600);
     r=await p.evaluate(()=>{ const m=document.getElementById('shpModal'), c=m.querySelector('.ss-card').getBoundingClientRect(), t=m.innerText.replace(/\s+/g,' '); return {t, fits:c.right<=innerWidth&&c.left>=0, buy:!!m.querySelector('.shp-buy'), tiles:[...m.querySelectorAll('.shp-tiles b')].every(b=>b.scrollWidth<=b.clientWidth+1), rows:m.querySelectorAll('.shp-row').length}; });
     ok(/Your FTM shares/.test(r.t)&&/Ada Obi/.test(r.t)&&/Public shareholder/.test(r.t)&&/2%/.test(r.t)&&/€10,000/.test(r.t)&&/€120/.test(r.t)&&!/1% of FTM public shares/.test(r.t)&&r.buy&&r.fits&&r.tiles&&r.rows>=3,n+': a shareholder sees their page (share 2%, value €10,000, invested, paid out, rows) and can buy more: '+JSON.stringify({fits:r.fits,tiles:r.tiles,rows:r.rows,t:r.t.slice(0,160)}));
+    /* Owner 20 December 2026: "every client should be able to see on their shares page that the value of their shares
+       will be this worth if by 2030 FTM realizes its target". 2% of a $1 trillion company is $20 billion, which in
+       euros at these rates is EUR 18.2B, and today's EUR 10,000 makes it 1.8M times over. Short figure on the card,
+       the exact amount on a tap, and it must read as FTM's goal, never as a promise. */
+    let g=await p.evaluate(()=>{ const e=document.querySelector('#shpModal .shp-goal'); if(!e) return null;
+      const b=e.querySelector('b'), c=e.getBoundingClientRect();
+      return {head:e.querySelector('h4').textContent, fig:b.textContent, full:b.getAttribute('data-full'),
+        line:(e.querySelector('span')||{}).textContent, mult:(e.querySelector('i')||{}).textContent,
+        foot:(e.querySelector('p')||{}).textContent, fits:c.left>=0&&c.right<=innerWidth+1,
+        inside:b.scrollWidth<=b.clientWidth+1}; });
+    ok(g&&/If FTM reaches its 2030 goal/.test(g.head)&&/^\u20AC18\.2B$/.test(g.fig)&&/18,181,818,182/.test(String(g.full))&&
+       /2% of a \$1 trillion company/.test(g.line)&&/1\.8M\u00d7/.test(String(g.mult))&&/goal for 2030/.test(String(g.foot))&&
+       !/guarantee|promise(d)? to/i.test(String(g.foot))&&g.fits&&g.inside,
+      n+': the shares page shows what 2% would be worth at the 2030 goal '+JSON.stringify(g));
     await p.keyboard.press('Escape'); await p.unroute('**/api/v1/shares'); await p.route('**/api/v1/shares',rt=>rt.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"holder":null}'}));
     await p.evaluate(()=>{ window.FTM.session={email:'bob@example.com',products:[]}; FTM.openShares(); }); await p.waitForTimeout(600);
     r=await p.evaluate(()=>document.getElementById('shpModal').innerText.replace(/\s+/g,' '));
@@ -46,12 +61,23 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
     await p.click('#shpModal .shp-cs'); await p.waitForTimeout(200);
     ok(await p.evaluate(()=>document.querySelector('#shpModal .shp-cm').textContent.trim())==='Tell us how much you put in.'&&sent===null,
       n+': with nothing filled in it says what is missing instead of failing');
-    await p.fill('#shpModal #clAmt','28000'); await p.click('#shpModal .shp-cs'); await p.waitForTimeout(200);
+    /* Owner 20 December 2026: "nobody can fill more than 5,000 because none of them have invested more than that ...
+       so that somebody doesn't go there and write 100,000 and it gets approved and almost all the shares are with
+       the person." The founding members' tenth is split by these amounts, so the form itself holds the ceiling and
+       says it; the server holds it too, in euro value, whichever currency was chosen. */
+    let cap=await p.evaluate(()=>({max:document.querySelector('#shpModal #clAmt').getAttribute('max'),
+      say:(document.querySelector('#shpModal .shp-cmax')||{}).textContent}));
+    ok(cap.max==='5000'&&/5,000/.test(String(cap.say)),n+': the amount box says the most that can be entered '+JSON.stringify(cap));
+    await p.fill('#shpModal #clAmt','100000'); await p.waitForTimeout(120);
+    let over=await p.evaluate(()=>({v:document.querySelector('#shpModal #clAmt').value,
+      m:document.querySelector('#shpModal .shp-cm').textContent.trim()}));
+    ok(over.v==='5000'&&/5,000/.test(over.m),n+': typing 100,000 is brought back to 5,000 and said out loud '+JSON.stringify(over));
+    await p.fill('#shpModal #clAmt','4800'); await p.click('#shpModal .shp-cs'); await p.waitForTimeout(200);
     ok(await p.evaluate(()=>document.querySelector('#shpModal .shp-cm').textContent.trim())==='Choose the month and the year.'&&sent===null,
       n+': and asks for the month and the year');
     await p.selectOption('#shpModal #clMon','04'); await p.selectOption('#shpModal #clYr','2023');
     await p.click('#shpModal .shp-cs'); await p.waitForTimeout(400);
-    ok(sent&&sent.when==='2023-04'&&String(sent.lost)==='28000'&&sent.cur==='EUR',
+    ok(sent&&sent.when==='2023-04'&&String(sent.lost)==='4800'&&sent.cur==='EUR',
       n+': a filled note reaches FTM with a real month '+JSON.stringify(sent));
     ok(/FTM is checking your note/.test(await p.evaluate(()=>document.querySelector('#shpModal .shp-claim').innerText)),
       n+': and the member is told it is being checked');
