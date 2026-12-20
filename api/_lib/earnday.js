@@ -398,6 +398,29 @@ function weekFor(days, start, now) {
 
 function paidTo(doc, email) { return money(doc.payouts.filter(p => p.email === email).reduce((a, p) => a + p.euros, 0)); }
 
+/* What Earn daily owes EVERY member together, and what FTM has already paid of it (owner 20 December 2026:
+   "I do not see in the finance things related to other form of money FTM has to pay ... How about the end
+   daily?"). It is the member's own figures, added up - the same history, the same totals, the same paidTo -
+   so the staff console and a member's page can never disagree. */
+function owedAll(doc, now) {
+  const date = today(now);
+  let earned = 0, paid = 0, stars = 0, waiting = 0, active = 0;
+  const rows = [];
+  (doc.people || []).forEach(p => {
+    if (!p.email) return;
+    if (p.status === 'active') active++;
+    const all = totals(history(doc, p, date, 400, now));
+    const got = paidTo(doc, p.email), owe = money(all.euros - got);
+    earned += all.euros; paid += got; stars += all.stars;
+    if (owe > 0) waiting++;
+    rows.push({ email: p.email, name: p.name || '', status: p.status, joined: p.joined,
+      stars: all.stars, earned: all.euros, paid: got, owed: owe });
+  });
+  rows.sort((a, b) => b.owed - a.owed || b.earned - a.earned);
+  return { earned: money(earned), paid: money(paid), owed: money(earned - paid),
+    people: rows.length, active, waiting, stars, pot: money(doc.pot), rows };
+}
+
 /* The day's videos as a member sees them, each one carrying the address of FTM's post on every channel, so
    Watch opens the post itself. A staff link (the console) wins over one written into the posting plan. */
 function playlistFor(doc, date, now) {
@@ -440,6 +463,6 @@ function dashboard(doc, email, now) {
 module.exports = {
   FILE, NETWORKS, NETWORK_KEYS, STEPS, DEFAULT_POT, MIN_WATCH, STATES,
   mail, day, handle, money, vid, today, clean, cleanStep, read, write,
-  videosOn, playlistFor, recentCovers, netOf, stepsFor, availableOn, starsOn, dayFor, history, totals, paidTo, dashboard,
+  videosOn, playlistFor, recentCovers, netOf, stepsFor, availableOn, starsOn, dayFor, history, totals, paidTo, owedAll, dashboard,
   PAY_HOUR, payInstant, addDay, weekOf, weekDays, paidAt, openOn, openDays, weekFor, PROFILES, profilesOf
 };

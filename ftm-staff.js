@@ -867,6 +867,7 @@
       +'<div><span>Left after costs</span><b>'+bfEur(left)+'</b><small>money in minus the cost of running FTM</small></div>'
       +'<div><span>Since the first payment</span><b>'+bfEur(all)+'</b><small>'+(first?'from '+esc(bfDay(first)):'every payment FTM ever took')+'</small></div></div>'
       +'<p class="stf-note">Money in is read from Stripe each time this page opens. The cost of running FTM is worked out from the FTM Services list by date, so both move on their own as the days pass'+(noAmt?'; '+noAmt+' of '+n0(items.length)+' cost lines still have no amount and count as nothing until you fill them in':'')+'.</p>'
+      +bfOwes()+bfProp()
       +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Allocation of funds</h3>'+PDS('sfinb','year')+'</div>'
       +'<div class="stf-spring" aria-hidden="true">'+ring+'</div>'+rows
       +'<p class="stf-note">Since the first payment: '+S6.map(function(s){ return esc(s.name)+' '+bfEur(all*s.pct/100); }).join(' · ')+'.</p>'
@@ -890,6 +891,76 @@
       if(e.target.id==='bfTeam') return go('team');
       if(e.target.id!=='bfRe') return; e.target.disabled=true; e.target.textContent='Reading…'; bfLoad(true); }); } }
   function bfE2(v){ return '\u20AC'+(Math.round((+v||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function bfOwes(){
+    if(!POUT||!POUT.ok) return '';
+    var head='<div class="stf-ttl"><h3>What FTM has to pay</h3></div>';
+    var O=POUT.owes;
+    if(!O) return '<div class="app-card stf-card">'+head+'<p class="stf-note bad">FTM could not read what it owes just now. Read the payments again below.</p></div>';
+    var G=O.gates||{}, K=O.kinds||[];
+    var held=function(k){ return !!(k.gate&&G[k.gate]&&!G[k.gate].open); };
+    var row=function(k){
+      return '<tr><td><b>'+esc(k.name)+'</b><small>'+esc(k.what)+'</small></td>'
+        +'<td><b>'+(k.owed==null?'\u2014':bfE2(k.owed))+'</b>'+(held(k)&&k.owed>0?'<small>held until FTM grows</small>':'')+'</td>'
+        +'<td>'+(k.paid==null?'\u2014':bfE2(k.paid))+'</td>'
+        +'<td>'+n0(k.people||0)+'</td><td>'+n0(k.waiting||0)+'</td>'
+        +'<td>'+esc(k.where||'')+'</td></tr>';
+    };
+    var ed=K.filter(function(k){ return k.k==='earnday'; })[0]||{};
+    var edRows=(O.earn&&O.earn.rows)||[];
+    var edTbl='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Member</th><th>Stars</th><th>Earned</th><th>Paid</th><th>Owed</th></tr></thead><tbody>'
+      +(edRows.length?edRows.slice(0,200).map(function(x){
+          return '<tr><td><b>'+esc(x.name||x.email)+'</b><small>'+esc(x.email)+(x.status!=='active'?' \u00b7 '+esc(x.status):'')+'</small></td>'
+            +'<td>'+n0(x.stars||0)+'</td><td>'+bfE2(x.earned)+'</td><td>'+bfE2(x.paid)+'</td><td><b>'+bfE2(x.owed)+'</b></td></tr>'; }).join('')
+        :'<tr><td colspan="5">Nobody has earned on Earn daily yet.</td></tr>')+'</tbody></table></div>';
+    var shRows=(O.shares&&O.shares.rows)||[];
+    var shTbl='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Shareholder</th><th>Of every euro in</th><th>Earned</th><th>Paid</th><th>Owed</th></tr></thead><tbody>'
+      +(shRows.length?shRows.slice(0,200).map(function(x){
+          return '<tr><td><b>'+esc(x.name||x.email)+'</b><small>'+esc(x.email)+'</small></td>'
+            +'<td>'+(Math.round((+x.pct||0)*1000)/1000)+'%</td><td>'+bfE2(x.earned)+'</td><td>'+bfE2(x.paid)+'</td><td><b>'+bfE2(x.owed)+'</b></td></tr>'; }).join('')
+        :'<tr><td colspan="5">No shareholder has an FTM login on their row yet.</td></tr>')+'</tbody></table></div>';
+    var unl=(O.shares&&O.shares.unlinked)||0;
+    return '<div class="app-card stf-card">'+head
+      +'<div class="stf-tiles stf-t4"><div><b>'+bfE2(O.total||0)+'</b><span>Owed right now</span></div>'
+      +'<div><b>'+bfE2(O.payable||0)+'</b><span>Payable today</span></div>'
+      +'<div><b>'+bfE2(O.held||0)+'</b><span>Held until FTM grows</span></div>'
+      +'<div><b>'+bfE2(O.paid||0)+'</b><span>Paid out in total</span></div></div>'
+      +'<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>What FTM owes</th><th>Owed</th><th>Paid</th><th>People</th><th>Waiting</th><th>Settled in</th></tr></thead><tbody>'
+      +K.map(row).join('')+'</tbody></table></div>'
+      +'<p class="stf-note">Every figure is read from the same record the member\u2019s own page reads, so the two can never disagree. A member asking to be paid is not money on top of this: it is a slice of these kinds they have already asked for \u2014 '
+      +bfE2((O.asked&&O.asked.amount)||0)+' in '+n0((O.asked&&O.asked.count)||0)+' request'+(((O.asked&&O.asked.count)||0)===1?'':'s')+' waiting, below.</p>'
+      +fold('Earn daily, member by member \u00b7 '+bfE2(ed.owed||0),edRows.length,edTbl
+        +'<p class="stf-note">FTM puts up the same amount every day and shares it between every star earned that day'+(ed.pot!=null?' ('+bfE2(ed.pot)+' a day)':'')+'. A week is paid the following Saturday at 18:00.</p>',false)
+      +fold('Dividends, shareholder by shareholder \u00b7 '+bfE2((O.shares&&O.shares.owed)||0),shRows.length,shTbl
+        +'<p class="stf-note">Each person\u2019s class share of every euro FTM took in, less what FTM already paid them.'
+        +(unl?' '+n0(unl)+' shareholder row'+(unl===1?' has':'s have')+' no email yet, so nobody can be paid on '+(unl===1?'it':'them')+' \u2014 add it in Shares.':'')+'</p>',false)
+      +bfGate('dividends')+'</div>';
+  }
+  function bfProp(){
+    var O=POUT&&POUT.owes, P=O&&O.prop;
+    if(!P) return '';
+    var head='<div class="stf-ttl"><h3>FTM prop</h3></div>';
+    var SZ={'100':'100,000','200':'200,000'}, ST={cons:'Conservative',bal:'Balanced',grow:'Growth'};
+    var ords='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>Profile</th><th>Paid FTM</th><th>Payment</th><th>Stage</th></tr></thead><tbody>'
+      +((P.rows||[]).length?P.rows.map(function(x){
+          return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(SZ[x.size]||x.size)+'</td><td>'+esc(ST[x.style]||x.style)+'</td>'
+            +'<td><b>'+bfCur(x.fee,x.cur||'EUR')+'</b></td><td>'+esc(x.paid)+'</td><td>'+esc(x.stage)+'</td></tr>'; }).join('')
+        :'<tr><td colspan="7">Nobody has taken a prop account yet.</td></tr>')+'</tbody></table></div>';
+    var reqs='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Asked</th><th>Member</th><th>Wants</th><th>Amount</th><th>State</th></tr></thead><tbody>'
+      +((P.requests||[]).length?P.requests.map(function(x){
+          return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.kind==='stop'?'Stop the trading':'Take money out')+'</td>'
+            +'<td>'+(x.amount==null?'\u2014':bfCur(x.amount,x.cur||'EUR'))+'</td><td>'+esc(x.state==='open'?'Waiting':x.state==='done'?'Done '+bfDay(x.doneAt):'Refused')+'</td></tr>'; }).join('')
+        :'<tr><td colspan="5">No member has asked FTM for anything on a prop account.</td></tr>')+'</tbody></table></div>';
+    return '<div class="app-card stf-card">'+head
+      +'<div class="stf-tiles stf-t4"><div><b>'+n0(P.accounts||0)+'</b><span>'+(P.accounts===1?'account taken':'accounts taken')+'</span></div>'
+      +'<div><b>'+bfE2(P.fees||0)+'</b><span>Members paid FTM</span></div>'
+      +'<div><b>'+bfE2(P.feesWaiting||0)+'</b><span>Payment still to confirm</span></div>'
+      +'<div><b>'+bfE2(P.owed||0)+'</b><span>Asked to take out</span></div></div>'
+      +'<p class="stf-note">Members paid FTM is the fee on every confirmed order. '+n0(P.claimed||0)+' order'+((P.claimed||0)===1?' is':'s are')+' waiting for the payment to be confirmed'
+      +(P.stops?', and '+n0(P.stops)+' member'+(P.stops===1?' has':'s have')+' asked FTM to stop the trading':'')+'. Profit on a funded account reaches the member through their Portfolio, with every other euro FTM holds for them.</p>'
+      +fold('Every prop account \u00b7 '+n0(P.accounts||0),P.accounts||0,ords,false)
+      +fold('What members asked FTM to do \u00b7 '+n0((P.requests||[]).length),(P.requests||[]).length,reqs,false)
+      +'</div>';
+  }
   function bfCur(v,c){ return (c==='EUR'?'\u20AC':c==='USD'?'$':c==='GBP'?'\u00A3':c+' ')+(Math.round((+v||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function bfEurAll(o){ var t=0; Object.keys(o||{}).forEach(function(c){ t+=finEur(+o[c]||0,c); }); return t; }
   function bfAsked(){

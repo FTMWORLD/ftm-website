@@ -138,6 +138,28 @@ const BASE=process.argv[2]||'http://localhost:8765';
   { const sp=FinLib.SPLIT, tot=sp.reduce((n,x)=>n+x.pct,0), d=FinLib.splitOf(500);
     ok(tot===100&&sp.length===6&&d.savings===250&&d.principal===50&&d.public===25&&d.expenditure===150&&d.donations===5&&d.reserve===20,
       'Finance: every euro that enters FTM is divided 50 savings / 30 running / 10 principal / 5 public / 4 reserve / 1 donations ('+tot+' of 100)'); }
+  /* Owner 20 December 2026: "I do not see in the finance things related to other form of money FTM has to pay.
+     I only see this salary for staff. How about the end daily? How about people who have to pay for prop?"
+     Figures only - no real name, no real amount: THIS REPOSITORY IS PUBLIC. */
+  const OWES={ok:true,at:new Date().toISOString(),total:1717.5,payable:317.5,held:1400,paid:452.5,
+    gates:FinLib.gates({revenue:2101,income:1859.64}),
+    kinds:[{k:'shares',name:'Dividends on FTM shares',what:'Each shareholder\u2019s class share.',owed:1000,paid:200,people:2,waiting:2,gate:'dividends',where:'Shares'},
+      {k:'pay',name:'Pay FTM owes its people',what:'The salary on each row in Team.',owed:400,paid:100,people:1,waiting:1,gate:'salaries',where:'Team'},
+      {k:'earnday',name:'Earn daily',what:'What a member\u2019s stars earned.',owed:7.5,paid:2.5,people:3,waiting:2,gate:null,where:'Earn daily',pot:1},
+      {k:'aff',name:'Affiliate commission',what:'Past its 30 holding days.',owed:310,paid:150,people:4,waiting:1,gate:null,where:'Affiliates'},
+      {k:'prop',name:'FTM prop',what:'Asked out of a funded account.',owed:0,paid:null,people:1,waiting:0,gate:null,where:'Accounts'}],
+    earn:{owed:7.5,paid:2.5,earned:10,people:3,active:2,waiting:2,stars:9,pot:1,
+      rows:[{email:'a@example.test',name:'A Member',status:'active',stars:6,earned:7,paid:0,owed:7},
+        {email:'b@example.test',name:'B Member',status:'active',stars:3,earned:3,paid:2.5,owed:0.5},
+        {email:'c@example.test',name:'C Member',status:'paused',stars:0,earned:0,paid:0,owed:0}]},
+    shares:{owed:1000,paid:200,earned:1200,people:2,waiting:2,unlinked:1,
+      rows:[{email:'p1@example.test',name:'P One',pct:6,earned:900,paid:100,owed:800},
+        {email:'u1@example.test',name:'U One',pct:1.4,earned:300,paid:100,owed:200}]},
+    prop:{accounts:2,confirmed:1,claimed:1,refused:0,fees:1000,feesWaiting:2000,owed:0,asked:0,stops:1,done:0,people:2,
+      rows:[{at:new Date().toISOString(),email:'m@example.test',size:'100',style:'bal',fee:1000,cur:'EUR',paid:'confirmed',stage:'buying'},
+        {at:new Date().toISOString(),email:'n@example.test',size:'200',style:'grow',fee:2000,cur:'EUR',paid:'claimed',stage:'paid'}],
+      requests:[{at:new Date().toISOString(),email:'m@example.test',kind:'stop',amount:null,cur:'EUR',state:'open',doneAt:null}]},
+    asked:{count:1,amount:120.5,paid:40,paidCount:1}};
   let FINS, BRD, PAYS; const REVL=[{at:new Date().toISOString(),amount:199,currency:'EUR',plan:'Annual',via:'Stripe'},{at:new Date(Date.now()-40*864e5).toISOString(),amount:100,currency:'USD',plan:'Annual',via:'USDT'}]; const BoardLib=require(path.join(__dirname,'../../api/_lib/board.js'));
   for(const [label,vp,staff] of [['laptop customer',{width:1280,height:900},false],['laptop staff',{width:1280,height:900},true],['phone staff',{width:390,height:844},true],['small phone staff',{width:360,height:740},true],['phone support',{width:390,height:844},'support'],['phone customer',{width:390,height:844},false]]){
     const p=await b.newPage({viewport:vp}); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); const sent=[]; BRD=BoardLib.clean({}); PAYS=[{id:'pay0001',email:'m@x.com',amount:120.5,cur:'EUR',network:'TRC20',address:'TJRyWwFs9wTFGZg3JbrVriFbNfCug5tDeC',at:new Date(Date.now()-3*36e5).toISOString(),state:'open',doneAt:null},{id:'pay0002',email:'o@x.com',amount:40,cur:'EUR',network:'BTC',address:'bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq',at:new Date(Date.now()-9*864e5).toISOString(),state:'paid',doneAt:new Date(Date.now()-8*864e5).toISOString()}]; FINS={items:FinLib.SEED.map(FinLib.clean),services:require(path.join(__dirname,'../../api/_lib/services.js')).LIST}; const tab=async t=>{ if(!(await p.isVisible('.stf-tabs [data-t="'+t+'"]'))) await p.click('#stfMenu'); await p.click('.stf-tabs [data-t="'+t+'"]'); }; const openAll=()=>p.evaluate(()=>document.querySelectorAll('.app-view[data-view="staff"] details').forEach(d=>d.open=true));
@@ -148,7 +170,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
         return J(200,{check:{ok:true,staff:true,role:staff==='support'?'support':'owner'},email:{ok:true,results:[{email:'tanaya@x.com',status:'sent'}]},post:{ok:true,posted:'p1'}}[o.op]); }
       if(u.pathname==='/api/v1/staff'){ const o=JSON.parse(pd); sent.push('s:'+o.op+(o.do?':'+o.do:'')); if(!staff) return J(403,{ok:false,error:'STAFF_ONLY'});
         if(o.op==='dashboard') return J(200,DASH); if(o.op==='lookup') return J(200,CUST); if(o.op==='account_stats') return J(200,{ok:true,stats:{growth_pct:2.5,win_rate:60}}); if(o.op==='export_trades') return J(200,{ok:true,account:{number:'2022',currency:'EUR'},rows:[{position:'p1',open_time:'2026-11-02T08:00:00Z',close_time:'2026-11-02T09:00:00Z',symbol:'XAUUSD',side:'BUY',volume:0.01,open_price:'2650.1',close_price:'2655.3',net_profit:5.2,balance_at_open:500,balance_after_close:505.2,comment:'FTM, 3.7'}]});
-        if(o.op==='seats_get') return J(200,{ok:true,seats:BoardLib.clean({seats:BoardLib.SEATS}).seats}); if(o.op==='seats_save') return J(200,{ok:true,seats:o.seats}); if(o.op==='board_get') return J(200,Object.assign({ok:true,updated:null,departments:BoardLib.departments(BRD.holders,FinLib.SPLIT),shareholders:BoardLib.shareholders(BRD.holders)},BRD)); if(o.op==='board_save'){ BRD=BoardLib.clean(o.doc); return J(200,Object.assign({ok:true,updated:new Date().toISOString(),by:'ftmwebnation@gmail.com'},BRD)); } if(o.op==='fin_get') return J(200,Object.assign({ok:true,updated:null},FINS)); if(o.op==='fin_rev') return J(200,{ok:true,split:FinLib.SPLIT,at:new Date().toISOString(),list:REVL}); if(o.op==='fin_save'){ FINS.items=o.items.map(FinLib.clean); return J(200,Object.assign({ok:true,updated:new Date().toISOString(),by:'ftmwebnation@gmail.com'},FINS)); } if(o.op==='payout_list') return J(200,{ok:true,rows:PAYS,networks:{TRC20:{name:'USDT \u00b7 TRON (TRC-20)',coin:'USDT'},BTC:{name:'Bitcoin',coin:'BTC'}},waiting:PAYS.filter(x=>x.state==='open').length,waitingEur:PAYS.filter(x=>x.state==='open').reduce((a,x)=>a+x.amount,0)}); if(o.op==='payout_state'){ const i=PAYS.findIndex(x=>x.id===o.id); if(i>=0){ PAYS[i]=Object.assign({},PAYS[i],{state:o.state,doneAt:new Date().toISOString()}); } return J(200,{ok:true,message:'EUR '+PAYS[i].amount.toFixed(2)+' marked '+o.state+'.'}); } if(o.op==='act') return J(200,{ok:true,message:'Done for test.'}); if(o.op==='broadcast') return J(200,o.dry?{ok:true,count:41}:{ok:true,id:'abc123',total:41,sent:41,failed:0,left:0}); if(o.op==='team') return J(200,{ok:true,me:'ftmwebnation@gmail.com',members:[{email:'ftmwebnation@gmail.com',role:'owner',fixed:true,has_login:true,confirmed:true},{email:'ada@x.com',name:'Ada',role:'support',has_login:false}]}); if(o.op==='team_add') return J(200,{ok:true,message:o.email+' was added as '+o.role+'.'}); if(o.op==='log') return J(200,{ok:true,items:[{at:new Date().toISOString(),by:'ftmwebnation@gmail.com',op:'signout_all',target:'tanaya@x.com',detail:'Signed out'}]});
+        if(o.op==='seats_get') return J(200,{ok:true,seats:BoardLib.clean({seats:BoardLib.SEATS}).seats}); if(o.op==='seats_save') return J(200,{ok:true,seats:o.seats}); if(o.op==='board_get') return J(200,Object.assign({ok:true,updated:null,departments:BoardLib.departments(BRD.holders,FinLib.SPLIT),shareholders:BoardLib.shareholders(BRD.holders)},BRD)); if(o.op==='board_save'){ BRD=BoardLib.clean(o.doc); return J(200,Object.assign({ok:true,updated:new Date().toISOString(),by:'ftmwebnation@gmail.com'},BRD)); } if(o.op==='fin_get') return J(200,Object.assign({ok:true,updated:null},FINS)); if(o.op==='fin_rev') return J(200,{ok:true,split:FinLib.SPLIT,at:new Date().toISOString(),list:REVL}); if(o.op==='fin_save'){ FINS.items=o.items.map(FinLib.clean); return J(200,Object.assign({ok:true,updated:new Date().toISOString(),by:'ftmwebnation@gmail.com'},FINS)); } if(o.op==='payout_list') return J(200,{ok:true,rows:PAYS,networks:{TRC20:{name:'USDT \u00b7 TRON (TRC-20)',coin:'USDT'},BTC:{name:'Bitcoin',coin:'BTC'}},waiting:PAYS.filter(x=>x.state==='open').length,waitingEur:PAYS.filter(x=>x.state==='open').reduce((a,x)=>a+x.amount,0),owes:OWES}); if(o.op==='payout_state'){ const i=PAYS.findIndex(x=>x.id===o.id); if(i>=0){ PAYS[i]=Object.assign({},PAYS[i],{state:o.state,doneAt:new Date().toISOString()}); } return J(200,{ok:true,message:'EUR '+PAYS[i].amount.toFixed(2)+' marked '+o.state+'.'}); } if(o.op==='act') return J(200,{ok:true,message:'Done for test.'}); if(o.op==='broadcast') return J(200,o.dry?{ok:true,count:41}:{ok:true,id:'abc123',total:41,sent:41,failed:0,left:0}); if(o.op==='team') return J(200,{ok:true,me:'ftmwebnation@gmail.com',members:[{email:'ftmwebnation@gmail.com',role:'owner',fixed:true,has_login:true,confirmed:true},{email:'ada@x.com',name:'Ada',role:'support',has_login:false}]}); if(o.op==='team_add') return J(200,{ok:true,message:o.email+' was added as '+o.role+'.'}); if(o.op==='log') return J(200,{ok:true,items:[{at:new Date().toISOString(),by:'ftmwebnation@gmail.com',op:'signout_all',target:'tanaya@x.com',detail:'Signed out'}]});
         if(o.op==='rec'){ const Rc=require(path.join(__dirname,'../../api/_lib/record.js'));
           const old=String(o.from||'').slice(0,4)<String(new Date().getUTCFullYear());
           const items=old?[]:[{at:new Date().toISOString(),kind:'staff',who:'ftmwebnation@gmail.com',role:'owner',what:'signout_all',target:'tanaya@x.com',detail:'Signed out'},
@@ -218,6 +240,36 @@ const BASE=process.argv[2]||'http://localhost:8765';
       ok(bf.pd&&bf.ring===6&&bf.bars>=1&&bf.tips>=7,'['+label+'] Finance: period drop-down, the split ring, the months and hover details '+JSON.stringify(bf));
       ok(bf.costs,'['+label+'] Finance holds the board figures only; the cost list lives in Services');
       ok(!bf.over&&await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'['+label+'] Finance: no figure is cut off and nothing scrolls sideways'); }
+    /* Owner 20 December 2026: "I do not see in the finance things related to other form of money FTM has to pay.
+       I only see this salary for staff. How about the end daily? How about people who have to pay for prop? I told
+       you we should have a record of everything in the staff." Finance now carries every kind in one ledger, and
+       the FTM prop record in both directions. */
+    { await openAll(); await p.waitForTimeout(250);
+      const ow=await p.evaluate(()=>{ const q=document.querySelector('[data-p="finance"]');
+        const card=[...q.querySelectorAll('.app-card.stf-card')].filter(c=>/What FTM has to pay/i.test((c.querySelector('h3')||{}).textContent||''))[0];
+        const prop=[...q.querySelectorAll('.app-card.stf-card')].filter(c=>/^FTM prop$/i.test(((c.querySelector('h3')||{}).textContent||'').trim()))[0];
+        if(!card) return {card:false};
+        const tiles=[...card.querySelectorAll('.stf-tiles>div')].map(d=>d.innerText.replace(/\s+/g,' '));
+        const first=card.querySelector('.app-scroll table tbody');
+        const kinds=first?[...first.querySelectorAll('tr')].map(r=>(r.querySelector('b')||{}).textContent||''):[];
+        const folds=[...card.querySelectorAll('summary')].map(x=>x.textContent.replace(/\s+/g,' ').trim());
+        const txt=card.innerText.replace(/\s+/g,' ');
+        return {card:true, tiles, kinds, folds, txt,
+          people:/a@example\.test/.test(txt)&&/p1@example\.test/.test(txt),
+          prop:!!prop, propTxt:prop?prop.innerText.replace(/\s+/g,' '):'',
+          over:[...card.querySelectorAll('b')].filter(x=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).length};
+      });
+      ok(ow.card&&ow.kinds.length===5&&/Earn daily/.test(ow.kinds.join('|'))&&/Affiliate/.test(ow.kinds.join('|'))&&/prop/i.test(ow.kinds.join('|')),
+        '['+label+'] Finance: every form of money FTM has to pay is listed, not only the salary '+JSON.stringify(ow.kinds));
+      ok(ow.tiles.length===4&&/Owed right now/i.test(ow.tiles[0])&&/1,717/.test(ow.tiles[0])&&/Held until FTM grows/i.test(ow.tiles[2]),
+        '['+label+'] Finance: it adds up what is owed, what is payable and what the rule is holding '+JSON.stringify(ow.tiles));
+      ok(ow.people&&ow.folds.some(x=>/Earn daily, member by member/.test(x))&&ow.folds.some(x=>/Dividends, shareholder by shareholder/.test(x)),
+        '['+label+'] Finance: Earn daily and the dividends open to the person behind every euro '+JSON.stringify(ow.folds));
+      ok(/already asked for/i.test(ow.txt)&&/120/.test(ow.txt),
+        '['+label+'] Finance: a member\u2019s request is named as a slice of these kinds, never money on top');
+      ok(ow.prop&&/Members paid FTM/i.test(ow.propTxt)&&/Asked to take out/i.test(ow.propTxt)&&/1,000/.test(ow.propTxt),
+        '['+label+'] Finance: FTM prop shows what members paid in and what they asked to take out '+ow.propTxt.slice(0,110));
+      ok(!ow.over,'['+label+'] Finance: no figure in the ledger is cut off'); }
     // Owner 17 December 2026: the money members ask for is seen and settled here, nowhere else.
     { const pv=await p.evaluate(()=>{ const q=document.querySelector('[data-p="finance"]');
         const cards=[...q.querySelectorAll('.app-card.stf-card')].filter(c=>/asked for/i.test((c.querySelector('h3')||{}).textContent||''));
@@ -231,7 +283,7 @@ const BASE=process.argv[2]||'http://localhost:8765';
         ok(/marked paid/i.test(after.out)&&after.open===0&&PAYS[0].state==='paid','['+label+'] Finance: marking it paid is recorded and nobody is left waiting '+JSON.stringify(after)); } }
     await tab('board'); await p.waitForTimeout(300);
     const wide=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
-    const v=await p.evaluate(()=>{ const s=document.querySelector('.app-view[data-view="staff"]'); const hero=[...s.querySelectorAll('[data-p="board"] .stf-hero>div')].map(d=>d.innerText.replace(/\s+/g,' ')); const over=[...s.querySelectorAll('[data-p="board"] .stf-hero b')].filter(b=>b.scrollWidth>b.clientWidth+2).length; return {shown:!s.hidden, hero, over, cols:s.querySelectorAll('.stf-col[data-tip]').length, tiles:s.querySelectorAll('.stf-tiles:not(.stf-t3)>div').length, pb:!(s.querySelector('.stf-dot[data-dot="problems"]')||{hidden:true}).hidden, band:s.querySelectorAll('[data-p="board"] .stf-alert').length, bars:s.querySelectorAll('.stf-bar').length}; });
+    const v=await p.evaluate(()=>{ const s=document.querySelector('.app-view[data-view="staff"]'); const hero=[...s.querySelectorAll('[data-p="board"] .stf-hero>div')].map(d=>d.innerText.replace(/\s+/g,' ')); const over=[...s.querySelectorAll('[data-p="board"] .stf-hero b')].filter(b=>b.scrollWidth>b.clientWidth+2).length; return {shown:!s.hidden, hero, over, cols:s.querySelectorAll('.stf-col[data-tip]').length, tiles:s.querySelectorAll('[data-p="board"] .stf-tiles:not(.stf-t3)>div').length, pb:!(s.querySelector('.stf-dot[data-dot="problems"]')||{hidden:true}).hidden, band:s.querySelectorAll('[data-p="board"] .stf-alert').length, bars:s.querySelectorAll('.stf-bar').length}; });
     ok(v.shown&&v.hero.length===4&&/41/.test(v.hero[0])&&/EUR 1,136,100\.45/.test(v.hero[1])&&/12,495/.test(v.hero[2])&&v.cols===30&&v.tiles===16&&v.pb===true&&v.band===0&&v.bars>=8&&v.over===0,'['+label+'] Board: headline figures (money under copy in EUR), 30-day chart with hover, breakdowns, figures fit '+JSON.stringify(v));
     ok(await wide(),'['+label+'] Board: no sideways scroll');
     { const red=await p.evaluate(()=>{ const n=document.querySelector('#appView .app-nav-item[data-view="staff"]'), d=document.querySelector('.stf-dot[data-dot="problems"]');

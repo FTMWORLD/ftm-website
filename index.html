@@ -7432,7 +7432,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=e56d988a2b'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=a6eb601b38'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8949,6 +8949,11 @@ tick();setInterval(tick,5000);})();
 .po-wmsg{margin:10px 0 0;font-size:12.5px;color:#5a6a86}
 .po-wmsg.bad{color:#9b1c25}.po-wmsg.ok{color:#166534}
 .po-wnote{margin:10px 0 0;font-size:12.5px;color:#5a6a86}
+.po-wdf.is-off{opacity:.62}
+.po-wdf input:disabled,.po-wdf select:disabled{background:#F4F6FA;color:#6b7893;-webkit-text-fill-color:#6b7893;cursor:not-allowed}
+.po-wdf .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.po-wcoin{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:12.5px;font-weight:600;color:#5a6a86}
+.po-wcoin::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold,#D4AF37)}
 .po-wdp{display:grid;gap:8px;margin:0 0 13px}
 .po-wdp div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:9px 11px;border:1px solid #e6ebf4;border-radius:11px;background:#f7f9fd}
 .po-wdp span{font-size:13px;color:#0b1640;font-weight:600;min-width:0}
@@ -9544,6 +9549,12 @@ html.ed-playing{overflow:hidden}
     return v/r[from]*r[to];
   }
   function m(v){ var f=F(); if(v==null) return '—'; return f.moneyIn? f.moneyIn(v, Math.abs(v)>=1000?0:2, ccy()) : String(Math.round(v)); }
+  function unconv(v,to){
+    if(v==null||!isFinite(v)) return null;
+    var from=ccy(); if(!to||from===to) return v;
+    var r=S.fx&&S.fx.rates; if(!(r&&r[from]&&r[to])) return null;
+    return v/r[from]*r[to];
+  }
   function mShort(v){
     if(v==null) return '—';
     var A=Math.abs(v); if(A<1e6) return m(v);
@@ -9659,7 +9670,7 @@ html.ed-playing{overflow:hidden}
   function part(name,v,note){
     return '<div><span>'+esc(name)+'</span><b'+figAttr(v,name)+'>'+esc(mShort(v))+'</b><small>'+esc(note)+'</small></div>';
   }
-  var GNAME={shares:'FTM shares',pay:'FTM staff'};
+  var GNAME={shares:'FTM shares',aff:'FTM affiliates',earnday:'Earn daily',pay:'FTM staff'};
   function gateWhy(g){
     if(!g) return '';
     var need=conv(+g.need||0,g.cur||'EUR'), have=conv(+g.have||0,g.cur||'EUR');
@@ -9678,23 +9689,31 @@ html.ed-playing{overflow:hidden}
   }
   function takeOut(ivAv){
     var po=S.po, rdy=po?+po.ready||0:0, nets=(po&&po.networks)||{};
-    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdy+half+(ivAv>0?ivAv:0);
+    var rdyD=conv(rdy,'EUR'); if(rdyD==null) rdyD=rdy;
+    var half=Math.max(0,Math.round(((S.autoEq||0)/2)*100)/100), all=rdyD+half+(ivAv>0?ivAv:0);
     var opts=Object.keys(nets).map(function(k){ return '<option value="'+esc(k)+'">'+esc(nets[k].name)+'</option>'; }).join('');
-    var bk=broker(), q=(S.po&&S.po.requests||[]).filter(function(r){ return r.state==='open'; }).length;
+    var q=(S.po&&S.po.requests||[]).filter(function(r){ return r.state==='open'; }).length;
+    var hk={}; ((po&&po.held)||[]).forEach(function(x){ hk[x.k]=true; });
+    var pt=(po&&po.parts)||{};
+    var ready=Object.keys(GNAME).filter(function(k){ return !hk[k]&&conv(+pt[k]||0,'EUR')>0; });
+    var why=rdy>0?'':(q?tr('Already on its way to you.')
+      :((po&&+po.locked>0)?tr('Nothing is ready to take out yet.')
+        :tr('Your earnings appear here the moment they are yours to take.')));
     return '<div class="po-card po-wd"><h4>'+esc(tr('Withdrawable'))+'</h4>'
       +'<div class="po-wdr"><b class="fz-nw'+(mShort(all)===m(all)?'':' fz-on" data-full="'+esc(m(all))+'" data-label="'+esc(tr('Withdrawable')))+'">'+esc(mShort(all))+'</b><span>'+esc(tr('ready for you'))+'</span></div>'
-      +(all>0?'<div class="po-wdp">'
-        +(rdy>0?part(tr('From FTM'),rdy,tr('Ask for it below')):'')
+      +((ready.length||half>0||ivAv>0)?'<div class="po-wdp">'
+        +ready.map(function(k){ return part(tr(GNAME[k]),conv(+pt[k]||0,'EUR'),tr('Ask for it below')); }).join('')
         +(half>0?part(tr('From your trading account'),half,tr('Up to half, as we advise')):'')
         +(ivAv>0?part(tr('From your investment'),ivAv,tr('On its own page')):'')
       +'</div>':'')
       +heldBlock(po&&po.held,po&&po.gates)
-      +(rdy>0?'<div class="po-wdf">'
-        +'<label><span>'+esc(tr('Amount'))+'</span><input type="number" id="poAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>'
-        +'<label><span>'+esc(tr('Pay me in'))+'</span><select id="poNet">'+opts+'</select></label>'
-        +'<label class="po-wfull"><span>'+esc(tr('Your wallet'))+'</span><input type="text" id="poAddr" autocomplete="off" spellcheck="false" placeholder="T… / 0x… / bc1…"></label>'
-        +'<button type="button" class="btn btn-red po-wgo" id="poGo">'+esc(tr('Send my request'))+'</button></div>'
-        :(all>0?'':'<p class="po-wnote">'+esc(tr('Your earnings appear here the moment they are yours to take.'))+'</p>'))
+      +'<div class="po-wdf'+(rdy>0?'':' is-off')+'">'
+        +'<label><span>'+esc(tr('Amount'))+'</span><input type="number" id="poAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off"'+(rdy>0?'':' disabled')+'></label>'
+        +'<label><span>'+esc(tr('Pay me in'))+'</span><select id="poNet"'+(rdy>0?'':' disabled')+'>'+opts+'</select></label>'
+        +'<label class="po-wfull"><span>'+esc(tr('Your wallet'))+'</span><input type="text" id="poAddr" autocomplete="off" spellcheck="false" placeholder="T… / 0x… / bc1…"'+(rdy>0?'':' disabled')+'></label>'
+        +'<button type="button" class="btn btn-red po-wgo" id="poGo"'+(rdy>0?'':' disabled')+'>'+esc(tr('Send my request'))+'</button></div>'
+      +'<p class="po-wcoin">'+esc(tr('FTM pays in Bitcoin and USDT only.'))+'</p>'
+      +(why?'<p class="po-wnote">'+esc(why)+'</p>':'')
       +'<p class="po-wmsg" id="poMsg" hidden aria-live="polite"></p>'
       +(q?'<p class="po-wnote">'+esc(tr('{} on the way to you.').replace('{}',q+' '+tr(q===1?'request':'requests')))+'</p>':'')
       +'</div>';
@@ -9733,11 +9752,11 @@ html.ed-playing{overflow:hidden}
         +(put!=null?'<div>'+esc(tr('Invested'))+'<b>'+esc(mShort(put))+'</b></div>':'')
       +'</div></div>'
       +'<div class="po-split">'
-        +'<div class="po-side">'+takeOut(ivAv)
+        +'<div class="po-side">'
         +'<div class="po-card"><h4>'+esc(tr('Where your money is'))+'</h4>'
           +(money.length?ring(money,tot)+'<div class="po-leg">'+legend+'</div>':'')
           +elsewhere(ivAv)
-        +'</div></div>'
+        +'</div>'+takeOut(ivAv)+'</div>'
         +'<div class="po-rows">'+list+'</div>'
       +'</div>'
       +'<p class="po-note">'+esc(tr('Each part keeps its own figures and its own rules. This page only adds them up.'))+'</p>'
@@ -9778,15 +9797,16 @@ html.ed-playing{overflow:hidden}
     [A,W].forEach(function(x){ x.classList.remove('is-bad'); });
     if(!ad){ W.classList.add('is-bad'); W.focus(); return say(tr('Your wallet address, please.'),'bad'); }
     if(!(amt>0)){ A.classList.add('is-bad'); A.focus(); return say(tr('Enter the amount you want.'),'bad'); }
+    var eur=unconv(amt,'EUR'); if(eur==null) eur=amt; eur=Math.round(eur*100)/100;
     if(!(f.auth&&f.auth.getAccessToken)) return;
     btn.disabled=true; say(tr('Sending…'));
     f.auth.getAccessToken().then(function(t){
-      return fetch('/api/v1/customer/payout',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({amount:amt,network:net,address:ad})});
+      return fetch('/api/v1/customer/payout',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({amount:eur,network:net,address:ad})});
     }).then(function(r){ return r.json()['catch'](function(){ return {}; }).then(function(j){ return {r:r,j:j}; }); })
     .then(function(x){
       btn.disabled=false;
       if(!x.r.ok||x.j.ok===false){ var k=x.j.error||'', msg=ERRP[k]||tr('That did not go through. Please try again.');
-        if(k==='TOO_MUCH') msg=tr(ERRP.TOO_MUCH).replace('{}',m(+x.j.ready||0)); else msg=tr(msg);
+        if(k==='TOO_MUCH'){ var mx=conv(+x.j.ready||0,'EUR'); msg=tr(ERRP.TOO_MUCH).replace('{}',m(mx==null?(+x.j.ready||0):mx)); } else msg=tr(msg);
         if(k==='BAD_ADDRESS') W.classList.add('is-bad'); if(k==='TOO_MUCH'||k==='ENTER_AN_AMOUNT') A.classList.add('is-bad');
         return say(msg,'bad'); }
       A.value=''; if(S.po){ S.po.ready=+x.j.ready||0; S.po.requests=(S.po.requests||[]).concat([x.j.request]); }

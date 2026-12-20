@@ -32,6 +32,27 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the Portfolio had no way out, and Finance showed one kind of money out of six, 20 December 2026
+
+**What was wrong.** The Withdrawable card drew its form only when `ready > 0`. A member with nothing
+waiting saw a figure and no way to act on it, and nothing on the page said FTM pays in crypto. In the
+staff console, Finance carried salaries and the requests members had already made; dividends, Earn
+daily, affiliate commission and FTM prop were money FTM owed that no finance page named.
+
+**What was built.** `api/_lib/owed.js` is one ledger over all six kinds, read from the documents that
+own them. `payout_list` carries it, and Finance draws two new cards: "What FTM has to pay" (owed,
+payable today, held by the board's rule, paid in total, then one row per kind with the people behind
+it) and "FTM prop" (accounts, fees in, payments to confirm, what members asked FTM to do). On the
+customer's side the crypto route is always on the Portfolio, each ready source is named, and the
+circle sits above it.
+
+**The bug underneath.** The ready figure and the typed amount were in different currencies on any
+account not kept in euros. Both are the member's own currency now, and FTM is asked in euros.
+
+**Guards.** `.github/tests/owed-ledger.js` (new, in CI), plus new blocks in `portfolio.js` and
+`staff-area.js`. Two stale assertions were corrected on the way: the board's tile count was reading
+tiles from every tab, not the board's.
+
 ## DONE - the code in the email was longer than the box on the page, 20 December 2026
 
 **What was wrong.** A person creating an account from Malta was emailed a code of eight digits. The box on the
@@ -91,7 +112,7 @@ is gone from the page, because the page can no longer be in a position to say it
 inside the window, and checks that the page did not reload, that the button shows it is working, and that the
 visitor ends on the "check your email" step with their own address. Run against the old page first, it reported
 9 broken, including "the tap did not reload the page out from under them" - so it is known to test the thing it
-claims to test. It is in the CI list (193 tests).
+claims to test. It is in the CI list (194 tests).
 
 **How it will be measured.** Sign-ups from `ig` and `tt` in the staff console, against the trial reels running
 today and tomorrow. Nothing else about the window changed; the laptop and 390 px phone views are pixel for pixel

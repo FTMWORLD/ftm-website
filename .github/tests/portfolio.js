@@ -196,7 +196,11 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     await p.click('#poGo');
     await p.waitForTimeout(900);
     const asked = await p.evaluate(() => { const n = document.getElementById('poMsg'); return { msg: n && !n.hidden ? n.textContent : '', bad: !!(n && /bad/.test(n.className)) }; });
-    ok(sent.length === 1 && sent[0].amount === 25 && !!sent[0].network && /^T/.test(sent[0].address || ''), name + ': the request carries the amount, the network and the wallet (' + JSON.stringify(sent[0] || {}) + ')');
+    /* The member reads and types in their own currency (this account is in USD) and FTM is asked in euros:
+       25 USD at 0.92 is 23 EUR. Until 20 December 2026 the ready figure showed euros as if they were dollars and
+       the typed amount went out as a euro figure, so the page promised one number and asked FTM for another. */
+    ok(sent.length === 1 && Math.abs(sent[0].amount - 23) < 0.02 && !!sent[0].network && /^T/.test(sent[0].address || ''),
+      name + ': the request carries the amount in euros, the network and the wallet (' + JSON.stringify(sent[0] || {}) + ')');
     ok(!!asked.msg && !asked.bad, name + ': the member is told it is on its way (' + asked.msg + ')');
 
     // Every slice explains itself: hover on laptop, tap on phone.
@@ -357,12 +361,45 @@ const ACC = { ok: true, account_limit: { max: 3, used: 1 }, accounts: [
     const a2 = await shares(), s2 = await staff();
     ok(!/42\.00%/.test(a2) && !/4\.20%/.test(a2), 'the next member never sees the first one\u2019s shareholding (' + a2.slice(0, 110) + ')');
     ok(!/1,234/.test(s2), 'nor the first one\u2019s salary (' + s2.slice(0, 90) + ')');
+    /* Owner 20 December 2026: "On the portfolio, I cannot see to withdraw. Doesn't exist. So it should exist,
+       okay? Through crypto. FTM, all FTM payments is in crypto. I never paying through cash." The way out used to
+       be drawn only when FTM already owed the member something, so a member with nothing ready saw no way out at
+       all and could not tell that FTM pays in crypto. It is always on the page now; the button simply cannot be
+       pressed while there is nothing to take, and it says why.
+       Same day: "that pie chart that represents where your money is, I want place it above of the withdrawable."  */
+    const wd0 = await p.evaluate(() => {
+      const V = document.getElementById('portView'), side = V.querySelector('.po-side');
+      const cards = side ? [...side.querySelectorAll('.po-card')] : [];
+      const h = c2 => (c2.querySelector('h4') || {}).textContent || '';
+      return { form: !!V.querySelector('.po-wdf'), amt: !!V.querySelector('#poAmt'), addr: !!V.querySelector('#poAddr'),
+        go: !!V.querySelector('#poGo'), off: !!(V.querySelector('#poGo') || {}).disabled,
+        amtOff: !!(V.querySelector('#poAmt') || {}).disabled,
+        nets: [...V.querySelectorAll('#poNet option')].map(o => o.textContent),
+        coin: (V.querySelector('.po-wcoin') || {}).textContent || '',
+        why: [...V.querySelectorAll('.po-wnote')].map(n => n.textContent).join(' | '),
+        order: cards.map(h), cards: cards.map(c2 => c2.className),
+        wdLast: !!(cards.length && cards[cards.length - 1].classList.contains('po-wd')) };
+    });
+    ok(wd0.form && wd0.amt && wd0.addr && wd0.go, 'nothing ready: the way out is still on the page');
+    ok(wd0.off && wd0.amtOff, 'nothing ready: the button cannot be pressed, so nobody asks for money that is not there');
+    ok(/Bitcoin/.test(wd0.coin) && /USDT/.test(wd0.coin), 'nothing ready: the page says FTM pays in crypto only (' + wd0.coin + ')');
+    ok(wd0.nets.length > 0 && wd0.nets.every(t => /USDT|Bitcoin/i.test(t)), 'nothing ready: the networks are still Bitcoin and USDT (' + wd0.nets.join(' / ') + ')');
+    ok(/appear here the moment|on its way|ready to take out/i.test(wd0.why), 'nothing ready: it says why (' + wd0.why + ')');
+    ok(wd0.order.length >= 2 && /Where your money is/.test(wd0.order[0]) && wd0.wdLast,
+      'where your money is stands above the withdrawable (' + wd0.order.join(' > ') + ')');
     ok(!errs.length, 'switching member: no script errors ' + (errs[0] || ''));
     await c.close();
   }
   /* Owner 18 December 2026: "their trading money should also reflect in the money that can be taken out. And we
      advise them to not take more than 50%." */
   ok(/half=Math\.max\(0,Math\.round\(\(\(S\.autoEq\|\|0\)\/2\)/.test(idx), 'Take money out carries half of the trading account');
+  ok(idx.indexOf("esc(tr('Where your money is'))") < idx.indexOf("+'</div>'+takeOut(ivAv)+'</div>'"),
+    'the circle is built before the way out, so it is drawn above it');
+  ok(/po-wcoin/.test(idx) && /FTM pays in Bitcoin and USDT only\./.test(idx), 'the Portfolio says FTM pays in Bitcoin and USDT only');
+  ok(/GNAME=\{shares:'FTM shares',aff:'FTM affiliates',earnday:'Earn daily',pay:'FTM staff'\}/.test(idx),
+    'every kind of money FTM holds has one name, so the ready list and the held list cannot disagree');
+  ok(/ready\.map\(function\(k\)\{ return part\(tr\(GNAME\[k\]\)/.test(idx),
+    'the withdrawable names each source that is ready, Earn daily among them, instead of one lump');
   ok(/po-tot b\{[^}]*color:#4ade9b/.test(idx), 'the total everything-you-have figure is green');
   ok(/po-up/.test(idx) && /po-live/.test(idx), 'and it moves when the figure moves, with a live mark');
   ok(/F\.forgetAll=function/.test(app) && /FTM\.session=null; if\(FTM\.forgetAll\) FTM\.forgetAll\(\)/.test(app),

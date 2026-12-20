@@ -1386,5 +1386,17 @@
   {
     "date": "2026-12-20",
     "text": "The code FTM emails you when you create your account or log in is now taken at whatever length it arrives in. The box on the page used to stop at six digits, so a member whose email carried a longer code had the rest of it cut off and was told the code was wrong. The box now takes the whole code, the page accepts it whatever its length, and no line on the site promises a number of digits."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "The Portfolio always carries the way to take your money out. It used to appear only once FTM already owed you something, so a member with nothing waiting could not see it at all. It is on the page now, with Bitcoin and USDT — the only two ways FTM pays — and the button simply waits, and says why, until something is ready."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "The Portfolio now names every source that is ready to be taken out, Earn daily among them, instead of one figure called From FTM, and the circle showing where your money is stands above it."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "The figure the Portfolio says is ready, and the amount you type, are both in your own currency now. On an account kept in dollars the euro figure FTM holds was shown as though it were dollars, and what you typed went out as a euro figure, so the page could promise one amount and ask FTM for another."
   }
 ]

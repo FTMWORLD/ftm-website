@@ -240,6 +240,10 @@
   "js"
  ],
  [
+  "Already on its way to you.",
+  "js"
+ ],
+ [
   "Always say that you are an FTM affiliate.",
   "js"
  ],
@@ -1028,15 +1032,15 @@
   "js"
  ],
  [
-  "Enter the code from your email.",
-  "js"
- ],
- [
   "Enter the amount you want to withdraw.",
   "js"
  ],
  [
   "Enter the amount you want.",
+  "js"
+ ],
+ [
+  "Enter the code from your email.",
   "js"
  ],
  [
@@ -1285,6 +1289,10 @@
  ],
  [
   "FTM pays every commission in USDT or Bitcoin. Choose the network your wallet uses: a wrong network can lose the payment.",
+  "js"
+ ],
+ [
+  "FTM pays in Bitcoin and USDT only.",
   "js"
  ],
  [
@@ -2313,6 +2321,10 @@
  ],
  [
   "Nothing here yet. Start FTM MACHINE, invest, take a prop account or become an affiliate, and it all appears here.",
+  "js"
+ ],
+ [
+  "Nothing is ready to take out yet.",
   "js"
  ],
  [
@@ -3784,6 +3796,10 @@
   "js"
  ],
  [
+  "This week’s stars are paid on Saturday.",
+  "js"
+ ],
+ [
   "This year",
   "js"
  ],
@@ -4532,6 +4548,10 @@
   "js"
  ],
  [
+  "Your Earn daily is fully paid out. Nothing is waiting.",
+  "js"
+ ],
+ [
   "Your Earn daily place is closed. Everything you earned is still here.",
   "js"
  ],
@@ -5253,14 +5273,6 @@
  ],
  [
   "{}× your subscription",
-  "js"
- ],
- [
-  "Your Earn daily is fully paid out. Nothing is waiting.",
-  "js"
- ],
- [
-  "This week’s stars are paid on Saturday.",
   "js"
  ]
 ]

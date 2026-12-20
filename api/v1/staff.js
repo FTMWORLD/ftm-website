@@ -411,7 +411,13 @@ module.exports = async function handler(req, res) {
            50,000, dividends once FTM income reaches 50,000. One rule, read from finance.js. */
         let gates = null;
         try { gates = require('../_lib/finance').gates(await require('../_lib/revenue').totals(admin)); } catch (err) { console.error('FTM gates:', err.message); }
-        return res.status(200).json({ ok: true, rows, networks: Pay.NETWORKS, gates,
+        /* Every OTHER form of money FTM has to pay, on the same page (owner 20 December 2026: "I do not see in
+           the finance things related to other form of money FTM has to pay. I only see this salary for staff.
+           How about the end daily? How about people who have to pay for prop? I told you we should have a
+           record of everything in the staff"). One ledger, read from the documents that own each kind. */
+        let owes = null;
+        try { owes = await require('../_lib/owed').ledger(admin); } catch (err) { console.error('FTM owes:', err.message); }
+        return res.status(200).json({ ok: true, rows, networks: Pay.NETWORKS, gates, owes,
           waiting: open.length, waitingEur: Math.round(open.reduce((a, r) => a + r.amount, 0) * 100) / 100,
           staff, staffOwed: byCur, staffWaiting: staff.filter(x => x.owed > 0).length });
       }

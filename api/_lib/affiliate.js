@@ -240,6 +240,25 @@ async function staffList(admin) {
   rows.sort((x, y) => (x.status === 'pending' ? 0 : 1) - (y.status === 'pending' ? 0 : 1) || String(y.applied).localeCompare(String(x.applied)));
   return { ok: true, affiliates: rows, minPayout: MIN_PAYOUT, masterAt: MASTER_AT, rate: RATE * 100, masterRate: MASTER_RATE * 100 };
 }
+/* Commission FTM owes EVERY affiliate together, by currency, and what it has already paid (owner 20 December
+   2026: the staff console must carry every form of money FTM has to pay, not only salaries). Read from the one
+   commission list that an affiliate's own page reads, so the two can never disagree. */
+async function owedAll(admin) {
+  const [I, L] = await Promise.all([idx(admin), P.read(admin, COM, { list: [] })]);
+  await catchUp(admin, I, L);
+  const now = Date.now(), add = (o, c, v) => { o[c] = Math.round(((o[c] || 0) + v) * 100) / 100; };
+  const payable = {}, paid = {}, pending = {}, waiting = {};
+  ((L && L.list) || []).forEach(r => {
+    const c = String(r.currency || 'EUR').toUpperCase();
+    const st = r.paidHow === 'invested' ? 'invested' : statusOf(r, now);
+    if (st === 'payable') { add(payable, c, r.commission); waiting[r.code] = true; }
+    else if (st === 'paid') add(paid, c, r.commission);
+    else if (st === 'pending') add(pending, c, r.commission);
+  });
+  const live = Object.values(I.affs || {}).filter(a => a.status === 'approved' && !a.revoked);
+  return { payable, paid, pending, waiting: Object.keys(waiting).length,
+    affiliates: live.length, minPayout: MIN_PAYOUT };
+}
 async function markPaid(admin, code, by, tx) {
   code = normCode(code); const L = await P.read(admin, COM, { list: [] }) || { list: [] }, now = Date.now(), t = new Date().toISOString(); let total = 0, n = 0;
   tx = clean(tx, 120);
@@ -248,4 +267,4 @@ async function markPaid(admin, code, by, tx) {
   await P.write(admin, COM, L); return { ok: true, paid: Math.round(total * 100) / 100, n };
 }
 
-module.exports = { isSelf, baseEmail, RATE, MASTER_RATE, MASTER_AT, rateOf, setMaster, revoke, restore, invest, HOLD_DAYS, MIN_PAYOUT, DISCOUNT_PCT, normCode, linkOf, apply, approve, retryPromo, reject, click, attribute, onPayment, summary, setPayout, staffList, markPaid, statusOf, byEmail, idx };
+module.exports = { isSelf, baseEmail, RATE, MASTER_RATE, MASTER_AT, rateOf, setMaster, revoke, restore, invest, HOLD_DAYS, MIN_PAYOUT, DISCOUNT_PCT, normCode, linkOf, apply, approve, retryPromo, reject, click, attribute, onPayment, summary, setPayout, staffList, owedAll, markPaid, statusOf, byEmail, idx };

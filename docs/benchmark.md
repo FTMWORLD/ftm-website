@@ -484,3 +484,40 @@ pointing at anyway: our trust engine.
 - **Not done, and why.** The hreflang and sitemap gap recorded on 18 December stays open on purpose:
   pointing Google at 49 language URLs of a page whose body is English would be worse than the gap.
   It is the second half of the translation job, not a separate task.
+
+## 20 December 2026 - the money a company owes, and where a customer finds the way out
+
+Rotation: Bridgewater, Citadel, Man Group, AQR, IG and Revolut are all refused by this environment's
+network policy, as on 11 and 19 December. Rather than spend the hour on hosts that will not answer,
+it went on the owner's message of the same morning, which is itself the sharpest benchmark note we
+have had this month.
+
+- **What he found.** "On the portfolio, I cannot see to withdraw. Doesn't exist." He was right, and
+  the reason is instructive: the way out was drawn only when FTM already owed him something. A bank
+  does not hide the transfer screen when the balance is zero, and no finance app we have benchmarked
+  does either: the action is always on the page, with the state next to it. We had treated a payment
+  form as a reward for having money rather than as a permanent part of the account. That is the
+  pattern to watch for everywhere else: an action that disappears teaches a customer the product
+  cannot do it at all.
+- **The second finding, same shape.** "On the FTM staff, I do not see in the finance things related
+  to other form of money FTM has to pay. I only see this salary for staff." Finance carried two
+  kinds of money out - salaries and the requests members had already made - and four other kinds
+  (dividends, Earn daily, affiliate commission, FTM prop) lived only on the pages that owned them.
+  A finance page that shows some of what a company owes is worse than one that shows none, because
+  it reads as the whole.
+- **Built today.** One ledger, `api/_lib/owed.js`: every kind of money FTM owes a person, what it has
+  paid of each, how many people are waiting, and which board rule is holding a kind back. Nothing in
+  it is typed and nothing is a second formula - each kind is read from the document the member's own
+  page reads, so the console and the Portfolio cannot disagree. A member's payout request is reported
+  on its own, because it is a slice of those kinds and not money on top of them. Beside it, the FTM
+  prop record in both directions: accounts taken, fees paid in, payments still to confirm, and what
+  members have asked FTM to do on a funded account.
+- **And on the customer's side.** The Portfolio always carries the way out now, in Bitcoin and USDT,
+  with the button waiting and saying why while nothing is ready; it names each source that is ready
+  (Earn daily among them) instead of one lump called "From FTM"; and the circle showing where the
+  money is stands above it, as the owner asked.
+- **A real bug found on the way.** The ready figure was shown in the member's own currency symbol but
+  with the euro number, and the amount typed went out as a euro figure. On a dollar account the page
+  promised one amount and asked FTM for another. Both sides are converted now, and the test pins it.
+- **Still open from 19 December.** The trust engine is English only. Eighteen of the forty-nine
+  dictionaries are written and held aside; the rule stands that it ships in one clear run, never half.
