@@ -7,10 +7,10 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const ERR='#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired';
 const CASES=[
-  ['the one-tap login link','/?login=1&e=kenny%40example.com'+ERR,'kenny@example.com',/6/],
-  ['the password reset link','/?e=gospel%40example.com'+ERR,'gospel@example.com',/6/],
-  ['an older link with no address','/'+ERR,'',/6/],
-  ['the create-password link','/?setpw=1&free=1&e=ada%40example.com'+ERR,'ada@example.com',/Create my password|6/]
+  ['the one-tap login link','/?login=1&e=kenny%40example.com'+ERR,'kenny@example.com',/code/i],
+  ['the password reset link','/?e=gospel%40example.com'+ERR,'gospel@example.com',/code/i],
+  ['an older link with no address','/'+ERR,'',/code/i],
+  ['the create-password link','/?setpw=1&free=1&e=ada%40example.com'+ERR,'ada@example.com',/Create my password|code/i]
 ];
 (async()=>{
   const b=await pw.chromium.launch();

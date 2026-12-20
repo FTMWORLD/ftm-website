@@ -1377,10 +1377,14 @@
   },
   {
     "date": "2026-12-20",
-    "text": "Creating an account now works from the first second the window appears. On a phone on a slow line the Create your account button was on screen about two and a half seconds before it was connected to anything: a tap in that moment reloaded the page, closed the window and lost the address that had been typed. The page now asks FTM for the six-digit code the moment it is tapped and shows the Check your email step straight away, so nothing waits, nothing is lost, and only one code is ever sent."
+    "text": "Creating an account now works from the first second the window appears. On a phone on a slow line the Create your account button was on screen about two and a half seconds before it was connected to anything: a tap in that moment reloaded the page, closed the window and lost the address that had been typed. The page now asks FTM for for your code the moment it is tapped and shows the Check your email step straight away, so nothing waits, nothing is lost, and only one code is ever sent."
   },
   {
     "date": "2026-12-20",
-    "text": "On a phone, the arrow beside Dashboard in the client area now opens its list every time. The arrow itself was about the size of a grain of rice, so a finger that landed a little to one side counted as a tap on Dashboard and the list closed again; the area that opens it is now four times wider, and the menu is drawn in front of everything on the page so nothing can ever cover what it opens."
+    "text": "On a phone, the arrow beside Dashboard in the client area now opens its list every time. The arrow itself was about the size of a grain of rice, so a finger that landed a little to one side counted as a tap on Dashboard and the list closed again; the area that opens it is now four times wider, and while the list is open the menu is drawn in front of the page, so nothing can cover it."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "The code FTM emails you when you create your account or log in is now taken at whatever length it arrives in. The box on the page used to stop at six digits, so a member whose email carried a longer code had the rest of it cut off and was told the code was wrong. The box now takes the whole code, the page accepts it whatever its length, and no line on the site promises a number of digits."
   }
 ]

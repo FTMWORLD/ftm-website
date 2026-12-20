@@ -1034,10 +1034,6 @@
     if(col==='events'&&!x.title) return ['Give the event a name.','title'];
     if(col==='rules'&&!x.text) return ['Write the rule.','text'];
     return null; }
-  /* Owner 20 December 2026: "make sure everybody's page is updated, everybody's email is added. Most of the
-     members ... already have free account. Locate them, link them". Every row in every department says the
-     same thing about its email, so a founding member is never left without the one figure that decides
-     whether they can open their own shares page. */
   function shMail(h){ if(!h.email) return '— <small class="stf-tag bad">no email on this row yet</small>';
     return esc(h.email)+' <small class="stf-tag'+(h.has_login?' ok':' bad')+'">'+(h.has_login?'client area linked':'no FTM login with this email yet')+'</small>'; }
   function shAdd(col,label){ return CAN('shares')?'<button type="button" class="btn btn-sm btn-gold stf-sh-add" data-shadd="'+col+'">+ '+label+'</button><div class="stf-sh-new" data-new="'+col+'"></div>':''; }
@@ -1114,8 +1110,6 @@
       +fold('Rules',(D.rules||[]).length,list('rules',D.rules||[],function(x){ return '<b>'+esc(x.text)+'</b>'; })+shAdd('rules','Add a rule'),false)
       +fold('Events',ev.length,list('events',ev,function(x){ var d=x.rule==='last-saturday-december'?shLastSat(yr):null; return '<b>'+esc(x.title)+'</b><small>'+(x.rule==='last-saturday-december'?'Last Saturday of December (this year '+d.toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'})+')':esc(shDay(x.date)))+' · '+esc(x.status)+(x.note?' · '+esc(x.note):'')+'</small>'; })+shAdd('events','Add an event'),!!nextMeet)
       +'<div class="stf-out" id="shOut"></div>';
-    /* A shareholder who cannot open their own shares page is something that needs attention, so it is a red
-       point on the section, never a band (owner 17 December 2026). It stays until the email is on the row. */
     (function(){ var d=document.querySelector('.stf-dot[data-dot="shareholders"]'); if(!d) return; d.hidden=!toLink;
       d.setAttribute('aria-label',toLink+' shareholder'+(toLink===1?'':'s')+' with no FTM login on their row'); })();
     pdWire(p,['sshare'],function(){ shRender(); }); if(!CAN('shares')) p.insertAdjacentHTML('afterbegin','<p class="stf-note stf-ronote">You can view the shareholders. Only owners (or someone given the right to change shares) can change them.</p>');

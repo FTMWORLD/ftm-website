@@ -9,8 +9,10 @@
 //      of 3 or more. It opened exactly as it was told to, behind the page.
 //   2. The arrow was an 11 px mark in a 154 px row. A finger that misses it lands on the row, and a
 //      tap on the row closes the list, so nothing happened.
-// The nav now sits at 45 - above the client area, below the mobile menu (49) and everything over it -
-// and the arrow carries a 46 px target.
+// So while the list is open the nav is lifted to 45 - above the client area, below the mobile menu (49)
+// and everything over it - and the arrow carries a 46 px target. It is lifted only while the list is
+// open: a nav that stayed at 45 would sit over the page it is stuck to and swallow taps meant for the
+// cards beneath it, which is measured here too.
 // Run: node .github/tests/phone-nav.js [baseUrl]
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-tools/node_modules/playwright'); }
 const fs = require('fs'), path = require('path');
@@ -20,12 +22,16 @@ const ok = (c, m) => { console.log((c ? 'OK     ' : 'BROKEN ') + m); if (!c) fai
 
 const idx = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
 const navRule = /\.app-nav\{position:sticky;top:var\(--barH,56px\)[^}]*z-index:(\d+)\}/.exec(idx);
+const upRule = /\.app-nav\.nav-up\{z-index:(\d+)\}/.exec(idx);
 ok(!!navRule, 'the phone nav still has one rule that decides what it is drawn over');
-if (navRule) {
-  const z = +navRule[1];
-  ok(z > 40, 'the phone nav is drawn over the client area, so what opens inside it is seen (' + z + ')');
+ok(!!upRule, 'and one rule that lifts it while the list is open');
+if (navRule) ok(+navRule[1] < 4, 'closed, it stays low so the page beneath it keeps every tap (' + navRule[1] + ')');
+if (upRule) {
+  const z = +upRule[1];
+  ok(z > 40, 'open, it is drawn over the client area, so what opens inside it is seen (' + z + ')');
   ok(z < 49, 'and still under the mobile menu and every overlay above it (' + z + ')');
 }
+ok(/nav\.classList\.toggle\('nav-up'/.test(idx), 'and the page itself puts that lift on and takes it off');
 ok(/\.app-nav-grp>\.app-nav-item \.nav-ar::after\{[^}]*width:4\dpx/.test(idx),
   'the arrow carries a finger-sized target, not an 11 px mark');
 
@@ -106,6 +112,18 @@ const ACCT = { ok: true, account_limit: { max: 3, used: 0 }, accounts: [{ accoun
     });
     ok(went.view === 'accounts', label + ': choosing from the list takes them to that page (' + went.view + ')');
     ok(!went.open, label + ': and the list closes behind them');
+
+    // With the list closed the nav must give the page back: a tap on a card below it is the card's.
+    const back = await p.evaluate(() => {
+      const nav = document.querySelector('.app-nav');
+      if (!nav) return { none: true };
+      const lifted = nav.classList.contains('nav-up');
+      const r = nav.getBoundingClientRect();
+      const e = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.bottom + 40));
+      return { lifted, inNav: !!e && nav.contains(e), tag: e ? (e.className || e.tagName) : '' };
+    });
+    ok(!back.lifted, label + ': the nav drops back down once the list is closed');
+    ok(!back.inNav, label + ': so what is under the nav takes its own taps (' + String(back.tag).slice(0, 40) + ')');
     ok(!errs.length, label + ': no script errors ' + (errs[0] || ''));
     await p.close();
   }

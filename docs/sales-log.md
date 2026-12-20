@@ -32,6 +32,32 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the code in the email was longer than the box on the page, 20 December 2026
+
+**What was wrong.** A person creating an account from Malta was emailed a code of eight digits. The box on the
+page stopped at six. He typed the code, the box took the first six digits and sent those, and FTM told him the
+code was wrong. There was no way through it: every attempt failed the same way, and the account was never
+created. Four places on the site had the number six written into them - the box on the sign-up step, the box on
+the log in window, the sentence that checks what was typed, and seven lines of help text - and none of them had
+any business knowing it.
+
+**Why the number was never ours to write.** The code is made by the login service, and its length is a setting
+there, between six and ten digits. Nothing in the emails FTM sends says how long it is; they simply print it.
+So the page was promising a number that the page does not decide, and the day that setting moved, sign-up broke
+for everybody who met it.
+
+**The fix.** Both boxes take up to ten digits, both checks accept four to ten, and no line on the site promises
+a length: "6-digit code" is now "Code from your email", in English and in all 49 other languages. The box also
+no longer sends the code half-typed - it waits until typing stops before it submits, so a long code goes in one
+piece. `api/v1/chat.js` carries the cause and the fix, so Ask here can answer anyone who still has the old page
+in their browser: reload once, then type the whole code.
+
+**Guarded.** `.github/tests/signup-code.js` now types an eight-digit code and checks that all eight digits reach
+FTM and that the account is created, as well as the six-digit case it already covered.
+
+**For anyone stuck right now.** The same FTM email carries a **Create my password** button. Tapping it finishes
+the account without the code at all, on any version of the page.
+
 ## DONE - the Create your account button did nothing for the first two and a half seconds, 20 December 2026
 
 **What was wrong.** A visitor who taps the link in our Instagram or TikTok bio arrives on `?start=ig`, and the
@@ -65,7 +91,7 @@ is gone from the page, because the page can no longer be in a position to say it
 inside the window, and checks that the page did not reload, that the button shows it is working, and that the
 visitor ends on the "check your email" step with their own address. Run against the old page first, it reported
 9 broken, including "the tap did not reload the page out from under them" - so it is known to test the thing it
-claims to test. It is in the CI list (192 tests).
+claims to test. It is in the CI list (193 tests).
 
 **How it will be measured.** Sign-ups from `ig` and `tt` in the staff console, against the trial reels running
 today and tomorrow. Nothing else about the window changed; the laptop and 390 px phone views are pixel for pixel
