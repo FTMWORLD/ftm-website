@@ -1849,6 +1849,17 @@ body.op-lock{overflow:hidden}
 .shb-leg li::before{content:'';width:10px;height:10px;border-radius:3px;align-self:center;flex:none}
 .shb-leg .s1::before{background:#E3B62F}.shb-leg .s2::before{background:#5B7CFA}.shb-leg .s3::before{background:rgba(255,255,255,.3)}
 .shb-leg b{color:#fff;font-size:13.5px}.shb-leg small{color:rgba(255,255,255,.55)}
+.shb-alloc{position:relative;z-index:1;margin:16px 0 0;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+.shb-alloc>span{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#E3B62F;font-weight:700}
+.shb-alloc ul{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shb-alloc li{display:flex;flex-direction:column;gap:1px;min-width:0}
+.shb-alloc li b{display:block;color:#fff;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.shb-alloc li em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.82)}
+.shb-alloc li small{font-size:11.5px;color:rgba(255,255,255,.55)}
+.shb-alloc p{margin:11px 0 0;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.62)}
+.shb-alloc p.shb-link{margin-top:8px;color:#FFD9A8}.shb-alloc p.shb-link.ok{color:#9FE6B8}
+@media (max-width:620px){.shb-alloc ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shb-alloc li b{font-size:16px}.shb-alloc li em{font-size:11.5px}.shb-alloc li small{font-size:10.5px}}
+@media (max-width:430px){.shb-alloc ul{grid-template-columns:minmax(0,1fr);gap:9px}.shb-alloc li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px}.shb-alloc li b{grid-column:2;grid-row:1}.shb-alloc li em{grid-column:1;grid-row:1;font-size:12.5px}.shb-alloc li small{grid-column:1;grid-row:2}}
 .shb-fig{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
 .shb-fig>div{padding:0 18px;border-left:1px solid rgba(255,255,255,.12);min-width:0}
 .shb-fig>div:first-child{padding-left:0;border-left:0}

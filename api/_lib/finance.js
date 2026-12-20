@@ -18,7 +18,7 @@ const SPLIT = [
   { key: 'savings', pct: 50, name: 'Savings', what: 'Half of every payment is put away and stays away.' },
   { key: 'expenditure', pct: 30, name: 'Running FTM', what: 'What FTM may spend to run and to grow.' },
   { key: 'principal', pct: 10, name: 'Principal shareholders', what: 'Shared between the principal shareholders.' },
-  { key: 'public', pct: 5, name: 'Public shareholders', what: 'Shared between the public shareholders.' },
+  { key: 'public', pct: 5, name: 'Public shareholders', what: 'Shared between every public shareholder, the founding members among them.' },
   { key: 'reserve', pct: 4, name: 'Reserve', what: 'Held for what nobody planned for.' },
   { key: 'donations', pct: 1, name: 'Donations', what: 'Given away.' }
 ];

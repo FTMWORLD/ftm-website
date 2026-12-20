@@ -470,7 +470,11 @@ module.exports = async function handler(req, res) {
         const rev = await require('../_lib/revenue').payments(admin);
         if (rev && rev.list) money = { at: rev.at, payments: rev.list.length, byCur: require('../_lib/revenue').byCurrency(rev.list), split: Fin2.SPLIT.map(x => ({ key: x.key, pct: x.pct, name: x.name })) };
       } catch (e) { console.error('FTM shares money:', e.message); }
-      return Object.assign({ ok: true, money: money }, doc);
+      /* The three share departments, counted on every read (owner 20 December 2026: "the founding members did
+         not add them in making up the figures for shareholders in FTM ... So calculate that and always update").
+         The console draws these; it never counts them itself, so no second formula can drift from this one. */
+      const departments = B2.departments(doc.holders, Fin2.SPLIT);
+      return Object.assign({ ok: true, money: money, departments: departments, shareholders: B2.shareholders(doc.holders) }, doc);
     };
     if (op === 'board_get') {
       return res.status(200).json(await boardFull(await require('../_lib/board').get(admin)));

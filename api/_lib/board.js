@@ -96,6 +96,34 @@ function partsFor(holders, mine, split) {
       own: rows.reduce((a, h) => a + pctOfFtm(holders, h, split), 0) };
   }).sort((a, b) => b.pct - a.pct);
 }
+/* The three share departments of FTM, counted from the record and never typed (owner 20 December 2026: "there
+   are 3 shares departments in FTM: principal shareholders, public shareholders, and founding members ... the
+   founding members should be part of their figures should also reflect in shareholders ... that 5% is shared
+   between all the public shareholders, which is founding members inclusive because they're also part of public
+   shareholders"). A founding member holds the same class of share as a public shareholder; what differs is only
+   the cut each department is given of every euro of income profit, which is the board's rule in
+   api/_lib/finance.js: principal 10%, public 5%, and the founding members are paid out of that same 5%.
+     people     how many shareholders the department has
+     pct        what the department holds of FTM, added up from its rows and never typed
+     incomePct  the department's share of every euro of income profit
+     ofPublic   true where the department is paid out of the public 5%
+   One list: the staff console's figures, the Board tab and the tests all count from here, so adding or removing
+   a shareholder anywhere changes every figure at once. */
+function departments(holders, split) {
+  const H = holders || [];
+  const g0 = h => GROUPS.indexOf(h.group) !== -1 ? h.group : 'principal';
+  return GROUPS.map(g => {
+    const rows = H.filter(h => g0(h) === g);
+    return { group: g, name: groupName(g, split), people: rows.length,
+      pct: Math.round((g === 'early' ? groupPctOf(g, split) * rows.reduce((a, h) => a + sliceOf(H, h), 0) / 100
+        : rows.reduce((a, h) => a + (+h.share || 0), 0)) * 100) / 100,
+      incomePct: groupPctOf(g, split), ofPublic: g === 'public' || g === 'early',
+      withEmail: rows.filter(h => h.email).length, linked: rows.filter(h => h.email && h.has_login).length };
+  });
+}
+/* Every shareholder of FTM, all three departments together (owner 20 December 2026: the figure that counted only
+   the principal and the public shareholders left the founding members out of the company's own figures). */
+function shareholders(holders) { return (holders || []).length; }
 /* The share of every euro FTM takes in that these parts are given, as one percentage. */
 function revPctOf(parts) { return Math.round((parts || []).reduce((a, q) => a + (+q.groupPct || 0) * (+q.slicePct || 0), 0)) / 100; }
 
@@ -134,4 +162,4 @@ async function save(admin, doc, by) {
 async function people(admin) { const d = await get(admin); return (d.holders || []).filter(h => h.email && h.birthday).map(h => ({ name: h.name, email: h.email, birthday: h.birthday })); }
 /* The Board tab shows the seats to every member of staff; share figures stay behind the "shares" right. */
 async function seats(admin) { const d = await get(admin); return (d.seats || []).slice().sort((a, b) => a.order - b.order); }
-module.exports = { get, save, clean, people, seats, sliceOf, groupPctOf, groupName, pctOfFtm, partsFor, revPctOf, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };
+module.exports = { get, save, clean, people, seats, sliceOf, groupPctOf, groupName, pctOfFtm, partsFor, revPctOf, departments, shareholders, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };
