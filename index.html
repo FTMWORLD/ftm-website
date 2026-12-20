@@ -5654,8 +5654,8 @@ body.op-lock{overflow:hidden}
         <input type="password" id="authPass" autocomplete="off">
       </div>
       <div id="authOtpRow" hidden>
-        <label for="authOtp">6-digit code</label>
-        <input type="text" id="authOtp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="123456" maxlength="6">
+        <label for="authOtp">Code from your email</label>
+        <input type="text" id="authOtp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10">
         <p class="hint" id="authOtpSentTo" style="margin-top:6px"></p>
       </div>
       <p class="pw-hint" id="authFirstTimeHint" style="margin-top:6px" hidden>First time logging in? Choose the password you want to use. It becomes your password, and you can change it any time from your client area.</p>
@@ -5681,12 +5681,12 @@ body.op-lock{overflow:hidden}
       <button type="submit" class="btn btn-red">Create your account</button>
     </form>
     <div id="suSent" hidden>
-      <p class="su-msg ok"><b>Check your email.</b> We sent a 6-digit code to:</p>
+      <p class="su-msg ok"><b>Check your email.</b> We sent your code to:</p>
       <p class="su-msg"><b id="suSentTo" data-noi18n></b></p>
       <p class="su-msg">Type it here. You stay on this page.</p>
       <form id="suCodeForm" novalidate>
-        <label for="suCode">6-digit code</label>
-        <input type="text" id="suCode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="123456" maxlength="6" data-noi18n>
+        <label for="suCode">Code from your email</label>
+        <input type="text" id="suCode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" data-noi18n>
         <p class="su-msg bad" id="suCodeErr" hidden></p>
         <button type="submit" class="btn btn-red" id="suCodeGo">Create your account</button>
       </form>
@@ -6967,7 +6967,7 @@ tick();setInterval(tick,5000);})();
         e.preventDefault(); if(busy) return;
         var mail=(document.getElementById('suSentTo').textContent||'').trim().toLowerCase(), code=(ci.value||'').replace(/\D/g,'');
         er.hidden=true;
-        if(code.length!==6) return bad('Enter the 6-digit code from your email.');
+        if(!/^\d{4,10}$/.test(code)) return bad('Enter the code from your email.');
         if(!mail || typeof window.FTM_signupCode!=='function') return bad('Could not verify that code.');
         busy=true; go.disabled=true; go.classList.add('is-busy');
         window.FTM_signupCode(mail,code).then(function(){ busy=false; go.disabled=false; go.classList.remove('is-busy'); })
@@ -6975,9 +6975,13 @@ tick();setInterval(tick,5000);})();
             bad(/expire/i.test((err&&err.message)||'') ? 'That code has expired. Request a new one.' : 'That code is not correct.');
             if(rsb) rsb.hidden=false; });
       });
+      var tmr=null;
       ci.addEventListener('input',function(){
-        var v=(ci.value||'').replace(/\D/g,'').slice(0,6); if(v!==ci.value) ci.value=v;
-        if(v.length===6 && !busy){ if(cf.requestSubmit) cf.requestSubmit(); else cf.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); }
+        var v=(ci.value||'').replace(/\D/g,'').slice(0,10); if(v!==ci.value) ci.value=v;
+        if(tmr){ clearTimeout(tmr); tmr=null; }
+        if(v.length>=6 && !busy) tmr=setTimeout(function(){ tmr=null;
+          if(busy||(ci.value||'').replace(/\D/g,'')!==v) return;
+          if(cf.requestSubmit) cf.requestSubmit(); else cf.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); },700);
       });
     })();
     document.querySelectorAll('form.js-news').forEach(function(f){

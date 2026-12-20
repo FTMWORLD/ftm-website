@@ -1,8 +1,10 @@
 // Creating an account must finish on the page the visitor is already on (sales loop 12 Dec 2026).
 // Before: the sign-up email carried only a link, so a person from a social post had to leave the site,
 // find the email, tap the link and come back - and most never did (hence the three reminder emails).
-// Now the same email carries a 6-digit code, in the subject line as well, and the sign-up window has a
-// code box: type the six digits and the account is created without leaving the page. The link still works.
+// Now the same email carries the code, in the subject line as well, and the sign-up window has a code box:
+// type it and the account is created without leaving the page. The link still works. The code is made by the
+// login service and its length is a setting there, so the page must take it at WHATEVER length it arrives
+// (owner 20 December 2026: a member in Malta was emailed 8 digits while the box took 6).
 // Run: node .github/tests/signup-code.js [baseUrl]
 const fs=require('fs'), path=require('path'); const R=path.join(__dirname,'../..');
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
@@ -70,13 +72,13 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(!s1.scroll && s1.wide>120, name+': the code box fits the screen ('+Math.round(s1.wide)+' px, no sideways scroll)');
     ok(/6-digit code|code to/.test(s1.tells), name+': it says a code was sent, not a link ('+s1.tells+')');
 
-    await p.fill('#suCode','123456'); await p.waitForTimeout(500);
+    await p.fill('#suCode','123456'); await p.waitForTimeout(1200);
     const bad=await p.evaluate(()=>{ const e=document.getElementById('suCodeErr');
       return { msg:e.hidden?'':e.textContent, resend:!document.getElementById('suResend').hidden,
         still:!document.getElementById('suSent').hidden }; });
     ok(/not correct/i.test(bad.msg) && bad.resend && bad.still, name+': a wrong code says so and offers a new one ('+bad.msg+')');
 
-    await p.fill('#suCode',''); await p.fill('#suCode','482913'); await p.waitForTimeout(700);
+    await p.fill('#suCode',''); await p.fill('#suCode','482913'); await p.waitForTimeout(1400);
     const good=await p.evaluate(()=>({ kinds:window.__kinds, pw:!document.getElementById('pwModal').hidden,
       title:(document.getElementById('pwTitle')||{}).textContent, closed:document.getElementById('authOverlay').hidden }));
     ok(good.kinds && good.kinds[0]==='invite' && good.kinds.indexOf('recovery')===1, name+': a sign-up code is checked as a sign-up first ('+(good.kinds||[]).join(',')+')');
@@ -88,6 +90,25 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       sent:document.getElementById('suSent').hidden, code:document.getElementById('suCode').value,
       err:document.getElementById('suCodeErr').hidden }));
     ok(fresh.form && fresh.sent && fresh.code==='' && fresh.err, name+': opening it again starts clean, with no old code left behind');
+    // Owner 20 December 2026: the code arrives at whatever length the login service is set to.
+    await p.evaluate(()=>{ window.__got=null;
+      window.FTM.auth.verifyOtp=function(email,code){ window.__got=code;
+        if(code!=='48291374') return Promise.reject(new Error('That code is not correct.'));
+        return Promise.resolve({email:email,products:[],userId:'u1',name:'',passwordSet:false}); }; });
+    await p.fill('#suEmail','ada@example.com');
+    await p.click('#signupPane form.js-news button[type=submit]');
+    await p.waitForTimeout(700);
+    const lim=await p.evaluate(()=>document.getElementById('suCode').getAttribute('maxlength'));
+    ok(+lim>=8, name+': the code box takes a code longer than six digits (maxlength '+lim+')');
+    await p.fill('#suCode','48291374'); await p.waitForTimeout(1400);
+    const long=await p.evaluate(()=>({ got:window.__got, pw:!document.getElementById('pwModal').hidden,
+      err:(document.getElementById('suCodeErr')||{}).textContent||'' }));
+    ok(long.got==='48291374', name+': every digit of an 8-digit code is sent, not the first six ('+long.got+')');
+    ok(long.pw, name+': a code of another length creates the account just the same ('+long.err+')');
+    { const html=fs.readFileSync(path.join(R,'index.html'),'utf8'), app=fs.readFileSync(path.join(R,'ftm-app.js'),'utf8');
+      ok(!/6-digit/i.test(html), name+': no line on the page promises a number of digits for the code FTM emails');
+      ok(!/6-digit/i.test(app), name+': and neither does the client area');
+      ok(/\\d\{4,10\}/.test(html)&&/\\d\{4,10\}/.test(app), name+': both check the code as a code, not as six digits'); }
     ok(!errs.length, name+': no script errors '+(errs[0]||''));
     await c.close();
   }

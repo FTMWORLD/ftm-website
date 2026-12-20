@@ -611,7 +611,7 @@
     var otpStage = 'email';
     if(LIVE){
       document.getElementById('authPassRow').hidden=true;
-      document.getElementById('authSub').textContent='Log in with the email on your FTM account. We’ll send you a 6-digit code.';
+      document.getElementById('authSub').textContent='Log in with the email on your FTM account. We’ll email you a code.';
     }
 
     function open(){
@@ -890,7 +890,7 @@
           });
         } else {
           var mail2=emailEl.value.trim().toLowerCase(), code=otpEl.value.trim();
-          if(!/^\d{6}$/.test(code))return fail('Enter the 6-digit code from your email.');
+          if(!/^\d{4,10}$/.test(code))return fail('Enter the code from your email.');
           submitBtn.disabled=true;
           window.FTM.auth.verifyOtp(mail2,code).then(function(r){
             submitBtn.disabled=false;
@@ -986,8 +986,8 @@
         if(mail) emailEl.value=mail;
         if(!setpw){ passEl.value=''; document.getElementById('authPassRow').hidden=true; var tg=document.getElementById('authPwToggleRow'); if(tg) tg.hidden=true; }
         var msg=setpw
-          ? 'This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a 6-digit code.'
-          : 'This link has expired or was already used. Enter your email below and tap Continue: we will send you a new 6-digit code to log in.';
+          ? 'This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a code.'
+          : 'This link has expired or was already used. Enter your email below and tap Continue: we will send you a new code to log in.';
         document.getElementById('authSub').textContent=(typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(msg):msg;
       })();
     } else {

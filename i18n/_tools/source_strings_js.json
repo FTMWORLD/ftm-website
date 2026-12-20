@@ -1028,7 +1028,7 @@
   "js"
  ],
  [
-  "Enter the 6-digit code from your email.",
+  "Enter the code from your email.",
   "js"
  ],
  [
@@ -1908,7 +1908,7 @@
   "js"
  ],
  [
-  "Log in with the email on your FTM account. We’ll send you a 6-digit code.",
+  "Log in with the email on your FTM account. We’ll email you a code.",
   "js"
  ],
  [
@@ -3720,11 +3720,11 @@
   "js"
  ],
  [
-  "This link has expired or was already used. Enter your email below and tap Continue: we will send you a new 6-digit code to log in.",
+  "This link has expired or was already used. Enter your email below and tap Continue: we will send you a new code to log in.",
   "js"
  ],
  [
-  "This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a 6-digit code.",
+  "This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a code.",
   "js"
  ],
  [
