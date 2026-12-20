@@ -521,3 +521,30 @@ have had this month.
   promised one amount and asked FTM for another. Both sides are converted now, and the test pins it.
 - **Still open from 19 December.** The trust engine is English only. Eighteen of the forty-nine
   dictionaries are written and held aside; the rule stands that it ships in one clear run, never half.
+
+## 20 December 2026, late - the seven-year record, in fifty languages
+
+- **Why it mattered.** The trust engine is the one page a stranger reads before trusting FTM with
+  money, and it was the only public page still English only. A visitor who met FTM in Hausa or Thai
+  arrived at the proof and could not read a word of it.
+- **What was built.** `performance.html` is translated by the same engine as the legal pages, from
+  `i18n/perf/<code>.json`, now written for all forty-nine languages: every heading, every numbered
+  section, every method note, every call to action. One engine, no second copy of the logic: the
+  script tag names the dictionary folder, where the picker goes, and whether a note belongs below it.
+- **No word is translated twice.** The engine now also reads the site dictionary, so a word the home
+  page already carries in fifty languages (Back, Gold, Risk profile) is taken from there. The checker
+  merges the two the same way, which is what makes "0 strings missing" mean the page.
+- **What a visitor sees.** The page follows the language chosen on the home page, and carries its own
+  picker in the top bar. Arabic, Hebrew, Farsi and Urdu turn it right to left. Every figure stays
+  exactly as it was in English - only words change.
+- **The phone paid for it.** The picker took the room the Back button needed: at 360 px the button
+  ran 12 px past the page. The bar now shrinks at 560 px and the label becomes "Back" at 400 px,
+  taken from the site dictionary, so nothing new had to be translated. Checked at eight widths.
+- **A design that was dropped.** A mutation observer translating whatever the page's scripts write
+  looked elegant and crashed the renderer on the Arabic switch: changing `dir` relaid the charts, the
+  redraw fired the observer, and the translation relaid them again. It is out. Text is translated
+  where it is written, not watched for.
+- **Still open.** The lines those scripts write (the one-sentence summary under a section heading,
+  "62 of 83 months were profitable") are joined from fragments and a figure, so they need `{}`
+  templates in `performance.html` before they can be translated. That is the next run: about forty
+  labels and a dozen templates, then the same forty-nine dictionaries.

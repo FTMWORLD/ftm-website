@@ -71,6 +71,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/comment-emoji.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/site-polish.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/legal-i18n.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-i18n.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/statement-range.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/community-as.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/password-change.js http://localhost:8765

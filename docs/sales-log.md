@@ -32,6 +32,11 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the trust engine was English only (20 December 2026)
+The one page a stranger reads before trusting FTM with money is now live in all 50 languages, from
+`i18n/perf/<code>.json` through the same engine as the legal pages. It follows the language chosen on the home
+page and carries its own picker. Next run: the sentences its charts write while a visitor reads.
+
 ## DONE - the Portfolio had no way out, and Finance showed one kind of money out of six, 20 December 2026
 
 **What was wrong.** The Withdrawable card drew its form only when `ready > 0`. A member with nothing
@@ -112,7 +117,7 @@ is gone from the page, because the page can no longer be in a position to say it
 inside the window, and checks that the page did not reload, that the button shows it is working, and that the
 visitor ends on the "check your email" step with their own address. Run against the old page first, it reported
 9 broken, including "the tap did not reload the page out from under them" - so it is known to test the thing it
-claims to test. It is in the CI list (194 tests).
+claims to test. It is in the CI list (195 tests).
 
 **How it will be measured.** Sign-ups from `ig` and `tt` in the staff console, against the trial reels running
 today and tomorrow. Nothing else about the window changed; the laptop and 390 px phone views are pixel for pixel

@@ -1,4 +1,12 @@
 (function(){
+  /* One engine for every page that is plain HTML: the legal pages and the trust engine.
+     The script tag says which dictionary folder to read and where to put the language picker,
+     so there is never a second copy of this logic. */
+  var ME=document.currentScript||(function(){ var a=document.querySelectorAll('script[src*="legal-i18n"]'); return a[a.length-1]; })();
+  var DIR=(ME&&ME.getAttribute('data-dir'))||'legal';
+  var HOST=(ME&&ME.getAttribute('data-host'))||'.top-inner';
+  var NOTE_AT=ME&&ME.hasAttribute('data-note')?ME.getAttribute('data-note'):'.crumb';
+  var BASE=!!(ME&&ME.hasAttribute('data-base'));
   var RTL={ar:1,he:1,fa:1,ur:1};
   var ALIAS={'tl':'fil','zh-hant':'zh-tw','zh-hk':'zh-tw','zh-mo':'zh-tw','zh-tw':'zh-tw','zh-hans':'zh','zh-cn':'zh','zh-sg':'zh','iw':'he','in':'id','pa-guru':'pa'};
   var ATTRS=['placeholder','aria-label','title','alt'];
@@ -37,16 +45,20 @@
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
     while((n=w.nextNode())) list.push(n);
     list.forEach(function(tn){
-      if(skipEl(tn.parentNode)||!/\S/.test(tn.nodeValue)) return;
       if(handled.some(function(h){ return h.contains(tn); })) return;
-      var en=tn.nodeValue, t=tr(en); if(!t) return;
-      tn.nodeValue=en.match(/^\s*/)[0]+t+en.match(/\s*$/)[0];
-      remember(function(){ tn.nodeValue=en; });
+      trText(tn);
     });
+  }
+  function trText(tn){
+    if(skipEl(tn.parentNode)||!/\S/.test(tn.nodeValue)) return;
+    var en=tn.nodeValue, t=tr(en); if(!t) return;
+    tn.nodeValue=en.match(/^\s*/)[0]+t+en.match(/\s*$/)[0];
+    remember(function(){ tn.nodeValue=en; });
   }
   function restore(){ while(done.length) done.pop()(); document.title=origTitle; var b=document.getElementById('lgNote'); if(b) b.remove(); }
   function note(){
-    var c=document.querySelector('.crumb'); if(!c) return;
+    if(!NOTE_AT) return;
+    var c=document.querySelector(NOTE_AT); if(!c) return;
     var d=document.createElement('p'); d.id='lgNote'; d.className='lg-note';
     d.appendChild(document.createTextNode((dict[NOTE]||NOTE)+' '));
     var a=document.createElement('a'); a.href='?lang=en'; a.textContent=dict[READ_EN]||READ_EN;
@@ -58,9 +70,13 @@
     document.documentElement.lang=code; document.documentElement.dir=RTL[code]?'rtl':'ltr';
     var sel=document.getElementById('lgSel'); if(sel){ sel.value=code; }
     if(code==='en'){ dict={}; return Promise.resolve(); }
-    return fetch('/i18n/legal/'+code+'.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(d){
+    var urls=BASE?['/i18n/'+code+'.json','/i18n/'+DIR+'/'+code+'.json']:['/i18n/'+DIR+'/'+code+'.json'];
+    return Promise.all(urls.map(function(u){
+      return fetch(u).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; });
+    })).then(function(ds){
       if(cur!==code) return;
-      dict={}; Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); translateTree(document.body);
+      dict={}; ds.forEach(function(d){ Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); });
+      translateTree(document.body);
       var t=tr(origTitle); if(t) document.title=t;
       if(sel) sel.setAttribute('aria-label',dict[LABEL]||LABEL);
       note();
@@ -80,7 +96,7 @@
     return 'en';
   }
   function picker(){
-    var host=document.querySelector('.top-inner'); if(!host||document.getElementById('lgSel')) return;
+    var host=document.querySelector(HOST); if(!host||document.getElementById('lgSel')) return;
     var s=document.createElement('select'); s.id='lgSel'; s.className='lg-sel'; s.setAttribute('aria-label',LABEL);
     Object.keys(langs).forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=langs[c]; s.appendChild(o); });
     s.addEventListener('change',function(){ choose(s.value); });

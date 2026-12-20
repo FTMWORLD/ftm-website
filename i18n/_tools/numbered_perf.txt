@@ -1,0 +1,130 @@
+0|1 · Account growth
+1|178 starts, none lost
+2|2 · Year by year
+3|3 · Month by month
+4|4 · Week by week
+5|5 · Trades
+6|6 · Risk
+7|7 · Any 12 months
+8|8 · FTM prop
+9|<b>All in one</b>: every trade from the gold, Bitcoin, USD/JPY, US Tech 100 and HK50 tests replayed in time order on one shared balance with shared margin, 1 January 2020 to 16 October 2026. US Tech 100 and HK50 join in 2022, when their price history starts. Starting balances $500 to $1M; at $1k and $500 only gold, Bitcoin and USD/JPY are traded.
+10|<b>Bitcoin</b> (BTCUSD): 1 January 2020 to 16 October 2026, starting balances from $1k to $100k.
+11|<b>Boom 1000</b> (BOOM1000, synthetic index): 1 January 2020 to 16 October 2026, starting balances $10k and $100k.
+12|<b>Gold</b> (XAUUSD): 1 January 2020 to 8 October 2026, starting balances from $500 to $1M.
+13|<b>HK50</b> (Hang Seng stock index): 1 August 2022 to 16 October 2026, starting balances $10k and $100k.
+14|<b>US Tech 100</b> (NDX100): 1 November 2022 to 16 October 2026, starting balances $10k and $100k.
+15|<b>USD/JPY</b> (USDJPY): 1 January 2020 to 16 October 2026, starting balances from $1k to $100k.
+16|<i style="background:var(--down-soft);border:1px solid var(--down)"></i>Distance below the previous high
+17|<i style="background:var(--gold)"></i>Account balance (log scale)
+18|<i></i>Growth results
+19|A funded account run by FTM MACHINE
+20|Account tested
+21|All five markets on one account
+22|All five markets on one account · 1 Jan 2020 to 30 Nov 2026 · real ticks
+23|All in one · Growth · Jan 2020 to Nov 2026
+24|All markets
+25|At a glance
+26|Average profit a year in the funded phase, 2023 to 2025, before the profit is shared. All three profiles pass in about the same time: the profile changes what the account earns once it is funded, not how fast it gets there.
+27|BTC/USD · <i class="gl-dot"></i> Live
+28|Balance at the start of the month and at the end of each trading week.
+29|Balance through the month
+30|Based on the historical test of FTM MACHINE on the Growth profile, after trading costs.
+31|Best
+32|Best year, All in one
+33|Biggest drop within each year
+34|Bitcoin, US dollars
+35|Challenge, typical
+36|Challenge, worst day
+37|Choose an account size and a risk profile: every figure below updates.
+38|Contact
+39|Drawdowns in this month
+40|Each box is one trading day, by the day trades closed: green for a profit, red for a loss, grey for no closed trades. Darker means a bigger move.
+41|Each cell: the month's return on its starting balance. November 2026 is a full month; the All in one test ends on 30 November 2026.
+42|Each cell: the month's return on its starting balance. October 2026 covers 1 to 16 October.
+43|Each cell: the month's return on its starting balance. October 2026 covers 1 to 8 October.
+44|Every calendar year of the funded phase, in each risk profile, before the profit is shared. 2022 starts in October and 2026 runs to 20 November, the real-tick data we hold.
+45|Every trade has a stop loss
+46|Every trade, week by week
+47|Every year, month and week since 2020, on six markets, after trading costs.
+48|FTM MACHINE results, Growth
+49|FTM MACHINE · Gold, Bitcoin, USD/JPY, US Tech 100, HK50 and Boom 1000 · 2020 to November 2026
+50|FTM buys the account, FTM MACHINE trades it, and you keep half of the profit.
+51|Footer
+52|Getting there
+53|Gold account size
+54|Gold price this month, with every trade
+55|Gold, US dollars per ounce
+56|Hang Seng index · since Aug 2022
+57|Higher risk earned more, of course
+58|Historical simulation in MetaTrader 5 on XAUUSD (gold), 1 January 2020 to 8 October 2026. Starting balance $100,000, leverage 1:100, all profits reinvested. Every trade has a stop loss and is sized from the account balance according to the risk profile.
+59|Historical test in MetaTrader 5 on BOOM1000 (Boom 1000 synthetic index), 1 January 2020 to 16 October 2026, using one-minute price data. Starting balance $100,000, all profits reinvested.
+60|Historical test in MetaTrader 5 on BTCUSD (Bitcoin), 1 January 2020 to 16 October 2026. Starting balance $100,000, leverage 1:100, all profits reinvested. Every trade has a stop loss and is sized from the account balance according to the risk profile.
+61|Historical test in MetaTrader 5 on HK50 (Hang Seng stock index), 1 August 2022 to 16 October 2026.
+62|Historical test in MetaTrader 5 on NDX100 (US Tech 100 stock index), 1 November 2022 to 16 October 2026. Starting balance $100,000, all profits reinvested. Every trade has a stop loss and is sized from the account balance according to the risk profile.
+63|Historical test in MetaTrader 5 on USDJPY (US dollar / Japanese yen), 1 January 2020 to 16 October 2026. Starting balance $100,000, all profits reinvested. Every trade has a stop loss and is sized from the account balance according to the risk profile.
+64|Historical test of FTM MACHINE on real tick data, all five markets (gold, Bitcoin, USD/JPY, US Tech 100 and HK50) traded together on one account, 1 January 2020 to 30 November 2026. Positions are sized exactly as the live copy engine sizes them, and every order is limited to the broker's maximum order size. Starting balances from $500 to $1,000,000, all profits reinvested.
+65|Historical tests of FTM MACHINE in MetaTrader 5, with all profits reinvested and leverage 1:100. Every trade has a stop loss and is sized from the account balance according to the risk profile.
+66|Home
+67|How this was tested
+68|Instant answers, any language
+69|Invest in Boom 1000
+70|Invest in HK50
+71|Invest in US Tech 100
+72|Invest in USD/JPY
+73|Invest today, secure tomorrow.
+74|Invest with FTM
+75|Let FTM MACHINE trade for you
+76|Leverage <span>1:100</span>
+77|Log scale: equal height means equal % gain, in 2020 or 2026.
+78|Losing periods included
+79|Loss
+80|Markets in the trust engine
+81|Measured
+82|Month by month, funded
+83|Months and days
+84|Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.
+85|Once funded, every month
+86|Open FTM prop
+87|Open our support desk
+88|Period <span>Jan 2020 to Nov 2026</span>
+89|Privacy Policy
+90|Profit a year, funded
+91|Profit split
+92|Profits <span>compounded</span>
+93|Profits compounded
+94|Reach funded
+95|Reaching the funded account
+96|Real spread, commission and swap
+97|Same month, every risk profile
+98|Same trades in every profile. Only the trade size changes.
+99|See what your money could have become
+100|Seven years with FTM, <span>every trade on record.</span>
+101|Small accounts trade the 0.01 minimum lot more often, so risk per trade, and drawdown, is higher than the profile setting. Even so, in the backtest since 2020, FTM MACHINE stayed profitable on these accounts in every risk profile.
+102|Start auto trading
+103|Starting amount
+104|Starting amount, $500 to $1,000,000
+105|Starting balance <span>$500 to $1M</span>
+106|Stock index · since Nov 2022
+107|Synthetic index · since 2020
+108|Tap a market and an account size to see its results.
+109|Tap a row, or pick a profile above, for its full results.
+110|Tested on real tick trades from October 2022 to November 2026, replayed minute by minute on a $100,000 funded-account programme, with the daily and overall loss limits enforced before every order, exactly as they are enforced live.
+111|The same machine, on a funded account
+112|Typical time to pass
+113|US dollar / Japanese yen · since 2020
+114|Verification lost
+115|Verification, typical
+116|Week by week
+117|Where the profit came from, by market
+118|Where the profit came from, by strategy
+119|Worst dip from its high
+120|XAU/USD · <i class="gl-dot"></i> Live
+121|Year by year, funded
+122|Your money, FTM MACHINE's track record
+123|challenge and verification together
+124|fastest quarter 16, slowest 51
+125|half to you
+126|in every risk profile
+127|none
+128|none, in any profile
+129|← Back to website

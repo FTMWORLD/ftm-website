@@ -17,6 +17,7 @@ from html.parser import HTMLParser
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PAGES = ['index.html']
 LEGAL_PAGES = ['terms.html', 'privacy.html']
+PERF_PAGES = ['performance.html']
 ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'label']
 SKIP = {'script', 'style', 'noscript', 'textarea', 'code', 'pre'}
 INLINE = {'a', 'b', 'i', 'em', 'strong', 'span', 'br', 'small', 'u'}
@@ -159,6 +160,20 @@ def main():
         for kind, key, parts in legal:
             if key in keep or not needs_words(key) or has(key): continue
             missing.setdefault('[legal] ' + key, set()).add(code)
+    # The trust engine: translated by the same engine from i18n/perf/<code>.json.
+    perf = []
+    for p in PERF_PAGES: perf += collect(os.path.join(ROOT, p))
+    main_cat = {}
+    for code in langs:
+        pp = os.path.join(ROOT, 'i18n', 'perf', code + '.json')
+        own = json.load(open(pp, encoding='utf-8')) if os.path.exists(pp) else {}
+        site = json.load(open(os.path.join(ROOT, 'i18n', code + '.json'), encoding='utf-8'))
+        merged = dict(site); merged.update(own)
+        has = matcher(merged)
+        for kind, key, parts in perf:
+            if key in keep or not needs_words(key) or has(key): continue
+            if kind == 'block' and all(p in keep or not needs_words(p) or has(p) for p in parts): continue
+            missing.setdefault('[perf] ' + key, set()).add(code)
     if '--json' in args:
         print(json.dumps(sorted(missing), ensure_ascii=False, indent=1)); return
     if '--list' in args:

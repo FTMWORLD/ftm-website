@@ -12,6 +12,14 @@ Every customer-facing text must be live in all 50 languages at the same moment i
   Names, codes and brands that must stay English go in `i18n/_tools/keep_english.json`.
 - Keep HTML tags and `{}` placeholders exactly as in the English key. Details: `i18n/_tools/README.md`.
 - terms.html and privacy.html are translated by `legal-i18n.js` from `i18n/legal/<code>.json` (key = the English text or block). When you change their text, add the new translation to every `i18n/legal/<code>.json`; the checker covers them.
+- performance.html (the trust engine) is translated by the SAME `legal-i18n.js`, from `i18n/perf/<code>.json`, and it
+  also reads the site dictionary `i18n/<code>.json`, so a word already translated for the home page is never written
+  twice. Its script tag says where to put the picker: `data-dir="perf" data-base="1" data-host=".topbar" data-note=""`.
+  When you change any of its text, add the new translation to every `i18n/perf/<code>.json` with
+  `python3 i18n/_tools/build_perf.py <code> <file of id|translation lines>` (the English key list is
+  `i18n/_tools/numbered_perf.txt`); the checker covers them. Test: .github/tests/perf-i18n.js.
+  Lines the page's own scripts write while a visitor reads (the one-sentence summary under a section heading, "62 of
+  83 months") are still English: they are built by joining fragments to a figure, so they need `{}` templates first.
 
 ## Before pushing
 - Check every inline script in `index.html` and `performance.html` still parses.

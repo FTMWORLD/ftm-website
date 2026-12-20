@@ -1398,5 +1398,9 @@
   {
     "date": "2026-12-20",
     "text": "The figure the Portfolio says is ready, and the amount you type, are both in your own currency now. On an account kept in dollars the euro figure FTM holds was shown as though it were dollars, and what you typed went out as a euro figure, so the page could promise one amount and ask FTM for another."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "The trust engine now reads in your own language. Every heading, every section and every note of the seven-year record is live in all 50 languages, and the page keeps the language you chose on the home page."
   }
 ]
