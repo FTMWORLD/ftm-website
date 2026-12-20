@@ -4001,56 +4001,6 @@
    }
   },
   {
-   "date": "comeback-2026-12-19",
-   "stage": "2 · Proof",
-   "format": "One live curve, drawn once (comeback from a drawdown)",
-   "audience": "people who gave up on a strategy after a drawdown",
-   "angle": "the drop is not the end of the story: the same fixed rules carried it back",
-   "title": "FTM came back from an eight percent drop",
-   "open": "9 days ago, this account was down 7 point 86 percent.",
-   "hook": "Down eight percent. Then this.",
-   "scenes": [
-    [
-     "hold",
-     "Most people switch it off right here."
-    ],
-    [
-     "climb",
-     "FTM MACHINE changed nothing. Same rules. No emotions."
-    ],
-    [
-     "week",
-     "This week: plus 7 point 68 percent! From minus 7 point 86 percent to plus 4 point 73 percent this month."
-    ],
-    [
-     "side",
-     "Nineteen sells. Fifteen buys. The sells carried the week."
-    ],
-    [
-     "mkts",
-     "Gold, Hang Seng, US Tech. One set of rules."
-    ],
-    [
-     "flo",
-     "And plus 5 point 68 percent is still open. In profit."
-    ],
-    [
-     "auto",
-     "All trades taken in our customers' accounts automatically, while they live their life."
-    ],
-    [
-     "cta",
-     "Every trade is on our website. Tap the link in our bio to create your account."
-    ]
-   ],
-   "tags": [
-    "#AlgoTrading",
-    "#RiskManagement",
-    "#Investing",
-    "#FTMWealthNation"
-   ]
-  },
-  {
    "date": "2026-12-20-0930",
    "slot": "09:30",
    "stage": "Morning education",
@@ -4188,6 +4138,119 @@
    "hashtags": {
     "tt": "#compoundinterest #tradingbot #investingtips #ftmwealthnation"
    }
+  },
+  {
+   "date": "comeback-2026-12-19",
+   "stage": "2 · Proof",
+   "format": "One live curve, drawn once (comeback from a drawdown)",
+   "audience": "people who gave up on a strategy after a drawdown",
+   "angle": "the drop is not the end of the story: the same fixed rules carried it back",
+   "title": "FTM came back from an eight percent drop",
+   "open": "9 days ago, this account was down 7 point 86 percent.",
+   "hook": "Down eight percent. Then this.",
+   "scenes": [
+    [
+     "hold",
+     "Most people switch it off right here."
+    ],
+    [
+     "climb",
+     "FTM MACHINE changed nothing. Same rules. No emotions."
+    ],
+    [
+     "week",
+     "This week: plus 7 point 88 percent! From minus 7 point 86 percent to plus 4 point 92 percent this month."
+    ],
+    [
+     "side",
+     "Nineteen sells. Fifteen buys. The sells carried the week."
+    ],
+    [
+     "mkts",
+     "Gold, Hang Seng, US Tech. One set of rules."
+    ],
+    [
+     "flo",
+     "And plus 5 point 41 percent is still open. In profit."
+    ],
+    [
+     "auto",
+     "All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Every trade is on our website. Tap the link in our bio to create your account."
+    ]
+   ],
+   "tags": [
+    "#AlgoTrading",
+    "#RiskManagement",
+    "#Investing",
+    "#FTMWealthNation"
+   ]
+  },
+  {
+   "date": "best-2026-12-19",
+   "slot": "trial reel",
+   "stage": "2 · Proof",
+   "format": "A face, then the live curve (the comeback told as one person’s moment)",
+   "audience": "anyone who has ever sold at the bottom",
+   "angle": "the drop is where people quit, and quitting is what makes a drop permanent",
+   "title": "You sold at the bottom. Everyone has.",
+   "open": "You sold at the bottom before. Everyone has.",
+   "hook": "You sold at the bottom before. Everyone has.",
+   "scenes": [
+    [
+     "drop",
+     "Nine days ago it was down almost eight percent.",
+     "Nine days ago it was down 7.86%."
+    ],
+    [
+     "quit",
+     "This is where people stop."
+    ],
+    [
+     "climb",
+     "FTM MACHINE felt nothing. Same rules."
+    ],
+    [
+     "week",
+     "Last week: plus 7 point 88 percent!",
+     "Last week: +7.88%"
+    ],
+    [
+     "side",
+     "Nineteen sells. Fifteen buys.",
+     "19 sells. 15 buys."
+    ],
+    [
+     "mkts",
+     "Gold. Hang Seng. US Tech.",
+     "Gold. Hang Seng 50. US Tech 100."
+    ],
+    [
+     "auto",
+     "All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Tap the link in our bio to create your account."
+    ]
+   ],
+   "vote": {
+    "q": "On 10 December you would have…",
+    "a": "Taken your money out",
+    "b": "Held on"
+   },
+   "sound": "cinema",
+   "voice": "Jon only, natural tempo per scene",
+   "photos": "2026-11-24-1300 (one person, four moments)",
+   "tags": [
+    "#AlgoTrading",
+    "#TradingPsychology",
+    "#Investing",
+    "#FTMWealthNation"
+   ]
   }
  ],
  "2026-11-24-1800": {
