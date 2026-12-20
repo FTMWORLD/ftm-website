@@ -32,6 +32,29 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the trust page understated FTM by two years, in its own headline, 20 December 2026
+
+**What was wrong.** performance.html is the page a sceptic opens to decide whether FTM is real. Its headline,
+the largest line on the page, read "Five years with FTM, every trade on record." Four centimetres below it the
+ticker said "Profitable years, All in one: 7 of 7", the eyebrow said "2020 to November 2026" and the Period row
+said "Jan 2020 to Nov 2026". The files on disk settle it: data/trades/all5 holds 83 months, January 2020 to
+November 2026, which is seven calendar years. So the one page whose whole job is trust opened by contradicting
+itself and by selling FTM two years short.
+
+**How it was measured.** The page was opened on a throttled Pixel 5 (1.6 Mbps, 300 ms latency, 4x CPU) as a
+first-time visitor from Nigeria would see it; the headline was the first thing read. The span was then counted
+from data/trades/all5 rather than from any page: first 2020-01, last 2026-11, 83 months, 7 calendar years.
+
+**The fix.** The headline now reads "Seven years with FTM, every trade on record." Nothing else changed: the
+eyebrow, the Period row and the ticker were already right.
+
+**Guarded.** The headline carries data-span="years" and .github/tests/dates-live.js now reads that element and
+requires the word to equal the number of calendar years in data/trades/all5. It was run against the old wording
+first and failed ("the headline counts the years the data really holds, seven (Five years with FTM...)"), so it
+is known to test the thing it claims to test. The day FTM MACHINE delivers January 2027, CI goes red until the
+headline says eight. Checked on a laptop, a 390 px phone and a 360 px phone: three lines, no lone word at a
+line end, nothing out of its box.
+
 ## DONE - the site forgot the language a visitor arrived in, 19 December 2026
 
 **What was wrong.** FTM publishes 50 language addresses and lists all of them in sitemap.xml, so a person in

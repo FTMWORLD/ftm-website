@@ -52,6 +52,27 @@ function lastMonths() {
     ok(!bad.length, f + ': every backtest line ends on a month we really have, ' + [...LAST].join(' or ') + ' (' + named.length + ' found' + (bad.length ? ', wrong: ' + [...new Set(bad)].join(' | ') : '') + ')');
   }
 
+  /* A span written in words goes stale as silently as one written in figures. The trust page's headline said
+     "Five years with FTM" while the data underneath it ran seven, and the ticker beside it said 7 of 7. Any
+     headline that counts the years carries data-span="years" and must say the number the files on disk hold. */
+  {
+    const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+      'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+    const want = +R.ly - +R.fy + 1, word = WORDS[want] || String(want);
+    let found = 0;
+    for (const f of ['index.html', 'performance.html']) {
+      const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      for (const m of s.matchAll(/data-span="years"[^>]*>([\s\S]{0,160}?)<\/h1>/g)) {
+        found++;
+        const says = m[1].replace(/<[^>]*>/g, ' ').trim();
+        const n = says.match(/^([A-Za-z]+|\d+)\s+years?\b/i);
+        ok(!!n && String(n[1]).toLowerCase() === word,
+          f + ': the headline counts the years the data really holds, ' + word + ' (' + says.slice(0, 48) + ')');
+      }
+    }
+    ok(found > 0, 'the trust page headline that counts the years is marked so it cannot go stale (' + found + ')');
+  }
+
   const PAGES = ['index.html', 'performance.html', 'terms.html', 'privacy.html'];
   for (const f of PAGES) {
     const s = fs.readFileSync(path.join(ROOT, f), 'utf8');

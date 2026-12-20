@@ -1370,5 +1370,9 @@
   {
     "date": "2026-12-20",
     "text": "In your Portfolio, Earn daily now shows its stars this week, what you have earned in total and what has already been paid out, and it says in plain words when a figure is nil: paid out, waiting for Saturday, or nothing earned yet. A figure the page has not yet received is shown as a dash, never as a zero."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "The trust engine's opening line said five years with FTM while the record underneath it runs from January 2020 to November 2026. It now says seven years, the same seven the page counts as profitable, and the site refuses to publish if that number ever stops matching the trades on file."
   }
 ]
