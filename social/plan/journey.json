@@ -4302,6 +4302,121 @@
    ],
    "source": "Same live figures as 2026-12-01-nov: /api/v1/community?dayresult=2026-11-30&preview=1 (month +5.36%, best day 12 Nov +10.16%); Gold, Bitcoin and Hang Seng 50 in profit; backtest 7 of 7 years (Portfolio 2020-2026).",
    "posted": "Metricool post 476757373 (uuid -9142439637922002494), Instagram TRIAL_REEL, 20 Dec 11:47 Berlin, updated in place over the 1 December re-post."
+  },
+  {
+   "date": "2026-12-21-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "Christmas week at the table",
+   "audience": "working parents and family people, Nigeria and Europe",
+   "pillar": "emotion",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Be at the table, not at the screen",
+   "vote": {
+    "q": "This Christmas you are…",
+    "a": "At the table",
+    "b": "Watching charts"
+   },
+   "open": "Jon: This week, your family needs you at the table.",
+   "scenes": [
+    [
+     "phone",
+     "Jon: Not on your phone. Not watching a chart!"
+    ],
+    [
+     "market",
+     "Jon: But the market takes no holiday."
+    ],
+    [
+     "machine",
+     "Jon: FTM MACHINE works while you celebrate!"
+    ],
+    [
+     "proof",
+     "Jon: Seven years tested. Seven years in profit!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-21-1800",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "one trust engine statistic",
+   "audience": "people with real money who think size breaks a system",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "A million dollars, same rules: +1,735.6%",
+   "vote": {
+    "q": "Big money needs…",
+    "a": "The same rules",
+    "b": "Something special"
+   },
+   "open": "Jon: People think a big account needs something special.",
+   "scenes": [
+    [
+     "figure",
+     "Jon: The largest size we test grew one thousand seven hundred and thirty-five percent!"
+    ],
+    [
+     "drop",
+     "Jon: Largest drop along the way? Seventeen point nine one percent."
+    ],
+    [
+     "same",
+     "Jon: Same markets. Same rules. Just a bigger account!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f25",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-21-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "2021: +191.22%",
+   "vote": {
+    "q": "Your best year was…",
+    "a": "Under 20%",
+    "b": "Over 20%"
+   },
+   "open": "Jon: Twenty twenty-one. Plus one hundred and ninety-one percent!",
+   "scenes": [
+    [
+     "proof",
+     "Jon: All taken automatically. Every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f17",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

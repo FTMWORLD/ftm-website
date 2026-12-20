@@ -1,0 +1,100 @@
+{
+ "id": "2026-12-21-0930",
+ "slot": "09:30",
+ "stage": "Morning education",
+ "format": "Christmas week at the table",
+ "audience": "working parents and family people, Nigeria and Europe",
+ "pillar": "emotion",
+ "sound": "cinema",
+ "bpm": 92,
+ "chord": 3,
+ "title": "Be at the table, not at the screen",
+ "vote": {
+  "q": "This Christmas you are…",
+  "a": "At the table",
+  "b": "Watching charts"
+ },
+ "cover": {
+  "top": "Christmas week",
+  "title": "Be at the table,<br><b>not at the screen</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-26-1300/2026-11-26-1300-01.jpg"
+ },
+ "applause": "proof:1.0",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: This week, your family needs you at the table.",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-01.jpg",
+   "items": [
+    {"t": "line", "text": "This week,", "size": 100, "color": "white", "d": 0},
+    {"t": "line", "text": "they need you here.", "size": 100, "color": "gold", "d": 0.8}
+   ]
+  },
+  {
+   "id": "phone",
+   "vo": "Jon: Not on your phone. Not watching a chart!",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-02.jpg",
+   "items": [
+    {"t": "kick", "text": "NOT ON YOUR PHONE", "d": 0},
+    {"t": "line", "text": "Not watching a chart.", "size": 92, "color": "gold", "d": 0.9}
+   ],
+   "flash": true
+  },
+  {
+   "id": "market",
+   "vo": "Jon: But the market takes no holiday.",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "line", "text": "The market", "size": 104, "color": "white", "d": 0},
+    {"t": "line", "text": "takes no holiday.", "size": 104, "color": "gold", "d": 0.7}
+   ]
+  },
+  {
+   "id": "machine",
+   "vo": "Jon: FTM MACHINE works while you celebrate!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "FTM MACHINE works", "size": 96, "color": "white", "d": 0},
+    {"t": "line", "text": "while you celebrate.", "size": 96, "color": "gold", "d": 0.8}
+   ]
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: Seven years tested. Seven years in profit!",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {"t": "kick", "text": "SEVEN YEARS TESTED", "d": 0},
+    {"t": "big", "size": 240, "color": "green", "d": 0.6, "count": 7, "dp": 0, "suf": " of 7", "dur": 0.9, "sep": false},
+    {"t": "line", "text": "years in profit", "size": 74, "color": "gold", "d": 1.9}
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Taken automatically.", "size": 96, "color": "white", "d": 0},
+    {"t": "line", "text": "Every trade on our website.", "size": 80, "color": "gold", "d": 0.9}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Create your account. Link in bio!",
+   "type": "cta",
+   "od": 1.0,
+   "items": [
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-21-2030",
+ "slot": "20:30",
+ "stage": "TikTok clip",
+ "format": "TikTok-only clip (owner 7 Dec)",
+ "audience": "TikTok viewers who scroll fast",
+ "pillar": "system",
+ "sound": "bright",
+ "bpm": 126,
+ "chord": 2,
+ "title": "2021: +191.22%",
+ "vote": {
+  "q": "Your best year was…",
+  "a": "Under 20%",
+  "b": "Over 20%"
+ },
+ "cover": {
+  "top": "FTM MACHINE",
+  "big": "+191.22%",
+  "title": "The year<br><b>2021</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "hook:1.6",
+ "fact": "f17",
+ "source": "social/plan/trust-facts.json f17",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Twenty twenty-one. Plus one hundred and ninety-one percent!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "kick", "text": "THE YEAR 2021", "d": 0},
+    {"t": "big", "size": 230, "color": "green", "d": 0.6, "count": 191.22, "dp": 2, "pre": "+", "suf": "%", "dur": 1.0},
+    {"t": "line", "text": "All in one, Growth", "size": 72, "color": "gold", "d": 1.9}
+   ],
+   "conf": 1.0,
+   "flash": true
+  },
+  {
+   "id": "proof",
+   "vo": "Jon: All taken automatically. Every trade is on our website!",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Taken automatically.", "size": 100, "color": "white", "d": 0},
+    {"t": "line", "text": "Every trade on our website.", "size": 84, "color": "gold", "d": 0.7}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Create your account. Link in bio!",
+   "type": "cta",
+   "od": 1.0,
+   "items": [
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0}
+   ]
+  }
+ ]
+}

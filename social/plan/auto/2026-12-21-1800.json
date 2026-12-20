@@ -1,0 +1,92 @@
+{
+ "id": "2026-12-21-1800",
+ "slot": "18:12",
+ "stage": "Trust engine fact",
+ "format": "one trust engine statistic",
+ "audience": "people with real money who think size breaks a system",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 112,
+ "chord": 1,
+ "title": "A million dollars, same rules: +1,735.6%",
+ "vote": {
+  "q": "Big money needs…",
+  "a": "The same rules",
+  "b": "Something special"
+ },
+ "cover": {
+  "top": "The largest size we test",
+  "big": "+1,735.6%",
+  "title": "Same rules<br><b>on $1,000,000</b>",
+  "sub": "Watch",
+  "tone": "up"
+ },
+ "applause": "figure:1.4",
+ "fact": "f25",
+ "source": "social/plan/trust-facts.json f25",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: People think a big account needs something special.",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "kick", "text": "A BIG ACCOUNT", "d": 0},
+    {"t": "line", "text": "needs something special?", "size": 88, "color": "gold", "d": 0.8}
+   ],
+   "flash": true
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: The largest size we test grew one thousand seven hundred and thirty-five percent!",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {"t": "line", "text": "The largest size we test", "size": 74, "color": "white", "d": 0},
+    {"t": "big", "size": 210, "color": "green", "d": 0.5, "count": 1735.6, "dp": 1, "pre": "+", "suf": "%", "dur": 1.2},
+    {"t": "line", "text": "All in one, Growth", "size": 70, "color": "gold", "d": 2.0}
+   ],
+   "conf": 1.0
+  },
+  {
+   "id": "drop",
+   "vo": "Jon: Largest drop along the way? Seventeen point nine one percent.",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Largest drop", "size": 92, "color": "white", "d": 0},
+    {"t": "big", "size": 170, "color": "gold", "d": 0.6, "count": 17.91, "dp": 2, "suf": "%", "dur": 0.9, "sep": false}
+   ]
+  },
+  {
+   "id": "same",
+   "vo": "Jon: Same markets. Same rules. Just a bigger account!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {"t": "kick", "text": "SAME MARKETS. SAME RULES.", "d": 0},
+    {"t": "line", "text": "Only the account is bigger.", "size": 84, "color": "gold", "d": 0.9}
+   ],
+   "flash": true
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+   "type": "text",
+   "hue": "#1d3590",
+   "items": [
+    {"t": "line", "text": "Taken automatically.", "size": 96, "color": "white", "d": 0},
+    {"t": "line", "text": "Every trade on our website.", "size": 80, "color": "gold", "d": 0.9}
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Create your account. Link in bio!",
+   "type": "cta",
+   "od": 1.0,
+   "items": [
+    {"t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0}
+   ]
+  }
+ ]
+}

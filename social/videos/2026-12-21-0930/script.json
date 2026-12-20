@@ -1,0 +1,42 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: This week, your family needs you at the table.",
+  "see": ""
+ },
+ {
+  "id": "phone",
+  "vo": "Jon: Not on your phone. Not watching a chart!",
+  "see": ""
+ },
+ {
+  "id": "market",
+  "vo": "Jon: But the market takes no holiday.",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: FTM MACHINE works while you celebrate!",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: Seven years tested. Seven years in profit!",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Create your account. Link in bio!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]
