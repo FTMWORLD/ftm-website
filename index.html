@@ -1463,7 +1463,7 @@ body.op-lock{overflow:hidden}
   @media (max-width:860px){
     .app-body{display:block}
     .app-bar{padding:12px 16px;gap:10px}
-    .app-nav{position:sticky;top:var(--barH,56px);width:auto;min-height:0;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;z-index:2}
+    .app-nav{position:sticky;top:var(--barH,56px);width:auto;min-height:0;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;z-index:45}
     .app-main{padding:24px 16px 64px}
     .app-crumb,.app-title{padding-inline:16px}
     .app-nav-item{white-space:nowrap;width:auto}
@@ -1471,7 +1471,7 @@ body.op-lock{overflow:hidden}
     .app-nav-sub{position:fixed;left:0;right:0;top:var(--navB,110px);z-index:30;display:grid;gap:4px;margin:0;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:#0E1A52;box-shadow:0 16px 32px rgba(0,0,0,.34);max-height:0;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .16s}
     .app-nav-grp.is-open>.app-nav-sub{max-height:60vh;overflow:auto;opacity:1;pointer-events:auto;padding:10px 12px}
     .app-nav-sub .app-nav-item{padding:12px 14px;font-size:14px;width:100%}
-    .app-nav-grp>.app-nav-item .nav-ar{display:inline-block;margin-left:2px}
+    .app-nav-grp>.app-nav-item .nav-ar{display:inline-block;margin-left:2px}.app-nav-grp>.app-nav-item .nav-ar::after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
     .app-nav-item.is-on::before{left:14px;right:14px;top:auto;bottom:3px;transform:none;width:auto;height:2.5px;border-radius:2px}
   }
 
