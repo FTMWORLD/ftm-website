@@ -4251,6 +4251,56 @@
     "#Investing",
     "#FTMWealthNation"
    ]
+  },
+  {
+   "date": "nov-trial-2026-12-20",
+   "slot": "11:47 · Instagram trial reel",
+   "stage": "Trial reel · November results, re-cut",
+   "format": "Re-cut of the 1 December monthly-results video (owner 20 Dec: \"Re-cut it first\"): new opening on a real person, four scenes tighter, new closing vote. Instagram holds back reach on a reel it recognises as content already on the account.",
+   "audience": "non-followers: people who have never heard of FTM and are not traders",
+   "sound": "drive",
+   "voice": "Jon only (ElevenLabs v3), amplified ad mix",
+   "title": "What did your money do last month?",
+   "vote": {
+    "q": "Should money work while you sleep?",
+    "a": "Yes, show me",
+    "b": "I'll do it myself"
+   },
+   "photos": "2026-11-23 (letter-02 opening, letter-05 close)",
+   "tags": [
+    "#PassiveIncome",
+    "#AutomatedTrading",
+    "#WealthBuilding",
+    "#FTMWealthNation"
+   ],
+   "open": "Jon: What did your money do last month?",
+   "scenes": [
+    [
+     "result",
+     "Jon: FTM Machine made plus five point three six percent!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life!"
+    ],
+    [
+     "best",
+     "Jon: The best day? Plus ten point one six percent!"
+    ],
+    [
+     "gold",
+     "Jon: Gold, Bitcoin, Hang Seng, all in profit. No fear. No greed!"
+    ],
+    [
+     "proof",
+     "Jon: Every single trade is on our website. Seven out of seven years in profit!"
+    ],
+    [
+     "cta",
+     "Jon: So, should your money work while you sleep? Tap the link in our bio!"
+    ]
+   ],
+   "source": "Same live figures as 2026-12-01-nov: /api/v1/community?dayresult=2026-11-30&preview=1 (month +5.36%, best day 12 Nov +10.16%); Gold, Bitcoin and Hang Seng 50 in profit; backtest 7 of 7 years (Portfolio 2020-2026)."
   }
  ],
  "2026-11-24-1800": {
