@@ -84,6 +84,26 @@ async function look(b, vp, strip){
     ok(all.length>first.length,'the complete sheet is the bigger of the two ('+all.length.toLocaleString()+' bytes)');
     ok(iHero<120000,'the hero markup arrives early in the page ('+iHero.toLocaleString()+' bytes in)');
     ok(!/<style id="all-styles">[\s\S]*<style id="all-styles">/.test(html),'the complete sheet appears once');
+
+    /* 20 December 2026: supabase, ftm-calc and ftm-app are blocking scripts 72% of the way down a 1.18 MB page,
+       so on a cheap phone on a slow line nothing could even start downloading them until almost the whole
+       document had arrived: FTM.auth was ready at 10.8 s and the Create your account button was wired at 11.0 s.
+       The head now preloads all three, so they travel beside the HTML and are in cache when the parser gets
+       there: 9.9 s and 10.1 s, with the first paint unchanged. They cannot be MOVED earlier as well, because
+       ftm-app.js wires the client area (#calPrev and others) at parse time without a readyState check, and that
+       markup only begins at 60% of the page - moving the scripts up throws on every load. */
+    const headEnd=html.indexOf('</head>');
+    ['/vendor/supabase-2.119.0.min.js','/ftm-calc.js','/ftm-app.js'].forEach(function(f){
+      const re=new RegExp('<link rel="preload" href="'+f.replace(/[.?*+^$[\]\\(){}|-]/g,'\\$&')+'(\\?v=[0-9a-f]+)?" as="script">');
+      const m=re.exec(html);
+      ok(!!m&&m.index<headEnd,'the head starts downloading '+f+' before the parser reaches it');
+    });
+    ['/vendor/supabase-2.119.0.min.js','/ftm-calc.js'].forEach(function(f){
+      ok(html.indexOf('<script src="'+f+'"')>-1,'the page still loads '+f+' itself, so the preload is used and not wasted');
+    });
+    ok(/<script src="\/ftm-app\.js\?v=([0-9a-f]+)"><\/script>/.test(html) &&
+       html.indexOf('<link rel="preload" href="/ftm-app.js?v='+(/<script src="\/ftm-app\.js\?v=([0-9a-f]+)"><\/script>/.exec(html)[1])+'" as="script">')>-1,
+      'the preloaded ftm-app.js carries the same version as the script tag, so it is fetched once, not twice');
     await p.close();
   }
   for(const [n,vp] of [['small phone',{width:360,height:740}],['phone',{width:390,height:844}],['laptop',{width:1366,height:850}]]){
