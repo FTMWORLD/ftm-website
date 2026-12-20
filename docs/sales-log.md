@@ -71,6 +71,16 @@ claims to test. It is in the CI list (192 tests).
 today and tomorrow. Nothing else about the window changed; the laptop and 390 px phone views are pixel for pixel
 what they were.
 
+**One thing it turned up.** Verifying the fix on the live site meant pressing the button for real, and the
+address used for it - `notareal.address.for.a.check@example.com` - was accepted: it is now one unconfirmed
+entry in the sign-up list and one address on the mailing list. No account exists (an account is only created
+when the code is typed) and example.com can receive no mail, so nobody was written to. The hole is closed:
+`api/_lib/disposable.js` now refuses example.com, .net, .org and .edu and anything ending in the reserved
+`.test`, `.invalid`, `.localhost` and `.example`, which are names IANA keeps for documents and tests and which
+no person can ever read mail at. A real person who mistypes one is told at once instead of waiting for an email
+that could never arrive, and the daily sign-up count the owner judges us by stays clean. Test:
+`.github/tests/disposable-email.js`.
+
 ## DONE - the trust page understated FTM by two years, in its own headline, 20 December 2026
 
 **What was wrong.** performance.html is the page a sceptic opens to decide whether FTM is real. Its headline,

@@ -15,10 +15,12 @@ const D = new Set(('euploading.com mailinator.com mailinator.net mailinator.org 
   + 'emltmp.com tmpbox.net tmpeml.com tmpnator.live mailsac.com inboxbear.com mail7.io spambog.com spambog.de spambog.ru '
   + 'mailinater.com mailinator2.com notmailinator.com reallymymail.com binkmail.com bobmail.info chammy.info devnullmail.com letthemeatspam.com '
   + 'mailin8r.com mailinator.us sogetthis.com spamherelots.com thisisnotmyrealemail.com tradermail.info veryrealemail.com zippymail.info '
-  + 'tempail.com tempemail.net temporary-mail.net mailtemp.net easytrashmail.com fexpost.com fexbox.org mailbox.in.ua').split(/\s+/));
+  + 'tempail.com tempemail.net temporary-mail.net mailtemp.net easytrashmail.com fexpost.com fexbox.org mailbox.in.ua '
+  + 'example.com example.net example.org example.edu').split(/\s+/));
 module.exports = function disposable(email) {
   const d = String(email || '').toLowerCase().split('@')[1] || '';
   if (D.has(d)) return true;
+  if (/\.(test|invalid|localhost|example)$/.test(d)) return true;
   const p = d.split('.'); for (let i = 1; i < p.length - 1; i++) if (D.has(p.slice(i).join('.'))) return true;  // sub.mailinator.com
   return false;
 };
