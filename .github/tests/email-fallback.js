@@ -18,12 +18,24 @@ const path=require('path'), Module=require('module'); let fails=0; const ok=(c,m
   // auth-email: bots and floods
   const orig=Module._load; Module._load=function(req,...a){ if(req==='@supabase/supabase-js') return {createClient:()=>({auth:{admin:{listUsers:async()=>({data:{users:[]}}),generateLink:admin.auth.admin.generateLink},resetPasswordForEmail:admin.auth.resetPasswordForEmail,signInWithOtp:admin.auth.signInWithOtp}})}; return orig.call(this,req,...a); };
   const H=require(path.join(__dirname,'../../api/v1/auth-email.js'));
-  const run=async(body,ip)=>{ let code=0, j=null; await H({method:'POST',headers:{'x-forwarded-for':ip},body},{status:c=>{code=c; return {json:x=>{j=x;}};}}); return code; };
+  const runJ=async(body,ip)=>{ let code=0, j=null; await H({method:'POST',headers:{'x-forwarded-for':ip},body},{status:c=>{code=c; return {json:x=>{j=x;}};}}); return {code,j:j||{}}; };
+  const run=async(body,ip)=>(await runJ(body,ip)).code;
   let sent=0; global.fetch=async()=>{ sent++; return {ok:true,status:201,text:async()=>'{}'}; };
   await run({email:'bot@x.com',mode:'signup',website:'http://spam'},'1.1.1.1'); ok(sent===0, 'a bot filling the hidden field gets no email sent');
-  const codes=[]; for(let i=0;i<10;i++) codes.push(await run({email:'p'+i+'@x.com',mode:'signup'},'2.2.2.2'));
-  ok(codes.slice(0,8).every(c=>c===200) && codes[8]===429 && codes[9]===429 && sent===8, 'one sender can trigger at most 8 account emails an hour ('+codes.join(',')+', sent '+sent+')');
+  /* A mobile carrier puts thousands of customers behind ONE address: in Nigeria, India and Indonesia most people
+     reach the internet that way. Ten different people opening an account on the same carrier must ALL get their
+     email (owner 20 December 2026: "they don't receive any code"). The ceiling is only there to bound a flood. */
+  sent=0; const codes=[]; for(let i=0;i<10;i++) codes.push(await run({email:'p'+i+'@x.com',mode:'signup'},'2.2.2.2'));
+  ok(codes.every(c=>c===200) && sent===10, 'ten people on one mobile carrier all get their email ('+codes.join(',')+', sent '+sent+')');
+  sent=0; const many=[]; for(let i=0;i<55;i++) many.push(await run({email:'q'+i+'@x.com',mode:'signup'},'2.2.2.2'));
+  ok(many.slice(0,50).every(c=>c===200) && many[many.length-1]===429, 'a flood from one address is still stopped, at 60 an hour ('+sent+' sent, last '+many[many.length-1]+')');
   ok(await run({email:'other@x.com',mode:'signup'},'3.3.3.3')===200, 'other people are not affected by one sender\'s limit');
+  /* The real guard for a stranger: five emails an hour to the same address. FTM sends no more - and says so, instead
+     of answering a bare {ok:true} that made the page tell the person to check an email that was never sent. */
+  sent=0; const same=[]; for(let i=0;i<7;i++) same.push(await runJ({email:'same@x.com',mode:'signup'},'4.4.4.4'));
+  ok(sent===5, 'one address is emailed at most five times an hour ('+sent+')');
+  ok(same[6].code===200 && same[6].j.sent==='already', 'and after that the page is told nothing was sent, never a bare ok ('+JSON.stringify(same[6].j)+')');
+  ok(same[0].j.sent==='yes' && same[0].j.via==='ftm', 'a real send answers which mailer took it ('+JSON.stringify(same[0].j)+')');
   // Google Workspace (SMTP) is used as soon as SMTP_USER and SMTP_PASS are set; Brevo is then not called at all
   const sentSmtp=[]; let smtpFail=false; const orig2=Module._load;
   Module._load=function(req,...a){ if(req==='nodemailer') return {createTransport:(cfg)=>({ cfg, sendMail:async(m)=>{ if(smtpFail) throw new Error('535 auth failed'); sentSmtp.push(Object.assign({cfg},m)); return {messageId:'x'}; }, verify:async()=>true })}; return orig2.call(this,req,...a); };

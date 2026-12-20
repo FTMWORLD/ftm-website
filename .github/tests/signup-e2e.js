@@ -22,27 +22,25 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',dev
   ok(st[0]==='new.member@example.com' && /^Sent/.test(st[1]), n+': the sign-up email is really sent and confirmed ('+st[1]+')');
   ok(mails.length===1 && mails[0].mode==='signup' && mails[0].email==='new.member@example.com', n+': one sign-up email request with the right email');
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), n+': nothing wider than the screen');
-  // failure: the person is told, and can send again
+  /* Failure: the person is told, and can send again. Owner 20 December 2026, Nigerian customers: "after putting in
+     their email, they don't receive any code while it's requesting them to put in code". So a send FTM could not make
+     never opens the code panel at all - the message stays on the form, where the Create button is, and one more tap
+     sends it again. */
   await p.evaluate(()=>{ document.getElementById('authOverlay').hidden=true; }); mailMode='fail';
   await open(); await p.fill('#suEmail','second@example.com'); await p.click('#signupPane button[type=submit]');
-  await p.waitForFunction(()=>/could not send/i.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
-  st=await p.evaluate(()=>[document.getElementById('suState').textContent, !document.getElementById('suResend').hidden]);
-  ok(/could not send/i.test(st[0]) && st[1], n+': a failed email is shown with "Send the code again" ('+st[0]+')');
+  await p.waitForFunction(()=>{ const m=document.querySelector('#signupPane form.js-news .su-msg'); return !!(m&&!m.hidden&&/could not send/i.test(m.textContent||'')); },null,{timeout:8000}).catch(()=>{});
+  st=await p.evaluate(()=>{ const m=document.querySelector('#signupPane form.js-news .su-msg');
+    return [m&&!m.hidden?(m.textContent||'').trim():'', document.getElementById('suSent').hidden,
+      !document.querySelector('#signupPane form.js-news button[type=submit]').disabled]; });
+  ok(/could not send/i.test(st[0]), n+': a failed email is said on the form ('+st[0].slice(0,60)+')');
+  ok(st[1], n+': and the code panel never opens, so nobody is asked for a code that was never sent');
+  ok(st[2], n+': the Create button works again at once');
   mailMode='ok';
-  // On a loaded runner the window can still be settling, and a real click then retries for 30 s and throws
-  // "element is not stable" - a red CI run and a failure email to the owner for nothing (10 Dec 2026).
-  // The button's own usability is checked here instead, then its handler is run, as this file already does
-  // for the sign-up link.
-  const canResend=await p.evaluate(()=>{ const r=document.getElementById('suResend'), cs=getComputedStyle(r), q=r.getBoundingClientRect();
-    const top=document.elementFromPoint(q.left+q.width/2, q.top+q.height/2);
-    if(r.hidden||r.disabled||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0) return 'hidden';
-    if(q.width<44||q.height<24) return 'too small: '+Math.round(q.width)+'x'+Math.round(q.height);
-    if(top && top!==r && !r.contains(top)) return 'covered by '+top.tagName+'#'+(top.id||'');
-    r.click(); return 'ok'; });
-  ok(canResend==='ok', n+': the "Send the code again" button is there to be tapped, nothing over it ('+canResend+')');
-  await p.waitForFunction(()=>/^Sent/.test(document.getElementById('suState').textContent),null,{timeout:8000}).catch(()=>{});
-  st=await p.evaluate(()=>document.getElementById('suState').textContent);
-  ok(/^Sent/.test(st) && mails.length===3, n+': sending again works ('+st+')');
+  const again=mails.length;
+  await p.click('#signupPane form.js-news button[type=submit]');
+  await p.waitForSelector('#suSent',{state:'visible',timeout:8000}).catch(()=>{});
+  st=await p.evaluate(()=>[document.getElementById('suState').textContent, document.getElementById('suSent').hidden]);
+  ok(/^Sent/.test(st[0]||'') && !st[1] && mails.length===again+1, n+': tapping Create again sends it and opens the panel ('+st[0]+')');
   ok(!errs.length, n+': no script errors '+(errs[0]||''));
   await c.close(); }
 await b.close(); console.log(fails?'FAILED: '+fails:'SIGNUP OK'); process.exit(fails?1:0); })();

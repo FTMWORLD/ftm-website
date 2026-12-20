@@ -65,12 +65,18 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.click('#signupPane form.js-news button[type=submit]');
     await p.waitForTimeout(600);
     const s1=await p.evaluate(()=>{ const q=id=>document.getElementById(id);
+      const t=(q('suSent').textContent||'').replace(/\s+/g,' ').trim();
       return { shown:!q('suSent').hidden, box:!!q('suCode'), focus:document.activeElement&&document.activeElement.id,
         wide:q('suCode').getBoundingClientRect().width, scroll:document.documentElement.scrollWidth>document.documentElement.clientWidth,
-        tells:(q('suSent').textContent||'').replace(/\s+/g,' ').trim().slice(0,70) }; });
-    ok(s1.shown && s1.box && s1.focus==='suCode', name+': the code box appears and the keyboard is already in it');
+        btnAt:t.indexOf('Create my password'), codeAt:t.indexOf('Or type the code'), tells:t.slice(0,70) }; });
+    ok(s1.shown && s1.box, name+': the sent panel and the code box are there');
     ok(!s1.scroll && s1.wide>120, name+': the code box fits the screen ('+Math.round(s1.wide)+' px, no sideways scroll)');
-    ok(/6-digit code|code to/.test(s1.tells), name+': it says a code was sent, not a link ('+s1.tells+')');
+    /* Owner 20 December 2026: "Normally it was they put in their email, then get a button to which they click and set
+       their password. Why this pass code of a thing?" The email carries both, so the page leads with the button and
+       keeps the code as the second way - and it never opens the keyboard on the code box, which pushed people to it. */
+    ok(s1.btnAt>-1 && s1.codeAt>s1.btnAt, name+': the panel names the email button first and the code after it');
+    ok(s1.focus!=='suCode', name+': the keyboard is not forced into the code box ('+(s1.focus||'nothing focused')+')');
+    ok(/Check your email/.test(s1.tells), name+': it tells the person to check their email ('+s1.tells+')');
 
     await p.fill('#suCode','123456'); await p.waitForTimeout(1200);
     const bad=await p.evaluate(()=>{ const e=document.getElementById('suCodeErr');
@@ -109,6 +115,23 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(!/6-digit/i.test(html), name+': no line on the page promises a number of digits for the code FTM emails');
       ok(!/6-digit/i.test(app), name+': and neither does the client area');
       ok(/\\d\{4,10\}/.test(html)&&/\\d\{4,10\}/.test(app), name+': both check the code as a code, not as six digits'); }
+    /* Owner 20 December 2026, Nigerian customers: "after putting in their email, they don't receive any code while it's
+       requesting them to put in code". A send that FTM could not make must never end in the code box with nothing said:
+       the person is told, in their own language, and can try again. */
+    await p.evaluate(()=>{ const m=document.getElementById('pwModal'); if(m) m.hidden=true; window.FTM_openSignup(); });
+    await p.waitForTimeout(200);
+    await p.unroute('**/api/v1/**').catch(()=>{});
+    await p.route('**/api/v1/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}));
+    await p.route('**/api/v1/auth-email',r=>r.fulfill({status:429,contentType:'application/json',body:'{"ok":false,"error":"TOO_MANY"}'}));
+    await p.fill('#suEmail','busy@example.com');
+    await p.click('#signupPane form.js-news button[type=submit]');
+    await p.waitForTimeout(1200);
+    const rl=await p.evaluate(()=>{ const m=document.querySelector('#signupPane form.js-news .su-msg');
+      return { msg:m&&!m.hidden?(m.textContent||'').trim():'', bad:!!(m&&/bad/.test(m.className)),
+        sent:!document.getElementById('suSent').hidden,
+        btn:!document.querySelector('#signupPane form.js-news button[type=submit]').disabled }; });
+    ok(rl.msg && rl.bad && !rl.sent, name+': a refused send says so and never asks for a code ('+rl.msg.slice(0,60)+')');
+    ok(rl.btn, name+': and the person can try again straight away');
     ok(!errs.length, name+': no script errors '+(errs[0]||''));
     await c.close();
   }

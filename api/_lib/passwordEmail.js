@@ -137,7 +137,7 @@ async function send(email, subject, htmlContent) {
 // When Brevo refuses to send (for example while Brevo reviews the account), the same secure link is sent
 // through Supabase's own mailer instead, so nobody is left without their email. Logged as email_fallback.
 async function sendOrFallback(admin, email, subject, htmlContent, fallback) {
-  try { return (await send(email, subject, htmlContent)) || 'brevo'; }
+  try { return (await send(email, subject, htmlContent)) || 'ftm'; }
   catch (e) {
     console.error('email_fallback', subject.slice(0, 40), e.message.slice(0, 160));
     const r = await fallback();
@@ -174,8 +174,9 @@ async function sendLoginEmail(admin, email, opts) {
     r = await link(admin, 'magiclink', email, backTo);
   }
   if (r.error) throw new Error(r.error.message);
-  await sendOrFallback(admin, email, 'Your FTM login code: ' + r.otp, html('login', { link: r.link, otp: r.otp, name: opts.name }),
+  const via = await sendOrFallback(admin, email, 'Your FTM login code: ' + r.otp, html('login', { link: r.link, otp: r.otp, name: opts.name }),
     () => admin.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: backTo } }));
+  return { via };
 }
 
 async function sendResetEmail(admin, email, opts) {
@@ -183,8 +184,9 @@ async function sendResetEmail(admin, email, opts) {
   const backTo = SITE() + '/?e=' + encodeURIComponent(email);
   const r = await link(admin, 'recovery', email, backTo);
   if (r.error) throw new Error(r.error.message);
-  await sendOrFallback(admin, email, 'Reset your FTM password', html('reset', { link: r.link, name: opts.name }),
+  const via = await sendOrFallback(admin, email, 'Reset your FTM password', html('reset', { link: r.link, name: opts.name }),
     () => admin.auth.resetPasswordForEmail(email, { redirectTo: backTo }));
+  return { via };
 }
 
 

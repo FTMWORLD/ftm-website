@@ -9,7 +9,12 @@ const { sendPasswordEmail, sendLoginEmail, sendResetEmail } = require('../_lib/p
 const disposable = require('../_lib/disposable');
 
 const recent = new Map(); // best-effort limit on a warm instance: 5 per email per hour
-const perIp = new Map();  // and 8 per sender (IP) per hour, so the form cannot be used to email strangers in bulk
+/* And a ceiling per sender address, so the form cannot be used to email strangers in bulk. It used to be 8 an hour,
+   which locked out whole countries: most people in Nigeria, India and Indonesia reach the internet through a mobile
+   carrier that puts thousands of customers behind ONE address, so the ninth person to open an account on that carrier
+   got nothing (owner 20 December 2026: "they don't receive any code"). What actually protects a stranger is the limit
+   per email address above; this one only bounds a flood, together with the hourly cap below. */
+const perIp = new Map();
 let hourKey = '', hourCount = 0; // and at most 300 account emails per hour per instance
 
 async function findUser(admin, email) {
@@ -36,23 +41,31 @@ module.exports = async function handler(req, res) {
 
   if (body.website) return res.status(200).json({ ok: true }); // hidden field only bots fill in
   const now = Date.now(), hits = (recent.get(email) || []).filter(t => now - t < 3600000);
-  if (hits.length >= 5) return res.status(200).json({ ok: true });
+  // Already sent five times this hour: FTM sends nothing more, and SAYS SO. It used to answer a bare {ok:true},
+  // so the page told the person to check an email that was never sent.
+  if (hits.length >= 5) return res.status(200).json({ ok: true, sent: 'already' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   const ipHits = (perIp.get(ip) || []).filter(t => now - t < 3600000);
-  if (ipHits.length >= 8) { console.error('auth-email: sender limit', ip.slice(0, 20)); return res.status(429).json({ ok: false, error: 'TOO_MANY' }); }
+  if (ipHits.length >= 60) { console.error('auth-email: sender limit', ip.slice(0, 20)); return res.status(429).json({ ok: false, error: 'TOO_MANY' }); }
   const hk = new Date().toISOString().slice(0, 13); if (hk !== hourKey) { hourKey = hk; hourCount = 0; }
   if (++hourCount > 300) { console.error('auth-email: hourly cap reached'); return res.status(429).json({ ok: false, error: 'TOO_MANY' }); }
   hits.push(now); recent.set(email, hits); ipHits.push(now); perIp.set(ip, ipHits);
 
+  /* Which mailer actually took it, so a person saying "no email arrived" is answered from the record instead of
+     guessed at: 'ftm' is FTM's own branded email, 'supabase' means our mailer refused and the login service sent the
+     bare link instead (owner 14 December 2026: "there should be records of basically everything"). */
+  let via = '', keep = null;
   try {
     const admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+    keep = admin;
     const user = await findUser(admin, email);
     const name = user && user.user_metadata && user.user_metadata.full_name || '';
     if (mode === 'signup') {
       // Someone who already has a password and signs up again gets a login code instead of a new password.
-      if (user && user.user_metadata && user.user_metadata.password_set) await sendLoginEmail(admin, email, { name });
+      if (user && user.user_metadata && user.user_metadata.password_set) via = (await sendLoginEmail(admin, email, { name }) || {}).via || '';
       else {
         const r = await sendPasswordEmail(admin, email, { free: true, name });
+        via = (r && r.via) || '';
         // where the sign-up came from (?start=ig|fb|tt|yt|wa... links in bios and posts), kept once, never overwritten
         const src = String(body.src || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
         const uid = (user && user.id) || (r && r.userId);
@@ -72,9 +85,9 @@ module.exports = async function handler(req, res) {
         if (ref) { try { await require('../_lib/affiliate').attribute(admin, email, ref, 'link'); } catch (e) { console.error('auth-email: affiliate not saved', e.message); } }
       }
     } else if (mode === 'login') {
-      await sendLoginEmail(admin, email, { name });
+      via = (await sendLoginEmail(admin, email, { name }) || {}).via || '';
     } else if (user) {
-      await sendResetEmail(admin, email, { name });
+      via = (await sendResetEmail(admin, email, { name }) || {}).via || '';
     }
   } catch (e) {
     console.error('auth-email:', mode, 'failed for', email, e.message);
@@ -82,5 +95,10 @@ module.exports = async function handler(req, res) {
   }
   // the free sign-up pop-up never shows again to this internet address (signed up or logged in)
   try { await require('../_lib/nudge').mark(createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY), ip, mode === 'signup' ? 'signed' : 'customer'); } catch (e) {}
-  return res.status(200).json({ ok: true });
+  if (keep) {
+    try { await require('../_lib/record').add(keep, { kind: 'member', who: email, role: 'member', what: 'account_email',
+      target: mode, detail: 'sent through ' + (via || 'our mailer') }); } catch (e) {}
+  }
+  // 'backup' = our own mailer refused and the login service sent the bare link; the page then tells the truth.
+  return res.status(200).json({ ok: true, sent: 'yes', via: via === 'supabase' ? 'backup' : 'ftm' });
 };

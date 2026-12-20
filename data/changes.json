@@ -1406,5 +1406,9 @@
   {
     "date": "2026-12-20",
     "text": "The trust engine can now be found in search in every language: its title, its description and the text that shows when it is shared all read in the visitor's own language, and all 50 versions of the page are listed for search engines."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "Creating an account is simpler: the email FTM sends now leads with a one-tap button that opens your account, and the code is there only if you prefer to type it. The page waits until the email has really gone out before it asks for anything, and tells you plainly if it could not be sent."
   }
 ]

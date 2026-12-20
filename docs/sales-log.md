@@ -1477,3 +1477,25 @@ English one. The hreflang and sitemap gap recorded on 18 December is the second 
 ### 19 Dec 2026 (owner)
 - Home page: the gold Open account beside Log in is gone on a phone (two buttons left: Log in and Create your account); the two chooser buttons are named Get started; every Create your account (9 of them) opens the e-mail form itself, measured on laptop and phone with ftm-app.js blocked. Why: three identical calls to action and a chooser between the visitor and the form both cost sign-ups. Measure: sign-ups by source in the staff console.
 - The trust head lost a line of text and the 24/7 watch carries "7 of 7 / Years in profit" inside it.
+
+### 20 Dec 2026 (owner, Nigeria): no code arrives and the page keeps asking for one
+
+Measured before changing anything: the whole chain works. A real sign-up email left Resend and reached an
+outside inbox in 0.9 s, from ftm@ftmwealthnation.com, with DKIM signed for the root domain and SPF aligned
+through send.ftmwealthnation.com; the code it carried was 8 digits and verified first try. So nothing was
+broken in the mail. What was broken was the page and one limit:
+
+- The page opened the "Check your email · type the code" panel BEFORE the email was sent, then sent it and
+  put any failure in a small line under the code box. A person whose email never left therefore sat in
+  front of a code box, which is exactly what the owner was told. The panel now opens only after the send
+  has been confirmed, and a refused send is said on the form itself.
+- Eight account emails an hour per internet address. In Nigeria, India and Indonesia most people reach the
+  internet through a mobile carrier that puts thousands of customers behind one address, so the ninth
+  person on that carrier got a 429 and, on the old page, no message at all. 60 an hour now; the guard that
+  actually protects a stranger is 5 an hour to the same address, which was already there.
+- The 5-an-hour guard answered a bare `{ok:true}` and sent nothing, so the page said "check your email"
+  for an email that was never sent. It answers `sent: 'already'` now and the page says so.
+
+Why it matters for sales: every one of these ends a sign-up at the last step, after the person has already
+decided. Measure: sign-ups by source in the staff console, and the new `account_email` lines in the record,
+which now name the mailer that took each one.

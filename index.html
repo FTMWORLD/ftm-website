@@ -5682,18 +5682,19 @@ body.op-lock{overflow:hidden}
       <button type="submit" class="btn btn-red">Create your account</button>
     </form>
     <div id="suSent" hidden>
-      <p class="su-msg ok"><b>Check your email.</b> We sent your code to:</p>
+      <p class="su-msg ok"><b>Check your email.</b> We sent it to:</p>
       <p class="su-msg"><b id="suSentTo" data-noi18n></b></p>
-      <p class="su-msg">Type it here. You stay on this page.</p>
+      <p class="su-msg">Tap <b>Create my password</b> in that email. Your account opens straight away.</p>
+      <a class="btn btn-outline btn-sm" id="suOpenMail" href="#" target="_blank" rel="noopener" hidden>Open my email</a>
+      <p class="su-msg">Or type the code from that email here. You stay on this page.</p>
       <form id="suCodeForm" novalidate>
         <label for="suCode">Code from your email</label>
         <input type="text" id="suCode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" data-noi18n>
         <p class="su-msg bad" id="suCodeErr" hidden></p>
         <button type="submit" class="btn btn-red" id="suCodeGo">Create your account</button>
       </form>
-      <a class="btn btn-outline btn-sm" id="suOpenMail" href="#" target="_blank" rel="noopener" hidden>Open my email</a>
       <p class="su-msg" id="suState" hidden></p>
-      <button type="button" class="btn btn-outline btn-sm" id="suResend" hidden>Send the code again</button>
+      <button type="button" class="btn btn-outline btn-sm" id="suResend" hidden>Send the email again</button>
       <p class="auth-agree-note">No email after a minute? Check your spam folder.</p>
     </div>
     <p class="auth-foot">Already have an account? <a href="#" id="signupToLogin">Log in</a></p>
@@ -5743,7 +5744,16 @@ body.op-lock{overflow:hidden}
       if(to) to.textContent=mail; if(sn) sn.hidden=false;
       var em=document.getElementById('authEmail'); if(em) em.value=mail;
       if(W.FTM_earlyFinish) W.FTM_earlyFinish();
-    },function(){ W.FTM_earlySignup=null; hold(); });
+    },function(err){ W.FTM_earlySignup=null;
+      if(b){ b.disabled=false; b.classList.remove('is-busy'); }
+      var tr=function(x){ return (W.I18NE&&I18NE.t)?I18NE.t(x):x; };
+      var mm=f.querySelector('.su-msg');
+      if(!mm) return hold();
+      mm.className='su-msg bad';
+      mm.textContent=tr((err&&err.status===429)
+        ? 'Too many accounts opened on your network just now. Wait a minute and open yours.'
+        : 'We could not send your email. Tap Create your account again, or write to ftmwebnation@gmail.com.');
+      mm.hidden=false; });
   },true);
 })();
 (function(){ var st=window.FTM_START; if(!st) return;
@@ -6950,8 +6960,8 @@ tick();setInterval(tick,5000);})();
     var T=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; };
     function sendLink(mail){
       var st=document.getElementById('suState'), rs=document.getElementById('suResend');
-      st.className='su-msg'; st.textContent=T('Sending your code…'); st.hidden=false; rs.hidden=true;
-      return FTM.auth.sendSignup(mail).then(function(){ st.className='su-msg ok'; st.textContent=T('Sent. It can take up to a minute to arrive.'); setTimeout(function(){ rs.hidden=false; },30000); var ci=document.getElementById('suCode'); if(ci) setTimeout(function(){ try{ci.focus();}catch(x){} },60); })
+      st.className='su-msg'; st.textContent=T('Sending your email…'); st.hidden=false; rs.hidden=true;
+      return FTM.auth.sendSignup(mail).then(function(){ st.className='su-msg ok'; st.textContent=T('Sent. It can take up to a minute to arrive.'); setTimeout(function(){ rs.hidden=false; },30000); })
         .catch(function(err){ st.className='su-msg bad'; st.textContent=T(err&&err.status===429?'Too many attempts. Please wait a minute, then send again.':err&&err.status===400?'Please enter a valid email address.':'We could not send the email. Please send it again.'); rs.hidden=false; });
     }
     function authSoon(ms){ return new Promise(function(res,rej){ var t0=Date.now();
@@ -6997,14 +7007,21 @@ tick();setInterval(tick,5000);})();
         try{window.va&&window.va('event',{name:'Signup',data:{source:f.getAttribute('data-source')}});}catch(x){}
         b.disabled=true; b.classList.add('is-busy');
         if(isSignup){
-          authSoon(20000).then(function(){
+          authSoon(20000).then(function(){ return FTM.auth.sendSignup(mail); }).then(function(j){
             b.disabled=false; b.classList.remove('is-busy');
             f.reset(); var mm=f.querySelector('.su-msg'); if(mm) mm.hidden=true; f.hidden=true;
             var sent=document.getElementById('suSent'); document.getElementById('suSentTo').textContent=mail; sent.hidden=false;
             var web=mailWeb(mail), om=document.getElementById('suOpenMail'); om.hidden=!web; if(web)om.href=web;
             var em=document.getElementById('authEmail'); if(em) em.value=mail;
-            sendLink(mail);
-          },function(){ b.disabled=false; b.classList.remove('is-busy'); msg(f,T('We could not send the email. Please send it again.'),false); });
+            var st=document.getElementById('suState'), rs=document.getElementById('suResend');
+            if(st){ st.className='su-msg ok'; st.textContent=T((j&&j.sent==='already')
+              ? 'We already sent it. Check your inbox and your spam folder.'
+              : 'Sent. It can take up to a minute to arrive.'); st.hidden=false; }
+            if(rs){ rs.hidden=true; setTimeout(function(){ rs.hidden=false; },30000); }
+          },function(err){ b.disabled=false; b.classList.remove('is-busy');
+            msg(f,T((err&&err.status===429)
+              ? 'Too many accounts opened on your network just now. Wait a minute and open yours.'
+              : 'We could not send your email. Tap Create your account again, or write to ftmwebnation@gmail.com.'),false); });
           return;
         }
         sub.then(function(ok){ b.disabled=false; b.classList.remove('is-busy');
@@ -7019,7 +7036,6 @@ tick();setInterval(tick,5000);})();
       if(rs){ rs.hidden=true; setTimeout(function(){ rs.hidden=false; },30000); }
       var web=mailWeb(es.mail), om=document.getElementById('suOpenMail');
       if(om){ om.hidden=!web; if(web) om.href=web; }
-      var ci=document.getElementById('suCode'); if(ci) setTimeout(function(){ try{ci.focus();}catch(x){} },60);
     };
     window.FTM_newsWired=true;
     (function(){ var es=window.FTM_earlySignup; if(!es) return;

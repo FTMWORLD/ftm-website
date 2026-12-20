@@ -346,6 +346,22 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - The share price by year in the staff console shows the current year and says when its price is still missing.
 - Test: .github/tests/dates-live.js. Never type a year that will change.
 
+## Creating an account: the button first, the code second (owner instruction, 20 December 2026)
+- "I don't even understand why are we using this code process for sign up. Normally it was they put in their email, then
+  get a button to which they click and set their password." The welcome email carries BOTH, so the page leads with the
+  button ("Tap Create my password in that email") and offers the code underneath. Never make the code the only way, and
+  never open the keyboard on the code box.
+- THE PAGE NEVER SHOWS WHAT FTM DID NOT DO: the sign-up panel opens only after `/api/v1/auth-email` has answered that the
+  email really went out. A refused send says so on the form, with the Create button ready again; the code panel never
+  opens for a send that failed. `auth-email` answers `sent: 'already'` instead of a bare `ok` when it is holding back a
+  repeat, and `via` says which mailer took it.
+- Limits that are per internet address lock out whole countries: in Nigeria, India and Indonesia thousands of people
+  share one carrier address. The ceiling there is 60 account emails an hour; the guard that protects a stranger is 5 an
+  hour to the SAME address. Never tighten a per-address limit without checking it against a shared carrier.
+- Every account email is in the permanent record (`kind: member`, `what: account_email`) with the mailer that sent it, so
+  "no email arrived" is answered from the record, not guessed at.
+- Tests: .github/tests/signup-code.js, .github/tests/signup-e2e.js, .github/tests/email-fallback.js.
+
 ## Never say "free" (owner instruction, 23 November 2026)
 - FTM is not chasing a free market. No post, caption, slide, story, video, voice line, cover or first comment says "free" ("free account", "start free", "free to watch", "watch free"…).
 - Say instead: "Tap the link in our bio to create your account", "Create your account · link in bio", "Watch every FTM trade", "Every trade shown".

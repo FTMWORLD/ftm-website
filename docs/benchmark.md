@@ -554,3 +554,14 @@ have had this month.
   share text read from the same dictionary, so a translated page is a translated search result too. The
   order matters and is now written in CLAUDE.md: never point search engines at a page whose text is still
   English.
+
+- **Never show what you have not done (20 December 2026).** The sign-up panel used to appear before the
+  email was requested, because showing it instantly felt faster. It is faster, and it lies about one
+  failure in a hundred, which is the only one that matters to the person it happens to. Measured: the
+  mail path itself is sound (0.9 s to an outside inbox, DKIM and SPF aligned), so every report of "no
+  code arrived" was the page, the limits, or a spam folder. The rule now: a confirmation waits for the
+  thing it confirms.
+- **A per-address limit is a per-country limit.** Eight emails an hour per internet address reads as
+  generous until you remember carrier-grade NAT: one address can be a whole mobile network. Protect the
+  recipient (per email address), bound the flood (per instance per hour), and keep the per-sender ceiling
+  loose enough that a shared carrier never trips it.

@@ -1,5278 +1,5306 @@
 [
- [
-  "+1 extra month",
-  "js"
- ],
- [
-  "+4 extra months",
-  "js"
- ],
- [
-  "1 month",
-  "js"
- ],
- [
-  "1 to 3 days",
-  "js"
- ],
- [
-  "13 months for the price of 12",
-  "js"
- ],
- [
-  "2 months for the price of 1",
-  "js"
- ],
- [
-  "20% of your profit share",
-  "js"
- ],
- [
-  "20% unlocks",
-  "js"
- ],
- [
-  "3 to 24 letters, digits, _ or -. Only your nickname and your return in % are shown, never your name, balance or account number.",
-  "js"
- ],
- [
-  "30 days",
-  "js"
- ],
- [
-  "5 Years",
-  "js"
- ],
- [
-  "5% affiliate discount included",
-  "js"
- ],
- [
-  "50% of the profit the FTM account makes on your capital",
-  "js"
- ],
- [
-  "64 months, you pay for 60",
-  "js"
- ],
- [
-  "7 days",
-  "js"
- ],
- [
-  "90 days ago",
-  "js"
- ],
- [
-  "<b>Your account is being linked.</b> This email already had an earlier FTM login. FTM has been told and links it for you shortly; nothing is lost.",
-  "js"
- ],
- [
-  "<b>Your last payment did not go through.</b> Stripe has emailed you a link to update your card, so FTM MACHINE keeps trading for you.",
-  "js"
- ],
- [
-  "<b>Your plan ends on {}.</b> Renew to keep FTM MACHINE trading without a break.",
-  "js"
- ],
- [
-  "<b>Your plan has ended.</b> Renew to keep FTM MACHINE trading for you. Your accounts and history stay as they are.",
-  "js"
- ],
- [
-  "A full day of stars pays {rate}.",
-  "js"
- ],
- [
-  "A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.",
-  "js"
- ],
- [
-  "A score from 1 (calm) to 10 (very risky), worked out every day by the FTM engine from how much the account moves, its drawdown and the margin in use. The shaded band is the normal range for the risk profile you chose.",
-  "js"
- ],
- [
-  "About {} a month",
-  "js"
- ],
- [
-  "About {} · charged in euros",
-  "js"
- ],
- [
-  "Above the normal range",
-  "js"
- ],
- [
-  "Account",
-  "js"
- ],
- [
-  "Account added. FTM is checking it with your broker… ({}s)",
-  "js"
- ],
- [
-  "Account added. FTM is still checking it with your broker. Your Dashboard updates by itself.",
-  "js"
- ],
- [
-  "Account bought",
-  "js"
- ],
- [
-  "Account connected.",
-  "js"
- ],
- [
-  "Account connected. FTM MACHINE starts trading on it.",
-  "js"
- ],
- [
-  "Account holder",
-  "js"
- ],
- [
-  "Account metrics",
-  "js"
- ],
- [
-  "Account return",
-  "js"
- ],
- [
-  "Account size",
-  "js"
- ],
- [
-  "Account statement",
-  "js"
- ],
- [
-  "Account type not yet confirmed",
-  "js"
- ],
- [
-  "Accounts",
-  "js"
- ],
- [
-  "Accounts of 2,000 or more take part in more trades.",
-  "js"
- ],
- [
-  "Accounts overview",
-  "js"
- ],
- [
-  "Action required",
-  "js"
- ],
- [
-  "Activate FTM MACHINE",
-  "js"
- ],
- [
-  "Active",
-  "js"
- ],
- [
-  "Active {} days ago",
-  "js"
- ],
- [
-  "Active {} h ago",
-  "js"
- ],
- [
-  "Active {} min ago",
-  "js"
- ],
- [
-  "Active — trading",
-  "js"
- ],
- [
-  "Activity",
-  "js"
- ],
- [
-  "Added the most",
-  "js"
- ],
- [
-  "Adjustment",
-  "js"
- ],
- [
-  "Affiliate commission of {} or more, not yet paid out",
-  "js"
- ],
- [
-  "Affiliate rules",
-  "js"
- ],
- [
-  "After each video you like, comment, share and repost it on that channel.",
-  "js"
- ],
- [
-  "All FTM services are running.",
-  "js"
- ],
- [
-  "All currencies",
-  "js"
- ],
- [
-  "All three pass in about the same time, roughly a month. The style sets what the account earns once it is funded.",
-  "js"
- ],
- [
-  "All time",
-  "js"
- ],
- [
-  "All trades",
-  "js"
- ],
- [
-  "All {} positions",
-  "js"
- ],
- [
-  "Already on its way to you.",
-  "js"
- ],
- [
-  "Always say that you are an FTM affiliate.",
-  "js"
- ],
- [
-  "Amount",
-  "js"
- ],
- [
-  "An auto-trading subscription",
-  "js"
- ],
- [
-  "An investment",
-  "js"
- ],
- [
-  "Annual",
-  "js"
- ],
- [
-  "Anything else we should know? (optional)",
-  "js"
- ],
- [
-  "Apply and create my account",
-  "js"
- ],
- [
-  "Apply for Earn daily",
-  "js"
- ],
- [
-  "Apply for Earn daily first.",
-  "js"
- ],
- [
-  "Apply here",
-  "js"
- ],
- [
-  "Apply now",
-  "js"
- ],
- [
-  "Apply to become an FTM affiliate",
-  "js"
- ],
- [
-  "Apr",
-  "js"
- ],
- [
-  "April",
-  "js"
- ],
- [
-  "As a Master affiliate you earn 20% of every subscription payment of the people you bring to FTM, for as long as they stay subscribed.",
-  "js"
- ],
- [
-  "Ask for it below",
-  "js"
- ],
- [
-  "Ask here",
-  "js"
- ],
- [
-  "At 10 paying customers you become a Master affiliate and earn 20% of every payment.",
-  "js"
- ],
- [
-  "Aug",
-  "js"
- ],
- [
-  "August",
-  "js"
- ],
- [
-  "Auto Trading",
-  "js"
- ],
- [
-  "Auto Trading connected",
-  "js"
- ],
- [
-  "Auto Trading sits with your broker",
-  "js"
- ],
- [
-  "Available each year: {}",
-  "js"
- ],
- [
-  "Available to withdraw",
-  "js"
- ],
- [
-  "Average lot size",
-  "js"
- ],
- [
-  "Average time in a trade",
-  "js"
- ],
- [
-  "Average trade",
-  "js"
- ],
- [
-  "Average week",
-  "js"
- ],
- [
-  "Back to Earn daily",
-  "js"
- ],
- [
-  "Back to Sub-Earn",
-  "js"
- ],
- [
-  "Back to all chats",
-  "js"
- ],
- [
-  "Back to log in",
-  "js"
- ],
- [
-  "Back to the high",
-  "js"
- ],
- [
-  "Balance after every closed trade. Green dots are deposits, red dots are withdrawals. Touch the line to read any point.",
-  "js"
- ],
- [
-  "Balance plus the profit or loss of trades that are still open. It moves live with the market.",
-  "js"
- ],
- [
-  "Balanced",
-  "js"
- ],
- [
-  "Bank transfer",
-  "js"
- ],
- [
-  "Be the first to share something with the community.",
-  "js"
- ],
- [
-  "Before you click, pay or reply, check that a message, page or account uses one of these official FTM channels.",
-  "js"
- ],
- [
-  "Before you pause trading",
-  "js"
- ],
- [
-  "Before you take one",
-  "js"
- ],
- [
-  "Before you withdraw",
-  "js"
- ],
- [
-  "Being calculated. Boards update every 5 minutes.",
-  "js"
- ],
- [
-  "Below the normal range",
-  "js"
- ],
- [
-  "Best day",
-  "js"
- ],
- [
-  "Best month",
-  "js"
- ],
- [
-  "Best trade",
-  "js"
- ],
- [
-  "Best week",
-  "js"
- ],
- [
-  "Best win rate",
-  "js"
- ],
- [
-  "Birthday bonus",
-  "js"
- ],
- [
-  "Bitcoin",
-  "js"
- ],
- [
-  "Bitcoin on the Bitcoin network. The price follows the live Bitcoin rate.",
-  "js"
- ],
- [
-  "Blocked — contact support",
-  "js"
- ],
- [
-  "Boom 1000",
-  "js"
- ],
- [
-  "Boom 1000 prices coming soon",
-  "js"
- ],
- [
-  "Break-even trades",
-  "js"
- ],
- [
-  "Broker allows trading",
-  "js"
- ],
- [
-  "Bullish",
-  "js"
- ],
- [
-  "Busiest weekday",
-  "js"
- ],
- [
-  "Buy another share · 5,000€",
-  "js"
- ],
- [
-  "Cancel",
-  "js"
- ],
- [
-  "Cancelled",
-  "js"
- ],
- [
-  "Capital",
-  "js"
- ],
- [
-  "Capital + all remaining profit share",
-  "js"
- ],
- [
-  "Capital + the rest",
-  "js"
- ],
- [
-  "Capital back",
-  "js"
- ],
- [
-  "Challenge",
-  "js"
- ],
- [
-  "Challenges lost",
-  "js"
- ],
- [
-  "Challenges passed",
-  "js"
- ],
- [
-  "Change risk profile",
-  "js"
- ],
- [
-  "Channels followed",
-  "js"
- ],
- [
-  "Check your email and tap the button to create your password and open your FTM account. Your Affiliate page shows when your application is approved.",
-  "js"
- ],
- [
-  "Checked every hour.",
-  "js"
- ],
- [
-  "Checking for {} min",
-  "js"
- ],
- [
-  "Checking with your broker…",
-  "js"
- ],
- [
-  "Checking with your broker… ({} min)",
-  "js"
- ],
- [
-  "Checking…",
-  "js"
- ],
- [
-  "Choose a new password for your FTM account.",
-  "js"
- ],
- [
-  "Choose a nickname of 3 to 24 letters, digits, _ or -.",
-  "js"
- ],
- [
-  "Choose a password different from the current one.",
-  "js"
- ],
- [
-  "Choose a password of at least 8 characters. You can also keep logging in with an emailed code instead — setting one here is optional.",
-  "js"
- ],
- [
-  "Choose a plan",
-  "js"
- ],
- [
-  "Choose a plan first.",
-  "js"
- ],
- [
-  "Choose currency",
-  "js"
- ],
- [
-  "Choose how it trades",
-  "js"
- ],
- [
-  "Choose how you want to be paid.",
-  "js"
- ],
- [
-  "Choose how you want to pay.",
-  "js"
- ],
- [
-  "Choose the account",
-  "js"
- ],
- [
-  "Choose the month and the year.",
-  "js"
- ],
- [
-  "Choose your broker",
-  "js"
- ],
- [
-  "Choose your country",
-  "js"
- ],
- [
-  "Choose your name in My profile",
-  "js"
- ],
- [
-  "Client",
-  "js"
- ],
- [
-  "Close",
-  "js"
- ],
- [
-  "Close price",
-  "js"
- ],
- [
-  "Close requested. The trade disappears from this list once the broker confirms it.",
-  "js"
- ],
- [
-  "Close the calculator",
-  "js"
- ],
- [
-  "Close this trade now at the market price?",
-  "js"
- ],
- [
-  "Closing balance",
-  "js"
- ],
- [
-  "Code sent to",
-  "js"
- ],
- [
-  "Comment",
-  "js"
- ],
- [
-  "Comment on it",
-  "js"
- ],
- [
-  "Commission",
-  "js"
- ],
- [
-  "Commission waiting to be paid",
-  "js"
- ],
- [
-  "Compare",
-  "js"
- ],
- [
-  "Compare with…",
-  "js"
- ],
- [
-  "Confirm",
-  "js"
- ],
- [
-  "Confirm it is you",
-  "js"
- ],
- [
-  "Connect",
-  "js"
- ],
- [
-  "Connect a trading account",
-  "js"
- ],
- [
-  "Connect a trading account to see your figures here.",
-  "js"
- ],
- [
-  "Connect a trading account to take part in the leaderboard.",
-  "js"
- ],
- [
-  "Connected",
-  "js"
- ],
- [
-  "Connected, not trading",
-  "js"
- ],
- [
-  "Connecting",
-  "js"
- ],
- [
-  "Connecting your account. FTM MACHINE starts as soon as it is ready.",
-  "js"
- ],
- [
-  "Connecting...",
-  "js"
- ],
- [
-  "Connection hiccup. Check your signal and tap Log in again.",
-  "js"
- ],
- [
-  "Connection hiccup. Check your signal and try again.",
-  "js"
- ],
- [
-  "Connection needs attention. Open Accounts to see why.",
-  "js"
- ],
- [
-  "Conservative",
-  "js"
- ],
- [
-  "Contest account",
-  "js"
- ],
- [
-  "Continue",
-  "js"
- ],
- [
-  "Copied",
-  "js"
- ],
- [
-  "Copied by FTM",
-  "js"
- ],
- [
-  "Copy",
-  "js"
- ],
- [
-  "Copy this",
-  "js"
- ],
- [
-  "Copying is running again",
-  "js"
- ],
- [
-  "Could not change your password.",
-  "js"
- ],
- [
-  "Could not connect that account.",
-  "js"
- ],
- [
-  "Could not connect that account. Check the details and try again.",
-  "js"
- ],
- [
-  "Could not reach this device. Turn notifications off and on again.",
-  "js"
- ],
- [
-  "Could not remove that account.",
-  "js"
- ],
- [
-  "Could not send that.",
-  "js"
- ],
- [
-  "Could not turn on notifications. Please try again.",
-  "js"
- ],
- [
-  "Could not update that password.",
-  "js"
- ],
- [
-  "Could not update those details.",
-  "js"
- ],
- [
-  "Could not verify that code.",
-  "js"
- ],
- [
-  "Counted again every time you open this page.",
-  "js"
- ],
- [
-  "Country",
-  "js"
- ],
- [
-  "Create your account",
-  "js"
- ],
- [
-  "Credit",
-  "js"
- ],
- [
-  "Custom dates",
-  "js"
- ],
- [
-  "Customer",
-  "js"
- ],
- [
-  "Customer support",
-  "js"
- ],
- [
-  "Customers",
-  "js"
- ],
- [
-  "Customers can also type your code when they pay. It gives them 5% off their first payment.",
-  "js"
- ],
- [
-  "Customers who chose to appear, ranked by their return.",
-  "js"
- ],
- [
-  "Daily loss used",
-  "js"
- ],
- [
-  "Daily result",
-  "js"
- ],
- [
-  "Daily results",
-  "js"
- ],
- [
-  "Date",
-  "js"
- ],
- [
-  "Day",
-  "js"
- ],
- [
-  "Days since the last trade",
-  "js"
- ],
- [
-  "Days to recover",
-  "js"
- ],
- [
-  "Days traded",
-  "js"
- ],
- [
-  "Days without trading",
-  "js"
- ],
- [
-  "Dec",
-  "js"
- ],
- [
-  "December",
-  "js"
- ],
- [
-  "Delete",
-  "js"
- ],
- [
-  "Delete this comment?",
-  "js"
- ],
- [
-  "Delete this post?",
-  "js"
- ],
- [
-  "Demo account",
-  "js"
- ],
- [
-  "Deposited",
-  "js"
- ],
- [
-  "Depth",
-  "js"
- ],
- [
-  "Deriv and Exness are separate companies. FTM works with both as a partner.",
-  "js"
- ],
- [
-  "Details",
-  "js"
- ],
- [
-  "Dividend",
-  "js"
- ],
- [
-  "Dividends start when FTM income reaches {amount}.",
-  "js"
- ],
- [
-  "Dividends, tax & adjustments",
-  "js"
- ],
- [
-  "Done",
-  "js"
- ],
- [
-  "Done today",
-  "js"
- ],
- [
-  "Done. {} is now part of your FTM investment.",
-  "js"
- ],
- [
-  "Download",
-  "js"
- ],
- [
-  "Download your statement (PDF)",
-  "js"
- ],
- [
-  "Drawdown used",
-  "js"
- ],
- [
-  "Duration",
-  "js"
- ],
- [
-  "Each part keeps its own figures and its own rules. This page only adds them up.",
-  "js"
- ],
- [
-  "Earn 10% of every subscription payment of the people you bring to FTM, for as long as they stay subscribed.",
-  "js"
- ],
- [
-  "Earn 10% of every subscription payment of the people you bring to FTM.",
-  "js"
- ],
- [
-  "Earn daily",
-  "js"
- ],
- [
-  "Earn daily pays you for supporting our accounts, day by day.",
-  "js"
- ],
- [
-  "Earned",
-  "js"
- ],
- [
-  "Earned in total",
-  "js"
- ],
- [
-  "Earned today",
-  "js"
- ],
- [
-  "Edit",
-  "js"
- ],
- [
-  "Edited",
-  "js"
- ],
- [
-  "Eligible now",
-  "js"
- ],
- [
-  "Email",
-  "js"
- ],
- [
-  "Emails",
-  "js"
- ],
- [
-  "Emoji and stickers",
-  "js"
- ],
- [
-  "End",
-  "js"
- ],
- [
-  "End of year 5",
-  "js"
- ],
- [
-  "End of year {}",
-  "js"
- ],
- [
-  "Enter a valid email address.",
-  "js"
- ],
- [
-  "Enter at least 1,000€.",
-  "js"
- ],
- [
-  "Enter the amount you want to withdraw.",
-  "js"
- ],
- [
-  "Enter the amount you want.",
-  "js"
- ],
- [
-  "Enter the code from your email.",
-  "js"
- ],
- [
-  "Enter the email on your FTM account and we’ll send a link to reset your password, if that email has a subscription.",
-  "js"
- ],
- [
-  "Enter the email on your FTM account and we’ll send a link to reset your password.",
-  "js"
- ],
- [
-  "Enter your MT5 account number.",
-  "js"
- ],
- [
-  "Enter your MT5 account number. It is the 5 to 12 digit number your broker gave you.",
-  "js"
- ],
- [
-  "Enter your MT5 master password.",
-  "js"
- ],
- [
-  "Enter your MT5 master trading password.",
-  "js"
- ],
- [
-  "Enter your MT5 server.",
-  "js"
- ],
- [
-  "Enter your USDT wallet address.",
-  "js"
- ],
- [
-  "Enter your password to log in, or leave it blank and we’ll email you a 6-digit code.",
-  "js"
- ],
- [
-  "Enter your password.",
-  "js"
- ],
- [
-  "Enter your wallet address.",
-  "js"
- ],
- [
-  "Entry price",
-  "js"
- ],
- [
-  "Equity",
-  "js"
- ],
- [
-  "Every FTM video, and the people behind it.",
-  "js"
- ],
- [
-  "Every channel we are on is worth one star a day.",
-  "js"
- ],
- [
-  "Every closed trade of this account, counted the way MT5 counts them.",
-  "js"
- ],
- [
-  "Every day of this week stays open until Saturday 18:00.",
-  "js"
- ],
- [
-  "Every deposit and its dates.",
-  "js"
- ],
- [
-  "Every future market included",
-  "js"
- ],
- [
-  "Every other device is signed out. They need your password to log in again.",
-  "js"
- ],
- [
-  "Every result from FTM MACHINE here.",
-  "js"
- ],
- [
-  "Every trade FTM MACHINE made here.",
-  "js"
- ],
- [
-  "Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.",
-  "js"
- ],
- [
-  "Everything FTM MACHINE has done on this account.",
-  "js"
- ],
- [
-  "Everything is restored. Your figures and leaderboard place are unchanged.",
-  "js"
- ],
- [
-  "Everything we published that day is done on this channel.",
-  "js"
- ],
- [
-  "Everything you have with FTM, in one place.",
-  "js"
- ],
- [
-  "Expired",
-  "js"
- ],
- [
-  "FTM MACHINE ACTIVATED",
-  "js"
- ],
- [
-  "FTM MACHINE does not trade this market yet. Its live chart appears here as soon as it does.",
-  "js"
- ],
- [
-  "FTM MACHINE engine",
-  "js"
- ],
- [
-  "FTM MACHINE for life",
-  "js"
- ],
- [
-  "FTM MACHINE found no trade that met its rules today, on any account. Days without a trade are normal: not trading is also a decision.",
-  "js"
- ],
- [
-  "FTM MACHINE is not running yet",
-  "js"
- ],
- [
-  "FTM MACHINE is now connected to account {}. It trades for you from the next signal.",
-  "js"
- ],
- [
-  "FTM MACHINE is running on no account",
-  "js"
- ],
- [
-  "FTM MACHINE is running on {}",
-  "js"
- ],
- [
-  "FTM MACHINE is trading",
-  "js"
- ],
- [
-  "FTM MACHINE is trading for you",
-  "js"
- ],
- [
-  "FTM MACHINE now trades for you from the next signal.",
-  "js"
- ],
- [
-  "FTM MACHINE stops trading on your accounts.",
-  "js"
- ],
- [
-  "FTM MACHINE trades a prop account for you.",
-  "js"
- ],
- [
-  "FTM MACHINE trades gold, forex, indices and crypto on your own account, around the clock. Your money stays with your broker. FTM only places the trades.",
-  "js"
- ],
- [
-  "FTM Support",
-  "js"
- ],
- [
-  "FTM affiliate programme",
-  "js"
- ],
- [
-  "FTM buys the account and FTM MACHINE trades it.",
-  "js"
- ],
- [
-  "FTM buys the account. You watch every trade and stop it whenever you want.",
-  "js"
- ],
- [
-  "FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.",
-  "js"
- ],
- [
-  "FTM checks the work on our own accounts. A step we cannot find is taken off again.",
-  "js"
- ],
- [
-  "FTM could not set up this account. Check your login details, then remove the account and add it again.",
-  "js"
- ],
- [
-  "FTM for people at work.",
-  "js"
- ],
- [
-  "FTM has already answered this note.",
-  "js"
- ],
- [
-  "FTM has emailed you a six-digit code. Type it to go on.",
-  "js"
- ],
- [
-  "FTM is briefly in maintenance. Try again in a few minutes.",
-  "js"
- ],
- [
-  "FTM is buying your account at the prop firm.",
-  "js"
- ],
- [
-  "FTM is logging in to your broker now.",
-  "js"
- ],
- [
-  "FTM master account",
-  "js"
- ],
- [
-  "FTM master prices (IC Markets, bid)",
-  "js"
- ],
- [
-  "FTM may end the partnership if these rules are broken.",
-  "js"
- ],
- [
-  "FTM notifications are on",
-  "js"
- ],
- [
-  "FTM pays every commission in USDT (cryptocurrency). Choose the network your wallet uses: a wrong network can lose the payment.",
-  "js"
- ],
- [
-  "FTM pays every commission in USDT or Bitcoin. Choose the network your wallet uses: a wrong network can lose the payment.",
-  "js"
- ],
- [
-  "FTM pays in Bitcoin and USDT only.",
-  "js"
- ],
- [
-  "FTM pays this to you",
-  "js"
- ],
- [
-  "FTM prop is for members who already run FTM.",
-  "js"
- ],
- [
-  "FTM published nothing today, so there is no star to earn. The day does not count against you.",
-  "js"
- ],
- [
-  "FTM puts up the same amount every day and shares it between every star earned that day.",
-  "js"
- ],
- [
-  "FTM requires a hedging account; please open one with your broker and connect that.",
-  "js"
- ],
- [
-  "FTM revenue",
-  "js"
- ],
- [
-  "FTM shares",
-  "js"
- ],
- [
-  "FTM staff",
-  "js"
- ],
- [
-  "FTM staff pay starts when FTM revenue reaches {amount}.",
-  "js"
- ],
- [
-  "FTM subscriber",
-  "js"
- ],
- [
-  "FTM trades",
-  "js"
- ],
- [
-  "FTM — Automated trading that follows the market, not the mood.",
-  "js"
- ],
- [
-  "FTM — Follow The Market | Automated trading on your own account",
-  "js"
- ],
- [
-  "Face ID could not be turned on. Please try again.",
-  "js"
- ],
- [
-  "Face ID does not work inside this app. Open ftmwealthnation.com in your phone's browser (Safari or Chrome), log in, and turn it on there.",
-  "js"
- ],
- [
-  "Face ID login did not work. Log in with your email instead.",
-  "js"
- ],
- [
-  "Face ID login is off.",
-  "js"
- ],
- [
-  "Face ID login is on for this device.",
-  "js"
- ],
- [
-  "Face ID was cancelled or timed out. Tap the button to try again.",
-  "js"
- ],
- [
-  "Face ID was cancelled. Tap Turn on to try again.",
-  "js"
- ],
- [
-  "Feb",
-  "js"
- ],
- [
-  "February",
-  "js"
- ],
- [
-  "Figures come straight from the FTM engine.",
-  "js"
- ],
- [
-  "Find people to chat with",
-  "js"
- ],
- [
-  "Finish a channel and its star is yours.",
-  "js"
- ],
- [
-  "Finish a channel and its star is yours. All of a day’s stars pay the full {rate}.",
-  "js"
- ],
- [
-  "Finish every step on a channel and its star is yours.",
-  "js"
- ],
- [
-  "Finish the video before this one first.",
-  "js"
- ],
- [
-  "First, an FTM account",
-  "js"
- ],
- [
-  "Five quick questions so FTM can serve you better.",
-  "js"
- ],
- [
-  "Floating",
-  "js"
- ],
- [
-  "Follow",
-  "js"
- ],
- [
-  "Follow people to build your feed.",
-  "js"
- ],
- [
-  "Follow, like and share each one. We note every account you follow, so we know who to pay.",
-  "js"
- ],
- [
-  "Following",
-  "js"
- ],
- [
-  "Follows you",
-  "js"
- ],
- [
-  "For your safety, we email you a link to change your password. Open it on any device and choose your new password there.",
-  "js"
- ],
- [
-  "For your security you were signed out. Log in again.",
-  "js"
- ],
- [
-  "Founding member",
-  "js"
- ],
- [
-  "From 13 months you can withdraw up to 20% of the amount you invested each year, from your profit share. At the end of the contract you receive your profit share minus what you withdrew, plus your deposit. If you withdraw nothing, you receive it all.",
-  "js"
- ],
- [
-  "From FTM",
-  "js"
- ],
- [
-  "From the FTM Community",
-  "js"
- ],
- [
-  "From the day you joined to",
-  "js"
- ],
- [
-  "From the high on",
-  "js"
- ],
- [
-  "From year 5, the rest: {}",
-  "js"
- ],
- [
-  "From your investment",
-  "js"
- ],
- [
-  "From your trading account",
-  "js"
- ],
- [
-  "Full name",
-  "js"
- ],
- [
-  "Funded",
-  "js"
- ],
- [
-  "Funded account",
-  "js"
- ],
- [
-  "Funded account run for you. The capital is FTM’s.",
-  "js"
- ],
- [
-  "Funded accounts lost",
-  "js"
- ],
- [
-  "Generated",
-  "js"
- ],
- [
-  "Gestures",
-  "js"
- ],
- [
-  "Get FTM notifications on your phone",
-  "js"
- ],
- [
-  "Get a notification on this device for:",
-  "js"
- ],
- [
-  "Gold",
-  "js"
- ],
- [
-  "Good market days can come at any moment.",
-  "js"
- ],
- [
-  "Growth",
-  "js"
- ],
- [
-  "HK50",
-  "js"
- ],
- [
-  "Half of the return, on your deposits",
-  "js"
- ],
- [
-  "Happy birthday from FTM",
-  "js"
- ],
- [
-  "Happy birthday, {}!",
-  "js"
- ],
- [
-  "Healthy",
-  "js"
- ],
- [
-  "Held until FTM grows",
-  "js"
- ],
- [
-  "Hidden",
-  "js"
- ],
- [
-  "Hide password",
-  "js"
- ],
- [
-  "How every month and every market has performed.",
-  "js"
- ],
- [
-  "How many people follow you?",
-  "js"
- ],
- [
-  "How often",
-  "js"
- ],
- [
-  "How the FTM account has grown.",
-  "js"
- ],
- [
-  "How the closed trades are spread across markets.",
-  "js"
- ],
- [
-  "How your founding share is counted",
-  "js"
- ],
- [
-  "How your investment is doing.",
-  "js"
- ],
- [
-  "How your prop account is trading.",
-  "js"
- ],
- [
-  "I could not hear that. Please try again or type your question.",
-  "js"
- ],
- [
-  "I did it",
-  "js"
- ],
- [
-  "I understand that Growth uses larger trades and larger swings.",
-  "js"
- ],
- [
-  "I use FTM. Create an account and watch it trade live:",
-  "js"
- ],
- [
-  "I will never promise profits or income, I will say that I am an FTM affiliate, and I will not run paid ads on the FTM name.",
-  "js"
- ],
- [
-  "If the account does not pass, or the prop firm closes it, the subscription is not returned.",
-  "js"
- ],
- [
-  "If you do not renew:",
-  "js"
- ],
- [
-  "If {} has an FTM account, we’ve sent a link to reset the password. Check your inbox.",
-  "js"
- ],
- [
-  "In months 13, 25, 37 and 49, 20% of your profit share unlocks. Unlocked amounts stay available until you take them. At the end of year 5 you receive your capital and all remaining profit share. If you withdraw nothing, you receive it all then.",
-  "js"
- ],
- [
-  "In year 2: {}",
-  "js"
- ],
- [
-  "Income",
-  "js"
- ],
- [
-  "Income sources",
-  "js"
- ],
- [
-  "Initial deposit",
-  "js"
- ],
- [
-  "Insufficient funds. Nothing can be withdrawn yet.",
-  "js"
- ],
- [
-  "Insufficient funds. You can withdraw up to {} right now.",
-  "js"
- ],
- [
-  "Interest",
-  "js"
- ],
- [
-  "Invest instead of withdrawing",
-  "js"
- ],
- [
-  "Invest your payable commission in FTM instead of a USDT payout?",
-  "js"
- ],
- [
-  "Invest your payable commission in FTM instead of a payout?",
-  "js"
- ],
- [
-  "Invest {} in FTM",
-  "js"
- ],
- [
-  "Invested",
-  "js"
- ],
- [
-  "Invested in FTM",
-  "js"
- ],
- [
-  "Investment",
-  "js"
- ],
- [
-  "Investment received. Welcome aboard!",
-  "js"
- ],
- [
-  "Investments",
-  "js"
- ],
- [
-  "Is it really FTM?",
-  "js"
- ],
- [
-  "It is counted again every time somebody is added, so the founding members always come to {pot}% together.",
-  "js"
- ],
- [
-  "It takes effect when your account is funded.",
-  "js"
- ],
- [
-  "Jan",
-  "js"
- ],
- [
-  "January",
-  "js"
- ],
- [
-  "Jul",
-  "js"
- ],
- [
-  "July",
-  "js"
- ],
- [
-  "Jun",
-  "js"
- ],
- [
-  "June",
-  "js"
- ],
- [
-  "Just now",
-  "js"
- ],
- [
-  "Keep my money working",
-  "js"
- ],
- [
-  "Keep trading",
-  "js"
- ],
- [
-  "Know Your Customer",
-  "js"
- ],
- [
-  "Largest closed trade",
-  "js"
- ],
- [
-  "Last 24 hours",
-  "js"
- ],
- [
-  "Last 7 days",
-  "js"
- ],
- [
-  "Last active {}",
-  "js"
- ],
- [
-  "Last check:",
-  "js"
- ],
- [
-  "Last month",
-  "js"
- ],
- [
-  "Last price",
-  "js"
- ],
- [
-  "Last trade",
-  "js"
- ],
- [
-  "Last trading day",
-  "js"
- ],
- [
-  "Last updated {}",
-  "js"
- ],
- [
-  "Last week",
-  "js"
- ],
- [
-  "Last year",
-  "js"
- ],
- [
-  "Leaderboard",
-  "js"
- ],
- [
-  "Leaderboard moves",
-  "js"
- ],
- [
-  "Leaderboard rank",
-  "js"
- ],
- [
-  "Leave a comment on the post first.",
-  "js"
- ],
- [
-  "Less",
-  "js"
- ],
- [
-  "Letter from FTM",
-  "js"
- ],
- [
-  "Lifetime",
-  "js"
- ],
- [
-  "Like",
-  "js"
- ],
- [
-  "Like it",
-  "js"
- ],
- [
-  "Like it on the post first.",
-  "js"
- ],
- [
-  "Like, comment, share and repost while you are there.",
-  "js"
- ],
- [
-  "Likes and comments",
-  "js"
- ],
- [
-  "Link copied",
-  "js"
- ],
- [
-  "Link copied.",
-  "js"
- ],
- [
-  "Link copied. Paste it in your Instagram story or bio.",
-  "js"
- ],
- [
-  "Link visits",
-  "js"
- ],
- [
-  "Linking a trading account is for subscribers. Upgrade to a plan to let FTM MACHINE trade for you.",
-  "js"
- ],
- [
-  "Live",
-  "js"
- ],
- [
-  "Live prices for this market come from FTM’s trading terminal and appear here as soon as the price feed is connected.",
-  "js"
- ],
- [
-  "Live · Binance (BTC/USDT)",
-  "js"
- ],
- [
-  "Live · FTM trading terminal",
-  "js"
- ],
- [
-  "Loading exchange rates…",
-  "js"
- ],
- [
-  "Loading prices…",
-  "js"
- ],
- [
-  "Loading the leaderboard…",
-  "js"
- ],
- [
-  "Loading your conversation…",
-  "js"
- ],
- [
-  "Log in and accounts",
-  "js"
- ],
- [
-  "Log in only on this website.",
-  "js"
- ],
- [
-  "Log in to change your photo.",
-  "js"
- ],
- [
-  "Log in to chat with FTM support",
-  "js"
- ],
- [
-  "Log in to save your answers.",
-  "js"
- ],
- [
-  "Log in with the email on your FTM account. We’ll email you a code.",
-  "js"
- ],
- [
-  "Long trades, won",
-  "js"
- ],
- [
-  "Longest pause (days)",
-  "js"
- ],
- [
-  "Longest trade",
-  "js"
- ],
- [
-  "Losing days",
-  "js"
- ],
- [
-  "Losing trades",
-  "js"
- ],
- [
-  "Losing weeks",
-  "js"
- ],
- [
-  "Loss days are part of the plan. The real profit is in the long term, not in one day.",
-  "js"
- ],
- [
-  "Lowest balance",
-  "js"
- ],
- [
-  "Lowest point",
-  "js"
- ],
- [
-  "MT5 account",
-  "js"
- ],
- [
-  "Mar",
-  "js"
- ],
- [
-  "March",
-  "js"
- ],
- [
-  "Market closed",
-  "js"
- ],
- [
-  "Markets traded",
-  "js"
- ],
- [
-  "Master affiliate",
-  "js"
- ],
- [
-  "Master, view only",
-  "js"
- ],
- [
-  "May",
-  "js"
- ],
- [
-  "Meet other people running FTM MACHINE.",
-  "js"
- ],
- [
-  "Meet other traders running FTM MACHINE.",
-  "js"
- ],
- [
-  "Member since",
-  "js"
- ],
- [
-  "Members appear here as soon as they switch on Show me in the community.",
-  "js"
- ],
- [
-  "Message deleted",
-  "js"
- ],
- [
-  "Message removed",
-  "js"
- ],
- [
-  "Messages, new followers, trades closed in profit and leaderboard moves.",
-  "js"
- ],
- [
-  "Messaging is for subscribers. You can browse for now.",
-  "js"
- ],
- [
-  "Money & markets",
-  "js"
- ],
- [
-  "Money in the account after every closed trade, deposit and withdrawal. Open trades are not included.",
-  "js"
- ],
- [
-  "Month",
-  "js"
- ],
- [
-  "Month {}",
-  "js"
- ],
- [
-  "Monthly",
-  "js"
- ],
- [
-  "Monthly result",
-  "js"
- ],
- [
-  "Monthly statement",
-  "js"
- ],
- [
-  "Months in profit",
-  "js"
- ],
- [
-  "Months on FTM",
-  "js"
- ],
- [
-  "More",
-  "js"
- ],
- [
-  "More options",
-  "js"
- ],
- [
-  "More than 3 days",
-  "js"
- ],
- [
-  "Most losses in a row",
-  "js"
- ],
- [
-  "Most traded",
-  "js"
- ],
- [
-  "Most traded market",
-  "js"
- ],
- [
-  "Most trades",
-  "js"
- ],
- [
-  "Most trades in one day",
-  "js"
- ],
- [
-  "Most wins in a row",
-  "js"
- ],
- [
-  "My own trades",
-  "js"
- ],
- [
-  "Name and visibility",
-  "js"
- ],
- [
-  "Names with FTM, admin or support are reserved. Please choose another.",
-  "js"
- ],
- [
-  "Network",
-  "js"
- ],
- [
-  "Never",
-  "js"
- ],
- [
-  "Never expires",
-  "js"
- ],
- [
-  "Never pay again",
-  "js"
- ],
- [
-  "Never promise profits, income or guaranteed results.",
-  "js"
- ],
- [
-  "Never share your passwords or login codes with anyone, even someone who says they work for FTM.",
-  "js"
- ],
- [
-  "New follower",
-  "js"
- ],
- [
-  "New followers",
-  "js"
- ],
- [
-  "New like",
-  "js"
- ],
- [
-  "New message from {}",
-  "js"
- ],
- [
-  "Next change:",
-  "js"
- ],
- [
-  "Next to the FTM master account",
-  "js"
- ],
- [
-  "Next unlock",
-  "js"
- ],
- [
-  "Next unlock: {}",
-  "js"
- ],
- [
-  "Next withdrawal window",
-  "js"
- ],
- [
-  "Next withdrawal window: {}",
-  "js"
- ],
- [
-  "Nickname",
-  "js"
- ],
- [
-  "No account",
-  "js"
- ],
- [
-  "No account connected",
-  "js"
- ],
- [
-  "No active plan",
-  "js"
- ],
- [
-  "No activity yet.",
-  "js"
- ],
- [
-  "No closed trades",
-  "js"
- ],
- [
-  "No closed trades from this account yet · last updated {}",
-  "js"
- ],
- [
-  "No closed trades from this account yet.",
-  "js"
- ],
- [
-  "No closed trades in this period.",
-  "js"
- ],
- [
-  "No commissions in this period.",
-  "js"
- ],
- [
-  "No commissions yet. Share your link to get started.",
-  "js"
- ],
- [
-  "No country found",
-  "js"
- ],
- [
-  "No data",
-  "js"
- ],
- [
-  "No match",
-  "js"
- ],
- [
-  "No messages yet",
-  "js"
- ],
- [
-  "No new results are added to your statistics, calendar and statements.",
-  "js"
- ],
- [
-  "No notifications yet.",
-  "js"
- ],
- [
-  "No one is on this board yet. A customer appears after {} closed trades in the period.",
-  "js"
- ],
- [
-  "No other members are visible yet.",
-  "js"
- ],
- [
-  "No paid ads on the FTM name, and no buying through your own link.",
-  "js"
- ],
- [
-  "No posts yet.",
-  "js"
- ],
- [
-  "No problems found",
-  "js"
- ],
- [
-  "No subscription",
-  "js"
- ],
- [
-  "No trades",
-  "js"
- ],
- [
-  "No trades closed in this period.",
-  "js"
- ],
- [
-  "No trades closed this day.",
-  "js"
- ],
- [
-  "No trades closed yet.",
-  "js"
- ],
- [
-  "None on this login",
-  "js"
- ],
- [
-  "Not available for trading",
-  "js"
- ],
- [
-  "Not checked",
-  "js"
- ],
- [
-  "Not connected",
-  "js"
- ],
- [
-  "Not sent. Tap to try again.",
-  "js"
- ],
- [
-  "Not set yet",
-  "js"
- ],
- [
-  "Not sure, or seen a fake FTM page or account? Tell us before you act.",
-  "js"
- ],
- [
-  "Not yet",
-  "js"
- ],
- [
-  "Nothing can be withdrawn yet.",
-  "js"
- ],
- [
-  "Nothing eligible yet",
-  "js"
- ],
- [
-  "Nothing here yet.",
-  "js"
- ],
- [
-  "Nothing here yet. Start FTM MACHINE, invest, take a prop account or become an affiliate, and it all appears here.",
-  "js"
- ],
- [
-  "Nothing is ready to take out yet.",
-  "js"
- ],
- [
-  "Nothing is waiting for you here yet.",
-  "js"
- ],
- [
-  "Nothing to type. One tap and your application is with FTM.",
-  "js"
- ],
- [
-  "Nothing to withdraw yet",
-  "js"
- ],
- [
-  "Nothing yet",
-  "js"
- ],
- [
-  "Notifications are blocked in this browser. Allow them in the browser's site settings, then try again.",
-  "js"
- ],
- [
-  "Notifications are off for this device.",
-  "js"
- ],
- [
-  "Notifications are on for this device.",
-  "js"
- ],
- [
-  "Nov",
-  "js"
- ],
- [
-  "November",
-  "js"
- ],
- [
-  "Now at its highest balance",
-  "js"
- ],
- [
-  "Now do these on the post",
-  "js"
- ],
- [
-  "Now do these on {net}, then tap each one.",
-  "js"
- ],
- [
-  "Now {}% below its highest balance",
-  "js"
- ],
- [
-  "Number of closed trades. Profit factor is money won divided by money lost.",
-  "js"
- ],
- [
-  "Oct",
-  "js"
- ],
- [
-  "October",
-  "js"
- ],
- [
-  "Official",
-  "js"
- ],
- [
-  "Offline",
-  "js"
- ],
- [
-  "On Deriv: use the MT5 server name shown next to your MT5 account in Trader's Hub, and your MT5 password (not your Deriv login password).",
-  "js"
- ],
- [
-  "On iPhone: tap the Share button, then “Add to Home Screen”. Open FTM from your Home Screen and turn on notifications here.",
-  "js"
- ],
- [
-  "On its own page",
-  "js"
- ],
- [
-  "On its way. FTM sends it to that wallet.",
-  "js"
- ],
- [
-  "On your first withdrawal, a fifth of your half opens your own FTM trading account, pays its first year of auto trading and is deposited on it to trade.",
-  "js"
- ],
- [
-  "Once a year, in months 13, 25, 37 and 49, you can withdraw 20% of the profit share you have built up. At the end of year 5 you receive your capital and all remaining profit share. If you withdraw nothing, you receive it all then.",
-  "js"
- ],
- [
-  "One moment…",
-  "js"
- ],
- [
-  "One month after your plan ends you are logged out until you renew.",
-  "js"
- ],
- [
-  "One tap and your place is open. Today already counts.",
-  "js"
- ],
- [
-  "One trade closed this day.",
-  "js"
- ],
- [
-  "One trade closed this week.",
-  "js"
- ],
- [
-  "One trade is still open on your account. It is counted on the day it closes.",
-  "js"
- ],
- [
-  "Online now",
-  "js"
- ],
- [
-  "Only so FTM can find your comment faster. You can leave every box empty.",
-  "js"
- ],
- [
-  "Open",
-  "js"
- ],
- [
-  "Open account with Deriv",
-  "js"
- ],
- [
-  "Open account with Exness",
-  "js"
- ],
- [
-  "Open an MT5 account with one of our partner brokers, then come back and connect it in your client area.",
-  "js"
- ],
- [
-  "Open in the Community",
-  "js"
- ],
- [
-  "Open it in FTM Community",
-  "js"
- ],
- [
-  "Open my email",
-  "js"
- ],
- [
-  "Open now",
-  "js"
- ],
- [
-  "Open performance",
-  "js"
- ],
- [
-  "Open profile in Community",
-  "js"
- ],
- [
-  "Open the calculator",
-  "js"
- ],
- [
-  "Open the full test",
-  "js"
- ],
- [
-  "Open the menu ⋮ next to your account and choose Trade on this account.",
-  "js"
- ],
- [
-  "Open the post on {}",
-  "js"
- ],
- [
-  "Open trades now",
-  "js"
- ],
- [
-  "Open your FTM account",
-  "js"
- ],
- [
-  "Opening balance",
-  "js"
- ],
- [
-  "Opens in a few minutes",
-  "js"
- ],
- [
-  "Opens your FTM account",
-  "js"
- ],
- [
-  "Option {}",
-  "js"
- ],
- [
-  "Other",
-  "js"
- ],
- [
-  "Our films and every Short.",
-  "js"
- ],
- [
-  "Our own feed. Every FTM post, and the people running it.",
-  "js"
- ],
- [
-  "Our {} address is coming. This channel opens shortly.",
-  "js"
- ],
- [
-  "Over 100,000",
-  "js"
- ],
- [
-  "Own a part of FTM.",
-  "js"
- ],
- [
-  "Own trades",
-  "js"
- ],
- [
-  "Paid",
-  "js"
- ],
- [
-  "Paid at the end of year {}: capital + profit share",
-  "js"
- ],
- [
-  "Paid every day",
-  "js"
- ],
- [
-  "Paid out",
-  "js"
- ],
- [
-  "Paid out at the end of year 5",
-  "js"
- ],
- [
-  "Paid out when our channels start earning.",
-  "js"
- ],
- [
-  "Paid so far",
-  "js"
- ],
- [
-  "Paid to you",
-  "js"
- ],
- [
-  "Paid until {}",
-  "js"
- ],
- [
-  "Partner broker",
-  "js"
- ],
- [
-  "Password set. Use it next time you log in. You can change it any time with Change password.",
-  "js"
- ],
- [
-  "Password set. You can use it next time, or keep logging in with an emailed code.",
-  "js"
- ],
- [
-  "Pause and close all trades",
-  "js"
- ],
- [
-  "Pause trading",
-  "js"
- ],
- [
-  "Pause trading and close all open trades on this account now?",
-  "js"
- ],
- [
-  "Pause trading on this account? FTM MACHINE stops opening new trades on it.",
-  "js"
- ],
- [
-  "Paused",
-  "js"
- ],
- [
-  "Pausing is not available yet. To pause trading on your account right now, contact FTM support and we will handle it manually.",
-  "js"
- ],
- [
-  "Pay me in",
-  "js"
- ],
- [
-  "Pay with Bitcoin",
-  "js"
- ],
- [
-  "PayPal email",
-  "js"
- ],
- [
-  "Payable",
-  "js"
- ],
- [
-  "Payable from",
-  "js"
- ],
- [
-  "Payable now",
-  "js"
- ],
- [
-  "Payment",
-  "js"
- ],
- [
-  "Payment overdue",
-  "js"
- ],
- [
-  "Payment received",
-  "js"
- ],
- [
-  "Payment received.",
-  "js"
- ],
- [
-  "Payment received. Activating your plan…",
-  "js"
- ],
- [
-  "Payments",
-  "js"
- ],
- [
-  "Payments in Bitcoin are final. Send only Bitcoin on the Bitcoin network.",
-  "js"
- ],
- [
-  "Payout",
-  "js"
- ],
- [
-  "Payout details",
-  "js"
- ],
- [
-  "Payout method",
-  "js"
- ],
- [
-  "Payout wallet",
-  "js"
- ],
- [
-  "Payouts and dividends",
-  "js"
- ],
- [
-  "Pending",
-  "js"
- ],
- [
-  "Pending commissions become payable 30 days after the payment. We pay every month from €50.",
-  "js"
- ],
- [
-  "Per year (average)",
-  "js"
- ],
- [
-  "Period",
-  "js"
- ],
- [
-  "Phone notifications",
-  "js"
- ],
- [
-  "Photo removed.",
-  "js"
- ],
- [
-  "Photo saved and caption copied. Open Instagram and post it from your gallery.",
-  "js"
- ],
- [
-  "Photo saved.",
-  "js"
- ],
- [
-  "Photo updated.",
-  "js"
- ],
- [
-  "Pick a conversation",
-  "js"
- ],
- [
-  "Pick or type your MT5 server first. It must match your account exactly.",
-  "js"
- ],
- [
-  "Pin",
-  "js"
- ],
- [
-  "Pinned",
-  "js"
- ],
- [
-  "Places",
-  "js"
- ],
- [
-  "Places are limited. FTM opens each place by hand, and your first day counts from the day we open it.",
-  "js"
- ],
- [
-  "Places your money is",
-  "js"
- ],
- [
-  "Plan active",
-  "js"
- ],
- [
-  "Plan status: {}. Paid until {}. Your payment receipts are emailed to you by Stripe.",
-  "js"
- ],
- [
-  "Plan status: {}. Your payment receipts are emailed to you by Stripe.",
-  "js"
- ],
- [
-  "Plan: {}. Your payment receipts are emailed to you by Stripe.",
-  "js"
- ],
- [
-  "Platform maintenance",
-  "js"
- ],
- [
-  "Play",
-  "js"
- ],
- [
-  "Please accept the affiliate rules.",
-  "js"
- ],
- [
-  "Please check your answers and try again.",
-  "js"
- ],
- [
-  "Please enter a valid email address.",
-  "js"
- ],
- [
-  "Please enter your name.",
-  "js"
- ],
- [
-  "Popular",
-  "js"
- ],
- [
-  "Posts",
-  "js"
- ],
- [
-  "Posts by",
-  "js"
- ],
- [
-  "Preview only. In your live client area this request goes to FTM.",
-  "js"
- ],
- [
-  "Price history for the markets FTM MACHINE trades.",
-  "js"
- ],
- [
-  "Price locked, about 33€ a month",
-  "js"
- ],
- [
-  "Prices delayed",
-  "js"
- ],
- [
-  "Principal shareholder",
-  "js"
- ],
- [
-  "Problems in the last 14 days",
-  "js"
- ],
- [
-  "Profit and loss for every day, week and month.",
-  "js"
- ],
- [
-  "Profit days / loss days",
-  "js"
- ],
- [
-  "Profit factor",
-  "js"
- ],
- [
-  "Profit is shared 50/50 after the prop firm takes its cut. FTM earns only when the account earns.",
-  "js"
- ],
- [
-  "Profit or loss of all trades closed since 1 January, after costs.",
-  "js"
- ],
- [
-  "Profitable months",
-  "js"
- ],
- [
-  "Profits grow on top of profits when they stay in the account.",
-  "js"
- ],
- [
-  "Prop Balanced",
-  "js"
- ],
- [
-  "Prop Conservative",
-  "js"
- ],
- [
-  "Prop Growth",
-  "js"
- ],
- [
-  "Public shareholder",
-  "js"
- ],
- [
-  "Put your payable commission into your FTM investment instead of a USDT payout. It is added to your Investment page at once.",
-  "js"
- ],
- [
-  "Put your payable commission into your FTM investment instead of a payout. It is added to your Investment page at once.",
-  "js"
- ],
- [
-  "Questions? Write to ftmwebnation@gmail.com.",
-  "js"
- ],
- [
-  "Ranked after 3 trades in the month",
-  "js"
- ],
- [
-  "Ranked after 3 trades this month",
-  "js"
- ],
- [
-  "React",
-  "js"
- ],
- [
-  "Read",
-  "js"
- ],
- [
-  "Real account",
-  "js"
- ],
- [
-  "Recent",
-  "js"
- ],
- [
-  "Reels, stories and the day's results.",
-  "js"
- ],
- [
-  "Reference",
-  "js"
- ],
- [
-  "Refreshing…",
-  "js"
- ],
- [
-  "Remove",
-  "js"
- ],
- [
-  "Remove photo",
-  "js"
- ],
- [
-  "Remove this account? FTM will stop copying trades to it and delete the saved password. Its trade history will no longer appear here.",
-  "js"
- ],
- [
-  "Remove this message for everyone?",
-  "js"
- ],
- [
-  "Removing…",
-  "js"
- ],
- [
-  "Renew before then to keep FTM MACHINE trading for you without a break.",
-  "js"
- ],
- [
-  "Renew now",
-  "js"
- ],
- [
-  "Renew subscription",
-  "js"
- ],
- [
-  "Renew with the same email address and everything continues where it stopped: your accounts, history and settings stay as they are.",
-  "js"
- ],
- [
-  "Reply",
-  "js"
- ],
- [
-  "Report",
-  "js"
- ],
- [
-  "Repost it",
-  "js"
- ],
- [
-  "Request received. FTM confirms it and pays it to you.",
-  "js"
- ],
- [
-  "Request received. In the live client area this goes to the FTM team for approval and payment.",
-  "js"
- ],
- [
-  "Reset your password",
-  "js"
- ],
- [
-  "Result",
-  "js"
- ],
- [
-  "Results the moment they land.",
-  "js"
- ],
- [
-  "Resume trading",
-  "js"
- ],
- [
-  "Return",
-  "js"
- ],
- [
-  "Risk profile",
-  "js"
- ],
- [
-  "Risky",
-  "js"
- ],
- [
-  "Rules and events",
-  "js"
- ],
- [
-  "Running",
-  "js"
- ],
- [
-  "Running balance",
-  "js"
- ],
- [
-  "Running costs",
-  "js"
- ],
- [
-  "Salary",
-  "js"
- ],
- [
-  "Save",
-  "js"
- ],
- [
-  "Save my USDT wallet",
-  "js"
- ],
- [
-  "Save my usernames",
-  "js"
- ],
- [
-  "Save my wallet",
-  "js"
- ],
- [
-  "Save payout details",
-  "js"
- ],
- [
-  "Save to your phone",
-  "js"
- ],
- [
-  "Save your community profile first (My profile).",
-  "js"
- ],
- [
-  "Saved",
-  "js"
- ],
- [
-  "Saved.",
-  "js"
- ],
- [
-  "Saved. You appear on the board at its next update.",
-  "js"
- ],
- [
-  "Saved. You are no longer shown on the board.",
-  "js"
- ],
- [
-  "Saved. You can finish the rest any time.",
-  "js"
- ],
- [
-  "Saving…",
-  "js"
- ],
- [
-  "Search currency",
-  "js"
- ],
- [
-  "Seen",
-  "js"
- ],
- [
-  "Selling signals or account management is not allowed in FTM Community.",
-  "js"
- ],
- [
-  "Send",
-  "js"
- ],
- [
-  "Send a test notification",
-  "js"
- ],
- [
-  "Send my request",
-  "js"
- ],
- [
-  "Send reset link",
-  "js"
- ],
- [
-  "Send the exact amount in Bitcoin to this address:",
-  "js"
- ],
- [
-  "Sending your code…",
-  "js"
- ],
- [
-  "Sending your request…",
-  "js"
- ],
- [
-  "Sending…",
-  "js"
- ],
- [
-  "Sent. It can take up to a minute to arrive.",
-  "js"
- ],
- [
-  "Sep",
-  "js"
- ],
- [
-  "September",
-  "js"
- ],
- [
-  "Service status",
-  "js"
- ],
- [
-  "Set a password for next time",
-  "js"
- ],
- [
-  "Set your password",
-  "js"
- ],
- [
-  "Sets how big the funded account trades. Conservative smallest, Growth largest.",
-  "js"
- ],
- [
-  "Share",
-  "js"
- ],
- [
-  "Share it",
-  "js"
- ],
- [
-  "Share number",
-  "js"
- ],
- [
-  "Share of closed trades that ended in profit.",
-  "js"
- ],
- [
-  "Share on WhatsApp",
-  "js"
- ],
- [
-  "Shareholders portion",
-  "js"
- ],
- [
-  "Shares worth",
-  "js"
- ],
- [
-  "Short trades, won",
-  "js"
- ],
- [
-  "Short videos. One idea at a time.",
-  "js"
- ],
- [
-  "Shortest trade",
-  "js"
- ],
- [
-  "Show me in the community",
-  "js"
- ],
- [
-  "Show me on the leaderboard",
-  "js"
- ],
- [
-  "Sign in again, then send it.",
-  "js"
- ],
- [
-  "Sign out all other devices",
-  "js"
- ],
- [
-  "Since joining",
-  "js"
- ],
- [
-  "Since you joined, FTM MACHINE has made {} ({}) on your account.",
-  "js"
- ],
- [
-  "Six-digit code",
-  "js"
- ],
- [
-  "Smileys",
-  "js"
- ],
- [
-  "Social media",
-  "js"
- ],
- [
-  "Some FTM services have a problem. We are working on it.",
-  "js"
- ],
- [
-  "Something went wrong. Please try again later.",
-  "js"
- ],
- [
-  "Something went wrong. Please try again.",
-  "js"
- ],
- [
-  "Sorry, I cannot answer right now. Please email ftmwebnation@gmail.com.",
-  "js"
- ],
- [
-  "Star earned",
-  "js"
- ],
- [
-  "Stars",
-  "js"
- ],
- [
-  "Stars in total",
-  "js"
- ],
- [
-  "Stars today",
-  "js"
- ],
- [
-  "Start",
-  "js"
- ],
- [
-  "Started",
-  "js"
- ],
- [
-  "Starting balance",
-  "js"
- ],
- [
-  "Statistics",
-  "js"
- ],
- [
-  "Status",
-  "js"
- ],
- [
-  "Status from your broker:",
-  "js"
- ],
- [
-  "Stay safe",
-  "js"
- ],
- [
-  "Step {} of {}",
-  "js"
- ],
- [
-  "Stickers",
-  "js"
- ],
- [
-  "Still connecting. This can take a few minutes; check Accounts later.",
-  "js"
- ],
- [
-  "Stop trading and withdraw",
-  "js"
- ],
- [
-  "Streaks and timing",
-  "js"
- ],
- [
-  "Subscribe and earn",
-  "js"
- ],
- [
-  "Subscription details will appear here once your plan is linked to your account.",
-  "js"
- ],
- [
-  "Subscriptions are not refundable.",
-  "js"
- ],
- [
-  "Support FTM on our own accounts every day, and earn every day.",
-  "js"
- ],
- [
-  "Swap",
-  "js"
- ],
- [
-  "Switch profile",
-  "js"
- ],
- [
-  "Switching the active account is not available yet. Contact FTM support and we will switch it for you.",
-  "js"
- ],
- [
-  "Switching the trading account is not available yet. Contact FTM support and we will switch it for you.",
-  "js"
- ],
- [
-  "Take a plan",
-  "js"
- ],
- [
-  "Take it out there",
-  "js"
- ],
- [
-  "Take money out",
-  "js"
- ],
- [
-  "Take my place",
-  "js"
- ],
- [
-  "Take out profit you are eligible for.",
-  "js"
- ],
- [
-  "Take out the profit share that has unlocked.",
-  "js"
- ],
- [
-  "Take this account",
-  "js"
- ],
- [
-  "Tap Watch. FTM’s post opens on that channel, where you like, comment, share and repost.",
-  "js"
- ],
- [
-  "Tap Watch. FTM’s post opens on that channel.",
-  "js"
- ],
- [
-  "Tap Watch. Today’s FTM videos play one after another, and you cannot skip.",
-  "js"
- ],
- [
-  "Tap a sticker to send it.",
-  "js"
- ],
- [
-  "Tax",
-  "js"
- ],
- [
-  "Tell us how much you put in.",
-  "js"
- ],
- [
-  "Test sent. It arrives in a few seconds.",
-  "js"
- ],
- [
-  "Tested on a funded account",
-  "js"
- ],
- [
-  "Thank you for being part of FTM Wealth Nation.",
-  "js"
- ],
- [
-  "Thank you. Your FTM MACHINE subscription is active and your client area is being set up.",
-  "js"
- ],
- [
-  "Thank you. Your KYC is complete.",
-  "js"
- ],
- [
-  "Thank you. Your application is in. We answer within 24 hours.",
-  "js"
- ],
- [
-  "Thank you. Your application is in. We usually answer within two working days.",
-  "js"
- ],
- [
-  "Thank you. Your application is with FTM.",
-  "js"
- ],
- [
-  "Thank you. Your deposit has been received and your investor client area is being set up.",
-  "js"
- ],
- [
-  "That account could not be found.",
-  "js"
- ],
- [
-  "That address does not fit the network you chose.",
-  "js"
- ],
- [
-  "That channel does not count today.",
-  "js"
- ],
- [
-  "That code had run out. FTM has emailed you a new one.",
-  "js"
- ],
- [
-  "That code has expired. Request a new one.",
-  "js"
- ],
- [
-  "That code is not correct.",
-  "js"
- ],
- [
-  "That code is wrong. Type it again.",
-  "js"
- ],
- [
-  "That could not be saved. Please try again.",
-  "js"
- ],
- [
-  "That did not go through. Please try again.",
-  "js"
- ],
- [
-  "That did not work. Please try again.",
-  "js"
- ],
- [
-  "That email or password is not correct.",
-  "js"
- ],
- [
-  "That file is not a picture we can read.",
-  "js"
- ],
- [
-  "That is not a profit, so no profit share is payable for this period, and your deposit is affected by the loss.",
-  "js"
- ],
- [
-  "That is not one of that day’s videos.",
-  "js"
- ],
- [
-  "That is not part of the work.",
-  "js"
- ],
- [
-  "That name is already taken. Please choose another.",
-  "js"
- ],
- [
-  "That order was not found. Start again.",
-  "js"
- ],
- [
-  "That password isn’t correct for this email.",
-  "js"
- ],
- [
-  "That payment already belongs to another order.",
-  "js"
- ],
- [
-  "That payment is not confirmed yet. Wait a few minutes and check again.",
-  "js"
- ],
- [
-  "That payment was made before this order. Contact us with your transaction ID and we will sort it out.",
-  "js"
- ],
- [
-  "That transaction ID does not look right. Copy the full 64-character ID from your wallet.",
-  "js"
- ],
- [
-  "That transaction is not a USDT payment to FTM.",
-  "js"
- ],
- [
-  "That transaction is not a payment to FTM.",
-  "js"
- ],
- [
-  "That way of paying is not available right now. Use the card instead.",
-  "js"
- ],
- [
-  "That way of paying is not available right now. Use the card or USDT.",
-  "js"
- ],
- [
-  "That week is already paid. Take a day from this week.",
-  "js"
- ],
- [
-  "The FTM master account traded today, but no trade opened on your account. If this happens again tomorrow, reply to this email or ask us in Ask here and we will check your connection.",
-  "js"
- ],
- [
-  "The FTM master account traded today. FTM MACHINE sizes every trade to your balance, and on an account of {} some trades come out smaller than your broker's smallest size (0.01 lot). FTM MACHINE then skips the trade rather than take more risk than your profile allows.",
-  "js"
- ],
- [
-  "The accounts you have added to FTM.",
-  "js"
- ],
- [
-  "The balance is below the FTM minimum. Deposit more with your broker, then remove the account and add it again.",
-  "js"
- ],
- [
-  "The chat could not be loaded. Please try again.",
-  "js"
- ],
- [
-  "The check has not started yet. FTM starts it automatically.",
-  "js"
- ],
- [
-  "The details you entered logged into a different account than the account number you gave. Check the account number and try again.",
-  "js"
- ],
- [
-  "The details you entered logged into a different account than the account number you gave. Please contact FTM support.",
-  "js"
- ],
- [
-  "The first hourly check is on its way.",
-  "js"
- ],
- [
-  "The first withdrawal opens on {}.",
-  "js"
- ],
- [
-  "The first withdrawal opens one year after the account is funded. From then on you can withdraw in any month the account is in profit, and you take half.",
-  "js"
- ],
- [
-  "The founding members together hold {pot}% of FTM, a tenth of the public shares.",
-  "js"
- ],
- [
-  "The largest fall from a high point to a low point. Withdrawals are not counted as losses.",
-  "js"
- ],
- [
-  "The largest fall of the closed balance from its highest point to a later low, in %. Deposits and withdrawals are not counted as gains or losses.",
-  "js"
- ],
- [
-  "The leaderboard could not be loaded. Please try again.",
-  "js"
- ],
- [
-  "The leaderboard opens soon. Your results already count.",
-  "js"
- ],
- [
-  "The live USD rate is not available right now. Try again in a minute.",
-  "js"
- ],
- [
-  "The live rate is not available right now. Try again in a minute.",
-  "js"
- ],
- [
-  "The longer your account keeps trading, the more it can grow.",
-  "js"
- ],
- [
-  "The most winning trades and winning days in a row. A day counts when it closed in profit.",
-  "js"
- ],
- [
-  "The payment page is not open yet. Write to us and we will take your order.",
-  "js"
- ],
- [
-  "The plan most people choose: a full year of FTM MACHINE working for you, every day.",
-  "js"
- ],
- [
-  "The quick word on the market.",
-  "js"
- ],
- [
-  "The risk profile could not be changed. Please try again.",
-  "js"
- ],
- [
-  "The status could not be loaded. Please try again.",
-  "js"
- ],
- [
-  "The trade could not be closed. Please try again.",
-  "js"
- ],
- [
-  "The trading account could not be switched. Please try again.",
-  "js"
- ],
- [
-  "The two new passwords do not match.",
-  "js"
- ],
- [
-  "Thinking…",
-  "js"
- ],
- [
-  "This account could not be removed right now. Please try again in a minute.",
-  "js"
- ],
- [
-  "This account is already set up with FTM. Please contact support to change or remove it.",
-  "js"
- ],
- [
-  "This account is no longer active on FTM. Remove it and add it again to continue.",
-  "js"
- ],
- [
-  "This account is no longer active. Please contact support.",
-  "js"
- ],
- [
-  "This account is not ready yet. Wait until it shows as connected, then try again.",
-  "js"
- ],
- [
-  "This account is on server {}. Remove it and add it again with that server.",
-  "js"
- ],
- [
-  "This account is still being removed. Please wait a minute and try again.",
-  "js"
- ],
- [
-  "This account needs attention. Please contact support.",
-  "js"
- ],
- [
-  "This account still has open copied positions. You can remove it once they have closed.",
-  "js"
- ],
- [
-  "This browser cannot show notifications. Try Chrome, Edge, Firefox or Safari.",
-  "js"
- ],
- [
-  "This computer has no fingerprint or face login. Use Face ID on your phone instead.",
-  "js"
- ],
- [
-  "This device",
-  "js"
- ],
- [
-  "This device has no FTM Face ID yet. Log in with your email once, then turn on Face ID in the menu.",
-  "js"
- ],
- [
-  "This is not a valid USDT address for the chosen network.",
-  "js"
- ],
- [
-  "This is not a valid address for the chosen network.",
-  "js"
- ],
- [
-  "This is taking longer than usual. FTM has been notified and is checking your account. You do not need to do anything.",
-  "js"
- ],
- [
-  "This link has expired or was already used. Enter your email below and tap Continue: we will send you a new code to log in.",
-  "js"
- ],
- [
-  "This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a code.",
-  "js"
- ],
- [
-  "This member has no Community profile yet.",
-  "js"
- ],
- [
-  "This member has not written anything about themselves yet.",
-  "js"
- ],
- [
-  "This message was removed.",
-  "js"
- ],
- [
-  "This month",
-  "js"
- ],
- [
-  "This month’s letter from FTM is in your inbox.",
-  "js"
- ],
- [
-  "This opens our post on {}. Come back here when you are done.",
-  "js"
- ],
- [
-  "This opens our {} page. Open today’s video there, then come back here.",
-  "js"
- ],
- [
-  "This period is coming soon. Choose This month, Last month or All time for now.",
-  "js"
- ],
- [
-  "This trade",
-  "js"
- ],
- [
-  "This trade is already closing.",
-  "js"
- ],
- [
-  "This trade is no longer open.",
-  "js"
- ],
- [
-  "This trader has not written anything about themselves yet.",
-  "js"
- ],
- [
-  "This trading account is already connected to FTM.",
-  "js"
- ],
- [
-  "This week",
-  "js"
- ],
- [
-  "This week’s stars are paid on Saturday.",
-  "js"
- ],
- [
-  "This year",
-  "js"
- ],
- [
-  "Tick the box to agree to receive FTM emails.",
-  "js"
- ],
- [
-  "Tick the box to confirm.",
-  "js"
- ],
- [
-  "Time-weighted: deposits and withdrawals never count as profit or loss.",
-  "js"
- ],
- [
-  "To you",
-  "js"
- ],
- [
-  "Today",
-  "js"
- ],
- [
-  "Today so far",
-  "js"
- ],
- [
-  "Today, since {}",
-  "js"
- ],
- [
-  "Today’s work",
-  "js"
- ],
- [
-  "Too many attempts with these login details. Check your password, then remove the account and add it again.",
-  "js"
- ],
- [
-  "Too many attempts with these login details. Please contact FTM support.",
-  "js"
- ],
- [
-  "Too many attempts. Please wait a minute, then send again.",
-  "js"
- ],
- [
-  "Too many questions at once. Please wait a minute and try again.",
-  "js"
- ],
- [
-  "Took away the most",
-  "js"
- ],
- [
-  "Total",
-  "js"
- ],
- [
-  "Total lots traded",
-  "js"
- ],
- [
-  "Total trades",
-  "js"
- ],
- [
-  "Trade closed in profit",
-  "js"
- ],
- [
-  "Trade history loading · last updated {}",
-  "js"
- ],
- [
-  "Trade history loading…",
-  "js"
- ],
- [
-  "Trade on this account",
-  "js"
- ],
- [
-  "Trade on this account?",
-  "js"
- ],
- [
-  "Trade on this account? FTM MACHINE stops trading on your current account and closes its open trades first.",
-  "js"
- ],
- [
-  "Trade on this account? Open trades on {} will be closed.",
-  "js"
- ],
- [
-  "Trade statistics",
-  "js"
- ],
- [
-  "Trades",
-  "js"
- ],
- [
-  "Trades closed in profit",
-  "js"
- ],
- [
-  "Trades per month",
-  "js"
- ],
- [
-  "Trades per trading day",
-  "js"
- ],
- [
-  "Trades per week",
-  "js"
- ],
- [
-  "Trades this month",
-  "js"
- ],
- [
-  "Trades this week",
-  "js"
- ],
- [
-  "Trading",
-  "js"
- ],
- [
-  "Trading account connected",
-  "js"
- ],
- [
-  "Trading calendar",
-  "js"
- ],
- [
-  "Trading could not be paused. Please try again.",
-  "js"
- ],
- [
-  "Trading could not be resumed. Please try again.",
-  "js"
- ],
- [
-  "Trading days",
-  "js"
- ],
- [
-  "Trading is a long-term journey: one year is the best way to see FTM MACHINE at work. Not sure yet? Start with one month and see how it goes.",
-  "js"
- ],
- [
-  "Trading result",
-  "js"
- ],
- [
-  "Trading sessions",
-  "js"
- ],
- [
-  "Trading since",
-  "js"
- ],
- [
-  "Trending",
-  "js"
- ],
- [
-  "Turn off on this device",
-  "js"
- ],
- [
-  "Turn on Face ID for your iPhone first (Settings, Face ID & Passcode), then open ftmwealthnation.com in Safari.",
-  "js"
- ],
- [
-  "Turn on fingerprint or face unlock in your phone settings first, then open ftmwealthnation.com in Chrome.",
-  "js"
- ],
- [
-  "Turn on notifications",
-  "js"
- ],
- [
-  "Turn sound off",
-  "js"
- ],
- [
-  "Turn sound on",
-  "js"
- ],
- [
-  "Two ways to earn.",
-  "js"
- ],
- [
-  "Type your country",
-  "js"
- ],
- [
-  "US Tech 100",
-  "js"
- ],
- [
-  "USD/JPY",
-  "js"
- ],
- [
-  "USDT payout wallet",
-  "js"
- ],
- [
-  "USDT wallet address",
-  "js"
- ],
- [
-  "Under 1,000",
-  "js"
- ],
- [
-  "Unlock dates",
-  "js"
- ],
- [
-  "Unlocked amounts stay available until you take them.",
-  "js"
- ],
- [
-  "Unpin",
-  "js"
- ],
- [
-  "Up to half, as we advise",
-  "js"
- ],
- [
-  "Updated just now",
-  "js"
- ],
- [
-  "Updated {}",
-  "js"
- ],
- [
-  "Updated {} min ago",
-  "js"
- ],
- [
-  "Upgrade",
-  "js"
- ],
- [
-  "Upgrade plan",
-  "js"
- ],
- [
-  "Uploading…",
-  "js"
- ],
- [
-  "Use a real email address you can read; temporary addresses are not accepted.",
-  "js"
- ],
- [
-  "Use the email you paid with when you subscribed or invested. We’ll send you a 6-digit code.",
-  "js"
- ],
- [
-  "Uses about {} of the daily loss the prop firm allows.",
-  "js"
- ],
- [
-  "Value today",
-  "js"
- ],
- [
-  "Verification",
-  "js"
- ],
- [
-  "Verify & log in",
-  "js"
- ],
- [
-  "Very healthy",
-  "js"
- ],
- [
-  "Video {a} of {b}",
-  "js"
- ],
- [
-  "View all {} comments",
-  "js"
- ],
- [
-  "View only",
-  "js"
- ],
- [
-  "View only — FTM master account",
-  "js"
- ],
- [
-  "View only. FTM MACHINE is not trading on any of your accounts.",
-  "js"
- ],
- [
-  "View profile",
-  "js"
- ],
- [
-  "View statistics",
-  "js"
- ],
- [
-  "Viewing statistics of {}. FTM MACHINE keeps trading on {}.",
-  "js"
- ],
- [
-  "Visible to members",
-  "js"
- ],
- [
-  "Voice input is not supported in this browser. Please type your question.",
-  "js"
- ],
- [
-  "Waiting for FTM",
-  "js"
- ],
- [
-  "Waiting for your deposit",
-  "js"
- ],
- [
-  "Waiting for your payment…",
-  "js"
- ],
- [
-  "Waiting to be paid",
-  "js"
- ],
- [
-  "Wallet address",
-  "js"
- ],
- [
-  "Watch",
-  "js"
- ],
- [
-  "Watch it",
-  "js"
- ],
- [
-  "Watch it to the end and the star is counted by itself.",
-  "js"
- ],
- [
-  "Watch it to the end, then like it, comment on it, share it and repost it there.",
-  "js"
- ],
- [
-  "Watch it to the end. It moves on by itself.",
-  "js"
- ],
- [
-  "Watch on {}",
-  "js"
- ],
- [
-  "Watch the video to the end first.",
-  "js"
- ],
- [
-  "We answer within 24 hours. You will get an email with your link and code.",
-  "js"
- ],
- [
-  "We are checking your payment. FTM buys your account as soon as it is confirmed.",
-  "js"
- ],
- [
-  "We cannot read the Bitcoin network right now. Your payment is safe; try again in a minute.",
-  "js"
- ],
- [
-  "We could not find a subscription or investment for that email. Use the email you paid with, or choose a plan or invest first.",
-  "js"
- ],
- [
-  "We could not log in with the details provided. Please contact FTM support to update your login details.",
-  "js"
- ],
- [
-  "We could not log in with these details. Check your password, account number and server, then try again.",
-  "js"
- ],
- [
-  "We could not send the email. Please send it again.",
-  "js"
- ],
- [
-  "We could not send the email. Please try again in a few minutes.",
-  "js"
- ],
- [
-  "We create your FTM account with this email. You get an email to set your password, and your Affiliate page is in your client area.",
-  "js"
- ],
- [
-  "We emailed a link to {}. Open it to choose your new password. Your current password keeps working until then.",
-  "js"
- ],
- [
-  "We usually answer within two working days. You will get an email with your link and code.",
-  "js"
- ],
- [
-  "Wealth with FTM MACHINE is built by letting your account work over a long time. Each withdrawal makes the amount that keeps working for you smaller.",
-  "js"
- ],
- [
-  "Website",
-  "js"
- ],
- [
-  "Website, Instagram, YouTube, WhatsApp group…",
-  "js"
- ],
- [
-  "Weekly result",
-  "js"
- ],
- [
-  "Weeks traded",
-  "js"
- ],
- [
-  "Welcome to FTM — create your password",
-  "js"
- ],
- [
-  "Welcome trade",
-  "js"
- ],
- [
-  "What FTM holds for you",
-  "js"
- ],
- [
-  "What FTM pays you for your work.",
-  "js"
- ],
- [
-  "What FTM still owes you for your work.",
-  "js"
- ],
- [
-  "What you get, and when FTM pays it to you.",
-  "js"
- ],
- [
-  "What you put in is {slice}% of everything the founding members put in.",
-  "js"
- ],
- [
-  "What your daily media support has earned.",
-  "js"
- ],
- [
-  "What your shares have earned, still with FTM.",
-  "js"
- ],
- [
-  "When our channels earn",
-  "js"
- ],
- [
-  "When our channels start earning, that money comes back to FTM members.",
-  "js"
- ],
- [
-  "When people like or comment on your posts, follow you, or update their profile, it shows here.",
-  "js"
- ],
- [
-  "When people like or comment on your posts, or follow you, it shows here.",
-  "js"
- ],
- [
-  "Where wealthy people interact.",
-  "js"
- ],
- [
-  "Where will you share FTM?",
-  "js"
- ],
- [
-  "Where you stand among other FTM accounts.",
-  "js"
- ],
- [
-  "Where your FTM account is logged in.",
-  "js"
- ],
- [
-  "Which session your results come from.",
-  "js"
- ],
- [
-  "While trading is paused, FTM MACHINE opens no new trades, so your account cannot catch the next profitable moves in the markets.",
-  "js"
- ],
- [
-  "Why no trade today?",
-  "js"
- ],
- [
-  "Win rate",
-  "js"
- ],
- [
-  "Winning days",
-  "js"
- ],
- [
-  "Winning trades",
-  "js"
- ],
- [
-  "Winning weeks",
-  "js"
- ],
- [
-  "Wins",
-  "js"
- ],
- [
-  "With 2,000 or more, your account follows the FTM master account more closely.",
-  "js"
- ],
- [
-  "With Auto Trading your money stays in your own broker account. FTM only places trades and never has withdrawal access.",
-  "js"
- ],
- [
-  "Withdrawable",
-  "js"
- ],
- [
-  "Withdrawable now",
-  "js"
- ],
- [
-  "Withdrawal",
-  "js"
- ],
- [
-  "Withdrawal window open",
-  "js"
- ],
- [
-  "Withdrawal windows",
-  "js"
- ],
- [
-  "Withdrawn",
-  "js"
- ],
- [
-  "Within the normal range",
-  "js"
- ],
- [
-  "Won",
-  "js"
- ],
- [
-  "Works with FTM MACHINE",
-  "js"
- ],
- [
-  "Worst day",
-  "js"
- ],
- [
-  "Worst month",
-  "js"
- ],
- [
-  "Worst trade",
-  "js"
- ],
- [
-  "Worst week",
-  "js"
- ],
- [
-  "Write a comment…",
-  "js"
- ],
- [
-  "Write your question below. FTM support answers here.",
-  "js"
- ],
- [
-  "YOU",
-  "js"
- ],
- [
-  "YTD",
-  "js"
- ],
- [
-  "Year",
-  "js"
- ],
- [
-  "Years 3 and 4, each year: {}",
-  "js"
- ],
- [
-  "Years in profit",
-  "js"
- ],
- [
-  "Yesterday",
-  "js"
- ],
- [
-  "You",
-  "js"
- ],
- [
-  "You already hold FTM shares.",
-  "js"
- ],
- [
-  "You are in the community. You appear here after 3 closed trades in this period.",
-  "js"
- ],
- [
-  "You are not shown on the leaderboard.",
-  "js"
- ],
- [
-  "You are now #{} (was #{}).",
-  "js"
- ],
- [
-  "You are now #{}.",
-  "js"
- ],
- [
-  "You are shown by default. Switch off anytime.",
-  "js"
- ],
- [
-  "You are subscribed. Thank you.",
-  "js"
- ],
- [
-  "You came back before the end. The star is still open.",
-  "js"
- ],
- [
-  "You can change this at any time. It changes what the account earns from now on, not what it has already made.",
-  "js"
- ],
- [
-  "You can change your nickname twice in 7 days.",
-  "js"
- ],
- [
-  "You can connect up to 3 accounts. Remove one to add another.",
-  "js"
- ],
- [
-  "You can connect up to {} accounts. Remove one to add another.",
-  "js"
- ],
- [
-  "You can still log in until {}. After that you are logged out until you renew.",
-  "js"
- ],
- [
-  "You can take out {} right now.",
-  "js"
- ],
- [
-  "You can withdraw in any month the account is in profit. You take half.",
-  "js"
- ],
- [
-  "You can withdraw up to",
-  "js"
- ],
- [
-  "You can withdraw up to {} right now.",
-  "js"
- ],
- [
-  "You climbed on the leaderboard",
-  "js"
- ],
- [
-  "You do not need to do anything. We will email you when your account starts trading.",
-  "js"
- ],
- [
-  "You get this reminder once a week until your plan is renewed.",
-  "js"
- ],
- [
-  "You have sent a lot of messages today. Please try again tomorrow.",
-  "js"
- ],
- [
-  "You join",
-  "js"
- ],
- [
-  "You logged in with an emailed code. Set a password now so you can skip that step next time — or keep using the code, entirely up to you.",
-  "js"
- ],
- [
-  "You paid",
-  "js"
- ],
- [
-  "You see every trade, and you can stop the trading at any time. When you stop it, the withdrawal starts.",
-  "js"
- ],
- [
-  "You will get messages, new followers, trades closed in profit and leaderboard moves here.",
-  "js"
- ],
- [
-  "You would be number {} on this board.",
-  "js"
- ],
- [
-  "Your Earn daily is fully paid out. Nothing is waiting.",
-  "js"
- ],
- [
-  "Your Earn daily place is closed. Everything you earned is still here.",
-  "js"
- ],
- [
-  "Your Earn daily place is not open yet.",
-  "js"
- ],
- [
-  "Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.",
-  "js"
- ],
- [
-  "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
-  "js"
- ],
- [
-  "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
-  "js"
- ],
- [
-  "Your FTM plan does not include connecting a trading account. Choose a plan to continue.",
-  "js"
- ],
- [
-  "Your FTM plan ended on {} and the one-month grace period is over. Renew with the same email to log in again.",
-  "js"
- ],
- [
-  "Your FTM plan ends soon",
-  "js"
- ],
- [
-  "Your FTM plan has ended",
-  "js"
- ],
- [
-  "Your FTM shares",
-  "js"
- ],
- [
-  "Your account cannot connect a trading account right now. Contact support.",
-  "js"
- ],
- [
-  "Your account is below the recommended size, so it trades about 60% of the time.",
-  "js"
- ],
- [
-  "Your account is in {}. Other currencies use today's exchange rate.",
-  "js"
- ],
- [
-  "Your account is ready. FTM updates will come to your inbox.",
-  "js"
- ],
- [
-  "Your account is ready. Log in to open your client area.",
-  "js"
- ],
- [
-  "Your account keeps growing only while FTM MACHINE trades.",
-  "js"
- ],
- [
-  "Your application is being reviewed",
-  "js"
- ],
- [
-  "Your application is with FTM. We open your first day by hand, and it starts the day we open it.",
-  "js"
- ],
- [
-  "Your application was not approved",
-  "js"
- ],
- [
-  "Your billing status could not be loaded. Please try again.",
-  "js"
- ],
- [
-  "Your broker does not allow trading on this account yet (for example a real account with no balance). Fund it at your broker: we check again automatically every hour and start copying as soon as trading is allowed. Nothing to do here.",
-  "js"
- ],
- [
-  "Your broker does not allow trading on this account yet. Fund it with your broker and use the master password, not the investor password. Then remove the account and add it again.",
-  "js"
- ],
- [
-  "Your broker's server is not answering yet. FTM tries again automatically.",
-  "js"
- ],
- [
-  "Your capital is at risk. If the account is down over your period there is no profit share, and you get back less than you invested.",
-  "js"
- ],
- [
-  "Your capital stays invested for 5 years. You receive 50% of the profit the FTM account makes on it. In months 13, 25, 37 and 49, 20% of your profit share unlocks each time. Unlocked amounts stay available: take them whenever you like. At the end of year 5 you receive your capital and all remaining profit share.",
-  "js"
- ],
- [
-  "Your capital stays invested for 5 years. You receive 50% of the profit the FTM account makes on it. Once a year, in months 13, 25, 37 and 49, you can withdraw 20% of the profit share you have built up. At the end of year 5 you receive your capital and all remaining profit share.",
-  "js"
- ],
- [
-  "Your choice could not be saved. Please try again.",
-  "js"
- ],
- [
-  "Your code",
-  "js"
- ],
- [
-  "Your commissions",
-  "js"
- ],
- [
-  "Your current password is not correct.",
-  "js"
- ],
- [
-  "Your days",
-  "js"
- ],
- [
-  "Your deposit is on your FTM account. Check your email: it has your login and the next steps.",
-  "js"
- ],
- [
-  "Your devices",
-  "js"
- ],
- [
-  "Your dividend",
-  "js"
- ],
- [
-  "Your dividend is fully paid out. Nothing is waiting.",
-  "js"
- ],
- [
-  "Your dividend is held until FTM grows.",
-  "js"
- ],
- [
-  "Your earnings appear here the moment they are yours to take.",
-  "js"
- ],
- [
-  "Your figures",
-  "js"
- ],
- [
-  "Your full statement with every trade is attached to this email as a PDF.",
-  "js"
- ],
- [
-  "Your half",
-  "js"
- ],
- [
-  "Your investment has its own page",
-  "js"
- ],
- [
-  "Your largest drop from a high, from closed trades only, compared with the normal range for your risk profile: Conservative 10–20%, Balanced 20–40%, Growth 40% and more.",
-  "js"
- ],
- [
-  "Your link",
-  "js"
- ],
- [
-  "Your local time",
-  "js"
- ],
- [
-  "Your message was not sent. Please try again.",
-  "js"
- ],
- [
-  "Your new password needs at least 8 characters.",
-  "js"
- ],
- [
-  "Your next allowance unlocks on {}.",
-  "js"
- ],
- [
-  "Your next withdrawal window opens on {}.",
-  "js"
- ],
- [
-  "Your open trades",
-  "js"
- ],
- [
-  "Your own trades",
-  "js"
- ],
- [
-  "Your own trading account",
-  "js"
- ],
- [
-  "Your part of FTM income",
-  "js"
- ],
- [
-  "Your pay is sent to you, never held here.",
-  "js"
- ],
- [
-  "Your payment went through and your account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
-  "js"
- ],
- [
-  "Your place",
-  "js"
- ],
- [
-  "Your place is open. Today already counts.",
-  "js"
- ],
- [
-  "Your plan ended on {}. You can still log in until {}.",
-  "js"
- ],
- [
-  "Your plan ends on {}.",
-  "js"
- ],
- [
-  "Your profit share",
-  "js"
- ],
- [
-  "Your prop account",
-  "js"
- ],
- [
-  "Your prop account is being set up",
-  "js"
- ],
- [
-  "Your request could not be sent. Please try again.",
-  "js"
- ],
- [
-  "Your return since 1 January: every closed trade's result on the balance at that moment, linked together, so deposits and withdrawals do not change it. Net P&L below is the money result of those trades, after costs.",
-  "js"
- ],
- [
-  "Your session has ended. Log in again to see your account.",
-  "js"
- ],
- [
-  "Your session has expired. Log in again and retry.",
-  "js"
- ],
- [
-  "Your share",
-  "js"
- ],
- [
-  "Your share of FTM revenue",
-  "js"
- ],
- [
-  "Your share of the FTM account",
-  "js"
- ],
- [
-  "Your share of the company",
-  "js"
- ],
- [
-  "Your shares",
-  "js"
- ],
- [
-  "Your username",
-  "js"
- ],
- [
-  "Your username on each account",
-  "js"
- ],
- [
-  "Your username on each account (not needed)",
-  "js"
- ],
- [
-  "Your wallet",
-  "js"
- ],
- [
-  "Your wallet address, please.",
-  "js"
- ],
- [
-  "Your withdrawals",
-  "js"
- ],
- [
-  "Your {} most recently closed trade. Click a row for details.",
-  "js"
- ],
- [
-  "Your {} most recently closed trades. Click a row for details.",
-  "js"
- ],
- [
-  "Your {} plan ends on {}.",
-  "js"
- ],
- [
-  "a month",
-  "js"
- ],
- [
-  "a year",
-  "js"
- ],
- [
-  "account",
-  "js"
- ],
- [
-  "attempt {}",
-  "js"
- ],
- [
-  "candles",
-  "js"
- ],
- [
-  "commented:",
-  "js"
- ],
- [
-  "day left",
-  "js"
- ],
- [
-  "days left",
-  "js"
- ],
- [
-  "deeper than usual for this profile",
-  "js"
- ],
- [
-  "floating",
-  "js"
- ],
- [
-  "followers",
-  "js"
- ],
- [
-  "following",
-  "js"
- ],
- [
-  "founding members",
-  "js"
- ],
- [
-  "in the early years",
-  "js"
- ],
- [
-  "in this period",
-  "js"
- ],
- [
-  "just now",
-  "js"
- ],
- [
-  "liked your post.",
-  "js"
- ],
- [
-  "not traded yet",
-  "js"
- ],
- [
-  "of FTM",
-  "js"
- ],
- [
-  "of every payment, the first and every renewal",
-  "js"
- ],
- [
-  "off the first payment for your customers with your code",
-  "js"
- ],
- [
-  "on {} deposited",
-  "js"
- ],
- [
-  "on {} starting balance",
-  "js"
- ],
- [
-  "once, forever",
-  "js"
- ],
- [
-  "one payment",
-  "js"
- ],
- [
-  "over {} years",
-  "js"
- ],
- [
-  "paid every month, 30 days after each payment",
-  "js"
- ],
- [
-  "paid in crypto every month from €50, 30 days after each payment",
-  "js"
- ],
- [
-  "per year",
-  "js"
- ],
- [
-  "posted:",
-  "js"
- ],
- [
-  "principal shareholders",
-  "js"
- ],
- [
-  "public shareholders",
-  "js"
- ],
- [
-  "ready for you",
-  "js"
- ],
- [
-  "request",
-  "js"
- ],
- [
-  "requests",
-  "js"
- ],
- [
-  "since {}",
-  "js"
- ],
- [
-  "smaller than usual for this profile",
-  "js"
- ],
- [
-  "so far",
-  "js"
- ],
- [
-  "started following you.",
-  "js"
- ],
- [
-  "trade",
-  "js"
- ],
- [
-  "trades",
-  "js"
- ],
- [
-  "typing…",
-  "js"
- ],
- [
-  "updated their profile photo.",
-  "js"
- ],
- [
-  "updated their profile.",
-  "js"
- ],
- [
-  "usual for this profile",
-  "js"
- ],
- [
-  "win",
-  "js"
- ],
- [
-  "wins",
-  "js"
- ],
- [
-  "won",
-  "js"
- ],
- [
-  "{a} of {b}",
-  "js"
- ],
- [
-  "{have} of {need}",
-  "js"
- ],
- [
-  "{n} given",
-  "js"
- ],
- [
-  "{n} left",
-  "js"
- ],
- [
-  "{n} payments since {date}",
-  "js"
- ],
- [
-  "{pct}% of revenue",
-  "js"
- ],
- [
-  "{pct}% of revenue, by the board’s rule",
-  "js"
- ],
- [
-  "{pct}% of revenue: principal and public shares together",
-  "js"
- ],
- [
-  "{pct}% of the {group}",
-  "js"
- ],
- [
-  "{slice}% of {pot}% is your {own}%.",
-  "js"
- ],
- [
-  "{} USDT received so far. Send the remaining {} USDT.",
-  "js"
- ],
- [
-  "{} avg loss day",
-  "js"
- ],
- [
-  "{} avg win day",
-  "js"
- ],
- [
-  "{} checks with a problem",
-  "js"
- ],
- [
-  "{} closed with {}",
-  "js"
- ],
- [
-  "{} commented on your post",
-  "js"
- ],
- [
-  "{} d",
-  "js"
- ],
- [
-  "{} day",
-  "js"
- ],
- [
-  "{} day ago",
-  "js"
- ],
- [
-  "{} days",
-  "js"
- ],
- [
-  "{} days ago",
-  "js"
- ],
- [
-  "{} floating",
-  "js"
- ],
- [
-  "{} h",
-  "js"
- ],
- [
-  "{} hour ago",
-  "js"
- ],
- [
-  "{} hours ago",
-  "js"
- ],
- [
-  "{} liked your post.",
-  "js"
- ],
- [
-  "{} losing",
-  "js"
- ],
- [
-  "{} min",
-  "js"
- ],
- [
-  "{} minute ago",
-  "js"
- ],
- [
-  "{} minutes ago",
-  "js"
- ],
- [
-  "{} of 10 paying customers",
-  "js"
- ],
- [
-  "{} of 4 steps done",
-  "js"
- ],
- [
-  "{} of {} accounts",
-  "js"
- ],
- [
-  "{} of {} accounts used",
-  "js"
- ],
- [
-  "{} on the way to you.",
-  "js"
- ],
- [
-  "{} position currently open.",
-  "js"
- ],
- [
-  "{} position currently open. The trade list is updating.",
-  "js"
- ],
- [
-  "{} positions currently open.",
-  "js"
- ],
- [
-  "{} positions currently open. The trade list is updating.",
-  "js"
- ],
- [
-  "{} profit",
-  "js"
- ],
- [
-  "{} received so far. Send the remaining {}.",
-  "js"
- ],
- [
-  "{} started following you.",
-  "js"
- ],
- [
-  "{} trade",
-  "js"
- ],
- [
-  "{} trade closed this day. Click a row for full details.",
-  "js"
- ],
- [
-  "{} trades",
-  "js"
- ],
- [
-  "{} trades are still open on your account. They are counted on the day they close.",
-  "js"
- ],
- [
-  "{} trades closed this day.",
-  "js"
- ],
- [
-  "{} trades closed this day. Click a row for full details.",
-  "js"
- ],
- [
-  "{} trades closed this week.",
-  "js"
- ],
- [
-  "{} votes",
-  "js"
- ],
- [
-  "{} winning",
-  "js"
- ],
- [
-  "{}% of your plan used",
-  "js"
- ],
- [
-  "{}% uptime",
-  "js"
- ],
- [
-  "{}× your subscription",
-  "js"
- ]
+  [
+    "+1 extra month",
+    "js"
+  ],
+  [
+    "+4 extra months",
+    "js"
+  ],
+  [
+    "1 month",
+    "js"
+  ],
+  [
+    "1 to 3 days",
+    "js"
+  ],
+  [
+    "13 months for the price of 12",
+    "js"
+  ],
+  [
+    "2 months for the price of 1",
+    "js"
+  ],
+  [
+    "20% of your profit share",
+    "js"
+  ],
+  [
+    "20% unlocks",
+    "js"
+  ],
+  [
+    "3 to 24 letters, digits, _ or -. Only your nickname and your return in % are shown, never your name, balance or account number.",
+    "js"
+  ],
+  [
+    "30 days",
+    "js"
+  ],
+  [
+    "5 Years",
+    "js"
+  ],
+  [
+    "5% affiliate discount included",
+    "js"
+  ],
+  [
+    "50% of the profit the FTM account makes on your capital",
+    "js"
+  ],
+  [
+    "64 months, you pay for 60",
+    "js"
+  ],
+  [
+    "7 days",
+    "js"
+  ],
+  [
+    "90 days ago",
+    "js"
+  ],
+  [
+    "<b>Check your email.</b> We sent it to:",
+    "js"
+  ],
+  [
+    "<b>Your account is being linked.</b> This email already had an earlier FTM login. FTM has been told and links it for you shortly; nothing is lost.",
+    "js"
+  ],
+  [
+    "<b>Your last payment did not go through.</b> Stripe has emailed you a link to update your card, so FTM MACHINE keeps trading for you.",
+    "js"
+  ],
+  [
+    "<b>Your plan ends on {}.</b> Renew to keep FTM MACHINE trading without a break.",
+    "js"
+  ],
+  [
+    "<b>Your plan has ended.</b> Renew to keep FTM MACHINE trading for you. Your accounts and history stay as they are.",
+    "js"
+  ],
+  [
+    "A full day of stars pays {rate}.",
+    "js"
+  ],
+  [
+    "A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.",
+    "js"
+  ],
+  [
+    "A score from 1 (calm) to 10 (very risky), worked out every day by the FTM engine from how much the account moves, its drawdown and the margin in use. The shaded band is the normal range for the risk profile you chose.",
+    "js"
+  ],
+  [
+    "About {} a month",
+    "js"
+  ],
+  [
+    "About {} · charged in euros",
+    "js"
+  ],
+  [
+    "Above the normal range",
+    "js"
+  ],
+  [
+    "Account",
+    "js"
+  ],
+  [
+    "Account added. FTM is checking it with your broker… ({}s)",
+    "js"
+  ],
+  [
+    "Account added. FTM is still checking it with your broker. Your Dashboard updates by itself.",
+    "js"
+  ],
+  [
+    "Account bought",
+    "js"
+  ],
+  [
+    "Account connected.",
+    "js"
+  ],
+  [
+    "Account connected. FTM MACHINE starts trading on it.",
+    "js"
+  ],
+  [
+    "Account holder",
+    "js"
+  ],
+  [
+    "Account metrics",
+    "js"
+  ],
+  [
+    "Account return",
+    "js"
+  ],
+  [
+    "Account size",
+    "js"
+  ],
+  [
+    "Account statement",
+    "js"
+  ],
+  [
+    "Account type not yet confirmed",
+    "js"
+  ],
+  [
+    "Accounts",
+    "js"
+  ],
+  [
+    "Accounts of 2,000 or more take part in more trades.",
+    "js"
+  ],
+  [
+    "Accounts overview",
+    "js"
+  ],
+  [
+    "Action required",
+    "js"
+  ],
+  [
+    "Activate FTM MACHINE",
+    "js"
+  ],
+  [
+    "Active",
+    "js"
+  ],
+  [
+    "Active {} days ago",
+    "js"
+  ],
+  [
+    "Active {} h ago",
+    "js"
+  ],
+  [
+    "Active {} min ago",
+    "js"
+  ],
+  [
+    "Active — trading",
+    "js"
+  ],
+  [
+    "Activity",
+    "js"
+  ],
+  [
+    "Added the most",
+    "js"
+  ],
+  [
+    "Adjustment",
+    "js"
+  ],
+  [
+    "Affiliate commission of {} or more, not yet paid out",
+    "js"
+  ],
+  [
+    "Affiliate rules",
+    "js"
+  ],
+  [
+    "After each video you like, comment, share and repost it on that channel.",
+    "js"
+  ],
+  [
+    "All FTM services are running.",
+    "js"
+  ],
+  [
+    "All currencies",
+    "js"
+  ],
+  [
+    "All three pass in about the same time, roughly a month. The style sets what the account earns once it is funded.",
+    "js"
+  ],
+  [
+    "All time",
+    "js"
+  ],
+  [
+    "All trades",
+    "js"
+  ],
+  [
+    "All {} positions",
+    "js"
+  ],
+  [
+    "Already on its way to you.",
+    "js"
+  ],
+  [
+    "Always say that you are an FTM affiliate.",
+    "js"
+  ],
+  [
+    "Amount",
+    "js"
+  ],
+  [
+    "An auto-trading subscription",
+    "js"
+  ],
+  [
+    "An investment",
+    "js"
+  ],
+  [
+    "Annual",
+    "js"
+  ],
+  [
+    "Anything else we should know? (optional)",
+    "js"
+  ],
+  [
+    "Apply and create my account",
+    "js"
+  ],
+  [
+    "Apply for Earn daily",
+    "js"
+  ],
+  [
+    "Apply for Earn daily first.",
+    "js"
+  ],
+  [
+    "Apply here",
+    "js"
+  ],
+  [
+    "Apply now",
+    "js"
+  ],
+  [
+    "Apply to become an FTM affiliate",
+    "js"
+  ],
+  [
+    "Apr",
+    "js"
+  ],
+  [
+    "April",
+    "js"
+  ],
+  [
+    "As a Master affiliate you earn 20% of every subscription payment of the people you bring to FTM, for as long as they stay subscribed.",
+    "js"
+  ],
+  [
+    "Ask for it below",
+    "js"
+  ],
+  [
+    "Ask here",
+    "js"
+  ],
+  [
+    "At 10 paying customers you become a Master affiliate and earn 20% of every payment.",
+    "js"
+  ],
+  [
+    "Aug",
+    "js"
+  ],
+  [
+    "August",
+    "js"
+  ],
+  [
+    "Auto Trading",
+    "js"
+  ],
+  [
+    "Auto Trading connected",
+    "js"
+  ],
+  [
+    "Auto Trading sits with your broker",
+    "js"
+  ],
+  [
+    "Available each year: {}",
+    "js"
+  ],
+  [
+    "Available to withdraw",
+    "js"
+  ],
+  [
+    "Average lot size",
+    "js"
+  ],
+  [
+    "Average time in a trade",
+    "js"
+  ],
+  [
+    "Average trade",
+    "js"
+  ],
+  [
+    "Average week",
+    "js"
+  ],
+  [
+    "Back to Earn daily",
+    "js"
+  ],
+  [
+    "Back to Sub-Earn",
+    "js"
+  ],
+  [
+    "Back to all chats",
+    "js"
+  ],
+  [
+    "Back to log in",
+    "js"
+  ],
+  [
+    "Back to the high",
+    "js"
+  ],
+  [
+    "Balance after every closed trade. Green dots are deposits, red dots are withdrawals. Touch the line to read any point.",
+    "js"
+  ],
+  [
+    "Balance plus the profit or loss of trades that are still open. It moves live with the market.",
+    "js"
+  ],
+  [
+    "Balanced",
+    "js"
+  ],
+  [
+    "Bank transfer",
+    "js"
+  ],
+  [
+    "Be the first to share something with the community.",
+    "js"
+  ],
+  [
+    "Before you click, pay or reply, check that a message, page or account uses one of these official FTM channels.",
+    "js"
+  ],
+  [
+    "Before you pause trading",
+    "js"
+  ],
+  [
+    "Before you take one",
+    "js"
+  ],
+  [
+    "Before you withdraw",
+    "js"
+  ],
+  [
+    "Being calculated. Boards update every 5 minutes.",
+    "js"
+  ],
+  [
+    "Below the normal range",
+    "js"
+  ],
+  [
+    "Best day",
+    "js"
+  ],
+  [
+    "Best month",
+    "js"
+  ],
+  [
+    "Best trade",
+    "js"
+  ],
+  [
+    "Best week",
+    "js"
+  ],
+  [
+    "Best win rate",
+    "js"
+  ],
+  [
+    "Birthday bonus",
+    "js"
+  ],
+  [
+    "Bitcoin",
+    "js"
+  ],
+  [
+    "Bitcoin on the Bitcoin network. The price follows the live Bitcoin rate.",
+    "js"
+  ],
+  [
+    "Blocked — contact support",
+    "js"
+  ],
+  [
+    "Boom 1000",
+    "js"
+  ],
+  [
+    "Boom 1000 prices coming soon",
+    "js"
+  ],
+  [
+    "Break-even trades",
+    "js"
+  ],
+  [
+    "Broker allows trading",
+    "js"
+  ],
+  [
+    "Bullish",
+    "js"
+  ],
+  [
+    "Busiest weekday",
+    "js"
+  ],
+  [
+    "Buy another share · 5,000€",
+    "js"
+  ],
+  [
+    "Cancel",
+    "js"
+  ],
+  [
+    "Cancelled",
+    "js"
+  ],
+  [
+    "Capital",
+    "js"
+  ],
+  [
+    "Capital + all remaining profit share",
+    "js"
+  ],
+  [
+    "Capital + the rest",
+    "js"
+  ],
+  [
+    "Capital back",
+    "js"
+  ],
+  [
+    "Challenge",
+    "js"
+  ],
+  [
+    "Challenges lost",
+    "js"
+  ],
+  [
+    "Challenges passed",
+    "js"
+  ],
+  [
+    "Change risk profile",
+    "js"
+  ],
+  [
+    "Channels followed",
+    "js"
+  ],
+  [
+    "Check your email and tap the button to create your password and open your FTM account. Your Affiliate page shows when your application is approved.",
+    "js"
+  ],
+  [
+    "Checked every hour.",
+    "js"
+  ],
+  [
+    "Checking for {} min",
+    "js"
+  ],
+  [
+    "Checking with your broker…",
+    "js"
+  ],
+  [
+    "Checking with your broker… ({} min)",
+    "js"
+  ],
+  [
+    "Checking…",
+    "js"
+  ],
+  [
+    "Choose a new password for your FTM account.",
+    "js"
+  ],
+  [
+    "Choose a nickname of 3 to 24 letters, digits, _ or -.",
+    "js"
+  ],
+  [
+    "Choose a password different from the current one.",
+    "js"
+  ],
+  [
+    "Choose a password of at least 8 characters. You can also keep logging in with an emailed code instead — setting one here is optional.",
+    "js"
+  ],
+  [
+    "Choose a plan",
+    "js"
+  ],
+  [
+    "Choose a plan first.",
+    "js"
+  ],
+  [
+    "Choose currency",
+    "js"
+  ],
+  [
+    "Choose how it trades",
+    "js"
+  ],
+  [
+    "Choose how you want to be paid.",
+    "js"
+  ],
+  [
+    "Choose how you want to pay.",
+    "js"
+  ],
+  [
+    "Choose the account",
+    "js"
+  ],
+  [
+    "Choose the month and the year.",
+    "js"
+  ],
+  [
+    "Choose your broker",
+    "js"
+  ],
+  [
+    "Choose your country",
+    "js"
+  ],
+  [
+    "Choose your name in My profile",
+    "js"
+  ],
+  [
+    "Client",
+    "js"
+  ],
+  [
+    "Close",
+    "js"
+  ],
+  [
+    "Close price",
+    "js"
+  ],
+  [
+    "Close requested. The trade disappears from this list once the broker confirms it.",
+    "js"
+  ],
+  [
+    "Close the calculator",
+    "js"
+  ],
+  [
+    "Close this trade now at the market price?",
+    "js"
+  ],
+  [
+    "Closing balance",
+    "js"
+  ],
+  [
+    "Code sent to",
+    "js"
+  ],
+  [
+    "Comment",
+    "js"
+  ],
+  [
+    "Comment on it",
+    "js"
+  ],
+  [
+    "Commission",
+    "js"
+  ],
+  [
+    "Commission waiting to be paid",
+    "js"
+  ],
+  [
+    "Compare",
+    "js"
+  ],
+  [
+    "Compare with…",
+    "js"
+  ],
+  [
+    "Confirm",
+    "js"
+  ],
+  [
+    "Confirm it is you",
+    "js"
+  ],
+  [
+    "Connect",
+    "js"
+  ],
+  [
+    "Connect a trading account",
+    "js"
+  ],
+  [
+    "Connect a trading account to see your figures here.",
+    "js"
+  ],
+  [
+    "Connect a trading account to take part in the leaderboard.",
+    "js"
+  ],
+  [
+    "Connected",
+    "js"
+  ],
+  [
+    "Connected, not trading",
+    "js"
+  ],
+  [
+    "Connecting",
+    "js"
+  ],
+  [
+    "Connecting your account. FTM MACHINE starts as soon as it is ready.",
+    "js"
+  ],
+  [
+    "Connecting...",
+    "js"
+  ],
+  [
+    "Connection hiccup. Check your signal and tap Log in again.",
+    "js"
+  ],
+  [
+    "Connection hiccup. Check your signal and try again.",
+    "js"
+  ],
+  [
+    "Connection needs attention. Open Accounts to see why.",
+    "js"
+  ],
+  [
+    "Conservative",
+    "js"
+  ],
+  [
+    "Contest account",
+    "js"
+  ],
+  [
+    "Continue",
+    "js"
+  ],
+  [
+    "Copied",
+    "js"
+  ],
+  [
+    "Copied by FTM",
+    "js"
+  ],
+  [
+    "Copy",
+    "js"
+  ],
+  [
+    "Copy this",
+    "js"
+  ],
+  [
+    "Copying is running again",
+    "js"
+  ],
+  [
+    "Could not change your password.",
+    "js"
+  ],
+  [
+    "Could not connect that account.",
+    "js"
+  ],
+  [
+    "Could not connect that account. Check the details and try again.",
+    "js"
+  ],
+  [
+    "Could not reach this device. Turn notifications off and on again.",
+    "js"
+  ],
+  [
+    "Could not remove that account.",
+    "js"
+  ],
+  [
+    "Could not send that.",
+    "js"
+  ],
+  [
+    "Could not turn on notifications. Please try again.",
+    "js"
+  ],
+  [
+    "Could not update that password.",
+    "js"
+  ],
+  [
+    "Could not update those details.",
+    "js"
+  ],
+  [
+    "Could not verify that code.",
+    "js"
+  ],
+  [
+    "Counted again every time you open this page.",
+    "js"
+  ],
+  [
+    "Country",
+    "js"
+  ],
+  [
+    "Create your account",
+    "js"
+  ],
+  [
+    "Credit",
+    "js"
+  ],
+  [
+    "Custom dates",
+    "js"
+  ],
+  [
+    "Customer",
+    "js"
+  ],
+  [
+    "Customer support",
+    "js"
+  ],
+  [
+    "Customers",
+    "js"
+  ],
+  [
+    "Customers can also type your code when they pay. It gives them 5% off their first payment.",
+    "js"
+  ],
+  [
+    "Customers who chose to appear, ranked by their return.",
+    "js"
+  ],
+  [
+    "Daily loss used",
+    "js"
+  ],
+  [
+    "Daily result",
+    "js"
+  ],
+  [
+    "Daily results",
+    "js"
+  ],
+  [
+    "Date",
+    "js"
+  ],
+  [
+    "Day",
+    "js"
+  ],
+  [
+    "Days since the last trade",
+    "js"
+  ],
+  [
+    "Days to recover",
+    "js"
+  ],
+  [
+    "Days traded",
+    "js"
+  ],
+  [
+    "Days without trading",
+    "js"
+  ],
+  [
+    "Dec",
+    "js"
+  ],
+  [
+    "December",
+    "js"
+  ],
+  [
+    "Delete",
+    "js"
+  ],
+  [
+    "Delete this comment?",
+    "js"
+  ],
+  [
+    "Delete this post?",
+    "js"
+  ],
+  [
+    "Demo account",
+    "js"
+  ],
+  [
+    "Deposited",
+    "js"
+  ],
+  [
+    "Depth",
+    "js"
+  ],
+  [
+    "Deriv and Exness are separate companies. FTM works with both as a partner.",
+    "js"
+  ],
+  [
+    "Details",
+    "js"
+  ],
+  [
+    "Dividend",
+    "js"
+  ],
+  [
+    "Dividends start when FTM income reaches {amount}.",
+    "js"
+  ],
+  [
+    "Dividends, tax & adjustments",
+    "js"
+  ],
+  [
+    "Done",
+    "js"
+  ],
+  [
+    "Done today",
+    "js"
+  ],
+  [
+    "Done. {} is now part of your FTM investment.",
+    "js"
+  ],
+  [
+    "Download",
+    "js"
+  ],
+  [
+    "Download your statement (PDF)",
+    "js"
+  ],
+  [
+    "Drawdown used",
+    "js"
+  ],
+  [
+    "Duration",
+    "js"
+  ],
+  [
+    "Each part keeps its own figures and its own rules. This page only adds them up.",
+    "js"
+  ],
+  [
+    "Earn 10% of every subscription payment of the people you bring to FTM, for as long as they stay subscribed.",
+    "js"
+  ],
+  [
+    "Earn 10% of every subscription payment of the people you bring to FTM.",
+    "js"
+  ],
+  [
+    "Earn daily",
+    "js"
+  ],
+  [
+    "Earn daily pays you for supporting our accounts, day by day.",
+    "js"
+  ],
+  [
+    "Earned",
+    "js"
+  ],
+  [
+    "Earned in total",
+    "js"
+  ],
+  [
+    "Earned today",
+    "js"
+  ],
+  [
+    "Edit",
+    "js"
+  ],
+  [
+    "Edited",
+    "js"
+  ],
+  [
+    "Eligible now",
+    "js"
+  ],
+  [
+    "Email",
+    "js"
+  ],
+  [
+    "Emails",
+    "js"
+  ],
+  [
+    "Emoji and stickers",
+    "js"
+  ],
+  [
+    "End",
+    "js"
+  ],
+  [
+    "End of year 5",
+    "js"
+  ],
+  [
+    "End of year {}",
+    "js"
+  ],
+  [
+    "Enter a valid email address.",
+    "js"
+  ],
+  [
+    "Enter at least 1,000€.",
+    "js"
+  ],
+  [
+    "Enter the amount you want to withdraw.",
+    "js"
+  ],
+  [
+    "Enter the amount you want.",
+    "js"
+  ],
+  [
+    "Enter the code from your email.",
+    "js"
+  ],
+  [
+    "Enter the email on your FTM account and we’ll send a link to reset your password, if that email has a subscription.",
+    "js"
+  ],
+  [
+    "Enter the email on your FTM account and we’ll send a link to reset your password.",
+    "js"
+  ],
+  [
+    "Enter your MT5 account number.",
+    "js"
+  ],
+  [
+    "Enter your MT5 account number. It is the 5 to 12 digit number your broker gave you.",
+    "js"
+  ],
+  [
+    "Enter your MT5 master password.",
+    "js"
+  ],
+  [
+    "Enter your MT5 master trading password.",
+    "js"
+  ],
+  [
+    "Enter your MT5 server.",
+    "js"
+  ],
+  [
+    "Enter your USDT wallet address.",
+    "js"
+  ],
+  [
+    "Enter your password to log in, or leave it blank and we’ll email you a 6-digit code.",
+    "js"
+  ],
+  [
+    "Enter your password.",
+    "js"
+  ],
+  [
+    "Enter your wallet address.",
+    "js"
+  ],
+  [
+    "Entry price",
+    "js"
+  ],
+  [
+    "Equity",
+    "js"
+  ],
+  [
+    "Every FTM video, and the people behind it.",
+    "js"
+  ],
+  [
+    "Every channel we are on is worth one star a day.",
+    "js"
+  ],
+  [
+    "Every closed trade of this account, counted the way MT5 counts them.",
+    "js"
+  ],
+  [
+    "Every day of this week stays open until Saturday 18:00.",
+    "js"
+  ],
+  [
+    "Every deposit and its dates.",
+    "js"
+  ],
+  [
+    "Every future market included",
+    "js"
+  ],
+  [
+    "Every other device is signed out. They need your password to log in again.",
+    "js"
+  ],
+  [
+    "Every result from FTM MACHINE here.",
+    "js"
+  ],
+  [
+    "Every trade FTM MACHINE made here.",
+    "js"
+  ],
+  [
+    "Everyone at FTM wishes you a wonderful day and a year full of good health, joy and growth.",
+    "js"
+  ],
+  [
+    "Everything FTM MACHINE has done on this account.",
+    "js"
+  ],
+  [
+    "Everything is restored. Your figures and leaderboard place are unchanged.",
+    "js"
+  ],
+  [
+    "Everything we published that day is done on this channel.",
+    "js"
+  ],
+  [
+    "Everything you have with FTM, in one place.",
+    "js"
+  ],
+  [
+    "Expired",
+    "js"
+  ],
+  [
+    "FTM MACHINE ACTIVATED",
+    "js"
+  ],
+  [
+    "FTM MACHINE does not trade this market yet. Its live chart appears here as soon as it does.",
+    "js"
+  ],
+  [
+    "FTM MACHINE engine",
+    "js"
+  ],
+  [
+    "FTM MACHINE for life",
+    "js"
+  ],
+  [
+    "FTM MACHINE found no trade that met its rules today, on any account. Days without a trade are normal: not trading is also a decision.",
+    "js"
+  ],
+  [
+    "FTM MACHINE is not running yet",
+    "js"
+  ],
+  [
+    "FTM MACHINE is now connected to account {}. It trades for you from the next signal.",
+    "js"
+  ],
+  [
+    "FTM MACHINE is running on no account",
+    "js"
+  ],
+  [
+    "FTM MACHINE is running on {}",
+    "js"
+  ],
+  [
+    "FTM MACHINE is trading",
+    "js"
+  ],
+  [
+    "FTM MACHINE is trading for you",
+    "js"
+  ],
+  [
+    "FTM MACHINE now trades for you from the next signal.",
+    "js"
+  ],
+  [
+    "FTM MACHINE stops trading on your accounts.",
+    "js"
+  ],
+  [
+    "FTM MACHINE trades a prop account for you.",
+    "js"
+  ],
+  [
+    "FTM MACHINE trades gold, forex, indices and crypto on your own account, around the clock. Your money stays with your broker. FTM only places the trades.",
+    "js"
+  ],
+  [
+    "FTM Support",
+    "js"
+  ],
+  [
+    "FTM affiliate programme",
+    "js"
+  ],
+  [
+    "FTM buys the account and FTM MACHINE trades it.",
+    "js"
+  ],
+  [
+    "FTM buys the account. You watch every trade and stop it whenever you want.",
+    "js"
+  ],
+  [
+    "FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.",
+    "js"
+  ],
+  [
+    "FTM checks the work on our own accounts. A step we cannot find is taken off again.",
+    "js"
+  ],
+  [
+    "FTM could not set up this account. Check your login details, then remove the account and add it again.",
+    "js"
+  ],
+  [
+    "FTM for people at work.",
+    "js"
+  ],
+  [
+    "FTM has already answered this note.",
+    "js"
+  ],
+  [
+    "FTM has emailed you a six-digit code. Type it to go on.",
+    "js"
+  ],
+  [
+    "FTM is briefly in maintenance. Try again in a few minutes.",
+    "js"
+  ],
+  [
+    "FTM is buying your account at the prop firm.",
+    "js"
+  ],
+  [
+    "FTM is logging in to your broker now.",
+    "js"
+  ],
+  [
+    "FTM master account",
+    "js"
+  ],
+  [
+    "FTM master prices (IC Markets, bid)",
+    "js"
+  ],
+  [
+    "FTM may end the partnership if these rules are broken.",
+    "js"
+  ],
+  [
+    "FTM notifications are on",
+    "js"
+  ],
+  [
+    "FTM pays every commission in USDT (cryptocurrency). Choose the network your wallet uses: a wrong network can lose the payment.",
+    "js"
+  ],
+  [
+    "FTM pays every commission in USDT or Bitcoin. Choose the network your wallet uses: a wrong network can lose the payment.",
+    "js"
+  ],
+  [
+    "FTM pays in Bitcoin and USDT only.",
+    "js"
+  ],
+  [
+    "FTM pays this to you",
+    "js"
+  ],
+  [
+    "FTM prop is for members who already run FTM.",
+    "js"
+  ],
+  [
+    "FTM published nothing today, so there is no star to earn. The day does not count against you.",
+    "js"
+  ],
+  [
+    "FTM puts up the same amount every day and shares it between every star earned that day.",
+    "js"
+  ],
+  [
+    "FTM requires a hedging account; please open one with your broker and connect that.",
+    "js"
+  ],
+  [
+    "FTM revenue",
+    "js"
+  ],
+  [
+    "FTM shares",
+    "js"
+  ],
+  [
+    "FTM staff",
+    "js"
+  ],
+  [
+    "FTM staff pay starts when FTM revenue reaches {amount}.",
+    "js"
+  ],
+  [
+    "FTM subscriber",
+    "js"
+  ],
+  [
+    "FTM trades",
+    "js"
+  ],
+  [
+    "FTM — Automated trading that follows the market, not the mood.",
+    "js"
+  ],
+  [
+    "FTM — Follow The Market | Automated trading on your own account",
+    "js"
+  ],
+  [
+    "Face ID could not be turned on. Please try again.",
+    "js"
+  ],
+  [
+    "Face ID does not work inside this app. Open ftmwealthnation.com in your phone's browser (Safari or Chrome), log in, and turn it on there.",
+    "js"
+  ],
+  [
+    "Face ID login did not work. Log in with your email instead.",
+    "js"
+  ],
+  [
+    "Face ID login is off.",
+    "js"
+  ],
+  [
+    "Face ID login is on for this device.",
+    "js"
+  ],
+  [
+    "Face ID was cancelled or timed out. Tap the button to try again.",
+    "js"
+  ],
+  [
+    "Face ID was cancelled. Tap Turn on to try again.",
+    "js"
+  ],
+  [
+    "Feb",
+    "js"
+  ],
+  [
+    "February",
+    "js"
+  ],
+  [
+    "Figures come straight from the FTM engine.",
+    "js"
+  ],
+  [
+    "Find people to chat with",
+    "js"
+  ],
+  [
+    "Finish a channel and its star is yours.",
+    "js"
+  ],
+  [
+    "Finish a channel and its star is yours. All of a day’s stars pay the full {rate}.",
+    "js"
+  ],
+  [
+    "Finish every step on a channel and its star is yours.",
+    "js"
+  ],
+  [
+    "Finish the video before this one first.",
+    "js"
+  ],
+  [
+    "First, an FTM account",
+    "js"
+  ],
+  [
+    "Five quick questions so FTM can serve you better.",
+    "js"
+  ],
+  [
+    "Floating",
+    "js"
+  ],
+  [
+    "Follow",
+    "js"
+  ],
+  [
+    "Follow people to build your feed.",
+    "js"
+  ],
+  [
+    "Follow, like and share each one. We note every account you follow, so we know who to pay.",
+    "js"
+  ],
+  [
+    "Following",
+    "js"
+  ],
+  [
+    "Follows you",
+    "js"
+  ],
+  [
+    "For your safety, we email you a link to change your password. Open it on any device and choose your new password there.",
+    "js"
+  ],
+  [
+    "For your security you were signed out. Log in again.",
+    "js"
+  ],
+  [
+    "Founding member",
+    "js"
+  ],
+  [
+    "From 13 months you can withdraw up to 20% of the amount you invested each year, from your profit share. At the end of the contract you receive your profit share minus what you withdrew, plus your deposit. If you withdraw nothing, you receive it all.",
+    "js"
+  ],
+  [
+    "From FTM",
+    "js"
+  ],
+  [
+    "From the FTM Community",
+    "js"
+  ],
+  [
+    "From the day you joined to",
+    "js"
+  ],
+  [
+    "From the high on",
+    "js"
+  ],
+  [
+    "From year 5, the rest: {}",
+    "js"
+  ],
+  [
+    "From your investment",
+    "js"
+  ],
+  [
+    "From your trading account",
+    "js"
+  ],
+  [
+    "Full name",
+    "js"
+  ],
+  [
+    "Funded",
+    "js"
+  ],
+  [
+    "Funded account",
+    "js"
+  ],
+  [
+    "Funded account run for you. The capital is FTM’s.",
+    "js"
+  ],
+  [
+    "Funded accounts lost",
+    "js"
+  ],
+  [
+    "Generated",
+    "js"
+  ],
+  [
+    "Gestures",
+    "js"
+  ],
+  [
+    "Get FTM notifications on your phone",
+    "js"
+  ],
+  [
+    "Get a notification on this device for:",
+    "js"
+  ],
+  [
+    "Gold",
+    "js"
+  ],
+  [
+    "Good market days can come at any moment.",
+    "js"
+  ],
+  [
+    "Growth",
+    "js"
+  ],
+  [
+    "HK50",
+    "js"
+  ],
+  [
+    "Half of the return, on your deposits",
+    "js"
+  ],
+  [
+    "Happy birthday from FTM",
+    "js"
+  ],
+  [
+    "Happy birthday, {}!",
+    "js"
+  ],
+  [
+    "Healthy",
+    "js"
+  ],
+  [
+    "Held until FTM grows",
+    "js"
+  ],
+  [
+    "Hidden",
+    "js"
+  ],
+  [
+    "Hide password",
+    "js"
+  ],
+  [
+    "How every month and every market has performed.",
+    "js"
+  ],
+  [
+    "How many people follow you?",
+    "js"
+  ],
+  [
+    "How often",
+    "js"
+  ],
+  [
+    "How the FTM account has grown.",
+    "js"
+  ],
+  [
+    "How the closed trades are spread across markets.",
+    "js"
+  ],
+  [
+    "How your founding share is counted",
+    "js"
+  ],
+  [
+    "How your investment is doing.",
+    "js"
+  ],
+  [
+    "How your prop account is trading.",
+    "js"
+  ],
+  [
+    "I could not hear that. Please try again or type your question.",
+    "js"
+  ],
+  [
+    "I did it",
+    "js"
+  ],
+  [
+    "I understand that Growth uses larger trades and larger swings.",
+    "js"
+  ],
+  [
+    "I use FTM. Create an account and watch it trade live:",
+    "js"
+  ],
+  [
+    "I will never promise profits or income, I will say that I am an FTM affiliate, and I will not run paid ads on the FTM name.",
+    "js"
+  ],
+  [
+    "If the account does not pass, or the prop firm closes it, the subscription is not returned.",
+    "js"
+  ],
+  [
+    "If you do not renew:",
+    "js"
+  ],
+  [
+    "If {} has an FTM account, we’ve sent a link to reset the password. Check your inbox.",
+    "js"
+  ],
+  [
+    "In months 13, 25, 37 and 49, 20% of your profit share unlocks. Unlocked amounts stay available until you take them. At the end of year 5 you receive your capital and all remaining profit share. If you withdraw nothing, you receive it all then.",
+    "js"
+  ],
+  [
+    "In year 2: {}",
+    "js"
+  ],
+  [
+    "Income",
+    "js"
+  ],
+  [
+    "Income sources",
+    "js"
+  ],
+  [
+    "Initial deposit",
+    "js"
+  ],
+  [
+    "Insufficient funds. Nothing can be withdrawn yet.",
+    "js"
+  ],
+  [
+    "Insufficient funds. You can withdraw up to {} right now.",
+    "js"
+  ],
+  [
+    "Interest",
+    "js"
+  ],
+  [
+    "Invest instead of withdrawing",
+    "js"
+  ],
+  [
+    "Invest your payable commission in FTM instead of a USDT payout?",
+    "js"
+  ],
+  [
+    "Invest your payable commission in FTM instead of a payout?",
+    "js"
+  ],
+  [
+    "Invest {} in FTM",
+    "js"
+  ],
+  [
+    "Invested",
+    "js"
+  ],
+  [
+    "Invested in FTM",
+    "js"
+  ],
+  [
+    "Investment",
+    "js"
+  ],
+  [
+    "Investment received. Welcome aboard!",
+    "js"
+  ],
+  [
+    "Investments",
+    "js"
+  ],
+  [
+    "Is it really FTM?",
+    "js"
+  ],
+  [
+    "It is counted again every time somebody is added, so the founding members always come to {pot}% together.",
+    "js"
+  ],
+  [
+    "It takes effect when your account is funded.",
+    "js"
+  ],
+  [
+    "Jan",
+    "js"
+  ],
+  [
+    "January",
+    "js"
+  ],
+  [
+    "Jul",
+    "js"
+  ],
+  [
+    "July",
+    "js"
+  ],
+  [
+    "Jun",
+    "js"
+  ],
+  [
+    "June",
+    "js"
+  ],
+  [
+    "Just now",
+    "js"
+  ],
+  [
+    "Keep my money working",
+    "js"
+  ],
+  [
+    "Keep trading",
+    "js"
+  ],
+  [
+    "Know Your Customer",
+    "js"
+  ],
+  [
+    "Largest closed trade",
+    "js"
+  ],
+  [
+    "Last 24 hours",
+    "js"
+  ],
+  [
+    "Last 7 days",
+    "js"
+  ],
+  [
+    "Last active {}",
+    "js"
+  ],
+  [
+    "Last check:",
+    "js"
+  ],
+  [
+    "Last month",
+    "js"
+  ],
+  [
+    "Last price",
+    "js"
+  ],
+  [
+    "Last trade",
+    "js"
+  ],
+  [
+    "Last trading day",
+    "js"
+  ],
+  [
+    "Last updated {}",
+    "js"
+  ],
+  [
+    "Last week",
+    "js"
+  ],
+  [
+    "Last year",
+    "js"
+  ],
+  [
+    "Leaderboard",
+    "js"
+  ],
+  [
+    "Leaderboard moves",
+    "js"
+  ],
+  [
+    "Leaderboard rank",
+    "js"
+  ],
+  [
+    "Leave a comment on the post first.",
+    "js"
+  ],
+  [
+    "Less",
+    "js"
+  ],
+  [
+    "Letter from FTM",
+    "js"
+  ],
+  [
+    "Lifetime",
+    "js"
+  ],
+  [
+    "Like",
+    "js"
+  ],
+  [
+    "Like it",
+    "js"
+  ],
+  [
+    "Like it on the post first.",
+    "js"
+  ],
+  [
+    "Like, comment, share and repost while you are there.",
+    "js"
+  ],
+  [
+    "Likes and comments",
+    "js"
+  ],
+  [
+    "Link copied",
+    "js"
+  ],
+  [
+    "Link copied.",
+    "js"
+  ],
+  [
+    "Link copied. Paste it in your Instagram story or bio.",
+    "js"
+  ],
+  [
+    "Link visits",
+    "js"
+  ],
+  [
+    "Linking a trading account is for subscribers. Upgrade to a plan to let FTM MACHINE trade for you.",
+    "js"
+  ],
+  [
+    "Live",
+    "js"
+  ],
+  [
+    "Live prices for this market come from FTM’s trading terminal and appear here as soon as the price feed is connected.",
+    "js"
+  ],
+  [
+    "Live · Binance (BTC/USDT)",
+    "js"
+  ],
+  [
+    "Live · FTM trading terminal",
+    "js"
+  ],
+  [
+    "Loading exchange rates…",
+    "js"
+  ],
+  [
+    "Loading prices…",
+    "js"
+  ],
+  [
+    "Loading the leaderboard…",
+    "js"
+  ],
+  [
+    "Loading your conversation…",
+    "js"
+  ],
+  [
+    "Log in and accounts",
+    "js"
+  ],
+  [
+    "Log in only on this website.",
+    "js"
+  ],
+  [
+    "Log in to change your photo.",
+    "js"
+  ],
+  [
+    "Log in to chat with FTM support",
+    "js"
+  ],
+  [
+    "Log in to save your answers.",
+    "js"
+  ],
+  [
+    "Log in with the email on your FTM account. We’ll email you a code.",
+    "js"
+  ],
+  [
+    "Long trades, won",
+    "js"
+  ],
+  [
+    "Longest pause (days)",
+    "js"
+  ],
+  [
+    "Longest trade",
+    "js"
+  ],
+  [
+    "Losing days",
+    "js"
+  ],
+  [
+    "Losing trades",
+    "js"
+  ],
+  [
+    "Losing weeks",
+    "js"
+  ],
+  [
+    "Loss days are part of the plan. The real profit is in the long term, not in one day.",
+    "js"
+  ],
+  [
+    "Lowest balance",
+    "js"
+  ],
+  [
+    "Lowest point",
+    "js"
+  ],
+  [
+    "MT5 account",
+    "js"
+  ],
+  [
+    "Mar",
+    "js"
+  ],
+  [
+    "March",
+    "js"
+  ],
+  [
+    "Market closed",
+    "js"
+  ],
+  [
+    "Markets traded",
+    "js"
+  ],
+  [
+    "Master affiliate",
+    "js"
+  ],
+  [
+    "Master, view only",
+    "js"
+  ],
+  [
+    "May",
+    "js"
+  ],
+  [
+    "Meet other people running FTM MACHINE.",
+    "js"
+  ],
+  [
+    "Meet other traders running FTM MACHINE.",
+    "js"
+  ],
+  [
+    "Member since",
+    "js"
+  ],
+  [
+    "Members appear here as soon as they switch on Show me in the community.",
+    "js"
+  ],
+  [
+    "Message deleted",
+    "js"
+  ],
+  [
+    "Message removed",
+    "js"
+  ],
+  [
+    "Messages, new followers, trades closed in profit and leaderboard moves.",
+    "js"
+  ],
+  [
+    "Messaging is for subscribers. You can browse for now.",
+    "js"
+  ],
+  [
+    "Money & markets",
+    "js"
+  ],
+  [
+    "Money in the account after every closed trade, deposit and withdrawal. Open trades are not included.",
+    "js"
+  ],
+  [
+    "Month",
+    "js"
+  ],
+  [
+    "Month {}",
+    "js"
+  ],
+  [
+    "Monthly",
+    "js"
+  ],
+  [
+    "Monthly result",
+    "js"
+  ],
+  [
+    "Monthly statement",
+    "js"
+  ],
+  [
+    "Months in profit",
+    "js"
+  ],
+  [
+    "Months on FTM",
+    "js"
+  ],
+  [
+    "More",
+    "js"
+  ],
+  [
+    "More options",
+    "js"
+  ],
+  [
+    "More than 3 days",
+    "js"
+  ],
+  [
+    "Most losses in a row",
+    "js"
+  ],
+  [
+    "Most traded",
+    "js"
+  ],
+  [
+    "Most traded market",
+    "js"
+  ],
+  [
+    "Most trades",
+    "js"
+  ],
+  [
+    "Most trades in one day",
+    "js"
+  ],
+  [
+    "Most wins in a row",
+    "js"
+  ],
+  [
+    "My own trades",
+    "js"
+  ],
+  [
+    "Name and visibility",
+    "js"
+  ],
+  [
+    "Names with FTM, admin or support are reserved. Please choose another.",
+    "js"
+  ],
+  [
+    "Network",
+    "js"
+  ],
+  [
+    "Never",
+    "js"
+  ],
+  [
+    "Never expires",
+    "js"
+  ],
+  [
+    "Never pay again",
+    "js"
+  ],
+  [
+    "Never promise profits, income or guaranteed results.",
+    "js"
+  ],
+  [
+    "Never share your passwords or login codes with anyone, even someone who says they work for FTM.",
+    "js"
+  ],
+  [
+    "New follower",
+    "js"
+  ],
+  [
+    "New followers",
+    "js"
+  ],
+  [
+    "New like",
+    "js"
+  ],
+  [
+    "New message from {}",
+    "js"
+  ],
+  [
+    "Next change:",
+    "js"
+  ],
+  [
+    "Next to the FTM master account",
+    "js"
+  ],
+  [
+    "Next unlock",
+    "js"
+  ],
+  [
+    "Next unlock: {}",
+    "js"
+  ],
+  [
+    "Next withdrawal window",
+    "js"
+  ],
+  [
+    "Next withdrawal window: {}",
+    "js"
+  ],
+  [
+    "Nickname",
+    "js"
+  ],
+  [
+    "No account",
+    "js"
+  ],
+  [
+    "No account connected",
+    "js"
+  ],
+  [
+    "No active plan",
+    "js"
+  ],
+  [
+    "No activity yet.",
+    "js"
+  ],
+  [
+    "No closed trades",
+    "js"
+  ],
+  [
+    "No closed trades from this account yet · last updated {}",
+    "js"
+  ],
+  [
+    "No closed trades from this account yet.",
+    "js"
+  ],
+  [
+    "No closed trades in this period.",
+    "js"
+  ],
+  [
+    "No commissions in this period.",
+    "js"
+  ],
+  [
+    "No commissions yet. Share your link to get started.",
+    "js"
+  ],
+  [
+    "No country found",
+    "js"
+  ],
+  [
+    "No data",
+    "js"
+  ],
+  [
+    "No match",
+    "js"
+  ],
+  [
+    "No messages yet",
+    "js"
+  ],
+  [
+    "No new results are added to your statistics, calendar and statements.",
+    "js"
+  ],
+  [
+    "No notifications yet.",
+    "js"
+  ],
+  [
+    "No one is on this board yet. A customer appears after {} closed trades in the period.",
+    "js"
+  ],
+  [
+    "No other members are visible yet.",
+    "js"
+  ],
+  [
+    "No paid ads on the FTM name, and no buying through your own link.",
+    "js"
+  ],
+  [
+    "No posts yet.",
+    "js"
+  ],
+  [
+    "No problems found",
+    "js"
+  ],
+  [
+    "No subscription",
+    "js"
+  ],
+  [
+    "No trades",
+    "js"
+  ],
+  [
+    "No trades closed in this period.",
+    "js"
+  ],
+  [
+    "No trades closed this day.",
+    "js"
+  ],
+  [
+    "No trades closed yet.",
+    "js"
+  ],
+  [
+    "None on this login",
+    "js"
+  ],
+  [
+    "Not available for trading",
+    "js"
+  ],
+  [
+    "Not checked",
+    "js"
+  ],
+  [
+    "Not connected",
+    "js"
+  ],
+  [
+    "Not sent. Tap to try again.",
+    "js"
+  ],
+  [
+    "Not set yet",
+    "js"
+  ],
+  [
+    "Not sure, or seen a fake FTM page or account? Tell us before you act.",
+    "js"
+  ],
+  [
+    "Not yet",
+    "js"
+  ],
+  [
+    "Nothing can be withdrawn yet.",
+    "js"
+  ],
+  [
+    "Nothing eligible yet",
+    "js"
+  ],
+  [
+    "Nothing here yet.",
+    "js"
+  ],
+  [
+    "Nothing here yet. Start FTM MACHINE, invest, take a prop account or become an affiliate, and it all appears here.",
+    "js"
+  ],
+  [
+    "Nothing is ready to take out yet.",
+    "js"
+  ],
+  [
+    "Nothing is waiting for you here yet.",
+    "js"
+  ],
+  [
+    "Nothing to type. One tap and your application is with FTM.",
+    "js"
+  ],
+  [
+    "Nothing to withdraw yet",
+    "js"
+  ],
+  [
+    "Nothing yet",
+    "js"
+  ],
+  [
+    "Notifications are blocked in this browser. Allow them in the browser's site settings, then try again.",
+    "js"
+  ],
+  [
+    "Notifications are off for this device.",
+    "js"
+  ],
+  [
+    "Notifications are on for this device.",
+    "js"
+  ],
+  [
+    "Nov",
+    "js"
+  ],
+  [
+    "November",
+    "js"
+  ],
+  [
+    "Now at its highest balance",
+    "js"
+  ],
+  [
+    "Now do these on the post",
+    "js"
+  ],
+  [
+    "Now do these on {net}, then tap each one.",
+    "js"
+  ],
+  [
+    "Now {}% below its highest balance",
+    "js"
+  ],
+  [
+    "Number of closed trades. Profit factor is money won divided by money lost.",
+    "js"
+  ],
+  [
+    "Oct",
+    "js"
+  ],
+  [
+    "October",
+    "js"
+  ],
+  [
+    "Official",
+    "js"
+  ],
+  [
+    "Offline",
+    "js"
+  ],
+  [
+    "On Deriv: use the MT5 server name shown next to your MT5 account in Trader's Hub, and your MT5 password (not your Deriv login password).",
+    "js"
+  ],
+  [
+    "On iPhone: tap the Share button, then “Add to Home Screen”. Open FTM from your Home Screen and turn on notifications here.",
+    "js"
+  ],
+  [
+    "On its own page",
+    "js"
+  ],
+  [
+    "On its way. FTM sends it to that wallet.",
+    "js"
+  ],
+  [
+    "On your first withdrawal, a fifth of your half opens your own FTM trading account, pays its first year of auto trading and is deposited on it to trade.",
+    "js"
+  ],
+  [
+    "Once a year, in months 13, 25, 37 and 49, you can withdraw 20% of the profit share you have built up. At the end of year 5 you receive your capital and all remaining profit share. If you withdraw nothing, you receive it all then.",
+    "js"
+  ],
+  [
+    "One moment…",
+    "js"
+  ],
+  [
+    "One month after your plan ends you are logged out until you renew.",
+    "js"
+  ],
+  [
+    "One tap and your place is open. Today already counts.",
+    "js"
+  ],
+  [
+    "One trade closed this day.",
+    "js"
+  ],
+  [
+    "One trade closed this week.",
+    "js"
+  ],
+  [
+    "One trade is still open on your account. It is counted on the day it closes.",
+    "js"
+  ],
+  [
+    "Online now",
+    "js"
+  ],
+  [
+    "Only so FTM can find your comment faster. You can leave every box empty.",
+    "js"
+  ],
+  [
+    "Open",
+    "js"
+  ],
+  [
+    "Open account with Deriv",
+    "js"
+  ],
+  [
+    "Open account with Exness",
+    "js"
+  ],
+  [
+    "Open an MT5 account with one of our partner brokers, then come back and connect it in your client area.",
+    "js"
+  ],
+  [
+    "Open in the Community",
+    "js"
+  ],
+  [
+    "Open it in FTM Community",
+    "js"
+  ],
+  [
+    "Open my email",
+    "js"
+  ],
+  [
+    "Open now",
+    "js"
+  ],
+  [
+    "Open performance",
+    "js"
+  ],
+  [
+    "Open profile in Community",
+    "js"
+  ],
+  [
+    "Open the calculator",
+    "js"
+  ],
+  [
+    "Open the full test",
+    "js"
+  ],
+  [
+    "Open the menu ⋮ next to your account and choose Trade on this account.",
+    "js"
+  ],
+  [
+    "Open the post on {}",
+    "js"
+  ],
+  [
+    "Open trades now",
+    "js"
+  ],
+  [
+    "Open your FTM account",
+    "js"
+  ],
+  [
+    "Opening balance",
+    "js"
+  ],
+  [
+    "Opens in a few minutes",
+    "js"
+  ],
+  [
+    "Opens your FTM account",
+    "js"
+  ],
+  [
+    "Option {}",
+    "js"
+  ],
+  [
+    "Or type the code from that email here. You stay on this page.",
+    "js"
+  ],
+  [
+    "Other",
+    "js"
+  ],
+  [
+    "Our films and every Short.",
+    "js"
+  ],
+  [
+    "Our own feed. Every FTM post, and the people running it.",
+    "js"
+  ],
+  [
+    "Our {} address is coming. This channel opens shortly.",
+    "js"
+  ],
+  [
+    "Over 100,000",
+    "js"
+  ],
+  [
+    "Own a part of FTM.",
+    "js"
+  ],
+  [
+    "Own trades",
+    "js"
+  ],
+  [
+    "Paid",
+    "js"
+  ],
+  [
+    "Paid at the end of year {}: capital + profit share",
+    "js"
+  ],
+  [
+    "Paid every day",
+    "js"
+  ],
+  [
+    "Paid out",
+    "js"
+  ],
+  [
+    "Paid out at the end of year 5",
+    "js"
+  ],
+  [
+    "Paid out when our channels start earning.",
+    "js"
+  ],
+  [
+    "Paid so far",
+    "js"
+  ],
+  [
+    "Paid to you",
+    "js"
+  ],
+  [
+    "Paid until {}",
+    "js"
+  ],
+  [
+    "Partner broker",
+    "js"
+  ],
+  [
+    "Password set. Use it next time you log in. You can change it any time with Change password.",
+    "js"
+  ],
+  [
+    "Password set. You can use it next time, or keep logging in with an emailed code.",
+    "js"
+  ],
+  [
+    "Pause and close all trades",
+    "js"
+  ],
+  [
+    "Pause trading",
+    "js"
+  ],
+  [
+    "Pause trading and close all open trades on this account now?",
+    "js"
+  ],
+  [
+    "Pause trading on this account? FTM MACHINE stops opening new trades on it.",
+    "js"
+  ],
+  [
+    "Paused",
+    "js"
+  ],
+  [
+    "Pausing is not available yet. To pause trading on your account right now, contact FTM support and we will handle it manually.",
+    "js"
+  ],
+  [
+    "Pay me in",
+    "js"
+  ],
+  [
+    "Pay with Bitcoin",
+    "js"
+  ],
+  [
+    "PayPal email",
+    "js"
+  ],
+  [
+    "Payable",
+    "js"
+  ],
+  [
+    "Payable from",
+    "js"
+  ],
+  [
+    "Payable now",
+    "js"
+  ],
+  [
+    "Payment",
+    "js"
+  ],
+  [
+    "Payment overdue",
+    "js"
+  ],
+  [
+    "Payment received",
+    "js"
+  ],
+  [
+    "Payment received.",
+    "js"
+  ],
+  [
+    "Payment received. Activating your plan…",
+    "js"
+  ],
+  [
+    "Payments",
+    "js"
+  ],
+  [
+    "Payments in Bitcoin are final. Send only Bitcoin on the Bitcoin network.",
+    "js"
+  ],
+  [
+    "Payout",
+    "js"
+  ],
+  [
+    "Payout details",
+    "js"
+  ],
+  [
+    "Payout method",
+    "js"
+  ],
+  [
+    "Payout wallet",
+    "js"
+  ],
+  [
+    "Payouts and dividends",
+    "js"
+  ],
+  [
+    "Pending",
+    "js"
+  ],
+  [
+    "Pending commissions become payable 30 days after the payment. We pay every month from €50.",
+    "js"
+  ],
+  [
+    "Per year (average)",
+    "js"
+  ],
+  [
+    "Period",
+    "js"
+  ],
+  [
+    "Phone notifications",
+    "js"
+  ],
+  [
+    "Photo removed.",
+    "js"
+  ],
+  [
+    "Photo saved and caption copied. Open Instagram and post it from your gallery.",
+    "js"
+  ],
+  [
+    "Photo saved.",
+    "js"
+  ],
+  [
+    "Photo updated.",
+    "js"
+  ],
+  [
+    "Pick a conversation",
+    "js"
+  ],
+  [
+    "Pick or type your MT5 server first. It must match your account exactly.",
+    "js"
+  ],
+  [
+    "Pin",
+    "js"
+  ],
+  [
+    "Pinned",
+    "js"
+  ],
+  [
+    "Places",
+    "js"
+  ],
+  [
+    "Places are limited. FTM opens each place by hand, and your first day counts from the day we open it.",
+    "js"
+  ],
+  [
+    "Places your money is",
+    "js"
+  ],
+  [
+    "Plan active",
+    "js"
+  ],
+  [
+    "Plan status: {}. Paid until {}. Your payment receipts are emailed to you by Stripe.",
+    "js"
+  ],
+  [
+    "Plan status: {}. Your payment receipts are emailed to you by Stripe.",
+    "js"
+  ],
+  [
+    "Plan: {}. Your payment receipts are emailed to you by Stripe.",
+    "js"
+  ],
+  [
+    "Platform maintenance",
+    "js"
+  ],
+  [
+    "Play",
+    "js"
+  ],
+  [
+    "Please accept the affiliate rules.",
+    "js"
+  ],
+  [
+    "Please check your answers and try again.",
+    "js"
+  ],
+  [
+    "Please enter a valid email address.",
+    "js"
+  ],
+  [
+    "Please enter your name.",
+    "js"
+  ],
+  [
+    "Popular",
+    "js"
+  ],
+  [
+    "Posts",
+    "js"
+  ],
+  [
+    "Posts by",
+    "js"
+  ],
+  [
+    "Preview only. In your live client area this request goes to FTM.",
+    "js"
+  ],
+  [
+    "Price history for the markets FTM MACHINE trades.",
+    "js"
+  ],
+  [
+    "Price locked, about 33€ a month",
+    "js"
+  ],
+  [
+    "Prices delayed",
+    "js"
+  ],
+  [
+    "Principal shareholder",
+    "js"
+  ],
+  [
+    "Problems in the last 14 days",
+    "js"
+  ],
+  [
+    "Profit and loss for every day, week and month.",
+    "js"
+  ],
+  [
+    "Profit days / loss days",
+    "js"
+  ],
+  [
+    "Profit factor",
+    "js"
+  ],
+  [
+    "Profit is shared 50/50 after the prop firm takes its cut. FTM earns only when the account earns.",
+    "js"
+  ],
+  [
+    "Profit or loss of all trades closed since 1 January, after costs.",
+    "js"
+  ],
+  [
+    "Profitable months",
+    "js"
+  ],
+  [
+    "Profits grow on top of profits when they stay in the account.",
+    "js"
+  ],
+  [
+    "Prop Balanced",
+    "js"
+  ],
+  [
+    "Prop Conservative",
+    "js"
+  ],
+  [
+    "Prop Growth",
+    "js"
+  ],
+  [
+    "Public shareholder",
+    "js"
+  ],
+  [
+    "Put your payable commission into your FTM investment instead of a USDT payout. It is added to your Investment page at once.",
+    "js"
+  ],
+  [
+    "Put your payable commission into your FTM investment instead of a payout. It is added to your Investment page at once.",
+    "js"
+  ],
+  [
+    "Questions? Write to ftmwebnation@gmail.com.",
+    "js"
+  ],
+  [
+    "Ranked after 3 trades in the month",
+    "js"
+  ],
+  [
+    "Ranked after 3 trades this month",
+    "js"
+  ],
+  [
+    "React",
+    "js"
+  ],
+  [
+    "Read",
+    "js"
+  ],
+  [
+    "Real account",
+    "js"
+  ],
+  [
+    "Recent",
+    "js"
+  ],
+  [
+    "Reels, stories and the day's results.",
+    "js"
+  ],
+  [
+    "Reference",
+    "js"
+  ],
+  [
+    "Refreshing…",
+    "js"
+  ],
+  [
+    "Remove",
+    "js"
+  ],
+  [
+    "Remove photo",
+    "js"
+  ],
+  [
+    "Remove this account? FTM will stop copying trades to it and delete the saved password. Its trade history will no longer appear here.",
+    "js"
+  ],
+  [
+    "Remove this message for everyone?",
+    "js"
+  ],
+  [
+    "Removing…",
+    "js"
+  ],
+  [
+    "Renew before then to keep FTM MACHINE trading for you without a break.",
+    "js"
+  ],
+  [
+    "Renew now",
+    "js"
+  ],
+  [
+    "Renew subscription",
+    "js"
+  ],
+  [
+    "Renew with the same email address and everything continues where it stopped: your accounts, history and settings stay as they are.",
+    "js"
+  ],
+  [
+    "Reply",
+    "js"
+  ],
+  [
+    "Report",
+    "js"
+  ],
+  [
+    "Repost it",
+    "js"
+  ],
+  [
+    "Request received. FTM confirms it and pays it to you.",
+    "js"
+  ],
+  [
+    "Request received. In the live client area this goes to the FTM team for approval and payment.",
+    "js"
+  ],
+  [
+    "Reset your password",
+    "js"
+  ],
+  [
+    "Result",
+    "js"
+  ],
+  [
+    "Results the moment they land.",
+    "js"
+  ],
+  [
+    "Resume trading",
+    "js"
+  ],
+  [
+    "Return",
+    "js"
+  ],
+  [
+    "Risk profile",
+    "js"
+  ],
+  [
+    "Risky",
+    "js"
+  ],
+  [
+    "Rules and events",
+    "js"
+  ],
+  [
+    "Running",
+    "js"
+  ],
+  [
+    "Running balance",
+    "js"
+  ],
+  [
+    "Running costs",
+    "js"
+  ],
+  [
+    "Salary",
+    "js"
+  ],
+  [
+    "Save",
+    "js"
+  ],
+  [
+    "Save my USDT wallet",
+    "js"
+  ],
+  [
+    "Save my usernames",
+    "js"
+  ],
+  [
+    "Save my wallet",
+    "js"
+  ],
+  [
+    "Save payout details",
+    "js"
+  ],
+  [
+    "Save to your phone",
+    "js"
+  ],
+  [
+    "Save your community profile first (My profile).",
+    "js"
+  ],
+  [
+    "Saved",
+    "js"
+  ],
+  [
+    "Saved.",
+    "js"
+  ],
+  [
+    "Saved. You appear on the board at its next update.",
+    "js"
+  ],
+  [
+    "Saved. You are no longer shown on the board.",
+    "js"
+  ],
+  [
+    "Saved. You can finish the rest any time.",
+    "js"
+  ],
+  [
+    "Saving…",
+    "js"
+  ],
+  [
+    "Search currency",
+    "js"
+  ],
+  [
+    "Seen",
+    "js"
+  ],
+  [
+    "Selling signals or account management is not allowed in FTM Community.",
+    "js"
+  ],
+  [
+    "Send",
+    "js"
+  ],
+  [
+    "Send a test notification",
+    "js"
+  ],
+  [
+    "Send my request",
+    "js"
+  ],
+  [
+    "Send reset link",
+    "js"
+  ],
+  [
+    "Send the email again",
+    "js"
+  ],
+  [
+    "Send the exact amount in Bitcoin to this address:",
+    "js"
+  ],
+  [
+    "Sending your email…",
+    "js"
+  ],
+  [
+    "Sending your request…",
+    "js"
+  ],
+  [
+    "Sending…",
+    "js"
+  ],
+  [
+    "Sent. It can take up to a minute to arrive.",
+    "js"
+  ],
+  [
+    "Sep",
+    "js"
+  ],
+  [
+    "September",
+    "js"
+  ],
+  [
+    "Service status",
+    "js"
+  ],
+  [
+    "Set a password for next time",
+    "js"
+  ],
+  [
+    "Set your password",
+    "js"
+  ],
+  [
+    "Sets how big the funded account trades. Conservative smallest, Growth largest.",
+    "js"
+  ],
+  [
+    "Share",
+    "js"
+  ],
+  [
+    "Share it",
+    "js"
+  ],
+  [
+    "Share number",
+    "js"
+  ],
+  [
+    "Share of closed trades that ended in profit.",
+    "js"
+  ],
+  [
+    "Share on WhatsApp",
+    "js"
+  ],
+  [
+    "Shareholders portion",
+    "js"
+  ],
+  [
+    "Shares worth",
+    "js"
+  ],
+  [
+    "Short trades, won",
+    "js"
+  ],
+  [
+    "Short videos. One idea at a time.",
+    "js"
+  ],
+  [
+    "Shortest trade",
+    "js"
+  ],
+  [
+    "Show me in the community",
+    "js"
+  ],
+  [
+    "Show me on the leaderboard",
+    "js"
+  ],
+  [
+    "Sign in again, then send it.",
+    "js"
+  ],
+  [
+    "Sign out all other devices",
+    "js"
+  ],
+  [
+    "Since joining",
+    "js"
+  ],
+  [
+    "Since you joined, FTM MACHINE has made {} ({}) on your account.",
+    "js"
+  ],
+  [
+    "Six-digit code",
+    "js"
+  ],
+  [
+    "Smileys",
+    "js"
+  ],
+  [
+    "Social media",
+    "js"
+  ],
+  [
+    "Some FTM services have a problem. We are working on it.",
+    "js"
+  ],
+  [
+    "Something went wrong. Please try again later.",
+    "js"
+  ],
+  [
+    "Something went wrong. Please try again.",
+    "js"
+  ],
+  [
+    "Sorry, I cannot answer right now. Please email ftmwebnation@gmail.com.",
+    "js"
+  ],
+  [
+    "Star earned",
+    "js"
+  ],
+  [
+    "Stars",
+    "js"
+  ],
+  [
+    "Stars in total",
+    "js"
+  ],
+  [
+    "Stars today",
+    "js"
+  ],
+  [
+    "Start",
+    "js"
+  ],
+  [
+    "Started",
+    "js"
+  ],
+  [
+    "Starting balance",
+    "js"
+  ],
+  [
+    "Statistics",
+    "js"
+  ],
+  [
+    "Status",
+    "js"
+  ],
+  [
+    "Status from your broker:",
+    "js"
+  ],
+  [
+    "Stay safe",
+    "js"
+  ],
+  [
+    "Step {} of {}",
+    "js"
+  ],
+  [
+    "Stickers",
+    "js"
+  ],
+  [
+    "Still connecting. This can take a few minutes; check Accounts later.",
+    "js"
+  ],
+  [
+    "Stop trading and withdraw",
+    "js"
+  ],
+  [
+    "Streaks and timing",
+    "js"
+  ],
+  [
+    "Subscribe and earn",
+    "js"
+  ],
+  [
+    "Subscription details will appear here once your plan is linked to your account.",
+    "js"
+  ],
+  [
+    "Subscriptions are not refundable.",
+    "js"
+  ],
+  [
+    "Support FTM on our own accounts every day, and earn every day.",
+    "js"
+  ],
+  [
+    "Swap",
+    "js"
+  ],
+  [
+    "Switch profile",
+    "js"
+  ],
+  [
+    "Switching the active account is not available yet. Contact FTM support and we will switch it for you.",
+    "js"
+  ],
+  [
+    "Switching the trading account is not available yet. Contact FTM support and we will switch it for you.",
+    "js"
+  ],
+  [
+    "Take a plan",
+    "js"
+  ],
+  [
+    "Take it out there",
+    "js"
+  ],
+  [
+    "Take money out",
+    "js"
+  ],
+  [
+    "Take my place",
+    "js"
+  ],
+  [
+    "Take out profit you are eligible for.",
+    "js"
+  ],
+  [
+    "Take out the profit share that has unlocked.",
+    "js"
+  ],
+  [
+    "Take this account",
+    "js"
+  ],
+  [
+    "Tap <b>Create my password</b> in that email. Your account opens straight away.",
+    "js"
+  ],
+  [
+    "Tap Watch. FTM’s post opens on that channel, where you like, comment, share and repost.",
+    "js"
+  ],
+  [
+    "Tap Watch. FTM’s post opens on that channel.",
+    "js"
+  ],
+  [
+    "Tap Watch. Today’s FTM videos play one after another, and you cannot skip.",
+    "js"
+  ],
+  [
+    "Tap a sticker to send it.",
+    "js"
+  ],
+  [
+    "Tax",
+    "js"
+  ],
+  [
+    "Tell us how much you put in.",
+    "js"
+  ],
+  [
+    "Test sent. It arrives in a few seconds.",
+    "js"
+  ],
+  [
+    "Tested on a funded account",
+    "js"
+  ],
+  [
+    "Thank you for being part of FTM Wealth Nation.",
+    "js"
+  ],
+  [
+    "Thank you. Your FTM MACHINE subscription is active and your client area is being set up.",
+    "js"
+  ],
+  [
+    "Thank you. Your KYC is complete.",
+    "js"
+  ],
+  [
+    "Thank you. Your application is in. We answer within 24 hours.",
+    "js"
+  ],
+  [
+    "Thank you. Your application is in. We usually answer within two working days.",
+    "js"
+  ],
+  [
+    "Thank you. Your application is with FTM.",
+    "js"
+  ],
+  [
+    "Thank you. Your deposit has been received and your investor client area is being set up.",
+    "js"
+  ],
+  [
+    "That account could not be found.",
+    "js"
+  ],
+  [
+    "That address does not fit the network you chose.",
+    "js"
+  ],
+  [
+    "That channel does not count today.",
+    "js"
+  ],
+  [
+    "That code had run out. FTM has emailed you a new one.",
+    "js"
+  ],
+  [
+    "That code has expired. Request a new one.",
+    "js"
+  ],
+  [
+    "That code is not correct.",
+    "js"
+  ],
+  [
+    "That code is wrong. Type it again.",
+    "js"
+  ],
+  [
+    "That could not be saved. Please try again.",
+    "js"
+  ],
+  [
+    "That did not go through. Please try again.",
+    "js"
+  ],
+  [
+    "That did not work. Please try again.",
+    "js"
+  ],
+  [
+    "That email or password is not correct.",
+    "js"
+  ],
+  [
+    "That file is not a picture we can read.",
+    "js"
+  ],
+  [
+    "That is not a profit, so no profit share is payable for this period, and your deposit is affected by the loss.",
+    "js"
+  ],
+  [
+    "That is not one of that day’s videos.",
+    "js"
+  ],
+  [
+    "That is not part of the work.",
+    "js"
+  ],
+  [
+    "That name is already taken. Please choose another.",
+    "js"
+  ],
+  [
+    "That order was not found. Start again.",
+    "js"
+  ],
+  [
+    "That password isn’t correct for this email.",
+    "js"
+  ],
+  [
+    "That payment already belongs to another order.",
+    "js"
+  ],
+  [
+    "That payment is not confirmed yet. Wait a few minutes and check again.",
+    "js"
+  ],
+  [
+    "That payment was made before this order. Contact us with your transaction ID and we will sort it out.",
+    "js"
+  ],
+  [
+    "That transaction ID does not look right. Copy the full 64-character ID from your wallet.",
+    "js"
+  ],
+  [
+    "That transaction is not a USDT payment to FTM.",
+    "js"
+  ],
+  [
+    "That transaction is not a payment to FTM.",
+    "js"
+  ],
+  [
+    "That way of paying is not available right now. Use the card instead.",
+    "js"
+  ],
+  [
+    "That way of paying is not available right now. Use the card or USDT.",
+    "js"
+  ],
+  [
+    "That week is already paid. Take a day from this week.",
+    "js"
+  ],
+  [
+    "The FTM master account traded today, but no trade opened on your account. If this happens again tomorrow, reply to this email or ask us in Ask here and we will check your connection.",
+    "js"
+  ],
+  [
+    "The FTM master account traded today. FTM MACHINE sizes every trade to your balance, and on an account of {} some trades come out smaller than your broker's smallest size (0.01 lot). FTM MACHINE then skips the trade rather than take more risk than your profile allows.",
+    "js"
+  ],
+  [
+    "The accounts you have added to FTM.",
+    "js"
+  ],
+  [
+    "The balance is below the FTM minimum. Deposit more with your broker, then remove the account and add it again.",
+    "js"
+  ],
+  [
+    "The chat could not be loaded. Please try again.",
+    "js"
+  ],
+  [
+    "The check has not started yet. FTM starts it automatically.",
+    "js"
+  ],
+  [
+    "The details you entered logged into a different account than the account number you gave. Check the account number and try again.",
+    "js"
+  ],
+  [
+    "The details you entered logged into a different account than the account number you gave. Please contact FTM support.",
+    "js"
+  ],
+  [
+    "The first hourly check is on its way.",
+    "js"
+  ],
+  [
+    "The first withdrawal opens on {}.",
+    "js"
+  ],
+  [
+    "The first withdrawal opens one year after the account is funded. From then on you can withdraw in any month the account is in profit, and you take half.",
+    "js"
+  ],
+  [
+    "The founding members together hold {pot}% of FTM, a tenth of the public shares.",
+    "js"
+  ],
+  [
+    "The largest fall from a high point to a low point. Withdrawals are not counted as losses.",
+    "js"
+  ],
+  [
+    "The largest fall of the closed balance from its highest point to a later low, in %. Deposits and withdrawals are not counted as gains or losses.",
+    "js"
+  ],
+  [
+    "The leaderboard could not be loaded. Please try again.",
+    "js"
+  ],
+  [
+    "The leaderboard opens soon. Your results already count.",
+    "js"
+  ],
+  [
+    "The live USD rate is not available right now. Try again in a minute.",
+    "js"
+  ],
+  [
+    "The live rate is not available right now. Try again in a minute.",
+    "js"
+  ],
+  [
+    "The longer your account keeps trading, the more it can grow.",
+    "js"
+  ],
+  [
+    "The most winning trades and winning days in a row. A day counts when it closed in profit.",
+    "js"
+  ],
+  [
+    "The payment page is not open yet. Write to us and we will take your order.",
+    "js"
+  ],
+  [
+    "The plan most people choose: a full year of FTM MACHINE working for you, every day.",
+    "js"
+  ],
+  [
+    "The quick word on the market.",
+    "js"
+  ],
+  [
+    "The risk profile could not be changed. Please try again.",
+    "js"
+  ],
+  [
+    "The status could not be loaded. Please try again.",
+    "js"
+  ],
+  [
+    "The trade could not be closed. Please try again.",
+    "js"
+  ],
+  [
+    "The trading account could not be switched. Please try again.",
+    "js"
+  ],
+  [
+    "The two new passwords do not match.",
+    "js"
+  ],
+  [
+    "Thinking…",
+    "js"
+  ],
+  [
+    "This account could not be removed right now. Please try again in a minute.",
+    "js"
+  ],
+  [
+    "This account is already set up with FTM. Please contact support to change or remove it.",
+    "js"
+  ],
+  [
+    "This account is no longer active on FTM. Remove it and add it again to continue.",
+    "js"
+  ],
+  [
+    "This account is no longer active. Please contact support.",
+    "js"
+  ],
+  [
+    "This account is not ready yet. Wait until it shows as connected, then try again.",
+    "js"
+  ],
+  [
+    "This account is on server {}. Remove it and add it again with that server.",
+    "js"
+  ],
+  [
+    "This account is still being removed. Please wait a minute and try again.",
+    "js"
+  ],
+  [
+    "This account needs attention. Please contact support.",
+    "js"
+  ],
+  [
+    "This account still has open copied positions. You can remove it once they have closed.",
+    "js"
+  ],
+  [
+    "This browser cannot show notifications. Try Chrome, Edge, Firefox or Safari.",
+    "js"
+  ],
+  [
+    "This computer has no fingerprint or face login. Use Face ID on your phone instead.",
+    "js"
+  ],
+  [
+    "This device",
+    "js"
+  ],
+  [
+    "This device has no FTM Face ID yet. Log in with your email once, then turn on Face ID in the menu.",
+    "js"
+  ],
+  [
+    "This is not a valid USDT address for the chosen network.",
+    "js"
+  ],
+  [
+    "This is not a valid address for the chosen network.",
+    "js"
+  ],
+  [
+    "This is taking longer than usual. FTM has been notified and is checking your account. You do not need to do anything.",
+    "js"
+  ],
+  [
+    "This link has expired or was already used. Enter your email below and tap Continue: we will send you a new code to log in.",
+    "js"
+  ],
+  [
+    "This link has expired or was already used. We have emailed you a new one: open the newest FTM email and tap Create my password. Or log in now: leave the password empty and tap Continue to get a code.",
+    "js"
+  ],
+  [
+    "This member has no Community profile yet.",
+    "js"
+  ],
+  [
+    "This member has not written anything about themselves yet.",
+    "js"
+  ],
+  [
+    "This message was removed.",
+    "js"
+  ],
+  [
+    "This month",
+    "js"
+  ],
+  [
+    "This month’s letter from FTM is in your inbox.",
+    "js"
+  ],
+  [
+    "This opens our post on {}. Come back here when you are done.",
+    "js"
+  ],
+  [
+    "This opens our {} page. Open today’s video there, then come back here.",
+    "js"
+  ],
+  [
+    "This period is coming soon. Choose This month, Last month or All time for now.",
+    "js"
+  ],
+  [
+    "This trade",
+    "js"
+  ],
+  [
+    "This trade is already closing.",
+    "js"
+  ],
+  [
+    "This trade is no longer open.",
+    "js"
+  ],
+  [
+    "This trader has not written anything about themselves yet.",
+    "js"
+  ],
+  [
+    "This trading account is already connected to FTM.",
+    "js"
+  ],
+  [
+    "This week",
+    "js"
+  ],
+  [
+    "This week’s stars are paid on Saturday.",
+    "js"
+  ],
+  [
+    "This year",
+    "js"
+  ],
+  [
+    "Tick the box to agree to receive FTM emails.",
+    "js"
+  ],
+  [
+    "Tick the box to confirm.",
+    "js"
+  ],
+  [
+    "Time-weighted: deposits and withdrawals never count as profit or loss.",
+    "js"
+  ],
+  [
+    "To you",
+    "js"
+  ],
+  [
+    "Today",
+    "js"
+  ],
+  [
+    "Today so far",
+    "js"
+  ],
+  [
+    "Today, since {}",
+    "js"
+  ],
+  [
+    "Today’s work",
+    "js"
+  ],
+  [
+    "Too many accounts opened on your network just now. Wait a minute and open yours.",
+    "js"
+  ],
+  [
+    "Too many attempts with these login details. Check your password, then remove the account and add it again.",
+    "js"
+  ],
+  [
+    "Too many attempts with these login details. Please contact FTM support.",
+    "js"
+  ],
+  [
+    "Too many attempts. Please wait a minute, then send again.",
+    "js"
+  ],
+  [
+    "Too many questions at once. Please wait a minute and try again.",
+    "js"
+  ],
+  [
+    "Took away the most",
+    "js"
+  ],
+  [
+    "Total",
+    "js"
+  ],
+  [
+    "Total lots traded",
+    "js"
+  ],
+  [
+    "Total trades",
+    "js"
+  ],
+  [
+    "Trade closed in profit",
+    "js"
+  ],
+  [
+    "Trade history loading · last updated {}",
+    "js"
+  ],
+  [
+    "Trade history loading…",
+    "js"
+  ],
+  [
+    "Trade on this account",
+    "js"
+  ],
+  [
+    "Trade on this account?",
+    "js"
+  ],
+  [
+    "Trade on this account? FTM MACHINE stops trading on your current account and closes its open trades first.",
+    "js"
+  ],
+  [
+    "Trade on this account? Open trades on {} will be closed.",
+    "js"
+  ],
+  [
+    "Trade statistics",
+    "js"
+  ],
+  [
+    "Trades",
+    "js"
+  ],
+  [
+    "Trades closed in profit",
+    "js"
+  ],
+  [
+    "Trades per month",
+    "js"
+  ],
+  [
+    "Trades per trading day",
+    "js"
+  ],
+  [
+    "Trades per week",
+    "js"
+  ],
+  [
+    "Trades this month",
+    "js"
+  ],
+  [
+    "Trades this week",
+    "js"
+  ],
+  [
+    "Trading",
+    "js"
+  ],
+  [
+    "Trading account connected",
+    "js"
+  ],
+  [
+    "Trading calendar",
+    "js"
+  ],
+  [
+    "Trading could not be paused. Please try again.",
+    "js"
+  ],
+  [
+    "Trading could not be resumed. Please try again.",
+    "js"
+  ],
+  [
+    "Trading days",
+    "js"
+  ],
+  [
+    "Trading is a long-term journey: one year is the best way to see FTM MACHINE at work. Not sure yet? Start with one month and see how it goes.",
+    "js"
+  ],
+  [
+    "Trading result",
+    "js"
+  ],
+  [
+    "Trading sessions",
+    "js"
+  ],
+  [
+    "Trading since",
+    "js"
+  ],
+  [
+    "Trending",
+    "js"
+  ],
+  [
+    "Turn off on this device",
+    "js"
+  ],
+  [
+    "Turn on Face ID for your iPhone first (Settings, Face ID & Passcode), then open ftmwealthnation.com in Safari.",
+    "js"
+  ],
+  [
+    "Turn on fingerprint or face unlock in your phone settings first, then open ftmwealthnation.com in Chrome.",
+    "js"
+  ],
+  [
+    "Turn on notifications",
+    "js"
+  ],
+  [
+    "Turn sound off",
+    "js"
+  ],
+  [
+    "Turn sound on",
+    "js"
+  ],
+  [
+    "Two ways to earn.",
+    "js"
+  ],
+  [
+    "Type your country",
+    "js"
+  ],
+  [
+    "US Tech 100",
+    "js"
+  ],
+  [
+    "USD/JPY",
+    "js"
+  ],
+  [
+    "USDT payout wallet",
+    "js"
+  ],
+  [
+    "USDT wallet address",
+    "js"
+  ],
+  [
+    "Under 1,000",
+    "js"
+  ],
+  [
+    "Unlock dates",
+    "js"
+  ],
+  [
+    "Unlocked amounts stay available until you take them.",
+    "js"
+  ],
+  [
+    "Unpin",
+    "js"
+  ],
+  [
+    "Up to half, as we advise",
+    "js"
+  ],
+  [
+    "Updated just now",
+    "js"
+  ],
+  [
+    "Updated {}",
+    "js"
+  ],
+  [
+    "Updated {} min ago",
+    "js"
+  ],
+  [
+    "Upgrade",
+    "js"
+  ],
+  [
+    "Upgrade plan",
+    "js"
+  ],
+  [
+    "Uploading…",
+    "js"
+  ],
+  [
+    "Use a real email address you can read; temporary addresses are not accepted.",
+    "js"
+  ],
+  [
+    "Use the email you paid with when you subscribed or invested. We’ll send you a 6-digit code.",
+    "js"
+  ],
+  [
+    "Uses about {} of the daily loss the prop firm allows.",
+    "js"
+  ],
+  [
+    "Value today",
+    "js"
+  ],
+  [
+    "Verification",
+    "js"
+  ],
+  [
+    "Verify & log in",
+    "js"
+  ],
+  [
+    "Very healthy",
+    "js"
+  ],
+  [
+    "Video {a} of {b}",
+    "js"
+  ],
+  [
+    "View all {} comments",
+    "js"
+  ],
+  [
+    "View only",
+    "js"
+  ],
+  [
+    "View only — FTM master account",
+    "js"
+  ],
+  [
+    "View only. FTM MACHINE is not trading on any of your accounts.",
+    "js"
+  ],
+  [
+    "View profile",
+    "js"
+  ],
+  [
+    "View statistics",
+    "js"
+  ],
+  [
+    "Viewing statistics of {}. FTM MACHINE keeps trading on {}.",
+    "js"
+  ],
+  [
+    "Visible to members",
+    "js"
+  ],
+  [
+    "Voice input is not supported in this browser. Please type your question.",
+    "js"
+  ],
+  [
+    "Waiting for FTM",
+    "js"
+  ],
+  [
+    "Waiting for your deposit",
+    "js"
+  ],
+  [
+    "Waiting for your payment…",
+    "js"
+  ],
+  [
+    "Waiting to be paid",
+    "js"
+  ],
+  [
+    "Wallet address",
+    "js"
+  ],
+  [
+    "Watch",
+    "js"
+  ],
+  [
+    "Watch it",
+    "js"
+  ],
+  [
+    "Watch it to the end and the star is counted by itself.",
+    "js"
+  ],
+  [
+    "Watch it to the end, then like it, comment on it, share it and repost it there.",
+    "js"
+  ],
+  [
+    "Watch it to the end. It moves on by itself.",
+    "js"
+  ],
+  [
+    "Watch on {}",
+    "js"
+  ],
+  [
+    "Watch the video to the end first.",
+    "js"
+  ],
+  [
+    "We already sent it. Check your inbox and your spam folder.",
+    "js"
+  ],
+  [
+    "We answer within 24 hours. You will get an email with your link and code.",
+    "js"
+  ],
+  [
+    "We are checking your payment. FTM buys your account as soon as it is confirmed.",
+    "js"
+  ],
+  [
+    "We cannot read the Bitcoin network right now. Your payment is safe; try again in a minute.",
+    "js"
+  ],
+  [
+    "We could not find a subscription or investment for that email. Use the email you paid with, or choose a plan or invest first.",
+    "js"
+  ],
+  [
+    "We could not log in with the details provided. Please contact FTM support to update your login details.",
+    "js"
+  ],
+  [
+    "We could not log in with these details. Check your password, account number and server, then try again.",
+    "js"
+  ],
+  [
+    "We could not send the email. Please send it again.",
+    "js"
+  ],
+  [
+    "We could not send the email. Please try again in a few minutes.",
+    "js"
+  ],
+  [
+    "We could not send your email. Tap Create your account again, or write to ftmwebnation@gmail.com.",
+    "js"
+  ],
+  [
+    "We create your FTM account with this email. You get an email to set your password, and your Affiliate page is in your client area.",
+    "js"
+  ],
+  [
+    "We emailed a link to {}. Open it to choose your new password. Your current password keeps working until then.",
+    "js"
+  ],
+  [
+    "We usually answer within two working days. You will get an email with your link and code.",
+    "js"
+  ],
+  [
+    "Wealth with FTM MACHINE is built by letting your account work over a long time. Each withdrawal makes the amount that keeps working for you smaller.",
+    "js"
+  ],
+  [
+    "Website",
+    "js"
+  ],
+  [
+    "Website, Instagram, YouTube, WhatsApp group…",
+    "js"
+  ],
+  [
+    "Weekly result",
+    "js"
+  ],
+  [
+    "Weeks traded",
+    "js"
+  ],
+  [
+    "Welcome to FTM — create your password",
+    "js"
+  ],
+  [
+    "Welcome trade",
+    "js"
+  ],
+  [
+    "What FTM holds for you",
+    "js"
+  ],
+  [
+    "What FTM pays you for your work.",
+    "js"
+  ],
+  [
+    "What FTM still owes you for your work.",
+    "js"
+  ],
+  [
+    "What you get, and when FTM pays it to you.",
+    "js"
+  ],
+  [
+    "What you put in is {slice}% of everything the founding members put in.",
+    "js"
+  ],
+  [
+    "What your daily media support has earned.",
+    "js"
+  ],
+  [
+    "What your shares have earned, still with FTM.",
+    "js"
+  ],
+  [
+    "When our channels earn",
+    "js"
+  ],
+  [
+    "When our channels start earning, that money comes back to FTM members.",
+    "js"
+  ],
+  [
+    "When people like or comment on your posts, follow you, or update their profile, it shows here.",
+    "js"
+  ],
+  [
+    "When people like or comment on your posts, or follow you, it shows here.",
+    "js"
+  ],
+  [
+    "Where wealthy people interact.",
+    "js"
+  ],
+  [
+    "Where will you share FTM?",
+    "js"
+  ],
+  [
+    "Where you stand among other FTM accounts.",
+    "js"
+  ],
+  [
+    "Where your FTM account is logged in.",
+    "js"
+  ],
+  [
+    "Which session your results come from.",
+    "js"
+  ],
+  [
+    "While trading is paused, FTM MACHINE opens no new trades, so your account cannot catch the next profitable moves in the markets.",
+    "js"
+  ],
+  [
+    "Why no trade today?",
+    "js"
+  ],
+  [
+    "Win rate",
+    "js"
+  ],
+  [
+    "Winning days",
+    "js"
+  ],
+  [
+    "Winning trades",
+    "js"
+  ],
+  [
+    "Winning weeks",
+    "js"
+  ],
+  [
+    "Wins",
+    "js"
+  ],
+  [
+    "With 2,000 or more, your account follows the FTM master account more closely.",
+    "js"
+  ],
+  [
+    "With Auto Trading your money stays in your own broker account. FTM only places trades and never has withdrawal access.",
+    "js"
+  ],
+  [
+    "Withdrawable",
+    "js"
+  ],
+  [
+    "Withdrawable now",
+    "js"
+  ],
+  [
+    "Withdrawal",
+    "js"
+  ],
+  [
+    "Withdrawal window open",
+    "js"
+  ],
+  [
+    "Withdrawal windows",
+    "js"
+  ],
+  [
+    "Withdrawn",
+    "js"
+  ],
+  [
+    "Within the normal range",
+    "js"
+  ],
+  [
+    "Won",
+    "js"
+  ],
+  [
+    "Works with FTM MACHINE",
+    "js"
+  ],
+  [
+    "Worst day",
+    "js"
+  ],
+  [
+    "Worst month",
+    "js"
+  ],
+  [
+    "Worst trade",
+    "js"
+  ],
+  [
+    "Worst week",
+    "js"
+  ],
+  [
+    "Write a comment…",
+    "js"
+  ],
+  [
+    "Write your question below. FTM support answers here.",
+    "js"
+  ],
+  [
+    "YOU",
+    "js"
+  ],
+  [
+    "YTD",
+    "js"
+  ],
+  [
+    "Year",
+    "js"
+  ],
+  [
+    "Years 3 and 4, each year: {}",
+    "js"
+  ],
+  [
+    "Years in profit",
+    "js"
+  ],
+  [
+    "Yesterday",
+    "js"
+  ],
+  [
+    "You",
+    "js"
+  ],
+  [
+    "You already hold FTM shares.",
+    "js"
+  ],
+  [
+    "You are in the community. You appear here after 3 closed trades in this period.",
+    "js"
+  ],
+  [
+    "You are not shown on the leaderboard.",
+    "js"
+  ],
+  [
+    "You are now #{} (was #{}).",
+    "js"
+  ],
+  [
+    "You are now #{}.",
+    "js"
+  ],
+  [
+    "You are shown by default. Switch off anytime.",
+    "js"
+  ],
+  [
+    "You are subscribed. Thank you.",
+    "js"
+  ],
+  [
+    "You came back before the end. The star is still open.",
+    "js"
+  ],
+  [
+    "You can change this at any time. It changes what the account earns from now on, not what it has already made.",
+    "js"
+  ],
+  [
+    "You can change your nickname twice in 7 days.",
+    "js"
+  ],
+  [
+    "You can connect up to 3 accounts. Remove one to add another.",
+    "js"
+  ],
+  [
+    "You can connect up to {} accounts. Remove one to add another.",
+    "js"
+  ],
+  [
+    "You can still log in until {}. After that you are logged out until you renew.",
+    "js"
+  ],
+  [
+    "You can take out {} right now.",
+    "js"
+  ],
+  [
+    "You can withdraw in any month the account is in profit. You take half.",
+    "js"
+  ],
+  [
+    "You can withdraw up to",
+    "js"
+  ],
+  [
+    "You can withdraw up to {} right now.",
+    "js"
+  ],
+  [
+    "You climbed on the leaderboard",
+    "js"
+  ],
+  [
+    "You do not need to do anything. We will email you when your account starts trading.",
+    "js"
+  ],
+  [
+    "You get this reminder once a week until your plan is renewed.",
+    "js"
+  ],
+  [
+    "You have sent a lot of messages today. Please try again tomorrow.",
+    "js"
+  ],
+  [
+    "You join",
+    "js"
+  ],
+  [
+    "You logged in with an emailed code. Set a password now so you can skip that step next time — or keep using the code, entirely up to you.",
+    "js"
+  ],
+  [
+    "You paid",
+    "js"
+  ],
+  [
+    "You see every trade, and you can stop the trading at any time. When you stop it, the withdrawal starts.",
+    "js"
+  ],
+  [
+    "You will get messages, new followers, trades closed in profit and leaderboard moves here.",
+    "js"
+  ],
+  [
+    "You would be number {} on this board.",
+    "js"
+  ],
+  [
+    "Your Earn daily is fully paid out. Nothing is waiting.",
+    "js"
+  ],
+  [
+    "Your Earn daily place is closed. Everything you earned is still here.",
+    "js"
+  ],
+  [
+    "Your Earn daily place is not open yet.",
+    "js"
+  ],
+  [
+    "Your Earn daily place is on hold. Nothing is lost: everything you have earned is still here.",
+    "js"
+  ],
+  [
+    "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
+    "js"
+  ],
+  [
+    "Your FTM account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
+    "js"
+  ],
+  [
+    "Your FTM plan does not include connecting a trading account. Choose a plan to continue.",
+    "js"
+  ],
+  [
+    "Your FTM plan ended on {} and the one-month grace period is over. Renew with the same email to log in again.",
+    "js"
+  ],
+  [
+    "Your FTM plan ends soon",
+    "js"
+  ],
+  [
+    "Your FTM plan has ended",
+    "js"
+  ],
+  [
+    "Your FTM shares",
+    "js"
+  ],
+  [
+    "Your account cannot connect a trading account right now. Contact support.",
+    "js"
+  ],
+  [
+    "Your account is below the recommended size, so it trades about 60% of the time.",
+    "js"
+  ],
+  [
+    "Your account is in {}. Other currencies use today's exchange rate.",
+    "js"
+  ],
+  [
+    "Your account is ready. FTM updates will come to your inbox.",
+    "js"
+  ],
+  [
+    "Your account is ready. Log in to open your client area.",
+    "js"
+  ],
+  [
+    "Your account keeps growing only while FTM MACHINE trades.",
+    "js"
+  ],
+  [
+    "Your application is being reviewed",
+    "js"
+  ],
+  [
+    "Your application is with FTM. We open your first day by hand, and it starts the day we open it.",
+    "js"
+  ],
+  [
+    "Your application was not approved",
+    "js"
+  ],
+  [
+    "Your billing status could not be loaded. Please try again.",
+    "js"
+  ],
+  [
+    "Your broker does not allow trading on this account yet (for example a real account with no balance). Fund it at your broker: we check again automatically every hour and start copying as soon as trading is allowed. Nothing to do here.",
+    "js"
+  ],
+  [
+    "Your broker does not allow trading on this account yet. Fund it with your broker and use the master password, not the investor password. Then remove the account and add it again.",
+    "js"
+  ],
+  [
+    "Your broker's server is not answering yet. FTM tries again automatically.",
+    "js"
+  ],
+  [
+    "Your capital is at risk. If the account is down over your period there is no profit share, and you get back less than you invested.",
+    "js"
+  ],
+  [
+    "Your capital stays invested for 5 years. You receive 50% of the profit the FTM account makes on it. In months 13, 25, 37 and 49, 20% of your profit share unlocks each time. Unlocked amounts stay available: take them whenever you like. At the end of year 5 you receive your capital and all remaining profit share.",
+    "js"
+  ],
+  [
+    "Your capital stays invested for 5 years. You receive 50% of the profit the FTM account makes on it. Once a year, in months 13, 25, 37 and 49, you can withdraw 20% of the profit share you have built up. At the end of year 5 you receive your capital and all remaining profit share.",
+    "js"
+  ],
+  [
+    "Your choice could not be saved. Please try again.",
+    "js"
+  ],
+  [
+    "Your code",
+    "js"
+  ],
+  [
+    "Your commissions",
+    "js"
+  ],
+  [
+    "Your current password is not correct.",
+    "js"
+  ],
+  [
+    "Your days",
+    "js"
+  ],
+  [
+    "Your deposit is on your FTM account. Check your email: it has your login and the next steps.",
+    "js"
+  ],
+  [
+    "Your devices",
+    "js"
+  ],
+  [
+    "Your dividend",
+    "js"
+  ],
+  [
+    "Your dividend is fully paid out. Nothing is waiting.",
+    "js"
+  ],
+  [
+    "Your dividend is held until FTM grows.",
+    "js"
+  ],
+  [
+    "Your earnings appear here the moment they are yours to take.",
+    "js"
+  ],
+  [
+    "Your figures",
+    "js"
+  ],
+  [
+    "Your full statement with every trade is attached to this email as a PDF.",
+    "js"
+  ],
+  [
+    "Your half",
+    "js"
+  ],
+  [
+    "Your investment has its own page",
+    "js"
+  ],
+  [
+    "Your largest drop from a high, from closed trades only, compared with the normal range for your risk profile: Conservative 10–20%, Balanced 20–40%, Growth 40% and more.",
+    "js"
+  ],
+  [
+    "Your link",
+    "js"
+  ],
+  [
+    "Your local time",
+    "js"
+  ],
+  [
+    "Your message was not sent. Please try again.",
+    "js"
+  ],
+  [
+    "Your new password needs at least 8 characters.",
+    "js"
+  ],
+  [
+    "Your next allowance unlocks on {}.",
+    "js"
+  ],
+  [
+    "Your next withdrawal window opens on {}.",
+    "js"
+  ],
+  [
+    "Your open trades",
+    "js"
+  ],
+  [
+    "Your own trades",
+    "js"
+  ],
+  [
+    "Your own trading account",
+    "js"
+  ],
+  [
+    "Your part of FTM income",
+    "js"
+  ],
+  [
+    "Your pay is sent to you, never held here.",
+    "js"
+  ],
+  [
+    "Your payment went through and your account is ready. Choose a password of at least 8 characters to finish setting up and log straight in.",
+    "js"
+  ],
+  [
+    "Your place",
+    "js"
+  ],
+  [
+    "Your place is open. Today already counts.",
+    "js"
+  ],
+  [
+    "Your plan ended on {}. You can still log in until {}.",
+    "js"
+  ],
+  [
+    "Your plan ends on {}.",
+    "js"
+  ],
+  [
+    "Your profit share",
+    "js"
+  ],
+  [
+    "Your prop account",
+    "js"
+  ],
+  [
+    "Your prop account is being set up",
+    "js"
+  ],
+  [
+    "Your request could not be sent. Please try again.",
+    "js"
+  ],
+  [
+    "Your return since 1 January: every closed trade's result on the balance at that moment, linked together, so deposits and withdrawals do not change it. Net P&L below is the money result of those trades, after costs.",
+    "js"
+  ],
+  [
+    "Your session has ended. Log in again to see your account.",
+    "js"
+  ],
+  [
+    "Your session has expired. Log in again and retry.",
+    "js"
+  ],
+  [
+    "Your share",
+    "js"
+  ],
+  [
+    "Your share of FTM revenue",
+    "js"
+  ],
+  [
+    "Your share of the FTM account",
+    "js"
+  ],
+  [
+    "Your share of the company",
+    "js"
+  ],
+  [
+    "Your shares",
+    "js"
+  ],
+  [
+    "Your username",
+    "js"
+  ],
+  [
+    "Your username on each account",
+    "js"
+  ],
+  [
+    "Your username on each account (not needed)",
+    "js"
+  ],
+  [
+    "Your wallet",
+    "js"
+  ],
+  [
+    "Your wallet address, please.",
+    "js"
+  ],
+  [
+    "Your withdrawals",
+    "js"
+  ],
+  [
+    "Your {} most recently closed trade. Click a row for details.",
+    "js"
+  ],
+  [
+    "Your {} most recently closed trades. Click a row for details.",
+    "js"
+  ],
+  [
+    "Your {} plan ends on {}.",
+    "js"
+  ],
+  [
+    "a month",
+    "js"
+  ],
+  [
+    "a year",
+    "js"
+  ],
+  [
+    "account",
+    "js"
+  ],
+  [
+    "attempt {}",
+    "js"
+  ],
+  [
+    "candles",
+    "js"
+  ],
+  [
+    "commented:",
+    "js"
+  ],
+  [
+    "day left",
+    "js"
+  ],
+  [
+    "days left",
+    "js"
+  ],
+  [
+    "deeper than usual for this profile",
+    "js"
+  ],
+  [
+    "floating",
+    "js"
+  ],
+  [
+    "followers",
+    "js"
+  ],
+  [
+    "following",
+    "js"
+  ],
+  [
+    "founding members",
+    "js"
+  ],
+  [
+    "in the early years",
+    "js"
+  ],
+  [
+    "in this period",
+    "js"
+  ],
+  [
+    "just now",
+    "js"
+  ],
+  [
+    "liked your post.",
+    "js"
+  ],
+  [
+    "not traded yet",
+    "js"
+  ],
+  [
+    "of FTM",
+    "js"
+  ],
+  [
+    "of every payment, the first and every renewal",
+    "js"
+  ],
+  [
+    "off the first payment for your customers with your code",
+    "js"
+  ],
+  [
+    "on {} deposited",
+    "js"
+  ],
+  [
+    "on {} starting balance",
+    "js"
+  ],
+  [
+    "once, forever",
+    "js"
+  ],
+  [
+    "one payment",
+    "js"
+  ],
+  [
+    "over {} years",
+    "js"
+  ],
+  [
+    "paid every month, 30 days after each payment",
+    "js"
+  ],
+  [
+    "paid in crypto every month from €50, 30 days after each payment",
+    "js"
+  ],
+  [
+    "per year",
+    "js"
+  ],
+  [
+    "posted:",
+    "js"
+  ],
+  [
+    "principal shareholders",
+    "js"
+  ],
+  [
+    "public shareholders",
+    "js"
+  ],
+  [
+    "ready for you",
+    "js"
+  ],
+  [
+    "request",
+    "js"
+  ],
+  [
+    "requests",
+    "js"
+  ],
+  [
+    "since {}",
+    "js"
+  ],
+  [
+    "smaller than usual for this profile",
+    "js"
+  ],
+  [
+    "so far",
+    "js"
+  ],
+  [
+    "started following you.",
+    "js"
+  ],
+  [
+    "trade",
+    "js"
+  ],
+  [
+    "trades",
+    "js"
+  ],
+  [
+    "typing…",
+    "js"
+  ],
+  [
+    "updated their profile photo.",
+    "js"
+  ],
+  [
+    "updated their profile.",
+    "js"
+  ],
+  [
+    "usual for this profile",
+    "js"
+  ],
+  [
+    "win",
+    "js"
+  ],
+  [
+    "wins",
+    "js"
+  ],
+  [
+    "won",
+    "js"
+  ],
+  [
+    "{a} of {b}",
+    "js"
+  ],
+  [
+    "{have} of {need}",
+    "js"
+  ],
+  [
+    "{n} given",
+    "js"
+  ],
+  [
+    "{n} left",
+    "js"
+  ],
+  [
+    "{n} payments since {date}",
+    "js"
+  ],
+  [
+    "{pct}% of revenue",
+    "js"
+  ],
+  [
+    "{pct}% of revenue, by the board’s rule",
+    "js"
+  ],
+  [
+    "{pct}% of revenue: principal and public shares together",
+    "js"
+  ],
+  [
+    "{pct}% of the {group}",
+    "js"
+  ],
+  [
+    "{slice}% of {pot}% is your {own}%.",
+    "js"
+  ],
+  [
+    "{} USDT received so far. Send the remaining {} USDT.",
+    "js"
+  ],
+  [
+    "{} avg loss day",
+    "js"
+  ],
+  [
+    "{} avg win day",
+    "js"
+  ],
+  [
+    "{} checks with a problem",
+    "js"
+  ],
+  [
+    "{} closed with {}",
+    "js"
+  ],
+  [
+    "{} commented on your post",
+    "js"
+  ],
+  [
+    "{} d",
+    "js"
+  ],
+  [
+    "{} day",
+    "js"
+  ],
+  [
+    "{} day ago",
+    "js"
+  ],
+  [
+    "{} days",
+    "js"
+  ],
+  [
+    "{} days ago",
+    "js"
+  ],
+  [
+    "{} floating",
+    "js"
+  ],
+  [
+    "{} h",
+    "js"
+  ],
+  [
+    "{} hour ago",
+    "js"
+  ],
+  [
+    "{} hours ago",
+    "js"
+  ],
+  [
+    "{} liked your post.",
+    "js"
+  ],
+  [
+    "{} losing",
+    "js"
+  ],
+  [
+    "{} min",
+    "js"
+  ],
+  [
+    "{} minute ago",
+    "js"
+  ],
+  [
+    "{} minutes ago",
+    "js"
+  ],
+  [
+    "{} of 10 paying customers",
+    "js"
+  ],
+  [
+    "{} of 4 steps done",
+    "js"
+  ],
+  [
+    "{} of {} accounts",
+    "js"
+  ],
+  [
+    "{} of {} accounts used",
+    "js"
+  ],
+  [
+    "{} on the way to you.",
+    "js"
+  ],
+  [
+    "{} position currently open.",
+    "js"
+  ],
+  [
+    "{} position currently open. The trade list is updating.",
+    "js"
+  ],
+  [
+    "{} positions currently open.",
+    "js"
+  ],
+  [
+    "{} positions currently open. The trade list is updating.",
+    "js"
+  ],
+  [
+    "{} profit",
+    "js"
+  ],
+  [
+    "{} received so far. Send the remaining {}.",
+    "js"
+  ],
+  [
+    "{} started following you.",
+    "js"
+  ],
+  [
+    "{} trade",
+    "js"
+  ],
+  [
+    "{} trade closed this day. Click a row for full details.",
+    "js"
+  ],
+  [
+    "{} trades",
+    "js"
+  ],
+  [
+    "{} trades are still open on your account. They are counted on the day they close.",
+    "js"
+  ],
+  [
+    "{} trades closed this day.",
+    "js"
+  ],
+  [
+    "{} trades closed this day. Click a row for full details.",
+    "js"
+  ],
+  [
+    "{} trades closed this week.",
+    "js"
+  ],
+  [
+    "{} votes",
+    "js"
+  ],
+  [
+    "{} winning",
+    "js"
+  ],
+  [
+    "{}% of your plan used",
+    "js"
+  ],
+  [
+    "{}% uptime",
+    "js"
+  ],
+  [
+    "{}× your subscription",
+    "js"
+  ]
 ]
