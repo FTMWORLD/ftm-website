@@ -1,0 +1,52 @@
+[
+ {
+  "id": "hook",
+  "vo": "You sold at the bottom before. Everyone has.",
+  "see": ""
+ },
+ {
+  "id": "drop",
+  "vo": "Nine days ago it was down almost eight percent.",
+  "see": "Nine days ago it was down 7.86%."
+ },
+ {
+  "id": "quit",
+  "vo": "This is where people stop.",
+  "see": ""
+ },
+ {
+  "id": "climb",
+  "vo": "FTM MACHINE felt nothing. Same rules.",
+  "see": ""
+ },
+ {
+  "id": "week",
+  "vo": "Last week: plus 7 point 88 percent!",
+  "see": "Last week: +7.88%"
+ },
+ {
+  "id": "side",
+  "vo": "Nineteen sells. Fifteen buys.",
+  "see": "19 sells. 15 buys."
+ },
+ {
+  "id": "mkts",
+  "vo": "Gold. Hang Seng. US Tech.",
+  "see": "Gold. Hang Seng 50. US Tech 100."
+ },
+ {
+  "id": "auto",
+  "vo": "All trades taken in our customers' accounts automatically, while they live their life.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Tap the link in our bio to create your account.",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]
