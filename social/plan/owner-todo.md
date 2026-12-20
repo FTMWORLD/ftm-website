@@ -7,6 +7,11 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
+- ⬜ **Trial reels: one switch in the Instagram app (20 Dec 2026).** Metricool can now schedule trial reels, and two
+  are set (today 11:47 the November-results video, our best post ever at 110 views; tomorrow 11:47 the new one). But
+  Metricool cannot turn on "Share trial reels to followers automatically", so a trial reel that does well stays
+  hidden from our own followers. On the FTM Instagram app: Settings → Creator tools and controls → Trial reels →
+  turn on sharing to followers automatically. If the CAO already did it, tell me and I will stop raising it.
 - ⬜ **ChatGPT images for 18–24 December** — 7 videos, 2–3 images each. The prompts are at the bottom of each brief in `social/briefs/<date>-0930.md`; the list is in `social/plan/december-18-24.md`. Without them those videos fall back to our own animation.
 - ⬜ **Images for 10–17 December (8 Dec 2026).** The new story videos need 5 photos a day. The prompts are written for you in social/briefs/2026-12-10-to-17.md: send each day's five numbered prompts to ChatGPT and send me the images back. Without them I build the day from the November photos instead.
 - ⬜ USDT payments (8 Dec 2026): optional, add a free TronGrid API key as `TRONGRID_API_KEY` in Vercel so the blockchain check never hits the public rate limit (https://www.trongrid.io). Without it the site still works.
