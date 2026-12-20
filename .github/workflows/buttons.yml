@@ -175,6 +175,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/prop.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/prop-payout.js
           bash .github/tests/retry-flake.sh node .github/tests/usdt.js
+          bash .github/tests/retry-flake.sh node .github/tests/prop-pay.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/crypto-bitcoin.js
           bash .github/tests/retry-flake.sh node .github/tests/no-phone-links.js
           bash .github/tests/retry-flake.sh node .github/tests/profile-names.js

@@ -5322,5 +5322,129 @@
   [
     "The most that can be entered is {amount}.",
     "js"
+  ],
+  [
+    "Card",
+    "js"
+  ],
+  [
+    "A euro account for Europe, a naira account for Nigeria",
+    "js"
+  ],
+  [
+    "USDT or Bitcoin, straight to FTM",
+    "js"
+  ],
+  [
+    "Choose how you pay",
+    "js"
+  ],
+  [
+    "The name on your FTM prop account.",
+    "js"
+  ],
+  [
+    "Which account you send to",
+    "js"
+  ],
+  [
+    "Euro account (Europe and elsewhere)",
+    "js"
+  ],
+  [
+    "Naira account (Nigeria)",
+    "js"
+  ],
+  [
+    "Bank",
+    "js"
+  ],
+  [
+    "Account name",
+    "js"
+  ],
+  [
+    "Account number",
+    "js"
+  ],
+  [
+    "Address",
+    "js"
+  ],
+  [
+    "Send your transfer",
+    "js"
+  ],
+  [
+    "Your account opens the moment the money arrives.",
+    "js"
+  ],
+  [
+    "Write the reference on your transfer, so FTM finds it at once.",
+    "js"
+  ],
+  [
+    "FTM is emailing you the account to pay into. Your order is recorded.",
+    "js"
+  ],
+  [
+    "Sending as",
+    "js"
+  ],
+  [
+    "Pay with {coin}",
+    "js"
+  ],
+  [
+    "Send exactly this amount. FTM sees it and opens your account.",
+    "js"
+  ],
+  [
+    "Send {coin} on {network} only. Anything else is lost.",
+    "js"
+  ],
+  [
+    "Already sent it? Paste the transaction id",
+    "js"
+  ],
+  [
+    "Tell FTM",
+    "js"
+  ],
+  [
+    "Paste the transaction id from your wallet.",
+    "js"
+  ],
+  [
+    "Thank you. FTM is checking the chain and will email you.",
+    "js"
+  ],
+  [
+    "That transaction was not found yet. It can take a few minutes.",
+    "js"
+  ],
+  [
+    "Tell us the name on your FTM prop account.",
+    "js"
+  ],
+  [
+    "Choose an account size first.",
+    "js"
+  ],
+  [
+    "That coin is not open now. Take the other one, or a bank transfer.",
+    "js"
+  ],
+  [
+    "FTM is taking many payments right now. Try again in a minute.",
+    "js"
+  ],
+  [
+    "Sign in again, then take the account.",
+    "js"
+  ],
+  [
+    "Card payment is not open yet. Take a bank transfer or crypto.",
+    "js"
   ]
 ]

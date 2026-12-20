@@ -888,6 +888,9 @@
       if(pb) return bfPaySet(pb);
       var wb=e.target.closest&&e.target.closest('[data-wdp]');
       if(wb) return bfOwedPaid(wb);
+      var cb=e.target.closest&&e.target.closest('[data-propset]');
+      if(cb) return bfPropSet(cb);
+      if(e.target.id==='bfBankSave') return bfBankSave(e.target);
       if(e.target.id==='bfTeam') return go('team');
       if(e.target.id!=='bfRe') return; e.target.disabled=true; e.target.textContent='Reading…'; bfLoad(true); }); } }
   function bfE2(v){ return '\u20AC'+(Math.round((+v||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -940,11 +943,31 @@
     if(!P) return '';
     var head='<div class="stf-ttl"><h3>FTM prop</h3></div>';
     var SZ={'100':'100,000','200':'200,000'}, ST={cons:'Conservative',bal:'Balanced',grow:'Growth'};
-    var ords='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>Profile</th><th>Paid FTM</th><th>Payment</th><th>Stage</th></tr></thead><tbody>'
+    var VIA={stripe:'Card',transfer:'Transfer',usdt:'USDT',btc:'Bitcoin'};
+    var PD={'await':'Waiting for the transfer',claimed:'Says they paid',confirmed:'Confirmed',refused:'Refused'};
+    var ords='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>Profile</th><th>Paid FTM</th><th>How</th><th>Payment</th><th>Stage</th></tr></thead><tbody>'
       +((P.rows||[]).length?P.rows.map(function(x){
+          var wait=x.paid==='await'||x.paid==='claimed';
+          var how=esc(VIA[x.via||'stripe']||x.via||'Card')
+            +(x.via==='transfer'?'<br><small>'+esc(x.country==='NG'?'naira':'euro')+(x.payer?' \u00b7 '+esc(x.payer):'')+'</small>':'')
+            +(x.ref?'<br><small>'+esc(x.ref)+'</small>':'');
+          var pay=esc(PD[x.paid]||x.paid)
+            +((wait&&CAN('finance')&&x.id)?'<br><button type="button" class="btn btn-sm btn-gold" data-propset="confirmed" data-propid="'+esc(x.id)+'">Money is in</button> '
+              +'<button type="button" class="btn btn-sm btn-dark" data-propset="refused" data-propid="'+esc(x.id)+'">Refuse</button>':'');
           return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(SZ[x.size]||x.size)+'</td><td>'+esc(ST[x.style]||x.style)+'</td>'
-            +'<td><b>'+bfCur(x.fee,x.cur||'EUR')+'</b></td><td>'+esc(x.paid)+'</td><td>'+esc(x.stage)+'</td></tr>'; }).join('')
-        :'<tr><td colspan="7">Nobody has taken a prop account yet.</td></tr>')+'</tbody></table></div>';
+            +'<td><b>'+bfCur(x.fee,x.cur||'EUR')+'</b></td><td>'+how+'</td><td>'+pay+'</td><td>'+esc(x.stage)+'</td></tr>'; }).join('')
+        :'<tr><td colspan="8">Nobody has taken a prop account yet.</td></tr>')+'</tbody></table></div>';
+    var B=P.bank||{}, E=B.eur||{}, N=B.ngn||{};
+    var fld=function(id,lab,v){ return '<label><span>'+esc(lab)+'</span><input type="text" id="'+id+'" value="'+esc(v||'')+'"'+(CAN('finance')?'':' disabled')+'></label>'; };
+    var bank='<div class="stf-edl">'
+      +fld('bkEurBank','Euro: bank',E.bank)+fld('bkEurHolder','Euro: account name',E.holder)
+      +fld('bkEurIban','Euro: IBAN',E.iban)+fld('bkEurBic','Euro: BIC',E.bic)
+      +fld('bkNgnBank','Naira: bank',N.bank)+fld('bkNgnHolder','Naira: account name',N.holder)
+      +fld('bkNgnAcct','Naira: account number',N.account)+fld('bkEurNote','A line for the member (euro)',E.note)
+      +fld('bkNgnNote','A line for the member (naira)',N.note)+'</div>'
+      +(CAN('finance')?'<div class="stf-fin-bar"><button type="button" class="btn btn-sm btn-gold" id="bfBankSave">Save the accounts</button><span class="stf-out" id="bfBankOut"></span></div>'
+        :'<p class="stf-note">Only someone who may change finance can change where money arrives.</p>')
+      +'<p class="stf-note">A member sees an account only when it has a name and a number. Until then the page tells them FTM will email the details, and their order is still recorded.</p>';
     var reqs='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Asked</th><th>Member</th><th>Wants</th><th>Amount</th><th>State</th></tr></thead><tbody>'
       +((P.requests||[]).length?P.requests.map(function(x){
           return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.kind==='stop'?'Stop the trading':'Take money out')+'</td>'
@@ -958,6 +981,7 @@
       +'<p class="stf-note">Members paid FTM is the fee on every confirmed order. '+n0(P.claimed||0)+' order'+((P.claimed||0)===1?' is':'s are')+' waiting for the payment to be confirmed'
       +(P.stops?', and '+n0(P.stops)+' member'+(P.stops===1?' has':'s have')+' asked FTM to stop the trading':'')+'. Profit on a funded account reaches the member through their Portfolio, with every other euro FTM holds for them.</p>'
       +fold('Every prop account \u00b7 '+n0(P.accounts||0),P.accounts||0,ords,false)
+      +fold('Where FTM takes a transfer',(E.iban||N.account)?1:0,bank,false)
       +fold('What members asked FTM to do \u00b7 '+n0((P.requests||[]).length),(P.requests||[]).length,reqs,false)
       +'</div>';
   }
@@ -1039,6 +1063,22 @@
     S({op:'team_paid',email:who,amount:amt,cur:cur,date:new Date().toISOString().slice(0,10),note:'Paid from Finance'})
       .then(function(j){ PAYMSG=['\u2713 '+(j.message||'Saved.'),'ok']; say('\u2713 '+(j.message||'Saved.')); POUT=null; bfLoad(); })
       ['catch'](function(e){ btn.disabled=false; PAYMSG=null; flash(out,'Could not save ('+esc(e.code||e.message)+').',true); }); }
+  function bfPropSet(btn){
+    var st=btn.dataset.propset;
+    if(st==='refused'&&!confirm('Refuse this payment? The member is not given an account and can take one again.')) return;
+    btn.disabled=true;
+    S({op:'prop_paid',id:btn.dataset.propid,paid:st}).then(function(){ say('\u2713 Saved.'); POUT=null; bfLoad(); })
+      ['catch'](function(e){ btn.disabled=false; say('Could not save ('+(e.code||e.message)+').',true); });
+  }
+  function bfBankSave(btn){
+    var g=function(id){ var n=document.getElementById(id); return n?n.value:''; };
+    var out=document.getElementById('bfBankOut');
+    if(btn) btn.disabled=true; if(out){ out.className='stf-out'; out.textContent='Saving\u2026'; }
+    S({op:'prop_bank',bank:{eur:{bank:g('bkEurBank'),holder:g('bkEurHolder'),iban:g('bkEurIban'),bic:g('bkEurBic'),note:g('bkEurNote')},
+      ngn:{bank:g('bkNgnBank'),holder:g('bkNgnHolder'),account:g('bkNgnAcct'),note:g('bkNgnNote')}}})
+      .then(function(){ say('\u2713 Saved.'); POUT=null; bfLoad(); })
+      ['catch'](function(e){ if(btn) btn.disabled=false; if(out){ out.className='stf-out bad'; out.textContent='Could not save ('+(e.code||e.message)+').'; } say('Could not save ('+(e.code||e.message)+').',true); });
+  }
   function bfPaySet(btn){
     var out=document.getElementById('bfPayOut'), st=btn.dataset.pay;
     if(st==='refused'&&!confirm('Refuse this request? The member keeps the money with FTM and can ask again.')) return;

@@ -25,6 +25,8 @@
    prop_paid {id, paid, ref?}        mark a prop order's payment claimed | confirmed | refused (check Stripe first)
    prop_stage {id, stage}   move the setting-up forward: paid -> buying (the engine owns credentials and live)
    prop_request {id, state, note?}   a member's stop or withdraw request: done | refused, after FTM did it on the account
+   prop_bank {bank}         where FTM takes a local transfer for a prop account: the euro account and the naira
+                            account, filled in by an owner (owner 20 December 2026). Never in the public repository.
    tech_get                 FTM Technicals: the wording the owner changed, the song the site plays
    word_set {key, text} | word_clear {key}   change a line of the live site, or put the original back
    music_set {data, name} | music_clear | music_vol {vol} | music_mode {mode, pick}   the song the website plays:
@@ -347,7 +349,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', prop_bank: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
@@ -367,6 +369,8 @@ module.exports = async function handler(req, res) {
     }
     // FTM finance (owner 25 Nov 2026): what FTM pays for; owners only
     if (op === 'fin_save' && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+    /* Where money arrives is a finance decision, and a wrong account number loses a customer's money. */
+    if (op === 'prop_bank' && !can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     /* Changing the live site's words or its song is the owner's own hand, not a team member's. */
     if (/^(word_|music_)/.test(op) && role !== 'owner') return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
     if (op === 'fin_get') return res.status(200).json(Object.assign({ ok: true }, await require('../_lib/finance').get(admin), { services: require('../_lib/services').LIST }));
@@ -617,7 +621,19 @@ module.exports = async function handler(req, res) {
        and withdraw requests on it. The figures themselves are the engine's and are never written here. */
     if (op === 'prop_list') {
       const doc = await require('../_lib/prop').get(admin);
-      return res.status(200).json({ ok: true, orders: (doc.orders || []).slice().reverse(), requests: (doc.requests || []).slice().reverse(), updated: doc.updated || null });
+      return res.status(200).json({ ok: true, orders: (doc.orders || []).slice().reverse(), requests: (doc.requests || []).slice().reverse(), bank: doc.bank || null, updated: doc.updated || null });
+    }
+    if (op === 'prop_bank') {
+      const Prop = require('../_lib/prop'), doc = await Prop.get(admin);
+      const was = Prop.bankOf(doc.bank), now = Prop.bankOf(body.bank);
+      doc.bank = now;
+      await Prop.save(admin, doc, by);
+      /* The record says which account changed and its last four figures, never the whole number. */
+      const tail = v => v ? '\u2026' + String(v).replace(/\s/g, '').slice(-4) : 'empty';
+      const say = b => 'euro ' + tail(b.eur.iban) + ' \u00b7 naira ' + tail(b.ngn.account);
+      await changed(admin, by, 'prop_bank', 'FTM prop transfers', say(was), say(now), 'Where FTM takes a local transfer for a prop account');
+      await logIt(admin, by, 'prop_bank', 'FTM prop transfers', say(now));
+      return res.status(200).json({ ok: true, bank: now });
     }
     if (op === 'prop_paid' || op === 'prop_stage' || op === 'prop_request') {
       const Prop = require('../_lib/prop'), doc = await Prop.get(admin), id = String(body.id || '').slice(0, 20);

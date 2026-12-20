@@ -187,8 +187,38 @@ async function createInvestOrder(admin, b) {
   d.list.push(o); await save(admin, d);
   return { ok: true, order: pub(o), address: addr, coin: c };
 }
+/* An FTM prop account paid in crypto (owner 20 December 2026: "payment processes of Stripe, local transfers, and
+   crypto. Very important, USDT and Bitcoin"). Same order, same chain, same matching; when it is paid the prop
+   order is written straight into FTM prop as CONFIRMED, because the chain itself is the proof - unlike a return
+   from Stripe, which proves nothing. */
+async function createPropOrder(admin, b) {
+  const Prop = require('./prop');
+  const email = normEmail(b.email), c = coinOf(b.coin);
+  if (!c) return { ok: false, error: 'COIN' };
+  const size = Prop.SIZES.indexOf(String(b.size)) !== -1 ? String(b.size) : null;
+  if (!size) return { ok: false, error: 'SIZE' };
+  const style = Prop.STYLES.indexOf(String(b.style)) !== -1 ? String(b.style) : 'bal';
+  const eur = Prop.FEE[size];
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 200) return { ok: false, error: 'BAD_EMAIL' };
+  const addr = await address(admin, c.key); if (!addr) return { ok: false, error: 'COIN_UNAVAILABLE' };
+  const rate = await c.perEur();
+  const d = await load(admin), now = Date.now(); expireOld(d, now);
+  const again = d.list.find(o => open(o) && o.kind === 'prop' && o.email === email && o.eur === eur && (o.coin || 'usdt') === c.key && !(+o.received > 0) && now - Date.parse(o.at) < 6 * 3600e3);
+  if (again) return { ok: true, order: pub(again), address: addr, coin: c, reused: true };
+  const used = new Set(d.list.filter(o => open(o) && (o.coin || 'usdt') === c.key).map(o => String(o.amount !== undefined ? o.amount : o.usdt)));
+  let amount = null;
+  for (let k = 1; k < 100; k++) { const v = rn(c, eur * rate + k * c.step).toFixed(c.dp); if (!used.has(v)) { amount = v; break; } }
+  if (!amount) return { ok: false, error: 'BUSY' };
+  const id = require('crypto').randomBytes(6).toString('hex');
+  const o = { id, email, name: String(b.name || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80), kind: 'prop', plan: null,
+    prop: { size, style }, list: eur, discount: 0, eur, rate, coin: c.key, amount, usdt: amount, code: null,
+    lang: String(b.lang || 'en').slice(0, 8), uid: b.uid || null, at: new Date(now).toISOString(), status: 'open', received: 0, txs: [] };
+  d.list.push(o); await save(admin, d);
+  return { ok: true, order: pub(o), address: addr, coin: c };
+}
 function pub(o) { const c = coinOf(o.coin);
-  return { id: o.id, kind: o.kind || 'plan', plan: o.plan, name: o.kind === 'invest' ? 'Investment' : (PLANS[o.plan] || {}).name, list: o.list, discount: o.discount, eur: o.eur, coin: c.key, label: c.label, network: c.network,
+  return { id: o.id, kind: o.kind || 'plan', plan: o.plan, prop: o.prop || null,
+    name: o.kind === 'invest' ? 'Investment' : o.kind === 'prop' ? 'FTM prop account' : (PLANS[o.plan] || {}).name, list: o.list, discount: o.discount, eur: o.eur, coin: c.key, label: c.label, network: c.network,
     amount: o.amount !== undefined ? o.amount : o.usdt, usdt: o.amount !== undefined ? o.amount : o.usdt, code: o.code, status: o.status,
     received: rn(c, +o.received || 0), remaining: remaining(o), at: o.at, paidAt: o.paidAt || null, loggedIn: !!o.uid }; }
 
@@ -340,8 +370,30 @@ async function grantInvestment(admin, o) {
   await alert(cl(o) + ' investment received: ' + o.eur + ' EUR', [['Customer', email], ['Amount', o.eur + ' EUR'], ['Received', o.received + ' ' + cl(o)], ['Transactions', (o.txs || []).map(t => t.tx).join(', ')], ['Engine', String(out.engine)], ['Order', o.id]]);
   return out;
 }
+/* A paid prop order: the account is written into FTM prop as confirmed, so staff buy it without anybody checking a
+   payment by hand. Written under the crypto order's own id, so a second sweep can never record it twice. */
+async function grantProp(admin, o) {
+  const Prop = require('./prop'), out = { granted: false, engine: null };
+  try {
+    const doc = await Prop.get(admin);
+    const ref = 'crypto_' + o.id;
+    if ((doc.orders || []).some(x => x.ref === ref)) { out.granted = true; out.already = true; return out; }
+    const size = (o.prop && o.prop.size) || '100', style = (o.prop && o.prop.style) || 'bal';
+    const now = new Date().toISOString();
+    doc.orders = (doc.orders || []).concat([{ id: Prop.id(), email: o.email, size, style, fee: Prop.FEE[size],
+      at: o.paidAt || now, paid: 'confirmed', paidAt: o.paidAt || now, stage: 'paid', stageAt: now,
+      via: coinOf(o.coin).key === 'btc' ? 'btc' : 'usdt', payer: o.name || '', ref,
+      note: 'Paid in ' + cl(o) + ': ' + o.received + ' ' + cl(o) }]);
+    await Prop.save(admin, doc, o.email);
+    out.granted = true;
+  } catch (e) { out.error = e.message; console.error('crypto prop:', e.message); }
+  await alert(cl(o) + ' FTM prop account paid: ' + o.eur + ' EUR', [['Customer', o.email], ['Size', (o.prop && o.prop.size) || '?'],
+    ['Style', (o.prop && o.prop.style) || '?'], ['Received', o.received + ' ' + cl(o)], ['Order', o.id], ['Written into FTM prop', String(out.granted)]]);
+  return out;
+}
 async function grant(admin, o) {
   if (o.kind === 'invest') return grantInvestment(admin, o);
+  if (o.kind === 'prop') return grantProp(admin, o);
   const pl = PLANS[o.plan] || PLANS.annual, email = o.email, out = { granted: false, invited: false, engine: null, affiliate: null };
   let userId = null; const known = await findUser(admin, email);
   if (known) userId = known.id;
@@ -393,9 +445,9 @@ async function paidFor(admin, email) {
 /* Paid orders as finance rows for the staff console, next to the Stripe payments. */
 async function paymentsList(admin) {
   const d = await load(admin);
-  return d.list.filter(o => o.status === 'paid').map(o => ({ at: o.paidAt || o.at, amount: o.eur, currency: 'EUR', plan: o.kind === 'invest' ? 'Investment' : ((PLANS[o.plan] || {}).name || o.plan), email: o.email, via: cl(o), usdt: o.received, coin: coinOf(o.coin).key, kind: o.kind || 'plan', link: null }));
+  return d.list.filter(o => o.status === 'paid').map(o => ({ at: o.paidAt || o.at, amount: o.eur, currency: 'EUR', plan: o.kind === 'invest' ? 'Investment' : o.kind === 'prop' ? 'FTM prop account' : ((PLANS[o.plan] || {}).name || o.plan), email: o.email, via: cl(o), usdt: o.received, coin: coinOf(o.coin).key, kind: o.kind || 'plan', link: null }));
 }
 async function qrSvg(text) {
   try { return await require('qrcode').toString(text, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b1640', light: '#ffffff' } }); } catch (e) { return ''; }
 }
-module.exports = { PLANS, DISCOUNT_PCT, INVEST_MIN, INVEST_MAX, USDT_CONTRACT, DEFAULT_ADDRESS, COINS, coinOf, coins, validAddress, sameAddr, base58Hex, address, setAddress, usdPerEur, quote, createOrder, createInvestOrder, status, sweep, claim, grant, paidFor, paymentsList, qrSvg, matchInto, applyTransfer, remaining, _load: load };
+module.exports = { PLANS, DISCOUNT_PCT, INVEST_MIN, INVEST_MAX, USDT_CONTRACT, DEFAULT_ADDRESS, COINS, coinOf, coins, validAddress, sameAddr, base58Hex, address, setAddress, usdPerEur, quote, createOrder, createInvestOrder, createPropOrder, status, sweep, claim, grant, paidFor, paymentsList, qrSvg, matchInto, applyTransfer, remaining, _load: load };

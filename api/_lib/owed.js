@@ -96,19 +96,23 @@ async function propPart(admin) {
   const d = await Prop.get(admin).catch(() => null);
   const orders = (d && d.orders) || [], reqs = (d && d.requests) || [];
   const feeCur = {}, claimCur = {};
+  /* 'await' is a transfer not yet in the account and 'claimed' a card payment nobody has checked: both are money
+     FTM is still waiting for, never money it has. */
   orders.forEach(o => addTo(o.paid === 'confirmed' ? feeCur : claimCur, o.cur, o.fee));
   const outs = reqs.filter(r => r.kind === 'withdraw' && r.state === 'open');
   const owedCur = {};
   outs.forEach(r => addTo(owedCur, r.cur, r.amount));
   const [f, c, o] = await Promise.all([Fx.toEur(admin, feeCur), Fx.toEur(admin, claimCur), Fx.toEur(admin, owedCur)]);
-  return { accounts: orders.length, confirmed: orders.filter(x => x.paid === 'confirmed').length,
-    claimed: orders.filter(x => x.paid === 'claimed').length, refused: orders.filter(x => x.paid === 'refused').length,
+  /* The accounts FTM takes a transfer into, so Finance shows what a member is being told to pay. */
+  const bank = {}; Object.keys((d && d.bank) || {}).forEach(r => { bank[r] = d.bank[r]; });
+  return { bank, accounts: orders.length, confirmed: orders.filter(x => x.paid === 'confirmed').length,
+    claimed: orders.filter(x => x.paid === 'claimed' || x.paid === 'await').length, refused: orders.filter(x => x.paid === 'refused').length,
     fees: f.amount, feesWaiting: c.amount, owed: o.amount, asked: outs.length,
     stops: reqs.filter(r => r.kind === 'stop' && r.state === 'open').length,
     done: reqs.filter(r => r.state === 'done').length,
     people: Object.keys(orders.reduce((m, x) => { if (x.email) m[x.email] = 1; return m; }, {})).length,
-    rows: orders.slice().reverse().slice(0, 200).map(x => ({ at: x.at, email: x.email, size: x.size, style: x.style,
-      fee: x.fee, cur: x.cur, paid: x.paid, stage: x.stage })),
+    rows: orders.slice().reverse().slice(0, 200).map(x => ({ id: x.id, at: x.at, email: x.email, size: x.size, style: x.style,
+      fee: x.fee, cur: x.cur, paid: x.paid, stage: x.stage, via: x.via, payer: x.payer, country: x.country, ref: x.ref })),
     requests: reqs.slice().reverse().slice(0, 200).map(x => ({ at: x.at, email: x.email, kind: x.kind,
       amount: x.amount, cur: x.cur, state: x.state, doneAt: x.doneAt })) };
 }

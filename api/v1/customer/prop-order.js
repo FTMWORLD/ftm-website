@@ -11,6 +11,13 @@
                                 address - so the order is recorded as paid 'claimed' and the member's screen
                                 says FTM is checking the payment. Staff (or the Stripe webhook, once it is
                                 connected) turns it into 'confirmed', and only then does FTM buy an account.
+   POST {action:'transfer', size, style, name, region:'eur'|'ngn'}
+                                they chose to pay by local transfer (owner 20 December 2026: "we can receive money
+                                from them in euros through like local transfers ... payment processes of Stripe,
+                                local transfers, and crypto"). The order is recorded as paid 'await' - FTM has not
+                                seen the money - and the answer carries the account to pay into and the reference
+                                to write on it, which is the order's own id. Staff confirm it when it arrives.
+                                Crypto goes through /api/v1/usdt (action 'prop'), which confirms itself on-chain.
    POST {action:'request', kind:'stop'|'withdraw', account?, amount?}
                                 a wish FTM carries out on the account: stop the trading, or withdraw.
                                 Tapping twice does not ask twice: an open request of that kind is returned
@@ -46,6 +53,16 @@ async function tellStaff(o, email) {
   await sendMail({ to: SUPPORT(), subject: 'FTM prop: ' + (SIZE_NAME[o.size] || o.size) + ' account paid by ' + email, html: Tpl.shell('New FTM prop order', body) });
 }
 
+/* A transfer is the one route FTM cannot see by itself, so staff must know the name the money will come from. */
+async function tellStaffTransfer(o, email) {
+  const body = p('<b>' + esc(email) + '</b> is paying for an FTM prop account by local transfer.<br>'
+      + 'Size: ' + esc(SIZE_NAME[o.size] || o.size) + ' &middot; Style: ' + esc(STYLE_NAME[o.style] || o.style)
+      + '<br>Amount: EUR ' + esc(String(o.fee)) + '<br>Account: ' + esc(o.country === 'NG' ? 'naira' : 'euro')
+      + '<br>Sending as: ' + esc(o.payer || 'not given') + '<br>Reference: ' + esc(o.id))
+    + p('<b>When the money is in the account</b>, mark the order confirmed in the staff console (tab FTM prop), then buy the account and enter its login. Nothing is bought before it arrives.');
+  await sendMail({ to: SUPPORT(), subject: 'FTM prop: ' + (SIZE_NAME[o.size] || o.size) + ' account by transfer from ' + email, html: Tpl.shell('FTM prop transfer coming', body) });
+}
+
 async function tellStaffRequest(r, email) {
   const what = r.kind === 'withdraw'
     ? 'wants to withdraw' + (r.amount ? ' EUR ' + r.amount : ' (amount not given)')
@@ -67,7 +84,10 @@ module.exports = async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const doc = await Prop.get(db);
-      return res.status(200).json(Object.assign({ ok: true }, Prop.mine(doc, email)));
+      /* FTM's own account details, so a member who comes back to an unpaid transfer still knows where to send it. */
+      const bank = {};
+      Object.keys(doc.bank || {}).forEach(r => { if (Prop.bankReady(doc.bank[r])) bank[r] = doc.bank[r]; });
+      return res.status(200).json(Object.assign({ ok: true, bank }, Prop.mine(doc, email)));
     }
 
     const b = (req.body && typeof req.body === 'object') ? req.body : {};
@@ -82,12 +102,34 @@ module.exports = async function handler(req, res) {
       const already = (doc.orders || []).find(o => o.email === email && o.paid !== 'refused'
         && Date.now() - Date.parse(o.at) < 36e5 && o.size === size);
       if (already) return res.status(200).json(Object.assign({ ok: true, order: already.id }, Prop.mine(doc, email)));
-      const row = { id: Prop.id(), email, size, style, fee: Prop.FEE[size], at: new Date().toISOString(), paid: 'claimed', stage: 'paid', stageAt: new Date().toISOString() };
+      const row = { id: Prop.id(), email, size, style, fee: Prop.FEE[size], at: new Date().toISOString(), paid: 'claimed', stage: 'paid', stageAt: new Date().toISOString(), via: 'stripe' };
       doc.orders = (doc.orders || []).concat([row]);
       const out = await Prop.save(db, doc, email);
       await tellStaff(row, email).catch(e => console.error('FTM prop: staff mail', String(e && e.message).slice(0, 120)));
       await require('../../_lib/record').add(db, { kind: 'member', who: email, role: 'member', what: 'prop_order', target: size, detail: 'style ' + style + ' · fee ' + Prop.FEE[size] }).catch(() => {});
       return res.status(200).json(Object.assign({ ok: true, order: row.id }, Prop.mine(out, email)));
+    }
+
+    if (action === 'transfer') {
+      const size = Prop.SIZES.indexOf(String(b.size)) !== -1 ? String(b.size) : null;
+      const style = Prop.STYLES.indexOf(String(b.style)) !== -1 ? String(b.style) : 'bal';
+      if (!size) return res.status(400).json({ ok: false, error: 'SIZE_UNKNOWN' });
+      const region = String(b.region || '') === 'ngn' ? 'ngn' : 'eur';
+      const payer = String(b.name || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 80);
+      if (payer.length < 2) return res.status(400).json({ ok: false, error: 'NAME_NEEDED' });
+      const doc = await Prop.get(db);
+      /* Coming back to this panel is not a second order: the one already waiting is returned with its own reference. */
+      const already = (doc.orders || []).find(o => o.email === email && o.via === 'transfer' && o.paid === 'await' && o.size === size);
+      const bank = Prop.bankReady((doc.bank || {})[region]) ? doc.bank[region] : null;
+      if (already) return res.status(200).json(Object.assign({ ok: true, order: already.id, bank, region, already: true }, Prop.mine(doc, email)));
+      const row = { id: Prop.id(), email, size, style, fee: Prop.FEE[size], at: new Date().toISOString(),
+        paid: 'await', stage: 'paid', stageAt: new Date().toISOString(), via: 'transfer', payer,
+        country: region === 'ngn' ? 'NG' : '' };
+      doc.orders = (doc.orders || []).concat([row]);
+      const out = await Prop.save(db, doc, email);
+      await tellStaffTransfer(row, email).catch(e => console.error('FTM prop: staff mail', String(e && e.message).slice(0, 120)));
+      await require('../../_lib/record').add(db, { kind: 'member', who: email, role: 'member', what: 'prop_transfer', target: size, detail: region + ' transfer · style ' + style + ' · ' + Prop.FEE[size] + ' EUR' }).catch(() => {});
+      return res.status(200).json(Object.assign({ ok: true, order: row.id, bank, region }, Prop.mine(out, email)));
     }
 
     if (action === 'request') {

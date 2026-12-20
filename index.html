@@ -7453,7 +7453,7 @@ tick();setInterval(tick,5000);})();
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=a6eb601b38'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=cd39f49d4e'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
@@ -8944,6 +8944,23 @@ tick();setInterval(tick,5000);})();
 .pr-opt small{color:#4a5673}
 .pr-opt em{font-style:normal;font-weight:700;color:#152a7a}
 .pr-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr-vias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr-vias .pr-opt b{font-size:17px}
+.pr-form{display:grid;gap:12px;margin-top:16px}
+.pr-fld{display:grid;gap:5px;font-size:13px;font-weight:700;color:#0b1640;min-width:0}
+.pr-fld input,.pr-fld select{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #cfd5ea;border-radius:12px;font:inherit;background:#fff;color:#0b1640;min-width:0}
+.pr-coins{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pr-chip{padding:10px 18px;border-radius:999px;border:2px solid #dde2ee;background:#fff;font:inherit;font-weight:800;color:#0b1640;cursor:pointer}
+.pr-chip.is-on{border-color:#D4AF37;background:#FFFBF0}
+.pr-brows{display:grid;gap:2px;margin:14px 0 0}
+.pr-brow{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(11,20,64,.08)}
+.pr-brow span{color:#4a5673;font-size:13px}
+.pr-brow b{color:#0b1640;font-weight:800;text-align:right;word-break:break-all;font-variant-numeric:tabular-nums}
+.pr-copy{cursor:pointer;text-decoration:underline dotted rgba(11,20,64,.35);text-underline-offset:3px}
+.pr-copy.is-copied{color:#1f8a5b}
+.pr-qr{display:flex;justify-content:center;margin:16px 0 4px}
+.pr-qr svg,.pr-qr img{width:min(210px,62vw);height:auto;border-radius:14px;background:#fff;padding:10px;box-shadow:0 8px 24px rgba(11,20,64,.12)}
+@media (max-width:620px){.pr-vias{grid-template-columns:1fr}.pr-vias .pr-opt{padding:14px 16px}.pr-brow{grid-template-columns:1fr}.pr-brow b{text-align:left}}
 .pr-bar{display:block;height:7px;border-radius:5px;background:#e8ecf6;overflow:hidden;margin-top:8px}
 .pr-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#1F3A93,#D4AF37)}
 .pr-terms{margin:0 0 14px;padding-left:18px}
@@ -10040,9 +10057,11 @@ html.ed-playing{overflow:hidden}
   var STYLE=[{k:'cons',n:'Conservative',use:40},{k:'bal',n:'Balanced',use:60},{k:'grow',n:'Growth',use:80}];
   var PAY={'100':'https://buy.stripe.com/3cI8wOfyr7Jq3t80Be7wA0o','200':'https://buy.stripe.com/4gM3cu85ZbZG4xc1Fi7wA0p'};
   var AFF_MIN=1000;
-  var S={size:'200',style:'bal',stand:null,acct:null,order:null,asked:false,em:''};
+  var VIA=[{k:'card',n:'Card',d:'Visa · Mastercard · Apple Pay · Google Pay'},{k:'transfer',n:'Bank transfer',d:'A euro account for Europe, a naira account for Nigeria'},{k:'crypto',n:'Crypto',d:'USDT or Bitcoin, straight to FTM'}];
+  var COIN=[{k:'usdt',n:'USDT'},{k:'btc',n:'Bitcoin'}];
+  var S={size:'200',style:'bal',stand:null,acct:null,order:null,asked:false,em:'',via:'card',region:'eur',coin:'usdt',name:'',bank:{},pay:null,busy:false};
   function propMe(){ try{ var f=window.FTM||{}; return f.whoseData?f.whoseData():''; }catch(e){ return ''; } }
-  function propWipe(){ S.acct=null; S.order=null; S.asked=false; S.em=propMe(); }
+  function propWipe(){ S.acct=null; S.order=null; S.asked=false; S.pay=null; S.bank={}; S.name=''; S.em=propMe(); }
   try{ if(window.FTM&&FTM.forget) FTM.forget(propWipe); }catch(e){}
   function api(path,body){
     var F=window.FTM||{}; if(!(F.auth&&F.auth.getAccessToken)) return Promise.reject(new Error('auth'));
@@ -10060,7 +10079,10 @@ html.ed-playing{overflow:hidden}
   function orders(){
     return claimFromUrl().then(function(j){ return (j&&j.ok) ? j : api('/api/v1/customer/prop-order'); })
       ['catch'](function(){ return null; })
-      .then(function(j){ S.order=(j&&j.ok&&(j.orders||[]).length)?j.orders[j.orders.length-1]:null; return S.order; });
+      .then(function(j){ if(j&&j.ok&&j.bank) S.bank=j.bank;
+        var L=(j&&j.ok&&j.orders)||[];
+        S.order=L.filter(function(o){ return o.paid==='await'; }).pop()||L[L.length-1]||null;
+        return S.order; });
   }
   function el(){ return document.getElementById('propView'); }
   function standing(){
@@ -10111,6 +10133,56 @@ html.ed-playing{overflow:hidden}
       +'<p class="pr-note">'+esc(tr('It takes effect when your account is funded.'))+'</p>'
       +'<p class="pr-note">'+esc(tr('A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.'))+'</p></div>';
   }
+  function nameNow(){ var i=document.getElementById('prName'); if(i) S.name=i.value; }
+  function payPanel(lock){
+    var opts=VIA.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.via===o.k?' is-on':'')+'" data-via="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
+      +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr(o.d))+'</small></button>'; }).join('');
+    var nm=S.name||holderName();
+    var extra='';
+    if(!lock&&S.via==='transfer'){
+      extra='<label class="pr-fld"><span>'+esc(tr('Which account you send to'))+'</span>'
+        +'<select id="prRegion"><option value="eur"'+(S.region==='eur'?' selected':'')+'>'+esc(tr('Euro account (Europe and elsewhere)'))+'</option>'
+        +'<option value="ngn"'+(S.region==='ngn'?' selected':'')+'>'+esc(tr('Naira account (Nigeria)'))+'</option></select></label>';
+    }
+    if(!lock&&S.via==='crypto'){
+      extra='<div class="pr-coins">'+COIN.map(function(c){ return '<button type="button" class="pr-chip'+(S.coin===c.k?' is-on':'')+'" data-coin="'+c.k+'">'+esc(c.n)+'</button>'; }).join('')+'</div>';
+    }
+    return '<div class="app-card"><h3>'+esc(tr('Choose how you pay'))+'</h3><div class="pr-vias">'+opts+'</div>'
+      +'<div class="pr-form"><label class="pr-fld"><span>'+esc(tr('Your full name'))+'</span>'
+      +'<input type="text" id="prName" autocomplete="name" value="'+esc(nm)+'"'+(lock?' disabled tabindex="-1"':'')+'></label>'+extra+'</div>'
+      +'<p class="pr-note">'+esc(tr('The name on your FTM prop account.'))+'</p></div>';
+  }
+  function holderName(){ var S0=(window.FTM||{}).session||{}; return String(S0.name||'').trim(); }
+  function row(l,v,copy){ return '<div class="pr-brow"><span>'+esc(tr(l))+'</span><b'+(copy?' class="pr-copy" data-copy="'+esc(v)+'" title="'+esc(tr('Copy'))+'"':'')+'>'+esc(v)+'</b></div>'; }
+  function bankRows(b,region){
+    if(!b) return '';
+    return region==='ngn'
+      ? row('Bank',b.bank)+row('Account name',b.holder)+row('Account number',b.account,1)
+      : row('Bank',b.bank)+row('Account name',b.holder)+row('IBAN',b.iban,1)+(b.bic?row('BIC',b.bic,1):'');
+  }
+  function transferPanel(o){
+    var region=o.country==='NG'?'ngn':'eur', b=S.bank[region]||null,
+        sz=(SIZE.filter(function(x){ return x.k===o.size; })[0]||SIZE[0]);
+    return '<div class="app-card pr-bank"><h3>'+esc(tr('Send your transfer'))+'</h3>'
+      +'<p class="pr-note">'+esc(tr('Your account opens the moment the money arrives.'))+'</p>'
+      +'<div class="pr-brows">'+row('Amount',eur(sz.fee))+bankRows(b,region)+row('Reference',o.id,1)+'</div>'
+      +(b?'<p class="pr-note">'+esc(tr('Write the reference on your transfer, so FTM finds it at once.'))+'</p>'
+         :'<p class="pr-note">'+esc(tr('FTM is emailing you the account to pay into. Your order is recorded.'))+'</p>')
+      +(b&&b.note?'<p class="pr-note">'+esc(b.note)+'</p>':'')
+      +'<p class="pr-note">'+esc(tr('Sending as'))+': '+esc(o.payer||holder())+'</p></div>';
+  }
+  function cryptoPanel(r){
+    var o=r.order||{};
+    return '<div class="app-card pr-bank"><h3>'+esc(tr('Pay with {coin}').replace('{coin}',r.label||'USDT'))+'</h3>'
+      +'<p class="pr-note">'+esc(tr('Send exactly this amount. FTM sees it and opens your account.'))+'</p>'
+      +(r.qr?'<div class="pr-qr">'+r.qr+'</div>':'')
+      +'<div class="pr-brows">'+row('Amount',String(o.amount)+' '+(r.label||''),1)+row('Network',r.network||'')+row('Address',r.address||'',1)+'</div>'
+      +'<p class="pr-note">'+esc(tr('Send {coin} on {network} only. Anything else is lost.').replace('{coin}',r.label||'').replace('{network}',r.network||''))+'</p>'
+      +'<div class="pr-form"><label class="pr-fld"><span>'+esc(tr('Already sent it? Paste the transaction id'))+'</span>'
+      +'<input type="text" id="prTx" autocomplete="off"></label>'
+      +'<button type="button" class="btn btn-outline" id="prTxGo">'+esc(tr('Tell FTM'))+'</button>'
+      +'<p class="pr-note" id="prTxMsg" aria-live="polite" hidden></p></div></div>';
+  }
   function terms(lock){
     return '<div class="app-card"><h3>'+esc(tr('Before you take one'))+'</h3><ul class="pr-terms">'
       +'<li>'+esc(tr('FTM buys the account and FTM MACHINE trades it.'))+'</li>'
@@ -10128,6 +10200,7 @@ html.ed-playing{overflow:hidden}
     if(!n&&S0.email) n=String(S0.email).split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,function(c){ return c.toUpperCase(); });
     return n||tr('You'); }
   function settingUp(o){
+    if(o.paid==='await'&&o.via==='transfer') return '<div class="pr-wrap">'+hero()+transferPanel(o)+proof()+'</div>';
     var steps=[['paid','Payment received'],['buying','Account bought'],['live','Trading']];
     var now=o.paid==='claimed'?0:(o.stage==='buying'?1:0);
     var lead=o.paid==='claimed'
@@ -10188,22 +10261,77 @@ html.ed-playing{overflow:hidden}
     if(!S.stand.ok){ v.innerHTML=gate(); return; }
     if(S.acct){ v.innerHTML=running(S.acct); return; }
     if(S.order){ v.innerHTML=settingUp(S.order); return; }
-    v.innerHTML='<div class="pr-wrap">'+hero()+proof()+chooser()+terms()+'</div>';
+    if(S.pay){ v.innerHTML='<div class="pr-wrap">'+hero()+cryptoPanel(S.pay)+proof()+'</div>'; return; }
+    v.innerHTML='<div class="pr-wrap">'+hero()+proof()+chooser()+payPanel()+terms()+'</div>';
   }
   document.addEventListener('click',function(e){
     var v=el(); if(!v||!e.target.closest||!v.contains(e.target)) return;
-    var b=e.target.closest('[data-size],[data-style],[data-live-style],#prTake,#prStop'); if(!b) return;
-    if(b.dataset.size){ S.size=b.dataset.size; render(); return; }
-    if(b.dataset.style){ S.style=b.dataset.style; render(); return; }
+    var b=e.target.closest('[data-size],[data-style],[data-live-style],[data-via],[data-coin],[data-copy],#prTake,#prStop,#prTxGo'); if(!b) return;
+    if(b.dataset.size){ nameNow(); S.size=b.dataset.size; render(); return; }
+    if(b.dataset.style){ nameNow(); S.style=b.dataset.style; render(); return; }
+    if(b.dataset.via){ nameNow(); S.via=b.dataset.via; render(); return; }
+    if(b.dataset.coin){ nameNow(); S.coin=b.dataset.coin; render(); return; }
+    if(b.dataset.copy!==undefined){ copyIt(b); return; }
     if(b.dataset.liveStyle){ setStyle(b.dataset.liveStyle); return; }
-    if(b.id==='prTake'){
-      var link=PAY[S.size]||'';
-      if(link){ var sep=link.indexOf('?')===-1?'?':'&'; location.href=link+sep+'client_reference_id='+encodeURIComponent(S.size+'-'+S.style); return; }
-      var m=document.getElementById('prMsg');
-      if(m){ m.textContent=tr('The payment page is not open yet. Write to us and we will take your order.'); m.hidden=false; }
-    }
+    if(b.id==='prTxGo'){ sentIt(); return; }
+    if(b.id==='prTake'){ take(); return; }
     var ai=document.querySelector('.js-app-ai'); if(ai) ai.click();
   });
+  document.addEventListener('change',function(e){
+    var v=el(); if(!v||!e.target.closest||!v.contains(e.target)) return;
+    if(e.target.id==='prRegion'){ nameNow(); S.region=e.target.value==='ngn'?'ngn':'eur'; }
+  });
+  function copyIt(b){ var t=b.getAttribute('data-copy')||'';
+    try{ navigator.clipboard.writeText(t); b.classList.add('is-copied'); setTimeout(function(){ b.classList.remove('is-copied'); },1200); }catch(x){} }
+  function say(t){ var m=document.getElementById('prMsg'); if(m){ m.textContent=t; m.hidden=!t; } }
+  function take(){
+    if(S.busy) return;
+    nameNow();
+    var nm=(S.name||holderName()||'').trim();
+    if(S.via!=='card'&&nm.length<2){ var i=document.getElementById('prName'); if(i) i.focus(); say(tr('Tell us the name on your FTM prop account.')); return; }
+    if(S.via==='card'){
+      var link=PAY[S.size]||'';
+      if(link){ var sep=link.indexOf('?')===-1?'?':'&'; location.href=link+sep+'client_reference_id='+encodeURIComponent(S.size+'-'+S.style); return; }
+      say(tr('Card payment is not open yet. Take a bank transfer or crypto.')); return;
+    }
+    S.busy=true; say(tr('One moment\u2026'));
+    var done=function(){ S.busy=false; };
+    if(S.via==='transfer'){
+      api('/api/v1/customer/prop-order',{action:'transfer',size:S.size,style:S.style,name:nm,region:S.region})
+        .then(function(j){ done();
+          if(!j||!j.ok){ say(tr(PRERR[(j&&j.error)||'']||'That did not work. Please try again.')); return; }
+          if(j.bank) S.bank[j.region||S.region]=j.bank;
+          S.order=(j.orders||[]).filter(function(o){ return o.id===j.order; })[0]||null;
+          if(!S.order) S.order={id:j.order,size:S.size,style:S.style,paid:'await',via:'transfer',payer:nm,country:(j.region==='ngn')?'NG':''};
+          render(); })
+        ['catch'](function(){ done(); say(tr('That did not work. Please try again.')); });
+      return;
+    }
+    var F=window.FTM||{};
+    (F.auth&&F.auth.getAccessToken?F.auth.getAccessToken():Promise.reject(new Error('auth')))
+      .then(function(tk){ return fetch('/api/v1/usdt',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},
+        body:JSON.stringify({action:'prop',size:S.size,style:S.style,coin:S.coin,name:nm,lang:(document.documentElement.lang||'en')})}); })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ done();
+        if(!j||!j.ok){ say(tr(PRERR[(j&&j.error)||'']||'That did not work. Please try again.')); return; }
+        S.pay=j; render(); })
+      ['catch'](function(){ done(); say(tr('That did not work. Please try again.')); });
+  }
+  var PRERR={NAME_NEEDED:'Tell us the name on your FTM prop account.',SIZE_UNKNOWN:'Choose an account size first.',
+    COIN_UNAVAILABLE:'That coin is not open now. Take the other one, or a bank transfer.',
+    BUSY:'FTM is taking many payments right now. Try again in a minute.',
+    BAD_EMAIL:'Sign in again, then take the account.',UNAUTHENTICATED:'Sign in again, then take the account.'};
+  function sentIt(){
+    var i=document.getElementById('prTx'), m=document.getElementById('prTxMsg');
+    var tx=(i&&i.value||'').trim();
+    if(!m) return;
+    if(tx.length<10){ if(i) i.focus(); m.textContent=tr('Paste the transaction id from your wallet.'); m.hidden=false; return; }
+    m.textContent=tr('One moment\u2026'); m.hidden=false;
+    fetch('/api/v1/usdt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'claim',id:(S.pay&&S.pay.order&&S.pay.order.id)||'',tx:tx})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ m.textContent=(j&&j.ok)?tr('Thank you. FTM is checking the chain and will email you.'):tr('That transaction was not found yet. It can take a few minutes.'); })
+      ['catch'](function(){ m.textContent=tr('That did not work. Please try again.'); });
+  }
   function setStyle(k){
     var a=S.acct; if(!a||a.style===k) return;
     var was=a.style; a.style=k; render();

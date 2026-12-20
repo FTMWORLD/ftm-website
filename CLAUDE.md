@@ -331,6 +331,24 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - Every refusal has its own sentence on the page, this one included.
 - Tests: `.github/tests/claim-cap.js`, `.github/tests/shares-popup.js`.
 
+## Three ways to pay for a prop account (owner instruction, 20 December 2026)
+- "For ftm prop ... we need to have more than the subscription Stripe payments link ... we need to have payment
+  processes of Stripe, local transfers, and crypto. Very important, USDT and Bitcoin. So set up all those panels and
+  let the customer choose when they are signing off a prop account."
+- FTM Prop takes CARD (Stripe), LOCAL TRANSFER (a euro account for Europe, a naira account for Nigeria) and CRYPTO
+  (USDT or Bitcoin). The member chooses before they take the account, and gives the name the account is opened in.
+- NO WAY TO PAY ENDS ON A SCREEN THAT SAYS NOTHING. A transfer answers with the account, the exact amount and the
+  reference to write on it (the order's own id), and says so when an owner has not filled the account in yet. A crypto
+  order answers with the address, the exact amount, the one network and a warning that anything else is lost.
+- FTM never says it has money it has not seen: a transfer is recorded `paid: 'await'` until FTM staff confirm it in
+  FTM staff > Finance (Money is in / Refuse, and an unpaid request is a red point). A crypto payment confirms itself
+  on the chain and writes the paid order by itself, once, under `ref: crypto_<order>`.
+- The transfer accounts are personal banking data: they live only in the private document `staff/prop.json` (`bank`),
+  filled in by an owner in the console, never in the repository. The record keeps only the last four digits.
+- Any new way to pay, anywhere on FTM, follows the same three rules: the member is told exactly what to do next, the
+  money is only called received when FTM has seen it, and every refusal has its own sentence in all 50 languages.
+- Tests: `.github/tests/prop-pay.js`, and the prop part of `.github/tests/staff-area.js`.
+
 ## Records of everything (owner instruction, 14 December 2026)
 - "There should be records of basically everything. Everything. Every single thing." and "the board, let's say a board
   retires or is changed, records of all that should always remain", and "everything the user does should record in that

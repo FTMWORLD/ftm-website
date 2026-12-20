@@ -25,7 +25,15 @@ const SIZES = ['100', '200'];
 const STYLES = ['cons', 'bal', 'grow'];
 const STAGES = ['paid', 'buying'];
 const KINDS = ['stop', 'withdraw'];
-const PAID = ['claimed', 'confirmed', 'refused'];
+/* 'await' is a transfer FTM has not seen yet; 'claimed' is a card payment the member says they made.
+   Neither is money in hand: only 'confirmed' tells FTM to buy an account. */
+const PAID = ['await', 'claimed', 'confirmed', 'refused'];
+/* How the member paid (owner 20 December 2026): "payment processes of Stripe, local transfers, and crypto.
+   Very important, USDT and Bitcoin." */
+const VIA = ['stripe', 'transfer', 'usdt', 'btc'];
+/* Where FTM takes a local transfer. Empty until an owner fills it in the staff console: the page then says FTM
+   will send the details, and never shows a blank account number. Never in this public repository. */
+const BANK = () => ({ eur: { holder: '', iban: '', bic: '', bank: '', note: '' }, ngn: { holder: '', account: '', bank: '', note: '' } });
 const STATES = ['open', 'done', 'refused'];
 const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const mail = v => { const e = s(v, 160).toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : ''; };
@@ -44,7 +52,8 @@ const CLEAN = {
     id: keep(x.id), email: mail(x.email), size: one(x.size, SIZES, '100'), style: one(x.style, STYLES, 'bal'),
     fee: money(x.fee) != null ? money(x.fee) : FEE[one(x.size, SIZES, '100')], cur: 'EUR',
     at: when(x.at) || new Date().toISOString(), paid: one(x.paid, PAID, 'claimed'), paidAt: when(x.paidAt),
-    stage: one(x.stage, STAGES, 'paid'), stageAt: when(x.stageAt), ref: s(x.ref, 60), note: s(x.note, 500)
+    stage: one(x.stage, STAGES, 'paid'), stageAt: when(x.stageAt), ref: s(x.ref, 60), note: s(x.note, 500),
+    via: one(x.via, VIA, 'stripe'), payer: s(x.payer, 80), country: s(x.country, 2).toUpperCase()
   }),
   requests: x => ({
     id: keep(x.id), email: mail(x.email), account: s(x.account, 60), kind: one(x.kind, KINDS, 'stop'),
@@ -54,7 +63,13 @@ const CLEAN = {
 };
 const KEYS = Object.keys(CLEAN);
 const EMPTY = () => ({ orders: [], requests: [] });
-function clean(doc) { const out = {}; KEYS.forEach(k => { out[k] = (Array.isArray(doc && doc[k]) ? doc[k] : []).slice(0, 5000).map(CLEAN[k]); }); return out; }
+function bankOf(b) { const d = BANK(), o = (b && typeof b === 'object') ? b : {};
+  Object.keys(d).forEach(r => { const src = (o[r] && typeof o[r] === 'object') ? o[r] : {};
+    Object.keys(d[r]).forEach(f => { d[r][f] = s(src[f], f === 'note' ? 300 : 80); }); });
+  return d; }
+/* A region's details are only worth showing when FTM can actually be paid into them. */
+function bankReady(r) { return !!(r && r.holder && (r.iban || r.account)); }
+function clean(doc) { const out = {}; KEYS.forEach(k => { out[k] = (Array.isArray(doc && doc[k]) ? doc[k] : []).slice(0, 5000).map(CLEAN[k]); }); out.bank = bankOf(doc && doc.bank); return out; }
 
 async function get(admin) { const f = await P.read(admin, FILE, null); return f && Array.isArray(f.orders) ? clean(f) : Object.assign(EMPTY(), { updated: null, by: null }); }
 async function save(admin, doc, by) { const out = clean(doc); out.updated = new Date().toISOString(); out.by = s(by, 160); await P.write(admin, FILE, out); return out; }
@@ -64,7 +79,7 @@ function mine(doc, email) {
   const me = mail(email); if (!me) return { orders: [], requests: [] };
   const own = L => (L || []).filter(r => r.email === me);
   return {
-    orders: own(doc.orders).map(o => ({ id: o.id, size: o.size, style: o.style, fee: o.fee, cur: o.cur, at: o.at, paid: o.paid, stage: o.stage, stageAt: o.stageAt })),
+    orders: own(doc.orders).map(o => ({ id: o.id, size: o.size, style: o.style, fee: o.fee, cur: o.cur, at: o.at, paid: o.paid, stage: o.stage, stageAt: o.stageAt, via: o.via, payer: o.payer })),
     requests: own(doc.requests).map(r => ({ id: r.id, account: r.account, kind: r.kind, amount: r.amount, cur: r.cur, at: r.at, state: r.state, doneAt: r.doneAt }))
   };
 }
@@ -75,4 +90,4 @@ function openRequest(doc, email, account, kind) {
   return (doc.requests || []).find(r => r.email === me && r.state === 'open' && r.kind === kind && (!account || r.account === s(account, 60))) || null;
 }
 
-module.exports = { get, save, clean, mine, openRequest, FILE, KEYS, SIZES, STYLES, STAGES, KINDS, PAID, STATES, FEE, id };
+module.exports = { get, save, clean, mine, openRequest, bankOf, bankReady, FILE, KEYS, SIZES, STYLES, STAGES, KINDS, PAID, VIA, STATES, FEE, BANK, id };

@@ -5,6 +5,7 @@
    POST {action:'quote', plan, coin?, email?, code?}      price for this customer (5% off a first payment with an affiliate code)
    POST {action:'order', plan, coin?, email, name?, code?, lang} creates the order: its exact amount, the address, a QR code
    POST {action:'invest', eur, coin?, email, name?, lang}  the same for an FTM Investment deposit (minimum 1,000 EUR)
+   POST {action:'prop', size, style, coin?, email, name?, lang} the same for an FTM prop account (owner 20 Dec 2026)
    POST {action:'claim', id, tx}                          the customer pastes a transaction id the automatic check has not seen
    GET  ?id=<order>                                       the order's status (checks the blockchain first)
    GET  ?sweep=1                                          safety net: match every open order (also called by a schedule) */
@@ -37,6 +38,12 @@ module.exports = async function handler(req, res) {
     }
     if (b.action === 'invest') {
       const r = await U.createInvestOrder(admin, { eur: b.eur, coin: b.coin, email: sessionEmail || b.email, name: b.name, lang: b.lang, uid });
+      if (!r.ok) return res.status(400).json(r);
+      const o = r.order, c = r.coin, qr = await U.qrSvg(c.qr(r.address, o.amount));
+      return res.status(200).json({ ok: true, order: o, address: r.address, coin: c.key, label: c.label, network: c.network, only: c.only, qr, trust: c.link(r.address, o.amount), reused: !!r.reused });
+    }
+    if (b.action === 'prop') {
+      const r = await U.createPropOrder(admin, { size: b.size, style: b.style, coin: b.coin, email: sessionEmail || b.email, name: b.name, lang: b.lang, uid });
       if (!r.ok) return res.status(400).json(r);
       const o = r.order, c = r.coin, qr = await U.qrSvg(c.qr(r.address, o.amount));
       return res.status(200).json({ ok: true, order: o, address: r.address, coin: c.key, label: c.label, network: c.network, only: c.only, qr, trust: c.link(r.address, o.amount), reused: !!r.reused });
