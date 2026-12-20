@@ -1374,5 +1374,9 @@
   {
     "date": "2026-12-20",
     "text": "The trust engine's opening line said five years with FTM while the record underneath it runs from January 2020 to November 2026. It now says seven years, the same seven the page counts as profitable, and the site refuses to publish if that number ever stops matching the trades on file."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "Creating an account now works from the first second the window appears. On a phone on a slow line the Create your account button was on screen about two and a half seconds before it was connected to anything: a tap in that moment reloaded the page, closed the window and lost the address that had been typed. The button now holds the sign-up until FTM is ready, shows that it is working, and never answers that an account exists unless one was really created."
   }
 ]

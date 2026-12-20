@@ -5700,6 +5700,18 @@ body.op-lock{overflow:hidden}
     var er=document.getElementById('authError'); if(er) er.hidden=true;
     W.FTM_authReset(); W.FTM_authShow(true);
     setTimeout(function(){ var i=document.getElementById('suEmail'); if(i) i.focus(); },60); };
+  document.addEventListener('submit',function(e){
+    var f=e.target; if(!f||!f.classList||!f.classList.contains('js-news')) return;
+    if(W.FTM_newsWired) return;
+    e.preventDefault(); e.stopPropagation();
+    var b=f.querySelector('button[type=submit]'); if(b){ b.disabled=true; b.classList.add('is-busy'); }
+    var t0=Date.now();
+    (function hold(){
+      if(W.FTM_newsWired){ if(b){ b.disabled=false; b.classList.remove('is-busy'); }
+        if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); return; }
+      if(Date.now()-t0>=20000){ if(b){ b.disabled=false; b.classList.remove('is-busy'); } return; }
+      setTimeout(hold,60); })();
+  },true);
 })();
 (function(){ var st=window.FTM_START; if(!st) return;
   if(/_b$/.test(st)){ try{ if(history.replaceState){ var q0=new URLSearchParams(location.search); q0.delete('start'); var r0=q0.toString(); history.replaceState(null,'',location.pathname+(r0?'?'+r0:'')+location.hash); } }catch(e){} return; }
@@ -6909,6 +6921,10 @@ tick();setInterval(tick,5000);})();
       return FTM.auth.sendSignup(mail).then(function(){ st.className='su-msg ok'; st.textContent=T('Sent. It can take up to a minute to arrive.'); setTimeout(function(){ rs.hidden=false; },30000); var ci=document.getElementById('suCode'); if(ci) setTimeout(function(){ try{ci.focus();}catch(x){} },60); })
         .catch(function(err){ st.className='su-msg bad'; st.textContent=T(err&&err.status===429?'Too many attempts. Please wait a minute, then send again.':err&&err.status===400?'Please enter a valid email address.':'We could not send the email. Please send it again.'); rs.hidden=false; });
     }
+    function authSoon(ms){ return new Promise(function(res,rej){ var t0=Date.now();
+      (function look(){ if(window.FTM&&FTM.auth&&FTM.auth.sendSignup) return res(FTM.auth);
+        if(Date.now()-t0>=ms) return rej(new Error('auth'));
+        setTimeout(look,60); })(); }); }
     var rsb=document.getElementById('suResend'); if(rsb) rsb.addEventListener('click',function(){ var m=document.getElementById('suSentTo').textContent; if(m&&window.FTM&&FTM.auth) sendLink(m); });
     (function(){
       var cf=document.getElementById('suCodeForm'), ci=document.getElementById('suCode'); if(!cf||!ci) return;
@@ -6942,22 +6958,24 @@ tick();setInterval(tick,5000);})();
         var isSignup=f.getAttribute('data-source')==='signup', sub=fetch('/api/v1/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,consent:true,source:f.getAttribute('data-source')})})
           .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return r.ok&&j.ok;});}).catch(function(){ return false; });
         try{window.va&&window.va('event',{name:'Signup',data:{source:f.getAttribute('data-source')}});}catch(x){}
-        if(isSignup && window.FTM&&FTM.auth&&FTM.auth.ready()){
-          f.reset(); var mm=f.querySelector('.su-msg'); if(mm) mm.hidden=true; f.hidden=true;
-          var sent=document.getElementById('suSent'); document.getElementById('suSentTo').textContent=mail; sent.hidden=false;
-          var web=mailWeb(mail), om=document.getElementById('suOpenMail'); om.hidden=!web; if(web)om.href=web;
-          var em=document.getElementById('authEmail'); if(em) em.value=mail;
-          sendLink(mail); return;
-        }
         b.disabled=true; b.classList.add('is-busy');
+        if(isSignup){
+          authSoon(20000).then(function(){
+            b.disabled=false; b.classList.remove('is-busy');
+            f.reset(); var mm=f.querySelector('.su-msg'); if(mm) mm.hidden=true; f.hidden=true;
+            var sent=document.getElementById('suSent'); document.getElementById('suSentTo').textContent=mail; sent.hidden=false;
+            var web=mailWeb(mail), om=document.getElementById('suOpenMail'); om.hidden=!web; if(web)om.href=web;
+            var em=document.getElementById('authEmail'); if(em) em.value=mail;
+            sendLink(mail);
+          },function(){ b.disabled=false; b.classList.remove('is-busy'); msg(f,T('We could not send the email. Please send it again.'),false); });
+          return;
+        }
         sub.then(function(ok){ b.disabled=false; b.classList.remove('is-busy');
-            if(ok){f.reset();
-              if(isSignup){ show(false); var em=document.getElementById('authEmail'); if(em){em.value=mail;} var ae=document.getElementById('authError');
-                if(ae){ae.textContent=T('Your account is ready. Log in to open your client area.');ae.hidden=false;ae.classList.add('ok');} }
-              else msg(f,T('You are subscribed. Thank you.'),true); }
+            if(ok){ f.reset(); msg(f,T('You are subscribed. Thank you.'),true); }
             else msg(f,T('Something went wrong. Please try again later.'),false);});
       });
     });
+    window.FTM_newsWired=true;
     var show=window.FTM_authShow, resetSignup=window.FTM_authReset;
     document.getElementById('authToSignup').addEventListener('click',function(e){e.preventDefault();resetSignup();show(true);});
     document.querySelectorAll('.js-signup').forEach(function(a){a.addEventListener('click',function(e){

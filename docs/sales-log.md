@@ -32,6 +32,45 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the Create your account button did nothing for the first two and a half seconds, 20 December 2026
+
+**What was wrong.** A visitor who taps the link in our Instagram or TikTok bio arrives on `?start=ig`, and the
+sign-up window opens over the page at once. Measured on a throttled Pixel 5 (1.6 Mbps, 300 ms latency, 4x CPU)
+against the live site, three moments were timed: the window is open in front of the visitor, email box and red
+button ready, at **1.65 s**; the button is first wired to anything at **4.08 s**; `window.FTM.auth`, the only
+thing that can ask FTM for a code, also arrives at **4.08 s**. So for about two and a half seconds the one
+button on the screen was a plain HTML form button. A tap in that window submitted the form the way a page with
+no JavaScript does: the browser reloaded the page, the window closed, the address the visitor had typed was
+gone, and because the opener had already taken `?start=` out of the URL the window did not even come back. They
+were left on the home page with nothing, after the hardest step of all - deciding to join.
+
+A second, smaller window followed it. Once the handler existed but `FTM.auth` did not, the handler fell into the
+newsletter branch: it added the address to the mailing list and told the visitor **"Your account is ready. Log
+in to open your client area."** No account had been created and no code had been sent, so the login they were
+sent to could not let them in.
+
+**Why it matters more today than yesterday.** Our two trial reels go to non-followers - people who have never
+heard of FTM, on their own phones, on whatever connection they have. The bio link is the only path from the
+video to an account, and this was the first thing it did.
+
+**The fix.** A guard sits in the page in the same script that opens the window, so it is in place the moment the
+window can appear. It catches any submit of a sign-up or newsletter form, stops the browser from reloading,
+turns the button to its working state, and holds the sign-up until the real handler is there - then hands it
+over. The real handler no longer decides anything on whether a library happened to have loaded: every sign-up
+waits for `FTM.auth` (up to 20 s) and then takes the one real path. If FTM never answers it says "We could not
+send the email. Please send it again." The sentence "Your account is ready. Log in to open your client area."
+is gone from the page, because the page can no longer be in a position to say it.
+
+**Guarded.** `.github/tests/signup-race.js` opens the page with `ftm-app.js` held back, presses the button
+inside the window, and checks that the page did not reload, that the button shows it is working, and that the
+visitor ends on the "check your email" step with their own address. Run against the old page first, it reported
+9 broken, including "the tap did not reload the page out from under them" - so it is known to test the thing it
+claims to test. It is in the CI list (192 tests).
+
+**How it will be measured.** Sign-ups from `ig` and `tt` in the staff console, against the trial reels running
+today and tomorrow. Nothing else about the window changed; the laptop and 390 px phone views are pixel for pixel
+what they were.
+
 ## DONE - the trust page understated FTM by two years, in its own headline, 20 December 2026
 
 **What was wrong.** performance.html is the page a sceptic opens to decide whether FTM is real. Its headline,
