@@ -1001,6 +1001,21 @@ module.exports = async function handler(req, res) {
       const r = await B.save(admin, doc, by); if (!r.ok) return res.status(400).json(r);
       const saved = (r.holders || []).filter(h => String(h.email || '').toLowerCase() === e);
       const now = saved.map(say).join(' | ');
+      /* Nobody is approved in silence (owner 20 December 2026: "people who get approved, whatsoever approval you get,
+         example, for being a founding member, you should also get an email congratulating them and telling them to go
+         to the client area to see their shares value and everything"). A row that is new for this group IS the
+         approval, so the person is congratulated at that moment, in their own language, and the send goes in the
+         permanent record. Changing a row that already existed writes nothing. */
+      if (i == null) {
+        try {
+          const u2 = await findUser(admin, e).catch(() => null);
+          await require('../_lib/shareMail').registered({ email: e, name: row.name, group: group, share: share, lost: lost,
+            lostCur: row.lostCur, since: row.since, serial: row.serial,
+            lang: u2 ? require('../_lib/letter').langOf(u2, null) : 'en' });
+          await require('../_lib/record').add(admin, { kind: 'member', who: e, role: 'member', what: 'shares_email',
+            target: B.groupName(group, Fin2.SPLIT), detail: 'Congratulated on the shares registered in their name' });
+        } catch (err) { console.error('shareMail', err.message); }
+      }
       await logIt(admin, by, 'person_shares', e, now);
       await changed(admin, by, 'shareholders', e, was, now, 'What this person holds of FTM');
       return res.status(200).json({ ok: true, message: 'Saved. ' + now, company: await company360(admin, e, { finance: can('finance') }) });

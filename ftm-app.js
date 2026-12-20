@@ -802,6 +802,7 @@
       else if(products && products.length) FTM.openArea(products[0]);
       else FTM.openArea('auto');
       if(FTM.showView && !wish && !(products && products[0]==='invest')) FTM.showView('metrics');
+      if(FTM.showView && wish && /^(perf|calendar|board|community|aff|prop|shares|kyc|port|earn|accounts|sessions)$/.test(wish)) setTimeout(function(){ FTM.showView(wish); try{ sessionStorage.removeItem('ftm_open'); }catch(e){} },240);
       if(first) toast('Password set. Use it next time you log in. You can change it any time with Change password.');
       if(LIVE && products && products.length && !window.__ftmWelcomed && window.FTM.auth && window.FTM.auth.getAccessToken){
         window.__ftmWelcomed=1;

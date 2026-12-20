@@ -106,6 +106,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/letter.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/letter-auto.js
           bash .github/tests/retry-flake.sh node .github/tests/news-results.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/reach-weekly.js
           bash .github/tests/retry-flake.sh node .github/tests/community-video.js
           bash .github/tests/retry-flake.sh node .github/tests/community-ads.js
           bash .github/tests/retry-flake.sh node .github/tests/staff-jobs.js

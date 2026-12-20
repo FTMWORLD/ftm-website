@@ -15,6 +15,10 @@ for(const [nm,dev] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width
   await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('t'),signOut:()=>Promise.resolve()});F.session={email:'owner@ftm.com',products:['auto'],name:'O'};});
   await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto'))).catch(()=>{}); await p.waitForTimeout(7000);
   const has=()=>p.evaluate(()=>{const n=document.querySelector('.app-nav-item[data-view="staff"]');return n?n.classList.contains('has-new'):null});
+  // The console's own pulse starts 5 s after the staff files load, and on a laptop that can land after this point,
+  // which left the first signal of the run to be the one below and no dot to appear (a flake, 20 December 2026).
+  // So the state the member has already seen is established here, and the dot is then measured against a change.
+  await p.evaluate(s0=>window.FTM.navSignal('staff',s0),sig); await p.waitForTimeout(400);
   ok((await has())===false,nm+': no dot while nothing changed');
   sig='6|2026-11-23T15:00:00Z|2|x';
   await p.evaluate(()=>{ return fetch('/api/v1/staff',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'pulse'})}).then(r=>r.json()).then(j=>window.FTM.navSignal('staff',j.sig)); });

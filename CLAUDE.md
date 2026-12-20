@@ -373,6 +373,26 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - On a phone the whole row of a menu group opens its list; the arrow only closes it. An 11 px arrow is not a target a
   finger can hit, and a row that closes what the arrow opens reads as broken. Test: .github/tests/phone-nav.js.
 
+## STANDING ORDER: every member hears from FTM at least once a week (owner 20 December 2026)
+- "Every single person, be it a sub, an end customer, auto trading, whichever person, every single email that has
+  signed up or logged in FTM, we should always find a way to reach them minimum every week. Okay, something somehow
+  should cause an email to happen to them." And: "basically almost every single thing one does should receive an email
+  with respect to that action."
+- NOTHING IS APPROVED IN SILENCE. The moment shares in FTM are registered in someone's name, that person is
+  congratulated by email and sent to FTM shares in the client area (`api/_lib/shareMail.js`, called from
+  `person_shares` in `api/v1/staff.js`). This was found missing on 20 December: a founding member was approved and
+  heard nothing ("This is very bad, very very bad"). Every future approval, seat, place or state a person is given
+  adds its email in the same commit as the code that grants it.
+- The weekly sweep: `api/v1/reach-cron` (daily, 08:37 UTC) reads who the week result already reached
+  (`results/own-week-<date>.json`) and writes to everybody else once that week, with FTM MACHINE's own week and what
+  changed on FTM (`api/_lib/reach.js`, list `reach/week-<date>.json`). So a member is written to once a week by one of
+  the two, never by both, and the people with no account of their own - who get no result email, because there are no
+  figures of theirs to send - are no longer the people who never hear from us.
+- Every email FTM sends a member is in the permanent record, so "nothing arrived" is answered from the record.
+- Still to add on top of this floor: a reminder to finish Know Your Customer (it needs one engine read per member, so
+  it belongs in its own job, not in the sweep).
+- Test: .github/tests/reach-weekly.js.
+
 ## Never say "free" (owner instruction, 23 November 2026)
 - FTM is not chasing a free market. No post, caption, slide, story, video, voice line, cover or first comment says "free" ("free account", "start free", "free to watch", "watch free"…).
 - Say instead: "Tap the link in our bio to create your account", "Create your account · link in bio", "Watch every FTM trade", "Every trade shown".

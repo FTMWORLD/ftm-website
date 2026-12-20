@@ -1418,5 +1418,13 @@
   {
     "date": "2026-12-20",
     "text": "For members without a plan, the “What if you had joined” figure now comes forward by itself a few seconds after they open the client area, and closes on one tap, instead of standing at the top of every page."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "Shares in FTM are now confirmed by email the moment they are registered in your name, with a button that opens FTM shares in your client area."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "Every FTM member now hears from FTM at least once a week: members whose own accounts have no result to report are sent FTM MACHINE's week and what changed on FTM."
   }
 ]
