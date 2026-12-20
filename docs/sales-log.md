@@ -1499,3 +1499,28 @@ broken in the mail. What was broken was the page and one limit:
 Why it matters for sales: every one of these ends a sign-up at the last step, after the person has already
 decided. Measure: sign-ups by source in the staff console, and the new `account_email` lines in the record,
 which now name the mailer that took each one.
+
+### 20 Dec 2026 (owner): three ways to pay for a prop account
+
+Measured first: FTM Prop had one way to pay, a card link, and on a Stripe link a person in Nigeria who has
+no card that works across borders reaches the end of the page and stops. Nothing in the console showed how
+many, because a person who cannot pay leaves no order.
+
+- Card, local transfer (a euro account for Europe, a naira account for Nigeria) and crypto (USDT or
+  Bitcoin) are now chosen on the page itself, before the account is taken, with the name the account is
+  opened in.
+- No way to pay ends on a screen that says nothing: a transfer answers with the account, the exact amount
+  and the reference to write, a crypto order with the address, the amount, the one network and the warning
+  that anything else is lost.
+- FTM never says it has money it has not seen: a transfer is held at `await` until Finance confirms it;
+  crypto confirms itself on the chain.
+
+Why it matters for sales: the prop account is the highest-value thing FTM sells and the only one that was
+card-only. Measure: prop orders by `via` in the record, and refused orders, which did not exist before.
+
+### 20 Dec 2026: the 2030 figure on a member's own shares page
+
+A founding member's shares page now carries their own share of a $1 trillion company, the short figure, the
+exact amount on a tap, and how many times today's value that is, said plainly as FTM's goal for 2030. Why:
+a few hundred euros of shares reads as nothing until it is put beside what it becomes. Measure: taps on the
+figure (`fz-on`) and new founding-member notes.
