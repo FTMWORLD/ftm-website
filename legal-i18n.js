@@ -55,6 +55,14 @@
     tn.nodeValue=en.match(/^\s*/)[0]+t+en.match(/\s*$/)[0];
     remember(function(){ tn.nodeValue=en; });
   }
+  /* The head is what a search engine reads. Its description and share text follow the same dictionary,
+     so a translated page is also a translated result in 49 search engines. */
+  var HEAD=['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]','meta[property="og:title"]','meta[name="twitter:title"]'];
+  var headEn=HEAD.map(function(q){ var e=document.querySelector(q); return e?e.getAttribute('content'):null; });
+  function headApply(){
+    HEAD.forEach(function(q,i){ var e=document.querySelector(q), en=headEn[i];
+      if(e&&en) e.setAttribute('content',tr(en)||en); });
+  }
   function restore(){ while(done.length) done.pop()(); document.title=origTitle; var b=document.getElementById('lgNote'); if(b) b.remove(); }
   function note(){
     if(!NOTE_AT) return;
@@ -69,14 +77,14 @@
     restore(); cur=code;
     document.documentElement.lang=code; document.documentElement.dir=RTL[code]?'rtl':'ltr';
     var sel=document.getElementById('lgSel'); if(sel){ sel.value=code; }
-    if(code==='en'){ dict={}; return Promise.resolve(); }
+    if(code==='en'){ dict={}; headApply(); return Promise.resolve(); }
     var urls=BASE?['/i18n/'+code+'.json','/i18n/'+DIR+'/'+code+'.json']:['/i18n/'+DIR+'/'+code+'.json'];
     return Promise.all(urls.map(function(u){
       return fetch(u).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; });
     })).then(function(ds){
       if(cur!==code) return;
       dict={}; ds.forEach(function(d){ Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); });
-      translateTree(document.body);
+      translateTree(document.body); headApply();
       var t=tr(origTitle); if(t) document.title=t;
       if(sel) sel.setAttribute('aria-label',dict[LABEL]||LABEL);
       note();

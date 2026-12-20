@@ -20,6 +20,9 @@ Every customer-facing text must be live in all 50 languages at the same moment i
   `i18n/_tools/numbered_perf.txt`); the checker covers them. Test: .github/tests/perf-i18n.js.
   Lines the page's own scripts write while a visitor reads (the one-sentence summary under a section heading, "62 of
   83 months") are still English: they are built by joining fragments to a figure, so they need `{}` templates first.
+  Its title, description and share text are translated the same way, listed in `i18n/_tools/source_strings_perf.json`,
+  and it carries the 50 hreflang links and 49 sitemap entries that make a translated page findable. Keep the three in
+  step: hreflang, sitemap and translation. Never add the links for a page whose text is still English.
 
 ## Before pushing
 - Check every inline script in `index.html` and `performance.html` still parses.

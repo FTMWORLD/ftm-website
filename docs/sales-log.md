@@ -32,6 +32,13 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## DONE - the trust engine now exists for search in 50 languages (20 December 2026)
+The 19 December note said the hreflang links and the sitemap entries had to wait until the text was translated,
+because pointing 49 search engines at an English page is worse than leaving it alone. The text shipped earlier today,
+so the rest went with it: 51 hreflang links, 49 sitemap entries, and the title, description and share text through the
+same dictionary (i18n/_tools/source_strings_perf.json). Measured by impressions for performance.html in Search Console
+per language, and by sign-ups from organic search. Test: .github/tests/perf-i18n.js.
+
 ## DONE - the trust engine was English only (20 December 2026)
 The one page a stranger reads before trusting FTM with money is now live in all 50 languages, from
 `i18n/perf/<code>.json` through the same engine as the legal pages. It follows the language chosen on the home

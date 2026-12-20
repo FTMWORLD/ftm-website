@@ -33,6 +33,16 @@ const keys=fs.readFileSync(path.join(ROOT,'i18n','_tools','numbered_perf.txt'),'
   }
   ok(!bad.length,'every language has the whole trust engine '+JSON.stringify(bad.slice(0,6)));
   ok(!thin.length,'every translation keeps the same tags and slots '+JSON.stringify(thin.slice(0,6)));
+  const page=fs.readFileSync(path.join(ROOT,'performance.html'),'utf8');
+  const hre=[...page.matchAll(/<link rel="alternate" hreflang="([a-zA-Z-]+)" href="([^"]+)">/g)].map(m=>[m[1],m[2]]);
+  ok(hre.length===langs.length+2,'the trust engine points search engines at every language ('+hre.length+' hreflang links)');
+  ok(hre.length>0&&hre.every(([,h])=>/\/performance\.html/.test(h)),'every hreflang link points at the trust engine, not the home page');
+  ok(hre.some(([c])=>c==='x-default')&&langs.every(c=>hre.some(([x])=>x===c)),'no language is left out of the hreflang list');
+  const map=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');
+  const inMap=langs.filter(c=>map.indexOf('performance.html?lang='+c+'<')>=0);
+  ok(inMap.length===langs.length,'the sitemap lists the trust engine in every language ('+inMap.length+' of '+langs.length+')');
+  const srcHead=JSON.parse(fs.readFileSync(path.join(ROOT,'i18n','_tools','source_strings_perf.json'),'utf8'));
+  ok(srcHead.length>=2&&langs.every(c=>srcHead.every(k=>JSON.parse(fs.readFileSync(path.join(ROOT,'i18n','perf',c+'.json'),'utf8'))[k])),'the title and the description are translated in every language');
   ok(!short.length,'the long sentences are really translated, not copied '+JSON.stringify(short.slice(0,6)));
 
   const b=await pw.chromium.launch({...(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{})});
@@ -64,14 +74,21 @@ const keys=fs.readFileSync(path.join(ROOT,'i18n','_tools','numbered_perf.txt'),'
     ok(/ukuhlolwa|akhawunti/i.test(zu.method),n+': the method note is translated '+JSON.stringify(zu.method.slice(0,40)));
     ok(/^<b>All in one<\/b>/.test(zu.bold),n+': a translated note keeps its bold market name '+JSON.stringify(zu.bold.slice(0,40)));
     ok(JSON.stringify(await figs())===JSON.stringify(before),n+': every figure stays exactly as it was '+JSON.stringify(before.slice(0,3)));
+    const head=await p.evaluate(()=>({t:document.title,d:(document.querySelector('meta[name="description"]')||{}).content||'',
+      og:(document.querySelector('meta[property="og:description"]')||{}).content||''}));
+    ok(!/results$/.test(head.t)&&/FTM Trust engine/.test(head.t),n+': the page title is translated and keeps the engine name '+JSON.stringify(head.t));
+    ok(!/Every year, month/.test(head.d)&&head.d.length>20,n+': what a search engine reads is translated '+JSON.stringify(head.d.slice(0,40)));
+    ok(!/Every year, month/.test(head.og),n+': the share text is translated too '+JSON.stringify(head.og.slice(0,40)));
     await p.selectOption('#lgSel','ar'); await p.waitForTimeout(1400);
     ok(await p.evaluate(()=>document.documentElement.dir)==='rtl',n+': Arabic turns the page right to left');
     ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,n+': Arabic does not run off the screen');
     await p.selectOption('#lgSel','en'); await p.waitForTimeout(1200);
     const back=await p.evaluate(()=>({dir:document.documentElement.dir,
+      t:document.title, d:(document.querySelector('meta[name="description"]')||{}).content||'',
       lead:(document.querySelector('h2')||{}).textContent||'',
       secs:[...document.querySelectorAll('.mblock[data-mk="all"] .sec-head .eyebrow')].slice(1,3).map(e=>e.textContent.trim())}));
-    ok(back.dir==='ltr'&&/See what your money/.test(back.lead)&&/Account growth/.test(back.secs[0]),n+': English comes back whole '+JSON.stringify(back));
+    ok(back.dir==='ltr'&&/See what your money/.test(back.lead)&&/Account growth/.test(back.secs[0]),n+': English comes back whole '+JSON.stringify(back.secs));
+    ok(/results$/.test(back.t)&&/Every year, month/.test(back.d),n+': the head comes back to English as well '+JSON.stringify(back.t));
     ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,n+': nothing runs off the screen');
     ok(!errs.length,n+': no script error '+JSON.stringify(errs));
     await p.close(); }

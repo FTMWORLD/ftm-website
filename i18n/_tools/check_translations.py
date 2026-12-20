@@ -163,6 +163,7 @@ def main():
     # The trust engine: translated by the same engine from i18n/perf/<code>.json.
     perf = []
     for p in PERF_PAGES: perf += collect(os.path.join(ROOT, p))
+    perf += [('text', norm(k), None) for k in json.load(open(os.path.join(ROOT, 'i18n/_tools/source_strings_perf.json'), encoding='utf-8'))]
     main_cat = {}
     for code in langs:
         pp = os.path.join(ROOT, 'i18n', 'perf', code + '.json')

@@ -548,3 +548,9 @@ have had this month.
   "62 of 83 months were profitable") are joined from fragments and a figure, so they need `{}`
   templates in `performance.html` before they can be translated. That is the next run: about forty
   labels and a dozen templates, then the same forty-nine dictionaries.
+
+- **And the search side of it, same day.** With the text translated, the rest of the 19 December note could
+  finally ship: 51 hreflang links on performance.html, 49 sitemap entries, and the title, description and
+  share text read from the same dictionary, so a translated page is a translated search result too. The
+  order matters and is now written in CLAUDE.md: never point search engines at a page whose text is still
+  English.
