@@ -362,6 +362,17 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   "no email arrived" is answered from the record, not guessed at.
 - Tests: .github/tests/signup-code.js, .github/tests/signup-e2e.js, .github/tests/email-fallback.js.
 
+## Nothing a member must read stands on every page (owner instruction, 20 December 2026)
+- "Instead of just keeping it static there and especially on the phone, when you switch from different page to
+  different page, because it is stuck there, that what if stuff, you don't even know if you're changing." A panel that
+  repeats on every view makes the client area look frozen on a phone. An invitation comes FORWARD instead: the What if
+  figure (`#wiPop`) opens by itself 10 seconds after a member without a plan enters the client area, again every 2
+  minutes, and closes on Not now, the X, the backdrop or Escape. It never opens over another sheet, while a field is
+  being typed in, or when the tab is in the background. Any future invitation follows this: a pop-up with a way out,
+  never a fixture. Test: .github/tests/free-first-screen.js.
+- On a phone the whole row of a menu group opens its list; the arrow only closes it. An 11 px arrow is not a target a
+  finger can hit, and a row that closes what the arrow opens reads as broken. Test: .github/tests/phone-nav.js.
+
 ## Never say "free" (owner instruction, 23 November 2026)
 - FTM is not chasing a free market. No post, caption, slide, story, video, voice line, cover or first comment says "free" ("free account", "start free", "free to watch", "watch free"…).
 - Say instead: "Tap the link in our bio to create your account", "Create your account · link in bio", "Watch every FTM trade", "Every trade shown".

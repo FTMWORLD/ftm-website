@@ -281,6 +281,7 @@ section{padding-block:72px}
 @keyframes rfp{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @supports (grid-template-rows:subgrid){.cal-two{grid-auto-rows:auto;row-gap:20px}.cal-two>.app-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.cal-two>.app-card>.app-label{align-self:start}.cal-two>.app-card>.ratio-bar{align-self:center}.cal-two>.app-card>.ratio-legend,.cal-two>.app-card>.gauge-leg{align-self:end}}
 @keyframes obGlow{to{transform:translate(-30px,20px) scale(1.15)}}
+@keyframes wiIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes eqHalo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @keyframes lbPickIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes tbRun{to{stroke-dashoffset:-200}}
@@ -1469,8 +1470,8 @@ body.op-lock{overflow:hidden}
     .app-crumb,.app-title{padding-inline:16px}
     .app-nav-item{white-space:nowrap;width:auto}
     .app-nav-grp{display:contents}
-    .app-nav-sub{position:fixed;left:0;right:0;top:var(--navB,110px);z-index:30;display:grid;gap:4px;margin:0;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:#0E1A52;box-shadow:0 16px 32px rgba(0,0,0,.34);max-height:0;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .16s}
-    .app-nav-grp.is-open>.app-nav-sub{max-height:60vh;overflow:auto;opacity:1;pointer-events:auto;padding:10px 12px}
+    .app-nav-sub{position:fixed;left:0;right:0;top:var(--navB,110px);z-index:48;display:grid;gap:4px;margin:0;padding:0 12px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:#0E1A52;box-shadow:0 16px 32px rgba(0,0,0,.34);max-height:0;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .16s}
+    .app-nav-grp.is-open>.app-nav-sub,.app-nav-sub.sub-open{max-height:60vh;overflow:auto;opacity:1;pointer-events:auto;padding:10px 12px}
     .app-nav-sub .app-nav-item{padding:12px 14px;font-size:14px;width:100%}
     .app-nav-grp>.app-nav-item .nav-ar{display:inline-block;margin-left:2px}.app-nav-grp>.app-nav-item .nav-ar::after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
     .app-nav-item.is-on::before{left:14px;right:14px;top:auto;bottom:3px;transform:none;width:auto;height:2.5px;border-radius:2px}
@@ -1727,6 +1728,15 @@ body.op-lock{overflow:hidden}
 .wi-out b{display:block;font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
 .wi-out em{font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.wi-out em.up{color:#4ade80}.wi-out em.dn{color:#ff8a93}
 .wi-go{flex:none}
+.wi-sheet{z-index:1190}
+.wi-sheet .wi-card{width:min(470px,100%);max-height:88vh;overflow:auto;padding:22px;border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);animation:wiIn .34s cubic-bezier(.2,.9,.25,1.1) both}
+.wi-sheet .wi-head h3{font-size:clamp(19px,4.4vw,23px);letter-spacing:-.02em}
+.wi-sheet .pk-x{position:absolute;top:12px;right:12px;z-index:2}
+.wi-later{display:block;width:100%;margin:14px 0 0;padding:10px;border:0;background:none;font:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+.wi-later:hover{color:var(--ink)}
+@keyframes wiIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wi-sheet .wi-card{animation:none}}
+@media (max-width:560px){.wi-sheet .wi-card{width:100%;max-height:92vh;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}}
 @media (max-width:600px){.wi-out{flex-direction:column;align-items:stretch}.wi-go{width:100%;justify-content:center}.wi-row{gap:10px}}
 
 #mCurve .cv-eqline{fill:none;stroke:#8a93b3;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#mCurve .cv-eqline.up{stroke:#16a34a}#mCurve .cv-eqline.dn{stroke:#E5323E}
@@ -5806,12 +5816,6 @@ body.op-lock{overflow:hidden}
       <div class="live-bar" id="feedBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></span><p><b>Live prices are not arriving right now.</b> Your balance and closed trades are exact. Market figures are not current.</p><button type="button" class="btn btn-sm js-status">Service status</button></div>
       <div class="plan-bar" id="planBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p id="planBarTxt"></p><a class="btn btn-sm js-free-plans" href="#pricing">Take a plan</a></div>
       <div class="free-bar" id="freeBar" hidden><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 10l4 4 6-8"/><path d="M15 6h5v5"/></svg></span><p><b>This is the real FTM master.</b> Subscribe to run it on your own account.</p><a class="btn btn-red btn-sm js-free-plans" href="#pricing">Upgrade</a></div>
-      <div class="app-card wi-card" id="wiCard" hidden>
-        <div class="wi-head"><span class="wi-badge">What if</span><h3>If you had joined FTM MACHINE…</h3><p class="hint">Calculated from the FTM master account's real closed trades, time-weighted.</p></div>
-        <div class="wi-row"><label class="wi-amt"><span>Starting with</span><input type="number" id="wiAmt" min="10" step="10" value="1000" inputmode="decimal"><b id="wiCcy"></b></label>
-          <div class="tf wi-tf" id="wiTf"><button type="button" data-m="1">1M</button><button type="button" data-m="3">3M</button><button type="button" data-m="6">6M</button><button type="button" data-m="12">1Y</button><button type="button" data-m="0" class="is-on">Start</button></div></div>
-        <div class="wi-out"><div><span id="wiSince">—</span><b id="wiVal">—</b><em id="wiPct"></em></div><a class="btn btn-red js-free-plans wi-go" href="#pricing">Start FTM MACHINE</a></div>
-      </div>
 
       <div class="nodata-bar" id="noDataBar" hidden><b>Trade history for this account is still loading.</b> FTM is reading it from your broker. The statistics appear here as soon as it arrives.</div>
       <div class="np-panel" id="noprodA" hidden>
@@ -8271,14 +8275,26 @@ tick();setInterval(tick,5000);})();
   setup(); setTimeout(setup,1500);
 })();
 </script>
+<div class="pk-sheet wi-sheet" id="wiPop" hidden>
+<div class="app-card wi-card" id="wiCard" hidden role="dialog" aria-modal="true" aria-labelledby="wiT"><button type="button" class="cw-x pk-x" id="wiX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="wi-head"><span class="wi-badge">What if</span><h3 id="wiT">If you had joined FTM MACHINE…</h3><p class="hint">Calculated from the FTM master account's real closed trades, time-weighted.</p></div>
+  <div class="wi-row"><label class="wi-amt"><span>Starting with</span><input type="number" id="wiAmt" min="10" step="10" value="1000" inputmode="decimal"><b id="wiCcy"></b></label>
+    <div class="tf wi-tf" id="wiTf"><button type="button" data-m="1">1M</button><button type="button" data-m="3">3M</button><button type="button" data-m="6">6M</button><button type="button" data-m="12">1Y</button><button type="button" data-m="0" class="is-on">Start</button></div></div>
+  <div class="wi-out"><div><span id="wiSince">—</span><b id="wiVal">—</b><em id="wiPct"></em></div><a class="btn btn-red js-free-plans wi-go" href="#pricing">Start FTM MACHINE</a></div>
+  <button type="button" class="wi-later" id="wiLater">Not now</button>
+</div>
+</div>
 <script>
 (function(){
   var F=window.FTM=window.FTM||{}, $=function(i){ return document.getElementById(i); }, card=$('wiCard'); if(!card) return;
-  var tr=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }, months=0;
+  var pop=$('wiPop'); if(!pop) return;
+  var tr=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }, months=0, armed=0, T1=null, T2=null;
   function cur(){ return (F.data&&F.data.account&&F.data.account.currency)||'USD'; }
   function calc(){
     var av=$('appView'), v=F.viewedAccount&&F.viewedAccount(), m=F.metrics&&F.metrics(), C=(F.data&&F.data.closed)||[];
-    var show=!!(av && av.classList.contains('free') && v && (v.isMaster||v.isPreview) && m && m.seg && C.length>0); card.hidden=!show; if(!show) return;
+    var show=!!(av && av.classList.contains('free') && v && (v.isMaster||v.isPreview) && m && m.seg && C.length>0); card.hidden=!show;
+    if(!show){ if(armed){ armed=0; stop(); pop.hidden=true; } return; }
+    if(!armed){ armed=1; arm(); }
     var t0=Math.min.apply(null,C.map(function(t){ return +new Date(t.closeTime)||Infinity; })), d=new Date(); if(months) d.setMonth(d.getMonth()-months);
     var a=months?Math.max(d.getTime(),t0):t0, g=m.seg(a,null), amt=Math.max(0,parseFloat($('wiAmt').value)||0);
     var ccy=(F.dispCcy&&F.fx&&F.fx[F.dispCcy])?F.dispCcy:cur(); var sym=''; try{ sym=new Intl.NumberFormat('en',{style:'currency',currency:ccy,currencyDisplay:'narrowSymbol'}).formatToParts(0).filter(function(p){return p.type==='currency';})[0].value; }catch(e){ sym=ccy; }
@@ -8287,6 +8303,25 @@ tick();setInterval(tick,5000);})();
     $('wiSince').textContent=tr('Today, since {}').replace('{}',new Date(a).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short',year:'numeric'}));
     $('wiVal').textContent=fmt(end); var pe=$('wiPct'); pe.textContent=(g.pct>0?'+':'')+g.pct.toFixed(2)+'% · '+(end-amt>=0?'+':'-')+fmt(Math.abs(end-amt)).replace(/^-/,''); pe.className=g.pct>0?'up':(g.pct<0?'dn':'');
   }
+  function stop(){ if(T1) clearTimeout(T1); if(T2) clearInterval(T2); T1=T2=null; }
+  function busy(){ if(document.hidden) return true;
+    var ae=document.activeElement;
+    if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !card.contains(ae)) return true;
+    var o=document.querySelector('.pk-sheet:not([hidden]),.cel:not([hidden]),.fz-wrap:not([hidden]),#fzModal:not([hidden])');
+    return !!(o && o!==pop && !pop.contains(o)); }
+  function rise(){ var av=$('appView');
+    if(card.hidden || !av || av.hidden){ armed=0; stop(); pop.hidden=true; return; }
+    if(!pop.hidden || busy()) return;
+    try{ calc(); }catch(e){}
+    pop.hidden=false; }
+  function arm(){ stop(); T1=setTimeout(function(){ rise(); T2=setInterval(rise,120000); },10000); }
+  function later(){ pop.hidden=true; stop(); T2=setInterval(rise,120000); }
+  $('wiX').addEventListener('click',later);
+  $('wiLater').addEventListener('click',later);
+  pop.addEventListener('click',function(e){ if(e.target===pop) later(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !pop.hidden) later(); });
+  card.querySelector('.wi-go').addEventListener('click',function(){ pop.hidden=true; stop(); });
+  F.whatIfPop=rise; F.whatIfLater=later;
   $('wiTf').addEventListener('click',function(e){ var b=e.target.closest('button[data-m]'); if(!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('is-on',x===b); }); months=+b.dataset.m; calc(); });
   $('wiAmt').addEventListener('input',calc);
   var orig=F.render; if(orig){ F.render=function(){ var r=orig.apply(this,arguments); try{ calc(); }catch(e){} return r; }; }
@@ -9891,21 +9926,39 @@ html.ed-playing{overflow:hidden}
   if(!head||!sub) return;
   var ar=head.querySelector('.nav-ar');
   var phone=function(){ return window.matchMedia('(max-width:860px)').matches; };
-  function place(){ if(!phone()) return; var nav=G.closest('.app-nav'); if(nav) document.documentElement.style.setProperty('--navB',Math.round(nav.getBoundingClientRect().bottom)+'px'); }
+  var SCROLLER=G.closest('.app');
+  function place(){
+    if(!phone()){ sub.style.top=''; return; }
+    var nav=G.closest('.app-nav'); if(!nav) return;
+    var y=Math.round(nav.getBoundingClientRect().bottom);
+    if(y<=0) return;
+    document.documentElement.style.setProperty('--navB',y+'px');
+    sub.style.top=y+'px'; }
+  var AREA=G.closest('.app')||G.parentNode;
+  function home(on){
+    if(on&&phone()){ if(sub.parentNode!==AREA){ AREA.appendChild(sub); } sub.classList.add('sub-open'); return; }
+    sub.classList.remove('sub-open');
+    if(sub.parentNode!==G) G.appendChild(sub); }
   function set(on){ G.classList.toggle('is-open',!!on); head.setAttribute('aria-expanded',on?'true':'false');
     var nav=G.closest('.app-nav'); if(nav) nav.classList.toggle('nav-up',!!(on&&phone()));
     if(on) place();
+    home(on);
+    if(on) openedAt=Date.now();
     if(!phone()){ try{ localStorage.setItem('ftm_nav_dash',on?'1':'0'); }catch(e){} } }
+  var openedAt=0;
   head.setAttribute('aria-controls','navDashSub');
   var want=true; try{ var v=localStorage.getItem('ftm_nav_dash'); if(v==='0') want=false; }catch(e){}
   set(phone()?false:want);
   if(ar) ar.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); set(!G.classList.contains('is-open')); });
-  head.addEventListener('click',function(){ set(!phone()); });
+  head.addEventListener('click',function(){ set(true); });
   sub.addEventListener('click',function(){ set(!phone()); });
-  document.addEventListener('click',function(e){ if(!phone()||!G.classList.contains('is-open')) return; if(!G.contains(e.target)) set(false); },true);
+  document.addEventListener('click',function(e){ if(!phone()||!G.classList.contains('is-open')) return;
+    if(!G.contains(e.target)&&!sub.contains(e.target)&&!head.contains(e.target)) set(false); },true);
   window.addEventListener('resize',function(){ if(phone()) set(false); else set(want); place(); });
   window.addEventListener('scroll',place,{passive:true});
-  document.addEventListener('ftm:view',function(){ if(phone()){ set(false); return; } if(sub.querySelector('.app-nav-item.is-on')) set(true); });
+  if(SCROLLER) SCROLLER.addEventListener('scroll',place,{passive:true});
+  place();
+  document.addEventListener('ftm:view',function(){ if(phone()){ if(Date.now()-openedAt>600) set(false); return; } if(sub.querySelector('.app-nav-item.is-on')) set(true); });
 })();</script>
 
 <script>(function(){

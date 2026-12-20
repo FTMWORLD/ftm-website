@@ -2,8 +2,12 @@
 // Before: a red bar with a padlock saying "Not subscribed" was the first thing in the client area, and the one card
 // that makes the case - "If you had joined FTM MACHINE…", with a real figure from the master's own closed trades -
 // sat below the fold on a phone. A brand-new member met an alarm, not the proof.
-// Now the bar is the FTM navy-and-gold invitation and the proof card sits directly under it, on the first screen.
-// Nothing changes for a subscriber: both are hidden for them, exactly as before.
+// Now the bar is the FTM navy-and-gold invitation, and the proof card no longer stands on every page at all
+// (owner 20 December 2026: "instead of just keeping it static there ... when you switch from different page to
+// different page, because it is stuck there, that what if stuff, you don't even know if you're changing ... after
+// 10 seconds this what if page will just pop up ... and it can happen again after every 2 minutes"). So the card
+// comes forward by itself, in front of whatever page they are on, and closes on one tap.
+// Nothing changes for a subscriber: neither the bar nor the card ever appears, exactly as before.
 // Run: node .github/tests/free-first-screen.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const {chromium,devices}=pw; const BASE=process.argv[2]||'http://localhost:8765';
@@ -45,7 +49,8 @@ for(const who of ['no subscription','subscriber']){
     return { bar:V(bar), wi:V(wi), bg, barText:bar?(bar.innerText||'').replace(/\s+/g,' ').trim():'',
       barWords:bp?(bp.textContent||'').trim().split(/\s+/).filter(Boolean).length:99,
       cta:bar?!!bar.querySelector('.js-free-plans'):false,
-      wiTop, vh:innerHeight, pct:(q('wiPct')||{}).textContent||'', since:(q('wiSince')||{}).textContent||'',
+      wiTop, vh:innerHeight, inFlow:!!document.querySelector('#appView .app-content > .wi-card'),
+      pct:(q('wiPct')||{}).textContent||'', since:(q('wiSince')||{}).textContent||'',
       hero:V(document.querySelector('.dx-hero')), wide:document.documentElement.scrollWidth>innerWidth }; });
 
   if(!paid){
@@ -53,8 +58,22 @@ for(const who of ['no subscription','subscriber']){
     ok(!/rgb\(229, 50, 62\)/.test(r.bg) && /rgb\(11, 20, 64\)/.test(r.bg), n+' no subscription: it is FTM navy, not a red alarm');
     ok(!/not subscribed/i.test(r.barText) && /real/i.test(r.barText), n+' no subscription: it says what they are watching, not that something is missing ('+r.barText.slice(0,60)+')');
     ok(r.barWords<=16, n+' no subscription: it still says it in one short line ('+r.barWords+' words, the owner\'s budget is 16)');
-    ok(r.wi && r.wiTop!=null && r.wiTop < r.vh, n+' no subscription: "If you had joined FTM MACHINE…" is on the first screen (top '+Math.round(r.wiTop)+' of '+r.vh+')');
-    ok(/%/.test(r.pct) && !/invalid/i.test(r.since) && r.since.length>4, n+' no subscription: it shows a real figure from a real date ('+r.since+' '+r.pct+')');
+    ok(!r.wi && !r.inFlow, n+' no subscription: "If you had joined FTM MACHINE…" is not stuck on the page');
+    const pop=await p.evaluate(async()=>{ const box=document.getElementById('wiPop'), c=document.getElementById('wiCard');
+      const t0=Date.now(); while(box.hidden && Date.now()-t0<14000) await new Promise(r=>setTimeout(r,250));
+      if(box.hidden) return { came:false, secs:Math.round((Date.now()-t0)/1000) };
+      await new Promise(r=>setTimeout(r,500));
+      const b=c.getBoundingClientRect();
+      const e=document.elementFromPoint(Math.round(b.left+b.width/2),Math.round(b.top+30));
+      const front=!!e&&c.contains(e), onScreen=b.top>=0&&b.bottom<=innerHeight+1&&b.width>240;
+      document.getElementById('wiLater').click(); await new Promise(r=>setTimeout(r,250));
+      return { came:true, front, onScreen, closed:box.hidden, w:Math.round(b.width), h:Math.round(b.height),
+        box:Math.round(b.top)+'-'+Math.round(b.bottom)+' of '+innerHeight,
+        pct:(document.getElementById('wiPct')||{}).textContent||'', since:(document.getElementById('wiSince')||{}).textContent||'' }; });
+    ok(pop.came, n+' no subscription: it comes forward by itself after about ten seconds');
+    ok(pop.front && pop.onScreen, n+' no subscription: it stands in front of the page, whole ('+pop.w+'x'+pop.h+', '+pop.box+')');
+    ok(pop.closed, n+' no subscription: one tap on Not now puts it away');
+    ok(/%/.test(pop.pct) && !/invalid/i.test(pop.since) && String(pop.since).length>4, n+' no subscription: it shows a real figure from a real date ('+pop.since+' '+pop.pct+')');
   } else {
     ok(!r.bar && !r.wi, n+' subscriber: neither the invitation bar nor the what-if card appears');
     ok(r.hero, n+' subscriber: their own figures are the first thing, as before');

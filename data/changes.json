@@ -1410,5 +1410,13 @@
   {
     "date": "2026-12-20",
     "text": "Creating an account is simpler: the email FTM sends now leads with a one-tap button that opens your account, and the code is there only if you prefer to type it. The page waits until the email has really gone out before it asks for anything, and tells you plainly if it could not be sent."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "On a phone the Dashboard list in the client area now opens from the whole row, not only from the small arrow."
+  },
+  {
+    "date": "2026-12-20",
+    "text": "For members without a plan, the “What if you had joined” figure now comes forward by itself a few seconds after they open the client area, and closes on one tap, instead of standing at the top of every page."
   }
 ]
