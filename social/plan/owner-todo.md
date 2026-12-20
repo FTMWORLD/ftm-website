@@ -7,6 +7,16 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
+- ⬜ **NEW: the two bank accounts for FTM prop transfers (20 Dec 2026).** FTM Prop now takes a card, a local transfer
+  and crypto, as you asked. The transfer panel is live but has no account in it yet: FTM staff → Finance → "Where FTM
+  takes a transfer" → type the euro account (bank, account name, IBAN, BIC) and the naira account (bank, account name,
+  account number) → Save. Until then a member who chooses a transfer is told FTM will email them the account, and I
+  have to send it by hand. Nothing else is needed from you: the card and the crypto work already.
+- ⬜ **NEW: tell me what you are still seeing unchanged (20 Dec 2026).** You said some things you told me are not
+  done. Name the page and the exact words (for example "client area → Portfolio, the line that says X") and I fix them
+  tonight. Everything you named today is live: the sign-up button, the phone Dashboard list, the What if pop-up, the
+  founding-member email, the 2030 figure on the shares page, the 5,000 ceiling and the three ways to pay for prop.
+
 - ⬜ **Trial reels: one switch in the Instagram app (20 Dec 2026).** Metricool can now schedule trial reels, and two
   are set (today 11:47 the November-results video, our best post ever at 110 views; tomorrow 11:47 the new one). But
   Metricool cannot turn on "Share trial reels to followers automatically", so a trial reel that does well stays
