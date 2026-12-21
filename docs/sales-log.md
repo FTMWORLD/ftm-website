@@ -1666,6 +1666,11 @@ the other two queue behind it anyway.
 `.github/tests/first-paint.js` now asserts the priority as part of the mechanism, with those
 figures in the file, so nobody raises it back by tidying the tag.
 
+**Live after the push**, same throttled phone, two runs: first paint 944 ms and 1,040 ms, with
+FTM.auth at 10.8 s and 11.1 s. The live figures are far below the local ones because production
+serves the page gzipped over HTTP/2 while the test server sends it raw over HTTP/1.1; the old
+head cannot be measured live any more, so the before-and-after above stays the local pair.
+
 **Still on the list.** The real fix underneath is the 1.18 MB document: `all-styles` is
 461 KB of it and could be an external, cached stylesheet (about 90 KB on the wire, and nothing
 to re-download on the second page). That needs `.github/tools/firstscreen.js` and
