@@ -4829,7 +4829,7 @@
       if(el._sh!==sh){ var h=''; for(var i=0;i<str.length;i++){ var c=str[i]; if(/\d/.test(c)){ var col=''; for(var k=0;k<10;k++) col+='<span>'+k+'</span>'; h+='<span class="od" aria-hidden="true"><span class="od-c">'+col+'</span></span>'; } else h+='<span class="od-s'+(c==='+'||c==='%'?' g':'')+'" aria-hidden="true">'+c+'</span>'; }
         el.innerHTML=h; el._sh=sh; }
       var cs=el.querySelectorAll('.od-c'), j=0;
-      for(var i=0;i<str.length;i++){ if(/\d/.test(str[i])){ var c2=cs[j]; c2.style.transitionDelay=(RM?0:(cs.length-1-j)*45)+'ms'; c2.style.transform='translateY('+(-1.1*(+str[i]))+'em)'; j++; } }
+      for(var i=0;i<str.length;i++){ if(/\d/.test(str[i])){ var c2=cs[j]; c2.style.transitionDelay=(RM?0:(cs.length-1-j)*45)+'ms'; c2.style.transform='translateY('+(-10*(+str[i]))+'%)'; j++; } }
     }
     function zero(el,str){ digits(el,str.replace(/\d/g,'0')); }
     function nums(){ var q=PR[p]; digits($('lcRet'),q.ret); digits($('lcDD'),q.dd); digits($('lcTr'),q.tr); digits($('lcBY'),q.by); }

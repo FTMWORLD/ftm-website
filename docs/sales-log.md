@@ -1560,3 +1560,43 @@ order and the first-screen rebuild need checking), so it was not done in the sam
 
 Test: .github/tests/early-tap.js (in CI) taps both buttons while the page is still arriving and proves the
 panel opens, and that a normal tap after load still opens it exactly once.
+
+## 2026-12-21 05:50 UTC — The headline proof card was unreadable on a phone
+
+**What a visitor saw.** On a 390 px phone, the FTM MACHINE card — the one piece of proof the
+whole home page is built around — printed "Best year" as a smear. The digits were drawn on top
+of one another. "Max drawdown" was a hair short of the same fault. The figure a visitor is
+meant to be convinced by was the one figure they could not read.
+
+**Why.** Each digit of a rolling figure is its own small window (`.od`) holding a column of
+0–9, clipped with `overflow:hidden`. Those windows sit in an `inline-flex` row
+(`.lcx-stats b`), and a flex item shrinks by default. "+638.56%" needs 87.5 px at 17 px type;
+the tile gives it 74 px. So every window was squeezed to 8.3 px around an 11 px glyph and the
+clip cut each digit in half. Nothing in the code was wrong about the number — only about the
+room it was given.
+
+**The fix.**
+- `.od` and `.od-s` never shrink. A digit window is always at least as wide as its digit.
+- The figure shrinks its *font* instead, through the fitter the rest of the site already uses
+  (`fitStats`), which now also covers `.lcx-num` and `.lcx-stats b`. Its cache key reads
+  `aria-label` first, so a rolling figure refits when its value changes.
+- The three tiles standing in one row settle on one size (the smallest of the three), so they
+  read as a row and not as three accidents.
+- Digit windows and separators now share one box (`height:1.1em; line-height:1.1;
+  vertical-align:top`), which removed the faint sliver of the neighbouring digit that bled in
+  above every number.
+- The odometer lands on `translateY(-n*10%)` of its own column instead of `-n*1.1em`, so the
+  roll cannot drift by a rounding error.
+
+**How measured.** Live and local, 360 / 390 / 1280 px: zero clipped digit windows at any point
+through the card's profile cycle (was 5 clipped on "Best year"), one font size across the three
+tiles, no script errors. New test `.github/tests/odometer.js` (15 assertions) fails with 3
+breakages when `flex:none` is removed.
+
+**Not done, and why.** The sign-up panel cannot be moved up the document (tried, reverted): put
+inside `main#top` it is frozen by the in-app pause rule, and it has to stay after `#appView`
+because both sit at `z-index:100`. The measured gain was ~2.8 s on a throttled local server —
+not worth the structural risk. The real lever on first-visit speed is making `all-styles` an
+external, cached stylesheet: it would take ~90 KB gzip out of the document and let the client
+area reuse the sheet. That needs `.github/tools/firstscreen.js` and
+`.github/tests/first-paint.js` reworked, so it is a run of its own.
