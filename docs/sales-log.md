@@ -747,6 +747,11 @@ is a separate proposal on the owner's list; the page does not depend on it.
 - (DONE 15 Dec, see above) Splitting the head stylesheet. Moving the whole sheet to a cached file is still
   settled and must not be retried - it makes the first paint worse. The split that worked keeps the complete
   sheet in the document, after the hero, so the cascade cannot change.
+- (CLOSED 21 Dec with figures, do not reopen) Making `all-styles` an external cached file. Measured on a
+  400 kbps phone: the sign-up panel becomes ready 1.5 s LATER and the login library 1.9 s later, while the
+  first paint does not move. The bytes are the same; they only arrive over two connections sharing one line.
+  Earlier entries in this log called this "the real lever" - they were reasoning, not measuring. The full
+  table is in the 21 December entry.
 - (CLOSED 18 Dec, do not reopen without a new reason - a real speed complaint or a much longer page) Laying
   out the sections below the fold only when they are reached. The full reasoning is in the 18 December entry
   below. This bullet used to read as an instruction to try again; it is not one.
@@ -1596,10 +1601,11 @@ breakages when `flex:none` is removed.
 **Not done, and why.** The sign-up panel cannot be moved up the document (tried, reverted): put
 inside `main#top` it is frozen by the in-app pause rule, and it has to stay after `#appView`
 because both sit at `z-index:100`. The measured gain was ~2.8 s on a throttled local server —
-not worth the structural risk. The real lever on first-visit speed is making `all-styles` an
-external, cached stylesheet: it would take ~90 KB gzip out of the document and let the client
-area reuse the sheet. That needs `.github/tools/firstscreen.js` and
-`.github/tests/first-paint.js` reworked, so it is a run of its own.
+not worth the structural risk. This entry then named an external, cached `all-styles` as "the
+real lever" on first-visit speed. It was measured on 21 December and it is the opposite: the
+sign-up panel becomes ready 1.5 s later, because the same bytes still have to land before the
+opener can run and now they cross two connections on one slow line. See the 21 December entry
+"making the big stylesheet an external file is a regression".
 
 ## 21 December 2026, 08:49 — every small link is a real target on a phone
 
@@ -1630,6 +1636,52 @@ Two traps worth remembering for the next test of this kind. The page grows while
 element thousands of pixels below the fold — the test now re-scrolls until the element is
 really on screen. And several of these classes have a hidden twin inside the phone menu, so
 anything that measures them has to filter on `offsetParent` first.
+
+## 21 December 2026, late - MEASURED AND CLOSED: making the big stylesheet an external file is a regression
+
+**Why this was measured.** Two entries in this log named the same next step: "the real lever is making
+all-styles an external cached stylesheet". It was never measured, only reasoned about, and it was about to
+cost a whole run. It has now been measured, and it is wrong.
+
+**What was built to test it.** A complete copy of the live page with the 461,531-byte `all-styles` block
+lifted out into `/all-styles.css` and replaced by a `<link>` in the same position, served from a local
+server that gzips exactly as the live site does. Nothing else differed.
+
+**The sizes.** Today's single document is 276,696 bytes on the wire. Split in two it is 186,016 bytes of
+document plus 90,391 bytes of stylesheet: 276,407 bytes, the same total. Nothing is saved on a first visit,
+because the bytes do not disappear, they only move.
+
+**The numbers** (390 px phone, 400 kbps, 350 ms latency, processor slowed four times, two runs each; time
+until `window.FTM_openSignup` exists is the moment the sign-up panel can open):
+
+| | first paint | sign-up panel ready | login library ready |
+|---|---|---|---|
+| today, one document | 900 / 892 ms | 9,297 / 9,237 ms | 10,455 / 10,508 ms |
+| stylesheet as a file | 892 / 912 ms | 10,845 / 10,675 ms | 12,439 / 12,337 ms |
+
+**Why it loses.** A browser will not run a script while a stylesheet it has already met is still arriving.
+The opener sits after the sheet either way, so the same bytes must land before the panel can open - and now
+they land over two connections that share one slow line, with a second round trip in front of them. First
+paint does not move at all, because the first screen is already served by its own sheet in the head. The
+page is 1.5 seconds slower to answer the only tap that matters, and the only thing gained is a cached sheet
+on a second visit, which cold traffic from TikTok and Instagram never has.
+
+**What is actually in the way.** The opener is at byte 714,348 of 1,212,105. Everything before it must
+arrive: the first-screen sheet, the hero, `all-styles`, and the whole homepage. The three candidates for
+moving it were each measured or checked tonight and none pays: the sheet as a file costs 1.5 s (above);
+moving the panel up the document was tried and reverted this morning (the in-app pause rule freezes it
+inside `main#top`, and it has to stay with `#appView` at the same z-index) for a gain of about 2.8 s; and
+the client-area-only rules, the obvious thing to defer, are 212 rules and 19 KB of the 461 KB, which is
+about 3 KB on the wire. The sheet is not padded either: it is hand-written with indentation, and gzip
+already removes nearly all of that.
+
+**So the honest position.** The panel cannot open much before 9 seconds on a 400 kbps phone without
+rebuilding how the page is assembled, which is not a four-hour job and must not be started as one. Today's
+two changes took the right path instead: the first screen paints in under a second, and the button answers
+the tap the instant it is given. Do not reopen the external stylesheet without a new reason; the figures
+above are the reason not to.
+
+**Nothing was shipped.** No code changed. The variant lived only in a scratch folder.
 
 ## 21 December 2026 - the first screen stopped racing its own scripts
 
@@ -1702,5 +1754,6 @@ transparent, the spinner is 18 px and turning, and the button refuses a second t
 the rule removed from the head, all three fail. Full CI green.
 
 **What this does not fix.** The 6.4 seconds themselves. The panel waits for the document, and
-the document is 1.18 MB because `all-styles` is 461 KB of it. Until that sheet is external and
-cached, the honest best is to answer the tap instantly and then open.
+the document is 1.18 MB because `all-styles` is 461 KB of it. (Later the same night that way out
+was measured and it is a regression - see the entry above. Answering the tap instantly and then
+opening is not the second best; for now it is the best there is.)
