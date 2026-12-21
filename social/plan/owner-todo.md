@@ -28,8 +28,6 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
   Metricool cannot turn on "Share trial reels to followers automatically", so a trial reel that does well stays
   hidden from our own followers. On the FTM Instagram app: Settings → Creator tools and controls → Trial reels →
   turn on sharing to followers automatically. If the CAO already did it, tell me and I will stop raising it.
-- ⬜ **ChatGPT images for 18–24 December** — 7 videos, 2–3 images each. The prompts are at the bottom of each brief in `social/briefs/<date>-0930.md`; the list is in `social/plan/december-18-24.md`. Without them those videos fall back to our own animation.
-- ⬜ **Images for 10–17 December (8 Dec 2026).** The new story videos need 5 photos a day. The prompts are written for you in social/briefs/2026-12-10-to-17.md: send each day's five numbered prompts to ChatGPT and send me the images back. Without them I build the day from the November photos instead.
 - ⬜ USDT payments (8 Dec 2026): optional, add a free TronGrid API key as `TRONGRID_API_KEY` in Vercel so the blockchain check never hits the public rate limit (https://www.trongrid.io). Without it the site still works.
 - ⬜ USDT payments: tell FTM ENGINE that subscriptions can now arrive with `event_type: "usdt.payment"` and `stripe_event_id: "usdt_<order>"` on PUT /api/v1/billing/subscription (same fields as Stripe).
 - ⬜ **URGENT, only you can see this (8 Dec 2026):** TikTok has given our last 6 videos **exactly 0 views** (5–7 Dec), and YouTube Shorts 0 as well, while they were doing 100–230 views before. Open TikTok on your phone → each video from 5 Dec → "…" → look for a notice ("ineligible for the For You feed", "under review", a guidelines message), and Settings → Account → Account status. Same in YouTube Studio → Content → each Short. Tell me what it says: that decides whether this is a restriction we must appeal or a demotion we fix with the videos.
@@ -131,10 +129,13 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
   the days left work themselves out, and every change is kept for good.
 - ⬜ Still open from 15 Dec: what a full day of Sub-Earn pays (now one field, "What FTM puts up a day"), the
   official FTM handles per network, "change it" for Chimamaka's contract, and the shareholders' emails.
-- ⬜ **New: the images for 18 to 25 December (17 Dec 2026).** The next eight morning videos are written:
-  social/briefs/2026-12-18-to-25.md. Each day has five numbered prompts at the bottom of its section. Send a day's
-  five prompts to ChatGPT, send me the pictures back, and I build that day. A day or two ahead is enough; if a day's
-  pictures are not there in time I build it from the November and December sets instead, so nothing is ever skipped.
+- ⬜ **The images for the morning videos, 22 to 25 December.** ONE file now: `social/briefs/2026-12-18-to-25.md`.
+  Each day has five numbered prompts at the bottom of its section. Send one day's five prompts to ChatGPT and send
+  me the pictures back; a day or two ahead is enough. The older per-day briefs for these dates are marked superseded,
+  so there is only one list to work from.
+  Where this stands on 21 December: no pictures have arrived for 18, 19, 20 or 21 December, so each of those mornings
+  was built from our own November and December photo sets. Nothing was skipped, but those four videos are the second
+  choice, not the one that was written for them.
 - ⬜ **New: two things on the FTM MACHINE price screen only you can decide (18 Dec 2026).**
   1. The section never shows a price. A visitor has to tap "Activate FTM MACHINE" to find out what it costs, and
      most people leave instead of tapping. May I put the lowest plan's price under the button? No price changes.
