@@ -22,6 +22,17 @@ const fs = require('fs');
 const path = require('path');
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-tools/node_modules/playwright'); }
 
+/*
+ * States the first screen can ENTER before the complete sheet lands, so nothing on the
+ * page carries these classes when the critical sheet is measured and the measurement
+ * alone would always miss them. 21 December 2026: on a 400 kbps phone a visitor who
+ * tapped "Create your account" 3.2 s in waited until 9.6 s for the panel, and the
+ * button never moved, because .btn.is-busy - the spinner that says FTM heard the tap -
+ * lived only in the deferred sheet. Add a selector here when a rule styles a state the
+ * first screen reaches by itself, never to force in an ordinary rule.
+ */
+const ALWAYS = ['.btn.is-busy', '.btn.is-busy::after'];
+
 const BASE = process.argv[2] || 'http://127.0.0.1:8766';
 const FILE = process.argv[3] || path.join(__dirname, '..', '..', 'index.html');
 
@@ -126,7 +137,7 @@ async function criticalSelectors(selectors) {
   collect(items);
 
   const crit = await criticalSelectors([...selectors].filter(Boolean));
-  const isCrit = prelude => prelude.split(',').some(s => crit.has(s.trim()));
+  const isCrit = prelude => prelude.split(',').some(s => crit.has(s.trim()) || ALWAYS.includes(s.trim()));
 
   const first = [];
   for (const raw of items) {

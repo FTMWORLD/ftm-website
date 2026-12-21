@@ -1675,3 +1675,32 @@ head cannot be measured live any more, so the before-and-after above stays the l
 461 KB of it and could be an external, cached stylesheet (about 90 KB on the wire, and nothing
 to re-download on the second page). That needs `.github/tools/firstscreen.js` and
 `.github/tests/first-paint.js` reworked and is a run of its own.
+
+## 21 December 2026 - the red button answers the tap it was given
+
+**What.** `.btn.is-busy` and its spinner now live in the head's first-screen sheet, not only
+in the deferred one. Nothing was designed or restyled: the spinner already existed and the
+head's early-tap guard already switched it on. It simply could not draw.
+
+**Why.** Measured on the live site from a throttled phone at 400 kbps: a visitor who taps
+"Create your account" at 3.2 s gets the sign-up panel at 9.6 s. For those 6.4 seconds the
+button is unchanged - same red, same words, no spinner, still looking untapped - because the
+rule that marks it busy was in the 461 KB sheet that had not arrived yet. The page was
+painted and inviting at one second and then swallowed the first tap in silence. On a cheap
+phone that is the whole funnel: a visitor who taps a button and sees nothing taps again, or
+leaves, and they were the visitor who had already decided.
+
+**How built.** `.github/tools/firstscreen.js` picks the critical rules by loading the page and
+keeping what the first screen matches, so a rule for a state the page is not yet in can never
+be picked - the button is only `is-busy` after a tap. The tool now has a short `ALWAYS` list
+for exactly that case, with the reason in the file, and the sheet was rebuilt with it
+(543 of 4,435 rules, 65,691 bytes).
+
+**How measured.** Same throttled phone, local: tap at 3 s, and 400 ms later the label is
+transparent, the spinner is 18 px and turning, and the button refuses a second tap.
+`.github/tests/first-paint.js` asserts all three with the deferred sheet stripped out; with
+the rule removed from the head, all three fail. Full CI green.
+
+**What this does not fix.** The 6.4 seconds themselves. The panel waits for the document, and
+the document is 1.18 MB because `all-styles` is 461 KB of it. Until that sheet is external and
+cached, the honest best is to answer the tap instantly and then open.

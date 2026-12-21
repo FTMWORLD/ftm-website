@@ -113,6 +113,36 @@ async function look(b, vp, strip){
       'the preloaded ftm-app.js carries the same version as the script tag, so it is fetched once, not twice');
     await p.close();
   }
+  // 21 December 2026: the visitor taps "Create your account" long before the deferred sheet
+  // lands. On a 400 kbps phone a tap at 3.2 s opened the panel at 9.6 s, and for those 6.4
+  // seconds the button did not move, because .btn.is-busy - the spinner the head's early-tap
+  // guard switches on - was only in the deferred sheet. The head must carry it.
+  {
+    const p=await b.newPage({viewport:{width:390,height:844}});
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.route(u=>{ try{ const q=new URL(u); return q.pathname==='/'||q.pathname==='/index.html'; }catch(e){ return false; } }, async r=>{
+      const res=await r.fetch(); let t=await res.text();
+      t=t.replace(/<style id="all-styles">[\s\S]*?<\/style>/,'');
+      await r.fulfill({ response:res, body:t, headers:{...res.headers(),'content-type':'text/html; charset=utf-8'} });
+    });
+    await p.goto(BASE+'/',{waitUntil:'commit',timeout:90000});
+    await p.waitForTimeout(1200);
+    const r=await p.evaluate(()=>{
+      const b=[...document.querySelectorAll('.js-signup')].filter(e=>e.offsetParent)[0];
+      if(!b) return null;
+      const plain=getComputedStyle(b).color;
+      b.classList.add('is-busy');
+      const cs=getComputedStyle(b), af=getComputedStyle(b,'::after');
+      return {plain, color:cs.color, taps:cs.pointerEvents, mark:af.content, w:af.width, anim:af.animationName};
+    });
+    ok(!!r,'the main red button is on the first screen');
+    ok(!!r&&r.color!==r.plain&&/rgba\(0, 0, 0, 0\)|transparent/.test(r.color),
+      'the head alone can hide the label of a button that is working'+(r?' (got '+r.color+')':''));
+    ok(!!r&&r.mark==='""'&&parseFloat(r.w)>8&&/suSpin/.test(r.anim||''),
+      'the head alone draws the spinner, so a tap on a slow line is answered at once'+(r?' (mark '+r.mark+', '+r.w+', '+r.anim+')':''));
+    ok(!!r&&r.taps==='none','a button that is already working does not take a second tap');
+    await p.close();
+  }
   for(const [n,vp] of [['small phone',{width:360,height:740}],['phone',{width:390,height:844}],['laptop',{width:1366,height:850}]]){
     const full=await look(b,vp,false), bare=await look(b,vp,true);
     const keys=Object.keys(full.seen);

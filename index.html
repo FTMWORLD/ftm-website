@@ -261,6 +261,8 @@ section{padding-block:72px}
 .auth-close:hover{background:#e6e9f2}
 .auth-panel h2{font-size:28px}
 .auth-sub{color:var(--muted);font-size:15px;margin-bottom:4px}
+.btn.is-busy{position:relative;color:transparent!important;pointer-events:none}
+.btn.is-busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:suSpin .7s linear infinite}
 @keyframes suSpin{to{transform:rotate(360deg)}}
 #suResend{margin-top:6px}
 .auth-panel label{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px}
