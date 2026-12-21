@@ -1637,6 +1637,37 @@ element thousands of pixels below the fold — the test now re-scrolls until the
 really on screen. And several of these classes have a hidden twin inside the phone menu, so
 anything that measures them has to filter on `offsetParent` first.
 
+## 21 December 2026, night - a day the clocks go back is 25 hours, and we were only counting 24
+
+**How it was found.** Tonight's CI run turned red on one test: the day chart's pop-up named the money and
+the trade count for Sunday 25 October 2026 and then showed no best or worst trade. It looked like a flaky
+test. It was not.
+
+**What was wrong.** Every "this day" window was built as local midnight plus 864e5 milliseconds. That is
+true for 363 days a year. On the Sunday the clocks go back the local day is 25 hours long, so the window
+ended an hour early and the last hour of the day fell outside it; on the Sunday they go forward the day is
+23 hours and the window reached an hour into the next day. The failing day had exactly one trade and it
+closed in the repeated hour, so the pop-up quietly dropped the line instead of naming it.
+
+**Where it was.** Three places, all built the same way: the day pop-up on the Calendar chart
+(`ftm-app.js`), the day's incoming money used to set the opening balance of a day (`ftm-app.js`), and the
+"Today", "This week", "This month" and "This year" figures that run live on the home page (`index.html`).
+
+**The fix.** One shared pair in `ftm-calc.js`, the file every dashboard and the monthly letter already
+load: `dayStart` and `dayEnd`, where the end of a day is the next local midnight, not a fixed number of
+milliseconds. All three now ask for it, so a fourth place cannot invent its own version. The reason is
+written above the function with the date it was found.
+
+**The guard.** `.github/tests/day-length.js` (new, in CI) checks the long Sunday, the short Sunday and two
+ordinary days: each is 25, 23 and 24 hours, each starts and ends at local midnight, each day ends exactly
+where the next begins, and a trade closing at 23:30 on the long Sunday is inside its day - and would have
+been outside a day built the old way. Deterministic, so it does not depend on the clock the way the chart
+test did.
+
+**Why it matters to a customer.** Twice a year an hour of their own trading disappeared from the day they
+were looking at: the day's best and worst trade, the money coming in that day, and the live percentages on
+the home page. FTM is a financial company; a figure that is right 363 days a year is not right.
+
 ## 21 December 2026, late - MEASURED AND CLOSED: making the big stylesheet an external file is a regression
 
 **Why this was measured.** Two entries in this log named the same next step: "the real lever is making

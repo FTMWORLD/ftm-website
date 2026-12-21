@@ -26,6 +26,14 @@
              profit: profit, ftm: half, half: half, setup: setup, cash: half - setup };
   }
 
+  /* A local day is not always 24 hours. Where the clocks go back it is 25 hours long and where they go
+     forward it is 23, so any window built as "local midnight plus 864e5" loses an hour of trades twice a
+     year, or borrows one from the next day. Every figure that means "this day" asks for its end here.
+     Found on 21 December 2026: on Sunday 25 October 2026 the day chart named the day's money correctly and
+     then showed no best or worst trade, because the only trade of that day closed in the repeated hour. */
+  function dayStart(ts){ var d=new Date(ts==null?Date.now():+ts); d.setHours(0,0,0,0); return d.getTime(); }
+  function dayEnd(ts){ var d=new Date(ts==null?Date.now():+ts); d.setHours(0,0,0,0); d.setDate(d.getDate()+1); d.setHours(0,0,0,0); return d.getTime(); }
+
   function mapAccount(a){
     return {
       name: a.preview ? 'FTM' : (a.name || (a.broker && a.broker.code) || 'Trading account'),
@@ -309,6 +317,6 @@
         var out=function(x){ return {closed_pl:x.pl, pl_pct:x.n?(x.fac-1)*100:null, trades_closed:x.n, win_rate_pct:x.n?x.w/x.n*100:null}; }; return {ftm:out(f), own:out(o)}; }
     };
   }
-  var api={num:num, px:px, mapAccount:mapAccount, mapExecution:mapExecution, mapStats:mapStats, build:build, propPayout:propPayout};
+  var api={num:num, px:px, dayStart:dayStart, dayEnd:dayEnd, mapAccount:mapAccount, mapExecution:mapExecution, mapStats:mapStats, build:build, propPayout:propPayout};
   if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.FTMCalc=api;
 })(typeof window!=='undefined'?window:this);

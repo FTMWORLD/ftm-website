@@ -2347,7 +2347,7 @@
       var closed=F.data.closed.slice().sort(function(a,b){return a.closeTime-b.closeTime;});
 
       var map={}, order=[], cv=F.metrics().curve||[];
-      var startOf=function(ts){ var d0=new Date(ts); d0.setHours(0,0,0,0); var t0=d0.getTime(), b=null, inflow=0; for(var i=0;i<cv.length;i++){ if(cv[i].t<t0) b=cv[i].v; else { if(cv[i].t<t0+864e5 && cv[i].flow>0) inflow+=cv[i].flow; } } if(b===null) b=cv.length?cv[0].v:0; return Math.max(0,b)+(b>0?0:inflow); };
+      var startOf=function(ts){ var t0=FTMCalc.dayStart(ts), t1=FTMCalc.dayEnd(ts), b=null, inflow=0; for(var i=0;i<cv.length;i++){ if(cv[i].t<t0) b=cv[i].v; else { if(cv[i].t<t1 && cv[i].flow>0) inflow+=cv[i].flow; } } if(b===null) b=cv.length?cv[0].v:0; return Math.max(0,b)+(b>0?0:inflow); };
       closed.forEach(function(t){
         var k=key(t.closeTime), known=(t.pl!==null && t.pl!==undefined);
         if(!map[k]){ map[k]={pl:null,trades:0,wins:0,unknownCount:0,start:startOf(t.closeTime)}; order.push(k); }
@@ -2533,7 +2533,7 @@
         var hl=document.createElementNS('http://www.w3.org/2000/svg','rect'); hl.setAttribute('class','dly-hl');
         var trd=function(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; };
         var show=function(cx){ var dd=svg._d; if(!dd||!dd.list.length) return; var r=svg.getBoundingClientRect(), i=Math.max(0,Math.min(dd.list.length-1,Math.floor((cx-r.left)/r.width*dd.list.length))), k=dd.list[i], m=dd.D.map[k]; if(!m) return;
-          var a=k.split('-').map(Number), d0=new Date(a[0],a[1]-1,a[2]), s0=d0.getTime(), s1=s0+864e5;
+          var a=k.split('-').map(Number), d0=new Date(a[0],a[1]-1,a[2]), s0=d0.getTime(), s1=FTMCalc.dayEnd(s0);
           var T=(F.data.closed||[]).filter(function(t){ var c=+t.closeTime; return c>=s0&&c<s1&&t.pl!=null; }).sort(function(x,y){ return y.pl-x.pl; });
           var best=T[0], worst=T[T.length-1], sym=function(t){ return t.market||t.symbol||''; };
           var dl=d0.toLocaleDateString((window.FTM_LOCALE||undefined),{weekday:'short',day:'numeric',month:'short',year:'numeric'});

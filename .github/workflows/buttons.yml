@@ -203,6 +203,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/open-positions.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/position-targets.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/daily-tip.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/day-length.js
           bash .github/tests/retry-flake.sh node .github/tests/renew.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/charts-hover.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/chart-controls.js http://localhost:8765
