@@ -695,6 +695,7 @@
       }
       open();
     });});
+    window.FTM_loginWired=true;
 
     document.getElementById('authClose').addEventListener('click',close);
     overlay.addEventListener('click',function(e){if(e.target===overlay)close();});

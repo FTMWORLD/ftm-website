@@ -1524,3 +1524,39 @@ A founding member's shares page now carries their own share of a $1 trillion com
 exact amount on a tap, and how many times today's value that is, said plainly as FTM's goal for 2030. Why:
 a few hundred euros of shares reads as nothing until it is put beside what it becomes. Measure: taps on the
 figure (`fz-on`) and new founding-member notes.
+
+### 21 Dec 2026: the first tap on Create your account was lost for ten seconds
+
+Measured on the live site with a 390 px phone, 400 kbps and a 4x slower processor - a cheap Android on a
+mobile network, which is most of our traffic:
+
+- the red **Create your account** button is on screen at **1.2 s** (the first-screen stylesheet does its job);
+- the sign-up panel's markup only exists at **9.7 s**, `FTM_openSignup` at **9.8 s**, and the click listeners
+  at **11.4 s**, because they sit about 70% of the way down a 1.2 MB document that is still streaming;
+- so a tap between 1.2 s and 11.4 s did **nothing at all**. Not a delay: the tap was dropped, with no spinner,
+  no message and no second chance. Tapped at 1.9 s, the page was still unchanged ten seconds later.
+- The same was true of **Log in**, which ftm-app.js wires at 10.7 s.
+
+Every visitor from Instagram or TikTok lands on that button, and the ones on the slowest phones - the ones we
+most want - were the ones whose tap was thrown away.
+
+**What was built.** The head of index.html now carries the same early catch the Get started chooser has had for
+weeks: a capture listener on `.js-signup` and `.js-login`, in place from the first byte. It marks the button
+busy (the spinner that already exists), remembers the intent, and opens the real panel the moment it is there -
+`FTM_openSignup` for sign-up, and for log in it replays the click once ftm-app.js reports `FTM_loginWired`, so
+session restoring still runs in one place. Once the page wires its own buttons the catch stands aside, so there
+is no second panel and no double open. Nothing moved and no text changed, so no translation work.
+
+Measured after: tapped at 2.3 s on the same throttled profile, the sign-up panel opens by itself at 10.6 s and
+the log-in panel at 11.6 s, both with the spinner running in between. Before: never.
+
+Why it matters for sales: this is the first action of every funnel we have. Measure: sign-ups by source in the
+staff console, especially ig/tt, and the share of sessions that open the panel.
+
+**Next run:** the deeper fix is to stop making people wait at all - the auth overlay and its small script sit at
+line 5643 of index.html and could be moved to just after the hero, which would put the panel on screen in about
+two seconds instead of ten. It is a bigger move (the `?start=` auto-open block must stay where it is, and CSS
+order and the first-screen rebuild need checking), so it was not done in the same run as the catch.
+
+Test: .github/tests/early-tap.js (in CI) taps both buttons while the page is still arriving and proves the
+panel opens, and that a normal tap after load still opens it exactly once.
