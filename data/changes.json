@@ -1454,5 +1454,9 @@
  {
   "date": "2026-12-21",
   "text": "In the client area on a phone, every small control now answers a finger: the period and money/% filters, the currency arrow, the chart timeframes and zoom, the calendar arrows, the refresh, the Subscribe and earn buttons and the top bar. Nothing moved on the page; the area that answers the tap is simply as wide as a fingertip."
+ },
+ {
+  "date": "2026-12-21",
+  "text": "The home page now appears about one and a half seconds sooner on a slow phone connection: the scripts behind the client area no longer compete with the page itself for the line, so the first screen is drawn while they arrive quietly behind it."
  }
 ]

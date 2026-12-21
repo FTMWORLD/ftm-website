@@ -1630,3 +1630,43 @@ Two traps worth remembering for the next test of this kind. The page grows while
 element thousands of pixels below the fold — the test now re-scrolls until the element is
 really on screen. And several of these classes have a hidden twin inside the phone menu, so
 anything that measures them has to filter on `offsetParent` first.
+
+## 21 December 2026 - the first screen stopped racing its own scripts
+
+**What.** The three `<link rel="preload" as="script">` tags in the head of index.html
+(`vendor/supabase-2.119.0.min.js` 220 KB, `ftm-calc.js` 28 KB, `ftm-app.js` 475 KB) now carry
+`fetchpriority="low"`. Nothing else changed: the same three files are still preloaded, still
+in the head, still fetched once.
+
+**Why.** They were added on 20 December so the blocking scripts at 72% of a 1.18 MB document
+travel beside the HTML instead of waiting for it. That part worked, and the note recorded the
+first paint as unchanged. It was not unchanged. A preload in the head is a high-priority
+fetch, so on a narrow line those 723 KB race the document the visitor is waiting to see. On a
+cheap phone the visitor met a blank screen for most of six seconds, and a visitor who sees
+nothing is not a sign-up.
+
+**How measured.** A throttled phone (390 px, 4x slower processor), two runs each, four
+variants of the same head, first paint from `performance.getEntriesByType('paint')` and
+`FTM.auth` from a 50 ms poll:
+
+| head | paint, 400 kbps | paint, slow 4G | FTM.auth, slow 4G |
+|---|---|---|---|
+| default priority (20 Dec) | 5,756 ms | 1,452 ms | 8,731 ms |
+| low priority (now) | 4,120 ms | 1,092 ms | 8,712 ms |
+| no script preloads | 3,036 ms | 864 ms | 10,771 ms |
+| supabase dropped, other two low | 3,940 ms | 1,020 ms | 10,213 ms |
+
+Low priority is the only one of the four that is better than what we had on both counts: the
+screen arrives 1.6 s sooner at 400 kbps and 0.36 s sooner on slow 4G, and the buttons are
+wired at the same moment as before. Removing the preloads altogether buys another second of
+paint and pays two seconds of dead buttons for it, which is a trade, not a win. Dropping only
+the supabase preload is worse than both: it is first in document order, so without its preload
+the other two queue behind it anyway.
+
+`.github/tests/first-paint.js` now asserts the priority as part of the mechanism, with those
+figures in the file, so nobody raises it back by tidying the tag.
+
+**Still on the list.** The real fix underneath is the 1.18 MB document: `all-styles` is
+461 KB of it and could be an external, cached stylesheet (about 90 KB on the wire, and nothing
+to re-download on the second page). That needs `.github/tools/firstscreen.js` and
+`.github/tests/first-paint.js` reworked and is a run of its own.

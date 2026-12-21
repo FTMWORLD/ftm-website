@@ -89,20 +89,27 @@ async function look(b, vp, strip){
        so on a cheap phone on a slow line nothing could even start downloading them until almost the whole
        document had arrived: FTM.auth was ready at 10.8 s and the Create your account button was wired at 11.0 s.
        The head now preloads all three, so they travel beside the HTML and are in cache when the parser gets
-       there: 9.9 s and 10.1 s, with the first paint unchanged. They cannot be MOVED earlier as well, because
-       ftm-app.js wires the client area (#calPrev and others) at parse time without a readyState check, and that
-       markup only begins at 60% of the page - moving the scripts up throws on every load. */
+       there: 9.9 s and 10.1 s. They cannot be MOVED earlier as well, because ftm-app.js wires the client area
+       (#calPrev and others) at parse time without a readyState check, and that markup only begins at 60% of
+       the page - moving the scripts up throws on every load.
+       21 December 2026: at the head's default priority those 723 KB of script race the 1.1 MB document for a
+       narrow line, so the first paint was NOT unchanged - it cost 1,452 ms instead of 864 ms on slow 4G and
+       5,756 ms instead of 3,036 ms at 400 kbps, i.e. seconds of blank screen on the cheapest phones. With
+       fetchpriority="low" the document wins the line and the scripts still arrive beside it: the paint comes
+       back to 1,092 ms and 4,120 ms while FTM.auth is ready at the same 8.73 s as before. So the priority is
+       part of the mechanism, not decoration - never drop it, and never raise these three to the default. */
     const headEnd=html.indexOf('</head>');
     ['/vendor/supabase-2.119.0.min.js','/ftm-calc.js','/ftm-app.js'].forEach(function(f){
-      const re=new RegExp('<link rel="preload" href="'+f.replace(/[.?*+^$[\]\\(){}|-]/g,'\\$&')+'(\\?v=[0-9a-f]+)?" as="script">');
+      const re=new RegExp('<link rel="preload" href="'+f.replace(/[.?*+^$[\]\\(){}|-]/g,'\\$&')+'(\\?v=[0-9a-f]+)?" as="script"([^>]*)>');
       const m=re.exec(html);
       ok(!!m&&m.index<headEnd,'the head starts downloading '+f+' before the parser reaches it');
+      ok(!!m&&/fetchpriority="low"/.test(m[2]||''),'the preload of '+f+' is low priority, so it never takes the line away from the document and the first paint');
     });
     ['/vendor/supabase-2.119.0.min.js','/ftm-calc.js'].forEach(function(f){
       ok(html.indexOf('<script src="'+f+'"')>-1,'the page still loads '+f+' itself, so the preload is used and not wasted');
     });
     ok(/<script src="\/ftm-app\.js\?v=([0-9a-f]+)"><\/script>/.test(html) &&
-       html.indexOf('<link rel="preload" href="/ftm-app.js?v='+(/<script src="\/ftm-app\.js\?v=([0-9a-f]+)"><\/script>/.exec(html)[1])+'" as="script">')>-1,
+       html.indexOf('<link rel="preload" href="/ftm-app.js?v='+(/<script src="\/ftm-app\.js\?v=([0-9a-f]+)"><\/script>/.exec(html)[1])+'" as="script"')>-1,
       'the preloaded ftm-app.js carries the same version as the script tag, so it is fetched once, not twice');
     await p.close();
   }
