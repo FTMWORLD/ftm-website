@@ -688,7 +688,8 @@ body.op-lock{overflow:hidden}
 @media (max-width:820px){.hero-shell::before,.shell-code,.shell-tape{display:none}.hero{border-radius:0}}
 @media (max-width:640px){.nav-right .lang #langCode{display:none}.nav-right .lang{padding:9px 10px;gap:0}}
 @media (max-width:430px){.nav-right .lang-wrap{display:none}.nav-right .btn-outline.js-login{padding:9px 12px;font-size:12.5px;flex:none}.nav .logo{font-size:21px}}
-@media (max-width:375px){.nav-right .btn-outline.js-login{padding:8px 9px;font-size:11.5px}.nav .logo{font-size:19px;gap:6px}.nav .logo .mark{width:22px;height:22px}}</style>
+@media (max-width:375px){.nav-right .btn-outline.js-login{padding:8px 9px;font-size:11.5px}.nav .logo{font-size:19px;gap:6px}.nav .logo .mark{width:22px;height:22px}}
+@media (pointer:coarse){.hw-go,.js-faq,.rv-link,a.link,button.link,.hs-tp,.auth-foot a{position:relative}.hw-go::before,.js-faq::before,.rv-link::before,a.link::before,button.link::before,.hs-tp::before,.auth-foot a::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%);border-radius:10px}}</style>
 <script>
 (function(){
   try{ if(/[?&]diag=1/.test(location.search)) sessionStorage.setItem('ftm_diag','1'); if(sessionStorage.getItem('ftm_diag')!=='1') return; }catch(e){ return; }
@@ -4904,6 +4905,10 @@ body.op-lock{overflow:hidden}
 .ad-act .btn{width:100%;justify-content:center;padding:9px 8px;font-size:12.5px;white-space:nowrap}
 .ad-empty{margin:14px 0 0;color:#5b6488;font-size:14px}
 @media (max-width:520px){.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ad-card{padding:8px}.ad-card b{font-size:13px}}
+@media (pointer:coarse){
+  .hw-go,.js-faq,.rv-link,a.link,button.link,.hs-tp,.auth-foot a{position:relative}
+  .hw-go::before,.js-faq::before,.rv-link::before,a.link::before,button.link::before,.hs-tp::before,.auth-foot a::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%);border-radius:10px}
+}
 </style><div class="m-cta-bar" id="mCtaBar" aria-hidden="true"></div>
 <a class="btn btn-red js-activate m-cta" id="mCta" href="#pricing" aria-hidden="true" tabindex="-1">Activate FTM MACHINE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <div class="float-support" id="floatSupport">

@@ -1600,3 +1600,33 @@ not worth the structural risk. The real lever on first-visit speed is making `al
 external, cached stylesheet: it would take ~90 KB gzip out of the document and let the client
 area reuse the sheet. That needs `.github/tools/firstscreen.js` and
 `.github/tests/first-paint.js` reworked, so it is a run of its own.
+
+## 21 December 2026, 08:49 — every small link is a real target on a phone
+
+**What.** A `@media (pointer:coarse)` rule gives fourteen of the home page's action links an
+invisible 44 px hit area (`::before`, 8 px wider than the text on each side): the hero's
+"Read our reviews on Trustpilot", the four "How it works" links (Take a plan, Open account,
+Open performance, Log in), "Questions? Read the FAQ", the five "Open the results" links, the
+two "Read it on Trustpilot" review links and "Contact us".
+
+**Why.** Measured on the live site at 360 px and 390 px, those links are drawn 20–27 px tall.
+A finger covers about 10 mm, so a tap that lands a few pixels above or below the words hit
+nothing at all — the visitor taps, nothing happens, and the most common reading of that is
+"the site is broken". Five of the fourteen are the links that lead to the plans, the sign-up
+form and the proof, so a lost tap there is a lost sign-up. The fix costs 347 bytes of CSS and
+changes nothing visually: the area is transparent and the text keeps its exact size.
+
+The footer's legal links were deliberately left out. They sit inline inside a running
+sentence, where a 44 px overlay would steal taps from the line above and below.
+
+**How measured.** `.github/tests/touch-targets.js` loads the page as a touch phone at 360 px
+and 390 px, scrolls each link clear of the top bar and the sticky bottom bar, and asks the
+browser with `elementFromPoint` who answers a tap at the middle of the link and 20 px above
+and below it. All three points must reach that link. With the rule removed, all fourteen fail
+at both widths; with it, all fourteen pass.
+
+Two traps worth remembering for the next test of this kind. The page grows while you scroll
+(sections are laid out as the visitor reaches them), so a single `scrollIntoView` leaves the
+element thousands of pixels below the fold — the test now re-scrolls until the element is
+really on screen. And several of these classes have a hidden twin inside the phone menu, so
+anything that measures them has to filter on `offsetParent` first.
