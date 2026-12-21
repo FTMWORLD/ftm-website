@@ -7,6 +7,12 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
+- ⬜ **NEW: one sentence about price, your words (21 Dec 2026).** Today's benchmark read the biggest quant fund in
+  the world: it charges 3% of the money every year and 35% of the profit. FTM charges a flat subscription and takes
+  no share of what the account earns. That is the strongest honest line we have for someone who knows funds, but it
+  names a competitor's fees, so the wording is yours. Say yes and the sentence you want, and it goes on the price
+  section in all 50 languages.
+
 - ⬜ **NEW: the two bank accounts for FTM prop transfers (20 Dec 2026).** FTM Prop now takes a card, a local transfer
   and crypto, as you asked. The transfer panel is live but has no account in it yet: FTM staff → Finance → "Where FTM
   takes a transfer" → type the euro account (bank, account name, IBAN, BIC) and the naira account (bank, account name,
