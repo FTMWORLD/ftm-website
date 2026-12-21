@@ -565,3 +565,52 @@ have had this month.
   generous until you remember carrier-grade NAT: one address can be a whole mobile network. Protect the
   recipient (per email address), bound the flood (per instance per hour), and keep the per-sender ceiling
   loose enough that a shared carrier never trips it.
+
+## 21 December 2026 - D. E. Shaw and Two Sigma: the price of the best quant funds in the world
+
+Rotation positions 15 and 16. Both hosts (www.deshaw.com, www.twosigma.com) were refused by this
+container's network policy, as every fund host has been since 11 December, so this is search-level,
+not a page-by-page read. Every figure below is press reporting that cites unnamed sources, never the
+firm itself. Nothing is written here from memory.
+
+- **D. E. Shaw, the figures.** The flagship Composite returned 15.3% through September 2026 and 18.5%
+  in 2025; the smaller Oculus returned about 30% through September 2026 and 28.2% in 2025. Net
+  annualised since inception: 12.9% for Composite (since 2001) and 14.4% for Oculus (since 2004).
+  Assets about $125bn, and the firm has paused returning cash to investors.
+- **What it charges for that.** 3% of assets a year, 35% of the profit, plus a 0.12% technology
+  surcharge introduced for 2026 investors. On a $10,000 account that is $300 a year before a single
+  trade, and $350 of every $1,000 earned.
+- **Two Sigma.** Nothing newer than March 2026 could be found: Spectrum +2.5% and Absolute Return
+  +3.0% in that month. No 2026 year figure is public. Their shop window has not changed.
+- **What they do better.** One thing, and it is worth copying the shape of: a 25-year record stated as
+  a single annualised number. 12.9% a year since 2001 is a figure a finance-literate reader can hold
+  in their head, compare and trust. It is the most credible shape a performance claim takes.
+- **What FTM does better.** Every master trade is public, dated, the same day, to anyone without an
+  account. Neither firm lets a stranger check one trade. And FTM's price is a flat subscription: no
+  share of the profit, no fee on the balance, no surcharge.
+- **Idea 1, the owner's call (on his list, not built).** The strongest honest sentence FTM has for a
+  sceptic who knows funds is about PRICE, not results: the best quant fund in the world takes 3% of
+  the money and 35% of the profit; FTM takes a flat subscription and no share of what the account
+  earns. It is a fact about our own pricing, but it names a competitor's fees, so the wording is his.
+- **Idea 2, measured and built today.** See the client-area tap targets below. The review hour went
+  there because it is a defect a member meets every day, not a sentence.
+
+### Built today: every control in the client area is a real finger target
+
+Measured first, on a 360 px and a 390 px phone, through all twelve views with an account's data in
+place: 145 controls are drawn smaller than 44 px, and 39 of them did not answer a tap at the edge of
+the 44 px area a fingertip covers. They are not decoration: the period and money/% filters the owner
+asked for on every statistic (14 December), the currency arrow he reported himself (task 71), the
+chart timeframes and zoom, the calendar arrows, Refresh, the Know Your Customer Start and its close,
+Upgrade plan, Add account, Billing status, Show more, the Subscribe and earn buttons, and the top bar
+itself. A tap a few pixels off any of them did nothing at all.
+
+The fix adds no pixel to the page: on a touch screen each of those controls carries a transparent
+44 px tall hit area (the filter pills grow by 2 px so the area is not cut off by the pill's own
+scroll box), and the few controls that were 40-42 px tall are rounded up to 44. The areas grow
+downwards and upwards only, never sideways, so two chips side by side can never steal each other's
+taps - and the test proves it, because every control must still answer a tap at its own middle.
+
+Test: `.github/tests/tap-targets-app.js`. With the rules removed, 78 control-and-width combinations
+fail; with them, none. Verified by screenshot on a 390 px phone: the dashboard, charts, calendar and
+Subscribe and earn look exactly as they did.

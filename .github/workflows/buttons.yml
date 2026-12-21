@@ -145,6 +145,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/early-tap.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/odometer.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/touch-targets.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/tap-targets-app.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/self-hosted-font.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/first-paint.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/paid-traffic.js http://localhost:8765

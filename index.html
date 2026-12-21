@@ -4906,6 +4906,15 @@ body.op-lock{overflow:hidden}
 .ad-empty{margin:14px 0 0;color:#5b6488;font-size:14px}
 @media (max-width:520px){.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ad-card{padding:8px}.ad-card b{font-size:13px}}
 @media (pointer:coarse){
+  .app-bar .logo,.app-bar .app-lang,.um-btn,.prod-switch button,#appView .tf button,#appView .unit-sw button,#appView .hx-tf button,#appView .cv-zoom-btn,#appView .kb-go,#appView .kb-x,#appView .dx-ref,#appView .cal-nav{position:relative}
+  .app-bar .logo::before,.app-bar .app-lang::before,.um-btn::before,.prod-switch button::before,#appView .unit-sw button::before,#appView .hx-tf button::before,#appView .cv-zoom-btn::before,#appView .kb-go::before,#appView .kb-x::before,#appView .dx-ref::before,#appView .cal-nav::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  #appView .tf button::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+  #appView .tf{min-height:46px;align-items:center}
+  #appView select.pd-sel,#appView select.cc-native,#appView select.cv-cmp,#appView .lb-pick-btn,#appView .btn-sm,#appView .xp-btn,#appView .ea-act .btn{min-height:44px}
+  #appView .af-chk{padding:8px 0}
+  #appView .af-chk input[type=checkbox]{width:22px;height:22px;flex:none}
+}
+@media (pointer:coarse){
   .hw-go,.js-faq,.rv-link,a.link,button.link,.hs-tp,.auth-foot a{position:relative}
   .hw-go::before,.js-faq::before,.rv-link::before,a.link::before,button.link::before,.hs-tp::before,.auth-foot a::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%);border-radius:10px}
 }
