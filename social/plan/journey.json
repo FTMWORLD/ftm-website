@@ -4417,6 +4417,146 @@
    ],
    "source": "social/plan/trust-facts.json f17",
    "auto": 1
+  },
+  {
+   "date": "2026-12-22-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "POV flashback",
+   "audience": "people who trade on emotion, fear",
+   "pillar": "emotion",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Sold at the bottom. Then it came back.",
+   "vote": {
+    "q": "Ever sold at the bottom?",
+    "a": "Yes, more than once",
+    "b": "Never"
+   },
+   "open": "Jon: Have you ever sold a trade in fear?",
+   "scenes": [
+    [
+     "screen",
+     "Jon: Red candles. Your thumb over sell!"
+    ],
+    [
+     "sold",
+     "Jon: You sold. The fear stopped."
+    ],
+    [
+     "back",
+     "Jon: Then it climbed back without you!"
+    ],
+    [
+     "rule",
+     "Jon: FTM MACHINE has no fear. The rules are fixed."
+    ],
+    [
+     "proof",
+     "Jon: Six drops of twenty percent or more. All six made a new high!"
+    ],
+    [
+     "wait",
+     "Jon: The longest wait was a hundred and twenty-seven days."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f43",
+   "auto": 1,
+   "tags": {
+    "ig": "#TradingPsychology #RiskManagement #Investing #FTMWealthNation",
+    "fb": "#Investing #FTMWealthNation",
+    "tt": "#tradingpsychology #riskmanagement #investing #ftmwealthnation",
+    "yt": "#TradingPsychology #Investing #FTMWealthNation #shorts",
+    "li": "#FinTech #Investing #FTMWealthNation"
+   }
+  },
+  {
+   "date": "2026-12-22-2030",
+   "slot": "20:30",
+   "stage": "TikTok clip",
+   "format": "TikTok-only clip (owner 7 Dec)",
+   "audience": "TikTok viewers who scroll fast",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "USD/JPY: 52.2% of 1,271 trades",
+   "vote": {
+    "q": "A good win rate is…",
+    "a": "Over 70%",
+    "b": "Just over 50%"
+   },
+   "open": "Jon: Our best market wins fifty-two percent of the time!",
+   "scenes": [
+    [
+     "point",
+     "Jon: Just over half. You do not need to be right often. You need rules!"
+    ],
+    [
+     "proof",
+     "Jon: All taken automatically. Every trade is on our website!"
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f31",
+   "auto": 1,
+   "tags": {
+    "tt": "#algotrading #forex #investing #ftmwealthnation"
+   }
+  },
+  {
+   "date": "2026-12-22-1800",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "one trust engine statistic",
+   "audience": "people who judge a system by its losing trades, not its winners",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The winners carry 1.37 times the losers",
+   "vote": {
+    "q": "What matters more?",
+    "a": "Winning often",
+    "b": "Winning bigger"
+   },
+   "open": "Jon: A system is not judged by its winners.",
+   "scenes": [
+    [
+     "figure",
+     "Jon: Over eight thousand five hundred trades, the winners made one point three seven times what the losers cost!"
+    ],
+    [
+     "mean",
+     "Jon: Not every trade wins. The winners are built to carry the rest!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Jon: Create your account. Link in bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f49",
+   "auto": 1,
+   "tags": {
+    "ig": "#AlgoTrading #RiskManagement #Investing #FTMWealthNation",
+    "fb": "#Investing #FTMWealthNation",
+    "tt": "#algotrading #riskmanagement #investing #ftmwealthnation",
+    "yt": "#AlgoTrading #Investing #FTMWealthNation #shorts",
+    "li": "#FinTech #Investing #FTMWealthNation"
+   }
   }
  ],
  "2026-11-24-1800": {

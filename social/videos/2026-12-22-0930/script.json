@@ -1,0 +1,52 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Have you ever sold a trade in fear?",
+  "see": ""
+ },
+ {
+  "id": "screen",
+  "vo": "Jon: Red candles. Your thumb over sell!",
+  "see": ""
+ },
+ {
+  "id": "sold",
+  "vo": "Jon: You sold. The fear stopped.",
+  "see": ""
+ },
+ {
+  "id": "back",
+  "vo": "Jon: Then it climbed back without you!",
+  "see": ""
+ },
+ {
+  "id": "rule",
+  "vo": "Jon: FTM MACHINE has no fear. The rules are fixed.",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: Six drops of twenty percent or more. All six made a new high!",
+  "see": ""
+ },
+ {
+  "id": "wait",
+  "vo": "Jon: The longest wait was a hundred and twenty-seven days.",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Create your account. Link in bio!",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

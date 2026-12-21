@@ -1,0 +1,142 @@
+{
+  "id": "2026-12-22-1800",
+  "slot": "18:12",
+  "stage": "Trust engine fact",
+  "format": "one trust engine statistic",
+  "audience": "people who judge a system by its losing trades, not its winners",
+  "pillar": "system",
+  "sound": "drive",
+  "bpm": 114,
+  "chord": 1,
+  "title": "The winners carry 1.37 times the losers",
+  "vote": {
+    "q": "What matters more?",
+    "a": "Winning often",
+    "b": "Winning bigger"
+  },
+  "cover": {
+    "top": "8,572 trades",
+    "big": "1.37x",
+    "title": "Winners over<br><b>losers</b>",
+    "sub": "Watch",
+    "tone": "up"
+  },
+  "applause": "figure:1.4",
+  "fact": "f49",
+  "source": "social/plan/trust-facts.json f49",
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: A system is not judged by its winners.",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        {
+          "t": "kick",
+          "text": "NOT THE WINNERS",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Judge it by the losers.",
+          "size": 86,
+          "color": "gold",
+          "d": 0.8
+        }
+      ],
+      "flash": true
+    },
+    {
+      "id": "figure",
+      "vo": "Jon: Over eight thousand five hundred trades, the winners made one point three seven times what the losers cost!",
+      "type": "text",
+      "hue": "#123f6b",
+      "items": [
+        {
+          "t": "line",
+          "text": "Winners over losers",
+          "size": 76,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "big",
+          "size": 220,
+          "color": "green",
+          "d": 0.5,
+          "count": 1.37,
+          "dp": 2,
+          "suf": "x",
+          "dur": 1.2
+        },
+        {
+          "t": "line",
+          "text": "across 8,572 trades",
+          "size": 70,
+          "color": "gold",
+          "d": 2.0
+        }
+      ],
+      "conf": 1.0
+    },
+    {
+      "id": "mean",
+      "vo": "Jon: Not every trade wins. The winners are built to carry the rest!",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        {
+          "t": "line",
+          "text": "The winners carry it.",
+          "size": 96,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "That is the whole job.",
+          "size": 88,
+          "color": "gold",
+          "d": 0.9
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        {
+          "t": "line",
+          "text": "Taken automatically.",
+          "size": 96,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Every trade on our website.",
+          "size": 80,
+          "color": "gold",
+          "d": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Create your account. Link in bio!",
+      "type": "cta",
+      "od": 1.0,
+      "items": [
+        {
+          "t": "line",
+          "text": "Create your account.",
+          "size": 92,
+          "color": "gold",
+          "d": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "2026-12-22-0930",
+  "slot": "09:30",
+  "stage": "Morning education",
+  "format": "POV flashback",
+  "audience": "people who trade on emotion, fear",
+  "pillar": "emotion",
+  "sound": "cinema",
+  "bpm": 94,
+  "chord": 4,
+  "title": "Sold at the bottom. Then it came back.",
+  "vote": { "q": "Ever sold at the bottom?", "a": "Yes, more than once", "b": "Never" },
+  "cover": {
+    "top": "Fear closes trades",
+    "title": "Sold at the bottom.<br><b>Then it came back.</b>",
+    "sub": "Watch",
+    "tone": "gold",
+    "bg": "2026-11-24-0930/2026-11-24-0930-06.jpg"
+  },
+  "applause": "proof:1.2",
+  "fact": "f43",
+  "source": "social/plan/trust-facts.json f43",
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Have you ever sold a trade in fear?",
+      "type": "photo",
+      "img": "2026-11-24-0930/2026-11-24-0930-06.jpg",
+      "items": [
+        { "t": "line", "text": "Have you ever sold", "size": 96, "color": "white", "d": 0 },
+        { "t": "line", "text": "a trade in fear?", "size": 96, "color": "gold", "d": 0.8 }
+      ]
+    },
+    {
+      "id": "screen",
+      "vo": "Jon: Red candles. Your thumb over sell!",
+      "type": "photo",
+      "img": "2026-11-25-1300/2026-11-25-1300-01.jpg",
+      "items": [
+        { "t": "kick", "text": "RED CANDLES", "d": 0 },
+        { "t": "line", "text": "Your thumb over sell.", "size": 88, "color": "gold", "d": 0.9 }
+      ],
+      "flash": true
+    },
+    {
+      "id": "sold",
+      "vo": "Jon: You sold. The fear stopped.",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        { "t": "line", "text": "You sold.", "size": 112, "color": "white", "d": 0 },
+        { "t": "line", "text": "The fear stopped.", "size": 88, "color": "soft", "d": 0.8 }
+      ]
+    },
+    {
+      "id": "back",
+      "vo": "Jon: Then it climbed back without you!",
+      "type": "photo",
+      "img": "2026-11-29-0930/2026-11-29-0930-02.jpg",
+      "items": [
+        { "t": "kick", "text": "IT CAME BACK", "d": 0 },
+        { "t": "line", "text": "without you.", "size": 92, "color": "gold", "d": 0.9 }
+      ],
+      "flash": true
+    },
+    {
+      "id": "rule",
+      "vo": "Jon: FTM MACHINE has no fear. The rules are fixed.",
+      "type": "photo",
+      "img": "2026-11-25-1300/2026-11-25-1300-03.jpg",
+      "items": [
+        { "t": "line", "text": "No fear.", "size": 110, "color": "white", "d": 0 },
+        { "t": "line", "text": "Fixed rules.", "size": 96, "color": "gold", "d": 0.8 }
+      ]
+    },
+    {
+      "id": "proof",
+      "vo": "Jon: Six drops of twenty percent or more. All six made a new high!",
+      "type": "text",
+      "hue": "#123f6b",
+      "items": [
+        { "t": "line", "text": "Drops of 20% or more", "size": 74, "color": "white", "d": 0 },
+        { "t": "big", "size": 230, "color": "green", "d": 0.5, "count": 6, "dp": 0, "suf": " of 6", "dur": 0.9, "sep": false },
+        { "t": "line", "text": "came back to a new high", "size": 70, "color": "gold", "d": 1.9 }
+      ],
+      "conf": 1.0,
+      "flash": true
+    },
+    {
+      "id": "wait",
+      "vo": "Jon: The longest wait was a hundred and twenty-seven days.",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        { "t": "line", "text": "Longest wait", "size": 84, "color": "white", "d": 0 },
+        { "t": "big", "size": 200, "color": "gold", "d": 0.5, "count": 127, "dp": 0, "suf": " days", "dur": 0.9, "sep": false }
+      ]
+    },
+    {
+      "id": "auto",
+      "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        { "t": "line", "text": "Taken automatically.", "size": 96, "color": "white", "d": 0 },
+        { "t": "line", "text": "Every trade on our website.", "size": 80, "color": "gold", "d": 0.9 }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Create your account. Link in bio!",
+      "type": "cta",
+      "od": 1.0,
+      "items": [
+        { "t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0 }
+      ]
+    }
+  ]
+}

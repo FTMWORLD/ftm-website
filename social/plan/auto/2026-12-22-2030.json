@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-22-2030",
+  "slot": "20:30",
+  "stage": "TikTok clip",
+  "format": "TikTok-only clip (owner 7 Dec)",
+  "audience": "TikTok viewers who scroll fast",
+  "pillar": "system",
+  "sound": "bright",
+  "bpm": 126,
+  "chord": 2,
+  "title": "USD/JPY: 52.2% of 1,271 trades",
+  "vote": { "q": "A good win rate is…", "a": "Over 70%", "b": "Just over 50%" },
+  "cover": {
+    "top": "USD/JPY",
+    "big": "52.2%",
+    "title": "Won just over<br><b>half</b>",
+    "sub": "Watch",
+    "tone": "up"
+  },
+  "applause": "hook:1.6",
+  "fact": "f31",
+  "source": "social/plan/trust-facts.json f31",
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Our best market wins fifty-two percent of the time!",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        { "t": "kick", "text": "USD/JPY", "d": 0 },
+        { "t": "big", "size": 230, "color": "green", "d": 0.6, "count": 52.2, "dp": 1, "suf": "%", "dur": 1.0 },
+        { "t": "line", "text": "of 1,271 trades", "size": 72, "color": "gold", "d": 1.9 }
+      ],
+      "conf": 1.0,
+      "flash": true
+    },
+    {
+      "id": "point",
+      "vo": "Jon: Just over half. You do not need to be right often. You need rules!",
+      "type": "text",
+      "hue": "#123f6b",
+      "items": [
+        { "t": "line", "text": "Just over half.", "size": 104, "color": "white", "d": 0 },
+        { "t": "line", "text": "Rules do the rest.", "size": 88, "color": "gold", "d": 0.8 }
+      ]
+    },
+    {
+      "id": "proof",
+      "vo": "Jon: All taken automatically. Every trade is on our website!",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        { "t": "line", "text": "Taken automatically.", "size": 100, "color": "white", "d": 0 },
+        { "t": "line", "text": "Every trade on our website.", "size": 84, "color": "gold", "d": 0.7 }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Create your account. Link in bio!",
+      "type": "cta",
+      "od": 1.0,
+      "items": [
+        { "t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0 }
+      ]
+    }
+  ]
+}
