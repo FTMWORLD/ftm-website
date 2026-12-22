@@ -131,5 +131,14 @@
  "in every risk profile": "في كل ملف مخاطرة",
  "none": "لا شيء",
  "none, in any profile": "لا شيء، في أي ملف",
- "← Back to website": "← العودة إلى الموقع"
+ "← Back to website": "← العودة إلى الموقع",
+ "Search FTM": "ابحث في FTM",
+ "Type a word, for example: machine": "اكتب كلمة، مثلاً: machine",
+ "Looking…": "جارٍ البحث…",
+ "Nothing on FTM carries that word yet.": "لا يوجد في FTM ما يحمل هذه الكلمة بعد.",
+ "1 place": "مكان واحد",
+ "{} places": "{} مكانًا",
+ "Trust engine": "محرك الثقة",
+ "Terms": "الشروط",
+ "Privacy": "الخصوصية"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "在每一种风险配置下",
  "none": "无",
  "none, in any profile": "无，在任何配置下",
- "← Back to website": "← 返回网站"
+ "← Back to website": "← 返回网站",
+ "Search FTM": "搜索 FTM",
+ "Type a word, for example: machine": "输入一个词，例如：machine",
+ "Looking…": "搜索中…",
+ "Nothing on FTM carries that word yet.": "FTM 上还没有包含这个词的内容。",
+ "1 place": "1 处",
+ "{} places": "{} 处",
+ "Trust engine": "信任引擎",
+ "Terms": "条款",
+ "Privacy": "隐私"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "すべてのリスクプロファイルで",
  "none": "なし",
  "none, in any profile": "なし、どのプロファイルでも",
- "← Back to website": "← ウェブサイトに戻る"
+ "← Back to website": "← ウェブサイトに戻る",
+ "Search FTM": "FTM内を検索",
+ "Type a word, for example: machine": "言葉を入力（例: machine）",
+ "Looking…": "検索中…",
+ "Nothing on FTM carries that word yet.": "その言葉はまだFTMのどこにもありません。",
+ "1 place": "1 か所",
+ "{} places": "{} か所",
+ "Trust engine": "信頼エンジン",
+ "Terms": "利用規約",
+ "Privacy": "プライバシー"
 }

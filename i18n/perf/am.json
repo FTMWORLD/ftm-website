@@ -131,5 +131,14 @@
  "in every risk profile": "በእያንዳንዱ የስጋት መገለጫ",
  "none": "የለም",
  "none, in any profile": "የለም፣ በማንኛውም መገለጫ",
- "← Back to website": "← ወደ ድረ-ገጹ ተመለስ"
+ "← Back to website": "← ወደ ድረ-ገጹ ተመለስ",
+ "Search FTM": "FTM ፈልግ",
+ "Type a word, for example: machine": "አንድ ቃል ይተይቡ፣ ለምሳሌ፦ machine",
+ "Looking…": "እየፈለግን ነው…",
+ "Nothing on FTM carries that word yet.": "በFTM ላይ ያ ቃል ገና የለም።",
+ "1 place": "1 ቦታ",
+ "{} places": "{} ቦታዎች",
+ "Trust engine": "የእምነት ሞተር",
+ "Terms": "ውሎች",
+ "Privacy": "ግላዊነት"
 }

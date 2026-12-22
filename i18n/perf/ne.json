@@ -131,5 +131,14 @@
  "in every risk profile": "प्रत्येक जोखिम प्रोफाइलमा",
  "none": "केही पनि छैन",
  "none, in any profile": "केही पनि छैन, कुनै पनि प्रोफाइलमा",
- "← Back to website": "← वेबसाइटमा फर्कनुहोस्"
+ "← Back to website": "← वेबसाइटमा फर्कनुहोस्",
+ "Search FTM": "FTM मा खोज्नुहोस्",
+ "Type a word, for example: machine": "एउटा शब्द लेख्नुहोस्, उदाहरण: machine",
+ "Looking…": "खोज्दै…",
+ "Nothing on FTM carries that word yet.": "FTM मा अझै त्यो शब्द कतै छैन।",
+ "1 place": "1 ठाउँ",
+ "{} places": "{} ठाउँ",
+ "Trust engine": "ट्रस्ट इन्जिन",
+ "Terms": "सर्तहरू",
+ "Privacy": "गोपनीयता"
 }

@@ -299,5 +299,15 @@
   "your chosen <b>language</b>;": "သင်ရွေးချယ်ထားသော <b>ဘာသာစကား</b>၊",
   "your display choices, such as the <b>currency</b> and money or % view;": "<b>ငွေကြေး</b> နှင့် ငွေပမာဏ သို့မဟုတ် % ပြသမှုကဲ့သို့ သင်၏ ပြသမှုဆိုင်ရာ ရွေးချယ်မှုများ၊",
   "© 2026 Follow The Market Ltd. All rights reserved. · <a href=\"/\">ftmwealthnation.com</a>": "© 2026 Follow The Market Ltd. မူပိုင်ခွင့်အားလုံး ရယူထားသည်။ · <a href=\"/\">ftmwealthnation.com</a>",
-  "← Back to ftmwealthnation.com": "← ftmwealthnation.com သို့ ပြန်သွားရန်"
+  "← Back to ftmwealthnation.com": "← ftmwealthnation.com သို့ ပြန်သွားရန်",
+  "Search FTM": "FTM တွင် ရှာပါ",
+  "Type a word, for example: machine": "စကားလုံးတစ်လုံး ရိုက်ပါ၊ ဥပမာ− machine",
+  "Looking…": "ရှာနေသည်…",
+  "Nothing on FTM carries that word yet.": "FTM တွင် ထိုစကားလုံး မရှိသေးပါ။",
+  "1 place": "၁ နေရာ",
+  "{} places": "{} နေရာ",
+  "Home": "ပင်မ",
+  "Trust engine": "ယုံကြည်မှုအင်ဂျင်",
+  "Terms": "စည်းမျဉ်း",
+  "Privacy": "ကိုယ်ရေးလုံခြုံမှု"
 }

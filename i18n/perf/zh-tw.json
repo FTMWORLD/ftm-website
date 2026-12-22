@@ -131,5 +131,14 @@
  "in every risk profile": "在每一種風險配置下",
  "none": "無",
  "none, in any profile": "無，在任何配置下",
- "← Back to website": "← 返回網站"
+ "← Back to website": "← 返回網站",
+ "Search FTM": "搜尋 FTM",
+ "Type a word, for example: machine": "輸入一個詞，例如：machine",
+ "Looking…": "搜尋中…",
+ "Nothing on FTM carries that word yet.": "FTM 上還沒有包含這個詞的內容。",
+ "1 place": "1 處",
+ "{} places": "{} 處",
+ "Trust engine": "信任引擎",
+ "Terms": "條款",
+ "Privacy": "隱私"
 }

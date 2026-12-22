@@ -131,5 +131,14 @@
  "in every risk profile": "her risk profilinde",
  "none": "yok",
  "none, in any profile": "hiçbir profilde yok",
- "← Back to website": "← Siteye dön"
+ "← Back to website": "← Siteye dön",
+ "Search FTM": "FTM içinde ara",
+ "Type a word, for example: machine": "Bir kelime yazın, örneğin: machine",
+ "Looking…": "Aranıyor…",
+ "Nothing on FTM carries that word yet.": "FTM üzerinde bu kelimeyi taşıyan bir şey henüz yok.",
+ "1 place": "1 yer",
+ "{} places": "{} yer",
+ "Trust engine": "Güven motoru",
+ "Terms": "Şartlar",
+ "Privacy": "Gizlilik"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "हर जोखिम प्रोफ़ाइल में",
  "none": "कोई नहीं",
  "none, in any profile": "कोई नहीं, किसी भी प्रोफ़ाइल में",
- "← Back to website": "← वेबसाइट पर वापस"
+ "← Back to website": "← वेबसाइट पर वापस",
+ "Search FTM": "FTM में खोजें",
+ "Type a word, for example: machine": "एक शब्द लिखें, उदाहरण: machine",
+ "Looking…": "खोज रहे हैं…",
+ "Nothing on FTM carries that word yet.": "FTM पर अभी वह शब्द कहीं नहीं है।",
+ "1 place": "1 जगह",
+ "{} places": "{} जगहें",
+ "Trust engine": "ट्रस्ट इंजन",
+ "Terms": "शर्तें",
+ "Privacy": "निजता"
 }

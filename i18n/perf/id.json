@@ -131,5 +131,14 @@
  "in every risk profile": "di setiap profil risiko",
  "none": "tidak ada",
  "none, in any profile": "tidak ada, di profil mana pun",
- "← Back to website": "← Kembali ke situs"
+ "← Back to website": "← Kembali ke situs",
+ "Search FTM": "Cari di FTM",
+ "Type a word, for example: machine": "Ketik sebuah kata, misalnya: machine",
+ "Looking…": "Mencari…",
+ "Nothing on FTM carries that word yet.": "Belum ada apa pun di FTM yang memuat kata itu.",
+ "1 place": "1 tempat",
+ "{} places": "{} tempat",
+ "Trust engine": "Mesin kepercayaan",
+ "Terms": "Ketentuan",
+ "Privacy": "Privasi"
 }

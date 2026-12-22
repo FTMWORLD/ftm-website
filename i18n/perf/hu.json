@@ -131,5 +131,14 @@
  "in every risk profile": "minden kockázati profilban",
  "none": "nincs",
  "none, in any profile": "egy sem, egyetlen profilban sem",
- "← Back to website": "← Vissza a weboldalra"
+ "← Back to website": "← Vissza a weboldalra",
+ "Search FTM": "Keresés az FTM-en",
+ "Type a word, for example: machine": "Írjon be egy szót, például: machine",
+ "Looking…": "Keresés…",
+ "Nothing on FTM carries that word yet.": "Az FTM-en még semmi nem hordozza ezt a szót.",
+ "1 place": "1 hely",
+ "{} places": "{} hely",
+ "Trust engine": "Bizalommotor",
+ "Terms": "Feltételek",
+ "Privacy": "Adatvédelem"
 }

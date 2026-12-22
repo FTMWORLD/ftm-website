@@ -131,5 +131,14 @@
  "in every risk profile": "эрсдэлийн профайл бүрт",
  "none": "байхгүй",
  "none, in any profile": "байхгүй, аль ч профайлд",
- "← Back to website": "← Вэбсайт руу буцах"
+ "← Back to website": "← Вэбсайт руу буцах",
+ "Search FTM": "FTM дотор хайх",
+ "Type a word, for example: machine": "Үг бичнэ үү, жишээ нь: machine",
+ "Looking…": "Хайж байна…",
+ "Nothing on FTM carries that word yet.": "FTM дээр тэр үг хараахан алга.",
+ "1 place": "1 газар",
+ "{} places": "{} газар",
+ "Trust engine": "Итгэлийн хөдөлгүүр",
+ "Terms": "Нөхцөл",
+ "Privacy": "Нууцлал"
 }

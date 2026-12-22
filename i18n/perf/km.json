@@ -131,5 +131,14 @@
  "in every risk profile": "ក្នុងគ្រប់ប្រវត្តិរូបហានិភ័យ",
  "none": "គ្មាន",
  "none, in any profile": "គ្មាន ក្នុងប្រវត្តិរូបណាមួយ",
- "← Back to website": "← ត្រឡប់ទៅគេហទំព័រ"
+ "← Back to website": "← ត្រឡប់ទៅគេហទំព័រ",
+ "Search FTM": "ស្វែងរកក្នុង FTM",
+ "Type a word, for example: machine": "វាយពាក្យមួយ ឧទាហរណ៍៖ machine",
+ "Looking…": "កំពុងស្វែងរក…",
+ "Nothing on FTM carries that word yet.": "មិនទាន់មានអ្វីនៅ FTM ដែលមានពាក្យនោះទេ។",
+ "1 place": "1 កន្លែង",
+ "{} places": "{} កន្លែង",
+ "Trust engine": "ម៉ាស៊ីនទំនុកចិត្ត",
+ "Terms": "លក្ខខណ្ឌ",
+ "Privacy": "ឯកជនភាព"
 }

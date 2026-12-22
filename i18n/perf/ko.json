@@ -131,5 +131,14 @@
  "in every risk profile": "모든 리스크 프로필에서",
  "none": "없음",
  "none, in any profile": "없음, 어떤 프로필에서도",
- "← Back to website": "← 웹사이트로 돌아가기"
+ "← Back to website": "← 웹사이트로 돌아가기",
+ "Search FTM": "FTM 검색",
+ "Type a word, for example: machine": "단어를 입력하세요, 예: machine",
+ "Looking…": "찾는 중…",
+ "Nothing on FTM carries that word yet.": "아직 FTM에 그 단어가 없습니다.",
+ "1 place": "1곳",
+ "{} places": "{}곳",
+ "Trust engine": "신뢰 엔진",
+ "Terms": "약관",
+ "Privacy": "개인정보"
 }

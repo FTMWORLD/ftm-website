@@ -1637,6 +1637,31 @@ element thousands of pixels below the fold — the test now re-scrolls until the
 really on screen. And several of these classes have a hidden twin inside the phone menu, so
 anything that measures them has to filter on `offsetParent` first.
 
+## 22 December 2026 - the site can be searched, and the sign-up panel is 8 seconds faster
+
+**Search (owner's request).** "We are building this website to be very vast and deep, that at some
+point you need to search to find your way around." A search button now sits in the top bar of every
+public page and as the first row of the phone menu. A word lists every place on FTM that carries it -
+228 places are indexed across the home page, the trust engine, the terms and the privacy policy -
+grouped by page, with the word marked in each line, and a tap goes straight there. "machine" finds 35
+places, "drawdown" 18, "gold" 14.
+
+What makes it honest: the list is built from the pages themselves by `.github/tools/searchindex.js`,
+in a real browser, so it cannot offer a place that no longer exists; the CI test re-checks that every
+anchor it points at is still on the page. Nothing is downloaded until a visitor opens the panel, so
+the first screen pays nothing for it. A word typed in one of the other 49 languages is matched
+through that language's own dictionary and still finds the English page, and the headings in the
+results are shown translated.
+
+**The sign-up panel.** Measured on a 400 kbps phone, it existed only after 9.2 seconds, because it
+sat at byte 706,000 of a 1.2 MB document. It now sits beside the navigation: ready in 1.1 seconds.
+The hero paints 180 ms later, which is the price of 3.7 KB arriving ahead of it. Figures are in the
+commit.
+
+**Two headings in fewer words (owner).** "Your money, working 24/7" is now "Money working 24/7", on
+one straight line on laptop and phone, checked in all 50 languages including the right-to-left ones;
+"All your markets in one place" is now "All markets in one portfolio".
+
 ## 21 December 2026, night - a day the clocks go back is 25 hours, and we were only counting 24
 
 **How it was found.** Tonight's CI run turned red on one test: the day chart's pop-up named the money and

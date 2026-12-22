@@ -299,5 +299,15 @@
   "your chosen <b>language</b>;": "<b>ภาษา</b>ที่ท่านเลือก",
   "your display choices, such as the <b>currency</b> and money or % view;": "ตัวเลือกการแสดงผลของท่าน เช่น <b>สกุลเงิน</b> และมุมมองแบบจำนวนเงินหรือแบบ %",
   "© 2026 Follow The Market Ltd. All rights reserved. · <a href=\"/\">ftmwealthnation.com</a>": "© 2026 Follow The Market Ltd. สงวนลิขสิทธิ์ทั้งหมด · <a href=\"/\">ftmwealthnation.com</a>",
-  "← Back to ftmwealthnation.com": "← กลับไปที่ ftmwealthnation.com"
+  "← Back to ftmwealthnation.com": "← กลับไปที่ ftmwealthnation.com",
+  "Search FTM": "ค้นหาใน FTM",
+  "Type a word, for example: machine": "พิมพ์คำ เช่น machine",
+  "Looking…": "กำลังค้นหา…",
+  "Nothing on FTM carries that word yet.": "ยังไม่มีอะไรใน FTM ที่มีคำนั้น",
+  "1 place": "1 แห่ง",
+  "{} places": "{} แห่ง",
+  "Home": "หน้าแรก",
+  "Trust engine": "เครื่องยนต์ความเชื่อมั่น",
+  "Terms": "ข้อกำหนด",
+  "Privacy": "ความเป็นส่วนตัว"
 }

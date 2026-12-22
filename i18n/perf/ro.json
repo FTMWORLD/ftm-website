@@ -131,5 +131,14 @@
  "in every risk profile": "în fiecare profil de risc",
  "none": "niciuna",
  "none, in any profile": "niciuna, în niciun profil",
- "← Back to website": "← Înapoi la site"
+ "← Back to website": "← Înapoi la site",
+ "Search FTM": "Caută pe FTM",
+ "Type a word, for example: machine": "Scrieți un cuvânt, de exemplu: machine",
+ "Looking…": "Se caută…",
+ "Nothing on FTM carries that word yet.": "Nimic de pe FTM nu poartă încă acest cuvânt.",
+ "1 place": "1 loc",
+ "{} places": "{} locuri",
+ "Trust engine": "Motorul de încredere",
+ "Terms": "Termeni",
+ "Privacy": "Confidențialitate"
 }

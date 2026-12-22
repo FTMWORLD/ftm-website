@@ -131,5 +131,14 @@
  "in every risk profile": "ในทุกโปรไฟล์ความเสี่ยง",
  "none": "ไม่มี",
  "none, in any profile": "ไม่มี ในทุกโปรไฟล์",
- "← Back to website": "← กลับไปที่เว็บไซต์"
+ "← Back to website": "← กลับไปที่เว็บไซต์",
+ "Search FTM": "ค้นหาใน FTM",
+ "Type a word, for example: machine": "พิมพ์คำ เช่น machine",
+ "Looking…": "กำลังค้นหา…",
+ "Nothing on FTM carries that word yet.": "ยังไม่มีอะไรใน FTM ที่มีคำนั้น",
+ "1 place": "1 แห่ง",
+ "{} places": "{} แห่ง",
+ "Trust engine": "เครื่องยนต์ความเชื่อมั่น",
+ "Terms": "ข้อกำหนด",
+ "Privacy": "ความเป็นส่วนตัว"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "အန္တရာယ်ပရိုဖိုင်တိုင်းတွင်",
  "none": "မရှိ",
  "none, in any profile": "မရှိ၊ မည်သည့်ပရိုဖိုင်တွင်မဆို",
- "← Back to website": "← ဝဘ်ဆိုက်သို့ ပြန်သွားရန်"
+ "← Back to website": "← ဝဘ်ဆိုက်သို့ ပြန်သွားရန်",
+ "Search FTM": "FTM တွင် ရှာပါ",
+ "Type a word, for example: machine": "စကားလုံးတစ်လုံး ရိုက်ပါ၊ ဥပမာ− machine",
+ "Looking…": "ရှာနေသည်…",
+ "Nothing on FTM carries that word yet.": "FTM တွင် ထိုစကားလုံး မရှိသေးပါ။",
+ "1 place": "၁ နေရာ",
+ "{} places": "{} နေရာ",
+ "Trust engine": "ယုံကြည်မှုအင်ဂျင်",
+ "Terms": "စည်းမျဉ်း",
+ "Privacy": "ကိုယ်ရေးလုံခြုံမှု"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "در هر پروفایل ریسک",
  "none": "هیچ",
  "none, in any profile": "هیچ‌کدام، در هیچ پروفایلی",
- "← Back to website": "← بازگشت به وب‌سایت"
+ "← Back to website": "← بازگشت به وب‌سایت",
+ "Search FTM": "جست‌وجو در FTM",
+ "Type a word, for example: machine": "یک کلمه بنویسید، برای مثال: machine",
+ "Looking…": "در حال جست‌وجو…",
+ "Nothing on FTM carries that word yet.": "هنوز چیزی در FTM آن کلمه را ندارد.",
+ "1 place": "۱ جا",
+ "{} places": "{} جا",
+ "Trust engine": "موتور اعتماد",
+ "Terms": "شرایط",
+ "Privacy": "حریم خصوصی"
 }

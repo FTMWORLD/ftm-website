@@ -131,5 +131,14 @@
  "in every risk profile": "har bir tavakkalchilik profilida",
  "none": "yo'q",
  "none, in any profile": "yo'q, hech bir profilda",
- "← Back to website": "← Veb-saytga qaytish"
+ "← Back to website": "← Veb-saytga qaytish",
+ "Search FTM": "FTM ichidan qidirish",
+ "Type a word, for example: machine": "Bir so‘z yozing, masalan: machine",
+ "Looking…": "Qidirilmoqda…",
+ "Nothing on FTM carries that word yet.": "FTM’da hali bu so‘zni tashiydigan narsa yo‘q.",
+ "1 place": "1 joy",
+ "{} places": "{} joy",
+ "Trust engine": "Ishonch dvigateli",
+ "Terms": "Shartlar",
+ "Privacy": "Maxfiylik"
 }

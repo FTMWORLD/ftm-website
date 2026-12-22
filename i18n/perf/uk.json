@@ -131,5 +131,14 @@
  "in every risk profile": "у кожному профілі ризику",
  "none": "немає",
  "none, in any profile": "жодної, у жодному профілі",
- "← Back to website": "← Назад на сайт"
+ "← Back to website": "← Назад на сайт",
+ "Search FTM": "Пошук на FTM",
+ "Type a word, for example: machine": "Введіть слово, наприклад: machine",
+ "Looking…": "Шукаємо…",
+ "Nothing on FTM carries that word yet.": "На FTM поки немає нічого з цим словом.",
+ "1 place": "1 місце",
+ "{} places": "Місць: {}",
+ "Trust engine": "Двигун довіри",
+ "Terms": "Умови",
+ "Privacy": "Конфіденційність"
 }

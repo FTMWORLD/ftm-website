@@ -131,5 +131,14 @@
  "in every risk profile": "в каждом профиле риска",
  "none": "нет",
  "none, in any profile": "ни одной, ни в одном профиле",
- "← Back to website": "← Назад на сайт"
+ "← Back to website": "← Назад на сайт",
+ "Search FTM": "Поиск по FTM",
+ "Type a word, for example: machine": "Введите слово, например: machine",
+ "Looking…": "Ищем…",
+ "Nothing on FTM carries that word yet.": "На FTM пока нет ничего с этим словом.",
+ "1 place": "1 место",
+ "{} places": "Мест: {}",
+ "Trust engine": "Движок доверия",
+ "Terms": "Условия",
+ "Privacy": "Конфиденциальность"
 }

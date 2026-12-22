@@ -131,5 +131,14 @@
  "in every risk profile": "i varje riskprofil",
  "none": "inga",
  "none, in any profile": "inga, i någon profil",
- "← Back to website": "← Tillbaka till webbplatsen"
+ "← Back to website": "← Tillbaka till webbplatsen",
+ "Search FTM": "Sök på FTM",
+ "Type a word, for example: machine": "Skriv ett ord, till exempel: machine",
+ "Looking…": "Söker…",
+ "Nothing on FTM carries that word yet.": "Inget på FTM bär det ordet ännu.",
+ "1 place": "1 plats",
+ "{} places": "{} platser",
+ "Trust engine": "Förtroendemotor",
+ "Terms": "Villkor",
+ "Privacy": "Integritet"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "සෑම අවදානම් පැතිකඩකම",
  "none": "කිසිවක් නැත",
  "none, in any profile": "කිසිවක් නැත, කිසිදු පැතිකඩක",
- "← Back to website": "← වෙබ් අඩවියට ආපසු"
+ "← Back to website": "← වෙබ් අඩවියට ආපසු",
+ "Search FTM": "FTM තුළ සොයන්න",
+ "Type a word, for example: machine": "වචනයක් ටයිප් කරන්න, උදා: machine",
+ "Looking…": "සොයමින්…",
+ "Nothing on FTM carries that word yet.": "FTM හි තවම එම වචනය කොතැනකවත් නැත.",
+ "1 place": "ස්ථාන 1",
+ "{} places": "ස්ථාන {}",
+ "Trust engine": "විශ්වාස එන්ජිම",
+ "Terms": "කොන්දේසි",
+ "Privacy": "පෞද්ගලිකත්වය"
 }

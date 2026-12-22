@@ -12,6 +12,10 @@
     "js"
   ],
   [
+    "1 place",
+    "js"
+  ],
+  [
     "1 to 3 days",
     "js"
   ],
@@ -84,6 +88,10 @@
     "js"
   ],
   [
+    "A euro account for Europe, a naira account for Nigeria",
+    "js"
+  ],
+  [
     "A full day of stars pays {rate}.",
     "js"
   ],
@@ -137,6 +145,14 @@
   ],
   [
     "Account metrics",
+    "js"
+  ],
+  [
+    "Account name",
+    "js"
+  ],
+  [
+    "Account number",
     "js"
   ],
   [
@@ -204,6 +220,10 @@
     "js"
   ],
   [
+    "Address",
+    "js"
+  ],
+  [
     "Adjustment",
     "js"
   ],
@@ -245,6 +265,10 @@
   ],
   [
     "Already on its way to you.",
+    "js"
+  ],
+  [
+    "Already sent it? Paste the transaction id",
     "js"
   ],
   [
@@ -396,6 +420,10 @@
     "js"
   ],
   [
+    "Bank",
+    "js"
+  ],
+  [
     "Bank transfer",
     "js"
   ],
@@ -516,6 +544,14 @@
     "js"
   ],
   [
+    "Card",
+    "js"
+  ],
+  [
+    "Card payment is not open yet. Take a bank transfer or crypto.",
+    "js"
+  ],
+  [
     "Challenge",
     "js"
   ],
@@ -584,11 +620,19 @@
     "js"
   ],
   [
+    "Choose an account size first.",
+    "js"
+  ],
+  [
     "Choose currency",
     "js"
   ],
   [
     "Choose how it trades",
+    "js"
+  ],
+  [
+    "Choose how you pay",
     "js"
   ],
   [
@@ -1100,6 +1144,10 @@
     "js"
   ],
   [
+    "Euro account (Europe and elsewhere)",
+    "js"
+  ],
+  [
     "Every FTM video, and the people behind it.",
     "js"
   ],
@@ -1268,7 +1316,15 @@
     "js"
   ],
   [
+    "FTM is emailing you the account to pay into. Your order is recorded.",
+    "js"
+  ],
+  [
     "FTM is logging in to your broker now.",
+    "js"
+  ],
+  [
+    "FTM is taking many payments right now. Try again in a minute.",
     "js"
   ],
   [
@@ -1349,6 +1405,10 @@
   ],
   [
     "FTM — Follow The Market | Automated trading on your own account",
+    "js"
+  ],
+  [
+    "FTM's goal for 2030, not today's value.",
     "js"
   ],
   [
@@ -1568,6 +1628,10 @@
     "js"
   ],
   [
+    "Home",
+    "js"
+  ],
+  [
     "How every month and every market has performed.",
     "js"
   ],
@@ -1617,6 +1681,10 @@
   ],
   [
     "I will never promise profits or income, I will say that I am an FTM affiliate, and I will not run paid ads on the FTM name.",
+    "js"
+  ],
+  [
+    "If FTM reaches its 2030 goal",
     "js"
   ],
   [
@@ -1936,6 +2004,10 @@
     "js"
   ],
   [
+    "Looking…",
+    "js"
+  ],
+  [
     "Losing days",
     "js"
   ],
@@ -2097,6 +2169,10 @@
   ],
   [
     "My own trades",
+    "js"
+  ],
+  [
+    "Naira account (Nigeria)",
     "js"
   ],
   [
@@ -2333,6 +2409,10 @@
   ],
   [
     "Nothing is waiting for you here yet.",
+    "js"
+  ],
+  [
+    "Nothing on FTM carries that word yet.",
     "js"
   ],
   [
@@ -2620,6 +2700,10 @@
     "js"
   ],
   [
+    "Paste the transaction id from your wallet.",
+    "js"
+  ],
+  [
     "Pause and close all trades",
     "js"
   ],
@@ -2649,6 +2733,10 @@
   ],
   [
     "Pay with Bitcoin",
+    "js"
+  ],
+  [
+    "Pay with {coin}",
     "js"
   ],
   [
@@ -2849,6 +2937,10 @@
   ],
   [
     "Principal shareholder",
+    "js"
+  ],
+  [
+    "Privacy",
     "js"
   ],
   [
@@ -3124,6 +3216,10 @@
     "js"
   ],
   [
+    "Send exactly this amount. FTM sees it and opens your account.",
+    "js"
+  ],
+  [
     "Send my request",
     "js"
   ],
@@ -3137,6 +3233,18 @@
   ],
   [
     "Send the exact amount in Bitcoin to this address:",
+    "js"
+  ],
+  [
+    "Send your transfer",
+    "js"
+  ],
+  [
+    "Send {coin} on {network} only. Anything else is lost.",
+    "js"
+  ],
+  [
+    "Sending as",
     "js"
   ],
   [
@@ -3229,6 +3337,10 @@
   ],
   [
     "Sign in again, then send it.",
+    "js"
+  ],
+  [
+    "Sign in again, then take the account.",
     "js"
   ],
   [
@@ -3420,7 +3532,19 @@
     "js"
   ],
   [
+    "Tell FTM",
+    "js"
+  ],
+  [
     "Tell us how much you put in.",
+    "js"
+  ],
+  [
+    "Tell us the name on your FTM prop account.",
+    "js"
+  ],
+  [
+    "Terms",
     "js"
   ],
   [
@@ -3433,6 +3557,10 @@
   ],
   [
     "Thank you for being part of FTM Wealth Nation.",
+    "js"
+  ],
+  [
+    "Thank you. FTM is checking the chain and will email you.",
     "js"
   ],
   [
@@ -3485,6 +3613,10 @@
   ],
   [
     "That code is wrong. Type it again.",
+    "js"
+  ],
+  [
+    "That coin is not open now. Take the other one, or a bank transfer.",
     "js"
   ],
   [
@@ -3553,6 +3685,10 @@
   ],
   [
     "That transaction is not a payment to FTM.",
+    "js"
+  ],
+  [
+    "That transaction was not found yet. It can take a few minutes.",
     "js"
   ],
   [
@@ -3644,7 +3780,15 @@
     "js"
   ],
   [
+    "The most that can be entered is {amount}.",
+    "js"
+  ],
+  [
     "The most winning trades and winning days in a row. A day counts when it closed in profit.",
+    "js"
+  ],
+  [
+    "The name on your FTM prop account.",
     "js"
   ],
   [
@@ -3992,6 +4136,10 @@
     "js"
   ],
   [
+    "Trust engine",
+    "js"
+  ],
+  [
     "Turn off on this device",
     "js"
   ],
@@ -4020,6 +4168,10 @@
     "js"
   ],
   [
+    "Type a word, for example: machine",
+    "js"
+  ],
+  [
     "Type your country",
     "js"
   ],
@@ -4029,6 +4181,10 @@
   ],
   [
     "USD/JPY",
+    "js"
+  ],
+  [
+    "USDT or Bitcoin, straight to FTM",
     "js"
   ],
   [
@@ -4340,6 +4496,10 @@
     "js"
   ],
   [
+    "Which account you send to",
+    "js"
+  ],
+  [
     "Which session your results come from.",
     "js"
   ],
@@ -4433,6 +4593,10 @@
   ],
   [
     "Write a comment…",
+    "js"
+  ],
+  [
+    "Write the reference on your transfer, so FTM finds it at once.",
     "js"
   ],
   [
@@ -4641,6 +4805,10 @@
   ],
   [
     "Your account keeps growing only while FTM MACHINE trades.",
+    "js"
+  ],
+  [
+    "Your account opens the moment the money arrives.",
     "js"
   ],
   [
@@ -5088,6 +5256,10 @@
     "js"
   ],
   [
+    "your {pct}% of a $1 trillion company",
+    "js"
+  ],
+  [
     "{a} of {b}",
     "js"
   ],
@@ -5125,6 +5297,10 @@
   ],
   [
     "{slice}% of {pot}% is your {own}%.",
+    "js"
+  ],
+  [
+    "{x}× the value today",
     "js"
   ],
   [
@@ -5228,6 +5404,10 @@
     "js"
   ],
   [
+    "{} places",
+    "js"
+  ],
+  [
     "{} position currently open.",
     "js"
   ],
@@ -5301,150 +5481,6 @@
   ],
   [
     "{}× your subscription",
-    "js"
-  ],
-  [
-    "If FTM reaches its 2030 goal",
-    "js"
-  ],
-  [
-    "your {pct}% of a $1 trillion company",
-    "js"
-  ],
-  [
-    "{x}× the value today",
-    "js"
-  ],
-  [
-    "FTM's goal for 2030, not today's value.",
-    "js"
-  ],
-  [
-    "The most that can be entered is {amount}.",
-    "js"
-  ],
-  [
-    "Card",
-    "js"
-  ],
-  [
-    "A euro account for Europe, a naira account for Nigeria",
-    "js"
-  ],
-  [
-    "USDT or Bitcoin, straight to FTM",
-    "js"
-  ],
-  [
-    "Choose how you pay",
-    "js"
-  ],
-  [
-    "The name on your FTM prop account.",
-    "js"
-  ],
-  [
-    "Which account you send to",
-    "js"
-  ],
-  [
-    "Euro account (Europe and elsewhere)",
-    "js"
-  ],
-  [
-    "Naira account (Nigeria)",
-    "js"
-  ],
-  [
-    "Bank",
-    "js"
-  ],
-  [
-    "Account name",
-    "js"
-  ],
-  [
-    "Account number",
-    "js"
-  ],
-  [
-    "Address",
-    "js"
-  ],
-  [
-    "Send your transfer",
-    "js"
-  ],
-  [
-    "Your account opens the moment the money arrives.",
-    "js"
-  ],
-  [
-    "Write the reference on your transfer, so FTM finds it at once.",
-    "js"
-  ],
-  [
-    "FTM is emailing you the account to pay into. Your order is recorded.",
-    "js"
-  ],
-  [
-    "Sending as",
-    "js"
-  ],
-  [
-    "Pay with {coin}",
-    "js"
-  ],
-  [
-    "Send exactly this amount. FTM sees it and opens your account.",
-    "js"
-  ],
-  [
-    "Send {coin} on {network} only. Anything else is lost.",
-    "js"
-  ],
-  [
-    "Already sent it? Paste the transaction id",
-    "js"
-  ],
-  [
-    "Tell FTM",
-    "js"
-  ],
-  [
-    "Paste the transaction id from your wallet.",
-    "js"
-  ],
-  [
-    "Thank you. FTM is checking the chain and will email you.",
-    "js"
-  ],
-  [
-    "That transaction was not found yet. It can take a few minutes.",
-    "js"
-  ],
-  [
-    "Tell us the name on your FTM prop account.",
-    "js"
-  ],
-  [
-    "Choose an account size first.",
-    "js"
-  ],
-  [
-    "That coin is not open now. Take the other one, or a bank transfer.",
-    "js"
-  ],
-  [
-    "FTM is taking many payments right now. Try again in a minute.",
-    "js"
-  ],
-  [
-    "Sign in again, then take the account.",
-    "js"
-  ],
-  [
-    "Card payment is not open yet. Take a bank transfer or crypto.",
     "js"
   ]
 ]

@@ -131,5 +131,14 @@
  "in every risk profile": "σε κάθε προφίλ κινδύνου",
  "none": "καμία",
  "none, in any profile": "καμία, σε κανένα προφίλ",
- "← Back to website": "← Πίσω στον ιστότοπο"
+ "← Back to website": "← Πίσω στον ιστότοπο",
+ "Search FTM": "Αναζήτηση στο FTM",
+ "Type a word, for example: machine": "Γράψτε μια λέξη, για παράδειγμα: machine",
+ "Looking…": "Αναζήτηση…",
+ "Nothing on FTM carries that word yet.": "Τίποτα στο FTM δεν έχει ακόμη αυτή τη λέξη.",
+ "1 place": "1 σημείο",
+ "{} places": "{} σημεία",
+ "Trust engine": "Μηχανή εμπιστοσύνης",
+ "Terms": "Όροι",
+ "Privacy": "Απόρρητο"
 }

@@ -131,5 +131,14 @@
  "in every risk profile": "sa bawat profile ng panganib",
  "none": "wala",
  "none, in any profile": "wala, sa anumang profile",
- "← Back to website": "← Balik sa website"
+ "← Back to website": "← Balik sa website",
+ "Search FTM": "Maghanap sa FTM",
+ "Type a word, for example: machine": "Mag-type ng salita, halimbawa: machine",
+ "Looking…": "Naghahanap…",
+ "Nothing on FTM carries that word yet.": "Wala pang nagdadala ng salitang iyan sa FTM.",
+ "1 place": "1 lugar",
+ "{} places": "{} lugar",
+ "Trust engine": "Trust engine",
+ "Terms": "Mga tuntunin",
+ "Privacy": "Pagkapribado"
 }

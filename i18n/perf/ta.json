@@ -131,5 +131,14 @@
  "in every risk profile": "ஒவ்வொரு இடர் விவரக்குறிப்பிலும்",
  "none": "ஒன்றுமில்லை",
  "none, in any profile": "ஒன்றுமில்லை, எந்த விவரக்குறிப்பிலும்",
- "← Back to website": "← வலைத்தளத்திற்குத் திரும்பு"
+ "← Back to website": "← வலைத்தளத்திற்குத் திரும்பு",
+ "Search FTM": "FTM இல் தேடுக",
+ "Type a word, for example: machine": "ஒரு சொல்லை உள்ளிடுக, எ.கா: machine",
+ "Looking…": "தேடுகிறோம்…",
+ "Nothing on FTM carries that word yet.": "அந்தச் சொல் இன்னும் FTM இல் எங்கும் இல்லை.",
+ "1 place": "1 இடம்",
+ "{} places": "{} இடங்கள்",
+ "Trust engine": "நம்பிக்கை இயந்திரம்",
+ "Terms": "விதிமுறைகள்",
+ "Privacy": "தனியுரிமை"
 }

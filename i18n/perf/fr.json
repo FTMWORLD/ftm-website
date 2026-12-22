@@ -131,5 +131,14 @@
  "in every risk profile": "dans chaque profil de risque",
  "none": "aucun",
  "none, in any profile": "aucune, dans aucun profil",
- "← Back to website": "← Retour au site"
+ "← Back to website": "← Retour au site",
+ "Search FTM": "Rechercher sur FTM",
+ "Type a word, for example: machine": "Tapez un mot, par exemple : machine",
+ "Looking…": "Recherche…",
+ "Nothing on FTM carries that word yet.": "Rien sur FTM ne porte encore ce mot.",
+ "1 place": "1 endroit",
+ "{} places": "{} endroits",
+ "Trust engine": "Moteur de confiance",
+ "Terms": "Conditions",
+ "Privacy": "Confidentialité"
 }

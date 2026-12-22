@@ -131,5 +131,14 @@
  "in every risk profile": "প্রতিটি ঝুঁকির প্রোফাইলে",
  "none": "কিছুই না",
  "none, in any profile": "কিছুই না, কোনো প্রোফাইলেই",
- "← Back to website": "← ওয়েবসাইটে ফিরে যান"
+ "← Back to website": "← ওয়েবসাইটে ফিরে যান",
+ "Search FTM": "FTM-এ খুঁজুন",
+ "Type a word, for example: machine": "একটি শব্দ লিখুন, যেমন: machine",
+ "Looking…": "খোঁজা হচ্ছে…",
+ "Nothing on FTM carries that word yet.": "FTM-এ এখনও সেই শব্দ নেই।",
+ "1 place": "১টি জায়গা",
+ "{} places": "{}টি জায়গা",
+ "Trust engine": "ট্রাস্ট ইঞ্জিন",
+ "Terms": "শর্তাবলি",
+ "Privacy": "গোপনীয়তা"
 }
