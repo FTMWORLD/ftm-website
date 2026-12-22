@@ -796,8 +796,6 @@ body.op-lock{overflow:hidden}
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-
-
 <div class="nav-wrap">
   <nav class="nav on-hero" id="nav" aria-label="Main">
     <a class="logo" href="#top" aria-label="FTM home">
@@ -952,6 +950,151 @@ body.op-lock{overflow:hidden}
     </div>
   </nav>
 </div>
+<div class="auth-overlay" id="authOverlay" hidden>
+  <div class="auth-panel auth-split" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" aria-label="Close">&times;</button>
+    <div class="auth-media" aria-hidden="true">
+      <div class="am-logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"><path d="M4 18 10 11l4 4 6-8"/></svg></span>FTM</div>
+      <div class="am-slides">
+        <div class="am-slide on"><svg class="am-chart" viewBox="0 0 400 220"><defs><linearGradient id="amg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".45"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs><path class="am-area" d="M0 200 L0 180 40 172 70 176 100 160 130 150 160 156 190 132 220 138 250 112 280 104 310 86 340 70 370 46 400 30 L400 220 0 220Z" fill="url(#amg)"/><polyline class="am-line" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="0,180 40,172 70,176 100,160 130,150 160,156 190,132 220,138 250,112 280,104 310,86 340,70 370,46 400,30"/></svg><b class="am-big">+132,410%</b><p>FTM MACHINE Portfolio, Growth, backtest since 2020</p></div>
+        <div class="am-slide"><div class="am-coins"><span>XAU</span><span>BTC</span><span>EUR</span><span>US500</span></div><b class="am-big">24/7</b><p>Gold, forex, crypto and stocks, traded for you around the clock</p></div>
+        <div class="am-slide"><div class="am-shield"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><b class="am-big">Your account</b><p>Your money stays with your broker. FTM only places the trades.</p></div>
+      </div>
+      <h3 class="am-title">Automated trading that follows the rules, not the mood.</h3>
+      <div class="am-bars"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="auth-form">
+    <h2 id="authTitle">Client log in</h2>
+    <p class="auth-sub" id="authSub">Log in with the email on your FTM account.</p>
+    <form id="authForm" novalidate>
+      <div id="authEmailRow">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="username webauthn" required>
+      </div>
+      <div id="authPassRow">
+        <label for="authPass">Password</label>
+        <input type="password" id="authPass" autocomplete="off">
+      </div>
+      <div id="authOtpRow" hidden>
+        <label for="authOtp">Code from your email</label>
+        <input type="text" id="authOtp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10">
+        <p class="hint" id="authOtpSentTo" style="margin-top:6px"></p>
+      </div>
+      <p class="pw-hint" id="authFirstTimeHint" style="margin-top:6px" hidden>First time logging in? Choose the password you want to use. It becomes your password, and you can change it any time from your client area.</p>
+      <p class="auth-agree-note">By using FTM you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
+      <p class="auth-error" id="authError" hidden></p>
+      <button type="submit" class="btn btn-red" id="authSubmit">Log in</button>
+    </form>
+    <div class="auth-pk" id="authPkRow" hidden><span class="auth-or">or</span><button type="button" class="btn btn-outline auth-pk-btn" id="authPk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg><span>Log in with Face ID or fingerprint</span></button></div>
+    <p class="auth-foot" id="authOtpBackRow" hidden><a href="#" id="authOtpBack">Use a different email, or resend the code</a></p>
+    <p class="auth-foot" id="authPwToggleRow" hidden><a href="#" id="authPwToggle">Forgot password?</a></p>
+    <p class="auth-foot" id="authToSignupRow">New to FTM? <a href="#" id="authToSignup">Create your account</a></p>
+    <p class="auth-foot">No subscription yet? <a href="#pricing" id="authToPricing">Take a plan</a></p>
+    </div>
+    <div class="auth-form" id="signupPane" hidden>
+    <div class="su-proof"><p class="su-proof-top"><b class="su-proof-big">+132,410%</b><span>FTM MACHINE Portfolio, Growth, backtest since 2020</span></p><p class="su-proof-what">FTM MACHINE trades five markets for you, day and night, by fixed rules.</p><p class="su-proof-safe"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Your money stays with your broker. FTM only places the trades.</span></p></div>
+    <h2>Create your account</h2>
+    <p class="auth-sub">No card needed. See every FTM trade, the leaderboard and the FTM Community.</p>
+    <form class="js-news" data-source="signup" novalidate>
+      <label for="suEmail">Email</label>
+      <input type="email" id="suEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required><input type="text" name="website" class="hp-f" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="auth-agree-note">By creating an account you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including FTM emails. You can unsubscribe at any time.</p>
+      <p class="su-msg" hidden></p>
+      <button type="submit" class="btn btn-red">Create your account</button>
+    </form>
+    <div id="suSent" hidden>
+      <p class="su-msg ok"><b>Check your email.</b> We sent it to:</p>
+      <p class="su-msg"><b id="suSentTo" data-noi18n></b></p>
+      <p class="su-msg">Tap <b>Create my password</b> in that email. Your account opens straight away.</p>
+      <a class="btn btn-outline btn-sm" id="suOpenMail" href="#" target="_blank" rel="noopener" hidden>Open my email</a>
+      <p class="su-msg">Or type the code from that email here. You stay on this page.</p>
+      <form id="suCodeForm" novalidate>
+        <label for="suCode">Code from your email</label>
+        <input type="text" id="suCode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" data-noi18n>
+        <p class="su-msg bad" id="suCodeErr" hidden></p>
+        <button type="submit" class="btn btn-red" id="suCodeGo">Create your account</button>
+      </form>
+      <p class="su-msg" id="suState" hidden></p>
+      <button type="button" class="btn btn-outline btn-sm" id="suResend" hidden>Send the email again</button>
+      <p class="auth-agree-note">No email after a minute? Check your spam folder.</p>
+    </div>
+    <p class="auth-foot">Already have an account? <a href="#" id="signupToLogin">Log in</a></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){ var W=window;
+  function parts(){ return { ao:document.getElementById('authOverlay'), sp:document.getElementById('signupPane'),
+    lp:document.querySelector('#authOverlay .auth-form:not(#signupPane)')||document.querySelectorAll('.auth-form')[0] }; }
+  W.FTM_authShow=function(signup){ var q=parts(); if(!q.lp||!q.sp) return; q.lp.hidden=signup; q.sp.hidden=!signup; };
+  W.FTM_authReset=function(){ var q=parts(); var sf=q.sp&&q.sp.querySelector('form.js-news'); if(sf) sf.hidden=false;
+    var ss=document.getElementById('suSent'); if(ss) ss.hidden=true;
+    var ci=document.getElementById('suCode'); if(ci) ci.value='';
+    var ce=document.getElementById('suCodeErr'); if(ce) ce.hidden=true; };
+  W.FTM_openSignup=function(){ var q=parts(); if(!q.ao) return;
+    var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('open');
+    q.ao.hidden=false; document.body.style.overflow='hidden';
+    var er=document.getElementById('authError'); if(er) er.hidden=true;
+    W.FTM_authReset(); W.FTM_authShow(true);
+    setTimeout(function(){ var i=document.getElementById('suEmail'); if(i) i.focus(); },60); };
+  document.addEventListener('submit',function(e){
+    var f=e.target; if(!f||!f.classList||!f.classList.contains('js-news')) return;
+    if(W.FTM_newsWired) return;
+    e.preventDefault(); e.stopPropagation();
+    var b=f.querySelector('button[type=submit]'); if(b){ b.disabled=true; b.classList.add('is-busy'); }
+    var t0=Date.now();
+    var hold=function(){
+      if(W.FTM_newsWired){ if(b){ b.disabled=false; b.classList.remove('is-busy'); }
+        if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); return; }
+      if(Date.now()-t0>=20000){ if(b){ b.disabled=false; b.classList.remove('is-busy'); } return; }
+      setTimeout(hold,60); };
+    if(f.getAttribute('data-source')!=='signup') return hold();
+    var ip=f.querySelector('input[type=email]'), mail=((ip&&ip.value)||'').trim().toLowerCase();
+    var ck=f.querySelector('input[type=checkbox]'), hp=f.querySelector('.hp-f');
+    if((hp&&hp.value)||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)||(ck&&!ck.checked)) return hold();
+    var src=''; try{ var sv=JSON.parse(localStorage.getItem('ftm_src')||'null'); if(sv&&Date.now()-sv.t<30*864e5) src=sv.s; }catch(x){}
+    var ref=''; try{ var rv=JSON.parse(localStorage.getItem('ftm_ref')||'null'); if(rv&&rv.c&&Date.now()-rv.t<60*864e5) ref=rv.c; }catch(x){}
+    fetch('/api/v1/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,consent:true,source:'signup'})}).catch(function(){});
+    var sent=fetch('/api/v1/auth-email',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,mode:'signup',src:src,ref:ref})})
+      .then(function(r){ if(!r.ok){ var er=new Error('HTTP '+r.status); er.status=r.status; throw er; } return r.json(); });
+    W.FTM_earlySignup={mail:mail,sent:sent};
+    sent.then(function(){
+      if(b){ b.disabled=false; b.classList.remove('is-busy'); }
+      f.reset(); var mm=f.querySelector('.su-msg'); if(mm) mm.hidden=true; f.hidden=true;
+      var sn=document.getElementById('suSent'), to=document.getElementById('suSentTo');
+      if(to) to.textContent=mail; if(sn) sn.hidden=false;
+      var em=document.getElementById('authEmail'); if(em) em.value=mail;
+      if(W.FTM_earlyFinish) W.FTM_earlyFinish();
+    },function(err){ W.FTM_earlySignup=null;
+      if(b){ b.disabled=false; b.classList.remove('is-busy'); }
+      var tr=function(x){ return (W.I18NE&&I18NE.t)?I18NE.t(x):x; };
+      var mm=f.querySelector('.su-msg');
+      if(!mm) return hold();
+      mm.className='su-msg bad';
+      mm.textContent=tr((err&&err.status===429)
+        ? 'Too many accounts opened on your network just now. Wait a minute and open yours.'
+        : 'We could not send your email. Tap Create your account again, or write to ftmwebnation@gmail.com.');
+      mm.hidden=false; });
+  },true);
+})();
+(function(){ var st=window.FTM_START; if(!st) return;
+  if(/_b$/.test(st)){ try{ if(history.replaceState){ var q0=new URLSearchParams(location.search); q0.delete('start'); var r0=q0.toString(); history.replaceState(null,'',location.pathname+(r0?'?'+r0:'')+location.hash); } }catch(e){} return; }
+  var trace=function(){ try{ if(window.FTM&&FTM.session&&FTM.session.email) return true;
+    if(localStorage.getItem('ftm_customer')||localStorage.getItem('ftm_pk_id')) return true;
+    for(var i=0;i<localStorage.length;i++){ if(/^sb-.*auth-token/.test(localStorage.key(i)||'')) return true; } }catch(e){} return false; };
+  var go=function(){ try{ if(history.replaceState){ var q=new URLSearchParams(location.search); q.delete('start'); var r=q.toString();
+      history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash); } }catch(e){}
+    if(window.FTM&&FTM.session&&FTM.session.email) return; window.FTM_openSignup(); };
+  if(!trace()){ go(); return; }
+  var later=function(){ setTimeout(go,900); };
+  if(document.readyState==='complete') later(); else window.addEventListener('load',later); })();
+</script>
+
+
+
+
+
+
 <div class="mobile-menu" id="mobileMenu">
   <details class="mm-sec"><summary>Auto Trading</summary><div class="mm-links"><a href="#auto">FTM MACHINE</a><a href="#how">How it works</a><a href="#pricing">Subscription plans</a><a href="/performance.html">Performance record</a></div></details>
   <details class="mm-sec"><summary>Investment</summary><div class="mm-links"><a href="#invest">Investment</a><a href="#ivCalc">Work out your share</a><a href="#faq" class="js-faq">Frequently asked questions</a></div></details>
@@ -5686,147 +5829,6 @@ body.op-lock{overflow:hidden}
     <div class="faq-end"><p>Still have a question? Ask here in the chat button, or email <a href="mailto:ftmwebnation@gmail.com">ftmwebnation@gmail.com</a>.</p><a class="btn btn-red" href="#pricing" id="faqPlans">Take a plan</a></div>
   </div>
 </div>
-
-<div class="auth-overlay" id="authOverlay" hidden>
-  <div class="auth-panel auth-split" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <button class="auth-close" id="authClose" aria-label="Close">&times;</button>
-    <div class="auth-media" aria-hidden="true">
-      <div class="am-logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"><path d="M4 18 10 11l4 4 6-8"/></svg></span>FTM</div>
-      <div class="am-slides">
-        <div class="am-slide on"><svg class="am-chart" viewBox="0 0 400 220"><defs><linearGradient id="amg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".45"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs><path class="am-area" d="M0 200 L0 180 40 172 70 176 100 160 130 150 160 156 190 132 220 138 250 112 280 104 310 86 340 70 370 46 400 30 L400 220 0 220Z" fill="url(#amg)"/><polyline class="am-line" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="0,180 40,172 70,176 100,160 130,150 160,156 190,132 220,138 250,112 280,104 310,86 340,70 370,46 400,30"/></svg><b class="am-big">+132,410%</b><p>FTM MACHINE Portfolio, Growth, backtest since 2020</p></div>
-        <div class="am-slide"><div class="am-coins"><span>XAU</span><span>BTC</span><span>EUR</span><span>US500</span></div><b class="am-big">24/7</b><p>Gold, forex, crypto and stocks, traded for you around the clock</p></div>
-        <div class="am-slide"><div class="am-shield"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><b class="am-big">Your account</b><p>Your money stays with your broker. FTM only places the trades.</p></div>
-      </div>
-      <h3 class="am-title">Automated trading that follows the rules, not the mood.</h3>
-      <div class="am-bars"><i class="on"></i><i></i><i></i></div>
-    </div>
-    <div class="auth-form">
-    <h2 id="authTitle">Client log in</h2>
-    <p class="auth-sub" id="authSub">Log in with the email on your FTM account.</p>
-    <form id="authForm" novalidate>
-      <div id="authEmailRow">
-        <label for="authEmail">Email</label>
-        <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="username webauthn" required>
-      </div>
-      <div id="authPassRow">
-        <label for="authPass">Password</label>
-        <input type="password" id="authPass" autocomplete="off">
-      </div>
-      <div id="authOtpRow" hidden>
-        <label for="authOtp">Code from your email</label>
-        <input type="text" id="authOtp" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10">
-        <p class="hint" id="authOtpSentTo" style="margin-top:6px"></p>
-      </div>
-      <p class="pw-hint" id="authFirstTimeHint" style="margin-top:6px" hidden>First time logging in? Choose the password you want to use. It becomes your password, and you can change it any time from your client area.</p>
-      <p class="auth-agree-note">By using FTM you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</p>
-      <p class="auth-error" id="authError" hidden></p>
-      <button type="submit" class="btn btn-red" id="authSubmit">Log in</button>
-    </form>
-    <div class="auth-pk" id="authPkRow" hidden><span class="auth-or">or</span><button type="button" class="btn btn-outline auth-pk-btn" id="authPk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg><span>Log in with Face ID or fingerprint</span></button></div>
-    <p class="auth-foot" id="authOtpBackRow" hidden><a href="#" id="authOtpBack">Use a different email, or resend the code</a></p>
-    <p class="auth-foot" id="authPwToggleRow" hidden><a href="#" id="authPwToggle">Forgot password?</a></p>
-    <p class="auth-foot" id="authToSignupRow">New to FTM? <a href="#" id="authToSignup">Create your account</a></p>
-    <p class="auth-foot">No subscription yet? <a href="#pricing" id="authToPricing">Take a plan</a></p>
-    </div>
-    <div class="auth-form" id="signupPane" hidden>
-    <div class="su-proof"><p class="su-proof-top"><b class="su-proof-big">+132,410%</b><span>FTM MACHINE Portfolio, Growth, backtest since 2020</span></p><p class="su-proof-what">FTM MACHINE trades five markets for you, day and night, by fixed rules.</p><p class="su-proof-safe"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Your money stays with your broker. FTM only places the trades.</span></p></div>
-    <h2>Create your account</h2>
-    <p class="auth-sub">No card needed. See every FTM trade, the leaderboard and the FTM Community.</p>
-    <form class="js-news" data-source="signup" novalidate>
-      <label for="suEmail">Email</label>
-      <input type="email" id="suEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required><input type="text" name="website" class="hp-f" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="auth-agree-note">By creating an account you agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including FTM emails. You can unsubscribe at any time.</p>
-      <p class="su-msg" hidden></p>
-      <button type="submit" class="btn btn-red">Create your account</button>
-    </form>
-    <div id="suSent" hidden>
-      <p class="su-msg ok"><b>Check your email.</b> We sent it to:</p>
-      <p class="su-msg"><b id="suSentTo" data-noi18n></b></p>
-      <p class="su-msg">Tap <b>Create my password</b> in that email. Your account opens straight away.</p>
-      <a class="btn btn-outline btn-sm" id="suOpenMail" href="#" target="_blank" rel="noopener" hidden>Open my email</a>
-      <p class="su-msg">Or type the code from that email here. You stay on this page.</p>
-      <form id="suCodeForm" novalidate>
-        <label for="suCode">Code from your email</label>
-        <input type="text" id="suCode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="10" data-noi18n>
-        <p class="su-msg bad" id="suCodeErr" hidden></p>
-        <button type="submit" class="btn btn-red" id="suCodeGo">Create your account</button>
-      </form>
-      <p class="su-msg" id="suState" hidden></p>
-      <button type="button" class="btn btn-outline btn-sm" id="suResend" hidden>Send the email again</button>
-      <p class="auth-agree-note">No email after a minute? Check your spam folder.</p>
-    </div>
-    <p class="auth-foot">Already have an account? <a href="#" id="signupToLogin">Log in</a></p>
-    </div>
-  </div>
-</div>
-<script>
-(function(){ var W=window;
-  function parts(){ return { ao:document.getElementById('authOverlay'), sp:document.getElementById('signupPane'),
-    lp:document.querySelector('#authOverlay .auth-form:not(#signupPane)')||document.querySelectorAll('.auth-form')[0] }; }
-  W.FTM_authShow=function(signup){ var q=parts(); if(!q.lp||!q.sp) return; q.lp.hidden=signup; q.sp.hidden=!signup; };
-  W.FTM_authReset=function(){ var q=parts(); var sf=q.sp&&q.sp.querySelector('form.js-news'); if(sf) sf.hidden=false;
-    var ss=document.getElementById('suSent'); if(ss) ss.hidden=true;
-    var ci=document.getElementById('suCode'); if(ci) ci.value='';
-    var ce=document.getElementById('suCodeErr'); if(ce) ce.hidden=true; };
-  W.FTM_openSignup=function(){ var q=parts(); if(!q.ao) return;
-    var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('open');
-    q.ao.hidden=false; document.body.style.overflow='hidden';
-    var er=document.getElementById('authError'); if(er) er.hidden=true;
-    W.FTM_authReset(); W.FTM_authShow(true);
-    setTimeout(function(){ var i=document.getElementById('suEmail'); if(i) i.focus(); },60); };
-  document.addEventListener('submit',function(e){
-    var f=e.target; if(!f||!f.classList||!f.classList.contains('js-news')) return;
-    if(W.FTM_newsWired) return;
-    e.preventDefault(); e.stopPropagation();
-    var b=f.querySelector('button[type=submit]'); if(b){ b.disabled=true; b.classList.add('is-busy'); }
-    var t0=Date.now();
-    var hold=function(){
-      if(W.FTM_newsWired){ if(b){ b.disabled=false; b.classList.remove('is-busy'); }
-        if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); return; }
-      if(Date.now()-t0>=20000){ if(b){ b.disabled=false; b.classList.remove('is-busy'); } return; }
-      setTimeout(hold,60); };
-    if(f.getAttribute('data-source')!=='signup') return hold();
-    var ip=f.querySelector('input[type=email]'), mail=((ip&&ip.value)||'').trim().toLowerCase();
-    var ck=f.querySelector('input[type=checkbox]'), hp=f.querySelector('.hp-f');
-    if((hp&&hp.value)||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)||(ck&&!ck.checked)) return hold();
-    var src=''; try{ var sv=JSON.parse(localStorage.getItem('ftm_src')||'null'); if(sv&&Date.now()-sv.t<30*864e5) src=sv.s; }catch(x){}
-    var ref=''; try{ var rv=JSON.parse(localStorage.getItem('ftm_ref')||'null'); if(rv&&rv.c&&Date.now()-rv.t<60*864e5) ref=rv.c; }catch(x){}
-    fetch('/api/v1/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,consent:true,source:'signup'})}).catch(function(){});
-    var sent=fetch('/api/v1/auth-email',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:mail,mode:'signup',src:src,ref:ref})})
-      .then(function(r){ if(!r.ok){ var er=new Error('HTTP '+r.status); er.status=r.status; throw er; } return r.json(); });
-    W.FTM_earlySignup={mail:mail,sent:sent};
-    sent.then(function(){
-      if(b){ b.disabled=false; b.classList.remove('is-busy'); }
-      f.reset(); var mm=f.querySelector('.su-msg'); if(mm) mm.hidden=true; f.hidden=true;
-      var sn=document.getElementById('suSent'), to=document.getElementById('suSentTo');
-      if(to) to.textContent=mail; if(sn) sn.hidden=false;
-      var em=document.getElementById('authEmail'); if(em) em.value=mail;
-      if(W.FTM_earlyFinish) W.FTM_earlyFinish();
-    },function(err){ W.FTM_earlySignup=null;
-      if(b){ b.disabled=false; b.classList.remove('is-busy'); }
-      var tr=function(x){ return (W.I18NE&&I18NE.t)?I18NE.t(x):x; };
-      var mm=f.querySelector('.su-msg');
-      if(!mm) return hold();
-      mm.className='su-msg bad';
-      mm.textContent=tr((err&&err.status===429)
-        ? 'Too many accounts opened on your network just now. Wait a minute and open yours.'
-        : 'We could not send your email. Tap Create your account again, or write to ftmwebnation@gmail.com.');
-      mm.hidden=false; });
-  },true);
-})();
-(function(){ var st=window.FTM_START; if(!st) return;
-  if(/_b$/.test(st)){ try{ if(history.replaceState){ var q0=new URLSearchParams(location.search); q0.delete('start'); var r0=q0.toString(); history.replaceState(null,'',location.pathname+(r0?'?'+r0:'')+location.hash); } }catch(e){} return; }
-  var trace=function(){ try{ if(window.FTM&&FTM.session&&FTM.session.email) return true;
-    if(localStorage.getItem('ftm_customer')||localStorage.getItem('ftm_pk_id')) return true;
-    for(var i=0;i<localStorage.length;i++){ if(/^sb-.*auth-token/.test(localStorage.key(i)||'')) return true; } }catch(e){} return false; };
-  var go=function(){ try{ if(history.replaceState){ var q=new URLSearchParams(location.search); q.delete('start'); var r=q.toString();
-      history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash); } }catch(e){}
-    if(window.FTM&&FTM.session&&FTM.session.email) return; window.FTM_openSignup(); };
-  if(!trace()){ go(); return; }
-  var later=function(){ setTimeout(go,900); };
-  if(document.readyState==='complete') later(); else window.addEventListener('load',later); })();
-</script>
-
 
 <div class="app" id="appView" hidden>
   <div class="app-bar">
