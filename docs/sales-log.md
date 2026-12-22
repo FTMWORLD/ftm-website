@@ -4,6 +4,12 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
+5. **Our headline figures are gross of the subscription.** +132,410%, 95-183% a year and every month on the trust
+   engine are the engine's results before the member pays for FTM MACHINE. On a small account the subscription is a
+   real share of the year, and every serious house states returns "net of fees" (Man Group does it in every quarterly
+   statement). Showing a second, net figure would make us harder to argue with, not weaker. It changes a published
+   claim, so nothing was touched. May the trust engine show the result after the subscription cost as well?
+
 1. **The FTM MACHINE section never shows a price.** On a 360 px phone the whole pricing screen reads "FTM AUTO
    TRADING SUBSCRIPTION / FTM MACHINE trades for you / One plan for every market / 24/7 / Activate FTM MACHINE /
    Pay by card, USDT or Bitcoin". A visitor has to tap the red button to find out what it costs, and most people
@@ -737,6 +743,33 @@ is a separate proposal on the owner's list; the page does not depend on it.
   Rather than ask him to guess, paid links now split 50/50 and the campaign measures it. Organic links are unchanged
   until the paid arms report. See the entry below.
 - Invented review quotes: decided 6 Dec, each real Trustpilot review replaces one (29 samples left). The 10M+ / $1T+ / 2021 figures: owner decided 7 Dec 2026 to keep them, moving, with "Vision 2030" under them; no longer a proposal.
+
+## 22 December 2026 (sales loop + daily review) - the band under the hero had no figure that was real yet
+
+**What was wrong.** After the hero, the first band a visitor meets is "Money working 24/7": three trust cards, the
+24/7 dial, and a scrolling strip of three figures - 10M+ users (2030 goal), $1T+ monthly volume (2030 goal), 2021
+(established). Its own caption says "What FTM is building towards by 2030, not today's figures." So the first screen
+after the hero contains no evidence that FTM MACHINE is running at all. The proof exists further down (the live
+alerts, the trust engine, the calendar), but a stranger from TikTok decides whether to keep scrolling long before
+that. The benchmark the same day (Elliott) showed the opposite habit: one hard figure, with a date on it, up front.
+
+**What was built.** A slim live line under "Money working 24/7": a beating dot, "FTM MACHINE is trading now", the
+month's result and the month's trade count, and "Open the record" into the trust engine. Every figure comes from the
+engine's own day card (`/api/v1/community?dayresult=`), the same source as the homepage alerts and the 6 p.m. posts:
+the percentage is the engine's `mtd`, never a calculation of ours, and the trade count is the sum of the month's
+days.
+
+**What it never does.** It does not appear at all when the engine sends no month figure (an outage sets `mtd` to
+null), when the month is not in profit (the owner's rule: sales texts never mention loss months), when the only card
+we hold is last month's (the 1st of a month), or when the call fails. There is no fallback text and no typed figure,
+so the line is either true today or absent.
+
+**It also made the page lighter.** The strip and the live alerts now share one request for the day
+(`window.FTM_DAY`), so the homepage asks the engine for a given day once instead of twice.
+
+Measured by sign-ups from social sources (staff console ig/fb/tt/yt/li/tg) against the days before.
+Test: .github/tests/live-proof.js (shown with real figures; hidden on a null month, a loss month and an outage; one
+request per day; fits a 360 px phone and a laptop; no script errors).
 
 ## Open ideas (biggest expected effect first)
 - Stories, found 13 Dec, CLOSED 14 Dec (not a defect): the "pause 1.2 s" audiocheck reported on some daily stories was the tool being called without --music. A storyvid.js story has no voice at all; its only speech is the signature, so the music bed's own cut at 3.3 s and its 0.8 s fade-out read as pauses against a voice threshold raised by Jon's signature line. audiocheck.py documents exactly this case and the daily job uses the flag: all five stories of 14 Dec return clean with "audiocheck.py <file> --music". Nothing in stories.py to fix.

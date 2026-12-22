@@ -205,6 +205,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/daily-tip.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/day-length.js
           bash .github/tests/retry-flake.sh node .github/tests/site-search.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/live-proof.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/search-anywhere.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/about-member.js
           bash .github/tests/retry-flake.sh node .github/tests/keeps-your-place.js

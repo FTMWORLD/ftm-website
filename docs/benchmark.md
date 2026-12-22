@@ -34,6 +34,26 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 22 December 2026 (daily review): Man Group and Elliott, and the figure that carries a date
+
+Rotation positions 17 and 18. Sources: web search only; neither firm's site is on this session's allowlist, so this is
+search-summary level, not a page-by-page read. Figures are as reported, not verified by us.
+
+**Man Group (Man AHL, now Man Systematic).** What they do better: they publish strategy-level returns in quarterly
+trading statements, stated net of management and performance fees, and a distributor document breaks a year's result
+down by SOURCE rather than giving one number. A reader can therefore ask "net of what?" and "from where?" and get an
+answer. What FTM does better: our record is per trade and public to anybody, with no account, no minimum and no
+quarterly wait. Idea taken: a figure means little without the frame around it. FTM's headline figures are gross of the
+subscription, and nothing on the site says so - a proposal for the owner, because it touches the published claims.
+
+**Elliott Management.** What they do better: one hard figure with a date on it ("approximately $80.3 billion as of
+June 30, 2026"), and each argument published as its own standalone, linkable document rather than buried in a site.
+What FTM does better: we publish results, not positions. Idea taken, and BUILT today: every figure in the band under
+our hero was either a 2030 goal or the founding year - nothing said FTM is trading right now. A stranger from TikTok
+read three numbers, two of which are openly not real yet. The live proof line fixes that.
+
+**Built: the live proof line (see docs/sales-log.md, 22 December).**
+
 ### 14 Dec 2026 (daily review): Renaissance Technologies and Millennium, round four - the number a sceptic already carries
 Rotation positions 13 and 14. Sources: web search only; neither firm's site is on this session's allowlist, so this is
 search-summary level, not a page-by-page read. Figures are as reported by the press, not verified.

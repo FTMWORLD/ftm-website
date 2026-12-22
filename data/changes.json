@@ -1490,5 +1490,9 @@
   {
     "date": "2026-12-22",
     "text": "A refresh now keeps you where you are in the client area instead of sending you back to the Dashboard."
+  },
+  {
+    "date": "2026-12-22",
+    "text": "The home page now shows, under the headline, what FTM MACHINE has done this month and how many trades it has taken, read live from the engine."
   }
 ]
