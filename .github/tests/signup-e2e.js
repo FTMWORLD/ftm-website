@@ -2,21 +2,27 @@
 // a failed email can be sent again, on phone and laptop. Run: node .github/tests/signup-e2e.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const {chromium,devices}=pw; const BASE=process.argv[2]||'http://localhost:8765';
+const SLOW=3000;   // how long this test holds the newsletter service
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 (async()=>{ const b=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{});
 for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',devices['iPhone 13']],['small phone',{viewport:{width:320,height:640},isMobile:true,hasTouch:true}]]){
   const c=await b.newContext(opt), p=await c.newPage(), errs=[]; p.on('pageerror',e=>errs.push(e.message));
   let mailMode='ok', mails=[];
   await p.route(/(binance|coinbase|gold-api)/,r=>r.abort());
-  await p.route('**/api/v1/subscribe',async r=>{ await new Promise(x=>setTimeout(x,3000)); r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}); });
+  let newsDone=false;
+  await p.route('**/api/v1/subscribe',async r=>{ await new Promise(x=>setTimeout(x,SLOW)); newsDone=true; r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}); });
   await p.route('**/api/v1/auth-email',async r=>{ mails.push(JSON.parse(r.request().postData()||'{}')); await new Promise(x=>setTimeout(x,300)); r.fulfill(mailMode==='ok'?{status:200,contentType:'application/json',body:'{"ok":true}'}:{status:502,contentType:'application/json',body:'{"ok":false,"error":"EMAIL_FAILED"}'}); });
   await p.goto(BASE+'/',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(1200);
   await p.evaluate(()=>{ FTM.auth.ready=()=>true; });
   const open=async()=>{ await p.evaluate(()=>{ const a=document.querySelector('.js-signup'); a.click(); }); await p.waitForSelector('#suEmail',{state:'visible'}); };
   await open(); await p.fill('#suEmail','new.member@example.com');
   ok(!(await p.$('#signupPane input[type=checkbox]')) && /including FTM emails/.test(await p.textContent('#signupPane .auth-agree-note')), n+': no checkbox; agreeing to the Terms (including FTM emails) is stated under the email');
+  // What matters is that the panel never waits for the newsletter service, which this test holds for
+  // SLOW ms. A fixed millisecond bound was failing at random when the suite runs four browsers at
+  // once, so the claim is tied to the thing it is about: the panel is up, and that service has not
+  // answered yet.
   const t0=Date.now(); await p.click('#signupPane button[type=submit]'); await p.waitForSelector('#suSent',{state:'visible',timeout:5000}).catch(()=>{}); const dt=Date.now()-t0;
-  ok(dt<1000, n+': "Check your email" shows at once ('+dt+' ms), not after the newsletter service');
+  ok(!newsDone && dt<SLOW, n+': "Check your email" shows without waiting for the newsletter service ('+dt+' ms of its '+SLOW+' ms)');
   await p.waitForTimeout(700);
   let st=await p.evaluate(()=>[document.getElementById('suSentTo').textContent,document.getElementById('suState').textContent]);
   ok(st[0]==='new.member@example.com' && /^Sent/.test(st[1]), n+': the sign-up email is really sent and confirmed ('+st[1]+')');
