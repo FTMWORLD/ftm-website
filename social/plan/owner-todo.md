@@ -199,6 +199,16 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 Every one of these is built, tested and on the live site. They carry an open box only because you have not said
 yet that you are happy with them.
 
+- ⬜ **New: your four things from today are live (22 Dec 2026).** (1) Search and a back-to-top arrow now sit in the
+  bottom-left corner of every page and of the client area, and the trust engine has it too. (2) The search is tighter:
+  a word has to start where you typed it, so "count" no longer drags in "account"; the first answer is already chosen,
+  so Enter goes straight there; and choosing a place on the page you are on glides to it and rings it gold instead of
+  reloading. (3) Every member profile in FTM Community now has **About them** beside Posts, Facebook-style: where they
+  are from, how long with FTM, profit as a percentage, risk profile, leaderboard place and anything they chose to
+  share. Never anybody's balance. If you are signed in as staff, the same panel carries **Open in FTM staff**, which
+  opens that client's own page in the console. (4) A refresh now keeps you in the section you were reading; only
+  logging out sends you back to the Dashboard. All of it in all 50 languages, 207 tests green.
+
 - ⬜ **New: FTM staff > Technicals is yours now (17 Dec 2026).** Open it and try one thing: change a line of the
   homepage (search a few of its words, type the new ones, Save), or set how loud the song plays. It is live at
   once. The same page lists what to do when something goes wrong, and the ten ways the company can be stopped
