@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-23-1800",
+  "slot": "18:12",
+  "stage": "Evening trust engine fact",
+  "format": "one trust engine statistic",
+  "audience": "sceptics who want to know the worst case",
+  "pillar": "system",
+  "sound": "cinema",
+  "bpm": 106,
+  "chord": 4,
+  "title": "The worst twelve months we ever had",
+  "vote": {
+    "q": "Our worst 12 months made…",
+    "a": "A loss",
+    "b": "Still a profit"
+  },
+  "cover": {
+    "top": "Worst 12 months",
+    "big": "+46.9%",
+    "title": "Our weakest<br><b>stretch ever</b>",
+    "sub": "Watch",
+    "tone": "up"
+  },
+  "applause": "hook:1.8",
+  "fact": "f46",
+  "source": "social/plan/trust-facts.json f46",
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Ask us about our worst year. Not our best!",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        {
+          "t": "kick",
+          "text": "THE WORST 12 MONTHS",
+          "d": 0
+        },
+        {
+          "t": "big",
+          "size": 220,
+          "color": "green",
+          "d": 0.7,
+          "count": 46.9,
+          "dp": 1,
+          "pre": "+",
+          "suf": "%",
+          "dur": 1.1
+        },
+        {
+          "t": "line",
+          "text": "and that is the weakest one",
+          "size": 66,
+          "color": "gold",
+          "d": 2.0
+        }
+      ],
+      "conf": 1.0,
+      "flash": true
+    },
+    {
+      "id": "point",
+      "vo": "Jon: Every other twelve months did better than that.",
+      "type": "text",
+      "hue": "#123f6b",
+      "items": [
+        {
+          "t": "line",
+          "text": "Every other stretch",
+          "size": 96,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "did better.",
+          "size": 104,
+          "color": "gold",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "vo": "Jon: Seven years. Real market ticks. Five markets, one account!",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        {
+          "t": "line",
+          "text": "Seven years of real ticks.",
+          "size": 82,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Five markets, one account.",
+          "size": 82,
+          "color": "gold",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        {
+          "t": "line",
+          "text": "Taken automatically.",
+          "size": 100,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Every trade on our website.",
+          "size": 84,
+          "color": "gold",
+          "d": 0.7
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Create your account. Link in bio!",
+      "type": "cta",
+      "od": 1.0,
+      "items": [
+        {
+          "t": "line",
+          "text": "Create your account.",
+          "size": 92,
+          "color": "gold",
+          "d": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-23-2030",
+  "slot": "20:30",
+  "stage": "TikTok clip",
+  "format": "TikTok-only clip (owner 7 Dec)",
+  "audience": "TikTok viewers who scroll fast",
+  "pillar": "time",
+  "sound": "bright",
+  "bpm": 128,
+  "chord": 2,
+  "title": "Five markets, one account",
+  "vote": { "q": "How many markets can you watch?", "a": "One, maybe", "b": "None, I work" },
+  "cover": {
+    "top": "All in one",
+    "big": "5",
+    "title": "markets,<br><b>one account</b>",
+    "sub": "Watch",
+    "tone": "gold"
+  },
+  "applause": "hook:1.5",
+  "fact": "f54",
+  "source": "social/plan/trust-facts.json f54",
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: How many markets can you watch at once?",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        { "t": "kick", "text": "HOW MANY MARKETS", "d": 0 },
+        { "t": "line", "text": "can you watch at once?", "size": 90, "color": "gold", "d": 0.8 }
+      ],
+      "flash": true
+    },
+    {
+      "id": "five",
+      "vo": "Jon: FTM MACHINE watches five. On one account!",
+      "type": "text",
+      "hue": "#123f6b",
+      "items": [
+        { "t": "big", "size": 250, "color": "green", "d": 0, "count": 5, "dp": 0, "dur": 0.8 },
+        { "t": "line", "text": "markets, one account", "size": 86, "color": "gold", "d": 1.1 }
+      ],
+      "conf": 1.0,
+      "flash": true
+    },
+    {
+      "id": "names",
+      "vo": "Jon: US Tech one hundred. Gold. Dollar yen. Hong Kong fifty. Bitcoin!",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        { "t": "line", "text": "US Tech 100 · Gold", "size": 84, "color": "white", "d": 0 },
+        { "t": "line", "text": "USD/JPY · HK50", "size": 84, "color": "white", "d": 0.7 },
+        { "t": "line", "text": "Bitcoin", "size": 84, "color": "gold", "d": 1.3 }
+      ]
+    },
+    {
+      "id": "auto",
+      "vo": "Jon: All taken automatically. Every trade is on our website!",
+      "type": "text",
+      "hue": "#1d3590",
+      "items": [
+        { "t": "line", "text": "Taken automatically.", "size": 100, "color": "white", "d": 0 },
+        { "t": "line", "text": "Every trade on our website.", "size": 84, "color": "gold", "d": 0.7 }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Create your account. Link in bio!",
+      "type": "cta",
+      "od": 1.0,
+      "items": [
+        { "t": "line", "text": "Create your account.", "size": 92, "color": "gold", "d": 0 }
+      ]
+    }
+  ]
+}
