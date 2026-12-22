@@ -802,8 +802,6 @@
       if(wish==='invest') FTM.openArea('invest');
       else if(products && products.length) FTM.openArea(products[0]);
       else FTM.openArea('auto');
-      /* Owner, 22 December 2026: a refresh must leave a member where they were, not throw them back
-         to the dashboard. The section they were reading is remembered for this browser tab only. */
       var held=null; try{ held=sessionStorage.getItem('ftm_view'); }catch(e){}
       if(!/^(metrics|perf|calendar|board|community|aff|prop|kyc|port|earn|accounts|sessions|charts|staff)$/.test(held||'')) held=null;
       if(FTM.showView && !wish && !(products && products[0]==='invest')) FTM.showView(held||'metrics');
@@ -932,7 +930,7 @@
 
       var wasInApp=false; try{ wasInApp = sessionStorage.getItem('ftm_in_app')==='1'; }catch(e2){}
 
-      if(ftmIdleExpired()){ wasInApp=false; try{ sessionStorage.removeItem('ftm_in_app'); localStorage.removeItem('ftm_app_seen'); }catch(e4){}
+      if(ftmIdleExpired()){ wasInApp=false; try{ sessionStorage.removeItem('ftm_in_app'); sessionStorage.removeItem('ftm_view'); sessionStorage.removeItem('ftm_staff_tab'); localStorage.removeItem('ftm_app_seen'); }catch(e4){}
         try{ window.FTM.auth.signOut(); }catch(e5){} }
       var lift=function(){ document.documentElement.classList.remove('ftm-restoring'); };
       setTimeout(lift,5000);
@@ -1089,7 +1087,7 @@
 
     document.getElementById('appLogout').addEventListener('click',function(){
       app.hidden=true;document.body.style.overflow='';
-      try{ sessionStorage.removeItem('ftm_in_app'); }catch(e){}
+      try{ sessionStorage.removeItem('ftm_in_app'); sessionStorage.removeItem('ftm_view'); sessionStorage.removeItem('ftm_staff_tab'); }catch(e){}
       if(window.FTM){ FTM.session=null; if(FTM.forgetAll) FTM.forgetAll(); FTM._liveLoaded=false; FTM._acctsKnown=false; clearTimeout(FTM._liveRetryT); FTM._liveRetryT=null; FTM._liveFails=0; FTM.refreshing=false; FTM._snapTried=false; FTM._fromSnap=false; FTM._dataAt=null; if(FTM.clearSnaps) FTM.clearSnaps(); if(FTM.resetPlan) FTM.resetPlan(); if(FTM.liveBar) FTM.liveBar(false); }
       window.__ftmWelcomed=0;
       if(LIVE) window.FTM.auth.signOut().catch(function(e){console.warn('FTM.auth: sign out failed:',e);});
@@ -2198,7 +2196,7 @@
       A.getAccessToken(true).then(function(t){ if(t){ F._expiring=false; liveRetry(); return; }
         if(tries<2){ liveLog('session_wait','refresh '+(tries+1)); setTimeout(function(){ liveExpired(tries+1); },tries?6000:2500); return; }
         F._expiring=false; F._liveEnded=true; liveLog('session_end','refresh failed'); var mail=F.session&&F.session.email; F.session=null; try{ if(F.forgetAll) F.forgetAll(); }catch(e){} try{ A.signOut(); }catch(e){}
-        try{ sessionStorage.removeItem('ftm_in_app'); }catch(e){} var app=document.getElementById('appView'); if(app) app.hidden=true; document.documentElement.classList.remove('app-open');
+        try{ sessionStorage.removeItem('ftm_in_app'); sessionStorage.removeItem('ftm_view'); sessionStorage.removeItem('ftm_staff_tab'); }catch(e){} var app=document.getElementById('appView'); if(app) app.hidden=true; document.documentElement.classList.remove('app-open');
         var l=document.querySelector('.js-login'); if(l) l.click(); setTimeout(function(){ var em=document.getElementById('authEmail'); if(em&&mail&&!em.value) em.value=mail; var er=document.getElementById('authError'); if(er){ er.classList.remove('ok'); er.textContent=(window.I18NE&&I18NE.t?I18NE.t('Your session has ended. Log in again to see your account.'):'Your session has ended. Log in again to see your account.'); er.hidden=false; } },300); });
     }
     window.addEventListener('online',function(){ if(F.session && (F._liveRetryT||F._liveFails)){ clearTimeout(F._liveRetryT); F._liveRetryT=null; F._liveFails=0; liveRetry(); } });
@@ -4052,9 +4050,6 @@
       el('pkMenu').hidden=true;
       renderAbout(x);
     }
-    /* Owner, 22 December 2026: an About beside Posts, the way Facebook has it. It carries only what
-       this member chose to show plus what FTM may say of itself (their profit as a percentage, their
-       place on the leaderboard). A balance is never on it, for staff or for anyone else. */
     function renderAbout(x){
       var box=el('pkAbout'); if(!box) return;
       var rows=[], g=null;
@@ -4362,7 +4357,7 @@
       e.preventDefault();
       var app=document.getElementById('appView'); if(app)app.hidden=true;
       document.body.style.overflow='';
-      try{ sessionStorage.removeItem('ftm_in_app'); }catch(e2){}
+      try{ sessionStorage.removeItem('ftm_in_app'); sessionStorage.removeItem('ftm_view'); sessionStorage.removeItem('ftm_staff_tab'); }catch(e2){}
       window.scrollTo({top:0,behavior:'instant'});
       if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
     });
@@ -4788,7 +4783,7 @@
     };
     function toPlans(e){
       e.preventDefault(); $('appView').hidden=true; document.body.style.overflow='';
-      try{ sessionStorage.removeItem('ftm_in_app'); }catch(e2){}
+      try{ sessionStorage.removeItem('ftm_in_app'); sessionStorage.removeItem('ftm_view'); sessionStorage.removeItem('ftm_staff_tab'); }catch(e2){}
       var t=document.getElementById((this&&this.hasAttribute&&this.hasAttribute('data-go-invest'))?'invest':'pricing')||document.getElementById('pricing'); document.documentElement.style.scrollBehavior='auto';
       var stop=false, quit=function(){ stop=true; }, go=function(){ if(stop) return; document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY-70); document.documentElement.style.scrollBehavior=''; };
       go(); requestAnimationFrame(go); [120,300,600,1000,1600].forEach(function(ms){ setTimeout(go,ms); }); setTimeout(function(){ window.removeEventListener('wheel',quit); window.removeEventListener('touchstart',quit); },1700);
@@ -4805,7 +4800,7 @@
     document.querySelectorAll('.prod-switch button').forEach(function(b){ b.addEventListener('click',function(){ F.openArea(b.dataset.p); }); });
     $('npAutoBtn').addEventListener('click',function(e){
       e.preventDefault(); $('appView').hidden=true; document.body.style.overflow='';
-      try{ sessionStorage.removeItem('ftm_in_app'); }catch(e2){}
+      try{ sessionStorage.removeItem('ftm_in_app'); sessionStorage.removeItem('ftm_view'); sessionStorage.removeItem('ftm_staff_tab'); }catch(e2){}
       var t=document.getElementById('pricing'); document.documentElement.style.scrollBehavior='auto';
       window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY-70); document.documentElement.style.scrollBehavior='';
     });

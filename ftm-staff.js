@@ -1627,8 +1627,6 @@
     C({op:'check'}).then(function(j){ if(j.staff&&who===e){ ROLE=j.role||'staff'; PERMS=j.perms||[]; build(); } }).catch(function(){}); }
   setInterval(tick,2500); setTimeout(tick,600);
   function pulse(){ if(!nav||document.hidden||!F().navSignal) return; S({op:'pulse'}).then(function(j){ if(!j) return; if(j.sig) F().navSignal('staff',j.sig); if(!D&&typeof j.attention==='number') marks(j.attention); }).catch(function(){}); }
-  /* Owner, 22 December 2026: from a member's About in FTM Community, a staff member lands on that
-     client's own page here, with the rights their seat already gives them and nothing more. */
   window.FTM=window.FTM||{}; window.FTM.staffLookup=function(q){ var n=0; (function wait(){ if(view){ lookup(q); return; } if(n++<20) setTimeout(wait,150); })(); };
   setTimeout(pulse,5000); setInterval(pulse,60000);
   setInterval(function(){ if(view&&!view.hidden&&tab==='board'&&D&&Date.now()-Date.parse(D.at)>5*60e3) load(false); },60000);

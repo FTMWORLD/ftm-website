@@ -26,14 +26,14 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
   const L=dev+' '+lang+': ';
   if(lang==='en'){
    ok(s.trust.length===3&&s.trust.every(t=>words(t)<=8), L+'each trust card says it in one short line ('+s.trust.map(words).join(',')+' words)');
-   ok(s.steps.length===4&&s.steps.every(t=>words(t)<=7), L+'each step is one short line ('+s.steps.map(words).join(',')+' words)');
+   ok(s.steps.length===3&&s.steps.every(t=>words(t)<=7), L+'each step is one short line ('+s.steps.map(words).join(',')+' words)');
    ok(s.sub.every(t=>words(t)<=8), L+'section lines stay short ('+s.sub.map(words).join(',')+' words)');
    ok(s.tiles.every(t=>words(t)<=7), L+'performance tile notes stay short');
    ok(words(s.autoP)<=11, L+'Auto Trading says it in one line ('+words(s.autoP)+' words)');
   }
   ok(s.auto===3, L+'the three Auto Trading chips are shown ('+s.auto+')');
   ok(s.sec===3, L+'the three "Your funds stay yours" chips are shown ('+s.sec+')');
-  ok(s.stepN===4, L+'all four steps are shown');
+  ok(s.stepN===3, L+'the heading says three steps and three steps are shown');
   ok(s.tl.n===6&&s.tl.last==='end'&&!s.tl.over, L+'the investment payout shows as a 6-step timeline ending with capital + the rest ('+s.tl.n+' steps)');
   ok(s.pc===6, L+'the partner cards show their key points as chips, phone included ('+s.pc+' of 6)');
   ok(/10%/.test(s.pcFtm)&&/5%/.test(s.pcFtm)&&/50/.test(s.pcFtm), L+'the FTM affiliate card keeps 10%, 5% off and the 50 minimum');

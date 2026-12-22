@@ -47,7 +47,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(lap?s.lines===1:(lang==='en'?s.lines===2:s.lines<=3),n+'title on '+(lap?'one line':'two lines')+' ('+s.lines+')');
     ok(!s.lastAlone,n+'no line of the title holds a single word');
     ok(s.gap>=12,n+'the gold eyebrow stands clear above the title ('+Math.round(s.gap)+'px)');
-    ok(s.steps===4&&/counter/.test(s.num),n+'four numbered steps');
+    ok(s.steps===3&&/counter/.test(s.num),n+'three numbered steps, as the heading says');
     ok(s.fit,n+'every figure fits inside its card');
     ok(!s.out&&!s.wide,n+'nothing overflows or scrolls sideways ('+s.out+')');
     ok(!errs.length,n+'no page errors '+errs.join(' | '));

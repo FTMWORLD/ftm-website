@@ -26,7 +26,7 @@ ok(!/counted to 8 October'\]/.test(perf),'"Profitable years" date follows the ma
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'performance page: no sideways scroll with the footer');
   await p.close();
   const q=await b.newPage({viewport:{width:390,height:844}}); await q.goto(BASE+'/'); await q.waitForTimeout(800);
-  ok(await q.evaluate(()=>[...document.querySelectorAll('.how-steps li')].filter(li=>getComputedStyle(li).display!=='none').length===4),'phone: the 4 steps are shown');
+  ok(await q.evaluate(()=>[...document.querySelectorAll('.how-steps li')].filter(li=>getComputedStyle(li).display!=='none').length===3),'phone: the three steps are shown');
   ok(await q.evaluate(()=>{ const c=document.querySelector('#lcx'), t=document.querySelector('.busy-txt'); return !!c&&!!c.closest('.busy-band')&&c.offsetHeight>200&&c.getBoundingClientRect().top>t.getBoundingClientRect().bottom-1&&document.getElementById('lcxChart').offsetHeight>100; }),'phone: the FTM MACHINE chart sits under "Made for busy people"');
   ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'phone: no sideways scroll with the moved chart');
   ok(await q.evaluate(()=>{ const m=document.getElementById('mobileMenu'), k=[...m.children]; const st=m.querySelector('.mm-start'), fr=m.querySelector('.mm-free'), last=m.querySelector('.mm-sec:last-of-type'); return !m.querySelector('.js-login')&&st&&fr&&k.indexOf(st)>k.indexOf(last)&&k.indexOf(fr)===k.indexOf(st)+1; }),'phone menu: no Log in button; Get started and Create a free account sit at the bottom');
