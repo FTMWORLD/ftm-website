@@ -31,7 +31,13 @@ const say = (ok, m) => { if (!ok) fail++; console.log((ok ? 'ok   ' : 'BAD  ') +
     if (corner) {
       const box = await corner.boundingBox();
       say(!!box && box.width >= 40 && box.height >= 40, name + ': the search button is a real target (' + (box ? Math.round(box.width) + 'x' + Math.round(box.height) : 'none') + ')');
-      say(!!box && box.x + box.width <= 390 && box.y + box.height <= 780, name + ': it is on the screen, not off the edge');
+      say(!!box && box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 780, name + ': it is on the screen, not off the edge');
+      const fs = await p.$('.float-support');
+      if (fs) {
+        const f = await fs.boundingBox();
+        const apart = !f || box.x + box.width <= f.x || f.x + f.width <= box.x || box.y + box.height <= f.y || f.y + f.height <= box.y;
+        say(apart, name + ': it keeps clear of the support and sound circle, so neither takes the other\'s tap');
+      }
     }
 
     // the arrow hides until there is something to come back up from, then takes one tap

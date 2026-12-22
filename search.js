@@ -345,11 +345,11 @@
   /* The two buttons that must be reachable from anywhere live in one place on every page: the
      corner that already holds support and sound. Built here, so all four pages carry the same one. */
   function corner() {
-    var host = D.querySelector('.float-support') || D.body;
     if (D.getElementById('srchTop')) return;
     var css = D.createElement('style');
     css.textContent =
-      '.srch-corner{display:flex;flex-direction:column;align-items:flex-end;gap:10px;order:-1}' +
+      '.srch-corner{position:fixed;inset-inline-start:16px;bottom:20px;z-index:88;display:flex;flex-direction:column;align-items:flex-start;gap:10px}' +
+      'body:has(.mobile-menu.open) .srch-corner,body:has(.pk-sheet:not([hidden])) .srch-corner{display:none}' +
       '.srch-corner button{border:1px solid rgba(255,255,255,.18);background:#152a7a;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(5,10,35,.7);transition:transform .18s,opacity .25s,background .18s}' +
       '.srch-corner button:hover{background:#1e3a9e;transform:translateY(-2px)}' +
       '.srch-corner button svg{width:20px;height:20px}' +
@@ -367,7 +367,7 @@
     box.innerHTML =
       '<button type="button" class="js-top" id="srchTop" aria-label="' + esc(tr('Back to the top')) + '" title="' + esc(tr('Back to the top')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg></button>' +
       '<button type="button" class="js-search" aria-label="' + esc(tr('Search FTM')) + '" title="' + esc(tr('Search FTM')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>';
-    host.insertBefore(box, host.firstChild);
+    D.body.appendChild(box);
     var up = D.getElementById('srchTop'), ticking = false;
     function spy() {
       ticking = false;

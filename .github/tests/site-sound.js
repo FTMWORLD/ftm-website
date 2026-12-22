@@ -36,6 +36,8 @@ const BLOCK=`(()=>{ const AC=window.AudioContext; if(!AC) return; let act=false;
       const sw=sd.a[2]-sd.a[0], fw=sd.f[2]-sd.f[0], ov=Math.max(0,Math.min(sd.a[2],sd.f[2])-Math.max(sd.a[0],sd.f[0]))*Math.max(0,Math.min(sd.a[3],sd.f[3])-Math.max(sd.a[1],sd.f[1]));
       ok(sd.f[2]>0 && sw<fw && ov>=sw*sw*0.3, n+': on phones the small speaker circle sits inside the big support circle (owner 14 Dec) '+JSON.stringify(sd)); }
     if(vp.width<=520){ await p.evaluate(()=>{ const el=document.getElementById('markets')||document.getElementById('how'); el?el.scrollIntoView():window.scrollTo(0,3000); }); await p.waitForTimeout(1500);
+      // the Activate bar slides up: measure it where it comes to rest, never while it is still moving
+      await p.waitForFunction(()=>{ const bar=document.getElementById('mCtaBar'); if(!bar||!bar.classList.contains('on')) return false; const t=Math.round(bar.getBoundingClientRect().top); const same=window.__barT===t; window.__barT=t; return same; },null,{timeout:8000,polling:250}).catch(()=>{});
       const g=await p.evaluate(()=>{ const a=document.querySelector('.snd-btn').getBoundingClientRect(), c=document.getElementById('mCta').getBoundingClientRect(), bar=document.getElementById('mCtaBar'), br=bar.getBoundingClientRect(); return {on:bar.classList.contains('on'), a:[a.left,a.top,a.right,a.bottom], c:[c.left,c.top,c.right,c.bottom], barTop:br.top}; });
       ok(g.on && g.a[1]>=g.barTop && g.a[0]>=g.c[2]+8 && Math.abs((g.a[1]+g.a[3])/2-(g.c[1]+g.c[3])/2)<=3, n+': with the Activate bar shown, the speaker button sits inside the bar next to the button, not over the page ('+JSON.stringify(g)+')');
       await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await p.waitForTimeout(1500);
