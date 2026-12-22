@@ -52,17 +52,17 @@ def month_facts(j):
 
 BRAND = [
     {'kicker': 'Portfolio · 2020 to 2026', 'hook': 'Five markets. <b>One account.</b>', 'big': '+132,410%', 'bigTone': 'gold',
-     'bigLabel': 'Growth profile · full backtest', 'title': '7 of 7 years profitable. <b>Every trade on the trust engine.</b>', 'cta': 'See every trade'},
+     'bigLabel': 'Growth profile · full backtest', 'title': '7 of 7 years profitable. <b>Every trade on the trust engine.</b>', 'cta': 'Open every trade'},
     {'kicker': 'Your money', 'hook': 'Your money never <b>leaves your account.</b>', 'title': 'FTM MACHINE trades on your own broker account, in your name.',
      'chips': ['Pause any time', 'Every trade shown'], 'cta': 'Tap the link in our bio'},
     {'kicker': 'Around the clock', 'hook': 'Markets move <b>at 3 a.m.</b>', 'title': 'FTM MACHINE doesn\'t sleep. <b>You can.</b>',
      'chips': ['Gold', 'Bitcoin', 'US Tech 100', 'USD/JPY', 'Hang Seng 50'], 'cta': 'Tap the link in our bio'},
     {'kicker': 'Built for', 'hook': 'Nurses, pilots, drivers, <b>parents.</b>', 'title': 'Too busy to watch the markets? <b>FTM is built for you.</b>',
      'cta': 'Create your account'},
-    {'kicker': 'Your account', 'hook': 'See it all <b>before you start.</b>', 'title': 'The live account, every trade, every day. <b>In your account.</b>',
+    {'kicker': 'Your account', 'hook': 'Watch it all <b>before you start.</b>', 'title': 'The live account, every trade, every day. <b>In your account.</b>',
      'chips': ['No card needed', 'One tap'], 'cta': 'Open your account'},
     {'kicker': 'Transparency', 'hook': 'Every trade. <b>Every day. Public.</b>', 'title': 'Every trade is on our website. <b>Nothing hidden.</b>',  # owner 27 Nov: never claim every loss day is posted
-     'cta': 'See it in your account'},
+     'cta': 'Open your account'},
     {'kicker': 'How it works', 'hook': '3 steps. <b>About 10 minutes.</b>', 'title': 'You stay in control. <b>Pause any time.</b>',
      'chips': ['1 · Create your account', '2 · Connect your broker', '3 · FTM MACHINE trades'], 'cta': 'Start with step 1'},
     {'kicker': 'Community', 'hook': 'Meet people <b>running FTM MACHINE.</b>', 'title': 'Leaderboard, chat and every result. <b>Inside your account.</b>',
@@ -119,7 +119,7 @@ def day_set(d):
         b = dict(BRAND[(o + k) % len(BRAND)]); b['seed'] = dt.day * 5 + 3 + k; br.append(b)
     od = datetime.date.fromisoformat(d).toordinal()
     my, fa = pick(MYTHS, od)
-    myth = {'kicker': 'Myth vs fact', 'hook': 'Heard this <b>before?</b>', 'myth': my, 'fact': fa, 'theme': 'night', 'cta': 'See the facts', 'seed': dt.day * 5 + 11}
+    myth = {'kicker': 'Myth vs fact', 'hook': 'Heard this <b>before?</b>', 'myth': my, 'fact': fa, 'theme': 'night', 'cta': 'Open the facts', 'seed': dt.day * 5 + 11}
     ph, pt = pick(POVS, od)
     pov = {'kicker': 'POV', 'hook': ph, 'title': pt, 'theme': 'navy', 'cta': 'Tap the link in our bio', 'seed': dt.day * 5 + 13}
     quiz = {'kicker': 'Quick question', 'hook': 'What decides <b>your trades?</b>', 'opts': ['My feelings', 'Fixed rules'],
