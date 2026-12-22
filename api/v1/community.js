@@ -39,6 +39,19 @@ function within(ms, p, what) { return Promise.race([p, new Promise((_, rej) => s
 
 function key() { return crypto.createHmac('sha256', String(process.env.SUPABASE_SERVICE_ROLE_KEY || '')).update('ftm-community-v1').digest(); }
 function midOf(uid) { return crypto.createHmac('sha256', key()).update(String(uid)).digest('hex').slice(0, 16); }
+/* A member id is a one-way hash of the login, so there is no way back from it. For a staff member
+   opening a client's About we walk the logins once and hash each until it matches. Only staff reach
+   it, and only for members whose profile predates the day the login id began to be stored. */
+async function emailOfMid(admin, m) {
+  for (let page = 1; page <= 20; page++) {
+    const r = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+    if (r.error) break;
+    const list = r.data.users || [];
+    for (const u of list) if (midOf(u.id) === m) return u.email || '';
+    if (list.length < 1000) break;
+  }
+  return '';
+}
 function clean(s, n) { return Array.from(String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, n).join(''); }
 const REACTIONS = ['\u2764\uFE0F', '\uD83D\uDC4D', '\uD83D\uDE02', '\uD83D\uDE2E', '\uD83D\uDE22', '\uD83D\uDE4F', '\uD83D\uDD25', '\uD83C\uDF89'];
 function outMsg(x, me) { const o = { from: x.f === me ? 'me' : 'them', text: x.d ? '' : x.x, t: x.t }; if (x.d) o.removed = true; if (x.r) { const r = {}; Object.keys(x.r).forEach(k => { r[k === me ? 'me' : 'them'] = x.r[k]; }); o.reactions = r; } if (x.q && !x.d) o.reply = { from: x.q.f === me ? 'me' : 'them', text: x.q.x, t: x.q.t }; return o; }
@@ -244,7 +257,7 @@ module.exports = async function handler(req, res) {
     const followingOf = m => (soc.follows[m] || []).filter(k => idx.members[k] && !hidden.has(k)).length;
     let postsCache = null; const postCount = m => { return (postsCache || []).filter(x => x.a === m && !x.ftm).length; };
     if (action === 'members' || action === 'profile') postsCache = (await S.read('posts.json', { posts: [] })).posts;
-    const pub = m => { const x = idx.members[m]; return { mid: m, nickname: x.nickname, lb: x.lb || null, country: x.country || '', bio: x.bio || '', since: x.since, av: x.av || null, sub: !!x.sub, seen: pres[m] || null, following: follows.indexOf(m) !== -1, follows_you: (soc.follows[m] || []).indexOf(me) !== -1, followers: followers(m), following_count: followingOf(m), posts: postCount(m) }; };
+    const pub = m => { const x = idx.members[m]; return { mid: m, nickname: x.nickname, lb: x.lb || null, country: x.country || '', bio: x.bio || '', since: x.since, av: x.av || null, sub: !!x.sub, risk: x.risk || '', link: x.link || '', reach: x.reach || '', seen: pres[m] || null, following: follows.indexOf(m) !== -1, follows_you: (soc.follows[m] || []).indexOf(me) !== -1, followers: followers(m), following_count: followingOf(m), posts: postCount(m) }; };
     const notify = async (m, n) => { if (!m || m === me) return; const p = 'notif/' + m + '.json', nb = await S.read(p, { items: [], read: '' }); n.t = new Date().toISOString(); nb.items = nb.items.filter(z => !(z.k === n.k && z.by === n.by && z.post === n.post && n.k !== 'comment')); nb.items.push(n); if (nb.items.length > 100) nb.items = nb.items.slice(-100); await S.write(p, nb); };
     const okTarget = m => m && m !== me && idx.members[m] && idx.members[m].visible && !hidden.has(m);
     const pushNick = () => (mine && mine.nickname) || 'A member';
@@ -258,29 +271,36 @@ module.exports = async function handler(req, res) {
       if (!mine) {
         const used = new Set(Object.keys(idx.members).map(k => String(idx.members[k].nickname).toLowerCase()));
         let nick = 'member_' + me.slice(0, 4); for (let i = 1; used.has(nick.toLowerCase()) && i < 12; i++) nick = 'member_' + me.slice(i, i + 4 + Math.floor(i / 4));
-        mine = idx.members[me] = { since: nowIso, nickname: nick, bio: '', country: '', visible: true, auto: true, updated: nowIso }; dirty = true;
+        mine = idx.members[me] = { since: nowIso, nickname: nick, bio: '', country: '', visible: true, auto: true, u: user.id, updated: nowIso }; dirty = true;
       } else if (paid && mine && !mine.visible && !mine.vis_set) { mine.visible = true; dirty = true; }
       if (mine && !!mine.sub !== paid) { mine.sub = paid; dirty = true; }
+      if (mine && mine.u !== user.id) { mine.u = user.id; dirty = true; }
       if (dirty) await S.write('index.json', idx);
       const nb = await S.read('notif/' + me + '.json', { items: [], read: '' });
       const ftmNew = (await S.read('posts.json', { posts: [] })).posts.filter(x => x.ftm && !held(x) && x.a !== me && x.t > (nb.read || '') && x.t > (mine && mine.since || '')).length;
       return res.status(200).json({ ok: true, mid: me, paid, staff: ['owner', 'staff'].indexOf(await StaffLib.role(admin, user)) !== -1, notif_unread: nb.items.filter(x => x.t > (nb.read || '')).length + ftmNew,
-        profile: mine ? { nickname: mine.nickname, bio: mine.bio || '', country: mine.country || '', visible: !!mine.visible, since: mine.since, av: mine.av || null } : { nickname: '', bio: '', country: '', visible: false, since: null, av: null },
+        profile: mine ? { nickname: mine.nickname, bio: mine.bio || '', country: mine.country || '', visible: !!mine.visible, since: mine.since, av: mine.av || null, risk: mine.risk || '', link: mine.link || '', reach: mine.reach || '' } : { nickname: '', bio: '', country: '', visible: false, since: null, av: null, risk: '', link: '', reach: '' },
         followers: followers(me), following: follows.length, blocked: blocks.filter(m => idx.members[m]).map(m => ({ mid: m, nickname: idx.members[m].nickname })) });
     }
 
+    /* What a member chooses to show on their About (owner 22 December 2026). Every one of them is
+       the member's own word, never read from their account, and the balance is never among them. */
     if (action === 'save') {
       const nick = clean(body.nickname, 24), bio = clean(body.bio, 160), country = clean(body.country, 40).toUpperCase().slice(0, 2), visible = !!body.visible;
+      const risk = ['Conservative', 'Balanced', 'Growth'].indexOf(clean(body.risk, 20)) !== -1 ? clean(body.risk, 20) : '';
+      let link = clean(body.link, 120); if (link && !/^https?:\/\/[^\s]+\.[^\s]{2,}$/i.test(link)) link = '';
+      const reach = clean(body.reach, 60);
       if (!/^[A-Za-z0-9_-]{3,24}$/.test(nick)) return res.status(400).json({ ok: false, error: 'NICKNAME_INVALID' });
       if (RESERVED.test(nick) || /^ftm[_-]?/i.test(nick)) return res.status(400).json({ ok: false, error: 'NICKNAME_RESERVED' });
       const taken = Object.keys(idx.members).some(k => k !== me && String(idx.members[k].nickname).toLowerCase() === nick.toLowerCase());
       if (taken) return res.status(409).json({ ok: false, error: 'NICKNAME_TAKEN' });
-      if (SELLING.test(bio)) return res.status(400).json({ ok: false, error: 'NO_SELLING' });
-      const changed = !mine || mine.nickname !== nick || (mine.bio || '') !== bio || (mine.country || '') !== country;
-      idx.members[me] = Object.assign({}, mine || { since: new Date().toISOString() }, { nickname: nick, bio, country, visible, vis_set: true, auto: false, updated: new Date().toISOString() });
+      if (SELLING.test(bio) || SELLING.test(reach)) return res.status(400).json({ ok: false, error: 'NO_SELLING' });
+      const changed = !mine || mine.nickname !== nick || (mine.bio || '') !== bio || (mine.country || '') !== country
+        || (mine.risk || '') !== risk || (mine.link || '') !== link || (mine.reach || '') !== reach;
+      idx.members[me] = Object.assign({}, mine || { since: new Date().toISOString() }, { nickname: nick, bio, country, visible, risk, link, reach, u: user.id, vis_set: true, auto: false, updated: new Date().toISOString() });
       await S.write('index.json', idx); mine = idx.members[me];
       if (changed) await tellCircle('profile');
-      return res.status(200).json({ ok: true, profile: { nickname: nick, bio, country, visible, since: idx.members[me].since } });
+      return res.status(200).json({ ok: true, profile: { nickname: nick, bio, country, visible, risk, link, reach, since: idx.members[me].since } });
     }
 
     if (action === 'avatar') {
@@ -459,7 +479,16 @@ module.exports = async function handler(req, res) {
       const m = String(body.mid || '');
       if (!idx.members[m] || hidden.has(m)) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
       if (m !== me && !idx.members[m].visible) { const ib = await S.read('inbox/' + me + '.json', { threads: {} }); if (!ib.threads[m]) return res.status(404).json({ ok: false, error: 'NOT_FOUND' }); }
-      return res.status(200).json({ ok: true, member: pub(m) });
+      /* Owner, 22 December 2026: the About of a member. For FTM staff it also carries the way into
+         that client's page in the console, so a name on the leaderboard is one tap from their file.
+         It is never the balance, for staff or anyone: that lives in the console, behind a role. */
+      const out = { ok: true, member: pub(m) };
+      if (['owner', 'staff'].indexOf(await StaffLib.role(admin, user)) !== -1) {
+        const uid = idx.members[m].u || null;
+        if (uid) { try { const g = await admin.auth.admin.getUserById(uid); if (g && g.data && g.data.user) out.staff_email = g.data.user.email || ''; } catch (e) { console.error('about uid', e.message); } }
+        if (!out.staff_email) { try { out.staff_email = await emailOfMid(admin, m); } catch (e) { console.error('about scan', e.message); } }
+      }
+      return res.status(200).json(out);
     }
 
     if (['feed', 'post', 'like', 'comment', 'delpost', 'delcomment', 'pin', 'notifs', 'vote', 'bookmark', 'edit', 'clike', 'trending'].indexOf(action) !== -1) {

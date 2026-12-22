@@ -5,7 +5,7 @@
     renew:{subject:'Your FTM plan ends soon',title:'Keep FTM MACHINE trading for you',text:'Your FTM plan ends soon. Renew now so copying continues without a pause.\n\nYour figures, history and leaderboard place stay exactly as they are.',button:'Renew my plan',link:'https://www.ftmwealthnation.com/?open=accounts'},
     welcome:{subject:'Welcome to FTM',title:'Welcome to FTM',text:'Thank you for joining FTM. Your client area is ready.\n\nIf you need anything, just reply to this email.',button:'Open my client area',link:'https://www.ftmwealthnation.com/'}
   };
-  var who=null, nav=null, view=null, D=null, FX=null, SEAT=null, SEATED=false, tab='board', acctFilter='', acctStatus='', ROLE='staff', PERMS=[]; function CAN(p){ return ROLE==='owner'||PERMS.indexOf(p)!==-1; }
+  var who=null, nav=null, view=null, D=null, FX=null, SEAT=null, SEATED=false, tab=(function(){ var t=null; try{ t=sessionStorage.getItem('ftm_staff_tab'); }catch(e){} return /^[a-z]{3,12}$/.test(t||'')?t:'board'; })(), acctFilter='', acctStatus='', ROLE='staff', PERMS=[]; function CAN(p){ return ROLE==='owner'||PERMS.indexOf(p)!==-1; }
   function F(){ return window.FTM||{}; }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function $(s){ return view.querySelector(s); }
@@ -94,7 +94,7 @@
     el.addEventListener('scroll',function(){ if(want!=null&&Math.abs(el.scrollLeft-want)>1.5){ want=null; if(hold!==Infinity) pause(3000); } },{passive:true});
     (function tick(t){ requestAnimationFrame(tick); var dt=Math.min(48,t-last); last=t; if(!el.offsetParent||el.offsetHeight>el.offsetWidth) return; var max=el.scrollWidth-el.clientWidth; if(max<6||Date.now()<hold) return;
       if(pos==null||want==null) pos=el.scrollLeft; pos+=dir*dt*SPEED; if(pos>=max){ pos=max; dir=-1; pause(REST); } else if(pos<=0){ pos=0; dir=1; pause(REST); } want=Math.round(pos); el.scrollLeft=want; })(0); }
-  function go(t){ if(t==='letter') t='messages'; tab=t; view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
+  function go(t){ if(t==='letter') t='messages'; tab=t; try{ sessionStorage.setItem('ftm_staff_tab',t); }catch(e){} view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
     view.querySelectorAll('.stf-pane').forEach(function(p){ p.hidden=p.dataset.p!==t; });
     if(t==='board'||t==='problems'||t==='accounts'){ if(!D) load(false); else render(); }
     if(t==='health') health(); if(t==='tech') techLoad(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
@@ -1627,6 +1627,9 @@
     C({op:'check'}).then(function(j){ if(j.staff&&who===e){ ROLE=j.role||'staff'; PERMS=j.perms||[]; build(); } }).catch(function(){}); }
   setInterval(tick,2500); setTimeout(tick,600);
   function pulse(){ if(!nav||document.hidden||!F().navSignal) return; S({op:'pulse'}).then(function(j){ if(!j) return; if(j.sig) F().navSignal('staff',j.sig); if(!D&&typeof j.attention==='number') marks(j.attention); }).catch(function(){}); }
+  /* Owner, 22 December 2026: from a member's About in FTM Community, a staff member lands on that
+     client's own page here, with the rights their seat already gives them and nothing more. */
+  window.FTM=window.FTM||{}; window.FTM.staffLookup=function(q){ var n=0; (function wait(){ if(view){ lookup(q); return; } if(n++<20) setTimeout(wait,150); })(); };
   setTimeout(pulse,5000); setInterval(pulse,60000);
   setInterval(function(){ if(view&&!view.hidden&&tab==='board'&&D&&Date.now()-Date.parse(D.at)>5*60e3) load(false); },60000);
 })();

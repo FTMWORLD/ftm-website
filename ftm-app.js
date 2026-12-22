@@ -802,7 +802,11 @@
       if(wish==='invest') FTM.openArea('invest');
       else if(products && products.length) FTM.openArea(products[0]);
       else FTM.openArea('auto');
-      if(FTM.showView && !wish && !(products && products[0]==='invest')) FTM.showView('metrics');
+      /* Owner, 22 December 2026: a refresh must leave a member where they were, not throw them back
+         to the dashboard. The section they were reading is remembered for this browser tab only. */
+      var held=null; try{ held=sessionStorage.getItem('ftm_view'); }catch(e){}
+      if(!/^(metrics|perf|calendar|board|community|aff|prop|kyc|port|earn|accounts|sessions|charts|staff)$/.test(held||'')) held=null;
+      if(FTM.showView && !wish && !(products && products[0]==='invest')) FTM.showView(held||'metrics');
       if(FTM.showView && wish && /^(perf|calendar|board|community|aff|prop|shares|kyc|port|earn|accounts|sessions)$/.test(wish)) setTimeout(function(){ FTM.showView(wish); try{ sessionStorage.removeItem('ftm_open'); }catch(e){} },240);
       if(first) toast('Password set. Use it next time you log in. You can change it any time with Change password.');
       if(LIVE && products && products.length && !window.__ftmWelcomed && window.FTM.auth && window.FTM.auth.getAccessToken){
@@ -3369,6 +3373,7 @@
     var VIEW_ORDER=['metrics','accounts','perf','calendar','sessions','board','community','charts'];
     function show(name){
       if(name==='shares'){ if(window.FTM&&FTM.openShares) FTM.openShares(); return; }
+      try{ sessionStorage.setItem('ftm_view',name); }catch(e){}
       header(name);
 
       if(name==='metrics'){
@@ -3540,8 +3545,10 @@
       if(!LIVE()) return Promise.resolve();
       if(CM.ensure) CM.ensure();
       return Promise.all([full||!CM.loaded?capi('me'):null, full||!CM.loaded||Date.now()-CM.last>8000?capi('members'):null, capi('threads')]).then(function(r){
-        if(r[0]){ var me=r[0]; CM.paid=!!me.paid; CM.loaded=true; if(F.notifBadge) F.notifBadge(me.notif_unread||0); var ft=document.querySelector('.ctab[data-tab="feed"]'); if(ft&&!ft.hidden&&F.feedLoad) setTimeout(function(){ F.feedLoad(false); },0); P.handle=me.profile.nickname||''; P.bio=me.profile.bio||''; P.visible=!!me.profile.visible; P.country=me.profile.country||''; P.flag=flagOf(P.country); P.followers=me.followers||0; P.av=me.profile.av||null; CM.mid=me.mid; CM.em=(F.session&&F.session.email)||''; sbAv(); var cs=el('cCountrySel'); if(cs && document.activeElement!==cs) cs.value=P.country||''; P.blocked=(me.blocked||[]).map(function(b){return b.mid;}); CM.blockedNames={}; (me.blocked||[]).forEach(function(b){ CM.blockedNames[b.mid]=b.nickname; });
-          if(document.activeElement!==el('cName')) el('cName').value=P.handle; if(document.activeElement!==el('cBio')) el('cBio').value=P.bio; syncToggle(); }
+        if(r[0]){ var me=r[0]; CM.paid=!!me.paid; CM.staff=!!me.staff; CM.loaded=true; if(F.notifBadge) F.notifBadge(me.notif_unread||0); var ft=document.querySelector('.ctab[data-tab="feed"]'); if(ft&&!ft.hidden&&F.feedLoad) setTimeout(function(){ F.feedLoad(false); },0); P.handle=me.profile.nickname||''; P.bio=me.profile.bio||''; P.visible=!!me.profile.visible; P.country=me.profile.country||''; P.flag=flagOf(P.country); P.followers=me.followers||0; P.av=me.profile.av||null; CM.mid=me.mid; CM.em=(F.session&&F.session.email)||''; sbAv(); var cs=el('cCountrySel'); if(cs && document.activeElement!==cs) cs.value=P.country||''; P.blocked=(me.blocked||[]).map(function(b){return b.mid;}); CM.blockedNames={}; (me.blocked||[]).forEach(function(b){ CM.blockedNames[b.mid]=b.nickname; });
+          if(document.activeElement!==el('cName')) el('cName').value=P.handle; if(document.activeElement!==el('cBio')) el('cBio').value=P.bio;
+          ['cRisk','cLink','cReach'].forEach(function(k){ var f=el(k), v=me.profile[k==='cRisk'?'risk':k==='cLink'?'link':'reach']||''; if(f&&document.activeElement!==f) f.value=v; });
+          syncToggle(); }
         if(r[1]){ CM.last=Date.now(); M.length=0; r[1].members.forEach(function(x){ M.push({id:x.mid,lb:x.lb||null,name:x.nickname,country:x.country||'',flag:flagOf(x.country),bio:x.bio||'',gain:null,following:!!x.following,followers:x.followers||0,followingCount:x.following_count||0,followsYou:!!x.follows_you,av:x.av||null,sub:!!x.sub,seen:x.seen||null,since:x.since||null,posts:x.posts||0}); }); }
         var keep={}; T.forEach(function(t){ keep[t.id]=t; }); T.length=0; r[2].threads.forEach(function(t){ var o=keep[t.mid]||{id:t.mid,msgs:[]}; o.name=t.nickname; o.av=t.av||null; o.seen=t.seen||null; o.last=t.last; o.unread=t.unread; o.pending=false; T.push(o); });
         Object.keys(keep).forEach(function(k){ if(!T.some(function(t){return t.id===k;}) && keep[k].pending) T.unshift(keep[k]); });
@@ -4043,9 +4050,40 @@
       el('pkStats').innerHTML='<div><b>'+(x.followers||0)+'</b><span>'+esc(tr2('followers'))+'</span></div><div><b>'+(x.followingCount||0)+'</b><span>'+esc(tr2('following'))+'</span></div><div><b>'+esc(since)+'</b><span>'+esc(tr2('Member since'))+'</span></div>'; el('pkStats').insertAdjacentHTML('afterbegin','<div class="pk-posts" role="button" tabindex="0"><b>'+(x.posts||0)+'</b><span>'+esc(tr2('Posts'))+'</span></div>');
       var f=el('pkFollow'); f.textContent=tr2(x.following?'Following':'Follow'); f.className='follow'+(x.following?' on':'');
       el('pkMenu').hidden=true;
+      renderAbout(x);
     }
-    function openPeek(id){ if(!id||blocked(id)) return; pkId=id; if(CM.emoClose) CM.emoClose(); if(!member(id)) return; renderPeek(); el('cPeek').hidden=false; el('pkX').focus({preventScroll:true});
-      if(LIVE()) capi('profile',{mid:id}).then(function(j){ var m=j.member, x=member(id); if(!m||!x) return; Object.assign(x,{name:m.nickname,country:m.country||'',flag:flagOf(m.country),bio:m.bio||'',av:m.av||null,sub:!!m.sub,seen:m.seen||null,since:m.since||null,following:!!m.following,followsYou:!!m.follows_you,followers:m.followers||0,followingCount:m.following_count||0,posts:m.posts||0});
+    /* Owner, 22 December 2026: an About beside Posts, the way Facebook has it. It carries only what
+       this member chose to show plus what FTM may say of itself (their profit as a percentage, their
+       place on the leaderboard). A balance is never on it, for staff or for anyone else. */
+    function renderAbout(x){
+      var box=el('pkAbout'); if(!box) return;
+      var rows=[], g=null;
+      try{ g=memGain(x); }catch(e){ g=null; }
+      if(x.country) rows.push([tr2('From'), esc(countryName(x.country)||x.country)+' <span class="lb-flag">'+flagTxt(x.country)+'</span>']);
+      var since=''; try{ since=x.since?new Date(x.since).toLocaleDateString(LNG(),{month:'long',year:'numeric'}):''; }catch(e){ since=''; }
+      if(since) rows.push([tr2('With FTM since'), esc(since)]);
+      if(typeof g==='number'&&isFinite(g)) rows.push([tr2('Profit so far'), (g>=0?'+':'')+g.toFixed(2)+'%']);
+      if(x.risk) rows.push([tr2('Risk profile'), esc(tr2(x.risk))]);
+      var be=F.boardEntry?F.boardEntry(x.name):null;
+      if(be&&be.rank) rows.push([tr2('Leaderboard'), '#'+be.rank]);
+      if(x.reach) rows.push([tr2('Reach them'), esc(x.reach)]);
+      if(x.link) rows.push([tr2('Link'), '<a href="'+esc(x.link)+'" target="_blank" rel="noopener nofollow">'+esc(String(x.link).replace(/^https?:\/\//,'').slice(0,42))+'</a>']);
+      if(x.bio) rows.push([tr2('About'), esc(x.bio)]);
+      var html=rows.map(function(r){ return '<div class="pk-ab"><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></div>'; }).join('');
+      if(!html) html='<div class="pk-ab pk-note">'+esc(tr2('This member has not shared anything else yet.'))+'</div>';
+      if(CM.staff&&x.email) html+='<button type="button" class="pk-staff" id="pkStaff" data-mail="'+esc(x.email)+'">'+esc(tr2('Open in FTM staff'))+'</button>';
+      box.innerHTML=html;
+    }
+    function pkSeg(which){
+      var a=el('pkSegAbout'), p=el('pkSegPosts'), box=el('pkAbout');
+      if(!a||!p||!box) return;
+      var on=which==='about';
+      box.hidden=!on; a.classList.toggle('on',on); p.classList.toggle('on',!on);
+      a.setAttribute('aria-selected',on?'true':'false'); p.setAttribute('aria-selected',on?'false':'true');
+      el('pkBio').hidden=on; el('pkStats').hidden=on;
+    }
+    function openPeek(id){ if(!id||blocked(id)) return; pkId=id; if(CM.emoClose) CM.emoClose(); if(!member(id)) return; pkSeg('posts'); renderPeek(); el('cPeek').hidden=false; el('pkX').focus({preventScroll:true});
+      if(LIVE()) capi('profile',{mid:id}).then(function(j){ var m=j.member, x=member(id); if(!m||!x) return; Object.assign(x,{name:m.nickname,country:m.country||'',flag:flagOf(m.country),bio:m.bio||'',av:m.av||null,sub:!!m.sub,seen:m.seen||null,since:m.since||null,following:!!m.following,followsYou:!!m.follows_you,followers:m.followers||0,followingCount:m.following_count||0,posts:m.posts||0,risk:m.risk||'',link:m.link||'',reach:m.reach||'',email:j.staff_email||''});
         if(!M.some(function(q){return q.id===id;})){ CM.extra=CM.extra||{}; CM.extra[id]=x; } if(pkId===id) renderPeek(); }).catch(function(){}); }
     F.openPeek=openPeek;
     function cmToast(msg){ var t=document.createElement('div'); t.className='ftm-toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){ t.style.transition='opacity .4s'; t.style.opacity='0'; setTimeout(function(){ t.remove(); },450); },4200); }
@@ -4063,6 +4101,13 @@
     el('pkX').addEventListener('click',closePeek);
     el('cPeek').addEventListener('click',function(e){ if(e.target===this) closePeek(); });
     el('pkStats').addEventListener('click',function(e){ if(!e.target.closest('.pk-posts')||!pkId) return; var x=member(pkId); closePeek(); F.feedScope(pkId, x?x.name:''); });
+    el('pkSegAbout').addEventListener('click',function(){ pkSeg('about'); });
+    el('pkSegPosts').addEventListener('click',function(){ if(el('pkAbout').hidden&&pkId){ var x=member(pkId); closePeek(); F.feedScope(pkId, x?x.name:''); return; } pkSeg('posts'); });
+    el('pkAbout').addEventListener('click',function(e){
+      var b=e.target.closest('#pkStaff'); if(!b) return;
+      var mail=b.getAttribute('data-mail')||''; closePeek();
+      F.showView('staff'); if(F.staffLookup&&mail) setTimeout(function(){ F.staffLookup(mail); },260);
+    });
     el('pkMore').addEventListener('click',function(){ var m=el('pkMenu'); m.hidden=!m.hidden; });
     el('pkMenu').addEventListener('click',function(e){ var b=e.target.closest('[data-pk]'); if(!b||!pkId) return; var id=pkId; closePeek(); if(b.dataset.pk==='report') openReport(id); else doBlock(id); });
     el('pkFollow').addEventListener('click',function(){ var x=member(pkId); if(!x) return; x.following=!x.following; x.followers=Math.max(0,(x.followers||0)+(x.following?1:-1)); renderPeek(); renderMembers(); renderOverview(); if(LIVE()) capi(x.following?'follow':'unfollow',{mid:x.id}).then(function(){ liveLoad(true); }).catch(function(){}); });
@@ -4218,7 +4263,7 @@
     el('cSave').addEventListener('click',function(){
       if(LIVE()){ var sv=el('cSaved'), btn=this; btn.disabled=true; sv.textContent=tr2('Saving…'); sv.style.color='#5b6378'; sv.hidden=false;
         var ctry=(el('cCountrySel')||{}).value||''; P.country=ctry; P.flag=flagOf(ctry);
-        capi('save',{nickname:el('cName').value.trim(), bio:el('cBio').value.trim(), country:ctry, visible:P.visible}).then(function(j){ btn.disabled=false; P.handle=j.profile.nickname; P.bio=j.profile.bio; sv.textContent=tr2('Saved.'); sv.style.color='#1f8a5b'; sv.hidden=false; renderOverview(); liveLoad(true); setTimeout(function(){ sv.hidden=true; },2600); })
+        capi('save',{nickname:el('cName').value.trim(), bio:el('cBio').value.trim(), country:ctry, visible:P.visible, risk:(el('cRisk')||{}).value||'', link:((el('cLink')||{}).value||'').trim(), reach:((el('cReach')||{}).value||'').trim()}).then(function(j){ btn.disabled=false; P.handle=j.profile.nickname; P.bio=j.profile.bio; sv.textContent=tr2('Saved.'); sv.style.color='#1f8a5b'; sv.hidden=false; renderOverview(); liveLoad(true); setTimeout(function(){ sv.hidden=true; },2600); })
           .catch(function(e){ btn.disabled=false; sv.textContent=cerr(e); sv.style.color='#c81e2b'; sv.hidden=false; });
         return; }
       P.handle=el('cName').value.trim()||P.handle;

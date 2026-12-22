@@ -58,36 +58,81 @@
     return out;
   }
 
+  /* A person typing "market" means the word, not the letters: a match counts only where the word
+     starts. Without this, "all" found "small", "wallet" and "finally", and the real place was
+     buried under them. */
+  function wordAt(hay, w) {
+    var at = hay.indexOf(w);
+    while (at > -1) {
+      if (at === 0 || !/[a-z0-9]/.test(hay.charAt(at - 1))) return at;
+      at = hay.indexOf(w, at + 1);
+    }
+    return -1;
+  }
+
   function search(q) {
     q = fold(q).replace(/\s+/g, ' ').trim();
-    if (!q || !idx) return [];
-    var words = q.split(' ').filter(Boolean);
+    if (q.length < 2 || !idx) return [];
+    var words = q.split(' ').filter(function (w) { return w.length > 1; });
+    if (!words.length) words = [q];
     var alias = dict ? aliases(q) : [];
+    var here = location.pathname === '/index.html' ? '/' : location.pathname;
+    var all = idx.concat(appPlaces());
     var res = [];
-    for (var i = 0; i < idx.length; i++) {
-      var r = idx[i];
-      var t = fold(r.t), x = fold(r.x), both = t + ' ' + x;
-      var score = 0, all = true;
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i];
+      var t = fold(r.t), x = fold(r.x || ''), both = t + ' ' + x;
+      var score = 0, every = true;
       for (var w = 0; w < words.length; w++) {
         var ww = words[w];
-        if (t.indexOf(ww) > -1) score += 24;
-        else if (x.indexOf(ww) > -1) score += 7;
-        else { all = false; }
+        if (wordAt(t, ww) > -1) score += 30;
+        else if (wordAt(x, ww) > -1) score += 8;
+        else { every = false; }
       }
-      if (!all && alias.length) {
+      if (!every && alias.length) {
         for (var a = 0; a < alias.length; a++) {
-          if (alias[a] && both.indexOf(alias[a]) > -1) { all = true; score += 5; break; }
+          if (alias[a] && wordAt(both, alias[a]) > -1) { every = true; score += 7; break; }
         }
       }
-      if (!all) continue;
-      if (t.indexOf(q) > -1) score += 40;
-      if (fold(r.t) === q) score += 60;
-      if (x.indexOf(q) > -1) score += 10;
-      if (r.p === location.pathname || (r.p === '/' && location.pathname === '/index.html')) score += 3;
+      if (!every) continue;
+      if (t === q) score += 90;
+      if (t.indexOf(q) === 0) score += 50;
+      else if (wordAt(t, q) > -1) score += 30;
+      if (wordAt(x, q) > -1) score += 12;
+      if (r.v) score += 26;
+      if (r.p === here) score += 6;
+      if (t.length < 46) score += 4;
       res.push({ r: r, s: score });
     }
     res.sort(function (a, b) { return b.s - a.s; });
-    return res.slice(0, 40).map(function (o) { return o.r; });
+    /* The same heading can sit in the index twice; a visitor should read it once. */
+    var seen = {}, perPage = {}, out = [];
+    for (var k = 0; k < res.length && out.length < 24; k++) {
+      var y = res[k].r, key = y.p + '|' + (y.a || '') + '|' + fold(y.t);
+      if (seen[key]) continue;
+      seen[key] = 1;
+      perPage[y.n] = (perPage[y.n] || 0) + 1;
+      if (perPage[y.n] > 6) continue;
+      out.push(y);
+    }
+    return out;
+  }
+
+  /* Inside the client area the places a member wants are their own sections, and the menu already
+     lists exactly the ones this member has. Reading it means a new section is searchable the day
+     it is built, with no second list to keep in step. */
+  function appPlaces() {
+    var app = D.getElementById('appView');
+    if (!app || app.hidden) return [];
+    var out = [];
+    var items = app.querySelectorAll('.app-nav-item[data-view]');
+    for (var i = 0; i < items.length; i++) {
+      var b = items[i], s = b.querySelector('span');
+      var t = s ? s.textContent.trim() : '';
+      if (!t || b.closest('[hidden]')) continue;
+      out.push({ p: location.pathname, n: 'Your account', a: '', t: t, x: '', v: b.getAttribute('data-view') });
+    }
+    return out;
   }
 
   function mark(text, q) {
@@ -203,14 +248,33 @@
     order.forEach(function (name) {
       html += '<p class="srch-page">' + esc(tr(name)) + ' <i>' + byPage[name].length + '</i></p>';
       byPage[name].forEach(function (r) {
-        var href = r.p + (r.a ? '#' + r.a : '');
+        var href = r.v ? '#' + r.v : r.p + (r.a ? '#' + r.a : '');
         html += '<a class="srch-hit' + (r.k === 'faq' ? ' srch-ans' : '') + '" href="' + esc(href) + '"' +
-          (r.k === 'faq' ? ' data-faq="' + esc(r.a) + '"' : '') + '>' +
+          (r.k === 'faq' ? ' data-faq="' + esc(r.a) + '"' : '') +
+          (r.v ? ' data-view="' + esc(r.v) + '"' : '') +
+          (!r.v && r.a ? ' data-at="' + esc(r.a) + '" data-page="' + esc(r.p) + '"' : '') + '>' +
           '<b>' + mark(tr(r.t), q) + '</b>' +
           '<span>' + mark(snippet(r, q), q) + '</span></a>';
       });
     });
     res.innerHTML = html;
+    /* The first place is already chosen, so Enter goes straight there. */
+    cur = 0;
+    var first = res.querySelector('.srch-hit');
+    if (first) first.classList.add('on');
+  }
+
+  /* Landing on the place itself, not near it: the panel closes, the page glides to the section and
+     it carries a gold ring for a moment, so the eye finds what was searched for. */
+  function goTo(id) {
+    var el = id && D.getElementById(id);
+    if (!el) return false;
+    close();
+    try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    el.classList.add('srch-found');
+    setTimeout(function () { el.classList.remove('srch-found'); }, 2600);
+    return true;
   }
 
   function open() {
@@ -252,8 +316,76 @@
   D.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest('.js-search')) { e.preventDefault(); open(); return; }
+    if (t.closest('.js-top')) { e.preventDefault(); toTop(); return; }
     var a = t.closest('.srch-ans');
-    if (a && a.getAttribute('data-faq')) { e.preventDefault(); openAnswer(a.getAttribute('data-faq')); }
+    if (a && a.getAttribute('data-faq')) { e.preventDefault(); openAnswer(a.getAttribute('data-faq')); return; }
+    var v = t.closest('[data-view]');
+    if (v && v.classList.contains('srch-hit')) {
+      e.preventDefault(); close();
+      if (W.FTM && W.FTM.showView) { W.FTM.showView(v.getAttribute('data-view')); try { W.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { W.scrollTo(0, 0); } }
+      return;
+    }
+    var h = t.closest('.srch-hit[data-at]');
+    if (h) {
+      var page = h.getAttribute('data-page'), at = h.getAttribute('data-at');
+      var here = location.pathname === '/index.html' ? '/' : location.pathname;
+      if (page === here && goTo(at)) e.preventDefault();
+    }
+  });
+
+  /* Owner, 22 December 2026: on a phone you scroll a long way down and then have to scroll all the
+     way back. One tap instead, from a small arrow that only appears once there is something to go
+     back up to. */
+  function toTop() {
+    try { W.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { W.scrollTo(0, 0); }
+    var app = D.getElementById('appView');
+    if (app && !app.hidden) { var b = app.querySelector('.app-body'); if (b && b.scrollTop) { try { b.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { b.scrollTop = 0; } } }
+  }
+
+  /* The two buttons that must be reachable from anywhere live in one place on every page: the
+     corner that already holds support and sound. Built here, so all four pages carry the same one. */
+  function corner() {
+    var host = D.querySelector('.float-support') || D.body;
+    if (D.getElementById('srchTop')) return;
+    var css = D.createElement('style');
+    css.textContent =
+      '.srch-corner{display:flex;flex-direction:column;align-items:flex-end;gap:10px;order:-1}' +
+      '.srch-corner button{border:1px solid rgba(255,255,255,.18);background:#152a7a;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(5,10,35,.7);transition:transform .18s,opacity .25s,background .18s}' +
+      '.srch-corner button:hover{background:#1e3a9e;transform:translateY(-2px)}' +
+      '.srch-corner button svg{width:20px;height:20px}' +
+      '.js-top{width:42px;height:42px;opacity:0;transform:translateY(10px);pointer-events:none}' +
+      '.js-top.on{opacity:1;transform:none;pointer-events:auto}' +
+      '.srch-corner .js-search{width:46px;height:46px;border-color:rgba(212,175,55,.5);background:#0B1440;color:#D4AF37}' +
+      '.srch-corner .js-search:hover{background:#152a7a;color:#E3B62F}' +
+      '.srch-found{animation:srchRing 2.4s ease-out}' +
+      '@keyframes srchRing{0%,70%{box-shadow:0 0 0 3px rgba(212,175,55,.55)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}' +
+      '@media (max-width:520px){.srch-corner{gap:8px}.srch-corner .js-search{width:42px;height:42px}.js-top{width:38px;height:38px}}' +
+      '@media (prefers-reduced-motion:reduce){.srch-corner button{transition:none}.srch-found{animation:none;box-shadow:0 0 0 3px rgba(212,175,55,.55)}}';
+    D.head.appendChild(css);
+    var box = D.createElement('div');
+    box.className = 'srch-corner';
+    box.innerHTML =
+      '<button type="button" class="js-top" id="srchTop" aria-label="' + esc(tr('Back to the top')) + '" title="' + esc(tr('Back to the top')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg></button>' +
+      '<button type="button" class="js-search" aria-label="' + esc(tr('Search FTM')) + '" title="' + esc(tr('Search FTM')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>';
+    host.insertBefore(box, host.firstChild);
+    var up = D.getElementById('srchTop'), ticking = false;
+    function spy() {
+      ticking = false;
+      var app = D.getElementById('appView'), body = app && !app.hidden ? app.querySelector('.app-body') : null;
+      var y = Math.max(W.pageYOffset || 0, body ? body.scrollTop : 0);
+      up.classList.toggle('on', y > 600);
+    }
+    W.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    D.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, true);
+    spy();
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', corner); else corner();
+
+  /* The list is fetched the moment a finger is on the button, so the first letter already has it. */
+  ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) {
+    D.addEventListener(ev, function (e) {
+      if (e.target && e.target.closest && e.target.closest('.js-search')) load();
+    }, { passive: true, capture: true });
   });
 
   /* Arriving from another page with /#faq7 in the address: open that answer once the FAQ is there. */
