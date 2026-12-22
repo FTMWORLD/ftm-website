@@ -220,7 +220,7 @@
   {
    "id": "f38",
    "fact": "FTM MACHINE works both ways: All in one Growth took 5,003 buy trades and 3,569 sell trades, so it can earn when prices rise and when they fall.",
-   "figure": "5,003 buys · 3,569 sells",
+   "figure": "5,003 buys \u00b7 3,569 sells",
    "source": "performance.html, SA['10000'].g2.buys / sells (All in one ($10,000 account, Growth)): buys [5003,50.3], sells [3569,45.3] (count, win %)."
   },
   {
@@ -566,6 +566,12 @@
    "id": "f31",
    "angle": "USD/JPY won 52.2% of 1,271 trades, just over half is enough with fixed rules",
    "file": "social/posts/v2/vid-2026-12-22-2030.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "id": "f06",
+   "angle": "story 10:30 (moved to 13:30): every month of 2026 so far in profit",
+   "file": "story-2026-12-22-1030.mp4"
   }
  ]
 }
