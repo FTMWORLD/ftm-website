@@ -114,7 +114,9 @@
   }
 
   function snippet(r, q) {
-    var x = r.x || '';
+    /* An answer's text is a dictionary key of its own, so a visitor reading FTM in their language is
+       shown the answer in that language, not the English one. */
+    var x = r.k === 'faq' ? tr(r.x || '') : (r.x || '');
     if (!x) return '';
     var at = fold(x).indexOf(fold(q).split(' ')[0]);
     if (at < 0) at = 0;
@@ -202,7 +204,8 @@
       html += '<p class="srch-page">' + esc(tr(name)) + ' <i>' + byPage[name].length + '</i></p>';
       byPage[name].forEach(function (r) {
         var href = r.p + (r.a ? '#' + r.a : '');
-        html += '<a class="srch-hit" href="' + esc(href) + '">' +
+        html += '<a class="srch-hit' + (r.k === 'faq' ? ' srch-ans' : '') + '" href="' + esc(href) + '"' +
+          (r.k === 'faq' ? ' data-faq="' + esc(r.a) + '"' : '') + '>' +
           '<b>' + mark(tr(r.t), q) + '</b>' +
           '<span>' + mark(snippet(r, q), q) + '</span></a>';
       });
@@ -228,10 +231,36 @@
     var o = D.querySelector('.js-search'); if (o && o.focus) o.focus();
   }
 
+  /* An answer lives inside the FAQ dialog, so a plain #anchor would land on something hidden. The
+     result opens the dialog, opens that question and scrolls to it, which is what the visitor asked
+     for: the answer, not the page it is on. From another page it carries the question in the link. */
+  function openAnswer(id) {
+    var d = D.getElementById(id);
+    if (!d) { location.href = '/#' + id; return false; }
+    close();
+    var o = D.querySelector('.js-faq');
+    if (o) o.click();
+    setTimeout(function () {
+      d.open = true;
+      try { d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { d.scrollIntoView(); }
+      d.classList.add('srch-found');
+      setTimeout(function () { d.classList.remove('srch-found'); }, 2600);
+    }, 90);
+    return true;
+  }
+
   D.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
-    if (t.closest('.js-search')) { e.preventDefault(); open(); }
+    if (t.closest('.js-search')) { e.preventDefault(); open(); return; }
+    var a = t.closest('.srch-ans');
+    if (a && a.getAttribute('data-faq')) { e.preventDefault(); openAnswer(a.getAttribute('data-faq')); }
   });
+
+  /* Arriving from another page with /#faq7 in the address: open that answer once the FAQ is there. */
+  if (/^#faq\d+$/.test(location.hash)) {
+    var want = location.hash.slice(1);
+    W.addEventListener('load', function () { setTimeout(function () { openAnswer(want); }, 300); });
+  }
   D.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { close(); return; }
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); open(); }

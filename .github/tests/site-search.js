@@ -77,6 +77,64 @@ const say = (ok, m) => { if (!ok) fail++; console.log((ok ? 'ok   ' : 'BAD  ') +
   say(errs.length === 0, 'laptop: no script errors' + (errs.length ? ' -> ' + errs[0] : ''));
   await ctx.close();
 
+  // --- an answer is a place of its own: the FAQ questions a hesitant visitor really looks for
+  ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  p = await ctx.newPage();
+  const aerr = [];
+  p.on('pageerror', e => aerr.push(String(e)));
+  await p.goto(BASE + '/', { waitUntil: 'load' });
+  await p.waitForTimeout(1200);
+  say(idx.filter(r => r.k === 'faq').length >= 10,
+    'the answers are indexed (' + idx.filter(r => r.k === 'faq').length + ' questions)');
+  await p.evaluate(() => window.FTM_openSearch());
+  await p.waitForTimeout(400);
+  await p.fill('#srchInput', 'stop any time');
+  await p.waitForTimeout(700);
+  const ansHit = await p.$('#srchRes .srch-ans');
+  say(!!ansHit, 'an answer is offered for "stop any time"');
+  if (ansHit) {
+    const qid = await ansHit.getAttribute('data-faq');
+    await ansHit.click();
+    await p.waitForTimeout(1200);
+    const st = await p.evaluate(id => {
+      const d = document.getElementById(id), v = document.getElementById('faqView');
+      const r = d ? d.getBoundingClientRect() : null;
+      return { open: !!(d && d.open), faq: !!(v && !v.hidden), ring: !!(d && d.classList.contains('srch-found')),
+               closed: document.getElementById('srchPanel').hidden,
+               seen: !!(r && r.top > -10 && r.top < window.innerHeight),
+               text: d ? d.textContent : '' };
+    }, qid);
+    say(st.faq && st.open, 'tapping it opens the FAQ at that question');
+    say(st.ring && st.seen, 'the answer is on screen and ringed');
+    say(st.closed, 'the search panel steps out of the way');
+    say(/pause|stop/i.test(st.text), 'and the answer really answers it');
+  }
+  say(aerr.length === 0, 'no script errors on the answer path' + (aerr.length ? ' -> ' + aerr[0] : ''));
+  await ctx.close();
+
+  // from another page the question travels in the address
+  ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  p = await ctx.newPage();
+  await p.goto(BASE + '/terms.html', { waitUntil: 'load' });
+  await p.waitForTimeout(1200);
+  await p.evaluate(() => window.FTM_openSearch());
+  await p.waitForTimeout(400);
+  await p.fill('#srchInput', 'refund');
+  await p.waitForTimeout(700);
+  const far = await p.$('#srchRes .srch-ans');
+  say(!!far, 'the answers are offered from the other pages too');
+  if (far) {
+    await far.click();
+    await p.waitForTimeout(3500);
+    const landed = await p.evaluate(() => {
+      const id = location.hash.slice(1), d = document.getElementById(id);
+      return { hash: location.hash, open: !!(d && d.open) };
+    });
+    say(/^#faq\d+$/.test(landed.hash) && landed.open,
+      'it carries the question home and opens it on arrival (' + landed.hash + ')');
+  }
+  await ctx.close();
+
   // --- the phone, inside the menu
   ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   p = await ctx.newPage();

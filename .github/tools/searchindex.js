@@ -79,6 +79,17 @@ const MINTEXT = 12;      // a place with less than this says nothing
         }
         res.push({ t: title, x: clean(text).slice(0, lim), a: anchorOf(h) });
       }
+      // The questions and answers are the places a hesitant visitor really looks for: what it costs,
+      // where the money is, whether they can stop. They live in <details> panels inside the FAQ
+      // dialog, which no heading walk reaches, so each one is collected as a place of its own.
+      [].slice.call(document.querySelectorAll('details.faq-q')).forEach(function (d) {
+        const q = d.querySelector('summary'), a = d.querySelector('p');
+        if (!q || !d.id) return;
+        const title = clean(q.textContent);
+        if (!title) return;
+        res.push({ t: title, x: clean(a ? a.textContent : '').slice(0, lim), a: d.id, k: 'faq' });
+      });
+
       return res;
     }, MAXTEXT);
 
@@ -89,7 +100,8 @@ const MINTEXT = 12;      // a place with less than this says nothing
       seen.add(key);
       if (!r.t) continue;
       if (r.x.length < MINTEXT && r.t.length < 6) continue;
-      out.push({ p: page.p, n: page.name, a: r.a, t: r.t, x: r.x });
+      out.push(r.k ? { p: page.p, n: page.name, a: r.a, t: r.t, x: r.x, k: r.k }
+                    : { p: page.p, n: page.name, a: r.a, t: r.t, x: r.x });
     }
     await ctx.close();
   }

@@ -1637,6 +1637,33 @@ element thousands of pixels below the fold — the test now re-scrolls until the
 really on screen. And several of these classes have a hidden twin inside the phone menu, so
 anything that measures them has to filter on `offsetParent` first.
 
+## 22 December 2026, early - the search found pages but not answers
+
+**What was wrong.** The search shipped a few hours earlier indexed headings only, because the builder
+walked `h1,h2,h3`. The twelve questions that actually stand between a visitor and a payment - what it
+costs, whether FTM takes a share, hidden fees, where the money is, whether they can stop, whether
+anything must be installed, guarantees, refunds - live in `<details>` panels inside the FAQ dialog, and
+no heading walk reaches them. A stranger typing "refund" or "can I stop" was shown the terms page
+instead of the one sentence that answers them.
+
+**What was built.** Each question has a stable id (`faq1`...`faq12`); the builder collects it with its
+answer as a place of its own (240 places now, up from 228); and a result tagged as an answer does not
+jump to a hidden anchor - it closes the search, opens the FAQ, expands that question, scrolls it into
+view and rings it in gold. From the terms or privacy page the question travels in the address
+(`/#faq11`) and opens on arrival.
+
+**In every language.** The questions and the answers were already keys in all 50 dictionaries, so the
+answer is shown in the visitor's own language: typing "aufhoeren" in German returns "Kann ich jederzeit
+pausieren oder aufhoeren?" with the German answer under it.
+
+**Measured by** sign-ups after a search (the console's sources), and by how often an answer result is
+the one tapped. Guard: the answer path is now part of `.github/tests/site-search.js`.
+
+**Checked and discarded on the way.** A slow-phone measurement showed the Supabase library fetched
+twice; on the live site it is fetched once - the duplicate was the local test server sending no cache
+headers, so the preload could not be reused. Splitting the client-area CSS out of the document was
+measured too: only 12% of the sheet is client-area-only, which does not pay for the risk.
+
 ## 22 December 2026 - the site can be searched, and the sign-up panel is 8 seconds faster
 
 **Search (owner's request).** "We are building this website to be very vast and deep, that at some
