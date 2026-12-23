@@ -21,7 +21,11 @@ ok(/if \(!via\) throw/.test(lib), 'a letter the mailer would not take is never r
 
 ok(/op === 'partner_mail'/.test(staff) && /op === 'letters_get'/.test(staff), 'the console has both ops');
 ok(/partner_mail'\)[\s\S]{0,200}can\('shares'\)/.test(staff), 'only an owner may write to a partner in FTM\u2019s name');
-ok(/partner_mail: 'mail_all'/.test(staff), 'sending a letter asks for the six-digit code');
+/* Owner 23 December 2026, asked whether the code should stay on single partner letters: "no code for partner
+   letters". It is still owners only, still recorded, and anything that reaches members keeps the code. */
+ok(!/partner_mail: *'mail_all'/.test(staff), 'one letter to one partner does not ask for the six-digit code');
+ok(/broadcast: 'mail_all'/.test(staff) && /letter_send: 'mail_all'/.test(staff),
+   'anything that reaches the members still asks for it');
 ok(/logIt\(admin, by, 'partner_mail'/.test(staff) && /changed\(admin, by, 'partner_letter'/.test(staff),
   'every letter is in the permanent record, with its words');
 ok(/letters_get'\)[\s\S]{0,200}can\('shares'\)/.test(staff), 'only an owner may read the letters FTM sent');

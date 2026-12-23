@@ -369,7 +369,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', prop_bank: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all', partner_mail: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', prop_bank: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
