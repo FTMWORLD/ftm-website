@@ -559,5 +559,27 @@
       "A loss",
       "Still a profit"
     ]
+  },
+  {
+    "id": "vid-2026-12-24-0930",
+    "at": "2026-12-24T08:30:00Z",
+    "text": "Tonight the market closes early, and nothing opens again until Monday. Most people will miss all of it: cooking, wrapping, driving. That is not a failing, that is a life. FTM MACHINE runs five markets on one account to fixed rules, all taken automatically while our customers live theirs. In 2021 it grew +191.22%. Every trade is on our website.",
+    "video": "/social/posts/v2/vid-2026-12-24-0930-nc.mp4",
+    "poster": "/social/posts/v2/vid-2026-12-24-0930-cover.jpg",
+    "poll": [
+      "Face down, with family",
+      "Still checking charts"
+    ]
+  },
+  {
+    "id": "vid-2026-12-24-1812",
+    "at": "2026-12-24T17:12:00Z",
+    "text": "What did you do after your worst month? Most people stop. Or they double the risk. FTM MACHINE did neither: same rules, same size. Three months after its hardest month, March 2022 alone made +51.6%. All trades taken in our customers' accounts automatically. Every trade is on our website.",
+    "video": "/social/posts/v2/vid-2026-12-24-1812-nc.mp4",
+    "poster": "/social/posts/v2/vid-2026-12-24-1812-cover.jpg",
+    "poll": [
+      "Stopped trading",
+      "Doubled the risk"
+    ]
   }
 ]
