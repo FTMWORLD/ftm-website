@@ -302,3 +302,4 @@ yet that you are happy with them.
 
 - The trust engine headline "Five years with FTM": that wording is no longer anywhere on the site. The only
   "5 years" left are the investment contract length and the five-year plan price, which are both correct.
+- ⬜ **Look at the FTM Facebook page for today's 10:47 reel** ("The promise that never lasts"). Metricool reported an error on the cover, so it may not have gone out. Tell me if it is missing and I post it again at once; the 18:12 Facebook video is already fixed so it cannot happen again.
