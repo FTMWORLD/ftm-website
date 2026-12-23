@@ -1898,3 +1898,18 @@ that carries "Take a plan". Anything that makes it slower is paid for in sign-up
 live and confirmed on www.ftmwealthnation.com.
 **Also today.** The Facebook reel that failed this morning on "could not generate thumbnail" was rebuilt without a
 thumbnail for the 18:12 slot and published cleanly on all five networks, with no double post.
+
+## 23 December 2026, evening — Christmas Eve built as three stories, not three slides
+
+**What.** Tomorrow is scheduled in full: 09:30 a family at the table on the evening the market finishes
+early, with 2021 at +191.22% as the proof at the end; 18:12 what people do after their worst month against
+a machine that changed nothing, +51.6% in March 2022; 20:30 a TikTok clip arguing the calm profile is not
+the weak one, Conservative at 66 of 83 months in profit. Five stories through the day, the Community feed,
+Telegram and the LinkedIn poll.
+
+**Why it matters for sales.** Christmas Eve is the one day of the year when the pitch writes itself: nobody
+wants to be at a screen, and that is the whole argument for an automatic system. The three figures are
+different facts with different angles, so a person who sees all three gets three reasons rather than one
+repeated. Not one of them is a figure on a navy slide as the opening frame.
+
+**How measured.** Sign-ups by source (ig/fb/tt/yt/li/tg) on 24 and 25 December, against the 23rd.
