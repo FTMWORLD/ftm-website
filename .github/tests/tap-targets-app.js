@@ -76,6 +76,10 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
           await p.waitForTimeout(110);
         }
         if(!ready) continue;
+        /* The What if invitation is meant to come forward on a free account (owner 20 December 2026), so after
+           10 s it covers the view. It is expected, not an overlay fault: close it and go on measuring. */
+        await p.evaluate(function(){ var w=document.getElementById('wiPop');
+          if(w && !w.hidden){ var b=document.getElementById('wiLater'); if(b) b.click(); else w.hidden=true; } }).catch(()=>{});
         seen++;
         const m=await p.evaluate(function(a){
           const e=document.querySelectorAll(a.sel)[a.k];

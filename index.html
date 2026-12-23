@@ -8392,7 +8392,7 @@ tick();setInterval(tick,5000);})();
 (function(){
   var F=window.FTM=window.FTM||{}, $=function(i){ return document.getElementById(i); }, card=$('wiCard'); if(!card) return;
   var pop=$('wiPop'); if(!pop) return;
-  var tr=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }, months=0, armed=0, T1=null, T2=null;
+  var tr=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }, months=0, armed=0, T1=null, T2=null, T3=null;
   function cur(){ return (F.data&&F.data.account&&F.data.account.currency)||'USD'; }
   function calc(){
     var av=$('appView'), v=F.viewedAccount&&F.viewedAccount(), m=F.metrics&&F.metrics(), C=(F.data&&F.data.closed)||[];
@@ -8407,15 +8407,21 @@ tick();setInterval(tick,5000);})();
     $('wiSince').textContent=tr('Today, since {}').replace('{}',new Date(a).toLocaleDateString((window.FTM_LOCALE||undefined),{day:'numeric',month:'short',year:'numeric'}));
     $('wiVal').textContent=fmt(end); var pe=$('wiPct'); pe.textContent=(g.pct>0?'+':'')+g.pct.toFixed(2)+'% · '+(end-amt>=0?'+':'-')+fmt(Math.abs(end-amt)).replace(/^-/,''); pe.className=g.pct>0?'up':(g.pct<0?'dn':'');
   }
-  function stop(){ if(T1) clearTimeout(T1); if(T2) clearInterval(T2); T1=T2=null; }
+  function stop(){ if(T1) clearTimeout(T1); if(T2) clearInterval(T2); if(T3) clearTimeout(T3); T1=T2=T3=null; }
+  var touched=0;
+  ['pointerdown','touchstart','wheel','scroll','keydown'].forEach(function(ev){
+    addEventListener(ev,function(){ touched=Date.now(); },{passive:true,capture:true});
+  });
   function busy(){ if(document.hidden) return true;
+    if(Date.now()-touched<3000) return true;
     var ae=document.activeElement;
     if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && !card.contains(ae)) return true;
     var o=document.querySelector('.pk-sheet:not([hidden]),.cel:not([hidden]),.fz-wrap:not([hidden]),#fzModal:not([hidden])');
     return !!(o && o!==pop && !pop.contains(o)); }
   function rise(){ var av=$('appView');
     if(card.hidden || !av || av.hidden){ armed=0; stop(); pop.hidden=true; return; }
-    if(!pop.hidden || busy()) return;
+    if(!pop.hidden) return;
+    if(busy()){ if(!T3) T3=setTimeout(function(){ T3=null; rise(); },4000); return; }
     try{ calc(); }catch(e){}
     pop.hidden=false; }
   function arm(){ stop(); T1=setTimeout(function(){ rise(); T2=setInterval(rise,120000); },10000); }
