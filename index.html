@@ -8409,7 +8409,7 @@ tick();setInterval(tick,5000);})();
   }
   function stop(){ if(T1) clearTimeout(T1); if(T2) clearInterval(T2); if(T3) clearTimeout(T3); T1=T2=T3=null; }
   var touched=0;
-  ['pointerdown','touchstart','wheel','scroll','keydown'].forEach(function(ev){
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){
     addEventListener(ev,function(){ touched=Date.now(); },{passive:true,capture:true});
   });
   function busy(){ if(document.hidden) return true;
