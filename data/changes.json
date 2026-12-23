@@ -1502,5 +1502,9 @@
   {
     "date": "2026-12-23",
     "text": "The What if invitation no longer opens while you are tapping or scrolling: it waits until you have finished, so it can never take a tap you meant for a button."
+  },
+  {
+    "date": "2026-12-23",
+    "text": "The home page no longer makes a price request in the background every five seconds, so it uses less of your data and less of your battery, above all on a phone."
   }
 ]

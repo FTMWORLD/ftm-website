@@ -7043,14 +7043,6 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 <script src="/ftm-app.js?v=5418e7e8a3"></script>
 <script>
 
-(function(){var SRC=[['https://api.gold-api.com/price/XAU',function(j){return +j.price;}],['https://api.coinbase.com/v2/prices/PAXG-USD/spot',function(j){return +j.data.amount;}],['https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT',function(j){return +j.price;}]];
-var f=function(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
-function tick(i){i=i||0;if(i>=SRC.length||document.hidden||window.__ftmAppOpen)return;fetch(SRC[i][0],{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){var v=SRC[i][1](j);if(!(v>500))throw 0;
-var b=document.getElementById('gtBid'),a=document.getElementById('gtAsk');if(b){b.textContent=f(v-0.15);a.textContent=f(v+0.15);}}).catch(function(){tick(i+1);});}
-tick();setInterval(tick,5000);})();
-</script>
-<script>
-
   (function(){
 
     function mailWeb(m){

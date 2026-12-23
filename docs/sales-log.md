@@ -1913,3 +1913,36 @@ different facts with different angles, so a person who sees all three gets three
 repeated. Not one of them is a figure on a navy slide as the opening frame.
 
 **How measured.** Sign-ups by source (ig/fb/tt/yt/li/tg) on 24 and 25 December, against the 23rd.
+
+## 23 December 2026, night — the home page was calling three foreign price APIs every five seconds, for nothing
+
+**What was wrong.** An inline script at the foot of index.html polled api.gold-api.com, then Coinbase, then
+Binance, every five seconds for as long as the tab was open, and wrote the answer into `#gtBid` and `#gtAsk`.
+Those two elements do not exist anywhere on the site and have not for a long time, so every answer was thrown
+away. Measured on a phone profile: 12 requests in 16 seconds, which is 720 round trips an hour on a visitor's
+mobile data, plus three DNS lookups and three TLS handshakes to foreign hosts competing with the page's own
+images during the first load.
+
+**What was built.** The block is gone. The page now reaches nobody but its own origin while a visitor reads
+it. Nothing on the screen changed: the screenshots before and after are the same, and no element lost a value,
+because no element was being given one.
+
+**The guard.** `.github/tests/idle-requests.js` (new, in CI) opens the home page on an iPhone profile, waits
+three seconds for the load to settle, then watches for twelve. It fails if the page reaches any origin that is
+not ours, if any single address is asked for more than twice, or if a script keeps writing into an element the
+page does not have. Checked both ways: it passes on the fixed page and fails on the old one, naming all three
+hosts.
+
+**Why it matters for sales.** The owner's traffic is cold traffic on cheap phones in Nigeria, India and
+Indonesia, where data costs money and a slow first load is the cheapest reason in the world to leave. Three
+foreign connections at the moment of first paint is exactly the wrong thing to spend a visitor's first second
+on.
+
+**How measured.** Bounce on the home page from social sources, and sign-ups per visit from ig/tt.
+
+**Next run.** `/vendor/supabase-2.119.0.min.js` is 58 KB compressed and loads on every first visit, before the
+visitor has tapped anything. A stranger does not need the sign-in library until they open the panel. The safe
+shape: load it at once when a stored session exists or the URL carries an auth parameter (a returning member
+changes nothing), and otherwise inject it on the first tap, with `FTM.auth.configure` running when it lands.
+Not done tonight on purpose: it touches the login path, and a broken login overnight costs far more than 58 KB
+saves. It wants a session of its own, with the auth tests run before and after.
