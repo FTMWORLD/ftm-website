@@ -1887,3 +1887,14 @@ for, does not tap again.
 because the run has to last past the ten seconds to meet the pop-up at all. That red was the owner's "Run failed"
 emails.
 **How measured.** .github/tests/tap-targets-app.js, .github/tests/free-first-screen.js, 209 of 209 CI tests green.
+
+## 23 December 2026, later — the invitation watches a touch, not every scroll
+**What.** The guard added earlier today listened for `scroll` at capture on the window, which makes the browser
+deliver a scroll event to the window for every element that scrolls. A scroll always begins with a touch on a phone
+or a wheel on a laptop, and both were already watched, so the scroll listener told us nothing the others had not.
+**Why it matters for sales.** Metrics is the view with the least room left in the speed budget, and it is the view
+that carries "Take a plan". Anything that makes it slower is paid for in sign-ups on a cheap phone.
+**How measured.** .github/tests/view-speed.js: idle 51 ms of 150, Metrics 664 ms of 700. 209 of 209 CI tests green,
+live and confirmed on www.ftmwealthnation.com.
+**Also today.** The Facebook reel that failed this morning on "could not generate thumbnail" was rebuilt without a
+thumbnail for the 18:12 slot and published cleanly on all five networks, with no double post.
