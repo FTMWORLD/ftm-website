@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-24-2030",
+  "slot": "20:30",
+  "stage": "TikTok clip",
+  "format": "TikTok-only clip (owner 7 Dec)",
+  "audience": "TikTok viewers who think calm means small",
+  "pillar": "system",
+  "sound": "bright",
+  "bpm": 126,
+  "chord": 2,
+  "title": "The calmest profile, 66 months up",
+  "vote": { "q": "Calm or aggressive?", "a": "Calm, let it compound", "b": "Aggressive, go hard" },
+  "cover": { "top": "Conservative", "big": "66", "title": "of 83 months<br><b>in profit</b>", "sub": "Watch", "tone": "gold" },
+  "applause": "count:1.5",
+  "fact": "f41",
+  "source": "social/plan/trust-facts.json f41",
+  "scenes": [
+    { "id": "hook", "vo": "Jon: You think the calm setting is the weak one?", "type": "text", "hue": "#14506a", "flash": true,
+      "items": [ { "t": "kick", "text": "THE CALM SETTING", "d": 0 },
+                 { "t": "line", "text": "Is it the weak one?", "size": 90, "color": "gold", "d": 0.8 } ] },
+    { "id": "count", "vo": "Jon: Conservative ended sixty six of eighty three months in profit!",
+      "type": "text", "hue": "#123f6b", "conf": 1.5,
+      "items": [ { "t": "big", "count": 66, "dp": 0, "dur": 1.2, "color": "green", "d": 0 },
+                 { "t": "line", "text": "of 83 months in profit", "size": 84, "color": "gold", "d": 1.4 } ] },
+    { "id": "auto", "vo": "Jon: All taken automatically. Every trade is on our website!", "type": "text", "hue": "#1d3590",
+      "items": [ { "t": "line", "text": "Taken automatically", "size": 82, "color": "white", "d": 0 },
+                 { "t": "line", "text": "Every trade is on our website", "size": 66, "color": "gold", "d": 0.8 } ] },
+    { "id": "cta", "vo": "Jon: Tap the link in our bio.", "type": "cta", "hue": "#0B1440",
+      "items": [ { "t": "line", "text": "Tap the link in our bio", "size": 80, "color": "white", "d": 0 } ] }
+  ]
+}

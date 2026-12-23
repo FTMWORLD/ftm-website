@@ -82,7 +82,12 @@ for sc in S['scenes']:
         top = layout(items, extra_h=blk + 34)
         parts.append('cta(t,%d,%s,%s,%s,%s,%s)' % (top, js(q), js(a), js(b), js(c or ''), sc.get('od', 1.0)))
     parts = [item_js(i) for i in items] + parts
-    if sc.get('conf') is not None: parts.insert(0, '(t>%s?CONF(t-%s):"")' % (sc['conf'], sc['conf']))
+    if sc.get('conf') is not None:
+        # conf is the SECOND the burst fires, not a flag: a bool here would write Python's True into the JavaScript
+        cf = sc['conf']
+        if isinstance(cf, bool): raise SystemExit('scene %s: "conf" is the second the confetti fires, not true/false' % sc.get('id'))
+        cf = float(cf)
+        parts.insert(0, '(t>%s?CONF(t-%s):"")' % (cf, cf))
     if sc.get('flash'): parts.append('`<div style="position:absolute;inset:0;background:#fff;opacity:${Math.max(0,1-t/.3)*.45}"></div>`')
     fns.append('  %s(t, d) { return %s + %s; }' % (re.sub(r'\W', '_', sc['id']), bg, ' + '.join(parts) if parts else "''"))
 

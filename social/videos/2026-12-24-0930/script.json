@@ -1,0 +1,57 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Tonight, are you with your family or your charts?",
+  "see": ""
+ },
+ {
+  "id": "shut",
+  "vo": "Jon: The market closes early tonight. Nothing opens until Monday.",
+  "see": ""
+ },
+ {
+  "id": "miss",
+  "vo": "Jon: Most people miss it. Cooking. Wrapping. Driving.",
+  "see": ""
+ },
+ {
+  "id": "life",
+  "vo": "Jon: That is not a failing. That is a life!",
+  "see": ""
+ },
+ {
+  "id": "machine",
+  "vo": "Jon: FTM MACHINE does not need you at a screen.",
+  "see": ""
+ },
+ {
+  "id": "rules",
+  "vo": "Jon: Fixed rules. No emotions. Five markets, one account.",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: In twenty twenty one, this grew one hundred and ninety one percent!",
+  "see": ""
+ },
+ {
+  "id": "open",
+  "vo": "Jon: Every trade is on our website.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Tap the link in our bio.",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]
