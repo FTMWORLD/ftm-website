@@ -1873,3 +1873,17 @@ the rule removed from the head, all three fail. Full CI green.
 the document is 1.18 MB because `all-styles` is 461 KB of it. (Later the same night that way out
 was measured and it is a regression - see the entry above. Answering the tap instantly and then
 opening is not the second best; for now it is the best there is.)
+
+## 23 December 2026 — the What if invitation no longer takes a tap meant for a button
+**What.** The invitation that comes forward for a member without a plan opened ten seconds after they entered the
+client area, with no regard for what they were doing. Ten seconds is exactly when someone is still reading and
+reaching, so the sheet could arrive under a finger already on its way down and swallow the tap. It now also holds
+back while the member is active (any tap, scroll, wheel or key in the last three seconds) and retries four seconds
+later instead of waiting out the full two minutes, so the invitation still arrives promptly once they are still.
+**Why it matters for sales.** The buttons it could swallow are the ones that sell: "Take a plan" in Metrics, "Upgrade"
+on the master bar, "Renew subscription". A member who taps and nothing happens, or who gets a sheet they did not ask
+for, does not tap again.
+**How it was found.** The 390 px tap-target test had been red on GitHub on 21 and 22 December and green locally,
+because the run has to last past the ten seconds to meet the pop-up at all. That red was the owner's "Run failed"
+emails.
+**How measured.** .github/tests/tap-targets-app.js, .github/tests/free-first-screen.js, 209 of 209 CI tests green.
