@@ -369,7 +369,7 @@ module.exports = async function handler(req, res) {
        works for FTM, what FTM pays and what it pays them, and writing to every member at once. FTM emails a
        six-digit code and the console sends the same request again with it. One place decides: api/_lib/step2.js,
        the same check the client area uses for a wallet or a payout. */
-    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', prop_bank: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all' };
+    const STEP2_OPS = { board_save: 'board_save', person_shares: 'board_save', seats_save: 'seats_save', team_add: 'team', team_role: 'team', team_remove: 'team', team_perms: 'team', team_job: 'team_job', team_pay: 'team_pay', team_paid: 'team_pay', fin_save: 'fin_save', prop_bank: 'fin_save', word_set: 'site_words', word_clear: 'site_words', music_set: 'site_music', music_clear: 'site_music', music_vol: 'site_music', music_mode: 'site_music', earn_rate: 'earnday_rate', earn_pot: 'earnday_rate', earn_pay: 'team_pay', payout_state: 'team_pay', broadcast: 'mail_all', letter_send: 'mail_all', partner_mail: 'mail_all' };
     /* Counting who a letter would reach changes nothing, so it is not a dangerous moment. */
     if (STEP2_OPS[op] && !body.dry) {
       let g = { ok: true };
@@ -525,6 +525,28 @@ module.exports = async function handler(req, res) {
     if (op === 'seats_get') return res.status(200).json({ ok: true, seats: await seatsWithFaces(admin) });
     /* The face beside the name (owner 23 December 2026). A photo put up here, else the person's own FTM
        Community photo, found by the email the seat carries. Never an image file in the repository. */
+    /* A letter from FTM to someone who is not a member: an influencer, a partner, a company (owner 23 December
+       2026). It leaves in FTM's name to a stranger, so it is an owner's act and it asks for the six-digit code,
+       and every letter sent is in the permanent record with its address and its words. */
+    if (op === 'letters_get') {
+      if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      return res.json({ ok: true, letters: await require('../_lib/partnerMail').sent(admin) });
+    }
+    if (op === 'partner_mail') {
+      if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const PM = require('../_lib/partnerMail');
+      let r;
+      try { r = await PM.send(admin, body, by); }
+      catch (e) {
+        const known = ['BAD_ADDRESS', 'LETTER_INCOMPLETE', 'MAILER_REFUSED'];
+        const code = known.indexOf(e.code) >= 0 ? e.code : 'LETTER_NOT_SENT';
+        console.error('partner letter:', e && e.message);
+        return res.status(code === 'MAILER_REFUSED' ? 502 : 400).json({ ok: false, error: code });
+      }
+      await logIt(admin, by, 'partner_mail', r.to, r.subject + ' (' + r.via + ')');
+      await changed(admin, by, 'partner_letter', r.to, '', r.subject, String(body.text || '').slice(0, 4000));
+      return res.json({ ok: true, via: r.via, letters: await PM.sent(admin) });
+    }
     if (op === 'seat_photo') {
       if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
       const B = require('../_lib/board'), doc = await B.get(admin);

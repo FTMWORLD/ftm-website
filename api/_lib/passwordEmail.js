@@ -47,7 +47,8 @@ function shell(title, body, o) {
     + '<tr><td' + cs + ' align="center" bgcolor="#0b1640" style="' + NAVY + 'padding:28px 20px;">'
     + '<p style="margin:0 0 14px;color:#D4AF37;font-size:18px;font-weight:bold;letter-spacing:.04em;">' + keep('Invest today, secure tomorrow.') + '</p>'
     + '<table cellpadding="0" cellspacing="0"><tr><td style="padding-right:10px;"><img src="https://www.ftmwealthnation.com/email-logo.png" width="38" height="38" alt="" style="display:block;border-radius:9px;"></td><td style="color:#ffffff;font-size:26px;font-weight:bold;">' + keep('FTM') + '</td></tr></table>'
-    + '<p style="margin:16px 0 0;color:#9aa3c7;font-size:11px;line-height:1.5;">' + keep('Trading involves risk; past results do not guarantee future returns.<br>Follow The Market Ltd. · You get this email because of your FTM account. '
+    + '<p style="margin:16px 0 0;color:#9aa3c7;font-size:11px;line-height:1.5;">' + keep('Trading involves risk; past results do not guarantee future returns.<br>Follow The Market Ltd. · '
+    + (o.reason === 'partner' ? 'You get this letter because FTM wrote to you directly. Reply and we write to you no further. ' : 'You get this email because of your FTM account. ')
     + '<a href="mailto:ftmwebnation@gmail.com?subject=Unsubscribe" style="color:#9aa3c7;">Unsubscribe</a>') + '</p></td></tr></table></body></html>';
 }
 const P = (t, small) => '<p style="font-size:' + (small ? '14px' : '16px') + ';line-height:1.55;color:' + (small ? '#555' : '#333') + ';margin:0 0 14px;">' + t + '</p>';

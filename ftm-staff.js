@@ -544,6 +544,8 @@
     if(a==='refresh'||a==='reload'){ t.disabled=true; load(true).then(function(){ t.disabled=false; }); return; }
     if(a==='seats-edit'){ SEATED=true; render(); return; }
     if(a==='seats-cancel'){ SEATED=false; render(); return; }
+    if(a==='pl-sabinus'){ fillLetter(LETTERS.sabinus); return; }
+    if(a==='pl-send'){ sendLetter(); return; }
     if(a==='face-clear'){ var fid=t.dataset.seat, fo=pane('board').querySelector('[data-faceout="'+fid+'"]');
       t.disabled=true; if(fo){ fo.hidden=false; flash(fo,'Taking it off…'); }
       S({op:'seat_photo_clear',seat:fid}).then(function(j){ SEAT=(j&&j.seats)||SEAT; render(); })
@@ -576,6 +578,7 @@
       if(!v.subject||!v.title||!v.text){ flash(o,'Fill in subject, headline and message.',true); return; } if(!window.confirm('Send this email to '+cust.dataset.email+'?')) return;
       flash(o,'Sending…'); S(Object.assign({op:'act',uid:cust.dataset.uid,do:'email'},v)).then(function(j){ flash(o,'✓ '+esc(j.message)); }).catch(function(x){ flash(o,'Not sent ('+esc(x.code||x.message)+').',true); }); return; }
   }
+  var LETTERS={ sabinus:{ to:'icheazunwena@gmail.com', name:'Azunwena Gift (Iche Wealth Empire)', subject:'A proposal for Sabinus: one sketch, and a five-year FTM MACHINE account in his name', title:'A proposal for Sabinus', button:'Open the FTM performance page', link:'https://www.ftmwealthnation.com/performance.html', text:'Dear Mr Azunwena,\n\nI am Gospel C Ubaka, founder of FTM Wealth Nation. I am writing to you about a partnership with Sabinus, and I will be brief and concrete.\n\n**What FTM is**\nFTM MACHINE is our own trading engine. It takes positions in five markets \u2014 US Tech 100, gold, USD/JPY, Hong Kong 50 and bitcoin \u2014 from one account, automatically, while the account holder is at work or asleep. There are no signals to follow and nothing to do by hand.\n\n**What it has done**\nSeven years of real market ticks, January 2020 to November 2026. Seven profit years out of seven. Our Growth profile returned an average of 95% to 183% a year, and every rolling twelve-month window in those seven years closed in profit. Every trade FTM MACHINE takes is published on our website, open to anyone, with no sign-in. We publish the loss days too. We are a financial company, not a signal group and not a betting product.\n\n**Why Sabinus**\nHis audience is the Nigeria we built this for: people working long hours who want their money to work the same hours. He already plays the character the whole country knows as an investor, and we would be the first real engine behind the joke. We think he is the one person in Nigeria who can make this understood in ninety seconds, by people no advertisement reaches.\n\n**What we propose**\nOne sketch for FTM, in his own voice and his own humour. We would not hand him a script. In return:\n\n1. A five-year FTM MACHINE subscription in his name, granted in full, on the account size he chooses, from the day he says yes. Not a trial and not a demo: the same engine our paying members run, for five years.\n2. His account opened and running before the sketch goes out, so that everything he says about FTM he has seen with his own eyes.\n3. An open conversation about a longer partnership as FTM grows, on terms his team sets out. We would rather have him early and for a long time than once.\n\nWe are a young company and we say so plainly. We have no interest in borrowing his name for a campaign and disappearing. We are building something that has to still be here in 2030, and we would like him in it from the beginning.\n\nIf this is worth twenty minutes, tell me the day and I will make myself available at whatever hour suits him. If any part of this needs checking first, please check it: the performance page is open, every figure in this letter is on it, and I will answer any question your team puts to me.\n\nWith respect,\n\nGospel C Ubaka\nFounder, FTM Wealth Nation' } };
   function buildMessages(){
     pane('messages').innerHTML=
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Message a group</h3></div><p class="stf-note">Email or phone notification to a whole group of customers, in the FTM design. Sent in batches; keep this page open until it says Done.</p>'+
@@ -591,6 +594,16 @@
         '<div id="stfCus" hidden><label>Subject<input id="stfSub" maxlength="120"></label><label>Headline<input id="stfTit" maxlength="80"></label><label>Message (empty line = new paragraph)<textarea id="stfTxt" rows="6"></textarea></label>'+
         '<div class="stf-two"><label>Button text (optional)<input id="stfBtn" maxlength="40" placeholder="Open my dashboard"></label><label>Button link<input id="stfLnk" maxlength="300" placeholder="https://www.ftmwealthnation.com/"></label></div></div>'+
         '<div class="stf-act"><button type="button" class="btn btn-gold" id="stfSend">Send email</button></div><div class="stf-out" id="stfMailOut"></div></div>'+
+      '<div class="app-card stf-card"><div class="stf-ttl"><h3>Write to a partner</h3><button type="button" class="btn btn-sm btn-dark" data-a="pl-sabinus">Take the Sabinus letter</button></div>'+
+        '<p class="stf-note">A letter from FTM to someone who is not a member: an influencer, a partner, a company. It goes out from ftm@ftmwealthnation.com in the FTM design, and it is kept in the permanent record.</p>'+
+        '<div class="stf-two"><label>Their email<input id="stfPlTo" type="email" maxlength="160" placeholder="name@example.com"></label><label>Their name (optional)<input id="stfPlName" maxlength="90"></label></div>'+
+        '<label>Subject<input id="stfPlSub" maxlength="160"></label>'+
+        '<label>Headline in the gold band<input id="stfPlTit" maxlength="90"></label>'+
+        '<label>The letter (empty line = new paragraph, **a line on its own** = a sub-heading, 1. 2. 3. = a list)<textarea id="stfPlTxt" rows="12"></textarea></label>'+
+        '<div class="stf-two"><label>Button text (optional)<input id="stfPlBtn" maxlength="48"></label><label>Button link<input id="stfPlLnk" maxlength="300" placeholder="https://www.ftmwealthnation.com/"></label></div>'+
+        '<label>Reply to (optional)<input id="stfPlRe" type="email" maxlength="160" placeholder="your own address"></label>'+
+        '<div class="stf-act"><button type="button" class="btn btn-gold" data-a="pl-send">Send the letter</button></div><div class="stf-out" id="stfPlOut"></div>'+
+        '<div id="stfPlList" class="stf-note"></div></div>'+
       '<div class="app-card stf-card"><div class="stf-ttl"><h3>Post on FTM news</h3><button type="button" class="btn btn-sm btn-dark" id="stfFill">Use the maintenance update</button></div><p class="stf-note">Appears in Community as an official FTM post with the gold tick.</p>'+
         '<textarea id="stfPost" rows="6" maxlength="2000" placeholder="Write the update for all members…"></textarea>'+
         '<label class="stf-chk"><input type="checkbox" id="stfPin"> Pin to the top of the feed</label>'+
@@ -598,6 +611,7 @@
     var p=pane('messages');
     var tpl=p.querySelector('#stfTpl'); tpl.addEventListener('change',function(){ var c=tpl.value==='custom'; p.querySelector('#stfCus').hidden=!c; p.querySelector('#stfRes').hidden=c; });
     p.querySelector('#stfFill').addEventListener('click',function(){ p.querySelector('#stfPost').value=MAINT; });
+    C({op:'letters_get'}).then(function(j){ showLetters(j.letters); }).catch(function(){});
     p.querySelector('#stfSend').addEventListener('click',sendMail);
     p.querySelector('#stfPostBtn').addEventListener('click',postNews);
     var seg=p.querySelector('#stfSeg'), ch=p.querySelector('#stfCh');
@@ -721,6 +735,45 @@
     q('#ltSend').addEventListener('click',send);
     q('#ltList').addEventListener('click',function(e){ var b=e.target.closest('[data-id]'); if(!b) return; S({op:'letter_get',id:b.dataset.id}).then(function(j){ fill(j.letter); window.scrollTo({top:view.offsetTop,behavior:'smooth'}); }); });
     q('#ltMonth').addEventListener('change',function(){ LT.figs=null; showFigs(); q('#ltFigNote').textContent='Read the figures for this month.'; });
+  }
+  function letterFields(){
+    var p=pane('messages');
+    return { to:p.querySelector('#stfPlTo'), name:p.querySelector('#stfPlName'), subject:p.querySelector('#stfPlSub'),
+      title:p.querySelector('#stfPlTit'), text:p.querySelector('#stfPlTxt'), button:p.querySelector('#stfPlBtn'),
+      link:p.querySelector('#stfPlLnk'), replyTo:p.querySelector('#stfPlRe'), out:p.querySelector('#stfPlOut') };
+  }
+  function fillLetter(d){
+    var f=letterFields(); if(!f.to||!d) return;
+    ['to','name','subject','title','text','button','link'].forEach(function(k){ if(f[k]) f[k].value=d[k]||''; });
+    flash(f.out,'The letter is ready. Read it, change anything you want, then send it.');
+    f.text.scrollTop=0;
+  }
+  function sendLetter(){
+    var f=letterFields(), out=f.out;
+    var b={op:'partner_mail',to:(f.to.value||'').trim(),name:f.name.value.trim(),subject:f.subject.value.trim(),
+      title:f.title.value.trim(),text:f.text.value.trim(),button:f.button.value.trim(),link:f.link.value.trim(),
+      replyTo:f.replyTo.value.trim()};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.to)){ flash(out,'Write the address you are sending it to.',true); return; }
+    if(!b.subject||!b.title||!b.text){ flash(out,'A letter needs a subject, a headline and its words.',true); return; }
+    if(!window.confirm('Send this letter to '+b.to+' from FTM?')) return;
+    flash(out,'Sending…');
+    C(b).then(function(j){ f.text.value=''; f.subject.value=''; f.title.value=''; f.to.value='';
+      flash(out,'Sent to '+esc(b.to)+'.'); showLetters(j.letters); })
+      .catch(function(e){ flash(out,letterWhy(e.code||e.message),true); });
+  }
+  function letterWhy(c){
+    if(c==='BAD_ADDRESS') return 'That is not an email address FTM can write to. Check it and send again.';
+    if(c==='LETTER_INCOMPLETE') return 'A letter needs a subject, a headline and its words.';
+    if(c==='MAILER_REFUSED') return 'Our mailer would not take it, so nothing was sent. Try again in a minute; if it still refuses, the mail key needs looking at in Health.';
+    if(c==='OWNERS_ONLY') return 'Only an owner can write to a partner in FTM\u2019s name.';
+    if(c==='STEP2') return 'Enter the six-digit code to send it.';
+    return 'Not sent ('+esc(c)+'). Nothing went out.';
+  }
+  function showLetters(list){
+    var el=pane('messages').querySelector('#stfPlList'); if(!el) return;
+    if(!list||!list.length){ el.innerHTML=''; return; }
+    el.innerHTML='<b>Letters FTM has sent</b><ul>'+list.slice(0,12).map(function(x){
+      return '<li>'+esc((x.at||'').slice(0,10))+' \u00b7 '+esc(x.to||'')+' \u00b7 '+esc(x.subject||'')+'</li>'; }).join('')+'</ul>';
   }
   function sendMail(){
     var p=pane('messages'), v=p.querySelector('#stfTpl').value, to=p.querySelector('#stfTo').value.split(/[\s,;]+/).filter(function(x){ return /@/.test(x); }), out=p.querySelector('#stfMailOut');
