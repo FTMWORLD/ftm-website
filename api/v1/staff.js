@@ -76,6 +76,26 @@ async function userFromToken(admin, req) {
 async function allUsers(admin) {
   const out = []; for (let page = 1; page <= 50; page++) { const r = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) throw new Error(r.error.message); out.push(...(r.data.users || [])); if ((r.data.users || []).length < 1000) break; } return out;
 }
+/* Every seat with its face: the photo put up in the console (as bytes, so it never leaves the staff login),
+   else the FTM Community photo of the person whose email the seat carries, which that person keeps up to
+   date themselves. A seat with neither simply has none and the card shows their initials. */
+async function seatsWithFaces(admin) {
+  const B = require('../_lib/board'), seats = await B.seats(admin);
+  const mine = seats.filter(x => x.photo), wanted = seats.filter(x => !x.photo && x.email);
+  await Promise.all(mine.map(async x => {
+    const buf = await B.getPhoto(admin, x.id).catch(() => null);
+    if (buf && buf.length) { x.pic = 'data:image/jpeg;base64,' + buf.toString('base64'); x.picFrom = 'own'; }
+  }));
+  if (wanted.length) {
+    try {
+      const C = require('./community'), users = await allUsers(admin), byMail = {};
+      users.forEach(u => { if (u.email) byMail[String(u.email).toLowerCase()] = u.id; });
+      const pics = await C._photosFor(admin, wanted.map(x => byMail[x.email]));
+      wanted.forEach(x => { const u = byMail[x.email]; if (u && pics[u]) { x.pic = pics[u]; x.picFrom = 'community'; } });
+    } catch (e) { console.error('seat faces:', e.message); }
+  }
+  return seats;
+}
 async function allProfiles(admin) {
   const out = {}; for (let from = 0; from < 50000; from += 1000) { const r = await admin.from('profiles').select('id,products').range(from, from + 999); if (r.error) throw new Error(r.error.message); (r.data || []).forEach(p => { out[p.id] = Array.isArray(p.products) ? p.products : []; }); if ((r.data || []).length < 1000) break; } return out;
 }
@@ -502,7 +522,38 @@ module.exports = async function handler(req, res) {
     }
     // The executive board (owner 13 Dec 2026): who runs FTM. Every member of staff sees the seats at the top of
     // the Board tab; only the owner (the "shares" right, the same document) writes them.
-    if (op === 'seats_get') return res.status(200).json({ ok: true, seats: await require('../_lib/board').seats(admin) });
+    if (op === 'seats_get') return res.status(200).json({ ok: true, seats: await seatsWithFaces(admin) });
+    /* The face beside the name (owner 23 December 2026). A photo put up here, else the person's own FTM
+       Community photo, found by the email the seat carries. Never an image file in the repository. */
+    if (op === 'seat_photo') {
+      if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const B = require('../_lib/board'), doc = await B.get(admin);
+      const seat = (doc.seats || []).filter(x => x.id === String(body.seat || ''))[0];
+      if (!seat) return res.status(404).json({ ok: false, error: 'NO_SUCH_SEAT' });
+      const m = String(body.data || '').match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
+      if (!m) return res.status(400).json({ ok: false, error: 'NOT_A_PHOTO' });
+      const buf = Buffer.from(m[2], 'base64');
+      if (!buf.length) return res.status(400).json({ ok: false, error: 'NOT_A_PHOTO' });
+      if (buf.length > 400 * 1024) return res.status(400).json({ ok: false, error: 'PHOTO_TOO_BIG' });
+      await B.putPhoto(admin, seat.id, buf);
+      seat.photo = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 10);
+      await B.save(admin, doc, by);
+      await logIt(admin, by, 'seat_photo', seat.title + ': ' + (seat.name || 'open'), Math.round(buf.length / 1024) + ' KB');
+      await changed(admin, by, 'board_seats', 'The face on ' + seat.title, 'no photo of their own', seat.name || seat.title, 'A photo put up in the console');
+      return res.status(200).json({ ok: true, seats: await seatsWithFaces(admin) });
+    }
+    if (op === 'seat_photo_clear') {
+      if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const B = require('../_lib/board'), doc = await B.get(admin);
+      const seat = (doc.seats || []).filter(x => x.id === String(body.seat || ''))[0];
+      if (!seat) return res.status(404).json({ ok: false, error: 'NO_SUCH_SEAT' });
+      await B.dropPhoto(admin, seat.id);
+      seat.photo = '';
+      await B.save(admin, doc, by);
+      await logIt(admin, by, 'seat_photo_clear', seat.title + ': ' + (seat.name || 'open'), '');
+      await changed(admin, by, 'board_seats', 'The face on ' + seat.title, seat.name || seat.title, 'their FTM Community photo, or the initials', 'The photo put up in the console was taken off');
+      return res.status(200).json({ ok: true, seats: await seatsWithFaces(admin) });
+    }
     if (op === 'seats_save') {
       if (!can('shares')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
       const B = require('../_lib/board'), doc = await B.get(admin);

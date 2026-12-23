@@ -76,7 +76,8 @@
       '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','tech','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
-    view.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('[data-grow]'); if(g){ GRO[g.dataset.grow]=g.value; render(); } });
+    view.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('[data-grow]'); if(g){ GRO[g.dataset.grow]=g.value; render(); }
+      var fi=e.target.closest&&e.target.closest('[data-face]'); if(fi&&fi.files&&fi.files[0]) seatFace(fi.dataset.face,fi.files[0],fi); });
     view.querySelector('#stfMenu').addEventListener('click',function(){ var bar=view.querySelector('.stf-bar'), op=!bar.classList.contains('open'); bar.classList.toggle('open',op); this.setAttribute('aria-expanded',op?'true':'false'); });
     glide(view.querySelector('.stf-tabs'));
     buildCustomers(); buildMessages(); buildLetter();
@@ -473,6 +474,43 @@
       '<span>The six chairs sit on it.</span></em></div></div>';
   }
   function seatsLoad(){ if(SEAT) return; S({op:'seats_get'}).then(function(j){ if(j&&j.seats&&j.seats.length){ SEAT=j.seats; if(D) render(); } }).catch(function(){}); }
+  /* The face beside the name (owner 23 December 2026). A photo put up in the console, else the person's
+     own FTM Community photo, else their initials: a seat is never an empty circle. */
+  function initials(n){
+    var p=String(n||'').trim().split(/\s+/).filter(Boolean);
+    return p.length?((p[0][0]||'')+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'FTM';
+  }
+  function face(x){
+    var nm=x.name||'';
+    return '<span class="stf-face">'+(x.pic
+      ? '<img src="'+esc(x.pic)+'" alt="'+esc(nm||x.title)+'" loading="lazy" width="58" height="58">'
+      : '<span>'+esc(initials(nm))+'</span>')+'</span>';
+  }
+  /* A photo chosen here is cut to a square and shrunk to 320 px in the browser, so a 6 MB phone photo
+     arrives as a small JPEG and the board loads fast. The bytes go to the private bucket, never the repo. */
+  function shrink(file,px){ return new Promise(function(done,fail){
+    var fr=new FileReader();
+    fr.onerror=function(){ fail(new Error('UNREADABLE')); };
+    fr.onload=function(){ var im=new Image();
+      im.onerror=function(){ fail(new Error('NOT_A_PHOTO')); };
+      im.onload=function(){ var w=im.naturalWidth, h=im.naturalHeight, side=Math.min(w,h);
+        var cv=document.createElement('canvas'); cv.width=cv.height=px;
+        var cx=cv.getContext('2d'); cx.imageSmoothingQuality='high';
+        cx.drawImage(im,(w-side)/2,(h-side)/2,side,side,0,0,px,px);
+        done(cv.toDataURL('image/jpeg',0.86)); };
+      im.src=fr.result; };
+    fr.readAsDataURL(file); }); }
+  function seatFace(id,file,input){
+    var out=pane('board').querySelector('[data-faceout="'+id+'"]');
+    if(out){ out.hidden=false; flash(out,'Reading the photo…'); }
+    shrink(file,320).then(function(data){
+      if(out) flash(out,'Putting it up…');
+      return S({op:'seat_photo',seat:id,data:data});
+    }).then(function(j){ SEAT=(j&&j.seats)||SEAT; if(input) input.value=''; render(); })
+      .catch(function(e){ if(input) input.value='';
+        var m={NOT_A_PHOTO:'That file is not a photo.',PHOTO_TOO_BIG:'That photo is too large.',UNREADABLE:'That file could not be read.',OWNERS_ONLY:'Only an owner can change the board.',NO_SUCH_SEAT:'That seat is gone. Reload the page.'};
+        if(out){ out.hidden=false; flash(out,m[e.code||e.message]||('Not saved ('+(e.code||e.message)+').'),true); } });
+  }
   function seatsCard(){
     var L=SEAT||[]; if(!L.length) return '';
     var mine=CAN('shares');
@@ -481,15 +519,22 @@
           '<input data-sx="'+i+'" data-sk="name" maxlength="80" placeholder="Name of the person" value="'+esc(x.name||'')+'">'+
           '<input data-sx="'+i+'" data-sk="unit" maxlength="80" placeholder="What this seat carries" value="'+esc(x.unit||'')+'">'+
           '<input data-sx="'+i+'" data-sk="candidates" maxlength="200" placeholder="Possible names" value="'+esc(x.candidates||'')+'">'+
-          '<input data-sx="'+i+'" data-sk="memoriam" maxlength="120" placeholder="In memory of (name, year)" value="'+esc(x.memoriam||'')+'"></div>'; }).join('')+
+          '<input data-sx="'+i+'" data-sk="memoriam" maxlength="120" placeholder="In memory of (name, year)" value="'+esc(x.memoriam||'')+'">'+
+          '<input data-sx="'+i+'" data-sk="email" type="email" maxlength="160" placeholder="Their FTM email" value="'+esc(x.email||'')+'">'+
+          '<div class="stf-seatp">'+face(x)+
+            '<label class="stf-pick">'+(x.picFrom==='own'?'Change their face':'Put their face up')+'<input type="file" accept="image/*" data-face="'+esc(x.id||'')+'"></label>'+
+            (x.picFrom==='own'?'<button type="button" class="btn btn-sm btn-dark" data-a="face-clear" data-seat="'+esc(x.id||'')+'">Take it off</button>':'')+
+            '<em>'+(x.picFrom==='own'?'A photo put up here.':x.picFrom==='community'?'Their FTM Community photo.':'No photo yet. Put one up, or they add one in FTM Community.')+'</em>'+
+            '<span class="stf-out" data-faceout="'+esc(x.id||'')+'" hidden></span></div></div>'; }).join('')+
         '<div class="stf-ltfa"><button type="button" class="btn btn-sm btn-gold" data-a="seats-save">Save the board</button>'+
         '<button type="button" class="btn btn-sm btn-dark" data-a="seats-cancel">Cancel</button><span class="stf-out" id="seatOut" hidden></span></div>'
       : '<div class="stf-seats">'+L.map(function(x){ var nm=x.name||'';
-          return '<div class="stf-seat'+(nm?'':' is-open')+'"><i>'+esc(x.short||'')+'</i><small>'+esc(x.title)+'</small>'+
+          return '<div class="stf-seat'+(nm?'':' is-open')+'"><div class="stf-seat-t"><small>'+esc(x.title)+'</small>'+
             '<b>'+esc(nm||'Not named yet')+'</b>'+
             (!nm&&x.candidates?'<u>'+esc(x.candidates)+'</u>':'')+
             (x.memoriam?'<s>'+esc(x.memoriam)+'</s>':'')+
-            (x.unit?'<em>'+esc(x.unit)+'</em>':'')+'</div>'; }).join('')+'</div>'+tableCard();
+            (x.unit?'<em>'+esc(x.unit)+'</em>':'')+'</div>'+
+            '<div class="stf-seat-r"><i>'+esc(x.short||'')+'</i>'+face(x)+'</div></div>'; }).join('')+'</div>'+tableCard();
     var open=L.filter(function(x){ return !x.name; }).length;
     return '<div class="app-card stf-card"><div class="stf-ttl"><h3>Company board</h3>'+
       (mine&&!SEATED?'<button type="button" class="btn btn-sm btn-dark" data-a="seats-edit">Edit the board</button>':'')+'</div>'+body+
@@ -503,7 +548,12 @@
     if(a==='refresh'||a==='reload'){ t.disabled=true; load(true).then(function(){ t.disabled=false; }); return; }
     if(a==='seats-edit'){ SEATED=true; render(); return; }
     if(a==='seats-cancel'){ SEATED=false; render(); return; }
-    if(a==='seats-save'){ var sPane=pane('board'), sRows=(SEAT||[]).map(function(x){ return Object.assign({},x); });
+    if(a==='face-clear'){ var fid=t.dataset.seat, fo=pane('board').querySelector('[data-faceout="'+fid+'"]');
+      t.disabled=true; if(fo){ fo.hidden=false; flash(fo,'Taking it off…'); }
+      S({op:'seat_photo_clear',seat:fid}).then(function(j){ SEAT=(j&&j.seats)||SEAT; render(); })
+        .catch(function(er){ t.disabled=false; if(fo) flash(fo,'Not done ('+(er.code||er.message)+').',true); });
+      return; }
+    if(a==='seats-save'){ var sPane=pane('board'), sRows=(SEAT||[]).map(function(x){ var r=Object.assign({},x); delete r.pic; delete r.picFrom; return r; });
       sPane.querySelectorAll('[data-sx]').forEach(function(el){ var r=sRows[+el.dataset.sx]; if(r) r[el.dataset.sk]=el.value; });
       t.disabled=true; var so=sPane.querySelector('#seatOut');
       S({op:'seats_save',seats:sRows}).then(function(j){ SEAT=(j&&j.seats)||sRows; SEATED=false; render(); })

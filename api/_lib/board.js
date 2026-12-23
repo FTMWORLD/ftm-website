@@ -30,7 +30,7 @@ const CLEAN = {
   rules: x => ({ id: keep(x.id), text: s(x.text, 300) }),
   claims: x => { const e = s(x.email, 160).toLowerCase(), ls = num(x.lost); return { id: keep(x.id), name: s(x.name, 80) || 'Unnamed', email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', lost: ls != null && ls >= 0 ? ls : null, cur: cur(x.cur), when: date(x.when), proof: s(x.proof, 300), status: ['pending', 'verified', 'rejected'].indexOf(x.status) !== -1 ? x.status : 'pending', holder: s(x.holder, 12), by: s(x.by, 160), at: s(x.at, 40), note: s(x.note, 300) }; },
   events: x => ({ id: keep(x.id), title: s(x.title, 100) || 'Event', date: date(x.date), rule: x.rule === 'last-saturday-december' ? x.rule : '', status: ['planned', 'decided', 'done', 'not yet decided'].indexOf(x.status) !== -1 ? x.status : 'planned', note: s(x.note, 300) }),
-  seats: x => { const e = s(x.email, 160).toLowerCase(), o = +x.order; return { id: keep(x.id), title: s(x.title, 60) || 'Seat', short: s(x.short, 8), name: s(x.name, 80), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', unit: s(x.unit, 80), candidates: s(x.candidates, 200), memoriam: s(x.memoriam, 120), note: s(x.note, 300), order: isFinite(o) ? Math.max(0, Math.min(99, Math.round(o))) : 50 }; }
+  seats: x => { const e = s(x.email, 160).toLowerCase(), o = +x.order, ph = s(x.photo, 12).replace(/[^a-f0-9]/g, ''); return { id: keep(x.id), title: s(x.title, 60) || 'Seat', short: s(x.short, 8), name: s(x.name, 80), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '', unit: s(x.unit, 80), candidates: s(x.candidates, 200), memoriam: s(x.memoriam, 120), note: s(x.note, 300), photo: ph, order: isFinite(o) ? Math.max(0, Math.min(99, Math.round(o))) : 50 }; }
 };
 const KEYS = Object.keys(CLEAN);
 /* Owner 15 December 2026: "there are a group of people who lost money in FTM when we were having different
@@ -162,4 +162,22 @@ async function save(admin, doc, by) {
 async function people(admin) { const d = await get(admin); return (d.holders || []).filter(h => h.email && h.birthday).map(h => ({ name: h.name, email: h.email, birthday: h.birthday })); }
 /* The Board tab shows the seats to every member of staff; share figures stay behind the "shares" right. */
 async function seats(admin) { const d = await get(admin); return (d.seats || []).slice().sort((a, b) => a.order - b.order); }
-module.exports = { get, save, clean, people, seats, sliceOf, groupPctOf, groupName, pctOfFtm, partsFor, revPctOf, departments, shareholders, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };
+/* The face beside the name (owner 23 December 2026: "beside the names of my board members ... in their space
+   will show their face"). A face is personal data, so no image is ever written into this repository: the
+   bytes live in the private bucket at board/<seat id>.jpg, and the seat keeps only a short version token so
+   the browser picks up a new photo at once. A seat with no photo of its own falls back to the FTM Community
+   photo of the person whose email the seat carries, which that person keeps up to date themselves. */
+const PHOTO = id => 'board/' + String(id).replace(/[^a-z0-9]/g, '').slice(0, 12) + '.jpg';
+async function putPhoto(admin, seatId, buf) {
+  const r = await admin.storage.from(P.BUCKET).upload(PHOTO(seatId), buf, { upsert: true, contentType: 'image/jpeg', cacheControl: '0' });
+  if (r.error) throw new Error(r.error.message);
+}
+async function getPhoto(admin, seatId) {
+  try {
+    const r = await admin.storage.from(P.BUCKET).download(PHOTO(seatId));
+    if (r.error || !r.data) return null;
+    return Buffer.from(await r.data.arrayBuffer());
+  } catch (e) { return null; }
+}
+async function dropPhoto(admin, seatId) { try { await admin.storage.from(P.BUCKET).remove([PHOTO(seatId)]); } catch (e) {} }
+module.exports = { get, save, clean, people, seats, putPhoto, getPhoto, dropPhoto, PHOTO, sliceOf, groupPctOf, groupName, pctOfFtm, partsFor, revPctOf, departments, shareholders, SEATS, GROUPS, EARLY_PCT, FILE, KEYS };

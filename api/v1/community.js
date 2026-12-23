@@ -617,3 +617,19 @@ module.exports = async function handler(req, res) {
 module.exports._scheduled = scheduled; module.exports._sched = () => SCHED;
 // the staff console needs the member id for a user id, to read the country a member chose for themselves
 module.exports._midOf = midOf;
+/* The photo a member put on their own FTM Community profile, as a link anyone signed in can load
+   (owner 23 December 2026: the board's faces). Takes user ids, answers { <uid>: <url> } for the ones
+   that have a photo, and never throws: a seat with no photo simply shows its initials. */
+module.exports._photosFor = async function (admin, uids) {
+  const out = {};
+  try {
+    const list = (uids || []).filter(Boolean);
+    if (!list.length) return out;
+    const idx = await store(admin).read('index.json', { members: {} });
+    list.forEach(uid => {
+      const mid = midOf(uid), m = idx.members && idx.members[mid];
+      if (m && m.av) out[uid] = '/api/v1/community?avatar=' + mid + '&v=' + encodeURIComponent(m.av);
+    });
+  } catch (e) { console.error('community photos:', e && e.message); }
+  return out;
+};
