@@ -4819,6 +4819,131 @@
    ],
    "source": "social/plan/trust-facts.json f41",
    "auto": 1
+  },
+  {
+   "date": "2026-12-24-st1030",
+   "slot": "1030",
+   "stage": "story",
+   "format": "10 s story",
+   "audience": "story viewers",
+   "pillar": "time",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Seven of seven",
+   "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+   },
+   "open": "Jon: Seven years tested. Seven years in profit!",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Every trade is on our website. Tap the link in our bio."
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-24-st1200",
+   "slot": "1200",
+   "stage": "story",
+   "format": "10 s story",
+   "audience": "story viewers",
+   "pillar": "time",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Five markets, one account",
+   "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+   },
+   "open": "Jon: You are shopping. Five markets are still moving.",
+   "scenes": [
+    [
+     "cta",
+     "Jon: One account covers all five, automatically. Tap the link in our bio."
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-24-st1530",
+   "slot": "1530",
+   "stage": "story",
+   "format": "10 s story",
+   "audience": "story viewers",
+   "pillar": "time",
+   "sound": "news",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Where is your phone tonight",
+   "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+   },
+   "open": "Jon: Where will your phone be tonight?",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Ours is face down. The machine is not. Tap the link in our bio."
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-24-st1700",
+   "slot": "1700",
+   "stage": "story",
+   "format": "10 s story",
+   "audience": "story viewers",
+   "pillar": "time",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Nothing is hidden",
+   "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+   },
+   "open": "Jon: Most results you see online cannot be checked.",
+   "scenes": [
+    [
+     "cta",
+     "Jon: Every FTM trade is on our website. Tap the link in our bio."
+    ]
+   ],
+   "source": "",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-24-st0800",
+   "slot": "0800",
+   "stage": "story",
+   "format": "10 s story",
+   "audience": "story viewers",
+   "pillar": "time",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Closing early today",
+   "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+   },
+   "open": "Jon: Markets finish early today. Nothing opens until Monday.",
+   "scenes": [
+    [
+     "cta",
+     "Jon: FTM MACHINE trades the last hour for you. Tap the link in our bio."
+    ]
+   ],
+   "source": "",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

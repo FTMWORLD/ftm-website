@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-24-st1530",
+  "slot": "1530",
+  "stage": "story",
+  "format": "10 s story",
+  "audience": "story viewers",
+  "pillar": "time",
+  "sound": "news",
+  "bpm": 122,
+  "chord": 2,
+  "title": "Where is your phone tonight",
+  "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+  },
+  "cover": {
+    "top": "FTM",
+    "title": "Where is your phone tonight",
+    "sub": "Watch",
+    "tone": "navy"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Where will your phone be tonight?",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        {
+          "t": "kick",
+          "text": "TONIGHT",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Where will your phone be?",
+          "size": 80,
+          "color": "gold",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Ours is face down. The machine is not. Tap the link in our bio.",
+      "type": "cta",
+      "hue": "#0B1440",
+      "items": [
+        {
+          "t": "line",
+          "text": "Ours is face down.",
+          "size": 80,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "The machine is not.",
+          "size": 80,
+          "color": "gold",
+          "d": 0.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-24-st1700",
+  "slot": "1700",
+  "stage": "story",
+  "format": "10 s story",
+  "audience": "story viewers",
+  "pillar": "time",
+  "sound": "cinema",
+  "bpm": 116,
+  "chord": 2,
+  "title": "Nothing is hidden",
+  "vote": {
+    "q": "Where is your phone tonight?",
+    "a": "With family",
+    "b": "On the charts"
+  },
+  "cover": {
+    "top": "FTM",
+    "title": "Nothing is hidden",
+    "sub": "Watch",
+    "tone": "navy"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Most results you see online cannot be checked.",
+      "type": "text",
+      "hue": "#123f6b",
+      "items": [
+        {
+          "t": "kick",
+          "text": "MOST RESULTS",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "cannot be checked",
+          "size": 80,
+          "color": "red",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Every FTM trade is on our website. Tap the link in our bio.",
+      "type": "cta",
+      "hue": "#0B1440",
+      "items": [
+        {
+          "t": "line",
+          "text": "Every FTM trade is public",
+          "size": 70,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Tap the link in our bio",
+          "size": 68,
+          "color": "gold",
+          "d": 0.9
+        }
+      ]
+    }
+  ]
+}
