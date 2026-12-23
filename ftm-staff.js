@@ -474,8 +474,6 @@
       '<span>The six chairs sit on it.</span></em></div></div>';
   }
   function seatsLoad(){ if(SEAT) return; S({op:'seats_get'}).then(function(j){ if(j&&j.seats&&j.seats.length){ SEAT=j.seats; if(D) render(); } }).catch(function(){}); }
-  /* The face beside the name (owner 23 December 2026). A photo put up in the console, else the person's
-     own FTM Community photo, else their initials: a seat is never an empty circle. */
   function initials(n){
     var p=String(n||'').trim().split(/\s+/).filter(Boolean);
     return p.length?((p[0][0]||'')+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'FTM';
@@ -486,8 +484,6 @@
       ? '<img src="'+esc(x.pic)+'" alt="'+esc(nm||x.title)+'" loading="lazy" width="58" height="58">'
       : '<span>'+esc(initials(nm))+'</span>')+'</span>';
   }
-  /* A photo chosen here is cut to a square and shrunk to 320 px in the browser, so a 6 MB phone photo
-     arrives as a small JPEG and the board loads fast. The bytes go to the private bucket, never the repo. */
   function shrink(file,px){ return new Promise(function(done,fail){
     var fr=new FileReader();
     fr.onerror=function(){ fail(new Error('UNREADABLE')); };
