@@ -5025,5 +5025,21 @@
     "format": "5 stories at 08:00, 10:30, 12:00, 15:30, 17:00",
     "fact": "7 of 7 years, five markets",
     "tags": []
+  },
+  "2026-12-25-0930": {
+    "audience": "sceptics who want proof",
+    "pillar": "system",
+    "angle": "Christmas Day: nothing is open and nobody is selling anything, so check the twelve-month windows yourself",
+    "format": "POV, the viewer checks it themselves - quiet sitting room, one figure at the end",
+    "fact": "f03 all 72 twelve-month windows ended in profit",
+    "tags": [
+      "#AlgoTrading",
+      "#WealthBuilding",
+      "#CompoundInterest",
+      "#FTMWealthNation"
+    ],
+    "sound": "lofi",
+    "brief": "social/briefs/2026-12-25-0930.md",
+    "note": "f17, f52 and f41 were used on 24 Dec; 18:12 and 20:30 on 25 Dec must use other facts."
   }
 }
