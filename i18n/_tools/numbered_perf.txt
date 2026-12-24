@@ -128,3 +128,52 @@
 127|none
 128|none, in any profile
 129|← Back to website
+130|total return
+131|compounded
+132|gross profit ÷ gross loss
+133|net profit ÷ max drawdown
+134|Profitable weeks
+135|Share of weeks
+136|Size of the average week
+137|Weeks tested
+138|Average winning week
+139|Average losing week
+140|Weeks above +10%
+141|Weeks below -10%
+142|Longest run of losing weeks
+143|Longest losing run
+144|Buy trades
+145|Sell trades
+146|Average win
+147|Average loss
+148|Biggest win
+149|Biggest loss
+150|Sharpe ratio (monthly)
+151|Streaks
+152|< 1 hour
+153|1-4 hours
+154|4-8 hours
+155|8-24 hours
+156|1-2 days
+157|2-4 days
+158|> 4 days
+159|Every trade has a stop loss.
+160|2nd worst month
+161|3rd worst month
+162|Months below -10%
+163|2nd best month
+164|3rd best month
+165|Months above +10%
+166|Any 12 months
+167|Median 12 months
+168|Longest wait for a new high
+169|then a new high
+170|Live price unavailable right now
+171|Balance at month end
+172|Balance drawdown
+173|Furthest below the high
+174|Profit or loss
+175|Result of each trade
+176|Start of the month
+177|Trades closed
+178|{}% total return

@@ -38,6 +38,48 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## 25 December 2026 - half the trust engine's statistics were English, and the guard said 0 missing
+
+**What.** 48 statistic labels on performance.html now read in all 50 languages: Weeks tested, Profitable
+weeks, the average winning and losing week, Buy and Sell trades, Average and Biggest win and loss, the
+Sharpe ratio, Streaks, the hold-time buckets (< 1 hour to > 4 days), the 2nd and 3rd best and worst month,
+Any 12 months, Median 12 months, the longest wait for a new high, "Every trade has a stop loss.", the month
+pop-up's rows, and the headline "+132,410% total return". That is 2,401 translations.
+
+**Why nobody saw it.** The weeks, trades and streaks blocks are not markup: performance.html's own inline
+scripts write them. `check_translations.py` reads HTML and skips `<script>`, so those 48 strings were
+invisible to it and it printed "0 strings missing" while 49 of our 50 audiences read the whole lower half
+of the trust engine in English. It is the same blindness found one day earlier in the client area, one page
+further on. The labels needed no code change: the MutationObserver added to `legal-i18n.js` on 24 December
+already follows script-written content, so a dictionary key is enough - proved on one key before the other
+48 were written.
+
+**The guard.** All 48 are now in `source_strings_perf.json` and `numbered_perf.txt`, so the checker holds
+them. On top of that `.github/tests/perf-stats-translated.js` reads the page the way a visitor does, in
+French, Japanese and Arabic, and fails if any sample label is still English; take three keys out of
+`i18n/perf/fr.json` and it breaks. It also checks the figures survive the translation and that no script
+errors appear.
+
+**"+132,410% total return"** is a figure joined to words, so it went through as the `{}` template
+`{}% total return` rather than a plain key - no change to performance.html, because `legal-i18n.js` matches
+patterns since this morning.
+
+**Checked.** fr, ja, ar and de at 360 and 390 px: no sideways scroll, nothing overflowing its box, the week
+figures still there (16 numbers in the French block). Translation checker: 0 strings missing.
+
+**Still English, for the next run (all of them figures joined to words in the same inline scripts, so each
+needs a `{}` template, and some need the script to build one string instead of three):**
+"week of 28 Oct 2024", "62 of 83 months", "1,649 trades · 51.5% won · average +0.196%", "63% won (226)",
+"Winning week +5.77%", "from $10,000 · historical test", "6.9 years", "balance · -32.73% equity",
+"48.2% winning trades", "worst +22.4% · best +638.6%", "median month +6.0%", "worst day -10.63%",
+"One account trading 5 markets at once: ...", "More/Fewer weeks win than lose ..." (assembled from pieces
+with `${}`), "Growth · best results", and the SVG chart axis labels, which `skipEl` skips on purpose.
+Also the three aria-labels on the drop-downs (Account size / Period / Risk profile for this section) and
+the city names in the market-hours strip, which should go to `keep_english.json` rather than be translated.
+
+**How measured.** Sign-ups from non-English visitors (staff console sources) and time on performance.html
+in a non-English language.
+
 ## 24 December 2026, night - the sign-up panel opened in 1.3 seconds and could not be closed for 10
 
 **What was wrong.** The panel's markup sits at 8% of the document and `FTM_openSignup` just after it, so on a
