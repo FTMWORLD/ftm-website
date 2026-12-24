@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-25-st1700",
+  "slot": "1700",
+  "stage": "story",
+  "format": "10 s story",
+  "audience": "story viewers",
+  "pillar": "system",
+  "sound": "bright",
+  "bpm": 120,
+  "chord": 2,
+  "title": "Every trade is on our website",
+  "vote": {
+    "q": "What makes you trust a system?",
+    "a": "Seeing every trade",
+    "b": "A promise of returns"
+  },
+  "cover": {
+    "top": "Nothing hidden",
+    "title": "Every trade<br><b>is on our website</b>",
+    "sub": "Watch",
+    "tone": "gold"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Most results online cannot be checked. Ours can.",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        {
+          "t": "kick",
+          "text": "MOST RESULTS",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "cannot be checked",
+          "size": 78,
+          "color": "red",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "vo": "Jon: Every trade is on our website. Tap the link in our bio.",
+      "type": "cta",
+      "hue": "#0B1440",
+      "items": [
+        {
+          "t": "line",
+          "text": "Every trade is on our website",
+          "size": 70,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Tap the link in our bio",
+          "size": 74,
+          "color": "gold",
+          "d": 0.9
+        }
+      ]
+    }
+  ]
+}

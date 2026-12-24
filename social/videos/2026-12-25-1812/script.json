@@ -1,0 +1,47 @@
+[
+ {
+  "id": "hook",
+  "vo": "Jon: Your account drops ten percent. What now?",
+  "see": ""
+ },
+ {
+  "id": "most",
+  "vo": "Jon: Most people sell. Right at the bottom.",
+  "see": ""
+ },
+ {
+  "id": "count",
+  "vo": "Jon: In seven years we had twenty three of those drops.",
+  "see": ""
+ },
+ {
+  "id": "proof",
+  "vo": "Jon: Every single one came back to a new high!",
+  "see": ""
+ },
+ {
+  "id": "rules",
+  "vo": "Jon: The rules never changed. That is the whole trick.",
+  "see": ""
+ },
+ {
+  "id": "auto",
+  "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+  "see": ""
+ },
+ {
+  "id": "open",
+  "vo": "Jon: Every trade is on our website.",
+  "see": ""
+ },
+ {
+  "id": "cta",
+  "vo": "Jon: Tap the link in our bio.",
+  "see": ""
+ },
+ {
+  "id": "sig",
+  "vo": "FTM Wealth Nation. Invest today, secure tomorrow.",
+  "see": ""
+ }
+]

@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-25-st1030",
+  "slot": "1030",
+  "stage": "story",
+  "format": "10 s story",
+  "audience": "story viewers",
+  "pillar": "system",
+  "sound": "bright",
+  "bpm": 112,
+  "chord": 2,
+  "title": "Seven years, seven in profit",
+  "vote": {
+    "q": "Would you check it?",
+    "a": "Yes, show me",
+    "b": "I will take your word"
+  },
+  "cover": {
+    "top": "2020 to 2026",
+    "big": "7",
+    "title": "of 7 years<br><b>in profit</b>",
+    "sub": "Watch",
+    "tone": "gold"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: How many of our seven years made a profit?",
+      "type": "text",
+      "hue": "#14506a",
+      "items": [
+        {
+          "t": "kick",
+          "text": "SEVEN YEARS",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "How many in profit?",
+          "size": 80,
+          "color": "gold",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "vo": "Jon: All seven. Every one is on our website.",
+      "type": "text",
+      "hue": "#0B1440",
+      "items": [
+        {
+          "t": "big",
+          "count": 7,
+          "dp": 0,
+          "pre": "",
+          "suf": " of 7",
+          "dur": 1.3,
+          "color": "green",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "every year in profit",
+          "size": 64,
+          "color": "white",
+          "d": 1.5
+        }
+      ],
+      "conf": 1.3
+    }
+  ]
+}

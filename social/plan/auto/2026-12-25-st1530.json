@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-25-st1530",
+  "slot": "1530",
+  "stage": "story",
+  "format": "10 s story",
+  "audience": "story viewers",
+  "pillar": "system",
+  "sound": "cinema",
+  "bpm": 104,
+  "chord": 2,
+  "title": "Open your account today",
+  "vote": {
+    "q": "Starting when?",
+    "a": "Today",
+    "b": "In the new year"
+  },
+  "cover": {
+    "top": "FTM MACHINE",
+    "title": "Open your account<br><b>in three steps</b>",
+    "sub": "Watch",
+    "tone": "navy"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Nothing is open today. Your account can be.",
+      "type": "text",
+      "hue": "#152a7a",
+      "items": [
+        {
+          "t": "line",
+          "text": "Nothing is open today.",
+          "size": 78,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Your account can be.",
+          "size": 86,
+          "color": "gold",
+          "d": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "vo": "Jon: Tap the link in our bio.",
+      "type": "cta",
+      "hue": "#0B1440",
+      "items": [
+        {
+          "t": "line",
+          "text": "Tap the link in our bio",
+          "size": 80,
+          "color": "white",
+          "d": 0
+        }
+      ]
+    }
+  ]
+}

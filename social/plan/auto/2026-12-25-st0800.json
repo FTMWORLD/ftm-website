@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-25-st0800",
+  "slot": "0800",
+  "stage": "story",
+  "format": "10 s story",
+  "audience": "story viewers",
+  "pillar": "system",
+  "sound": "lofi",
+  "bpm": 96,
+  "chord": 2,
+  "title": "Happy Christmas from FTM",
+  "vote": {
+    "q": "Working today?",
+    "a": "Resting",
+    "b": "Still working"
+  },
+  "cover": {
+    "top": "25 December",
+    "title": "Happy Christmas<br><b>from FTM</b>",
+    "sub": "Watch",
+    "tone": "navy"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "vo": "Jon: Happy Christmas from all of us at FTM.",
+      "type": "text",
+      "hue": "#0B1440",
+      "items": [
+        {
+          "t": "line",
+          "text": "Happy Christmas",
+          "size": 96,
+          "color": "white",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "from FTM",
+          "size": 88,
+          "color": "gold",
+          "d": 0.7
+        }
+      ]
+    },
+    {
+      "id": "shut",
+      "vo": "Jon: Every market is shut today. Rest well.",
+      "type": "text",
+      "hue": "#152a7a",
+      "items": [
+        {
+          "t": "kick",
+          "text": "EVERY MARKET IS SHUT",
+          "d": 0
+        },
+        {
+          "t": "line",
+          "text": "Rest well",
+          "size": 80,
+          "color": "soft",
+          "d": 0.8
+        }
+      ]
+    }
+  ]
+}
