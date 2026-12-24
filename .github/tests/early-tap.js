@@ -94,10 +94,21 @@ async function tapEarly(b, kind) {
   const early = kind === 'signup' ? (!before.ready && !before.wired) : !before.login;
   is(kind === 'signup' ? true : early,
     kind + ': the tap lands whether the wiring has arrived or not (' + (early ? 'the catch answered it' : 'the panel was already there') + ')');
-  const busy = await p.evaluate(() => window.__sawBusy ||
+  // The promise is that the tap leaves the visitor with something, never a dead button. There are two
+  // honest ways to keep it: the button spins while the catch waits for the wiring, or the panel opens
+  // at once. Log in takes the second way when the early panel can serve the tap on its own
+  // (FTM_earlyLoginUseful), and a spinner there would be wrong, so either answer passes.
+  const answered = await p.evaluate(() => window.__sawBusy ||
     [].slice.call(document.querySelectorAll('.js-signup,.js-login'))
       .some(el => el.className.indexOf('is-busy') > -1)).catch(() => false);
-  is(busy || !early, kind + ': the button shows it is working, it never looks dead');
+  let openedAtOnce = false;
+  for (let t = 0; !answered && !openedAtOnce && t < 20; t++) {       // up to 2 s, so the panel's own render cannot lose the race
+    openedAtOnce = !!(await panelState(p).catch(() => ({ open: false }))).open;
+    if (!openedAtOnce) await p.waitForTimeout(100);
+  }
+  is(answered || openedAtOnce || !early,
+    kind + ': the tap leaves something on the screen, never a dead button ('
+    + (answered ? 'the button spins' : openedAtOnce ? 'the panel opened at once' : 'the wiring was already there') + ')');
   const st = await waitOpen(p, 90000);
   is(!!st, kind + ': the tap is honoured, the panel opens by itself when it is ready');
   if (st) is(kind === 'signup' ? st.signup && st.email : !st.signup && st.login,
