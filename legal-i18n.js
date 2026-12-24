@@ -28,18 +28,26 @@
     return false;
   }
   function remember(fn){ done.push(fn); }
+  var wroteText=new WeakMap(), wroteAttr=new WeakMap(), wroteHtml=new WeakMap();
+  function trAttr(el,a){
+    if(skipEl(el)||!el.hasAttribute||!el.hasAttribute(a)) return;
+    var en=el.getAttribute(a), m=wroteAttr.get(el);
+    if(m&&m[a]===en) return;
+    var t=tr(en); if(!t) return;
+    el.setAttribute(a,t); if(!m){ m={}; wroteAttr.set(el,m); } m[a]=t;
+    remember(function(){ el.setAttribute(a,en); });
+  }
   function translateTree(root){
     var els=[root].concat([].slice.call(root.getElementsByTagName('*'))), handled=[];
     els.forEach(function(el){
       if(skipEl(el)) return;
       for(var h=0;h<handled.length;h++){ if(handled[h].contains(el)) return; }
-      ATTRS.forEach(function(a){
-        if(!el.hasAttribute(a)) return; var en=el.getAttribute(a), t=tr(en);
-        if(t){ el.setAttribute(a,t); remember(function(){ el.setAttribute(a,en); }); }
-      });
+      ATTRS.forEach(function(a){ trAttr(el,a); });
       if(isBlock(el)){
-        var en=el.innerHTML, t=tr(en);
-        if(t){ el.innerHTML=t; handled.push(el); remember(function(){ el.innerHTML=en; }); }
+        var en=el.innerHTML;
+        if(wroteHtml.get(el)===en){ handled.push(el); return; }
+        var t=tr(en);
+        if(t){ el.innerHTML=t; wroteHtml.set(el,t); handled.push(el); remember(function(){ el.innerHTML=en; }); }
       }
     });
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
@@ -51,9 +59,40 @@
   }
   function trText(tn){
     if(skipEl(tn.parentNode)||!/\S/.test(tn.nodeValue)) return;
-    var en=tn.nodeValue, t=tr(en); if(!t) return;
-    tn.nodeValue=en.match(/^\s*/)[0]+t+en.match(/\s*$/)[0];
+    var en=tn.nodeValue;
+    if(wroteText.get(tn)===en) return;
+    var t=tr(en); if(!t) return;
+    var put=en.match(/^\s*/)[0]+t+en.match(/\s*$/)[0];
+    tn.nodeValue=put; wroteText.set(tn,put);
     remember(function(){ tn.nodeValue=en; });
+  }
+
+  /* The page keeps writing after the language is chosen: every drop-down on the trust engine redraws its
+     section, and a section drawn after the one-off pass came back in English and stayed there. So the
+     translation follows the page instead of happening once. */
+  var observer=null, queued=[], timer=0;
+  function flush(){
+    timer=0; var ms=queued; queued=[];
+    if(cur==='en') return;
+    var roots=[];
+    ms.forEach(function(m){
+      if(m.type==='characterData'){ trText(m.target); return; }
+      if(m.type==='attributes'){ trAttr(m.target,m.attributeName); return; }
+      for(var i=0;i<m.addedNodes.length;i++){
+        var n=m.addedNodes[i];
+        if(n.nodeType===1) roots.push(n); else if(n.nodeType===3) trText(n);
+      }
+    });
+    roots.forEach(function(r){ if(r.isConnected&&!skipEl(r)) translateTree(r); });
+  }
+  function watch(){
+    if(observer||cur==='en'||!document.body) return;
+    observer=new MutationObserver(function(ms){ queued=queued.concat(ms); if(!timer) timer=setTimeout(flush,0); });
+    observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+  }
+  function unwatch(){
+    if(observer){ observer.disconnect(); observer=null; }
+    queued=[]; if(timer){ clearTimeout(timer); timer=0; }
   }
   /* The head is what a search engine reads. Its description and share text follow the same dictionary,
      so a translated page is also a translated result in 49 search engines. */
@@ -63,7 +102,7 @@
     HEAD.forEach(function(q,i){ var e=document.querySelector(q), en=headEn[i];
       if(e&&en) e.setAttribute('content',tr(en)||en); });
   }
-  function restore(){ while(done.length) done.pop()(); document.title=origTitle; var b=document.getElementById('lgNote'); if(b) b.remove(); }
+  function restore(){ unwatch(); while(done.length) done.pop()(); document.title=origTitle; var b=document.getElementById('lgNote'); if(b) b.remove(); }
   function note(){
     if(!NOTE_AT) return;
     var c=document.querySelector(NOTE_AT); if(!c) return;
@@ -84,7 +123,7 @@
     })).then(function(ds){
       if(cur!==code) return;
       dict={}; ds.forEach(function(d){ Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); });
-      translateTree(document.body); headApply();
+      translateTree(document.body); headApply(); watch();
       var t=tr(origTitle); if(t) document.title=t;
       if(sel) sel.setAttribute('aria-label',dict[LABEL]||LABEL);
       note();

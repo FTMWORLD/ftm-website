@@ -90,6 +90,45 @@ they are English in all 49 languages - in `ftm-app.js` today and in the early pa
 want one `{}` template each in `source_strings_js.json`, which fixes both places at once. Same family as the
 trust engine's remaining English lines.
 
+## 24 December 2026, morning - the trust engine fell back to English the moment you touched it
+
+Going after the 13 English fragments logged this morning, I found something worse underneath them.
+legal-i18n.js calls translateTree(document.body) ONCE, when a language is chosen, and has no
+MutationObserver - unlike the client-area engine, which has had one all along.
+
+performance.html is the page the owner had filters built into on 14 December: every chart and table
+carries its own period, account size and risk profile drop-downs, and each one redraws its section
+with script. So the page translated itself on load and then undid that the first time a visitor used
+it. Measured on an iPhone 13 at /performance.html?lang=fr:
+
+  on load             Meilleur mois ... Pire mois
+  after risk profile  Best month ... Worst month
+  after account size  Best month ... Worst month
+  after the period    Best month ... Worst month
+
+and it stayed English until a reload. On the one page whose whole job is to be believed, in all 49
+languages, for anyone who did the thing the page invites them to do.
+
+The fix is the watcher the other engine already had: legal-i18n.js now follows the page instead of
+translating it once, with guards (wroteText / wroteAttr / wroteHtml) so it never re-translates its own
+output, batching on a timeout, and unwatch() in restore() so switching language still puts the English
+back. A filter change costs about 185 ms more. terms.html and privacy.html use the same engine and
+still translate. The script tag went to ?v=5 on all three pages so visitors actually get it.
+
+With the page holding its language, the remaining gap is just dictionary: "Trades a month" and "Days
+with a trade" were missing, so the month facts card read half French. Added in all 49 languages, in
+the site dictionary where their siblings ("Best month", "Period") already live.
+
+Test: .github/tests/perf-stays-translated.js - it passes on the new engine and fails on the old one
+with exactly the three filter regressions.
+
+**Next run.** Two things are left on this page. The sentences built from figures are still English in
+49 languages - the risk sentence ("Drawdowns of 20% or more happened 14 times in 6.8 years..."), the
+proof paragraph, the weeks caption and the method line - because legal-i18n.js has no {} pattern
+support, unlike the app engine's buildPatterns; adding it would translate all of them with no change
+to performance.html. And SELECT and OPTION are in the engine's SKIP list, so every drop-down on the
+page reads English ("All time") in every language, which is odd next to translated prose.
+
 ## 24 December 2026, 08:00 - the listen check has been passing without listening
 
 Checking today's 5 stories for the signature, I found faster_whisper is not installed in this
