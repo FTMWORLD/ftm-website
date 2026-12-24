@@ -1,5 +1,26 @@
 [
  "FTM Trust engine | FTM MACHINE results",
  "Every year, month, week and trade of FTM MACHINE on gold, Bitcoin, USD/JPY, US Tech 100, HK50, Boom 1000 and the All in one portfolio.",
- "Every year, month, week and trade of FTM MACHINE, since 2020."
+ "Every year, month, week and trade of FTM MACHINE, since 2020.",
+ "All {} years were profitable",
+ "{} of {} months were profitable",
+ "{} of {} weeks were profitable",
+ "{} grew to {}, about {} a year",
+ "{} of all {} twelve-month windows ended in profit",
+ "{} trades: winners average {} of the balance, losers {}",
+ "The deepest drawdown was {}, from {} to {}",
+ "{} of {} years were profitable; {} returned {}, {} returned {}",
+ "Higher risk, higher return",
+ "More risk earned more, with more drawdown",
+ "Final balance",
+ "Average a year",
+ "Worst year",
+ "Start balance",
+ "End balance",
+ "Months up",
+ "From high on",
+ "Lowest on",
+ "Drawdown",
+ "Back to a new high",
+ "High to recovery"
 ]

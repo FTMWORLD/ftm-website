@@ -17,7 +17,29 @@
   var LABEL='Language';
   var dict={}, langs={"en": "English", "ar": "العربية", "fr": "Français", "es": "Español", "pt": "Português", "ru": "Русский", "it": "Italiano", "vi": "Tiếng Việt", "de": "Deutsch", "bn": "বাংলা", "sw": "Kiswahili", "ko": "한국어", "pl": "Polski", "si": "සිංහල", "zh": "简体中文", "zh-tw": "繁體中文", "mn": "Монгол", "ta": "தமிழ்", "hi": "हिन्दी", "id": "Bahasa Indonesia", "ur": "اردو", "ja": "日本語", "tr": "Türkçe", "nl": "Nederlands", "uk": "Українська", "ro": "Română", "th": "ไทย", "he": "עברית", "el": "Ελληνικά", "cs": "Čeština", "sv": "Svenska", "hu": "Magyar", "ms": "Bahasa Melayu", "fil": "Filipino", "fa": "فارسی", "mr": "मराठी", "te": "తెలుగు", "gu": "ગુજરાતી", "kn": "ಕನ್ನಡ", "ml": "മലയാളം", "pa": "ਪੰਜਾਬੀ", "ne": "नेपाली", "my": "မြန်မာဘာသာ", "km": "ខ្មែរ", "uz": "Oʻzbekcha", "ha": "Hausa", "yo": "Yorùbá", "ig": "Igbo", "am": "አማርኛ", "zu": "isiZulu"}, cur='en', origTitle=document.title, done=[];
   function norm(t){ return String(t).replace(/⁠/g,'').replace(/‑/g,'-').replace(/(\u00a9\s*)(?:19|20)\d\d/g,'$1{year}').replace(/\s+/g,' ').trim(); }
-  function tr(k){ return dict[norm(k)]||null; }
+  var pats=null;
+  function buildPats(){
+    pats=[];
+    Object.keys(dict).forEach(function(k){
+      if(k.indexOf('{}')<0) return;
+      var parts=k.split('{}').map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); });
+      pats.push({ re:new RegExp('^'+parts.join('(.+?)')+'$'), out:dict[k] });
+    });
+  }
+  function fill(out,m){
+    var i=1;
+    return String(out).replace(/\{\}/g,function(){ var v=m[i++]; return v===undefined?'':v; });
+  }
+  function tr(k){
+    var n=norm(k);
+    if(dict[n]!==undefined) return dict[n];
+    if(!pats) buildPats();
+    for(var i=0;i<pats.length;i++){
+      var m=n.match(pats[i].re);
+      if(m) return fill(pats[i].out,m);
+    }
+    return null;
+  }
   function skipEl(el){ return !el||SKIP[el.nodeName]||(el.closest&&el.closest('svg,[data-no-i18n]')); }
   function isBlock(el){
     if(!el.children.length||SKIP[el.nodeName]||el.nodeName==='A'||el.nodeName==='BUTTON') return false;
@@ -116,13 +138,13 @@
     restore(); cur=code;
     document.documentElement.lang=code; document.documentElement.dir=RTL[code]?'rtl':'ltr';
     var sel=document.getElementById('lgSel'); if(sel){ sel.value=code; }
-    if(code==='en'){ dict={}; headApply(); return Promise.resolve(); }
+    if(code==='en'){ dict={}; pats=null; headApply(); return Promise.resolve(); }
     var urls=BASE?['/i18n/'+code+'.json','/i18n/'+DIR+'/'+code+'.json']:['/i18n/'+DIR+'/'+code+'.json'];
     return Promise.all(urls.map(function(u){
       return fetch(u).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; });
     })).then(function(ds){
       if(cur!==code) return;
-      dict={}; ds.forEach(function(d){ Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); });
+      dict={}; pats=null; ds.forEach(function(d){ Object.keys(d).forEach(function(k){ dict[norm(k)]=d[k]; }); });
       translateTree(document.body); headApply(); watch();
       var t=tr(origTitle); if(t) document.title=t;
       if(sel) sel.setAttribute('aria-label',dict[LABEL]||LABEL);

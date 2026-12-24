@@ -27,3 +27,20 @@ file cannot translate, and exits with an error if there is one. GitHub runs it o
 Any change that adds or edits customer-facing text must add the translation to all `i18n/<code>.json`
 files in the same commit. Add new JavaScript messages to `source_strings_js.json`; add names,
 codes and brands that must stay English to `keep_english.json`.
+
+## The order of {} slots in a template
+
+The engine fills `{}` in the order it finds them, so a translation must keep the slots in the
+English order. In the key `{} of {} months were profitable` the first slot is the COUNT and the
+second is the TOTAL. Many languages naturally say it the other way round ("of 83 months, 62"), and
+writing it that way turns 62 of 83 into "of 62 months, 83 were profitable" - a false figure on the
+trust engine. Reword instead so the count comes first and the total follows:
+
+    ja   62か月が黒字でした（全83か月中）
+    hi   62 महीने लाभदायक रहे, कुल 83 में से
+    tr   62 ay kârlı geçti, toplam 83 ayın içinde
+
+No test can catch this: the digits come out in the same order whichever wording is used, so only a
+reader can see which number the words call the total. Read every multi-slot translation back in the
+finished page before pushing it.
+

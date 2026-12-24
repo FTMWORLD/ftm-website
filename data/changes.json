@@ -1518,5 +1518,9 @@
   {
     "date": "2026-12-24",
     "text": "The trust engine now stays in your language while you use it. Before, the page was translated once when it opened, so changing the account size, the risk profile or the period brought that section back in English and left it there. Every section now follows your language, and two labels on the month facts are translated as well."
+  },
+  {
+    "date": "2026-12-24",
+    "text": "The trust engine's headlines now read in your language too. The lines its own scripts write - how many months and weeks were profitable, what an account grew to, the deepest fall and when it recovered - and the year and comparison tables are translated in all 50, not only the fixed text around them."
   }
 ]

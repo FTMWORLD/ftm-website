@@ -634,3 +634,77 @@ taps - and the test proves it, because every control must still answer a tap at 
 Test: `.github/tests/tap-targets-app.js`. With the rules removed, 78 control-and-width combinations
 fail; with them, none. Verified by screenshot on a 390 px phone: the dashboard, charts, calendar and
 Subscribe and earn look exactly as they did.
+
+## 24 December 2026 - Man Group and Elliott: the one that publishes its losing fund
+
+Rotation 17 and 18. Both firms' own hosts are still outside this container's network policy, so this
+is search-level reading of their published statements and press reporting, never a page-by-page read.
+Nothing here is written from memory.
+
+- **Man Group, the figures.** $270.9bn under management at 30 September 2026, up from $253.6bn at
+  30 June. In the first half of 2026 AHL Alpha returned 7.1% net of fees and AHL Evolution returned
+  MINUS 3.7%. Representative fee 1.5% a year plus a 20% performance fee; performance-fee-eligible
+  assets $69.2bn, and core performance fees of $207m in H1 alone.
+- **Elliott.** Flat in the third quarter and under 2% for the first nine months of 2026, against
+  about 13% for the S&P 500 over the same period - reported from an investor letter, not published by
+  the firm. Its own site says about $80.3bn at 30 June 2026, Wikipedia says $85bn, and its October
+  Form ADV says $128.6bn of regulatory assets. Three numbers for the same firm, none reconcilable
+  from outside. No fee structure is public at all.
+
+- **What Man Group does better, and it is the whole lesson.** It prints the losing fund in the same
+  table as the winning one, on a fixed quarterly calendar, with each fund's net return and its fee
+  beside it. Being listed forces that, but the SHAPE is what earns trust: one table, every strategy
+  side by side, nothing selected. A reader does the comparing, not the firm.
+- **What FTM does better.** Every master trade is public, dated, same-day, to a stranger with no
+  account - Man publishes fund-level aggregates four times a year, and Elliott publishes nothing a
+  stranger can check. FTM's price is a flat subscription: no 1.5% of the balance, no 20% of the
+  profit. On a $10,000 account Man's shape takes $150 a year before a single trade, plus $200 of
+  every $1,000 earned.
+- **Elliott is the counter-example.** The most feared activist fund in the world cannot be checked
+  from outside, disagrees with itself by $48bn across three public sources, and spent 2026 behind
+  Treasury bills. Secrecy is not a sign of quality, and FTM should never present it as sophistication.
+
+- **Idea 1 (the strongest, and buildable).** FTM has three profiles and an All in one, each with real
+  seven-year figures, and today the trust engine shows ONE of them at a time behind a drop-down. Man's
+  table says: show them together. One table, every profile side by side, each with its own annualised
+  number, its worst drawdown and the SAME flat price underneath. Everything in it is already computed
+  and public; the only change is that the visitor stops having to click through four versions of the
+  page to compare. That is the most institutional thing FTM could put on that page, and it is honest
+  because it includes the calm profile's smaller number next to the aggressive one.
+- **Idea 2 (the owner's call, already on his list).** The price sentence from 21 December stands, and
+  Man Group sharpens it: a named competitor charging 1.5% plus 20% is a second real data point. The
+  wording is still his, because it names other firms' fees.
+
+Sources: Man Group Q3 2026 trading statement (16 October 2026) and H1 2026 results; WSJ via Reuters
+and MarketScreener on Elliott's nine-month letter; Elliott Form ADV, 23 October 2026.
+
+### Built today: the headlines of the trust engine, in every language
+
+This morning the engine stopped falling back to English when a visitor used a filter. That exposed
+the next layer, and it is the loud one: the HEADLINES are written by the page's own scripts and carry
+figures, so they can never match a fixed dictionary key. A French visitor read "All 7 years were
+profitable", "62 of 83 months were profitable" and "$10,000 grew to $13,250,959, about 183% a year"
+in English, in the biggest type on the page, above tables whose headers were half French.
+
+Measured first: 70 strings on the page were missing from the dictionary, and every heading on every
+one of the seven markets was English.
+
+The engine now reads `{}` templates, the way the client-area engine always has: a key with slots is
+turned into a pattern, and the figures the script put in are carried into the translation. Ten
+templates cover all 42 headings across every market, and eleven table headers complete the year and
+comparison tables - 21 keys, written into all 49 languages (1,029 translations).
+
+One thing to know for the next person: the engine fills slots in order, so a language that naturally
+says "of 83 months, 62" inverts the meaning. Twenty-one languages needed rewording so the count
+comes first. No test can catch that - the digits come out in the same order either way - so the rule
+is written in i18n/_tools/README.md for a reader to check.
+
+Test: `.github/tests/perf-templates.js` (173 checks). It proves every heading translates in fr, ja,
+zh, hi, ko, tr and ar, that no figure is dropped or duplicated, that both tables are translated, and
+that a figure-bearing line we have no template for still falls back to English. With a figure removed
+from one template it fails, as it should.
+
+Still English on that page, for a later run: the figure-block labels lower down (Weeks tested,
+Average winning week, Biggest win, Streaks and about twenty more), the period drop-downs (SELECT and
+OPTION are in the engine's skip list, so all 121 read "All time" in every language), and the chart
+labels drawn inside the SVG, which the engine skips by design.

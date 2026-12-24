@@ -42,6 +42,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/early-auth.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/js-text-i18n.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-stays-translated.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-templates.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/layout.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/month-popup-card.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/headline-figures.js

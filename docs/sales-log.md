@@ -2094,3 +2094,26 @@ shape: load it at once when a stored session exists or the URL carries an auth p
 changes nothing), and otherwise inject it on the first tap, with `FTM.auth.configure` running when it lands.
 Not done tonight on purpose: it touches the login path, and a broken login overnight costs far more than 58 KB
 saves. It wants a session of its own, with the auth tests run before and after.
+
+## 24 December 2026, midday - the trust engine's headlines were English in all 49 languages
+
+The morning's fix made the page hold its language through a filter. That showed what was underneath:
+every heading on the page is written by script with a figure inside it, so no fixed dictionary key
+could ever match it. "All 7 years were profitable" and "62 of 83 months were profitable" stood in
+English, in the largest type FTM uses, over tables whose own headers were half translated.
+
+Fixed by giving `legal-i18n.js` the `{}` template matching the client-area engine has always had,
+then writing the 10 templates that cover all 42 headings and the 11 missing table headers into all 49
+languages. Twenty-one of those languages had to be reworded so the count comes before the total,
+because the engine fills slots in order.
+
+The 21 keys live in i18n/perf/<code>.json, the trust engine's own dictionary, and are registered in
+i18n/_tools/source_strings_perf.json. Putting them in the site dictionary instead made perf-i18n fail:
+that test requires every registered source string to be in the perf file, which is the right place for
+a string that exists only on this page.
+
+Test: .github/tests/perf-templates.js, 173 checks, in CI.
+
+Next run: the figure-block labels further down the page (about 24 of them), the 121 period drop-downs
+(SELECT and OPTION are in the engine's skip list), and whether the SVG chart labels should be
+translated at all.
