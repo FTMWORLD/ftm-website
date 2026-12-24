@@ -38,6 +38,58 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## 24 December 2026, night - the sign-up panel opened in 1.3 seconds and could not be closed for 10
+
+**What was wrong.** The panel's markup sits at 8% of the document and `FTM_openSignup` just after it, so on a
+400 kbps phone the panel can open 1.3 s after the visitor arrives. Everything that makes it work lives in
+`ftm-app.js`, at 71% of the document, which lands at 11.1 s. In those 9.8 seconds the panel was a box with no
+way out: the X did nothing, Escape did nothing, tapping beside it did nothing, the page behind stayed locked
+(`body overflow: hidden`), and "Already have an account? Log in" did nothing. Measured, not reasoned about:
+iPhone 13, 400 kbps, 350 ms latency, processor slowed four times.
+
+Who met it: every visitor from a social link. `?start=ig`, `?start=tt` and the rest open that panel on arrival,
+so the cold traffic the owner is buying attention for landed in a box it could not leave. A stranger who is not
+ready to give an email has one thing they want to do, and we had taken it away.
+
+**What was built.** The panel's own controls are now wired in the early block that already opens it, next to the
+sign-up early-submit that was built on 20 December. The X, Escape and a tap on the backdrop close it and give
+the page back; "Already have an account? Log in" and "New to FTM?" switch panes; "No subscription yet? Take a
+plan" closes it. The first step of logging in goes the same way: it is one call to our own
+`/api/v1/auth-email`, which has nothing to do with the login library, so the member asks for their code at
+1.3 s instead of 11.1 s and `Client log in` opens the form at once instead of holding a busy button. When
+`ftm-app.js` lands it takes the panel over, finds `FTM_earlyLogin` and moves itself to the code step with the
+email already filled in, so nothing is asked twice.
+
+The two paths the early panel cannot answer honestly - a password typed into the login form, and "Forgot
+password?" - hold the tap with a busy mark and fire it again the moment the real handler lands, the same
+proven pattern the sign-up form uses. Nothing pretends to have happened that did not.
+
+**No new words.** Every string reused is one already in `source_strings_js.json`, so all 49 languages were
+already covered: the checker prints 0 strings missing.
+
+**The guard.** `.github/tests/early-auth.js` (new, in CI) loads the page with `ftm-app.js`, the login library
+and `ftm-calc.js` held back, opens the panel and checks all of it: the X, Escape, the backdrop, the page given
+back, both pane switches, the code request going to our own server with the right email, the code step
+appearing, the hand-over flag, "use a different email", a wrong email sending nothing and saying so, and that
+with the whole page loaded the early handlers stand down and the real ones still work. Run against the old
+page it reports 4 BROKEN before it even reaches the login step.
+
+**Why it matters for sales.** This is the first thing a visitor from Instagram or TikTok touches, and for ten
+seconds it was a trap. Judged by sign-ups from ig/tt/fb/yt/li and by bounce on the home page from social
+sources.
+
+**What this run did not do.** The 21 December note planned to defer the 58 KB login library tonight. That plan
+rested on a figure that had gone stale: it said the opener was at byte 714,348, but the panel was moved to the
+top of the document on 22 December, so the panel is no longer what the library is holding up. The measurement
+above replaced the plan. The library can still be deferred, and should be looked at again, but it is now worth
+far less than it looked.
+
+**Next run.** The sentence the code step writes, "Code sent to <email>. It expires shortly, so enter it soon.",
+and the link under it, "Use a different email, or resend the code", are built by joining strings to a value, so
+they are English in all 49 languages - in `ftm-app.js` today and in the early path that now mirrors it. They
+want one `{}` template each in `source_strings_js.json`, which fixes both places at once. Same family as the
+trust engine's remaining English lines.
+
 ## DONE - the trust engine now exists for search in 50 languages (20 December 2026)
 The 19 December note said the hreflang links and the sitemap entries had to wait until the text was translated,
 because pointing 49 search engines at an English page is worse than leaving it alone. The text shipped earlier today,

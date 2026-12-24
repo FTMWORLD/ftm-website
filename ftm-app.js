@@ -994,6 +994,14 @@
           : 'This link has expired or was already used. Enter your email below and tap Continue: we will send you a new code to log in.';
         document.getElementById('authSub').textContent=(typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(msg):msg;
       })();
+      (function(){
+        var e0=window.FTM_earlyLogin; if(!e0) return;
+        if(overlay.hidden) return;
+        var typed=otpEl?otpEl.value:'';
+        emailEl.value=e0.mail;
+        showCodeStage(e0.mail);
+        if(typed&&otpEl) otpEl.value=typed;
+      })();
     } else {
       form.addEventListener('submit',function(e){
         e.preventDefault();
