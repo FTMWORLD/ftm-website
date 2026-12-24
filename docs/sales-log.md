@@ -90,6 +90,24 @@ they are English in all 49 languages - in `ftm-app.js` today and in the early pa
 want one `{}` template each in `source_strings_js.json`, which fixes both places at once. Same family as the
 trust engine's remaining English lines.
 
+## 24 December 2026, 08:00 - the listen check has been passing without listening
+
+Checking today's 5 stories for the signature, I found faster_whisper is not installed in this
+container. buildvid.py's heard() catches that and returns `True, 'no speech check available'`, so the
+owner's rule of 23 November - transcribe the finished video and read it back, and never risk a word
+with two pronunciations - has been reporting clear on every video built here without hearing a thing.
+It fails open, which is the same shape as the translation guard found this morning: a check whose
+false answer looks exactly like a pass.
+
+Today's stories are fine and were left alone: all five end with the signature on screen, and the
+shared Jon clip (social/videos/assets/signature.mp4, 5.55 s) aligns to the exact end of each one
+(envelope match 0.58-0.73, ending 0.00-0.05 s from the end), which is how signature.py builds them.
+
+PROPOSAL FOR THE OWNER (needs his approval, so not done): add faster_whisper to the environment's
+setup script so the listen check is real on every video this session builds. A pip install here is
+lost when the container is reclaimed, so the setup script is the only durable place. Until then,
+heard() should at least say so loudly rather than return a pass - worth a small change in a later run.
+
 ## 24 December 2026, morning - half the client area was never translated at all
 
 The run before this one fixed six sentences the client area builds in code. Looking for the rest, I
