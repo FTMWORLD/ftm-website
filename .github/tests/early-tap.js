@@ -72,6 +72,21 @@ async function tapEarly(b, kind) {
     ready: typeof window.FTM_openSignup === 'function',
     wired: !!window.FTM_newsWired, login: !!window.FTM_loginWired
   }));
+  // "is-busy" is put on and taken off again as the panel opens, so sampling it once after the click
+  // can miss it on a loaded machine. Watch for it from before the tap instead: the flag records that
+  // it was ever set, which is what the promise to the visitor actually is.
+  await p.evaluate(() => {
+    const sel = '.js-signup,.js-login';
+    window.__sawBusy = [].slice.call(document.querySelectorAll(sel))
+      .some(el => el.className.indexOf('is-busy') > -1);
+    const mo = new MutationObserver(ms => {
+      for (const m of ms) {
+        if (m.target.matches && m.target.matches(sel) &&
+            String(m.target.className).indexOf('is-busy') > -1) window.__sawBusy = true;
+      }
+    });
+    mo.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }).catch(() => {});
   await btn.click({ force: true });
   // For the log-in button the handler still arrives with ftm-app.js, so the catch is what answers the
   // tap. For sign-up the panel is now in the page by this point; either way the tap must be honoured,
@@ -79,8 +94,9 @@ async function tapEarly(b, kind) {
   const early = kind === 'signup' ? (!before.ready && !before.wired) : !before.login;
   is(kind === 'signup' ? true : early,
     kind + ': the tap lands whether the wiring has arrived or not (' + (early ? 'the catch answered it' : 'the panel was already there') + ')');
-  const busy = await p.evaluate(() => [].slice.call(document.querySelectorAll('.js-signup,.js-login'))
-    .some(el => el.className.indexOf('is-busy') > -1)).catch(() => false);
+  const busy = await p.evaluate(() => window.__sawBusy ||
+    [].slice.call(document.querySelectorAll('.js-signup,.js-login'))
+      .some(el => el.className.indexOf('is-busy') > -1)).catch(() => false);
   is(busy || !early, kind + ': the button shows it is working, it never looks dead');
   const st = await waitOpen(p, 90000);
   is(!!st, kind + ': the tap is honoured, the panel opens by itself when it is ready');
