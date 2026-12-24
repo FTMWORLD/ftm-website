@@ -119,6 +119,16 @@ Why it was invisible for so long: the engine also walks the DOM and translates t
 page looked translated. Only text written by script after that walk stayed English, and only a
 reader in another language would ever see it.
 
+**Next run - the same fault on the trust engine (task #104).** performance.html is translated by
+legal-i18n.js, which exports NOTHING to window: `tr()` is private to it. So the trust engine's own
+inline scripts have no way at all to translate a line they build, and 13 English fragments are joined
+to figures there - 'Starting balance', 'Account balance and drawdown', 'Return per year', 'Return of
+every week', 'Winning weeks versus losing weeks', 'recovered to a new high', 'is listed with its
+recovery date', 'Best month', 'Worst month', 'Trades a month', 'Days with a trade'. Fixing it is the
+same shape as 24 December: give legal-i18n.js a public translator, turn those into {} templates, put
+them in i18n/perf/<code>.json with build_perf.py, and extend the checker's joined_english() to read
+performance.html's inline scripts the way it now reads the member-facing ones.
+
 ## DONE - the trust engine now exists for search in 50 languages (20 December 2026)
 The 19 December note said the hreflang links and the sitemap entries had to wait until the text was translated,
 because pointing 49 search engines at an English page is worse than leaving it alone. The text shipped earlier today,
