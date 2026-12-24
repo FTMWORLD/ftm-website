@@ -90,6 +90,35 @@ they are English in all 49 languages - in `ftm-app.js` today and in the early pa
 want one `{}` template each in `source_strings_js.json`, which fixes both places at once. Same family as the
 trust engine's remaining English lines.
 
+## 24 December 2026, morning - half the client area was never translated at all
+
+The run before this one fixed six sentences the client area builds in code. Looking for the rest, I
+found the cause under them, and it was not six sentences.
+
+The translation engine is built inside ftm-app.js and handed out as `window.FTM_I18N`. But about
+fifty helpers across index.html and ftm-app.js are written as
+`(window.I18NE && I18NE.t) ? I18NE.t(x) : x`. That name was never exported. The guard was false on
+every page load, in every language, so every one of those helpers quietly returned the English and
+nobody saw an error. Measured in a real browser with the engine working: the page heading came back
+"Un trading automatise qui suit des regles, pas l'humeur.", and the same engine asked through that
+guard came back "Pause trading" instead of "Mettre le trading en pause".
+
+So a visitor in French, Arabic, Japanese or Hindi read a translated page with English scattered
+through everything the page wrote while they used it: the sign-up panel's progress, the trade hints,
+the session clock, the report sheet, the alerts. On a page that asks a stranger for money, that reads
+as a site half-finished.
+
+The fix is one line - the engine is now exported under the name every helper already checks - plus
+the seven messages that were joined together in code, which never reached the dictionary at all and
+are now `{}` templates translated into all 49 languages. The checker was taught to read the
+member-facing scripts and fail on any English sentence joined to a value that never reaches the
+translator, so this class cannot come back silently; .github/tests/js-text-i18n.js holds the export,
+the templates, and the fallback that keeps a missing key showing English rather than nothing.
+
+Why it was invisible for so long: the engine also walks the DOM and translates text nodes, so the
+page looked translated. Only text written by script after that walk stayed English, and only a
+reader in another language would ever see it.
+
 ## DONE - the trust engine now exists for search in 50 languages (20 December 2026)
 The 19 December note said the hreflang links and the sitemap entries had to wait until the text was translated,
 because pointing 49 search engines at an English page is worse than leaving it alone. The text shipped earlier today,

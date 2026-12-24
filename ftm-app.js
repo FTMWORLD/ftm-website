@@ -1,4 +1,8 @@
   window.FTM = window.FTM || {};
+  window.FTM_T=function(s,a,b){ var I=window.FTM_I18N||window.I18NE; var o=(I&&I.t)?I.t(s):s;
+    if(a!==undefined) o=String(o).replace('{}',a);
+    if(b!==undefined) o=String(o).replace('{}',b);
+    return o; };
   window.FTM.auth = (function(){
     var client = null;
     var recoveryHandler = null;
@@ -384,6 +388,7 @@
     };
   })();
   window.FTM_I18N=I18NE;
+  window.I18NE=I18NE;
   (function(){
     var go=function(){ fetch('/api/v1/site?page='+(window.__ftmAppOpen?'app':'home')).then(function(r){ return r.ok?r.json():null; }).then(function(j){
       if(!j) return;
@@ -507,7 +512,7 @@
       box.innerHTML=pen+'<input type="text" autocomplete="off" spellcheck="false">'+'<span class="u">'+(unit||'')+'</span>';
       const inp=box.querySelector('input');
       inp.setAttribute('inputmode',kind==='pct'&&+sl.min<0?'text':'decimal');
-      inp.setAttribute('aria-label',(o.closest('label')?o.closest('label').firstChild.textContent.trim():'Value')+', type a value');
+      inp.setAttribute('aria-label',window.FTM_T('{}, type a value',(o.closest('label')?o.closest('label').firstChild.textContent.trim():window.FTM_T('Value'))));
       o.after(box);o.classList.add('calc-out-hidden');
       box.addEventListener('click',()=>inp.focus());
       const show=()=>{if(document.activeElement===inp)return;const t=o.textContent.replace(/[€%\s]/g,'');inp.value=t};
@@ -739,9 +744,9 @@
       document.getElementById('authEmailRow').hidden=true;
       document.getElementById('authPassRow').hidden=true;
       document.getElementById('authOtpRow').hidden=false;
-      document.getElementById('authOtpSentTo').textContent='Code sent to '+mail+'. It expires shortly, so enter it soon.';
+      document.getElementById('authOtpSentTo').textContent=window.FTM_T('Code sent to {}. It expires shortly, so enter it soon.',mail);
       document.getElementById('authOtpBackRow').hidden=false;
-      document.getElementById('authOtpBack').textContent='Use a different email, or resend the code';
+      document.getElementById('authOtpBack').textContent=window.FTM_T('Use a different email, or resend the code');
       document.getElementById('authPwToggleRow').hidden=true;
       submitBtn.textContent='Verify & log in';
       submitBtn.hidden=false;
@@ -756,7 +761,7 @@
       document.getElementById('authPassRow').hidden=true;
       document.getElementById('authOtpRow').hidden=true;
       document.getElementById('authOtpBackRow').hidden=false;
-      document.getElementById('authOtpBack').textContent='Back to log in';
+      document.getElementById('authOtpBack').textContent=window.FTM_T('Back to log in');
       document.getElementById('authPwToggleRow').hidden=true;
       document.getElementById('authSub').textContent='Enter the email on your FTM account and we’ll send a link to reset your password.';
       submitBtn.textContent='Send reset link';
@@ -2517,10 +2522,10 @@
       el('calRatio').textContent=avgL?(avgW/avgL).toFixed(2):'-';
       var tot=avgW+avgL||1;
       var fW=U?avgW.toFixed(2)+'%':money(avgW,2), fL=(avgL>0?'-':'')+(U?avgL.toFixed(2)+'%':money(avgL,2));
-      el('ratioWin').style.width=(avgW/tot*100)+'%'; el('ratioWin').setAttribute('data-tip',fW+' avg win day'); el('ratioLoss').setAttribute('data-tip',fL+' avg loss day');
+      el('ratioWin').style.width=(avgW/tot*100)+'%'; el('ratioWin').setAttribute('data-tip',window.FTM_T('{} avg win day',fW)); el('ratioLoss').setAttribute('data-tip',window.FTM_T('{} avg loss day',fL));
       el('ratioLoss').style.width=(avgL/tot*100)+'%';
-      el('ratioWinV').textContent=fW+' avg win day';
-      el('ratioLossV').textContent=fL+' avg loss day';
+      el('ratioWinV').textContent=window.FTM_T('{} avg win day',fW);
+      el('ratioLossV').textContent=window.FTM_T('{} avg loss day',fL);
 
       var rN=(F.pdRange&&F.pdGet)?F.pdRange(F.pdGet('cnet')):null, MN=F.metrics&&F.metrics(), netP=(U&&MN&&MN.seg)?MN.seg(rN?rN[0]:null,rN?rN[1]:null).pct:0;
       el('dailyNet').textContent=U?F.pctS(netP):signed(net,2);
@@ -2603,7 +2608,7 @@
         dayCache=trades;
         var d=new Date(dayKey+'T00:00:00');
         document.getElementById('dayTradesTitle').textContent=d.toLocaleDateString((window.FTM_LOCALE||'en-GB'),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-        document.getElementById('dayTradesHint').textContent=trades.length+' trade'+(trades.length===1?'':'s')+' closed this day. Click a row for full details.';
+        document.getElementById('dayTradesHint').textContent=window.FTM_T(trades.length===1?'{} trade closed this day. Click a row for full details.':'{} trades closed this day. Click a row for full details.',trades.length);
         dayRows.innerHTML=trades.map(function(t,i){
           var cls=t.pl==null?'':(t.pl>=0?'pl-up':'pl-down');
           var plCell=t.pl==null?'&mdash;':signed(t.pl,2);
@@ -3148,7 +3153,7 @@
       }).join('');
       var next=null,wait=99;
       SESSIONS.forEach(function(s){ if(inSession(uh,s))return; var d=(s.from-uh+24)%24; if(d<wait){wait=d;next=s;} });
-      el('sessNext').textContent=next?('Next: '+next.name+' opens in '+wait+'h '+(60-now.getUTCMinutes())+'m'):'All sessions open';
+      el('sessNext').textContent=next?window.FTM_T('Next: {} opens in {}',next.name,wait+'h '+(60-now.getUTCMinutes())+'m'):window.FTM_T('All sessions open');
     }
 
     F.renderSessionPerf=function(){ try{ renderSessionPerf(); }catch(e){} };
@@ -3307,7 +3312,7 @@
       var acctLabel = on ? ('Account '+(name==='metrics'?'metrics ':'')+on.number) : 'No account connected';
       document.getElementById('crumbView').textContent=meta.t;
 
-      document.getElementById('crumbAcct').textContent= lead ? (lead.name+' '+lead.number) : 'No account';
+      document.getElementById('crumbAcct').textContent= lead ? (lead.name+' '+lead.number) : window.FTM_T('No account');
       var ptEl=document.getElementById('pageTitle'), ptNm=(function(){ var n=(F.myName&&F.myName())||(F.session&&F.session.name)||''; n=String(n).trim().split(/\s+/)[0]||''; if(!n&&F.session&&F.session.email) n=String(F.session.email).split('@')[0]; return n?n.charAt(0).toUpperCase()+n.slice(1):''; })();
       if(name==='metrics'){ var ptT=(window.I18NE&&I18NE.t?I18NE.t('Account metrics'):'Account metrics'), ptH=ptNm?ptT+' <span class="pt-name"></span>':ptT+' '+(lead?lead.number:''); if(ptEl._h!==ptH+ptNm){ ptEl._h=ptH+ptNm; ptEl.innerHTML=ptH; var sp=ptEl.querySelector('.pt-name'); if(sp) sp.textContent=ptNm; } ptEl.title=lead?String(lead.name||'')+' '+lead.number:''; } else { ptEl._h=''; ptEl.textContent=meta.t; ptEl.title=''; }
       document.getElementById('pageSub').textContent = (lead && on && lead!==on && name==='metrics') ? 'Viewing statistics of {}. FTM MACHINE keeps trading on {}.'.replace('{}',lead.name+' '+lead.number).replace('{}',on.name+' '+on.number) : ((lead && !on && name==='metrics' && (F.data.accounts||[]).length) ? (/CONNECT|PENDING|PROVISION|STARTING|SYNC/i.test(String(lead.displayStatus||'')+' '+String(lead.statusReason||''))?'Connecting your account. FTM MACHINE starts as soon as it is ready.':'View only. FTM MACHINE is not trading on any of your accounts.') : meta.s);
@@ -3619,7 +3624,7 @@
     var repTarget=null;
     function openReport(id){
       repTarget=id; var x=member(id);
-      el('repWho').textContent='You are reporting '+x.name+'. They will not be told who reported them.';
+      el('repWho').textContent=window.FTM_T('You are reporting {}. They will not be told who reported them.',x.name);
       el('repDone').hidden=true; el('repDetail').value=''; el('repBlock').checked=true;
       el('repModal').hidden=false;
     }
@@ -3863,7 +3868,7 @@
     F.feedLoad=feedLoad;
     function setScope(sc,label){ FD.scope=sc; var std=['all','following','ftm','saved'].indexOf(sc)!==-1;
       document.querySelectorAll('#fdFilters [data-sc]').forEach(function(x){ x.classList.toggle('on',x.dataset.sc===sc); });
-      el('fdScope').hidden=std; if(!std) el('fdScopeT').textContent=sc.charAt(0)==='#'?sc:tr2('Posts by')+' '+(label||'');
+      el('fdScope').hidden=std; if(!std) el('fdScopeT').textContent=sc.charAt(0)==='#'?sc:window.FTM_T('Posts by {}',label||'');
       FD.posts=[]; renderFeed(true); feedLoad(true); var t=el('fdFilters'); if(t&&!std) t.scrollIntoView({block:'nearest'}); }
     F.feedScope=function(mid,name){ showTab('feed'); setScope(mid,name); };
     function trending(){ if(!LIVE()) return; capi('trending').then(function(j){ var T2=el('fdTrend'), L=j.tags||[]; T2.hidden=!L.length; T2.innerHTML='<span>'+esc(tr2('Trending'))+'</span>'+L.map(function(t){ return '<button type="button" data-tag="'+esc(t)+'">#'+esc(t)+'</button>'; }).join(''); }).catch(function(){}); }

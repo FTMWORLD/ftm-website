@@ -6,8 +6,12 @@
 - Strings left untranslated on purpose: the 30 sample customer reviews and names (ids 272-331),
   instrument codes, brand names, and Bid / Ask (ids 340-341).
 - The engine lives in `index.html` (search `I18NE`). Languages are listed in the `LANGS` constant there.
-- Text that the client area builds with numbers in code (for example "3 positions currently open.")
-  is not covered by exact-match files yet.
+- Text the client area builds in code (for example "3 positions currently open.") IS covered since
+  24 December 2026. Write it as a `{}` template, send it through `window.FTM_T('… {} …', value)`, and
+  list it in `source_strings_js.json`. `check_translations.py` reads ftm-app.js, ftm-dash.js,
+  ftm-calc.js, search.js and live.js and fails on any English sentence joined to a value that never
+  reaches the translator; a name, code or brand goes in `keep_english.json`. The staff console
+  (ftm-staff.js) is internal and is not read.
 
 ## Adding a language
 1. Add its code and native name to `LANGS` in `index.html` (and to `RTL` if right-to-left).

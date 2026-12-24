@@ -260,6 +260,10 @@
   "js"
  ],
  [
+  "All sessions open",
+  "js"
+ ],
+ [
   "All three pass in about the same time, roughly a month. The style sets what the account earns once it is funded.",
   "js"
  ],
@@ -717,6 +721,10 @@
  ],
  [
   "Code sent to",
+  "js"
+ ],
+ [
+  "Code sent to {}. It expires shortly, so enter it soon.",
   "js"
  ],
  [
@@ -2320,6 +2328,10 @@
   "js"
  ],
  [
+  "Next: {} opens in {}",
+  "js"
+ ],
+ [
   "Nickname",
   "js"
  ],
@@ -3045,6 +3057,10 @@
  ],
  [
   "Posts by",
+  "js"
+ ],
+ [
+  "Posts by {}",
   "js"
  ],
  [
@@ -4452,6 +4468,10 @@
   "js"
  ],
  [
+  "Value",
+  "js"
+ ],
+ [
   "Value today",
   "js"
  ],
@@ -4861,6 +4881,10 @@
  ],
  [
   "You are now #{}.",
+  "js"
+ ],
+ [
+  "You are reporting {}. They will not be told who reported them.",
   "js"
  ],
  [
@@ -5505,6 +5529,10 @@
  ],
  [
   "{}% uptime",
+  "js"
+ ],
+ [
+  "{}, type a value",
   "js"
  ],
  [

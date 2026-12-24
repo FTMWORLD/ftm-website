@@ -133,6 +133,43 @@ def matcher(d):
 def needs_words(s):
     return bool(re.search(r'[A-Za-z]{2,}', s))
 
+# Text the client area builds in code. The engine above only reads the HTML pages, so a line a script
+# joins together ("Code sent to " + mail + ". It expires shortly…") was invisible to this checker and
+# stayed English in all 49 languages. Found on 24 December 2026. A joined English sentence must go
+# through the translator as a {} template; a name, code or brand goes in keep_english.json.
+MEMBER_JS = ['ftm-app.js', 'ftm-dash.js', 'ftm-calc.js', 'search.js', 'live.js']
+WRITES = re.compile(r"\.(?:textContent|innerText|placeholder|title|alt)\s*=\s*([^;\n]{0,400});"
+                    r"|setAttribute\(\s*['\"](?:data-tip|title|aria-label|placeholder|alt)['\"]\s*,\s*([^;\n]{0,400})\)")
+TRCALL = re.compile(r"(?:I18NE\.t|FTM_T|tr|tr2|trs|trc|trx|tt|T)\s*\(\s*(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")")
+LIT = re.compile(r"'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\"")
+
+def is_prose(w):
+    w = w.strip()
+    if '<' in w or '>' in w: return False
+    if not re.fullmatch(r"[A-Za-z0-9'\u2019%/.,:;!?&()+\-\s{}]{8,}", w): return False
+    return len(re.findall(r"[A-Za-z]{2,}", w)) >= 2
+
+def joined_english(keep):
+    """English sentences a script joins to a value instead of translating."""
+    out = []
+    for name in MEMBER_JS:
+        path = os.path.join(ROOT, name)
+        if not os.path.exists(path): continue
+        src = open(path, encoding='utf-8').read()
+        # A literal handed to the translator anywhere in the file is translated wherever it travels,
+        # including when a small helper does the call (trx('FTM trades') next to det('FTM trades', ...)).
+        in_file = {a or b for a, b in TRCALL.findall(src)}
+        for m in WRITES.finditer(src):
+            val = m.group(1) or m.group(2) or ''
+            if '+' not in val: continue
+            translated = {a or b for a, b in TRCALL.findall(val)}
+            for a, b in LIT.findall(val):
+                lit = a or b
+                if lit in translated or lit in in_file or lit in keep: continue
+                if not is_prose(lit): continue
+                out.append('%s:%d %s' % (name, src[:m.start()].count('\n') + 1, norm(lit)))
+    return out
+
 def main():
     args = sys.argv[1:]
     keep = set(json.load(open(os.path.join(ROOT, 'i18n/_tools/keep_english.json'), encoding='utf-8')))
@@ -175,6 +212,8 @@ def main():
             if key in keep or not needs_words(key) or has(key): continue
             if kind == 'block' and all(p in keep or not needs_words(p) or has(p) for p in parts): continue
             missing.setdefault('[perf] ' + key, set()).add(code)
+    for hit in joined_english(keep):
+        missing.setdefault('[built in code] ' + hit, set()).update(langs)
     if '--json' in args:
         print(json.dumps(sorted(missing), ensure_ascii=False, indent=1)); return
     if '--list' in args:
