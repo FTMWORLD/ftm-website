@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-25-2030",
+  "slot": "20:30",
+  "stage": "TikTok clip",
+  "format": "TikTok-only clip (owner 7 Dec)",
+  "audience": "TikTok viewers who think one market is enough",
+  "pillar": "system",
+  "sound": "bright",
+  "bpm": 128,
+  "chord": 2,
+  "title": "The busiest market of the five",
+  "vote": { "q": "Which market would you pick?", "a": "US Tech 100", "b": "Gold" },
+  "cover": {
+    "top": "US Tech 100",
+    "big": "3,500",
+    "title": "trades in seven years<br><b>33.1% of the profit</b>",
+    "sub": "Watch",
+    "tone": "navy"
+  },
+  "applause": "count:1.5",
+  "fact": "f20",
+  "source": "social/plan/trust-facts.json f20",
+  "scenes": [
+    { "id": "hook", "vo": "Jon: Which market did the most work for us?",
+      "type": "text", "hue": "#14506a", "flash": true,
+      "items": [ { "t": "kick", "text": "WHICH MARKET?", "d": 0 },
+                 { "t": "line", "text": "Five of them run together", "size": 72, "color": "soft", "d": 0.7 } ] },
+    { "id": "count", "vo": "Jon: US Tech one hundred. Three thousand five hundred trades.",
+      "type": "text", "hue": "#152a7a",
+      "items": [ { "t": "line", "text": "US Tech 100", "size": 76, "color": "gold", "d": 0 },
+                 { "t": "big", "count": 3500, "dp": 0, "pre": "", "suf": " trades", "dur": 1.4, "color": "white", "d": 0.3 } ] },
+    { "id": "share", "vo": "Jon: A third of everything the portfolio made!",
+      "type": "text", "hue": "#0B1440", "conf": 1.5,
+      "items": [ { "t": "big", "count": 33.1, "dp": 1, "pre": "", "suf": "%", "dur": 1.5, "color": "green", "d": 0 },
+                 { "t": "line", "text": "of the whole profit", "size": 68, "color": "white", "d": 1.7 } ] },
+    { "id": "open", "vo": "Jon: Every trade is on our website. Tap the link in our bio.",
+      "type": "cta", "hue": "#0B1440",
+      "items": [ { "t": "line", "text": "Every trade is on our website", "size": 72, "color": "white", "d": 0 },
+                 { "t": "line", "text": "Tap the link in our bio", "size": 76, "color": "gold", "d": 0.8 } ] }
+  ]
+}
