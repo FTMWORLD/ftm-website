@@ -44,16 +44,33 @@ async function run(b,w){
     }
     if(!ready) continue;
     found++;
-    const m=await p.evaluate(function(a){
+    // Measure and tap in one go, on a rect that has stopped moving: the page is still settling
+    // (smooth scroll, the sticky bar sliding in, a picture loading above), and when the measuring
+    // and the tapping were two separate round-trips a slow machine could move the link between them.
+    const m=await p.evaluate(async function(a){
       const e=document.querySelectorAll(a.sel)[a.k];
       if(!e||!e.offsetParent) return null;
-      const b=e.getBoundingClientRect();
+      const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+      let b=e.getBoundingClientRect();
+      for(let s=0;s<30;s++){
+        await frame(); await frame();
+        const c=e.getBoundingClientRect();
+        if(Math.abs(c.top-b.top)<0.5&&Math.abs(c.left-b.left)<0.5){ b=c; break; }
+        b=c;
+      }
       if(b.width<2) return null;
-      const cx=b.left+b.width/2, cy=b.top+b.height/2;
+      let cx=b.left+b.width/2, cy=b.top+b.height/2;
       const mine=function(py){
         const n=document.elementFromPoint(cx,py);
         return !!(n && (n===e||e.contains(n)||(n.closest&&n.closest(a.sel)===e)));
       };
+      for(let tryn=0;tryn<3;tryn++){
+        const hits=[mine(cy),mine(cy-a.reach),mine(cy+a.reach)];
+        const after=e.getBoundingClientRect();
+        if(Math.abs(after.top-b.top)<0.5&&Math.abs(after.left-b.left)<0.5) return {h:Math.round(b.height), hits:hits};
+        b=after; cx=b.left+b.width/2; cy=b.top+b.height/2;
+        await frame(); await frame();
+      }
       return {h:Math.round(b.height), hits:[mine(cy),mine(cy-a.reach),mine(cy+a.reach)]};
     },{sel:SEL,k:k,reach:REACH}).catch(()=>null);
     if(!m) continue;
