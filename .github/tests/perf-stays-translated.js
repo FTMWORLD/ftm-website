@@ -56,6 +56,44 @@ const ascii = s => /^[\x00-\x7F]*$/.test(s);
   if (sz) { await sz.selectOption({ index: 1 }); await p.waitForTimeout(1200); }
   ok(!ascii(await card()), 'and it survives a filter too');
 
+  // The drop-downs a visitor filters with are part of the page they read. The periods must be in
+  // their language; the account sizes, the years and the language picker's own list must not be
+  // touched; and choosing a period must still recalculate the block it belongs to.
+  // The picker is safe today only because no language name is a dictionary key; the engine marks it
+  // data-no-i18n so it stays safe if one ever is. This check records the rule, it cannot prove the
+  // attribute - remove the attribute today and it still passes.
+  await p.goto(BASE + '/performance.html?lang=fr', { waitUntil: 'load' });
+  await p.waitForTimeout(2600);
+  const dd = await p.evaluate(async () => {
+    const g = c => { const s = document.querySelector('select.' + c);
+      return s ? [...s.options].map(o => o.textContent.trim()) : []; };
+    const lg = document.getElementById('lgSel');
+    const s = [...document.querySelectorAll('select.sec-span')].find(x => x.dataset.sec);
+    const block = s ? (s.closest('.mblock') || s.closest('section')) : null;
+    const snap = () => block ? [...block.querySelectorAll('h2[id^="h-"],td,th')]
+      .map(e => e.textContent.trim()).join('|') : '';
+    const was = snap();
+    let moved = false, stillFrench = true;
+    if (s) {
+      s.value = [...s.options].map(o => o.value).find(v => v !== s.value);
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 1500));
+      moved = snap() !== was;
+      stillFrench = [...s.options].slice(0, 4)
+        .every(o => !/^(All time|Last \d+ (months|years))$/.test(o.textContent.trim()));
+    }
+    return { span: g('sec-span'), size: g('sec-size'),
+      picker: lg ? [...lg.options].map(o => o.textContent.trim()) : [], moved, stillFrench };
+  });
+  ok(dd.span.length > 4 && dd.span.slice(0, 4).every(t => !/^(All time|Last \d+ (months|years))$/.test(t)),
+    'the periods read in the visitor\'s language (' + dd.span.slice(1, 3).join(', ') + ')');
+  ok(dd.span.slice(4).every(t => /^\d{4}$/.test(t)), 'the years in that list are left as years');
+  ok(dd.size.length > 0 && dd.size.every(t => /^\$/.test(t)), 'the account sizes are left as figures');
+  ok(dd.picker.includes('English') && dd.picker.includes('Fran\u00e7ais'),
+    'the language picker still lists each language in its own words');
+  ok(dd.moved, 'choosing a period still recalculates that block');
+  ok(dd.stillFrench, 'and the list is still in the visitor\'s language afterwards');
+
   ok(errs.length === 0, 'no script errors on the trust engine (' + (errs[0] || '') + ')');
 
   // The same engine serves the legal pages: they must still translate.

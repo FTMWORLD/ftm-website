@@ -2095,6 +2095,42 @@ changes nothing), and otherwise inject it on the first tap, with `FTM.auth.confi
 Not done tonight on purpose: it touches the login path, and a broken login overnight costs far more than 58 KB
 saves. It wants a session of its own, with the auth tests run before and after.
 
+## 24 December 2026, evening - the periods you filter by, in your own language
+
+**What.** The trust engine's drop-downs translated. Of the 121 on the page only one set ever needed it:
+the 35 period selects, whose first four options read "All time", "Last 12 months", "Last 3 years",
+"Last 5 years". The 42 account-size selects are figures ($1M ... $500), the years are years, and the
+language picker lists each language in its own words - none of those should ever change.
+
+**Why it was English.** `legal-i18n.js` carried SELECT and OPTION in its SKIP list, so the whole of
+every drop-down was invisible to the engine. That was the right guard while nothing in it could be
+translated safely; it is the wrong one now. Removing the two names lets option text go through the
+same dictionary as the rest of the page, which also brought the three risk profiles into line with the
+home page: a French visitor already read "Prudent / Equilibre / Croissance" there and
+"Conservative / Balanced / Growth" here. Figures and years pass through untouched because they are not
+dictionary keys, and no `{}` pattern matches them (checked: 143 pattern keys, none matches any option).
+
+**Translations.** "All time" was already in the site dictionary in all 49 languages, so only three
+strings were missing: 147 new translations in `i18n/perf/<code>.json`, registered in
+`source_strings_perf.json`. Checker: 0 strings missing.
+
+**The language picker.** The engine now marks it `data-no-i18n`. It is safe today only because no
+language name is a dictionary key - remove the attribute and nothing changes yet. It is there so the
+picker stays safe the day someone adds "English" to a dictionary, which is now a live risk.
+
+**Checked.** fr, ja, ar, tr at 390 px: periods translated, sizes and years untouched, picker untouched,
+no script errors. Changing a period in French still recalculates the block it belongs to and the list
+stays French. The table is 914 px wide in English and 962 px in French inside the same 326 px scroll
+box, so the longer labels change no layout. Six checks added to
+`.github/tests/perf-stays-translated.js`; put SELECT and OPTION back and two of them break.
+
+**How measured.** Sign-ups from non-English visitors (staff console sources), and time spent on
+performance.html in a non-English language - a visitor who cannot read the filter does not use it.
+
+Next run: the figure-block labels further down the page (about 24 of them - Weeks tested, Average
+winning week, Biggest win, Streaks), then the SVG chart labels, which `skipEl` skips on purpose; decide
+whether a chart axis should be translated at all before touching it.
+
 ## 24 December 2026, midday - the trust engine's headlines were English in all 49 languages
 
 The morning's fix made the page hold its language through a filter. That showed what was underneath:

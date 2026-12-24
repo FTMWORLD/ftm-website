@@ -10,7 +10,7 @@
   var RTL={ar:1,he:1,fa:1,ur:1};
   var ALIAS={'tl':'fil','zh-hant':'zh-tw','zh-hk':'zh-tw','zh-mo':'zh-tw','zh-tw':'zh-tw','zh-hans':'zh','zh-cn':'zh','zh-sg':'zh','iw':'he','in':'id','pa-guru':'pa'};
   var ATTRS=['placeholder','aria-label','title','alt'];
-  var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1,PRE:1,SELECT:1,OPTION:1};
+  var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,CODE:1,PRE:1};
   var INLINE={A:1,B:1,I:1,EM:1,STRONG:1,SPAN:1,BR:1,SMALL:1,U:1};
   var NOTE='This is a translation for your convenience. If it differs from the English version, the English version applies.';
   var READ_EN='Read in English';
@@ -166,7 +166,7 @@
   }
   function picker(){
     var host=document.querySelector(HOST); if(!host||document.getElementById('lgSel')) return;
-    var s=document.createElement('select'); s.id='lgSel'; s.className='lg-sel'; s.setAttribute('aria-label',LABEL);
+    var s=document.createElement('select'); s.id='lgSel'; s.className='lg-sel'; s.setAttribute('aria-label',LABEL); s.setAttribute('data-no-i18n','');
     Object.keys(langs).forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=langs[c]; s.appendChild(o); });
     s.addEventListener('change',function(){ choose(s.value); });
     var back=host.querySelector('.back'); host.insertBefore(s,back||null);

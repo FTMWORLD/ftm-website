@@ -1522,5 +1522,9 @@
   {
     "date": "2026-12-24",
     "text": "The trust engine's headlines now read in your language too. The lines its own scripts write - how many months and weeks were profitable, what an account grew to, the deepest fall and when it recovered - and the year and comparison tables are translated in all 50, not only the fixed text around them."
+  },
+  {
+    "date": "2026-12-24",
+    "text": "On the trust engine, the period you filter by now reads in your language too: All time, the last 12 months, the last 3 years and the last 5 years, in all 50 languages. The account sizes and the years stay as figures."
   }
 ]
