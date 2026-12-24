@@ -581,5 +581,27 @@
       "Stopped trading",
       "Doubled the risk"
     ]
+  },
+  {
+    "id": "vid-2026-12-25-0930",
+    "at": "2026-12-25T08:30:00Z",
+    "text": "Today nothing is open. Not one market, so nobody is selling you anything. Take ten quiet minutes and check us instead: pick any twelve months in a row from January 2020, and choose the worst starting month you can find. All 72 of those stretches ended in profit. Fixed rules, five markets, one account. All trades taken in our customers' accounts automatically, while they live their life. Every trade is on our website.",
+    "video": "/social/posts/v2/vid-2026-12-25-0930-nc.mp4",
+    "poster": "/social/posts/v2/vid-2026-12-25-0930-cover.jpg",
+    "poll": [
+      "Seeing every trade",
+      "A promise of returns"
+    ]
+  },
+  {
+    "id": "vid-2026-12-25-1812",
+    "at": "2026-12-25T17:12:00Z",
+    "text": "Down ten percent. Most people sell, right at the bottom. In seven years FTM MACHINE had 23 drops of 10% or more, and every single one of them recovered to a new high. The rules never changed: same size, no emotions. All trades taken in our customers' accounts automatically, while they live their life. Every trade is on our website.",
+    "video": "/social/posts/v2/vid-2026-12-25-1812-nc.mp4",
+    "poster": "/social/posts/v2/vid-2026-12-25-1812-cover.jpg",
+    "poll": [
+      "Sell and wait",
+      "Leave the rules alone"
+    ]
   }
 ]

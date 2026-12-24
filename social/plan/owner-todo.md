@@ -7,7 +7,10 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
-- ⬜ **NEW: six ChatGPT images for tomorrow's 09:30 video (24 Dec 2026).** The brief is `social/briefs/2026-12-25-0930.md` - send its six numbered image prompts to ChatGPT and send me the pictures. Christmas Day, a man in his late twenties and his mother in a warm sitting room, 9:16, no text or logos. If they do not arrive by about 07:30 Berlin I build it with our own animation instead.
+- ⬜ **NEW: top up the Runway credits (24 Dec 2026).** Two credits are left, so tomorrow's three videos were
+  built with our own animation over your earlier ChatGPT photos. They are good, but no new moving shot can be
+  made until the developer credits are topped up: runway.com, Settings, Billing.
+- ⬜ **Six ChatGPT images for tomorrow's 09:30 video (24 Dec 2026).** The brief is `social/briefs/2026-12-25-0930.md` - send its six numbered image prompts to ChatGPT and send me the pictures. Christmas Day, a man in his late twenties and his mother in a warm sitting room, 9:16, no text or logos. If they do not arrive by about 07:30 Berlin I build it with our own animation instead.
 - ⬜ **NEW: one sentence about price, your words (21 Dec 2026).** Today's benchmark read the biggest quant fund in
   the world: it charges 3% of the money every year and 35% of the profit. FTM charges a flat subscription and takes
   no share of what the account earns. That is the strongest honest line we have for someone who knows funds, but it
