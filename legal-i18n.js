@@ -47,9 +47,16 @@
     }
     return true;
   }
+  // A figure dropped into a translated sentence still carries English grouping: "+132,410%" reads as
+  // 132.41% to a German or French visitor, which is our headline claim off by a thousand. The grouping
+  // is settled in one place for the whole site, FTMNUM in live.js.
+  function grp(v){
+    if(!window.FTMNUM||cur==='en') return v;
+    try{ return window.FTMNUM.group(v,cur); }catch(e){ return v; }
+  }
   function fill(out,m){
     var i=1;
-    return String(out).replace(/\{\}/g,function(){ var v=m[i++]; return v===undefined?'':v; });
+    return String(out).replace(/\{\}/g,function(){ var v=m[i++]; return v===undefined?'':grp(v); });
   }
   function tr(k){
     var n=norm(k);
@@ -152,7 +159,12 @@
     if(skipEl(tn.parentNode)||!/\S/.test(tn.nodeValue)) return;
     var en=tn.nodeValue;
     if(wroteText.get(tn)===en) return;
-    var t=tr(en); if(!t) return;
+    var t=tr(en);
+    // A figure standing on its own - "+132,410%", "$994,609" - carries no words, so it has no
+    // translation key and used to be left exactly as English wrote it. To a German or French reader
+    // that comma is a decimal point. There is nothing to translate here, only to group correctly.
+    if(!t) t=grp(en)!==en?grp(en):null;
+    if(!t) return;
     var put=en.match(/^\s*/)[0]+t+en.match(/\s*$/)[0];
     tn.nodeValue=put; wroteText.set(tn,put);
     remember(function(){ tn.nodeValue=en; });

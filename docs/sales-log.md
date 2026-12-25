@@ -38,6 +38,52 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## 25 December 2026, morning - half our languages were reading our prices as a hundredth
+
+**What was wrong.** English writes a thousand as "1,999". German, Dutch, Turkish, Indonesian, Greek,
+Portuguese, Romanian and Vietnamese read that comma as a DECIMAL point. So on the checkout panel - the
+screen a buyer is on when they decide - the 5-year plan read as **1.99 euros** and the lifetime plan as
+4.99, and on the trust engine our headline "+132,410%" read as **132.41%**, a hundredth of the truth.
+French, Czech, Russian, Swedish, Ukrainian and Uzbek group with a narrow space instead; Spanish,
+Italian, Polish and Hungarian do not group a four-digit number at all. 18 of our 50 languages were
+wrong, and in 8 of them actively misleading.
+
+**Why it happened.** Three separate places each wrote the English form: the plan data in index.html,
+the figures performance.html prints (22 hardcoded `'en-US'` calls), and figures copied verbatim into
+translated sentences. A figure standing alone ("+132,410%") has no words, so it has no translation key
+and nothing ever looked at it.
+
+**The rule, in one place.** `FTMNUM` in live.js. The grouping is not ours to invent: Intl gives each
+language what CLDR says, Latin digits always so a page never mixes two alphabets, and only the
+separators change - never the number. It is used by the trust engine's translator (legal-i18n.js, both
+for figures dropped into a sentence and for figures standing alone), by performance.html through one
+`LOC()` that replaces every hardcoded `'en-US'`, and by the checkout panel. 343 figures already baked
+into translated sentences were regrouped by the same rule in i18n/, i18n/perf/ and i18n/legal/.
+
+**Measured.** German now reads 1.999€ and +132.410%, French 1 999€ and +132 410%, Spanish 1999€,
+English unchanged at 1,999€ and +132,410%. No English grouping is left anywhere on the German or
+French trust engine.
+
+**Guard.** `.github/tests/figure-grouping.js` - the checkout price in German, French, Spanish and
+English, and the trust engine's headline. On the old code it reports 7 broken.
+
+**Tried and dropped, with the measurement:** deferring the 220 KB Supabase script. It is 58 KB
+compressed of a 758 KB first visit and does not block first paint, so it buys about 1.2 s of full
+load on a slow link - and it sits on the sign-up path the owner has already been burned on twice.
+Wrong trade. Also profiled the whole first visit on a throttled cheap phone: the main thread is idle
+42 of 43 seconds, so nothing here is CPU-bound and no script needs optimising.
+
+**Checked and found healthy:** the path to pay. Two taps from the top of the home page to a clear
+price, three ways to pay, and the three doubts answered on the same screen (money stays in your own
+broker account, pause or stop any time, FTM takes 0% of your profit). The panel is fully translated.
+Also "who are you": Follow The Market Ltd, Company No. 7309997, since 2021, with a Who we are link.
+
+**Left for the next run, with the reason:** the home page's moving counters (+132,410%, +9,846%) are
+written by their own scripts after the translator has passed, so they keep English grouping; they need
+the same LOC() treatment index-side, which touches the client area and deserves its own run. The same
+applies to decimal points (German should read +638,6%, not +638.6%) - safe to convert from an English
+source, but ambiguous enough to want its own measurement rather than riding on this.
+
 ## 25 December 2026, early - every chart on the trust engine was labelled in English
 
 **What.** The 108 chart labels on performance.html now read in all 50 languages: "Share of weeks", the

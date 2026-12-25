@@ -1223,9 +1223,10 @@ let NAMES=NAMES_G;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let SUF='';
 const $=id=>document.getElementById(id+SUF)||document.getElementById(id);
-const usd=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+const LOC=(function(){var c={};return function(){var l=(document.documentElement.getAttribute('lang')||'en').toLowerCase();if(c[l]!==undefined) return c[l];var t=l+'-u-nu-latn';try{(1).toLocaleString(t);}catch(e){t='en-US';}return (c[l]=t);};})();
+const usd=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString(LOC());
 const kfmt=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'k';
-const pct=(v,d=1)=>(v>0?'+':'')+Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const pct=(v,d=1)=>(v>0?'+':'')+Number(v).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const wk=k=>{const y=+k.slice(0,4),w=+k.slice(6),j=new Date(Date.UTC(y,0,4)),d=(j.getUTCDay()+6)%7,m=new Date(j.getTime()+((w-1)*7-d)*864e5);return 'week of '+m.getUTCDate()+' '+MON[m.getUTCMonth()]+' '+y};
 let YEARS=6.77;
@@ -1265,7 +1266,7 @@ function compare(){
 
 function kpis(p){
   const mUp=p.monthly.filter(m=>m[1]>0).length,wUp=p.weekly.filter(w=>w[1]>0).length,yUp=p.yearly.filter(y=>y[1]>0).length;
-  const items=[['Final balance',usd(p.final),'from '+usd(S0(p))],['Total return',pct((p.final/S0(p)-1)*100,0),YEARS.toFixed(1)+' years'],['Average a year',pct(cagr(p)),'compounded'],['Max drawdown','-'+p.bdd+'%','balance · -'+p.edd+'% equity'],['Profit factor',p.pf,'gross profit ÷ gross loss'],['Profitable years',yUp+' of '+p.yearly.length,(mkt==='all'?'2026 counted to 30 November':'2026 counted to '+(mkt==='gold'?'8':'16')+' October')],['Profitable months',mUp+' of '+p.monthly.length,Math.round(mUp/p.monthly.length*100)+'%'],['Profitable weeks',wUp+' of '+p.weekly.length,Math.round(wUp/p.weekly.length*100)+'%'],['Total trades',p.trades.toLocaleString('en-US'),p.win+'% winning trades'],['Recovery factor',p.rf,'net profit ÷ max drawdown']];
+  const items=[['Final balance',usd(p.final),'from '+usd(S0(p))],['Total return',pct((p.final/S0(p)-1)*100,0),YEARS.toFixed(1)+' years'],['Average a year',pct(cagr(p)),'compounded'],['Max drawdown','-'+p.bdd+'%','balance · -'+p.edd+'% equity'],['Profit factor',p.pf,'gross profit ÷ gross loss'],['Profitable years',yUp+' of '+p.yearly.length,(mkt==='all'?'2026 counted to 30 November':'2026 counted to '+(mkt==='gold'?'8':'16')+' October')],['Profitable months',mUp+' of '+p.monthly.length,Math.round(mUp/p.monthly.length*100)+'%'],['Profitable weeks',wUp+' of '+p.weekly.length,Math.round(wUp/p.weekly.length*100)+'%'],['Total trades',p.trades.toLocaleString(LOC()),p.win+'% winning trades'],['Recovery factor',p.rf,'net profit ÷ max drawdown']];
   $('kpis').innerHTML=items.map(([l,v,s])=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></div>`).join('');
 }
 
@@ -1332,19 +1333,19 @@ function weeks(p){
 }
 
 function bars(el,counts,labels,colorFn,aria,unit){
-  const W=520,H=270,L=34,R=8,B=66,mx=Math.max(...counts),bw=(W-L-R)/counts.length,kf=v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':v.toLocaleString('en-US');let h='';
-  counts.forEach((v,i)=>{const x=L+i*bw,hh=(H-24-B)*v/mx;h+=`<rect x="${x+2}" y="${H-B-hh}" width="${bw-4}" height="${hh}" rx="3" fill="${colorFn(i)}" fill-opacity=".85" data-tip="${labels[i]}: ${v.toLocaleString('en-US')} ${unit}"/><text x="${x+bw/2}" y="${H-B-hh-5}" text-anchor="middle" font-size="10" style="fill:${css('--ink')};font-weight:600">${kf(v)}</text><text transform="translate(${x+bw/2+3},${H-B+12}) rotate(-45)" text-anchor="end" font-size="10">${labels[i]}</text>`});
+  const W=520,H=270,L=34,R=8,B=66,mx=Math.max(...counts),bw=(W-L-R)/counts.length,kf=v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':v.toLocaleString(LOC());let h='';
+  counts.forEach((v,i)=>{const x=L+i*bw,hh=(H-24-B)*v/mx;h+=`<rect x="${x+2}" y="${H-B-hh}" width="${bw-4}" height="${hh}" rx="3" fill="${colorFn(i)}" fill-opacity=".85" data-tip="${labels[i]}: ${v.toLocaleString(LOC())} ${unit}"/><text x="${x+bw/2}" y="${H-B-hh-5}" text-anchor="middle" font-size="10" style="fill:${css('--ink')};font-weight:600">${kf(v)}</text><text transform="translate(${x+bw/2+3},${H-B+12}) rotate(-45)" text-anchor="end" font-size="10">${labels[i]}</text>`});
   $(el).innerHTML=`<svg class="sm" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}" style="min-width:300px">${h}</svg>`;bindTips($(el));
 }
 
 function trades(p){
-  $('f-trades').innerHTML=[['Total trades',p.trades.toLocaleString('en-US')],['Winning trades',p.win+'%'],['Buy trades',p.buys[0].toLocaleString('en-US')+' · '+p.buys[1]+'% won'],['Sell trades',p.sells[0].toLocaleString('en-US')+' · '+p.sells[1]+'% won'],
+  $('f-trades').innerHTML=[['Total trades',p.trades.toLocaleString(LOC())],['Winning trades',p.win+'%'],['Buy trades',p.buys[0].toLocaleString(LOC())+' · '+p.buys[1]+'% won'],['Sell trades',p.sells[0].toLocaleString(LOC())+' · '+p.sells[1]+'% won'],
     ['Average win',pct(p.avgw,2)],['Average loss',pct(p.avgl,2)],['Biggest win',pct(p.best_trade)],['Biggest loss',pct(p.worst_trade)],
     ['Profit factor',p.pf],['Sharpe ratio (monthly)',p.sharpe],['Recovery factor',p.rf],['Streaks',p.streak_win+' wins · '+p.streak_loss+' losses']].map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
   const dl=['≤ -8','-8 to -6','-6 to -4','-4 to -2','-2 to -1','-1 to -0.5','-0.5 to 0','0 to 0.5','0.5 to 1','1 to 2','2 to 4','4 to 6','6 to 8','> 8'];
   bars('c-dist',p.dist,dl,i=>css(i<7?'--down':'--up'),'Result of each trade','trades');
   bars('c-hold',p.hold,['< 1 hour','1-4 hours','4-8 hours','8-24 hours','1-2 days','2-4 days','> 4 days'],()=>css('--gold'),'How long trades stay open','trades');
-  $('h-trades').textContent=`${p.trades.toLocaleString('en-US')} trades: winners average ${pct(p.avgw,2)} of the balance, losers ${pct(p.avgl,2)}`;
+  $('h-trades').textContent=`${p.trades.toLocaleString(LOC())} trades: winners average ${pct(p.avgw,2)} of the balance, losers ${pct(p.avgl,2)}`;
 }
 
 function risk(p){
@@ -1366,9 +1367,9 @@ function proof(p,k){
   const items=[['Any 12 months',Math.round(r.positive_pct)+'%','of '+r.windows+' windows in profit'],['Median 12 months',pct(r.median_pct),'worst '+pct(r.worst_pct)+' · best '+pct(r.best_pct)],['Months in profit',e.months_positive_pct+'%','of '+e.months+' months'],['Months above +10%',String(e.months_10pct_plus),'median month '+pct(e.median_month_pct)],['Best day',pct(e.best_day_pct,2),'worst day '+pct(e.worst_day_pct,2)],['Longest wait for a new high',e.longest_below_peak_days+' days','then a new high']];
   $('k-proof-a').innerHTML=items.map(([l,v,x])=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${x}</span></div>`).join('');
   $('f-ydrop-a').innerHTML=Object.entries(e.yearly_max_drop_pct).map(([y,v])=>`<div><span>${y}</span><span class="down">-${v.toFixed(1)}%</span></div>`).join('');
-  $('f-md-a').innerHTML=[['Best month',pct(e.best_month[1])+' · '+mon(e.best_month[0])],['Worst month',pct(e.worst_month[1])+' · '+mon(e.worst_month[0])],['Trades a month',String(e.trades_per_month)],['Days with a trade',e.days_traded.toLocaleString('en-US')],['Period',(k=>{const [f,t]=k.split(' to ');const fm=x=>MON[+x.slice(5)-1]+' '+x.slice(0,4);return fm(f)+' to '+fm(t)})(e.period.split(' (')[0])]].map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
+  $('f-md-a').innerHTML=[['Best month',pct(e.best_month[1])+' · '+mon(e.best_month[0])],['Worst month',pct(e.worst_month[1])+' · '+mon(e.worst_month[0])],['Trades a month',String(e.trades_per_month)],['Days with a trade',e.days_traded.toLocaleString(LOC())],['Period',(k=>{const [f,t]=k.split(' to ');const fm=x=>MON[+x.slice(5)-1]+' '+x.slice(0,4);return fm(f)+' to '+fm(t)})(e.period.split(' (')[0])]].map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
   const bars=(o,el,nm)=>{const rows=Object.entries(o).sort((a,b)=>b[1].profit_share_pct-a[1].profit_share_pct),mx=Math.max(...rows.map(x=>x[1].profit_share_pct),1);
-    $(el).innerHTML=rows.map(([k,v])=>`<div class="sh" title="${nm(k)}: ${v.trades.toLocaleString('en-US')} trades, ${v.win}% won, average trade ${pct(v.avg_trade_pct,3)} of the balance"><span>${nm(k)}</span><i style="width:${Math.max(0,v.profit_share_pct)/mx*100}%"></i><b>${v.profit_share_pct.toFixed(1)}%</b><small>${v.trades.toLocaleString('en-US')} trades · ${v.win}% won · average ${pct(v.avg_trade_pct,3)}</small></div>`).join('')};
+    $(el).innerHTML=rows.map(([k,v])=>`<div class="sh" title="${nm(k)}: ${v.trades.toLocaleString(LOC())} trades, ${v.win}% won, average trade ${pct(v.avg_trade_pct,3)} of the balance"><span>${nm(k)}</span><i style="width:${Math.max(0,v.profit_share_pct)/mx*100}%"></i><b>${v.profit_share_pct.toFixed(1)}%</b><small>${v.trades.toLocaleString(LOC())} trades · ${v.win}% won · average ${pct(v.avg_trade_pct,3)}</small></div>`).join('')};
   bars(e.by_market,'s-mkt-a',k=>k==='USDJPY'?'USD/JPY':k);bars(e.by_strategy,'s-str-a',k=>k);
   $('n-proof-a').textContent=`Every window is a full 12 months starting on the first of a month, from January 2020 to December 2025, on the ${usd(S0(p))} ${NAMES_G[k]} account. The profit share is each market's or strategy's part of the total net profit, after broker costs.`;
 }
@@ -1438,7 +1439,7 @@ document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.close
 
 const CANDLES={};
 const fmtT=u=>{const d=new Date(u*1000);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
-const px=v=>{const d=mkt==='jpy'||(v>50&&v<250&&mkt==='all'&&String(v).split('.')[1]&&String(v).split('.')[1].length===3)?3:2;return Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const px=v=>{const d=mkt==='jpy'||(v>50&&v<250&&mkt==='all'&&String(v).split('.')[1]&&String(v).split('.')[1].length===3)?3:2;return Number(v).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d})};
 function candleChart(D){
   const c=D.c,t=D.t;if(!c.length)return {svg:'',drawn:0,skipped:t.length};
   const W=1000,H=380,pl=10,pr=62,pt=14,pb=26,n=c.length,step=(W-pl-pr)/n,bw=Math.max(1,step*.62);
@@ -1477,7 +1478,7 @@ function renderWeeks(key,rows){
   const y=+key.slice(0,4),m=+key.slice(5)-1,day={};
   rows.forEach(t=>{const d=new Date(t[1]*1000);if(d.getUTCMonth()!==m)return;const k=d.getUTCDate();(day[k]=day[k]||{usd:0,p:0,n:0});day[k].usd+=t[6];day[k].p+=t[7];day[k].n++});
   const mx=Math.max(1,...Object.values(day).map(v=>Math.abs(v.p))),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
-  const money=v=>(v<0?'−$':'+$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+  const money=v=>(v<0?'−$':'+$')+Math.abs(Math.round(v)).toLocaleString(LOC());
   let h='<div class="wkg"><div class="h"></div>'+['Mon','Tue','Wed','Thu','Fri'].map(d=>`<div class="h">${d}</div>`).join('')+'<div class="h">Week</div>';
   let d=1,w=1;while(d<=last){const dt=new Date(Date.UTC(y,m,d)),wd=(dt.getUTCDay()+6)%7;const monday=d-wd;
     let cells='',wu=0,wp=0,any=false;
@@ -1495,12 +1496,12 @@ document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest
 let keepDays=false;
 function ccSum(key,rows){const el=$('m-cc-sum');if(!rows||!rows.length){el.hidden=true;return}
   const net=rows.reduce((a,t)=>a+t[6],0),st=monthStats(secP('months'),key).start,pc=net/st*100,cls=net>=0?'up':'down';
-  el.innerHTML=`<b class="${cls}">${(net<0?'−$':'+$')+Math.abs(net).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} <span>(${pct(pc,2)})</span></b><small>made on ${MKT[mkt].sym} this month · ${NAMES[cur]}${mkt==='gold'?' · '+usd(+SIZE).replace(',000','k'):''}</small>`;el.hidden=false}
+  el.innerHTML=`<b class="${cls}">${(net<0?'−$':'+$')+Math.abs(net).toLocaleString(LOC(),{minimumFractionDigits:2,maximumFractionDigits:2})} <span>(${pct(pc,2)})</span></b><small>made on ${MKT[mkt].sym} this month · ${NAMES[cur]}${mkt==='gold'?' · '+usd(+SIZE).replace(',000','k'):''}</small>`;el.hidden=false}
 function renderDays(key){
   const box=$('m-days'),body=$('m-days-body'),size=secZ(mkt,'months'),path=`/data/trades/${mkt==='all'?'all5':mkt}/${size}/${secK('months')}/${key}.json`,ck=path;
   const show=rows=>{if(mKey!==key)return;renderWeeks(key,rows);ccSum(key,rows);if(!rows||!rows.length){box.hidden=true;return}
     box.hidden=false;const fmtD=u=>{const d=new Date(u*1000);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()},hm=u=>{const d=new Date(u*1000);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
-    const money=v=>(v<0?'−$':'+$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const money=v=>(v<0?'−$':'+$')+Math.abs(v).toLocaleString(LOC(),{minimumFractionDigits:2,maximumFractionDigits:2});
     const days={};rows.slice().sort((a,b)=>a[1]-b[1]).forEach(t=>{const d=fmtD(t[1]);(days[d]=days[d]||[]).push(t)});
     const tot=rows.reduce((a,t)=>a+t[6],0),win=rows.filter(t=>t[6]>0).length;
     let h=`<div class="dsum"><span><b>${rows.length}</b> trades</span><span><b>${win}</b> won</span><span><b>${Object.keys(days).length}</b> trading days</span><span>Net <b class="${tot>=0?'up':'down'}">${money(tot)}</b></span></div>`;
@@ -1603,11 +1604,11 @@ function liveBox(pre,SRC,lo,hi,label,retP){
   let last=null,src=0;
   const show=v=>{if(!(v>lo&&v<hi))throw 0;
     px.classList.remove('up','down');if(last!==null&&v!==last){px.classList.add(v>last?'up':'down');setTimeout(()=>px.classList.remove('up','down'),1200)}
-    last=v;px.textContent='$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});ch.textContent=label};
+    last=v;px.textContent='$'+v.toLocaleString(LOC(),{minimumFractionDigits:2,maximumFractionDigits:2});ch.textContent=label};
   const pull=async()=>{for(let k=0;k<SRC.length;k++){const i=(src+k)%SRC.length;
       try{const r=await fetch(SRC[i][0],{cache:'no-store'});if(!r.ok)throw 0;show(SRC[i][1](await r.json()));src=i;return}catch(e){}}
     if(last===null){px.textContent='—';ch.textContent='Live price unavailable right now'}};
-  {const r=(retP.final/S0(retP)-1)*100;document.getElementById(pre+'-ret').innerHTML=`<b>+${Math.round(r).toLocaleString('en-US')}%</b> total return on ${label.split(',')[0].toLowerCase().replace('bitcoin','Bitcoin')}, 2020 to 2026, in under 7 years`;}
+  {const r=(retP.final/S0(retP)-1)*100;document.getElementById(pre+'-ret').innerHTML=`<b>+${Math.round(r).toLocaleString(LOC())}%</b> total return on ${label.split(',')[0].toLowerCase().replace('bitcoin','Bitcoin')}, 2020 to 2026, in under 7 years`;}
   ch.textContent=label;pull();setInterval(pull,10000);
   const Z=[['UTC','UTC'],['New York','America/New_York'],['London','Europe/London'],['Zurich','Europe/Zurich'],['Lagos','Africa/Lagos'],['Johannesburg','Africa/Johannesburg'],['Dubai','Asia/Dubai'],['Mumbai','Asia/Kolkata'],['Shanghai','Asia/Shanghai'],['Hong Kong','Asia/Hong_Kong'],['Singapore','Asia/Singapore'],['Tokyo','Asia/Tokyo'],['Sydney','Australia/Sydney']];
   const track=document.getElementById(pre+'-zones');
@@ -1694,7 +1695,7 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
 
 (function(){
   var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fmt=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+  var fmt=function(v){return '$'+Math.round(v).toLocaleString(LOC())};
   document.querySelectorAll('[data-promo]').forEach(function(box){
     var mk=box.dataset.promo,p=mk==='gold'?GS['100000'].g2:mk==='btc'?BS['100000'].g2:mk==='jpy'?PJ.g2:mk==='boom'?PX.g2:mk==='hk'?SHK['100000'].g2:mk==='all'?PA.g2:PU.g2,lbl='Growth',st=p.start||100000,wb=p.weekly_bal.map(function(w){return w[1]});
     var ys=p.yearly,best=ys.reduce(function(a,b){return b[1]>a[1]?b:a}),upY=ys.filter(function(y){return y[1]>0}).length;
@@ -1702,7 +1703,7 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
     var W=400,H=160,mn=Math.min.apply(null,wb),mx=Math.max.apply(null,wb);
     var pts=wb.map(function(v,i){return [(i/(wb.length-1)*W).toFixed(1),(H-8-(v-mn)/(mx-mn)*(H-24)).toFixed(1)]});
     var d='M'+pts.map(function(q){return q.join(' ')}).join(' L');
-    var slides=[[ '+'+Math.round((p.final/st-1)*100).toLocaleString('en-US')+'%','total return'],['+'+best[1].toFixed(1)+'%','best year, '+best[0]],[upY+' of '+ys.length,'years profitable'],[upM+' of '+p.monthly.length,'months profitable']];
+    var slides=[[ '+'+Math.round((p.final/st-1)*100).toLocaleString(LOC())+'%','total return'],['+'+best[1].toFixed(1)+'%','best year, '+best[0]],[upY+' of '+ys.length,'years profitable'],[upM+' of '+p.monthly.length,'months profitable']];
     box.innerHTML='<div class="pr-top"><span>'+lbl+' · best results</span><i>▶ Results</i></div><b class="pr-big">'+fmt(st)+'</b><span class="pr-sub">from '+fmt(st)+' · historical test</span>'+
       slides.map(function(x){return '<div class="pr-slide"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('')+
       '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="prG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3B62F" stop-opacity=".45"/><stop offset="1" stop-color="#E3B62F" stop-opacity="0"/></linearGradient></defs><path class="pr-area" d="'+d+' L'+W+' '+H+' L0 '+H+' Z"/><path class="pr-line" d="'+d+'"/></svg>';
@@ -1729,12 +1730,12 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
     for(var i=0;i<14;i++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(6+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*12)+'s';var z=2+Math.random()*4;e.style.width=e.style.height=z+'px';d.appendChild(e)}h.prepend(d)});
   var SRC={gold:[GS['100000'].g2,'Gold · Growth · Jan 2020 to Oct 2026'],btc:[BS['100000'].g2,'Bitcoin · Growth · Jan 2020 to Oct 2026'],jpy:[PJ.g2,'USD/JPY · Growth · Jan 2020 to Oct 2026'],ndx:[PU.g2,'US Tech 100 · Growth · Nov 2022 to Oct 2026'],boom:[PX.g2,'Boom 1000 · Growth · Jan 2020 to Oct 2026'],hk:[SHK['100000'].g2,'HK50 · Growth · Aug 2022 to Oct 2026'],all:[SA['10000'].g2,'All in one · Growth · Jan 2020 to Nov 2026']};
   var amt=document.getElementById('calcAmt'),m='all',shown=0,raf;
-  var f=function(v){return '$'+Math.round(v).toLocaleString('en-US')};
+  var f=function(v){return '$'+Math.round(v).toLocaleString(LOC())};
 
   function val(){var r=500*Math.pow(2000,+amt.value/1000),st=r<1e4?100:r<1e5?1000:r<1e6?10000:1e6;return Math.max(500,Math.min(1e6,Math.round(r/st)*st))}
   function run(){var p=SRC[m][0],x=p.final/(p.start||100000),a=val(),goal=a*x;
     document.getElementById('calcAmtV').textContent=f(a);document.getElementById('calcLbl').textContent=SRC[m][1];
-    document.getElementById('calcGain').textContent='+'+Math.round((x-1)*100).toLocaleString('en-US')+'% total return';
+    document.getElementById('calcGain').textContent='+'+Math.round((x-1)*100).toLocaleString(LOC())+'% total return';
     cancelAnimationFrame(raf);var from=shown,t0=performance.now(),D=red?0:700;
     (function step(t){var k=D?Math.min((t-t0)/D,1):1;shown=from+(goal-from)*(1-Math.pow(1-k,3));document.getElementById('calcRes').textContent=f(shown);if(k<1)raf=requestAnimationFrame(step)})(t0)}
   amt.addEventListener('input',run);
@@ -1857,8 +1858,8 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
   })();
 </script>
 <script src="/search.js?v=a71ca323af" defer></script>
-<script src="/legal-i18n.js?v=10" data-dir="perf" data-base="1" data-host=".topbar" data-note="" defer></script>
-<script src="/live.js?v=1" defer></script>
+<script src="/live.js?v=2" defer></script>
+<script src="/legal-i18n.js?v=11" data-dir="perf" data-base="1" data-host=".topbar" data-note="" defer></script>
 <script src="/sound.js?v=17" defer data-page="calm"></script>
 </body>
 </html>

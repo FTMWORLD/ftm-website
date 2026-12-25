@@ -32,3 +32,38 @@
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') send(); });
   setTimeout(send,90000);
 })();
+
+/* One rule for how a figure is grouped, used everywhere a number reaches a reader in their own
+   language. English writes a thousand as "1,999"; German, Dutch, Turkish, Indonesian and others read
+   that comma as a DECIMAL point, so "1,999€" is read as one euro ninety-nine and "+132,410%" as
+   132.41%. Found on 25 December 2026 on the checkout panel and on the trust engine's headline.
+   The grouping is not ours to invent: Intl gives each language what CLDR says, and that also settles
+   the languages that group a four-digit number with nothing at all (Spanish, Italian, Polish,
+   Hungarian) and those that use a narrow no-break space (French, Czech, Russian, Swedish, Ukrainian).
+   Latin digits always: FTM writes its figures in one alphabet, so a page never mixes two.
+   Only the separators change. The number itself is never touched. */
+(function(){
+  var cache={};
+  function fmt(lang){
+    if(cache[lang]!==undefined) return cache[lang];
+    var f=null;
+    try{ f=new Intl.NumberFormat(lang,{numberingSystem:'latn'}); if(f.format(1999)==='1,999') f=null; }catch(e){ f=null; }
+    return (cache[lang]=f);
+  }
+  function lang(){
+    var l=document.documentElement.getAttribute('lang')||'en';
+    return l.toLowerCase();
+  }
+  function group(text,l){
+    if(text===null||text===undefined) return text;
+    var s=String(text);
+    if(s.indexOf(',')<0) return s;
+    var f=fmt(l||lang());
+    if(!f) return s;
+    return s.replace(/\d{1,3}(?:,\d{3})+/g,function(m){
+      var n=+m.replace(/,/g,'');
+      return (n||n===0)?f.format(n):m;
+    });
+  }
+  window.FTMNUM={ group:group, lang:lang };
+})();

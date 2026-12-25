@@ -5500,6 +5500,7 @@ body.op-lock{overflow:hidden}
 <script>
 (function(){
   var tr=function(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; };
+  var money=function(x){ if(!x||!window.FTMNUM) return x; try{ return window.FTMNUM.group(x); }catch(e){ return x; } };
   var PLANS=[
     {k:'monthly',name:'Monthly',now:'99€',old:'',per:'1 month',bonus:'+1 extra month',text:'Trading is a long-term journey: one year is the best way to see FTM MACHINE at work. Not sure yet? Start with one month and see how it goes.',sub:'2 months for the price of 1',tl:'+1 extra month',url:'https://buy.stripe.com/dRm8wOeunfbS3t80Be7wA0m'},
     {k:'annual',name:'Annual',now:'499€',old:'999€',per:'per year',bonus:'+1 extra month',text:'The plan most people choose: a full year of FTM MACHINE working for you, every day.',sub:'13 months for the price of 12',pm:'42€',url:'https://buy.stripe.com/fZubJ00Dx6Fm8Nsfw87wA0j',def:true},
@@ -5508,13 +5509,13 @@ body.op-lock{overflow:hidden}
   ].filter(function(x){ return x.url; });
   var ov=document.getElementById('planPick'), sel=document.getElementById('ppPlan'), go=document.getElementById('ppGo'); if(!ov||!sel) return;
   function $(i){ return document.getElementById(i); }
-  function fill(){ sel.innerHTML=PLANS.map(function(x){ return '<option value="'+x.k+'"'+(x.def?' selected':'')+'>'+tr(x.name)+' · '+x.now+'</option>'; }).join('');
-    var pl=$('ppPills'); if(pl){ pl.innerHTML=PLANS.map(function(x){ return '<button type="button" class="pp-pill" role="radio" data-k="'+x.k+'"><span>'+tr(x.name)+'</span><b data-no-i18n>'+x.now+'</b>'+(x.pm||x.tl?'<small>'+(x.pm?tr('About {} a month').replace('{}',x.pm):tr(x.tl))+'</small>':'')+'</button>'; }).join(''); }
+  function fill(){ sel.innerHTML=PLANS.map(function(x){ return '<option value="'+x.k+'"'+(x.def?' selected':'')+'>'+tr(x.name)+' · '+money(x.now)+'</option>'; }).join('');
+    var pl=$('ppPills'); if(pl){ pl.innerHTML=PLANS.map(function(x){ return '<button type="button" class="pp-pill" role="radio" data-k="'+x.k+'"><span>'+tr(x.name)+'</span><b data-no-i18n>'+money(x.now)+'</b>'+(x.pm||x.tl?'<small>'+(x.pm?tr('About {} a month').replace('{}',money(x.pm)):tr(x.tl))+'</small>':'')+'</button>'; }).join(''); }
     show(); }
   function show(){ var x=PLANS.filter(function(y){ return y.k===sel.value; })[0]||PLANS[0];
-    $('ppNow').textContent=x.now; $('ppOld').textContent=x.old; $('ppOld').hidden=!x.old; $('ppPer').textContent=tr(x.per);
+    $('ppNow').textContent=money(x.now); $('ppOld').textContent=money(x.old); $('ppOld').hidden=!x.old; $('ppPer').textContent=tr(x.per);
     $('ppBonus').textContent=tr(x.bonus); $('ppText').textContent=tr(x.text); $('ppSub').textContent=tr(x.sub);
-    var pm=$('ppPm'); if(pm){ var hasPm=x.pm&&String(x.sub||'').indexOf(x.pm)<0; pm.textContent=hasPm?tr('About {} a month').replace('{}',x.pm):''; pm.hidden=!hasPm; }
+    var pm=$('ppPm'); if(pm){ var hasPm=x.pm&&String(x.sub||'').indexOf(x.pm)<0; pm.textContent=hasPm?tr('About {} a month').replace('{}',money(x.pm)):''; pm.hidden=!hasPm; }
     local(x);
     go.setAttribute('href',x.url); go.removeAttribute('data-base');
     [].forEach.call(document.querySelectorAll('#ppPills .pp-pill'),function(b){ var on=b.getAttribute('data-k')===x.k; b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; }); }
@@ -10614,7 +10615,7 @@ html.ed-playing{overflow:hidden}
 })();
 </script>
 <script src="/search.js?v=a71ca323af" defer></script>
-<script src="/live.js?v=1" defer></script>
+<script src="/live.js?v=2" defer></script>
 <script src="/sound.js?v=17" defer data-page="home"></script>
 <script>
 (function(){
