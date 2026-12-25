@@ -51,6 +51,37 @@ const flat = s => String(s).replace(/[\u202f\u00a0]/g, ' ');
     await ctx.close();
   }
 
+  // 3. the home page, where a stranger meets the figure first. The reels, the badges on the market
+  // tiles and the profile switch are written in the HTML or drawn by CSS from an attribute, so none
+  // of them has a translation key; the compound calculator writes its own figures in the reader's
+  // language already, and must come out of this untouched rather than read back as English.
+  for (const [lang, want, nope, calc] of [
+    ['de', '+132.410%', '+132,410%', '+566.650€'],
+    ['fr', '+132 410%', '+132,410%', '+566 650€'],
+    ['en', '+132,410%', null, '+566,650€']]) {
+    const ctx = await b.newContext(Object.assign({}, devices['iPhone 13']));
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 110)));
+    await p.goto(BASE + '/?lang=' + lang, { waitUntil: 'load' });
+    await p.waitForTimeout(6000);
+    const r = await p.evaluate(() => ({
+      txt: document.body.innerText,
+      gain: (document.getElementById('cGain') || {}).textContent || '',
+      chg: [...document.querySelectorAll('[data-chg],[data-v]')].map(e => e.getAttribute('data-chg') || e.getAttribute('data-v')).join(' ')
+    }));
+    const txt = flat(r.txt), chg = flat(r.chg);
+    ok(txt.indexOf(want) >= 0, 'home ' + lang + ': the headline reads ' + want);
+    ok(flat(r.gain).indexOf(calc) >= 0, 'home ' + lang + ': the calculator reads ' + calc + ' (shows ' + flat(r.gain).trim() + ')');
+    if (nope) {
+      ok(txt.indexOf(nope) < 0, 'home ' + lang + ': no English grouping left in the text (' + nope + ')');
+      ok(chg.indexOf(nope) < 0, 'home ' + lang + ': no English grouping left on the tiles and the switch (' + nope + ')');
+    } else {
+      ok(chg.indexOf(want) >= 0, 'home ' + lang + ': the tiles and the switch still read ' + want);
+    }
+    ok(errs.length === 0, 'home ' + lang + ': no script errors' + (errs.length ? ': ' + errs[0] : ''));
+    await ctx.close();
+  }
+
   await b.close();
   console.log(fails.length ? 'FIGURE GROUPING ' + fails.length + ' BROKEN' : 'FIGURE GROUPING OK');
   process.exit(fails.length ? 1 : 0);

@@ -272,6 +272,24 @@
     function norm(t){ return String(t).replace(/\u2060/g,'').replace(/\u2011/g,'-').replace(/\s+/g,' ').trim(); }
     function keepRange(v){ return String(v).replace(/(\d)\s?([\u2013-])\s?(\d)/g,function(m,a,d,b){ return a+'\u2060'+(d==='-'?'\u2011':d)+'\u2060'+b; }); }
 
+    // A figure is written the way the reader's own language writes it. The rule itself lives in one
+    // place for the whole site, FTMNUM in live.js. Only ENGLISH-sourced text is passed through it:
+    // a sentence that came out of the dictionary is already written in that language's punctuation.
+    function grp(v){
+      if(v===null||v===undefined||lang==='en'||!window.FTMNUM) return v;
+      try{ return window.FTMNUM.group(v,lang); }catch(e){ return v; }
+    }
+    // The page's own scripts already write their figures in the reader's language (FTM_NUMLOCALE),
+    // so "+566.650" from the compound calculator is CORRECT German and must not be touched: read as
+    // English it would come back as "+566,650". The engine cannot tell the two apart from the text,
+    // so the rule is the source: only text that stood in the HTML before any script ran is English,
+    // and only a thousands comma is rewritten there - never a lone decimal point.
+    var fromHtml=new WeakSet(), seeded=false, staticPass=false, GRP=/\d{1,3}(?:,\d{3})+/;
+    // This file is a blocking script two thirds of the way down the page, so its first pass sees only
+    // the part parsed so far. The set of nodes that came from the HTML is therefore left open until a
+    // pass runs on a finished document; the thousands-comma test above keeps a script's own figure out.
+    function fullPass(){ staticPass=true; try{ watch(); translateTree(document.body); } finally { staticPass=false; if(document.readyState!=='loading') seeded=true; } }
+
     var patterns=[];
     function buildPatterns(d){
       patterns=Object.keys(d).filter(function(k){ return k.indexOf('{}')>-1; }).map(function(k){
@@ -287,7 +305,7 @@
       var t=dict[key]; if(t) return t;
       for(var i=0;i<patterns.length;i++){
         var m=patterns[i].re.exec(key);
-        if(m){ var n=0; return patterns[i].tpl.replace(/\{\}/g,function(){ return m[++n]; }); }
+        if(m){ var n=0; return patterns[i].tpl.replace(/\{\}/g,function(){ return grp(m[++n]); }); }
       }
       return null;
     }
@@ -302,7 +320,12 @@
       return false;
     }
     function setText(node,en){
-      var t=lookup(norm(en)); if(!t) return;
+      var t=lookup(norm(en));
+      // "+132,410%" on its own carries no words, so it has no translation key and used to be left
+      // exactly as English writes it. To a German, Dutch or Turkish reader that comma is a decimal
+      // point, which turns our headline figure into a hundredth of itself.
+      if(!t && staticPass && fromHtml.has(node) && GRP.test(en)){ var r=grp(norm(en)); t=(r!==norm(en))?r:null; }
+      if(!t) return;
       var lead=en.match(/^\s*/)[0], trail=en.match(/\s*$/)[0], v=keepRange(lead+t+trail);
       if(node.nodeValue!==v){ node.nodeValue=v; }
       textLast.set(node,v); touched.add(node);
@@ -311,6 +334,7 @@
       if(skipEl(node.parentNode) || !/\S/.test(node.nodeValue)) return;
       var last=textLast.get(node);
       if(last!==undefined && node.nodeValue===last) return;
+      if(staticPass && !seeded) fromHtml.add(node);
       var en=node.nodeValue; textOrig.set(node,en); setText(node,en);
     }
     function translateAttrs(el){
@@ -322,6 +346,21 @@
         if(t){ el.setAttribute(a,t); touched.add(el); }
       }
     }
+    // Two attributes on the home page carry a figure a reader actually sees: data-chg is drawn by
+    // CSS as the badge on a market tile, and data-v is the figure the profile switch writes into the
+    // headline. Neither can be reached as text, so the figure is grouped on the attribute itself.
+    var FIGATTR=['data-chg','data-v'];
+    function groupAttrs(el){
+      if(lang==='en'||!window.FTMNUM) return;
+      for(var i=0;i<FIGATTR.length;i++){
+        var a=FIGATTR[i]; if(!el.hasAttribute(a)) continue;
+        var rec=attrOrig.get(el)||{}, cur=el.getAttribute(a);
+        if((rec[a]&&rec[a].last===cur)||!GRP.test(cur)) continue;
+        var g=grp(cur); if(g===cur) continue;
+        rec[a]={en:cur,last:g}; attrOrig.set(el,rec);
+        el.setAttribute(a,g); touched.add(el);
+      }
+    }
     function translateTree(root){
       if(root.nodeType===3){ if(!insideHandled(root)) translateText(root); return; }
       if(root.nodeType!==1 || skipEl(root)) return;
@@ -331,6 +370,7 @@
         if(skipEl(el)) return;
         for(var h=0;h<handled.length;h++){ if(handled[h].contains(el)) return; }
         translateAttrs(el);
+        if(staticPass) groupAttrs(el);
         if(isBlock(el)){
           var key=norm(el.innerHTML), t=dict[key];
           if(t){ if(!htmlOrig.has(el)) htmlOrig.set(el,el.innerHTML); el.innerHTML=t; htmlLast.set(el,t); touched.add(el); handled.push(el); }
@@ -372,17 +412,18 @@
         .then(function(d){ cache[code]=d; return d; });
     }
     return {
-      t:function(msg){ var r=(lang!=='en' && typeof msg==='string') ? lookup(norm(msg)) : null; return r||msg; },
+      t:function(msg){ var r=(lang!=='en' && typeof msg==='string') ? lookup(norm(msg)) : null; return r||(typeof msg==='string'?grp(msg):msg); },
       words:function(w){
         WORDS=w||{}; nW=0; for(var k in WORDS){ if(Object.prototype.hasOwnProperty.call(WORDS,k)) nW++; }
-        restoreAll(); if(lang!=='en'||nW){ watch(); translateTree(document.body); }
+        restoreAll(); if(lang!=='en'||nW){ fullPass(); }
       },
+      refresh:function(){ if(lang!=='en'||nW){ restoreAll(); fullPass(); } },
       set:function(code){
         lang=code; restoreAll();
-        if(code==='en'){ dict={}; patterns=[]; if(nW){ watch(); translateTree(document.body); } return Promise.resolve(); }
+        if(code==='en'){ dict={}; patterns=[]; if(nW){ fullPass(); } return Promise.resolve(); }
         return load(code).then(function(d){
           if(lang!==code) return;
-          dict=d; buildPatterns(d); watch(); translateTree(document.body);
+          dict=d; buildPatterns(d); fullPass();
         });
       }
     };

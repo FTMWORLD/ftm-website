@@ -43,27 +43,53 @@
    Latin digits always: FTM writes its figures in one alphabet, so a page never mixes two.
    Only the separators change. The number itself is never touched. */
 (function(){
-  var cache={};
-  function fmt(lang){
-    if(cache[lang]!==undefined) return cache[lang];
+  var cache={},same={};
+  /* One formatter per language and per number of decimals. A language that writes a four-digit
+     figure exactly as English does needs nothing done to it, so it is remembered as "same" and
+     every call for it returns the text untouched. */
+  function fmt(lang,dec){
+    if(same[lang]) return null;
+    var key=lang+'|'+dec;
+    if(cache[key]!==undefined) return cache[key];
     var f=null;
-    try{ f=new Intl.NumberFormat(lang,{numberingSystem:'latn'}); if(f.format(1999)==='1,999') f=null; }catch(e){ f=null; }
-    return (cache[lang]=f);
+    try{
+      if(same[lang]===undefined){
+        same[lang]=(new Intl.NumberFormat(lang,{numberingSystem:'latn'}).format(1999)==='1,999');
+        if(same[lang]) return null;
+      }
+      f=new Intl.NumberFormat(lang,{numberingSystem:'latn',minimumFractionDigits:dec,maximumFractionDigits:dec});
+    }catch(e){ f=null; same[lang]=true; }
+    return (cache[key]=f);
   }
   function lang(){
     var l=document.documentElement.getAttribute('lang')||'en';
     return l.toLowerCase();
   }
+  /* A figure that carries a thousands comma is ALWAYS rewritten: "1,999" read as a decimal is the
+     thousandfold error. A figure with only a decimal point is rewritten only where it is plainly one
+     of our own figures - it carries a sign, a currency mark or a per cent sign - so that a version
+     number, a ratio or a date is never touched. Pass only ENGLISH-sourced text: a sentence already
+     translated is written in that language's own punctuation and must be left alone. */
+  var RE=/([+\-\u2212\u2013$\u20AC\u00A3]?)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(\s?%?)/g;
   function group(text,l){
     if(text===null||text===undefined) return text;
     var s=String(text);
-    if(s.indexOf(',')<0) return s;
-    var f=fmt(l||lang());
-    if(!f) return s;
-    return s.replace(/\d{1,3}(?:,\d{3})+/g,function(m){
-      var n=+m.replace(/,/g,'');
-      return (n||n===0)?f.format(n):m;
+    if(!/\d/.test(s)) return s;
+    var lg=l||lang();
+    if(lg==='en'||lg.indexOf('en-')===0) return s;
+    return s.replace(RE,function(m,pre,num,suf){
+      var grouped=num.indexOf(',')>-1;
+      if(!grouped&&!pre&&suf.indexOf('%')<0) return m;
+      var n=+num.replace(/,/g,'');
+      if(!isFinite(n)) return m;
+      var cut=num.split('.')[1],f=fmt(lg,cut?cut.length:0);
+      if(!f) return m;
+      return pre+f.format(n)+suf;
     });
   }
   window.FTMNUM={ group:group, lang:lang };
+  /* ftm-app.js is a blocking script and this file is deferred, so the home page is usually
+     translated before this rule exists. Tell the translator the rule has arrived; it walks only
+     the text it has not already settled, so this costs one pass and never runs for English. */
+  try{ if(window.I18NE&&window.I18NE.refresh) window.I18NE.refresh(); }catch(e){}
 })();
