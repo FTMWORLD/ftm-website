@@ -29,6 +29,11 @@ engine, performance.html through one `LOC()`, and `ftm-app.js` on the home page 
   text only a thousands comma is rewritten; a lone decimal point is changed only inside a translated pattern.
 - `data-chg` (drawn by CSS as a market tile's badge) and `data-v` (the figure the profile switch writes into
   the headline) are grouped on the attribute, because neither can be reached as text.
+- **The page says when a language is applied.** `legal-i18n.js` puts `data-i18n-ready="<code>"` on `<html>`
+  once the dictionary is fetched AND written into the page, and takes it off at the start of every pass. A
+  test on performance.html, terms.html or privacy.html waits for that mark, never for a timer: under four CI
+  jobs at once the dictionary can still be on its way when the network falls idle, which is what made
+  `perf-templates` report a French page as untranslated twice in a row while it passed when run alone.
 - A test that spells a figure with an English comma will fail in German. Compare the digits, not the
   separator. Tests: `.github/tests/figure-grouping.js`, and the number parts of `perf-templates`, `perf-how`,
   `auto-panel`, `signup-proof` and `number-format`.

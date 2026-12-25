@@ -229,11 +229,19 @@
     a.addEventListener('click',function(e){ e.preventDefault(); choose('en'); });
     d.appendChild(a); c.parentNode.insertBefore(d,c.nextSibling);
   }
+  /* A pass is finished when the dictionary has been fetched AND written into the page. Until then the
+     mark is off, so anything waiting on the page - a test, a later script - waits on the thing itself
+     rather than on a number of milliseconds that is right on an idle machine and wrong on a busy one.
+     The mark sits on <html>; the observer watches <body>, so setting it starts no second pass. */
+  function ready(code){
+    try{ if(code) document.documentElement.setAttribute('data-i18n-ready',code);
+         else document.documentElement.removeAttribute('data-i18n-ready'); }catch(e){}
+  }
   function apply(code){
-    restore(); cur=code;
+    restore(); cur=code; ready(null);
     document.documentElement.lang=code; document.documentElement.dir=RTL[code]?'rtl':'ltr';
     var sel=document.getElementById('lgSel'); if(sel){ sel.value=code; }
-    if(code==='en'){ dict={}; pats=null; headApply(); return Promise.resolve(); }
+    if(code==='en'){ dict={}; pats=null; headApply(); ready('en'); return Promise.resolve(); }
     var urls=BASE?['/i18n/'+code+'.json','/i18n/'+DIR+'/'+code+'.json']:['/i18n/'+DIR+'/'+code+'.json'];
     return Promise.all(urls.map(function(u){
       return fetch(u).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; });
@@ -243,7 +251,7 @@
       translateTree(document.body); headApply(); watch();
       var t=tr(origTitle); if(t) document.title=t;
       if(sel) sel.setAttribute('aria-label',dict[LABEL]||LABEL);
-      note();
+      note(); ready(code);
     });
   }
   function choose(code){

@@ -39,7 +39,10 @@ function inOrder(want,got){
     const p=await b.newPage({viewport:{width:1280,height:900}});
     const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.goto(BASE+'/performance.html'+(lang?'?lang='+lang:''),{waitUntil:'networkidle'});
-    await p.waitForTimeout(2500);
+    // Wait for the page to SAY the language is applied, not for a timer: under four jobs at once the
+    // dictionary can still be on its way when the network falls idle.
+    await p.waitForSelector('html[data-i18n-ready="'+(lang||'en')+'"]',{timeout:30000});
+    await p.waitForTimeout(600);
     const r=await p.evaluate(function(a){
       const o={heads:{},tables:{}};
       a.heads.forEach(function(id){ const e=document.getElementById(id); o.heads[id]=e?e.textContent.trim().replace(/\s+/g,' '):null; });
@@ -82,7 +85,8 @@ function inOrder(want,got){
   // French page shows "41,7%" where English shows "41.7%" - the same number, not a different one.
   const p=await b.newPage({viewport:{width:1280,height:900}});
   await p.goto(BASE+'/performance.html?lang=fr',{waitUntil:'networkidle'});
-  await p.waitForTimeout(2000);
+  await p.waitForSelector('html[data-i18n-ready="fr"]',{timeout:30000});
+  await p.waitForTimeout(400);
   const fb=await p.evaluate(()=>{
     const d=document.createElement('p'); d.textContent='A figure nobody translated: 41.7% of 99 things';
     document.querySelector('main,body').appendChild(d);
