@@ -38,6 +38,57 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## 25 December 2026, night - the trust engine was showing pidgin, not English
+
+**What.** `legal-i18n.js` turned every `{}` key into a regex whose slot accepts anything, then returned
+the FIRST key that matched. So the two-word key `{} to {}` matched almost any sentence and beat the
+precise one. On the French trust engine a visitor read:
+
+    $10,000 grew a $13,250,959, about 183% a year
+    The deepest drawdown was 32.7%, from 25 Nov 2021 a 26 Jan 2022
+    100% of all 72 twelve-month windows ended in de profit
+    ... and each one recovered a a new high.
+
+The correct French sentences were in `i18n/perf/fr.json` the whole time and lost to a two-word pattern.
+One swapped word inside an English sentence reads as machine-made, and it was on the page whose only job
+is to be believed - in 49 languages, on four statements of our results.
+
+**Why it happened.** The slot has to accept anything, because a figure can be `+132,410%`, `25 Nov 2021`
+or `6.9 years`. That generosity is what made a short key a wildcard. 29 keys have a literal part of ten
+characters or less (`{} to {}`, `{} profit`, `{} trades`, `Month {}` ...), in all 49 languages.
+
+**The fix, in `legal-i18n.js`, two rules and no list of exceptions:**
+1. the key with the most literal text wins, so a precise sentence always beats a vague one;
+2. a slot holds a value - a figure, a date, a name - never a clause, so a match is refused when a slot
+   runs past four words. That is what separates `25 Dec 2026` from half a sentence.
+
+Checked against the real dictionaries in all 49 languages: no working template lost, no sentence still
+eaten by a wildcard. The home page and client area were never affected - `ftm-app.js` uses a
+figure-shaped slot, so `{} to {}` could only ever match figure-to-figure there.
+
+Where no key exists the sentence now stays in plain English, which is the right answer: English is
+honest, pidgin is not.
+
+**The guard.** `.github/tests/perf-no-pidgin.js` reads the page in French, Spanish and German and fails
+on the signature of the bug (an English sentence with one foreign connector in it) and on the precise
+sentence being replaced by a word swap. On the old code it reports 9 broken; on the fix, none.
+`legal-i18n.js?v=7` to `?v=8` on performance.html, terms.html and privacy.html.
+
+**Also measured this run, and deliberately not changed.** The homepage's loading is already close to
+what it can be: first paint 4.2 s on slow 3G and 0.97 s on regular 3G (iPhone 13, CPU 4x throttled),
+only the first hero image eager and the rest on an idle callback, fingerprinted immutable JS. Two ideas
+were tested and dropped on the evidence:
+- moving `all-styles` out of index.html into a cacheable `styles.css` (the 470 KB sheet, of which a
+  logged-out visitor uses 94 KB). First-visit paint was identical, and the live site already answers an
+  unchanged page with a 304, so the saving is only ~92 KB per deploy that does not touch CSS. Not worth
+  touching the most load-bearing part of the page for. Reverted.
+- the hero images and the freshness watcher looked like waste in a first measurement that read
+  `content-length` instead of bytes on the wire. They are not: the watcher's HEAD transfers nothing and
+  the images are already deferred.
+
+**How measured.** Sign-ups from non-English visitors (staff console sources), and time on
+performance.html in a non-English language.
+
 ## 25 December 2026 - half the trust engine's statistics were English, and the guard said 0 missing
 
 **What.** 48 statistic labels on performance.html now read in all 50 languages: Weeks tested, Profitable

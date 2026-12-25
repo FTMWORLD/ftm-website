@@ -18,13 +18,34 @@
   var dict={}, langs={"en": "English", "ar": "العربية", "fr": "Français", "es": "Español", "pt": "Português", "ru": "Русский", "it": "Italiano", "vi": "Tiếng Việt", "de": "Deutsch", "bn": "বাংলা", "sw": "Kiswahili", "ko": "한국어", "pl": "Polski", "si": "සිංහල", "zh": "简体中文", "zh-tw": "繁體中文", "mn": "Монгол", "ta": "தமிழ்", "hi": "हिन्दी", "id": "Bahasa Indonesia", "ur": "اردو", "ja": "日本語", "tr": "Türkçe", "nl": "Nederlands", "uk": "Українська", "ro": "Română", "th": "ไทย", "he": "עברית", "el": "Ελληνικά", "cs": "Čeština", "sv": "Svenska", "hu": "Magyar", "ms": "Bahasa Melayu", "fil": "Filipino", "fa": "فارسی", "mr": "मराठी", "te": "తెలుగు", "gu": "ગુજરાતી", "kn": "ಕನ್ನಡ", "ml": "മലയാളം", "pa": "ਪੰਜਾਬੀ", "ne": "नेपाली", "my": "မြန်မာဘာသာ", "km": "ខ្មែរ", "uz": "Oʻzbekcha", "ha": "Hausa", "yo": "Yorùbá", "ig": "Igbo", "am": "አማርኛ", "zu": "isiZulu"}, cur='en', origTitle=document.title, done=[];
   function norm(t){ return String(t).replace(/⁠/g,'').replace(/‑/g,'-').replace(/(\u00a9\s*)(?:19|20)\d\d/g,'$1{year}').replace(/\s+/g,' ').trim(); }
   var pats=null;
+  // A "{}" key is a sentence with a figure dropped into it. The slot has to accept anything, because a
+  // figure can be "+132,410%", "25 Nov 2021" or "6.9 years" - but that makes a short key such as
+  // "{} to {}" a wildcard that matches almost any sentence. Found on 25 December 2026 on the French
+  // trust engine: "$10,000 grew to $13,250,959, about 183% a year" was being shown as "grew a",
+  // because "{} to {}" was registered before "{} grew to {}, about {} a year" and the first match won.
+  // The correct French sentence was sitting in the dictionary and lost to a two-word pattern.
+  // Two rules settle it, and neither needs a list of exceptions:
+  //   1. the key with the most literal text wins, so a precise sentence always beats a vague one;
+  //   2. a slot holds a value - a figure, a date, a name - never a clause, so a match is refused when
+  //      a slot runs past four words. That is what separates "25 Dec 2026" from half a sentence.
+  var SLOT_WORDS=4;
   function buildPats(){
     pats=[];
     Object.keys(dict).forEach(function(k){
       if(k.indexOf('{}')<0) return;
-      var parts=k.split('{}').map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); });
-      pats.push({ re:new RegExp('^'+parts.join('(.+?)')+'$'), out:dict[k] });
+      var raw=k.split('{}'), lit=0;
+      for(var j=0;j<raw.length;j++) lit+=raw[j].length;
+      var parts=raw.map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); });
+      pats.push({ re:new RegExp('^'+parts.join('(.+?)')+'$'), out:dict[k], lit:lit });
     });
+    pats.sort(function(a,b){ return b.lit-a.lit; });
+  }
+  function slotsFit(m){
+    for(var i=1;i<m.length;i++){
+      var v=m[i]; if(!v) continue;
+      if(v.replace(/\s+/g,' ').trim().split(' ').length>SLOT_WORDS) return false;
+    }
+    return true;
   }
   function fill(out,m){
     var i=1;
@@ -36,7 +57,7 @@
     if(!pats) buildPats();
     for(var i=0;i<pats.length;i++){
       var m=n.match(pats[i].re);
-      if(m) return fill(pats[i].out,m);
+      if(m&&slotsFit(m)) return fill(pats[i].out,m);
     }
     return null;
   }

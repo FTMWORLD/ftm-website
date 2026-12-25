@@ -1530,5 +1530,9 @@
   {
     "date": "2026-12-25",
     "text": "The trust engine's statistics - weeks tested, best and worst months, average win and loss, streaks and hold times - now read in all 50 languages, not only their headings."
+  },
+  {
+    "date": "2026-12-25",
+    "text": "Fixed four sentences on the trust engine that were showing one translated word inside an English sentence in every language. They now read as the full sentence."
   }
 ]
