@@ -2444,3 +2444,36 @@ Test: .github/tests/perf-templates.js, 173 checks, in CI.
 Next run: the figure-block labels further down the page (about 24 of them), the 121 period drop-downs
 (SELECT and OPTION are in the engine's skip list), and whether the SVG chart labels should be
 translated at all.
+
+## 25 December 2026, night - the trust engine hands over the trades themselves
+
+**What a first-time visitor actually meets.** I measured the page as a cold visitor on a cheap phone before
+choosing anything, because the loop is judged on sign-ups, not on tidiness. Two things I expected to be
+problems were not. Speed: the headline, the photo, "Create your account" and the Trustpilot band are all on
+screen at 800 ms over a 400 kbit/s connection with a 4x slower processor. (An earlier reading of eight seconds
+was my own test serving 1,200 KB uncompressed; the live site sends 285 KB brotli. The first-screen split is
+doing its job.) Breakage: the six 404s in the console are Vercel routes that a static local server does not
+have. So neither speed nor a defect is costing us sign-ups on that page.
+
+**What I changed, and why that one.** The weakness that is left on the trust engine is not how it looks but
+what it can prove. Every figure on it is FTM's own drawing of FTM's own data. A visitor who wants to check
++132,410% has nothing to check it with; they can only decide whether to believe the pictures. Section 5 now
+carries **Download every trade**: a spreadsheet of every closed trade of the seven years, for the account
+size and risk profile that section is set to - 8,572 rows for the Portfolio at $10,000.
+
+The value is not the download count. It is that the page says it at all. Nobody publishes the trades behind
+a figure they invented, and a sceptic who was going to leave at "that cannot be real" now has somewhere to go
+that is not away. This is the single thing on the page a competitor cannot copy by writing better words.
+
+**It reconciles to the dollar.** The file's Result column sums to $13,240,959 on a $10,000 account, which is
+the published +132,410% exactly. That is asserted in the test, so if a data file and the headline ever stop
+agreeing, CI says so before a visitor does.
+
+Built within remit: no price, no plan, no legal text, no new claim - every one of those trades was already
+published on the page. Seven markets, all five account sizes, all three risk profiles. The separator and the
+decimal mark follow the reader's language (a comma language gets semicolons, or every price lands in the
+wrong column), the headings are translated into all 49, and the button is a 48 px tap target at 360 px.
+
+How it will be measured: sign-ups from the trust engine, against the fortnight before. Not downloads.
+
+Test: `.github/tests/perf-download.js` (26 assertions). Detail in HANDOFF.md 00B5.

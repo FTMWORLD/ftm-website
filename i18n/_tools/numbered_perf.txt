@@ -183,3 +183,6 @@
 182|{} lost ({})
 183|More weeks win than lose, and the average win is larger than the average loss.
 184|Fewer weeks win than lose, and the average win is larger than the average loss.
+185|Download every trade
+186|Building your file…
+187|Result %

@@ -274,6 +274,13 @@
     s.addEventListener('change',function(){ choose(s.value); });
     var back=host.querySelector('.back'); host.insertBefore(s,back||null);
   }
+  /* A downloaded file is not the page. Its words never pass the observer that translates what a
+     visitor can see, so a script that writes one asks the dictionary here instead of carrying a
+     second copy of it. English returns the English, so a caller never has to know the language. */
+  window.FTMI18N = {
+    t: function(s){ try{ return (cur && cur !== 'en' ? tr(s) : null) || s; }catch(e){ return s; } },
+    lang: function(){ return cur || 'en'; }
+  };
   function start(){
     picker();
     var code='en';

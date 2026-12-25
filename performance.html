@@ -81,6 +81,7 @@
   --navy:#0B1440; --blue:#1F3A93; --gold:#C9A22E; --gold-soft:rgba(212,175,55,.16); --red:#E5323E;
   --up:#16935A; --down:#E5323E; --up-soft:rgba(22,147,90,.15); --down-soft:rgba(229,50,62,.14);
   --shadow:0 12px 40px rgba(11,20,64,.06);
+  --dlic:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17z'/%3E%3Cpath fill='%23000' d='M4 19h16v2H4z'/%3E%3C/svg%3E");
   --font:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
@@ -240,6 +241,14 @@ svg text{font-family:var(--font);font-size:11px;fill:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 .note{font-size:14px;color:var(--muted)}
+.dlrow{margin:18px 0 0}
+.dlbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border:2px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);font:700 15px/1.2 var(--font);cursor:pointer;transition:background .18s,color .18s}
+.dlbtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--dlic) center/contain no-repeat;mask:var(--dlic) center/contain no-repeat}
+.dlbtn:hover{background:var(--gold);color:var(--navy)}
+.dlbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dlbtn[disabled]{opacity:.65;cursor:default}
+.dlbtn[disabled]:hover{background:transparent;color:var(--gold)}
+@media (max-width:430px){.dlbtn{width:100%;justify-content:center;padding:12px 16px}}
 .heat-key{display:flex;align-items:center;gap:10px;margin:12px 0 -4px;font-size:12.5px;font-weight:600;color:var(--muted)}.heat-key i{flex:0 1 220px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--down),color-mix(in srgb,var(--down) 15%,transparent) 48%,color-mix(in srgb,var(--up) 15%,transparent) 52%,var(--up))}
 .hint-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .invest-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:96px;padding:13px 26px;white-space:nowrap;transition:filter .15s,transform .12s}
@@ -613,6 +622,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-a"></div></div>
     </div>
     <p class="note" id="n-trades-a">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="all">Download every trade</button></p>
   </section>
 
   <section id="risk-a">
@@ -781,6 +791,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold"></div></div>
     </div>
     <p class="note" id="n-trades">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="gold">Download every trade</button></p>
   </section>
 
   <section id="risk">
@@ -857,6 +868,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-b"></div></div>
     </div>
     <p class="note" id="n-trades-b">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="btc">Download every trade</button></p>
   </section>
 
   <section id="risk-b">
@@ -927,6 +939,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-j"></div></div>
     </div>
     <p class="note" id="n-trades-j">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="jpy">Download every trade</button></p>
   </section>
 
   <section id="risk-j">
@@ -997,6 +1010,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-u"></div></div>
     </div>
     <p class="note" id="n-trades-u">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="ndx">Download every trade</button></p>
   </section>
 
   <section id="risk-u">
@@ -1067,6 +1081,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-x"></div></div>
     </div>
     <p class="note" id="n-trades-x">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="boom">Download every trade</button></p>
   </section>
 
   <section id="risk-x">
@@ -1137,6 +1152,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
       <div class="panel"><h3>How long trades stay open</h3><div class="chart" id="c-hold-h"></div></div>
     </div>
     <p class="note" id="n-trades-h">Most trades open and close within the same day, and every intraday trade is closed before the overnight swap. A smaller group of longer trades, held one to four days, produces the largest wins.</p>
+    <p class="dlrow"><button type="button" class="dlbtn" data-dl="hk">Download every trade</button></p>
   </section>
 
   <section id="risk-h">
@@ -1859,7 +1875,97 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
 </script>
 <script src="/search.js?v=a71ca323af" defer></script>
 <script src="/live.js?v=3" defer></script>
-<script src="/legal-i18n.js?v=12" data-dir="perf" data-base="1" data-host=".topbar" data-note="" defer></script>
+<script src="/legal-i18n.js?v=13" data-dir="perf" data-base="1" data-host=".topbar" data-note="" defer></script>
+<script>
+(function(){
+  var SER={gold:'GS',btc:'BS',jpy:'SJ',ndx:'SU',boom:'SX',hk:'SHK',all:'SA'},
+      DIR={gold:'gold',btc:'btc',jpy:'jpy',ndx:'ndx',boom:'boom',hk:'hk',all:'all5'},
+      PROF={conservative:'Conservative',balanced:'Balanced',g2:'Growth'},
+      HEAD=['Opened','Closed','Market','Direction','Entry price','Close price','Size','Result','Result %'],
+      busy=false;
+  function T(s){ try{ return (window.FTMI18N&&window.FTMI18N.t(s))||s; }catch(e){ return s; } }
+  function nf(lo,hi){
+    try{ return new Intl.NumberFormat(LOC(),{minimumFractionDigits:lo,maximumFractionDigits:hi,useGrouping:false}); }
+    catch(e){ return null; }
+  }
+  function dec(){
+    try{ return new Intl.NumberFormat(LOC(),{minimumFractionDigits:1}).format(1.5).replace(/\d/g,''); }
+    catch(e){ return '.'; }
+  }
+  function mname(mk){
+    try{
+      var h=document.querySelector('#mk-'+mk+' h2');
+      return (h&&h.textContent.trim())||mk;
+    }catch(e){ return mk; }
+  }
+  function prof(mk,z){
+    try{
+      var want=SEC[mk]&&SEC[mk].trades, have=DSZ(mk)[z];
+      return (want&&have&&have[want])?want:(CUR[mk]||'g2');
+    }catch(e){ return 'g2'; }
+  }
+  function stamp(sec){
+    var d=new Date(sec*1000),z=function(n){ return (n<10?'0':'')+n; };
+    return d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate())+' '+z(d.getUTCHours())+':'+z(d.getUTCMinutes());
+  }
+  function months(mk){
+    try{
+      var S=window.PM&&window.PM[SER[mk]]; if(!S) return [];
+      var z=secZ(mk,'trades'), k=prof(mk,z);
+      var byZ=S[z]||S[Object.keys(S)[0]], byP=byZ&&(byZ[k]||byZ[Object.keys(byZ)[0]]);
+      return byP?Object.keys(byP).sort():[];
+    }catch(e){ return []; }
+  }
+  function cell(v,sep){
+    v=String(v);
+    return (v.indexOf(sep)>=0||v.indexOf('"')>=0||v.indexOf('\n')>=0)?'"'+v.replace(/"/g,'""')+'"':v;
+  }
+  function run(btn){
+    if(busy) return; busy=true;
+    var mk=btn.getAttribute('data-dl'), was=btn.textContent;
+    btn.disabled=true; btn.textContent=T('Building your file\u2026');
+    var z,k,ms;
+    try{ z=secZ(mk,'trades'); k=prof(mk,z); ms=months(mk); }catch(e){ ms=[]; }
+    if(!ms.length){ btn.textContent=T('Something went wrong. Please try again.'); btn.disabled=false; busy=false; return; }
+    var base='/data/trades/'+DIR[mk]+'/'+z+'/'+k+'/', rows=[], i=0;
+    function batch(){
+      var part=ms.slice(i,i+6); i+=6;
+      return Promise.all(part.map(function(m){
+        return fetch(base+m+'.json').then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+      })).then(function(gs){
+        gs.forEach(function(g){ if(g&&g.length) rows=rows.concat(g); });
+        return i<ms.length?batch():null;
+      });
+    }
+    batch().then(function(){
+      if(!rows.length) throw 0;
+      var d=dec(), sep=d===','?';':',', p2=nf(2,2), px=nf(0,5), one=mname(mk),
+          num=function(v,f){ return f?f.format(v):String(v); },
+          out=[HEAD.map(function(h){ return cell(T(h),sep); }).join(sep)];
+      rows.sort(function(a,b){ return a[1]-b[1]; });
+      rows.forEach(function(t){
+        out.push([stamp(t[0]),stamp(t[1]),t[8]||one,T(t[2]==='B'?'Buy':'Sell'),
+                  num(t[3],px),num(t[4],px),num(t[5],p2),num(t[6],p2),num(t[7],p2)]
+                 .map(function(c){ return cell(c,sep); }).join(sep));
+      });
+      var name='ftm-'+(mk==='all'?'portfolio':mk)+'-'+z+'-'+(PROF[k]||k).toLowerCase()+'-trades.csv',
+          blob=new Blob(['\ufeff'+out.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),
+          url=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=url; a.download=name; document.body.appendChild(a); a.click();
+      document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+      btn.textContent=was; btn.disabled=false; busy=false;
+    }).catch(function(){
+      btn.textContent=T('Something went wrong. Please try again.');
+      btn.disabled=false; busy=false;
+      setTimeout(function(){ btn.textContent=was; },5000);
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('.dlbtn');
+    if(b) run(b);
+  });
+})();
+</script>
 <script src="/sound.js?v=17" defer data-page="calm"></script>
 </body>
 </html>

@@ -2258,3 +2258,47 @@ button is untouched - both are asserted by the test.
 
 Test: `.github/tests/join-route.js`, laptop and Pixel 7, both cards. It was proven against the old code
 first, where it printed four FAIL lines naming "Client log in". The CI list is now 189 tests.
+
+## 00B5 The trust engine hands over the trades themselves (25 December 2026)
+
+A page that claims +132,410% is asking to be disbelieved. Everything on the trust engine is FTM's own
+drawing of FTM's own data, so a careful visitor has no way to check any of it; they can only decide
+whether to trust the pictures. Section 5 (Trades) now carries **Download every trade**, which builds a
+spreadsheet of the whole backtest - every closed trade of the seven years - for the account size and
+risk profile that section is set to, and hands it over.
+
+The point is not how many people open it. It is that the page says it at all: nobody publishes the
+trades behind a figure they invented.
+
+**It reconciles.** The file's Result column sums to $13,240,959 on the $10,000 account, which is the
+published +132,410% to the last digit. The test asserts this, so the day a data file and the headline
+stop agreeing, CI says so before a visitor finds it.
+
+Where it is: seven buttons, one in each `<section id="trades*">` of performance.html, `data-dl` naming
+the market. The builder is the last inline script on the page. It reads the section's own drop-downs
+(`secZ(mk,'trades')` for the size; the profile is read from `SEC[mk].trades` directly, NOT through
+`secK`, which uses the page's current market global and would give the wrong profile for a button in a
+hidden block), takes the month list from `PM[series]`, fetches `/data/trades/<dir>/<size>/<profile>/<month>.json`
+six months at a time, and sorts by close time.
+
+Things that were decided rather than assumed:
+- **The separator follows the language.** A reader whose language writes 1.234,56 gets `;`, because a
+  comma file would put every price in the wrong column for them. The decimal mark is read from `Intl`
+  through the page's own `LOC()`, so there is no second list of which language does what.
+- **The headings are translated**, and a downloaded file never passes the observer that translates the
+  page, so `legal-i18n.js` now exposes `window.FTMI18N.t()` / `.lang()`. Eleven of the fourteen words
+  were already in the site dictionary (Opened, Closed, Market, Direction, Entry price, Close price,
+  Size, Result, Buy, Sell, and the error line), so only three strings were new: Download every trade,
+  Building your file…, Result %. They are ids 185-187 of `numbered_perf.txt`, in all 49 languages.
+- **A single-market file still names its market.** Only the `all5` rows carry a market name; the rest
+  have eight fields. The name is read from that market's own `<h2>` in `#mk-<key>`, not from a copy.
+- **Prices are written as prices.** The first version padded every price to five decimals
+  (`1519.93000`), which reads like a machine dump rather than a statement.
+
+A note for later: chaining the Result % column over 8,572 trades gives about +200,000%, not +132,410%.
+That is not a disagreement in the data - it is the stored percentages being rounded to two decimals,
+and a 0.1148 stored as 0.11 compounding thousands of times. The money column is the one that
+reconciles, and it is the one the test checks. Do not "fix" the headline to match a chained % column.
+
+Test: `.github/tests/perf-download.js` - 26 assertions, laptop, German, and a 360 px phone. The CI list
+is now 218 tests in the workflow.

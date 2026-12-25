@@ -175,6 +175,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/head-speed.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-section-profile.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-filters.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-download.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/hero-code-early.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/real-reviews.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/open-positions-match.js http://localhost:8765
