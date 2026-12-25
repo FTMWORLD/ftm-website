@@ -1615,6 +1615,43 @@ first, which is why the waste was invisible).
 
 ## Done
 
+### 25 December 2026, evening - FTM was writing a member's own money in a language they do not read
+
+**What was wrong.** This morning the trust engine learned to write a figure the way the reader's language
+writes it, and this afternoon the home page did. The emails had not. A German member's renewal email read
+"Since you joined, FTM MACHINE has made +$1,234.56 (+5.67%) on your account." To a German reader that comma
+is a decimal point: it says FTM made them a dollar twenty-three. The reminder email said "+10.45%" where
+their dashboard says "+10,45%", and the email that congratulates a founding member put their 2,500 euros as
+"2,500 EUR" - two and a half euros, in the one email that tells somebody what is registered in their name.
+
+**What was NOT wrong, which only reading the code showed.** The weekly result email already wrote MONEY in
+the member's locale: `emailFor` builds its own currency formatter from the member's language. The
+`toLocaleString('en-US')` a search finds in `api/_lib/results.js` builds the PUBLIC post line, which is
+English everywhere it appears. So the defect in the result email was the PERCENTAGE alone, and only four of
+the five places a search flagged were real. The fifth, the top-up template in `passwordEmail.js`, is written
+in English from end to end and is sent without a language at all - its figure matches its text, and
+translating that template is a separate job, now on the idea list above.
+
+**What was built.** One shared formatter, `api/_lib/num.js`, which asks Intl exactly as the website does, so
+an email and the page it is about can never disagree. `money`, `pct`, `num` and `upto` write the sign
+themselves, keep Latin digits as the client area does, and fall back to English for a language code they do
+not know rather than stopping an email from going out. The four builders now call it: the result email's
+percentages, both figures in the renewal sentence, the founding member's amount and a shareholder's percent
+of FTM, and the reminder email's month figure. English output is unchanged, character for character.
+
+**One figure moved, and it moved to the right place.** `toFixed` rounds the binary value and Intl rounds the
+decimal a person would write, so they disagree on a half-way digit: a day of +1.605% was emailed as "+1.60%"
+while the dashboard showed 1.61%. The email now says what the dashboard says. `news-results` caught this
+immediately, which is how it was found; its own re-derivation of the figure carried floating-point error
+that `toFixed` had been hiding, and it now takes the value to six decimals before writing it.
+
+**How it is measured.** `.github/tests/email-figures.js`: the shared rule across six languages, no figure
+with two signs, an unknown language still producing a figure, Arabic keeping Latin digits, the reminder
+email in English and in German, the founding member's amount and the shareholder's percent, and a guard
+over thirteen mail builders that fails if a new one writes a member's figure in English. On the old code it
+reports four broken. The customers' line is in `data/changes.json`.
+
+
 ### 25 December 2026, afternoon (daily review) - the home page was reading its own headline as a hundredth
 
 **What was wrong.** This morning's run put the trust engine right: a figure is now written the way the

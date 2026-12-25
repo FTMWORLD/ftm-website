@@ -5,6 +5,7 @@
    No approval ever happens silently again: api/v1/staff.js calls this from person_shares. */
 const Tpl = require('./passwordEmail');
 const Mail = require('./mail');
+const N = require('./num');
 const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 async function words(W, lang) {
@@ -15,7 +16,15 @@ const p = t => '<p style="font-size:15px;line-height:1.6;color:#1a2246;margin:0 
 const box = t => '<p style="font-size:16px;line-height:1.5;color:#0b1640;margin:0 0 12px;padding:14px 16px;border:1px solid #D4AF37;border-radius:10px;background:#fbf7e8;"><b>' + t + '</b></p>';
 const BTN = (href, t) => '<p style="margin:22px 0 8px;"><a href="' + esc(href) + '" style="display:inline-block;background:#E5323E;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:999px;">' + esc(t) + '</a></p>';
 const site = () => (process.env.SITE_URL || 'https://www.ftmwealthnation.com').replace(/\/$/, '');
-const amount = (v, cur) => (Math.round(+v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + String(cur || 'EUR');
+const amount = (v, cur, lang) => N.upto(Math.round(+v * 100) / 100, lang, 2) + ' ' + String(cur || 'EUR');
+
+/* What is registered in this person's name, as one line. Its figures are written the way the
+   person's own language writes them, so the email agrees with their FTM shares page. */
+function factsLine(h, founding) {
+  if (founding == null) founding = h.group === 'early';
+  return [founding ? (+h.lost > 0 ? amount(h.lost, h.lostCur, h.lang) : '') : (h.share != null ? N.upto(Math.round(+h.share * 100) / 100, h.lang, 2) + '% of FTM' : ''),
+    h.since || '', h.serial ? 'No. ' + h.serial : ''].filter(Boolean).join(' &middot; ');
+}
 
 /* h: { email, name, lang, group, share, lost, lostCur, since, serial } */
 async function registered(h) {
@@ -37,11 +46,10 @@ async function registered(h) {
         l3: 'Open FTM shares in your client area to see your share of FTM, what it is worth today, and any dividend waiting for you.',
         cta: 'Open my FTM shares' };
   const w = await words(W, h.lang);
-  const facts = [founding ? (+h.lost > 0 ? amount(h.lost, h.lostCur) : '') : (h.share != null ? (Math.round(+h.share * 100) / 100) + '% of FTM' : ''),
-    h.since || '', h.serial ? 'No. ' + h.serial : ''].filter(Boolean).join(' &middot; ');
+  const facts = factsLine(h, founding);
   const body = p(esc(w.hi)) + p(esc(w.l1)) + (facts ? box(esc(w.hold) + ': ' + facts) : '') + p(esc(w.l2)) + p(esc(w.l3)) + BTN(site() + '/?open=shares', w.cta);
   await Mail.sendMail({ to: h.email, subject: w.subject, html: Tpl.shell(w.title, body) });
   return true;
 }
 
-module.exports = { registered };
+module.exports = { registered, factsLine };

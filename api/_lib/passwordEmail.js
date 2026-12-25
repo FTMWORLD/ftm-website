@@ -55,6 +55,7 @@ const P = (t, small) => '<p style="font-size:' + (small ? '14px' : '16px') + ';l
 const BTN = (href, label) => '<table cellpadding="0" cellspacing="0" style="margin:22px 0 26px;"><tr><td bgcolor="#E5323E" style="border-radius:999px;"><a href="' + esc(href) + '" style="display:inline-block;padding:15px 30px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:999px;">' + esc(label) + '</a></td></tr></table>';
 const SAFE = P('<b>Safety first:</b> FTM only asks for your MT5 password inside the Connect account form. We never ask for it by email, chat or phone.', true);
 const Person = require('./person');
+const N = require('./num');
 const hello = name => { const f = Person.first(name); return P(f ? 'Hello ' + esc(f) + ',' : 'Hello,'); };
 
 function html(kind, o) {
@@ -207,7 +208,7 @@ const REMIND_WORDS = {
 function remindWords(step) { return Object.assign({}, REMIND_WORDS.all, REMIND_WORDS[step] || REMIND_WORDS.r1); }
 function remindHtml(w, o) {
   const first = String(o.name || '').split(' ')[0], li = t => '<tr><td style="padding:0 10px 10px 0;vertical-align:top;color:#D4AF37;font-size:18px;">&#10003;</td><td style="padding:0 0 10px;font-size:16px;line-height:1.5;color:#333;">' + esc(t) + '</td></tr>';
-  const fig = o.mtd != null && o.mtd > 0 ? w.fig.replace('{}', '+' + (+o.mtd).toFixed(2) + '%') : w.fig2;
+  const fig = o.mtd != null && o.mtd > 0 ? w.fig.replace('{}', N.pct(o.mtd, o.lang)) : w.fig2;
   return shell(w.subject, '<div' + (o.rtl ? ' dir="rtl"' : '') + '>' + P(first ? esc(w.hello_name.replace('{}', first)) : esc(w.hello) + ',') + P(esc(w.lead))
     + P('<b>' + esc(w.miss) + '</b>') + '<table cellpadding="0" cellspacing="0" style="margin:0 0 8px;">' + li(w.b1) + li(w.b2) + li(w.b3) + li(w.b4) + '</table>'
     + P('<b style="color:#0b1640;">' + esc(fig) + '</b>') + P(esc(w.free)) + BTN(o.link, w.btn) + P(esc(w.tip), true) + P(esc(w.ignore), true) + '</div>');

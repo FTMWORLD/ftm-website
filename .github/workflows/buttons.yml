@@ -206,6 +206,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/no-promises.js
           bash .github/tests/retry-flake.sh node .github/tests/email-fallback.js
           bash .github/tests/retry-flake.sh node .github/tests/reminder-emails.js
+          bash .github/tests/retry-flake.sh node .github/tests/email-figures.js
           bash .github/tests/retry-flake.sh node .github/tests/notifications.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/community-e2e.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/kyc-e2e.js http://localhost:8765

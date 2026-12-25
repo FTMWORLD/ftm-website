@@ -21,6 +21,7 @@ const Mail = require('./mail');
 const Tpl = require('./passwordEmail');
 const Person = require('./person');
 const SP = require('./statementPdf');
+const N = require('./num');
 
 const TZ = process.env.FTM_TZ || 'Europe/Berlin';
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -210,7 +211,7 @@ function e(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&'
 async function emailFor(card, lang, acct, who) {
   const loc = LOCALE[lang] || lang, t = x => P.tr(lang, x);
   const M = v => { const n = +v || 0; let a; try { a = Math.abs(n).toLocaleString(loc, { style: 'currency', currency: card.cur || 'USD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: 2, maximumFractionDigits: 2 }); } catch (x) { a = Math.abs(n).toFixed(2) + ' ' + (card.cur || ''); } return (n > 0 ? '+' : n < 0 ? '-' : '') + a; };
-  const PC = v => { const n = +v || 0; return (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n).toFixed(2) + '%'; }, col = v => v > 0 ? '#1f8a5b' : v < 0 ? '#b4232c' : '#0b1640';
+  const PC = v => N.pct(v, lang), col = v => v > 0 ? '#1f8a5b' : v < 0 ? '#b4232c' : '#0b1640';
   const D = (ymd, o) => { const a = String(ymd).split('-'); try { return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2], 12)).toLocaleDateString(loc, Object.assign({ timeZone: 'UTC' }, o)); } catch (x) { return ymd; } };
   const hm = ms => ms ? new Date(ms).toLocaleTimeString(loc, { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '—';
   let tzName = ''; try { tzName = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, timeZoneName: 'short' }).formatToParts(card.rows && card.rows[0] ? card.rows[0].c : Date.now()).find(p => p.type === 'timeZoneName').value; } catch (x) { tzName = ''; }

@@ -97,7 +97,15 @@ const BASE=process.argv[2]||'http://localhost:8765';
     ok(R.vsMaster({pct:0.4},{balance:5000},1.6)===null&&R.vsMaster({pct:0.4},{balance:500},-0.2)===null&&R.vsMaster({pct:1.6},{balance:500},1.6)===null&&R.vsMaster({pct:0.4},{balance:500},1.6).mp===1.6,'comparison only for accounts below 2,000, only when the master account made more and was in profit');
     const am=one('amelie@x.com'), ah=am.html||'';
     ok(!/Next to the FTM master account/.test(ah),'same % as the master account: no comparison box');
-    { let f=1,b=5000; [120.5,-40.25].forEach(v=>{ f*=1+v/b; b+=v; }); const pc='+'+((f-1)*100).toFixed(2)+'%';
+    // Chaining each trade's result on the balance at that moment telescopes, over one day with no money
+    // in or out, to the day's result on the day's opening balance. The test takes it that way instead of
+    // multiplying the factors one by one. Either way the arithmetic carries floating-point error
+    // (1.6049999999999998 where the figure is 1.605), which toFixed used to hide by rounding it down and
+    // a correct formatter rounds up, so the value is taken to six decimals before it is written: beyond
+    // that a percentage is noise, not precision.
+    // The figure itself comes from api/_lib/num.js, the one the dashboard uses, so there is no second
+    // idea here of how a number rounds.
+    { let b=5000; [120.5,-40.25].forEach(v=>{ b+=v; }); const pc=require(path.join(__dirname,'../../api/_lib/num.js')).pct(+(((b-5000)/5000)*100).toFixed(6),'fr');
       ok(am.subject.indexOf(fr['Last 24 hours'])!==-1&&am.subject.indexOf('51234567')!==-1&&am.subject.indexOf(pc)!==-1&&ah.indexOf(fr['Your account'])!==-1&&ah.indexOf(fr['{} trades closed this day.'].replace('{}','2'))!==-1&&/mardi/i.test(ah)&&/EURUSD/.test(ah)&&!/HK50/.test(ah),'the French member gets her own account in French, time-weighted '+pc+': '+am.subject); }
     const nAll=mails.length; mm=await R.mail(admin,{kinds:/^(day|week|month)-/,deadline:Date.now()+30000}); ok(mails.length===nAll,'nobody gets the same result email twice'); }
   r=await R.run(admin,{now:Date.UTC(2026,10,18,0,30)}); ok(posts().length===1,'a late run after midnight does not post the next day early');
