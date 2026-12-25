@@ -54,7 +54,9 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     } else {
       ok(st.tiles.length===4&&st.tiles.every(t=>t.vis),n+'4 plan tiles are shown');
       ok(st.tiles.length===st.opts.length&&st.tiles.every((t,k)=>t.k===st.opts[k].k&&t.txt.endsWith((st.opts[k].txt.split('·')[1]||'').trim())&&t.txt.length>(st.opts[k].txt.split('·')[1]||'').trim().length),n+'tiles match the plans and prices of the drop-down '+JSON.stringify(st.tiles.map(t=>t.txt)));
-      { const eur=v=>parseFloat(String(v).replace(/[^0-9.]/g,'')); const T=k=>st.tiles.find(t=>t.k===k)||{}; const pr=k=>eur((T(k).txt.match(/[\d,]+€/)||[''])[0].replace(/,/g,''));
+      { const eur=v=>parseFloat(String(v).replace(/[^0-9.]/g,'')); const T=k=>st.tiles.find(t=>t.k===k)||{}; const pr=k=>{ /* a price is grouped the way the language groups it (25 Dec 2026): 1,999 / 1.999 / 1 999 */
+          const m=(T(k).txt.match(/\d[\d.,\u202f\u00a0 ]*\d€|\d+€/)||[''])[0];
+          return parseInt(m.replace(/\D/g,''),10)||0; };
         ok(st.tiles.every(t=>t.sm&&t.smVis),n+'every tile has its short value line '+JSON.stringify(st.tiles.map(t=>t.sm)));
         ok(T('annual').sm.includes(Math.round(pr('annual')/12)+'€')&&T('5y').sm.includes(Math.round(pr('5y')/60)+'€'),n+'per-month figures match the prices (Annual /12, 5 Years /60)');
         if(lang==='en') ok(T('annual').sm==='About 42€ a month'&&T('monthly').sm==='+1 extra month'&&T('life').sm==='Never pay again',n+'English value lines'); else ok(!/About|month free|Never pay/.test(st.tiles.map(t=>t.sm).join()),n+'value lines are translated'); }

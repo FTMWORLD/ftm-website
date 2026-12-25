@@ -17,7 +17,10 @@ const ok=(c,m)=>{ n++; if(!c){ bad++; console.log('BROKEN '+m); } else console.l
 // is "10 000" in French and "10.000" in Turkish. That is the same figure, so what must survive
 // the translation is the number, not the punctuation. Both sides are reduced the same way, so a
 // figure that is really dropped or really changed still fails.
-const canon=s=>String(s).replace(/(\d)[\u202f\u00a0](?=\d)/g,'$1').replace(/(\d)[.,](?=\d{3}(?!\d))/g,'$1');
+// A grouping separator is whatever the language uses - a comma, a dot, or a narrow no-break space
+// that innerText hands over as an ordinary one - and it always sits before a group of exactly three
+// digits. A year ("2020") or a decimal ("0.78") is left alone.
+const canon=s=>String(s).replace(/(\d)[.,\u202f\u00a0 ](?=\d{3}(?!\d))/g,'$1');
 const nums=s=>(canon(s).match(/\d[\d.,]*/g)||[]).map(x=>x.replace(/[.,]$/,''));
 // Every figure the English line carries must still be in the translation, in the order the engine
 // filled them. A translation may add a digit of its own (Japanese writes "12か月" where English
