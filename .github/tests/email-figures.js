@@ -28,6 +28,10 @@ for (const lang of Object.keys(want)) {
 ok(!/[+-]{2}/.test(N.money(-5, 'EUR', 'de') + N.money(5, 'EUR', 'de') + N.pct(-5, 'de')), 'no figure carries two signs');
 ok(N.money(1234.5, 'EUR', 'zz-ZZ') === '+€1,234.50' && N.money(1234.5, 'EUR', null) === '+€1,234.50', 'an unknown language still produces a figure, in English');
 ok(N.money(0, 'USD', 'de') === '$0,00' && N.pct(0, 'de') === '0,00%', 'nothing is written without a sign');
+// A result keeps both decimals - "+12.5%" instead of "+12.50%" reads like a rounder, less exact figure
+// than it is. Only a figure that is not about money, such as a share of the company, drops a trailing zero.
+ok(N.num(12.5, 'en', 2) === '12.50' && N.num(12.5, 'de', 2) === '12,50' && N.pct(12.5, 'de') === '+12,50%', 'a result keeps its two decimals');
+ok(N.upto(12.5, 'en') === '12.5' && N.upto(2500, 'en') === '2,500', 'a share drops a trailing zero');
 // Latin digits, as the dashboard shows them, so the inbox and the page agree.
 ok(/^\+\$1\.234,56$/.test(N.money(1234.56, 'USD', 'ar')) === false && /[0-9]/.test(N.money(1234.56, 'USD', 'ar')), 'Arabic keeps Latin digits, like the client area');
 

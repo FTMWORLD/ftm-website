@@ -38,7 +38,7 @@ async function emailFor(kind, b, lang, gain, who) {
     : (await t('Your plan ended on {}. You can still log in until {}.')).replace('{}', day(end, lang)).replace('{}', day(end + GRACE, lang));
   const stops = [await t('FTM MACHINE stops trading on your accounts.'), await t('No new results are added to your statistics, calendar and statements.'), await t('One month after your plan ends you are logged out until you renew.')];
   const g = gain ? '<table cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 18px;"><tr><td bgcolor="#0b1640" style="' + Tpl.NAVY + 'border-radius:14px;padding:16px 18px;color:#ffffff;font-size:15px;line-height:1.5;">'
-    + Tpl.keep('<span style="color:#ffffff;">' + esc((await t('Since you joined, FTM MACHINE has made {} ({}) on your account.')).replace('{}', money(gain.pl, gain.cur, lang)).replace('{}', (gain.pct >= 0 ? '+' : '') + N.upto(gain.pct, lang, 2) + '%')) + '</span>') + '</td></tr></table>' : '';
+    + Tpl.keep('<span style="color:#ffffff;">' + esc((await t('Since you joined, FTM MACHINE has made {} ({}) on your account.')).replace('{}', money(gain.pl, gain.cur, lang)).replace('{}', (gain.pct >= 0 ? '+' : '') + N.num(gain.pct, lang, 2) + '%')) + '</span>') + '</td></tr></table>' : '';
   const greet = who ? (await t('Hello {},')).replace('{}', who) : await t('Hello,');
   const body = '<p style="margin:0 0 14px;font-size:15.5px;line-height:1.6;color:#0b1640;">' + esc(greet) + '</p>'
     + '<p style="margin:0 0 16px;font-size:15.5px;line-height:1.6;color:#0b1640;">' + esc(first) + '</p>' + g
