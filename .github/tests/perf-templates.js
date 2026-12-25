@@ -13,7 +13,12 @@ const HEADS=['h-months-a','h-weeks-a','h-years-a','h-growth-a','h-risk-a','h-tra
 const TABLES={'t-compare':8,'t-years-a':7};
 let bad=0, n=0;
 const ok=(c,m)=>{ n++; if(!c){ bad++; console.log('BROKEN '+m); } else console.log('OK     '+m); };
-const nums=s=>(String(s).match(/\d[\d.,]*/g)||[]).map(x=>x.replace(/[.,]$/,''));
+// A figure is grouped the way the reader's language groups it (25 December 2026): English "10,000"
+// is "10 000" in French and "10.000" in Turkish. That is the same figure, so what must survive
+// the translation is the number, not the punctuation. Both sides are reduced the same way, so a
+// figure that is really dropped or really changed still fails.
+const canon=s=>String(s).replace(/(\d)[\u202f\u00a0](?=\d)/g,'$1').replace(/(\d)[.,](?=\d{3}(?!\d))/g,'$1');
+const nums=s=>(canon(s).match(/\d[\d.,]*/g)||[]).map(x=>x.replace(/[.,]$/,''));
 // Every figure the English line carries must still be in the translation, in the order the engine
 // filled them. A translation may add a digit of its own (Japanese writes "12か月" where English
 // writes "twelve-month"), so this asks for an ordered subsequence, not an identical list.

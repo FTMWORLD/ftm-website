@@ -9,6 +9,11 @@ without re-reading the original conversation.
 
 ## 00. Cloud-session briefing — read this before anything else (written 9 October 2026)
 
+**Never run a browser test while `run-ci.sh` is running** (25 December 2026). The same reason as the
+server rule: CI runs four jobs in parallel and a second Playwright run starves them, so tests that pass
+alone report BROKEN. On 25 Dec this cost a full run - `fits-every-language`, `perf-how` and `auto-panel`
+all failed in CI and all passed on their own a minute later. Wait for the run, or stop it first.
+
 **You are a Claude Cloud session working on the repo `FTMWORLD/ftm-website`.** This repo is
 your only memory. The owner's previous work happened in a Local session on a Mac that is not
 always on, so everything has been moved here. If this section disagrees with older text below,
