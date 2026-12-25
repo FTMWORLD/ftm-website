@@ -7,10 +7,16 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
+- ⬜ **NEW, URGENT: pay the ElevenLabs invoice (25 Dec 2026).** Every FTM video is spoken by Jon through
+  ElevenLabs, and the account is refusing every request: "Your subscription has a failed or incomplete payment.
+  Complete the latest invoice to continue usage." So NO video with a voice can be made at all. Tomorrow's 09:30
+  video, the 20:30 TikTok clip AND the Saturday 6 p.m. weekly result are all blocked on this one thing. The five
+  stories are built and scheduled, because they are music and text. Go to elevenlabs.io, Billing, and pay the
+  open invoice; tell me when it is done and I build and schedule all three within the hour.
 - ⬜ **NEW: top up the Runway credits (24 Dec 2026).** Two credits are left, so tomorrow's three videos were
   built with our own animation over your earlier ChatGPT photos. They are good, but no new moving shot can be
   made until the developer credits are topped up: runway.com, Settings, Billing.
-- ⬜ **Six ChatGPT images for tomorrow's 09:30 video (24 Dec 2026).** The brief is `social/briefs/2026-12-25-0930.md` - send its six numbered image prompts to ChatGPT and send me the pictures. Christmas Day, a man in his late twenties and his mother in a warm sitting room, 9:16, no text or logos. If they do not arrive by about 07:30 Berlin I build it with our own animation instead.
+- ⬜ **Six ChatGPT images for the 09:30 video (25 Dec 2026).** The brief is `social/briefs/2026-12-26-0930.md` - send its six numbered image prompts to ChatGPT and send me the pictures. Saturday, one man in a small flat, night then morning, 9:16, no text or logos. Yesterday's set never arrived, so that video was not built; these are for tomorrow.
 - ⬜ **NEW: one sentence about price, your words (21 Dec 2026).** Today's benchmark read the biggest quant fund in
   the world: it charges 3% of the money every year and 35% of the profit. FTM charges a flat subscription and takes
   no share of what the account earns. That is the strongest honest line we have for someone who knows funds, but it
