@@ -34,6 +34,55 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 25 December 2026 (daily review): AQR and Point72, and the record a sceptic can take away
+
+Rotation positions 19 and 20, which closes the first full circuit of the list. Sources: web search only;
+neither firm's site is on this session's allowlist, so this is search-summary level, not a page-by-page
+read. Figures are as reported, not verified by us. Built In's pages on Point72 are, by their own note,
+generated summaries not reviewed by the firm - weak evidence, and treated as such below.
+
+**AQR Capital Management.** What they do better, and it is the strongest single habit found in this whole
+rotation: they give the data away. The AQR Data Library publishes the return series behind each of their
+papers as downloadable files, free, monthly and in some cases daily, updated with about a two-month lag.
+They are also plain about what the data is not: simulated factor and portfolio returns from the papers,
+not live fund returns, and the entire history is restated whenever a vendor corrects an error. Their
+backtest exhibits state what they are net of - transaction and financing costs - and what they are gross
+of - management and performance fees. So a reader can ask "net of what?" and "can I check it myself?" and
+get an answer to both.
+
+What FTM does better: our record is per TRADE, not per month, and it is the real test of the product we
+actually sell rather than a factor study. No account, no minimum, no two-month lag, and the whole thing is
+public to anyone.
+
+Idea taken, and it is the next build: FTM already publishes every trade - 8,572 of them for All in one,
+$10k, Growth - as monthly files under /data/trades/, and the trust engine draws them one month at a time,
+but only after a visitor picks a month. There is no way to take the record away. A "Download every trade"
+button in section 5 of each market would assemble the whole seven years for the chosen market, account
+size and risk profile into one file a person can open in a spreadsheet and add up for themselves. It
+publishes nothing new - it is the same data the page already serves at those URLs - so it needs no owner
+decision. It needs about 16 new strings in all 49 languages, which is why it is written down here as the
+next build rather than done today: today's hour went to a larger error found while reading the page as a
+German visitor (see docs/sales-log.md, 25 December, afternoon).
+
+Second idea, which does need the owner and is already on the proposal list: AQR says what its figures are
+net of. Ours are gross of the subscription and nothing on the site says so.
+
+**Point72.** What they do better: their public site is about people, not performance. Careers is the front
+door - student and early-career programmes, intern spotlights, recruiter interview tips, a case
+competition, the benefits they pay for. A firm that will not publish its returns sells its bench instead,
+and it does that properly. The hard numbers it does give carry a date.
+
+What FTM does better: we can do the thing Point72 cannot, which is publish the record itself. And our
+people are already named: the board, the team, Follow The Market Ltd, Company No. 7309997, trading since
+2021.
+
+Nothing built from Point72 today. Its lesson is the mirror image of FTM's position - it sells the bench
+because it cannot sell the record, and we can - so the right answer was to spend the day making our record
+readable rather than adding more about us.
+
+**Rotation complete (1-20).** The next daily review starts again at 1, Binance, looking for what changed.
+
+
 ### 22 December 2026 (daily review): Man Group and Elliott, and the figure that carries a date
 
 Rotation positions 17 and 18. Sources: web search only; neither firm's site is on this session's allowlist, so this is

@@ -1615,6 +1615,74 @@ first, which is why the waste was invisible).
 
 ## Done
 
+### 25 December 2026, afternoon (daily review) - the home page was reading its own headline as a hundredth
+
+**What was wrong.** This morning's run put the trust engine right: a figure is now written the way the
+reader's own language writes it. The home page was not touched, and the home page is where a stranger
+meets the figure first. Read as a German, Dutch, Turkish, Indonesian, Greek, Portuguese, Romanian or
+Vietnamese visitor, "+132,410%" is 132.41 per cent - our largest claim shown as a hundredth of itself, in
+the hero reel, on the market tiles, on the profile switch and in the sign-up panel's own proof line.
+Measured on the German and French home page: 32 distinct places on first load.
+
+**Why it had survived the morning fix.** Three separate reasons, and the first two are the same ones found
+on the trust engine, so the fix is the same shape:
+- A figure standing on its own carries no words, so it has no translation key, and the translator left it
+  exactly as English wrote it.
+- A figure dropped into a translated sentence came from the English side of the pattern, so "+1,772% total
+  return" kept its English comma inside a German sentence.
+- The third was new and is why this morning's attempt measured no change: ftm-app.js is a blocking script
+  two thirds of the way down the page, and live.js, which holds the rule, is deferred. The page was always
+  translated before the rule existed. The translator is now told when the rule arrives and makes one more
+  pass over the finished document - which also covers the part of the page that had not been parsed yet
+  when the first pass ran.
+
+**Two attributes, not text.** data-chg is drawn by CSS as the badge on a market tile and data-v is the
+figure the profile switch writes into the headline. Neither can be reached as text, so the figure is
+grouped on the attribute itself and restored with the rest when the language changes.
+
+**The rule had to grow, carefully.** A price like "4,031.20" needs both separators changed, not one, so
+FTMNUM now reads the decimal part too. That made it dangerous in a way it had not been: the page's own
+scripts already write their figures in the reader's language, and reading a correct German "+566.650€"
+back as English turned it into "+566,650€" - the same thousandfold error in the other direction. Caught by
+measurement, not by reasoning. The rule is now applied only to text that stood in the HTML before any
+script ran, and in page text only a thousands comma is rewritten; a lone decimal point is changed only
+inside a translated pattern, where the source is certainly English.
+
+**How it was measured.** A scan of every text node and figure-carrying attribute on the German, French and
+English home page, before and after: 32 wrong places down to 0 in German and French, English untouched.
+The compound calculator was correct before and is correct after (+566.650€ German, +566 650€ French,
++566,650€ English).
+
+**The guard.** .github/tests/figure-grouping.js now carries a home-page part as well as the checkout panel
+and the trust engine: the headline, the tiles, the switch and the calculator, in German, French and
+English. It reports 6 broken on the old code and 0 on the new.
+
+**Left as it is, and why.** Two price labels inside a decorative, aria-hidden chart on the home page
+("XAUUSD 2,650.4", "BTCUSD 68,120"). They are illustrative, not our claims, and they sit in SVG, which the
+translator excludes wholesale because rewriting SVG text breaks chart layout. Changing that is a bigger
+decision than this fix deserves.
+
+**Next.** The AQR idea from today's benchmark: a "Download every trade" button on the trust engine, so a
+sceptic can take the whole seven years - 8,572 trades for the chosen market, size and profile - into a
+spreadsheet and add it up. The data is already public at those URLs, so it needs no owner decision; it
+needs about 16 new strings in 49 languages, which is a full run's work on its own.
+
+**No second line in data/changes.json.** This morning's line already says it: "Prices and figures are now
+written the way your own language writes them, so a thousand is never read as a decimal." It was a little
+ahead of itself when it was written, because only the trust engine and the checkout panel were fixed. It
+is true site-wide now. A second, near-identical line under the same date would be noise in the monthly
+letter.
+
+**Found while checking where else the same error lives, and ranked above the download button.** The emails
+FTM sends a member hardcode English grouping, so a German member's weekly result reads "+$1,234.56" - the
+same thousandfold error, in the one place where the figure is their OWN money rather than our claim. Four
+builders: `api/_lib/results.js` (the weekly and monthly result), `api/_lib/renewals.js`,
+`api/_lib/shareMail.js` and `api/_lib/passwordEmail.js`, each with a `money()` or `amount()` that calls
+`toLocaleString('en-US')`. `results.js` already knows the member's language and even builds
+`const loc = LOCALE[lang] || lang` on line 211 - `money()` on line 45 simply does not take it. So the fix
+is to pass the locale the file already has, not to invent anything. Next run.
+
+
 ### 12 Dec 2026 - 65 KB taken off the first screen, and nothing at all for the slowest visitors
 Measured live on a phone viewport: the homepage pulls **805 KB** on arrival (html 217, script 228, img 255, font 47).
 Of the images, **65 KB was hero-bg-2-m.webp**, the SECOND slideshow photo, fetched 300 ms after `load` although the

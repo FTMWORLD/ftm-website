@@ -272,22 +272,11 @@
     function norm(t){ return String(t).replace(/\u2060/g,'').replace(/\u2011/g,'-').replace(/\s+/g,' ').trim(); }
     function keepRange(v){ return String(v).replace(/(\d)\s?([\u2013-])\s?(\d)/g,function(m,a,d,b){ return a+'\u2060'+(d==='-'?'\u2011':d)+'\u2060'+b; }); }
 
-    // A figure is written the way the reader's own language writes it. The rule itself lives in one
-    // place for the whole site, FTMNUM in live.js. Only ENGLISH-sourced text is passed through it:
-    // a sentence that came out of the dictionary is already written in that language's punctuation.
     function grp(v){
       if(v===null||v===undefined||lang==='en'||!window.FTMNUM) return v;
       try{ return window.FTMNUM.group(v,lang); }catch(e){ return v; }
     }
-    // The page's own scripts already write their figures in the reader's language (FTM_NUMLOCALE),
-    // so "+566.650" from the compound calculator is CORRECT German and must not be touched: read as
-    // English it would come back as "+566,650". The engine cannot tell the two apart from the text,
-    // so the rule is the source: only text that stood in the HTML before any script ran is English,
-    // and only a thousands comma is rewritten there - never a lone decimal point.
     var fromHtml=new WeakSet(), seeded=false, staticPass=false, GRP=/\d{1,3}(?:,\d{3})+/;
-    // This file is a blocking script two thirds of the way down the page, so its first pass sees only
-    // the part parsed so far. The set of nodes that came from the HTML is therefore left open until a
-    // pass runs on a finished document; the thousands-comma test above keeps a script's own figure out.
     function fullPass(){ staticPass=true; try{ watch(); translateTree(document.body); } finally { staticPass=false; if(document.readyState!=='loading') seeded=true; } }
 
     var patterns=[];
@@ -321,9 +310,6 @@
     }
     function setText(node,en){
       var t=lookup(norm(en));
-      // "+132,410%" on its own carries no words, so it has no translation key and used to be left
-      // exactly as English writes it. To a German, Dutch or Turkish reader that comma is a decimal
-      // point, which turns our headline figure into a hundredth of itself.
       if(!t && staticPass && fromHtml.has(node) && GRP.test(en)){ var r=grp(norm(en)); t=(r!==norm(en))?r:null; }
       if(!t) return;
       var lead=en.match(/^\s*/)[0], trail=en.match(/\s*$/)[0], v=keepRange(lead+t+trail);
@@ -346,9 +332,6 @@
         if(t){ el.setAttribute(a,t); touched.add(el); }
       }
     }
-    // Two attributes on the home page carry a figure a reader actually sees: data-chg is drawn by
-    // CSS as the badge on a market tile, and data-v is the figure the profile switch writes into the
-    // headline. Neither can be reached as text, so the figure is grouped on the attribute itself.
     var FIGATTR=['data-chg','data-v'];
     function groupAttrs(el){
       if(lang==='en'||!window.FTMNUM) return;

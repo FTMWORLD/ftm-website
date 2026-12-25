@@ -41,7 +41,8 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
         gap:t.getBoundingClientRect().top-ey.getBoundingClientRect().bottom, steps:[...H.querySelectorAll('.how-steps li')].filter(vis).length,
         num:getComputedStyle(H.querySelector('.how-steps li'),'::before').content, fit:[...P.querySelectorAll('.pv-ret,.perf-tile b')].filter(vis).every(inside), out, wide:document.documentElement.scrollWidth>innerWidth+1};});
     ok(s.order,n+'Performance comes before How it works');
-    ok(s.cards===3&&s.ret==='+132,410%'&&s.btns===2,n+'three profiles, Growth +132,410% with both buttons ('+s.ret+')');
+    const bare=x=>String(x||'').replace(/[.,\u202f\u00a0 ]/g,'');
+    ok(s.cards===3&&bare(s.ret)==='+132410%'&&s.btns===2,n+'three profiles, Growth +132,410% in this language\'s own grouping, with both buttons ('+s.ret+')');
     ok(lap?s.gMid:s.gFirst,n+(lap?'Growth stands in the middle':'Growth comes first on the phone'));
     ok(s.bg==='rgb(255, 255, 255)',n+'How it works has a white background ('+s.bg+')');
     ok(lap?s.lines===1:(lang==='en'?s.lines===2:s.lines<=3),n+'title on '+(lap?'one line':'two lines')+' ('+s.lines+')');

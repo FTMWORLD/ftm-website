@@ -35,7 +35,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
         ctaVis:vis(document.querySelector('.ax-cta')), out, wide:document.documentElement.scrollWidth>innerWidth+1};});
     if(lap){
       ok(s.inAuto&&s.w>=900,n+'the panel is wide inside Auto Trading ('+Math.round(s.w)+'px)');
-      ok(s.col&&/132,410/.test(s.after),n+'profiles stand in a column, each with its total ('+s.after+')');
+      ok(s.col&&/132[.,\u202f\u00a0 ]?410/.test(s.after),n+'profiles stand in a column, each with its total ('+s.after+')');
       ok(s.footLink&&!s.cardLink,n+'the performance link sits under the panel');
       ok(s.barH>=200,n+'the towers are tall ('+Math.round(s.barH)+'px)');
     } else {

@@ -33,7 +33,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     } else {
       ok(!!r.proof,n+'the proof card is shown above the title');
       ok(r.proof&&r.title&&r.proof.b<=r.title.t,n+'the card sits above the title');
-      ok(r.big===r.side&&/^\+[\d,]+%$/.test(r.big||''),n+'the card shows the same headline figure as the laptop panel ('+r.big+' / '+r.side+')');
+      ok(r.big===r.side&&/^\+[\d.,\u202f\u00a0 ]+%$/.test(r.big||''),n+'the card shows the same headline figure as the laptop panel ('+r.big+' / '+r.side+')');
       ok(r.safe.length>10,n+'the card says where the money stays');
       ok(r.kids.every(k=>k[0]>=0&&k[1]<=r.iw),n+'nothing in the card runs off the screen');
       ok(r.close&&r.close.t>=0,n+'the close button is on the screen');

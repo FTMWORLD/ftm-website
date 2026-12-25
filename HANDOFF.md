@@ -9,6 +9,29 @@ without re-reading the original conversation.
 
 ## 00. Cloud-session briefing — read this before anything else (written 9 October 2026)
 
+
+**A figure is grouped the way the reader's language groups it (25 December 2026).** The rule is FTMNUM in
+`live.js`, which asks Intl, so the separators are CLDR's and not ours. `legal-i18n.js` uses it on the trust
+engine, performance.html through one `LOC()`, and `ftm-app.js` on the home page and the client area.
+`ftm-app.js` is on the `no-comments` list, so the reasoning lives here instead:
+- A figure standing alone ("+132,410%") has no words, so it has no translation key; the translator groups
+  it instead of leaving it as English wrote it.
+- A figure dropped into a translated sentence comes from the English side of the pattern, so it is grouped
+  when it is substituted.
+- `ftm-app.js` is a blocking script two thirds down the page and `live.js` is deferred, so the page is
+  normally translated before the rule exists. `live.js` calls `I18NE.refresh()` when it defines FTMNUM; that
+  restores the English originals and translates again, which also covers the part of the page that had not
+  been parsed when the first pass ran. The set of nodes that came from the HTML stays open until a pass runs
+  on a finished document.
+- ONLY text that stood in the HTML before any script ran is treated as English. The page's own scripts
+  already write their figures in the reader's language (`FTM_NUMLOCALE`), and reading a correct German
+  "+566.650" back as English returns "+566,650" - the same thousandfold error in the other direction. In page
+  text only a thousands comma is rewritten; a lone decimal point is changed only inside a translated pattern.
+- `data-chg` (drawn by CSS as a market tile's badge) and `data-v` (the figure the profile switch writes into
+  the headline) are grouped on the attribute, because neither can be reached as text.
+- A test that spells a figure with an English comma will fail in German. Compare the digits, not the
+  separator. Tests: `.github/tests/figure-grouping.js`, and the number parts of `perf-templates`, `perf-how`,
+  `auto-panel`, `signup-proof` and `number-format`.
 **Never run a browser test while `run-ci.sh` is running** (25 December 2026). The same reason as the
 server rule: CI runs four jobs in parallel and a second Playwright run starves them, so tests that pass
 alone report BROKEN. On 25 Dec this cost a full run - `fits-every-language`, `perf-how` and `auto-panel`

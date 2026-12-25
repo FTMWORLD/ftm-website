@@ -19,8 +19,10 @@ const ok=(c,m)=>{ n++; if(!c){ bad++; console.log('BROKEN '+m); } else console.l
 // figure that is really dropped or really changed still fails.
 // A grouping separator is whatever the language uses - a comma, a dot, or a narrow no-break space
 // that innerText hands over as an ordinary one - and it always sits before a group of exactly three
-// digits. A year ("2020") or a decimal ("0.78") is left alone.
-const canon=s=>String(s).replace(/(\d)[.,\u202f\u00a0 ](?=\d{3}(?!\d))/g,'$1');
+// digits; a decimal separator sits before one or two. So the grouping comes out first, and then the
+// decimal comma becomes a dot, which makes "-32.73%" and the German "-32,73%" the same number.
+// A year ("2020") is untouched either way.
+const canon=s=>String(s).replace(/(\d)[.,\u202f\u00a0 ](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(?=\d{1,2}(?!\d))/g,'$1.');
 const nums=s=>(canon(s).match(/\d[\d.,]*/g)||[]).map(x=>x.replace(/[.,]$/,''));
 // Every figure the English line carries must still be in the translation, in the order the engine
 // filled them. A translation may add a digit of its own (Japanese writes "12か月" where English
@@ -75,7 +77,9 @@ function inOrder(want,got){
     });
   }
 
-  // A figure-bearing line we have no template for must stay English, never blank.
+  // A figure-bearing line we have no template for must keep its words and its number, never go blank.
+  // Since 25 December 2026 the figure itself is written the way the reader's language writes it, so a
+  // French page shows "41,7%" where English shows "41.7%" - the same number, not a different one.
   const p=await b.newPage({viewport:{width:1280,height:900}});
   await p.goto(BASE+'/performance.html?lang=fr',{waitUntil:'networkidle'});
   await p.waitForTimeout(2000);
@@ -84,7 +88,9 @@ function inOrder(want,got){
     document.querySelector('main,body').appendChild(d);
     return new Promise(r=>setTimeout(()=>r(d.textContent),400));
   });
-  ok(fb==='A figure nobody translated: 41.7% of 99 things','an untemplated figure line falls back to English');
+  const FBEN='A figure nobody translated: 41.7% of 99 things', bare=x=>String(x).replace(/[\d.,\u202f\u00a0]/g,'');
+  ok(canon(fb)===canon(FBEN)&&bare(fb)===bare(FBEN),
+    'an untemplated figure line keeps its words and its number, grouped the reader\'s way ('+fb+')');
   await p.close();
 
   await b.close();
