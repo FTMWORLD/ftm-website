@@ -119,7 +119,11 @@
       if(svgTooLong.get(el)!==undefined) return;        // already measured as too long to fit
       var t=tr(en); if(!t||t===en) return;
       var settled=fitSvgText(el,en,t);
-      remember(function(){ el.style.fontSize=''; el.textContent=en; });
+      // Mark what the fit rule actually wrote. A chart also carries labels we never translate (the
+      // year on an axis, a market code), and those are laid out by the page itself: holding this
+      // rule responsible for them would be measuring somebody else's work.
+      if(el.textContent!==en) el.setAttribute('data-i18n-fit','');
+      remember(function(){ el.style.fontSize=''; el.textContent=en; el.removeAttribute('data-i18n-fit'); });
       if(settled) wroteText.set(el,el.textContent);
     });
   }

@@ -66,6 +66,13 @@ code it reports 4 broken.
 on the homepage reads "Paid monthly from EUR 50", so a visitor cannot tell what they would actually
 pay without opening the chooser; and the sale line runs "until 1 January 2028", which is not a sale.
 
+**Corrected the same morning.** The first version of the test asked that NO chart label run off its
+chart, and GitHub's runner failed it on `2026 (to Nov)` - a year on an axis, which has no translation
+key and which this change never touches; it already sat a hair outside its box on the old code, and
+only the runner's font metrics made the difference visible. The fit rule now marks what it writes
+(`data-i18n-fit`) and the test measures those 176-178 labels, with a guard so it cannot pass on zero.
+Scoped to the claim it exists to defend: a translation never runs off a chart. legal-i18n.js v=10.
+
 **Found and logged, not fixed this run:** in Arabic 8 chart labels sit outside their chart. That is an
 older right-to-left layout problem, not a translation one - before this change it was 10, so this run
 improved it slightly. It needs the charts themselves to lay out RTL and is its own piece of work.
