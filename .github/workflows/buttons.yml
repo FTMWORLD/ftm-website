@@ -44,6 +44,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/perf-stays-translated.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-stats-translated.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-no-pidgin.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/perf-chart-labels.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-templates.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/layout.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/month-popup-card.js http://localhost:8765

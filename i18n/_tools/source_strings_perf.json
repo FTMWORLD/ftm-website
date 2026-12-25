@@ -74,5 +74,11 @@
  "Result of each trade",
  "Start of the month",
  "Trades closed",
- "{}% total return"
+ "{}% total return",
+ "Winning week {}",
+ "Losing week {}",
+ "{} won ({})",
+ "{} lost ({})",
+ "More weeks win than lose, and the average win is larger than the average loss.",
+ "Fewer weeks win than lose, and the average win is larger than the average loss."
 ]

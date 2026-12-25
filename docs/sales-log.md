@@ -38,6 +38,46 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
    fewer words, for instance "FTM MACHINE trades five markets for you, day and night. Built for anyone." That
    is his own positioning line, so nothing was touched. May the hero sentence say what FTM MACHINE does?
 
+## 25 December 2026, early - every chart on the trust engine was labelled in English
+
+**What.** The 108 chart labels on performance.html now read in all 50 languages: "Share of weeks", the
+winning and losing week bars, "63% won (226)" / "37% lost (134)", the hold-time buckets from "< 1 hour"
+to "> 4 days", and the profile names on the axis. With them, the two sentences that are the charts'
+conclusion ("More/Fewer weeks win than lose, and the average win is larger than the average loss.").
+
+**Why they were English.** `legal-i18n.js` skipped everything inside an `<svg>`, and for a real reason:
+SVG text does not wrap, so a longer translation runs off the chart instead of flowing onto a second
+line. On top of that, `flush()` threw away any mutation root inside an svg, so a chart drawn when a
+visitor opened a section was never looked at again even once svg was allowed. The charts ARE the
+argument on that page, and 49 of our 50 audiences were reading them in a foreign language.
+
+**How they are made to fit.** A label is translated, then shrunk until it takes no more width than the
+English took - so it can never reach further across the chart than it did before this change. Below
+0.72 of the original size it would stop being readable, so there the English is kept. A chart that
+still reads beats a translation nobody can see. Measured in French, German, Japanese, Russian, Hindi,
+Swahili, Spanish and Polish at 390 px and 360 px: 0 labels run off a chart, no sideways scroll, and at
+most one label per language stays English (German's "Size of the average week" is the honest case).
+
+**Guard.** `.github/tests/perf-chart-labels.js` checks both halves - the labels are translated AND
+nothing runs off a chart - in French, German and Japanese at 390 px and German at 360 px. On the old
+code it reports 4 broken.
+
+**Found but not changed, because it is the owner's call** (already on the proposals above): the price
+on the homepage reads "Paid monthly from EUR 50", so a visitor cannot tell what they would actually
+pay without opening the chooser; and the sale line runs "until 1 January 2028", which is not a sale.
+
+**Found and logged, not fixed this run:** in Arabic 8 chart labels sit outside their chart. That is an
+older right-to-left layout problem, not a translation one - before this change it was 10, so this run
+improved it slightly. It needs the charts themselves to lay out RTL and is its own piece of work.
+
+**Checked and found healthy this run:** the sign-up funnel. One tap from the hero to a clean panel with
+a single email field, the right promise ("FTM MACHINE trades five markets for you, day and night, by
+fixed rules", "Your money stays with your broker"), and one button. No dead end, no second field, no
+script error.
+
+**How measured.** Sign-ups from non-English visitors (staff console sources), and time on
+performance.html in a non-English language.
+
 ## 25 December 2026, night - the trust engine was showing pidgin, not English
 
 **What.** `legal-i18n.js` turned every `{}` key into a regex whose slot accepts anything, then returned

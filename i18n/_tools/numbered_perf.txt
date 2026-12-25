@@ -177,3 +177,9 @@
 176|Start of the month
 177|Trades closed
 178|{}% total return
+179|Winning week {}
+180|Losing week {}
+181|{} won ({})
+182|{} lost ({})
+183|More weeks win than lose, and the average win is larger than the average loss.
+184|Fewer weeks win than lose, and the average win is larger than the average loss.

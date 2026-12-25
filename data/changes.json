@@ -1534,5 +1534,9 @@
   {
     "date": "2026-12-25",
     "text": "Fixed four sentences on the trust engine that were showing one translated word inside an English sentence in every language. They now read as the full sentence."
+  },
+  {
+    "date": "2026-12-25",
+    "text": "The charts on the trust engine are now labelled in your own language, not English: the week bars, the hold times and the profile names."
   }
 ]

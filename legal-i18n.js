@@ -80,6 +80,49 @@
     el.setAttribute(a,t); if(!m){ m={}; wroteAttr.set(el,m); } m[a]=t;
     remember(function(){ el.setAttribute(a,en); });
   }
+  /* A chart label is text too. skipEl() skips everything inside an <svg>, because SVG text does not
+     wrap: a longer translation runs off the chart instead of flowing onto a second line. That left all
+     108 chart labels on the trust engine - "Share of weeks", "Winning week +7.30%", the hold-time
+     buckets, the profile names on the axis - in English for 49 of our 50 languages, on the page whose
+     charts are the argument. Found 25 December 2026.
+     They are translated here and then made to fit: a label is shrunk until it takes no more width than
+     the English took, so it can never reach further across the chart than it does today. Below 0.72 of
+     the original size it would stop being readable, so there the English is kept. A chart that still
+     reads beats a translation nobody can see. */
+  var FIT_FLOOR=0.72;
+  var svgOrig=new WeakMap(), svgTooLong=new WeakMap();
+  // Returns true when the label is settled and need not be looked at again.
+  function fitSvgText(el,enText,trText){
+    var base=svgOrig.get(el);
+    if(base===undefined){ base=parseFloat(getComputedStyle(el).fontSize)||0; svgOrig.set(el,base); }
+    var w0=0; try{ w0=el.getComputedTextLength(); }catch(e){ w0=0; }
+    el.style.fontSize='';
+    el.textContent=trText;
+    // A chart that is not on screen yet measures 0. Translate it anyway and leave it unsettled: the
+    // section is drawn when the visitor opens it, the observer comes back, and it is fitted then.
+    if(!w0) return false;
+    var w1=0; try{ w1=el.getComputedTextLength(); }catch(e){ w1=0; }
+    if(!w1||w1<=w0) return true;               // no wider than the English: nothing to do
+    var k=w0/w1;
+    if(k<FIT_FLOOR){ el.textContent=enText; svgTooLong.set(el,trText); return true; }
+    if(base) el.style.fontSize=(base*k).toFixed(2)+'px';
+    return true;
+  }
+  function translateSvg(root){
+    var texts=root.querySelectorAll?root.querySelectorAll('svg text'):[];
+    [].slice.call(texts).forEach(function(el){
+      if(el.closest('[data-no-i18n]')) return;
+      if(el.getElementsByTagName('*').length) return;   // only a plain label, never a composed one
+      var en=(el.textContent||'');
+      if(!/\S/.test(en)) return;
+      if(wroteText.get(el)===en) return;
+      if(svgTooLong.get(el)!==undefined) return;        // already measured as too long to fit
+      var t=tr(en); if(!t||t===en) return;
+      var settled=fitSvgText(el,en,t);
+      remember(function(){ el.style.fontSize=''; el.textContent=en; });
+      if(settled) wroteText.set(el,el.textContent);
+    });
+  }
   function translateTree(root){
     var els=[root].concat([].slice.call(root.getElementsByTagName('*'))), handled=[];
     els.forEach(function(el){
@@ -99,6 +142,7 @@
       if(handled.some(function(h){ return h.contains(tn); })) return;
       trText(tn);
     });
+    translateSvg(root);
   }
   function trText(tn){
     if(skipEl(tn.parentNode)||!/\S/.test(tn.nodeValue)) return;
@@ -118,15 +162,29 @@
     timer=0; var ms=queued; queued=[];
     if(cur==='en') return;
     var roots=[];
+    var svgRoots=[];
+    function noteSvg(n){
+      var el=n.nodeType===1?n:n.parentElement, g=el&&el.closest&&el.closest('svg');
+      if(g&&g.parentNode&&svgRoots.indexOf(g.parentNode)<0) svgRoots.push(g.parentNode);
+    }
     ms.forEach(function(m){
-      if(m.type==='characterData'){ trText(m.target); return; }
+      if(m.type==='characterData'){ noteSvg(m.target); trText(m.target); return; }
       if(m.type==='attributes'){ trAttr(m.target,m.attributeName); return; }
       for(var i=0;i<m.addedNodes.length;i++){
         var n=m.addedNodes[i];
-        if(n.nodeType===1) roots.push(n); else if(n.nodeType===3) trText(n);
+        if(n.nodeType===1) roots.push(n); else if(n.nodeType===3){ noteSvg(n); trText(n); }
       }
     });
-    roots.forEach(function(r){ if(r.isConnected&&!skipEl(r)) translateTree(r); });
+    /* A chart is drawn by script long after the first pass, and every drop-down redraws it. skipEl()
+       keeps the ordinary walk out of an <svg>, so those roots used to be thrown away here and the
+       chart's labels stayed English however many times the page redrew them. The labels are text a
+       visitor reads, so an svg root is sent to translateSvg instead of being dropped. */
+    roots.forEach(function(r){
+      if(!r.isConnected) return;
+      if(skipEl(r)){ noteSvg(r); return; }
+      translateTree(r);
+    });
+    svgRoots.forEach(function(r){ if(r.isConnected) translateSvg(r); });
   }
   function watch(){
     if(observer||cur==='en'||!document.body) return;
