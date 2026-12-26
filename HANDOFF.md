@@ -2549,3 +2549,40 @@ disabled while its own file builds.
 Guard: the last block of .github/tests/perf-download.js holds `perf-months.js` back by 6 s, taps the button
 inside that window and requires the spreadsheet. Verified both ways on 26 December: with the old behaviour
 restored it reports NO FILE, with the fix DELIVERED.
+
+### 00C5 · Six hand-rolled downloads, six wrong timers (26 December 2026)
+
+00C4 fixed one download. Looking for the same fault elsewhere found it was never one bug: every place the
+client area hands over a file wrote the anchor-and-blob dance by hand, and each got the timing wrong in its
+own way.
+
+| where | what it saves | let the address go after |
+|---|---|---|
+| `ftm-app.js` feed download | a Community video or picture | 4 s |
+| `ftm-app.js` share sheet | the post picture | **0.5 s** |
+| `ftm-dash.js` `save()` | the member's statement PDF | 4 s |
+| `ftm-staff.js` free accounts | a CSV of every free account | **0.5 s** |
+| `ftm-staff.js` accounts | a CSV of every connected account | **0.5 s** |
+| `ftm-staff.js` trade export | the full trade history of an account | 4 s |
+
+The browser reads a blob through its address AFTER `click()` returns, so revoking it early cancels a download
+that has not finished being written. Half a second is nothing for a multi-megabyte video or a trade export of
+tens of thousands of rows on a phone on a slow network. Two of them also detached the link synchronously,
+while the browser was still reading it.
+
+Root cause is not the numbers; it is that six places each invented the same procedure. Fixed with one shared
+`window.FTM.saveFile(blob, name)` at the top of ftm-app.js (hidden link, appended, clicked, detached on the
+next tick, address released after 60 s). All six call it: ftm-dash.js through `F.saveFile`, ftm-staff.js
+through a one-line `dl()`. Fingerprints bumped for all three files.
+
+Guard in .github/tests/app-script.js, two kinds. By structure: `revokeObjectURL` appears exactly once across
+the three files (inside the helper), the only blob address made for a download is its own (the staff file's
+one other `createObjectURL` is a Worker, which must keep its address), the timer is 60 s and the link is
+detached on the next tick. By behaviour: the page saves a 6 MB blob and the whole 6,291,456 bytes must arrive
+under the right name, with no `a[download]` left in the page.
+
+Honest limit, checked on 26 December: putting the timer back to 1 ms fails the structural assertion but NOT
+the behavioural one. Chromium on localhost has the blob written before any revoke can land, and a blob
+download does not go through the network layer, so it cannot be throttled. The browsers where this actually
+bites (Safari on iOS, a loaded Android phone) are not available here. So the timer is held by the source
+assertion; the behavioural test proves the happy path and that the page is left clean.

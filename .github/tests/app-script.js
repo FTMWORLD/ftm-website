@@ -45,4 +45,32 @@ for(const [f,mark] of [['ftm-staff.js',/var MAINT=/],['ftm-dash.js',/riskCard/]]
     ok(/if\(tries<2\)\{ liveLog\('session_wait'/.test(src),'it waits and tries again before it gives up');
     ok(/navigator\.onLine===false\)\{ F\._expiring=false/.test(src),'nobody is signed out while their phone is offline');
     ok(/if\(!tries\)\{ if\(F\._expiring\) return; F\._expiring=true; \}/.test(src),'two refused requests do not start two sign-outs'); }
+  /* A file the client area hands over (a feed video, the statement PDF, a staff CSV) is read by the browser
+     through its blob address AFTER the click returns, so letting go of that address a few seconds later cancels
+     the download on a slow phone or a long export. Six places each wrote that dance by hand, with timers of
+     500 ms and 4 s. One shared FTM.saveFile now does it once, and this keeps it the only place that can. */
+  { const dash=fs.readFileSync(path.join(R,'ftm-dash.js'),'utf8'), staff=fs.readFileSync(path.join(R,'ftm-staff.js'),'utf8');
+    const m=app.match(/window\.FTM\.saveFile = function\(blob,name\)\{[\s\S]*?\n  \};/);
+    ok(!!m,'one shared function hands over every file the client area saves');
+    ok(!!m && /URL\.revokeObjectURL\(u\); \},60000\)/.test(m[0]||''),'it lets go of the file a minute later, never after a few seconds, so a big file on a slow phone still arrives');
+    ok(!!m && /parentNode\.removeChild\(a\); \},0\)/.test(m[0]||''),'and it takes the link out on the next tick, not while the browser is still reading it');
+    const n=s=>(s.match(/revokeObjectURL/g)||[]).length;
+    ok(n(app)===1 && n(dash)===0 && n(staff)===0,'it is the only place in the client area that lets a file go, so no download can be cut short again (app '+n(app)+', dashboard '+n(dash)+', staff '+n(staff)+')');
+    const blobs=s=>(s.match(/createObjectURL/g)||[]).length, worker=(staff.match(/new Worker\(URL\.createObjectURL/g)||[]).length;
+    ok(blobs(app)===1 && blobs(dash)===0 && blobs(staff)===worker,'and the only blob address the client area makes for a download is its own, so a new download cannot hand-roll the dance again (app '+blobs(app)+', dashboard '+blobs(dash)+', staff '+blobs(staff)+' of which '+worker+' for a worker)');
+    ok(/function dl\(blob,name\)\{ return F\(\)\.saveFile\(blob,name\); \}/.test(staff) && (staff.match(/\bdl\(new Blob/g)||[]).length===3,'the three staff exports go through it'); }
+  { const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true}); const p=await c.newPage();
+    await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await p.goto(BASE+'/',{waitUntil:'domcontentloaded'});
+    await p.waitForFunction(()=>!!(window.FTM&&window.FTM.saveFile),null,{timeout:30000}).catch(()=>{});
+    const MB=6; let dl=null;
+    try{ [dl]=await Promise.all([p.waitForEvent('download',{timeout:60000}),
+      p.evaluate(n=>{ const b=new Blob([new Uint8Array(n*1024*1024)],{type:'text/csv'}); window.FTM.saveFile(b,'ftm-big-export.csv'); },MB)]); }catch(e){}
+    ok(!!dl,'a file the client area saves really reaches the visitor');
+    let size=0; if(dl){ const f=await dl.path().catch(()=>null); if(f) size=fs.statSync(f).size; }
+    ok(size===MB*1024*1024,'and the whole of it arrives, not a part cut off when the page let the address go ('+size+' of '+(MB*1024*1024)+' bytes)');
+    if(dl) ok(dl.suggestedFilename()==='ftm-big-export.csv','under the name it was given: '+dl.suggestedFilename());
+    const left=await p.evaluate(()=>document.querySelectorAll('a[download]').length);
+    ok(left===0,'and the hidden link is gone from the page afterwards ('+left+' left)');
+    await c.close(); }
   await b.close(); console.log(fails?'FAILED: '+fails:'APP SCRIPT OK'); process.exit(fails?1:0); })();

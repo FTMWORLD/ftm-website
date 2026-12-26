@@ -1,4 +1,11 @@
   window.FTM = window.FTM || {};
+  window.FTM.saveFile = function(blob,name){
+    var u=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=u; a.download=name||'FTM'; a.rel='noopener'; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); },0);
+    setTimeout(function(){ URL.revokeObjectURL(u); },60000);
+  };
   window.FTM_T=function(s,a,b){ var I=window.FTM_I18N||window.I18NE; var o=(I&&I.t)?I.t(s):s;
     if(a!==undefined) o=String(o).replace('{}',a);
     if(b!==undefined) o=String(o).replace('{}',b);
@@ -3936,7 +3943,7 @@
         var plain=function(){ var a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); };
         d.classList.add('busy'); fetch(url).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(bl){ var f=null; try{ f=new File([bl],name,{type:bl.type||(/\.mp4$/.test(name)?'video/mp4':'image/jpeg')}); }catch(x){}
           if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return navigator.share({files:[f]}).catch(function(){});
-          var u=URL.createObjectURL(bl), a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); })
+          window.FTM.saveFile(bl,name); })
           .catch(plain).then(function(){ d.classList.remove('busy'); }); }, true);
       L.addEventListener('click',function(e){ var art=e.target.closest('[data-pid]'); if(!art) return; var pid=art.dataset.pid, p=FD.posts.filter(function(x){return x.id===pid;})[0]; if(!p) return;
         var pk=e.target.closest('[data-peek]'); if(pk){ openPeek(pk.dataset.peek); return; }
@@ -4037,7 +4044,7 @@
     function closeShare(){ el('shSheet').hidden=true; }
     el('shX').addEventListener('click',closeShare); el('shSheet').addEventListener('click',function(e){ if(e.target===this) closeShare(); });
     function imgFile(u){ return fetch(u).then(function(r){ return r.blob(); }).then(function(b){ return new File([b],'ftm-post.jpg',{type:'image/jpeg'}); }); }
-    function download(f){ var a=document.createElement('a'), u=URL.createObjectURL(f); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },500); }
+    function download(f){ window.FTM.saveFile(f,f.name); }
     function copy(t){ return (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){ var x=document.createElement('textarea'); x.value=t; document.body.appendChild(x); x.select(); try{ document.execCommand('copy'); }catch(e){} x.remove(); }); }
     el('shGrid').addEventListener('click',function(e){ var b=e.target.closest('[data-sh]'); if(!b||!SH.p) return; var p=SH.p, u=shUrl(p), t=shText(p), k=b.dataset.sh, im=(p.imgs&&p.imgs[0])||p.img, E=encodeURIComponent;
       var open=function(href){ window.open(href,'_blank','noopener,width=640,height=640'); };

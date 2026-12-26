@@ -262,10 +262,7 @@
       var doc=fr.contentWindow.document; doc.open(); doc.write(html); doc.close();
       setTimeout(function(){ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){} },400);
     }
-    function save(blob,name){
-      var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click();
-      setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); },4000);
-    }
+    function save(blob,name){ F.saveFile(blob,name); }
     F.statementPdf=function(){
       var html=build(), name=F._stFile||'FTM-statement.pdf';
       return new Promise(function(res,rej){

@@ -7,6 +7,7 @@
   };
   var who=null, nav=null, view=null, D=null, FX=null, SEAT=null, SEATED=false, tab=(function(){ var t=null; try{ t=sessionStorage.getItem('ftm_staff_tab'); }catch(e){} return /^[a-z]{3,12}$/.test(t||'')?t:'board'; })(), acctFilter='', acctStatus='', ROLE='staff', PERMS=[]; function CAN(p){ return ROLE==='owner'||PERMS.indexOf(p)!==-1; }
   function F(){ return window.FTM||{}; }
+  function dl(blob,name){ return F().saveFile(blob,name); }
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function $(s){ return view.querySelector(s); }
   function tok(){ var f=F(); return Promise.resolve(f.auth&&f.auth.getAccessToken?f.auth.getAccessToken():null); }
@@ -285,7 +286,7 @@
       (F.length?F.slice(0,500).map(function(u){ return '<tr data-a="open" data-q="'+esc(u.email)+'"><td><b>'+esc(u.email)+'</b>'+(u.confirmed?'':'<small>Email not confirmed</small>')+'</td><td>'+esc(u.name||'—')+'</td><td>'+esc(d(u.joined))+'</td><td>'+esc(d(u.last))+'</td></tr>'; }).join('')+(F.length>500?'<tr><td colspan="4">Showing the newest 500. Search to find others, or download the CSV.</td></tr>':''):'<tr><td colspan="4">No free accounts match.</td></tr>')+'</tbody></table></div></div>'; }
   function csvFree(){ var rows=[['email','name','joined','last_login','email_confirmed']].concat((D.free||[]).map(function(u){ return [u.email,u.name,u.joined,u.last,u.confirmed?'yes':'no']; }));
     var txt=rows.map(function(r){ return r.map(function(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(','); }).join('\n');
-    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'})); a.download='ftm-free-accounts-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }
+    dl(new Blob([txt],{type:'text/csv'}),'ftm-free-accounts-'+new Date().toISOString().slice(0,10)+'.csv'); }
   function renderAccounts(){
     var A=(D.accounts||[]).filter(function(a){ var q=acctFilter.toLowerCase(); return (!acctStatus||a.status===acctStatus)&&(!q||[a.email,a.number,a.broker,a.server,a.status,a.tier].join(' ').toLowerCase().indexOf(q)!==-1); });
     var st=Object.keys(D.by_status||{});
@@ -299,7 +300,7 @@
   }
   function csv(){ var rows=[['email','account','broker','server','mode','currency','status','reason','balance','equity','floating','open_positions','risk_profile','last_validated']].concat((D.accounts||[]).map(function(a){ return [a.email,a.number,a.broker,a.server,a.mode,a.currency,a.status,a.reason,a.balance,a.equity,a.floating,a.open,a.tier,a.validated]; }));
     var txt=rows.map(function(r){ return r.map(function(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(','); }).join('\n');
-    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'})); a.download='ftm-accounts-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }
+    dl(new Blob([txt],{type:'text/csv'}),'ftm-accounts-'+new Date().toISOString().slice(0,10)+'.csv'); }
   function buildCustomers(){
     pane('customers').innerHTML='<div class="app-card stf-card"><div class="stf-ttl"><h3>Find a customer</h3></div><p class="stf-note">Email, account number, client ID (FTM-…) or nickname.</p>'+
       '<form class="stf-filt" id="stfFind"><input type="search" id="stfQ" placeholder="tanaya@example.com · 101875056 · FTM-0DDE-4EC966 · Tanaya" autocomplete="off"><button type="submit" class="btn btn-gold">Find</button></form></div><div id="stfCust"></div>';
@@ -568,7 +569,7 @@
     if(a==='xtrades'&&cust){ var ob=$('#stfActOut')||t; t.disabled=true; var lbl=t.textContent; t.textContent='Reading the full history…';
       S({op:'export_trades',uid:cust.dataset.uid,account_id:t.dataset.id}).then(function(j){ var K=['position','open_time','close_time','symbol','side','volume','open_price','close_price','sl','tp','comment','magic','commission','swap','net_profit','balance_at_open','balance_after_close','close_reason','closed_by','copied_by_ftm'];
         var q=function(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }, csv=K.join(',')+'\n'+j.rows.map(function(r){ return K.map(function(k){ return q(r[k]); }).join(','); }).join('\n');
-        var bl=new Blob([csv],{type:'text/csv'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download='ftm-trades-'+String(j.account.number||(j.account.master?'master':'account')).replace(/[^\w-]/g,'')+'-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000);
+        dl(new Blob([csv],{type:'text/csv'}),'ftm-trades-'+String(j.account.number||(j.account.master?'master':'account')).replace(/[^\w-]/g,'')+'-'+new Date().toISOString().slice(0,10)+'.csv');
         t.disabled=false; t.textContent=lbl+' ✓ '+j.rows.length; })
         .catch(function(e){ t.disabled=false; t.textContent=lbl; if(ob&&ob.classList&&ob.classList.contains('stf-out')) flash(ob,'Export failed ('+esc(e.code||e.message)+').',true); else window.alert('Export failed ('+(e.code||e.message)+').'); }); return; }
     if(a==='astats'&&cust){ var bx=t.nextElementSibling; if(!bx.hidden){ bx.hidden=true; return; } bx.hidden=false; bx.innerHTML='<p class="stf-note">Loading…</p>';
