@@ -1566,5 +1566,9 @@
   {
     "date": "2026-12-26",
     "text": "If your Know Your Customer answers cannot be saved, FTM now tells you exactly why instead of asking you to try again."
+  },
+  {
+    "date": "2026-12-26",
+    "text": "The site and the client area scroll smoothly on a phone again: the floating search circle no longer makes the page work on every frame of a scroll."
   }
 ]

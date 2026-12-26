@@ -2485,3 +2485,21 @@ what the limit is protecting.
 What is actually needed is a scroll-path profile of the dashboard, and for the test to report its spread
 rather than a single sample. Logged as an open finding at the end of docs/sales-log.md.
 
+## 00C2 The scroll was laying the page out on every frame (26 December 2026)
+
+Cause of 00C1. The floating search circle decides whether it is covering a control with a 3x3 grid of
+`document.elementsFromPoint` - nine forced layouts - and `spy()` ran that on every animation frame of
+every scroll. Two scrolls on a 4x slower processor cost 1801 ms of blocking work.
+
+Now the cheap half (is the circle out yet) runs per frame and the hit test is throttled to four times a
+second plus a run as the page settles, which is the state a finger meets. 1801 ms -> 710 ms, and
+view-speed's scrolling step 123/116/212 ms -> 50/0/0 against its 150 ms limit.
+
+DO NOT make the hit test conditional on scroll position: `.srch-corner .js-search` is only hidden
+inside `@media (max-width:820px)`, so on a laptop the circle is visible at every position and `clear`
+is the only thing keeping it off a control. Throttle it; never skip it.
+
+Guard: .github/tests/scroll-hittest.js (counts the hit tests a scroll costs, phone and laptop, and
+checks the resting state is the true one). Still open: heroH/onScroll in ftm-app.js and upd in
+index.html re-measure the hero every frame, about 120 ms, same shape, separate change.
+

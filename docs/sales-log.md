@@ -2588,7 +2588,7 @@ Customer never answers with a blank refusal, see docs/benchmark.md) was already 
 so this firing added no second build: editing the tree while run-ci.sh is running is how a green suite
 turns into a false pass. The next firing should start fresh rather than repeat either item.
 
-### Open finding: the client area sits on its own speed limit
+### CLOSED the same day, below. Open finding as first written: the client area sits on its own speed limit
 
 Not fixed today, and recorded so it is not mistaken for noise next time. `.github/tests/view-speed.js`
 allows 150 ms of blocking work while scrolling the dashboard. On an idle container the same unchanged
@@ -2604,4 +2604,44 @@ Two things follow, and neither is "raise the limit":
 
 The root-cause work is a scroll-path profile of the dashboard: what runs on scroll, and why. That is a
 build of its own and belongs to a run that can finish it.
+
+## 26 December 2026, afternoon - found and fixed: a scroll was laying the page out sixty times a second
+
+The finding above said the scroll path needed a profile. It got one, and the cause was not subtle.
+
+The floating search circle hides itself when it sits on a control the page is offering (that guard
+exists because the circle once covered the left end of Create your account on a 360 px phone). It
+answers "is a control under me" with a 3x3 grid of `document.elementsFromPoint`, nine hit tests, each
+of which forces the browser to lay the whole page out. That ran inside `spy()`, on EVERY animation
+frame of every scroll, on the home page and in the client area.
+
+Profiled on a 4x slower processor, two scrolls: 1801 ms of blocking work, of which elementsFromPoint
+432 ms, getBoundingClientRect 384 ms, querySelectorAll 151 ms - all of it under `spy`.
+
+The fix is a question of when, not what. Whether a control sits under the circle only matters when a
+finger is about to land, and a finger lands when the page is still. So the cheap half (is the circle
+out yet) still runs every frame; the hit test runs four times a second at most, plus once more as soon
+as the page settles - which is the state a visitor actually touches. Every resting position is decided
+exactly as before.
+
+One thing that had to be got right: the circle is only hidden by a media query at 820 px and below, so
+on a LAPTOP it is visible at every scroll position and this class is the only thing keeping it off a
+control. Skipping the test while the circle "is not out yet" would have been correct on a phone and
+wrong on a laptop. It is not skipped; it is throttled.
+
+Measured after, same profile, same machine:
+- blocking work over two scrolls 1801 ms -> 710 ms, and the main thread's idle time 478 ms -> 807 ms;
+- `.github/tests/view-speed.js` scrolling: 123, 116 and 212 ms before (and 469 under the full suite)
+  against a 150 ms limit, now 50, 0 and 0 ms. The test had been sitting on its limit, which is why a
+  loaded machine tipped it over this morning;
+- `float-clear.js`, `search-anywhere.js` and `site-search.js` unchanged and green.
+
+Guarded by `.github/tests/scroll-hittest.js`, which counts the hit tests a real scroll costs on a phone
+and a laptop and checks the resting state is the true one. Against the old code it reports 156 and 198
+hit tests; against the fix, 15 and 27.
+
+### Still open on the scroll path
+
+The profile also named `heroH` and `onScroll` (ftm-app.js) and `upd` (index.html), together about
+120 ms, which re-measure the hero on every frame. Smaller, same shape, and a separate change.
 

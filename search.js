@@ -407,6 +407,21 @@
       }
       return false;
     }
+    /* The nine hit tests above ask the browser where things are, which makes it lay the page out, so
+       they must not run on every frame of a scroll: at sixty frames a second they were most of the
+       work a phone did while a finger moved, and a visitor feels that as a page that drags.
+       Whether a control sits under the circle only matters when a finger is about to land, and a
+       finger lands when the page is still. So the cheap half (is the circle out yet) still runs every
+       frame, and the hit test runs four times a second at most, plus once more as soon as the page
+       settles - the state the visitor actually touches. Every resting position is decided exactly as
+       before; only a fling, when nobody is tapping, may hold the previous answer for a moment.
+       The test cannot be skipped while the circle is hidden: on a laptop it is never hidden, and
+       this class is the only thing that keeps it off a control there. */
+    var checkT = 0, checked = 0;
+    function clearCheck() {
+      checkT = 0; checked = Date.now();
+      box.classList.toggle('clear', sitsOnAControl());
+    }
     function spy() {
       ticking = false;
       var app = D.getElementById('appView'), body = app && !app.hidden ? app.querySelector('.app-body') : null;
@@ -414,7 +429,9 @@
       var past = y > 600;
       up.classList.toggle('on', past);
       box.classList.toggle('on', past);
-      box.classList.toggle('clear', sitsOnAControl());
+      var since = Date.now() - checked;
+      if (since >= 250) clearCheck();
+      else if (!checkT) checkT = W.setTimeout(clearCheck, 270 - since);
     }
     W.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     W.addEventListener('resize', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
