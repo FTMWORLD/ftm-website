@@ -24,7 +24,11 @@ async function grab(p,sec){
   await btn.waitFor({state:'visible',timeout:120000});
   await p.waitForFunction(s=>{const b=document.querySelector('#'+s+' .dlbtn');return !!b&&!b.disabled;},sec,{timeout:180000})
     .catch(()=>{ throw new Error('the trades for '+sec+' never arrived: its download button stayed disabled'); });
-  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:120000}),btn.click()]);
+  // Building the file for every market is 8,572 rows, and this test asks for it three times (English,
+  // German, Arabic) while the rest of the suite runs four browsers beside it. Two minutes is the idle
+  // time with room to spare, not the loaded time: it ran in 23 s alone and timed out at 120 s under
+  // the full suite. A download that never starts still fails here, only later and saying so honestly.
+  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:300000}),btn.click()]);
   const s=await dl.createReadStream(); let buf='';
   for await (const c of s) buf+=c.toString('utf8');
   return {name:dl.suggestedFilename(), bom:buf.charCodeAt(0)===0xFEFF, lines:rows(buf)};
