@@ -1883,8 +1883,7 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
   var SER={gold:'GS',btc:'BS',jpy:'SJ',ndx:'SU',boom:'SX',hk:'SHK',all:'SA'},
       DIR={gold:'gold',btc:'btc',jpy:'jpy',ndx:'ndx',boom:'boom',hk:'hk',all:'all5'},
       PROF={conservative:'Conservative',balanced:'Balanced',g2:'Growth'},
-      HEAD=['Opened','Closed','Market','Direction','Entry price','Close price','Size','Result','Result %'],
-      busy=false;
+      HEAD=['Opened','Closed','Market','Direction','Entry price','Close price','Size','Result','Result %'];
   function T(s){ try{ return (window.FTMI18N&&window.FTMI18N.t(s))||s; }catch(e){ return s; } }
   function nf(lo,hi){
     try{ return new Intl.NumberFormat(LOC(),{minimumFractionDigits:lo,maximumFractionDigits:hi,useGrouping:false}); }
@@ -1923,17 +1922,34 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
     return (v.indexOf(sep)>=0||v.indexOf('"')>=0||v.indexOf('\n')>=0)?'"'+v.replace(/"/g,'""')+'"':v;
   }
   function run(btn){
-    if(busy) return; busy=true;
+    if(btn.disabled) return;
     var mk=btn.getAttribute('data-dl'), was=btn.textContent;
     btn.disabled=true; btn.textContent=T('Building your file\u2026');
     var z,k,ms;
     try{ z=secZ(mk,'trades'); k=prof(mk,z); ms=months(mk); }catch(e){ ms=[]; }
-    if(!ms.length){ btn.textContent=T('Something went wrong. Please try again.'); btn.disabled=false; busy=false; return; }
+    function fail(){ btn.textContent=T('Something went wrong. Please try again.'); btn.disabled=false;
+      setTimeout(function(){ btn.textContent=was; },5000); }
+    function look(){ try{ z=secZ(mk,'trades'); k=prof(mk,z); ms=months(mk); }catch(e){ ms=[]; } return !!(ms&&ms.length); }
+    function go(){
     var base='/data/trades/'+DIR[mk]+'/'+z+'/'+k+'/', rows=[], i=0;
+    function one(m,left){
+      var c=('AbortController' in window)?new AbortController():null,
+          t=c?setTimeout(function(){ c.abort(); },20000):0;
+      return fetch(base+m+'.json',c?{signal:c.signal}:undefined).then(function(r){
+        if(t) clearTimeout(t);
+        if(r.status===404) return [];
+        if(!r.ok) throw new Error('http');
+        return r.json();
+      }).catch(function(e){
+        if(t) clearTimeout(t);
+        if(left>1) return one(m,left-1);
+        throw e;
+      });
+    }
     function batch(){
       var part=ms.slice(i,i+6); i+=6;
       return Promise.all(part.map(function(m){
-        return fetch(base+m+'.json').then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+        return one(m,3);
       })).then(function(gs){
         gs.forEach(function(g){ if(g&&g.length) rows=rows.concat(g); });
         return i<ms.length?batch():null;
@@ -1953,14 +1969,19 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
       var name='ftm-'+(mk==='all'?'portfolio':mk)+'-'+z+'-'+(PROF[k]||k).toLowerCase()+'-trades.csv',
           blob=new Blob(['\ufeff'+out.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),
           url=URL.createObjectURL(blob), a=document.createElement('a');
-      a.href=url; a.download=name; document.body.appendChild(a); a.click();
-      document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); },4000);
-      btn.textContent=was; btn.disabled=false; busy=false;
-    }).catch(function(){
-      btn.textContent=T('Something went wrong. Please try again.');
-      btn.disabled=false; busy=false;
-      setTimeout(function(){ btn.textContent=was; },5000);
-    });
+      a.href=url; a.download=name; a.style.display='none'; document.body.appendChild(a); a.click();
+      setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); },0);
+      setTimeout(function(){ URL.revokeObjectURL(url); },60000);
+      btn.textContent=was; btn.disabled=false;
+    }).catch(function(){ fail(); });
+    }
+    if(ms&&ms.length) go();
+    else {
+      var t0=Date.now(), iv=setInterval(function(){
+        if(look()){ clearInterval(iv); go(); }
+        else if(Date.now()-t0>25000){ clearInterval(iv); fail(); }
+      },150);
+    }
   }
   document.addEventListener('click',function(e){
     var b=e.target&&e.target.closest&&e.target.closest('.dlbtn');

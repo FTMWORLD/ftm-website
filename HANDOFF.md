@@ -2522,3 +2522,30 @@ measurement if the scroll sits BETWEEN the old hero edge and the new one. A firs
 assertion scrolled to y 300, where a fresh and a stale measurement agree, and it passed happily with
 the refresh deleted. Verified both ways now: with the refresh it passes, without it it fails.
 
+
+### 00C4 · Download every trade answered an early tap with a false error (26 December 2026)
+`buttons` went red on a01266f3 with a bare 300 s TimeoutError in perf-download.js, and the same failure
+reproduced locally about one run in four to six. It was neither slowness nor the search-circle change in
+that commit: bisection cleared both of the day's changes (each passed alone and together), and ten runs of
+the download in isolation passed. Instrumenting the page inside the real test flow caught it: at the moment
+of failure not one trade file had been requested (`fetch: 0`) and the button read "Something went wrong.
+Please try again.".
+
+Cause: `.dlbtn` carries no `disabled` attribute, so it is live from first paint, while the months it builds
+from arrive later in `perf-months.js` (loaded at performance.html:1542). A tap inside that window reached
+`months(mk)` before `window.PM` existed, took the `if(!ms.length)` branch and told the visitor something had
+gone wrong when nothing had. The test's wait for `!b.disabled` was therefore vacuous, and raising the download
+limit from 120 s to 300 s earlier that day had only lengthened the symptom.
+
+Fixed in `run()` in performance.html: a tap now waits for its data (`look()` every 150 ms, up to 25 s) and
+then builds, instead of refusing. Also in the same path, each month file is fetched with a 20 s abort and up
+to three tries, and a month that cannot be read now fails the whole download rather than silently producing a
+file missing a month on a page that promises every trade; a genuine 404 still counts as an empty month. The
+object URL is revoked after 60 s rather than 4 s, and the anchor is detached on the next tick, so a download
+that is slow to start on a loaded phone is not killed. The one shared `busy` flag is gone: it made a second
+market's button do nothing at all, without a word, while another file was building; each button is already
+disabled while its own file builds.
+
+Guard: the last block of .github/tests/perf-download.js holds `perf-months.js` back by 6 s, taps the button
+inside that window and requires the spreadsheet. Verified both ways on 26 December: with the old behaviour
+restored it reports NO FILE, with the fix DELIVERED.

@@ -176,5 +176,25 @@ async function grab(p,sec){
   ok(await r.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,'nothing runs off the screen');
   await m.close();
 
+  // A visitor taps the button the moment they see it. The months the file is built from arrive in their own
+  // script, so for the first moments of the page there is nothing to build from. On 26 December the button
+  // answered that tap with "Something went wrong. Please try again." when nothing had gone wrong: it was
+  // simply early. Here perf-months.js is held back deliberately, so the tap always lands in that window.
+  const e=await b.newContext({viewport:{width:1366,height:900},acceptDownloads:true});
+  const n=await e.newPage();
+  await n.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+  await n.route(/perf-months\.js/,async r=>{ await new Promise(s2=>setTimeout(s2,6000)); await r.continue(); });
+  await n.goto(BASE+'/performance.html',{waitUntil:'domcontentloaded'});
+  const eb=n.locator('#trades-a .dlbtn');
+  await eb.waitFor({state:'attached',timeout:60000});
+  const early=await n.evaluate(()=>!(window.PM&&window.PM.SA));
+  ok(early,'the trades really have not arrived when the tap lands, so this guards the early tap');
+  let edl=null;
+  try{ [edl]=await Promise.all([n.waitForEvent('download',{timeout:150000}),eb.click({force:true})]); }catch(e2){}
+  const etxt=((await eb.textContent())||'').trim();
+  ok(!!edl,'a tap before the trades have loaded still hands over the file, it does not answer "something went wrong" (button says: '+etxt+')');
+  if(edl) ok(/\.csv$/.test(edl.suggestedFilename()),'and it is the spreadsheet: '+edl.suggestedFilename());
+  await e.close();
+
   await b.close(); console.log(fails?fails+' failed':'all passed'); process.exit(fails?1:0);
 })();
