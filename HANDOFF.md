@@ -2616,3 +2616,28 @@ midnight, an ordinary weekday, a result already posted, and the 1st of a month. 
 
 Note for anyone writing a test like it: the stub must not be served from the same process that waits on the
 child. execFileSync blocks the event loop, so the server never answers and the run hangs until its timeout.
+
+### 00C7 · A test that contradicted itself (26 December 2026)
+
+`buttons` went red on c456008b with `390px: every one of them was really measured (144 of 145)` in
+tap-targets-app.js. Every assertion about actual tap targets passed; only the test's own tally failed. And the
+commit touched no client-area code at all: 6f076798, with index.html and ftm-app.js byte for byte identical,
+had passed the same check green 37 minutes earlier. Same page, two verdicts, so it was the test and not the
+site.
+
+Cause: the test named each control by its POSITION in a live NodeList, and looked that position up again on a
+second round trip to measure it. The client area lays out more of itself as it is scrolled, so one control
+appearing anywhere above shifts every later position. The readiness check and the measurement could land on
+two different elements, and the second one may not be laid out yet, which is exactly the `!e.offsetParent`
+that made `measured` fall one short of `seen`.
+
+Demonstrated on the real page rather than argued: mark the element at position 3, insert one control above it,
+look position 3 up again, and it is a different element ("Withdraw"); take the element with evaluateHandle
+instead and it is still the one that was marked. Both halves printed in one run.
+
+Fixed by taking the element once with `page.evaluateHandle` and passing that handle to both steps, then
+disposing it. No assertion was weakened and nothing was skipped or quarantined: the false negative is gone and
+every real check stands as it was. tap-targets-app.js now reports 143 of 143 at 360 px and at 390 px, and the
+full suite is 225 of 225.
+
+General point for any test that walks a list of elements: an index is not an identity. Hold the element.

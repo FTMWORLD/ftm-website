@@ -2674,3 +2674,21 @@ word, is gone.
 download at all. The guard is the last block of .github/tests/perf-download.js: it holds the months script back
 by 6 s, taps the button inside that window and requires the spreadsheet. Verified both ways - the old behaviour
 reports NO FILE, the fix DELIVERED.
+
+## 26 December 2026, evening - two faults that cost us silently
+
+**The Telegram week depended on one cron that did not fire.** The 17:07 UTC results run never started; the
+week's result reached the channel only because it was posted by hand, 50 minutes late. The script already
+treated a late run as normal for the planned videos (up to ten hours late, guarded by the sent list) but the
+results half read "now" and had a single caller. Had that run started after midnight Berlin it would have been
+worse: the Saturday branch would not have matched and the day would have been marked done. The hourly run now
+recovers an owed result between 18:05 Berlin and midnight - late is acceptable, stale under a new day is not.
+Why it matters for sales: the Saturday result is the one post a week that shows real figures, and it is where
+"Every trade is on our website" is proved rather than claimed. It had no test at all before; it has eleven
+now (.github/tests/telegram-catchup.js). Measured by: the week post appearing without anyone watching.
+
+**A test that contradicted itself turned main red.** tap-targets-app.js named controls by their position in a
+live NodeList and looked each position up twice; the client area renders more of itself as it scrolls, so the
+two looks could land on different elements. Red CI is not cosmetic here - it mails the owner "Run failed" and
+it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
+ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
