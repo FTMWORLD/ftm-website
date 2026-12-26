@@ -4226,6 +4226,13 @@
       F.kycLoad=load;
       document.querySelectorAll('.kyc-tiles').forEach(function(g){ g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; K.sel[g.dataset.k]=b.dataset.v; el('kycMsg').hidden=true; paint(); }); });
       el('kycName').addEventListener('input',function(){ el('kycMsg').hidden=true; paint(); }); el('kycCountry').addEventListener('change',function(){ el('kycMsg').hidden=true; paint(); });
+      var KERR={UNAUTHENTICATED:'Your session has expired. Log in again and retry.',ENGINE_UNREACHABLE:'FTM cannot reach its engine right now. Your answers are not saved yet.',NOT_FOUND:'FTM has no profile for this account yet. Talk to FTM support and we will open it.',BAD_RESPONSE:'Connection hiccup. Check your signal and try again.',VALIDATION_FAILED:'Please check your answers and try again.',RATE_LIMIT:'You have saved several times just now. Please try again in a minute.'};
+      var KSTAT={401:'UNAUTHENTICATED',404:'NOT_FOUND',422:'VALIDATION_FAILED',429:'RATE_LIMIT',502:'ENGINE_UNREACHABLE',503:'ENGINE_UNREACHABLE',504:'ENGINE_UNREACHABLE'};
+      function kerr(e){ var c=(e&&e.code)||'', st=e&&e.status;
+        if(!KERR[c] && KSTAT[st]) c=KSTAT[st];
+        if(!KERR[c]){ try{ navigator.sendBeacon('/api/v1/client-log', JSON.stringify({ev:'kyc_error', reason:String((e&&e.code)||'FAILED')+' '+String(st||''), live:true, at:new Date().toISOString()})); }catch(x){}
+          return tr2('Something went wrong. Please try again.'); }
+        return tr2(KERR[c]); }
       el('kycSave').addEventListener('click',function(){ var msg=el('kycMsg'), btn=this, say=function(t,bad){ msg.textContent=t; msg.style.color=bad?'#c81e2b':'#1f8a5b'; msg.hidden=false; };
         if(!LIVE()||!F.remote.api){ say(tr2('Log in to save your answers.'),true); return; }
         var b={}, nm=el('kycName').value.trim(), cc=el('kycCountry').value, prev=K.p||{};
@@ -4238,7 +4245,7 @@
         api('/kyc-profile',{method:'PUT',body:b}).then(function(j){ btn.disabled=false; K.loaded=true; if(j&&j.profile) fill(j.profile); else return load(true);
             var n=filled(); say(n===5?tr2('Thank you. Your KYC is complete.'):tr2('Saved. You can finish the rest any time.'));
             if(F.renderBoard) setTimeout(F.renderBoard,300); })
-          .catch(function(e){ btn.disabled=false; say(e&&(e.status===422||e.code==='VALIDATION_FAILED')?tr2('Please check your answers and try again.'):tr2('Something went wrong. Please try again.'),true); });
+          .catch(function(e){ btn.disabled=false; say(kerr(e),true); });
       });
       el('kycBanGo').addEventListener('click',function(){ F.showView('kyc'); });
       el('kycBanX').addEventListener('click',function(){ try{ localStorage.setItem('ftm_kyc_ban',String(Date.now())); }catch(e){} el('kycBan').hidden=true; });

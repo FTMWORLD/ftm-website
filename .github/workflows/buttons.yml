@@ -101,6 +101,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/owed-ledger.js
           bash .github/tests/retry-flake.sh node .github/tests/words.js
           bash .github/tests/retry-flake.sh node .github/tests/figure-period.js
+          bash .github/tests/retry-flake.sh node .github/tests/kyc-refusal.js
           bash .github/tests/retry-flake.sh node .github/tests/support-sound.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/trustpilot-gate.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/dates-live.js http://localhost:8765

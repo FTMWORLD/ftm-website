@@ -2458,3 +2458,19 @@ arrived, and a click on a disabled button starts nothing, so the download timeou
 timeout wearing the wrong name. The two waits are separate now and each says what actually did not
 happen.
 
+## 00C0 A form that cannot save must say why (26 December 2026)
+
+The KYC form answered every refusal with one of two lines. The engine can refuse it for at least four
+different reasons, and one of them - an expired session - was being answered with "try again", which is
+the one instruction that cannot work: the member needs to log in, and nothing told them so.
+
+`kerr()` in ftm-app.js now maps each reason the client can actually see to its own sentence, by code and
+by HTTP status (401, 404, 422, 429, 502-504), and beacons anything unknown to client-log as
+`kyc_error` so a new engine code arrives with its name. The codes are not guessed: UNAUTHENTICATED and
+BAD_RESPONSE are thrown by `call()` itself, the other three come from `api/v1/customer/proxy.js`.
+
+Three sentences were new and are in all 49 files; the rest reuse dictionary entries that already existed,
+which is also why the diff is 147 lines and not 300.
+
+ftm-app.js is in the no-comments list, so the reasoning lives in `.github/tests/kyc-refusal.js`.
+

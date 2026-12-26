@@ -1424,6 +1424,10 @@
   "js"
  ],
  [
+  "FTM cannot reach its engine right now. Your answers are not saved yet.",
+  "js"
+ ],
+ [
   "FTM checks the work on our own accounts. A step we cannot find is taken off again.",
   "js"
  ],
@@ -1441,6 +1445,10 @@
  ],
  [
   "FTM has emailed you a six-digit code. Type it to go on.",
+  "js"
+ ],
+ [
+  "FTM has no profile for this account yet. Talk to FTM support and we will open it.",
   "js"
  ],
  [
@@ -4945,6 +4953,10 @@
  ],
  [
   "You get this reminder once a week until your plan is renewed.",
+  "js"
+ ],
+ [
+  "You have saved several times just now. Please try again in a minute.",
   "js"
  ],
  [

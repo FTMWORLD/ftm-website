@@ -757,3 +757,55 @@ Still English on that page, for a later run: the figure-block labels lower down 
 Average winning week, Biggest win, Streaks and about twenty more), the period drop-downs (SELECT and
 OPTION are in the engine's skip list, so all 121 read "All time" in every language), and the chart
 labels drawn inside the SVG, which the engine skips by design.
+
+## 26 December 2026 - AQR and Point72: the two things they do that we already do
+
+Hosts still blocked from this container (aqr.com, point72.com), so this is from public search results,
+not from reading their pages. Both names were studied for what CHANGED since 6 December.
+
+**AQR.** Their public data library is still the most honest thing any fund of their size publishes: each
+dataset is tied to the paper it belongs to, so a reader can check the claim against the series behind it,
+and they ask only to be credited. The new thing since the last round is defensive, not generous: a
+standing notice about people impersonating AQR with fake sites and apps, placed where a visitor meets it.
+- What they do better than FTM: nothing found this round. The data library is the same idea as our trust
+  engine, and ours goes further - every trade, not a monthly factor series.
+- What FTM does better: we publish the individual trades, not aggregates, and ours is in 50 languages.
+- Their impersonation notice is the one practice worth copying, and FTM already has it: "Is it really
+  FTM?" in the menu and the footer, naming the one website, the email domains and the real social
+  accounts, and saying plainly that FTM never has withdrawal access and never asks for a code. Checked
+  today; nothing to add.
+
+**Point72.** The homepage carries its headline firm statistics - assets, headcount, investing teams -
+under one line: "all statistics as of October 1, 2026". A date on every number, so none of them can
+quietly rot.
+- What they do better than FTM: as of this morning, nothing. This is exactly the fault FTM fixed today
+  on the join screens, where "$13.3M from $10k" carried no period at all.
+- What FTM does better: our live figures carry a freshness stamp that updates itself (#dxUpd, "Updated
+  just now"), and our backtest span is read from the trade files, so it cannot go stale by hand.
+- Idea taken: nothing new to build. The practice is in place in both halves - stated period on fixed
+  figures, live stamp on moving ones.
+
+**Verdict, honestly: the rotation produced no new idea today.** Both practices were already FTM's. So the
+review hour went where the review itself found something, below.
+
+### Built today: Know Your Customer never answers with a blank refusal
+
+The client area was reviewed on a 360 px phone and a 1366 px laptop across all 13 views: nothing past its
+box, no sideways scroll, no script errors. The items that first looked like overflow were the alerts
+band, whose inner strip is meant to run past the edge inside `overflow-x: hidden`.
+
+The real fault was in what a form says when it cannot save. The KYC form - the one that carries the
+leaderboard country and stands between a member and being paid - had two answers for every possible
+refusal: "Please check your answers" for a 422, and "Something went wrong. Please try again." for
+everything else. But `/kyc-profile` goes through the customer proxy to the engine, so the reasons it
+really returns are UNAUTHENTICATED, ENGINE_UNREACHABLE, NOT_FOUND and BAD_RESPONSE. Telling a member
+whose session has expired to "try again" sends them round the same loop for ever, because the one thing
+that would fix it is the one thing the message never says.
+
+Every reason now has its own sentence, in all 50 languages, and a reason we have not seen before is
+beaconed to client-log exactly as FTM Community already does, so a new engine code teaches us its name
+instead of hiding behind the generic line. Three sentences were new; the rest reuse wording the
+dictionary already carried, including the session line the API itself throws.
+
+Guard: .github/tests/kyc-refusal.js - 14 broken on the old code, all passed on the new.
+
