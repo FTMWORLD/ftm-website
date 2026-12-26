@@ -33,8 +33,18 @@ ok(seen > 8, 'the little result cards are still there to check (' + seen + ' fou
 ok(uniq.length === 0, 'every result figure on the join screens says over what time'
   + (uniq.length ? ' — ' + uniq.join(' | ') : ''));
 
-// The figures themselves must not drift from what the rest of the site says.
-ok(/<small>from \$10k, 2020-2026<\/small>/.test(html), 'the $13.3M card says what it grew from and when');
+// A period typed by hand goes stale the month FTM MACHINE delivers a new one (owner 14 December 2026:
+// "I don't want our site to ever look outdated"). So the span these cards claim is read from the trade
+// files themselves, and this fails the day they disagree.
+const dir = root + 'data/trades/all5/10000/g2';
+const months = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).sort();
+const span = months[0].slice(0, 4) + '-' + months[months.length - 1].slice(0, 4);
+ok(months.length > 60, 'the trade files are there to read the span from (' + months.length + ' months)');
+const wrong = [...new Set((html.match(/<small>[^<]*\b(19|20)\d{2}\s*[–-]\s*(19|20)\d{2}[^<]*<\/small>/g) || [])
+  .filter(t => !t.includes(span)))];
+ok(wrong.length === 0, 'every span on the little cards is the span the trade files cover (' + span + ')'
+  + (wrong.length ? ' — ' + wrong.join(' | ') : ''));
+ok(html.includes('<small>from $10k, ' + span + '</small>'), 'the $13.3M card says what it grew from and when');
 ok(!/<small>Gold, Growth<\/small>/.test(html), 'no market card is left without its period');
 
 console.log(fails ? 'FAILED: ' + fails : 'FIGURE PERIOD OK');

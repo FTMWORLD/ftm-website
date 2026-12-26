@@ -16,7 +16,7 @@ ok(idx.includes('id="lcDD" data-no-i18n>'+G.dd+'<') && idx.includes('id="lcTr" d
 const pr=/var PR=\[\{y:(\[[^\]]*\]),ret:'([^']*)'/.exec(idx); ok(pr && JSON.stringify(JSON.parse(pr[1]))===JSON.stringify(SA[size].g2.yearly.map(y=>y[1])) && pr[2]===G.ret, 'homepage yearly bars = trust engine Growth years');
 ok((idx.match(/95–183%|\d+–\d+% a year/g)||[]).every(s=>s.startsWith(range)) && idx.includes(range+' a year'), 'homepage "a year" range = trust engine ('+range+')');
 ok(idx.includes('<span>'+B.ret+' total return · −'+B.dd.slice(1)+' max drawdown</span>') && idx.includes('<span>'+C.ret+' total return · −'+C.dd.slice(1)+' max drawdown</span>'), 'homepage ticker Balanced and Conservative = trust engine');
-ok(idx.includes('<b>$'+(G.final/1e6).toFixed(1)+'M</b><small>from $'+(size/1000)+'k, Portfolio</small>'), 'homepage reel final balance and start size = trust engine');
+ok(idx.includes('<b>$'+(G.final/1e6).toFixed(1)+'M</b><small>from $'+(size/1000)+'k, 2020-2026</small>'), 'homepage reel final balance and start size = trust engine');
 for(const [f,label] of [['api/v1/chat.js','Ask here'],['CLAUDE.md','CLAUDE.md'],['social/tools/stories.py','stories.py']]) ok(fs.readFileSync(path.join(R,f),'utf8').includes(G.ret), label+' quotes '+G.ret);
 ok(fs.readFileSync(path.join(R,'social/tools/render.js'),'utf8').includes("['+"+G.cagr+"%', 'average yearly<br>profit'"), 'render.js loss-day tile = Growth average a year (+'+G.cagr+'%)');
 ok(perf.includes('<em>All in one</em><b>'+G.ret+'</b>') && perf.includes("['All in one "+G.ret+"','y']"), 'performance.html tickers = trust engine');
