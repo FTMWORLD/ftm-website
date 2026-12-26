@@ -43,7 +43,17 @@ let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails+
     r=await call('tokB',{action:'messages',mid:mA}); ok(r[1].messages.find(x=>x.t===t0).reactions.them==='❤️','Marine sees the heart on her message');
     r=await call('tokA',{action:'react',mid:mB,t:t0,e:'<b>'}); ok(r[1].error==='INVALID','only the offered reactions are accepted');
     r=await call('tokB',{action:'send',mid:mA,text:'Thanks!',reply:mine}); ok(r[1].message.reply&&r[1].message.reply.from==='them'&&/Hello Marine/.test(r[1].message.reply.text),'Marine replies to a specific message (quoted)');
-    r=await call('tokA',{action:'typing',mid:mB}); r=await call('tokB',{action:'messages',mid:mA}); ok(r[1].typing===true,'Marine sees "typing…" while Tanaya writes');
+    // The "typing…" signal is deliberately short-lived: it is only true for 7 s after the last
+    // keystroke, so a bubble never lingers after someone has walked away. Asserting it across two HTTP
+    // calls therefore races a stalled machine, and the suite never retries a real FAIL - rightly. So the
+    // gap is measured instead of assumed: a slow attempt is tried again, and a failure says how long the
+    // two calls actually took, which separates a broken signal from a stalled runner (26 December 2026).
+    { let ty=false, gap=0;
+      for (let i=0;i<3 && !ty;i++){ const t=Date.now();
+        await call('tokA',{action:'typing',mid:mB});
+        r=await call('tokB',{action:'messages',mid:mA});
+        gap=Date.now()-t; ty=r[1].typing===true; }
+      ok(ty,'Marine sees "typing…" while Tanaya writes'+(ty?'':' — the two calls took '+gap+' ms and the signal lives 7000 ms')); }
     r=await call('tokA',{action:'unsend',mid:mB,t:t0}); ok(r[1].error==='NOT_YOURS','nobody can remove someone else\'s message');
     r=await call('tokB',{action:'unsend',mid:mA,t:t0}); ok(r[0]===200&&r[1].message.removed,'Marine removes her own message');
     r=await call('tokA',{action:'messages',mid:mB}); const rm=r[1].messages.find(x=>x.t===t0); ok(rm.removed&&rm.text===''&&!rm.reactions,'the removed message is gone for both');
