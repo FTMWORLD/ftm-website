@@ -2503,3 +2503,22 @@ Guard: .github/tests/scroll-hittest.js (counts the hit tests a scroll costs, pho
 checks the resting state is the true one). Still open: heroH/onScroll in ftm-app.js and upd in
 index.html re-measure the hero every frame, about 120 ms, same shape, separate change.
 
+## 00C3 The top bar re-measured the hero on every scroll (26 December 2026)
+
+Second half of 00C2, found in the same profile. `onScroll` called `heroH()`, which did a
+`querySelector('.hero')` AND read `offsetHeight` - a forced layout - on every scroll event, only to
+compare the scroll against a number that does not change while scrolling. Now measured once and
+measured again on resize, on load, and through a ResizeObserver on the hero itself.
+
+Blocking work over two scrolls: 710 ms -> 324 ms (1801 ms before both fixes today, so 82% less), and
+`heroH` is gone from the profile entirely.
+
+The hero follows the VIEWPORT HEIGHT, not the width (390x1000 -> 937 px, 390x600 -> 607 px; 1366 wide
+-> 658 and 380 wide -> 657). A phone changes its viewport height every time the address bar slides
+away, so a remembered measurement must be refreshed - that is what the ResizeObserver is for.
+
+Guarded in .github/tests/scroll-hittest.js. Note for whoever edits that guard: it only catches a stale
+measurement if the scroll sits BETWEEN the old hero edge and the new one. A first version of this
+assertion scrolled to y 300, where a fresh and a stale measurement agree, and it passed happily with
+the refresh deleted. Verified both ways now: with the refresh it passes, without it it fails.
+

@@ -1570,5 +1570,9 @@
   {
     "date": "2026-12-26",
     "text": "The site and the client area scroll smoothly on a phone again: the floating search circle no longer makes the page work on every frame of a scroll."
+  },
+  {
+    "date": "2026-12-26",
+    "text": "Scrolling the home page is lighter again: the top bar no longer re-measures the first screen on every scroll."
   }
 ]

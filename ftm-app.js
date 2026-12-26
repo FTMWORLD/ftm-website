@@ -238,9 +238,16 @@
   })();
 
   const nav=document.getElementById('nav');
-  const heroH=()=>document.querySelector('.hero').offsetHeight-80;
-  const onScroll=()=>{nav.classList.toggle('on-hero',window.scrollY<heroH());nav.classList.toggle('scrolled',window.scrollY>8);document.documentElement.classList.toggle('hfr',window.scrollY>10);};
+  const heroEl=document.querySelector('.hero');
+  let heroPx=0;
+  const measureHero=()=>{heroPx=(heroEl?heroEl.offsetHeight:80)-80;};
+  measureHero();
+  const onScroll=()=>{nav.classList.toggle('on-hero',window.scrollY<heroPx);nav.classList.toggle('scrolled',window.scrollY>8);document.documentElement.classList.toggle('hfr',window.scrollY>10);};
   onScroll();addEventListener('scroll',onScroll,{passive:true});
+  const remeasure=()=>{measureHero();onScroll();};
+  addEventListener('resize',remeasure,{passive:true});
+  addEventListener('load',remeasure);
+  if(window.ResizeObserver&&heroEl) new ResizeObserver(remeasure).observe(heroEl);
   const langWrap=document.querySelector('.nav-right .lang-wrap'),navLinks=document.querySelector('.nav-links'),navRight=document.querySelector('.nav-right');
   const placeLang=()=>{ if(!langWrap||!navLinks) return; const wide=matchMedia('(min-width:1241px)').matches; if(wide&&langWrap.parentNode!==navLinks) navLinks.appendChild(langWrap); else if(!wide&&langWrap.parentNode!==navRight) navRight.insertBefore(langWrap,navRight.firstChild); };
   placeLang();addEventListener('resize',placeLang,{passive:true});

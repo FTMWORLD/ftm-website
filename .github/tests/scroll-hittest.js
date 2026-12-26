@@ -49,6 +49,38 @@ const fails=[]; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) 
     if(!truth.no) ok(truth.clear===truth.on, where+': at rest the circle is out of the way exactly when a control is under it (clear='+truth.clear+', control underneath='+truth.on+')');
     await ctx.close();
   }
+
+  // The top bar decides whether it is still over the hero by comparing the scroll against the hero's
+  // height. That height was read from the page on every single scroll event, which forces a layout;
+  // it is now measured once and measured again when the hero's box changes. A remembered measurement
+  // can go stale, which is the whole risk of remembering one.
+  // The hero is sized to the viewport HEIGHT (390x1000 -> 937 px, 390x600 -> 607 px), and a phone
+  // changes its viewport height every time the address bar slides away, so that is the real case.
+  // Width barely moves it (658 -> 657), so a width change proves nothing here.
+  // To catch a stale measurement the scroll has to sit BETWEEN the old hero's edge and the new one,
+  // where a fresh answer and a stale one disagree. Anywhere else both give the same verdict.
+  {
+    const ctx=await b.newContext({viewport:{width:390,height:1000}});
+    const p=await ctx.newPage();
+    await p.goto(BASE+'/'); await p.waitForLoadState('load'); await p.waitForTimeout(1200);
+    const hero=()=>p.evaluate(()=>{const h=document.querySelector('.hero');return h?h.offsetHeight:0;});
+    const onHero=()=>p.evaluate(()=>{const n=document.getElementById('nav');return n?n.classList.contains('on-hero'):null;});
+
+    const tall=await hero();
+    await p.setViewportSize({width:390,height:600}); await p.waitForTimeout(900);
+    const short=await hero();
+    ok(tall-short>=120, 'the hero follows the viewport height ('+tall+' -> '+short+'), so a stale measurement shows here');
+
+    const y=Math.round(((tall-80)+(short-80))/2);
+    await p.evaluate(t=>window.scrollTo(0,t),y); await p.waitForTimeout(500);
+    const got=await onHero(), truth=y<short-80;
+    ok(got===truth, 'the bar measured the hero again: at y '+y+', past the new hero edge '+(short-80)+' but inside the old one '+(tall-80)+', it says '+got+' and the truth is '+truth);
+
+    await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(400);
+    ok(await onHero()===true, 'back at the top the bar is over the hero again');
+    await ctx.close();
+  }
+
   await b.close();
   console.log(fails.length?'FAILED: '+fails.length:'SCROLL HITTEST OK');
   process.exit(fails.length?1:0);
