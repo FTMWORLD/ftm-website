@@ -7,7 +7,11 @@ from zoneinfo import ZoneInfo
 BER = ZoneInfo('Europe/Berlin')
 CHAT = os.environ.get('CHAT', '@FTMstrategy')
 DRY = os.environ.get('DRY') == '1'
-SITE = 'https://www.ftmwealthnation.com'
+SITE = os.environ.get('SITE', 'https://www.ftmwealthnation.com')
+def nowb():
+    t = os.environ.get('MODE_NOW')
+    return datetime.datetime.fromisoformat(t).replace(tzinfo=BER) if t else datetime.datetime.now(BER)
+def nowu(): return nowb().astimezone(datetime.timezone.utc)
 LINK = SITE + '/?start=tg'
 root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -48,15 +52,15 @@ def sent():
     try: return set(json.load(open(SENT)))
     except Exception: pass
     # first run without a list: everything already past counts as posted, so nothing old is sent again
-    cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=5)
+    cut = nowu() - datetime.timedelta(minutes=5)
     old = [x['id'] for x in json.load(open(os.path.join(root, 'social', 'plan', 'telegram-schedule.json')))['posts'] if datetime.datetime.fromisoformat(x['at']).astimezone(datetime.timezone.utc) < cut]
-    old.append('results-' + datetime.datetime.now(BER).date().isoformat())
+    old.append('results-' + nowb().date().isoformat())
     json.dump(sorted(old), open(SENT, 'w')); return set(old)
 def mark(key):
     if DRY: return
     s = sent(); s.add(key); json.dump(sorted(s)[-400:], open(SENT, 'w'))
 def sched():
-    now = datetime.datetime.now(datetime.timezone.utc); done = sent()
+    now = nowu(); done = sent()
     items = json.load(open(os.path.join(root, 'social', 'plan', 'telegram-schedule.json')))['posts']
     at = lambda x: datetime.datetime.fromisoformat(x['at']).astimezone(datetime.timezone.utc)
     due = sorted([x for x in items if x['id'] not in done and now - datetime.timedelta(hours=10) <= at(x) <= now + datetime.timedelta(minutes=65)], key=lambda x: x['at'])
@@ -69,12 +73,26 @@ def sched():
             if x['id'] in sent(): print('already posted', x['id']); continue
             video(x['video'], x['caption']); mark(x['id']); poll(x.get('poll_question'), x.get('poll_options', [])); print('posted', x['id'])
         except Exception as e: print('FAILED', x['id'], e); bad += 1
+    try: catchup()
+    except Exception as e: print('FAILED results catch-up', e); bad += 1
     if bad: sys.exit(1)
+
+# GitHub does not only start a scheduled run late, it sometimes never starts it at all: on 26 December the 17:07
+# results run never fired and the week's result would have been lost. So the hourly run also posts a result that is
+# owed and still unposted, from 18:05 Berlin and only on the same Berlin day, after which the figure is too late to
+# be that evening's post and is dropped rather than sent stale. The SENT key keeps it to one post either way.
+def catchup():
+    nb = nowb()
+    if nb.weekday() != 5 and nb.day != 1: return
+    if (nb.hour, nb.minute) < (18, 5): return
+    if ('results-' + nb.date().isoformat()) in sent(): return
+    print('catch-up: the result for %s has not gone out, posting it now' % nb.date().isoformat())
+    results(nb.date())
 
 def pc(v): return ('+' if v >= 0 else '') + ('%.2f' % v) + '%'
 AUTO = "All trades taken in our customers' accounts automatically, while they live their life. Every trade is on our website."
-def results():
-    nb = datetime.datetime.now(BER); today = nb.date()
+def results(day=None):
+    today = day or nowb().date()
     if os.environ.get('MODE_DAY'): today = datetime.date.fromisoformat(os.environ['MODE_DAY'])
     msgs = []
     if today.day == 1:  # the month that just ended (owner 1 Dec: monthly results on the 1st)

@@ -2586,3 +2586,33 @@ the behavioural one. Chromium on localhost has the blob written before any revok
 download does not go through the network layer, so it cannot be throttled. The browsers where this actually
 bites (Safari on iOS, a loaded Android phone) are not available here. So the timer is held by the source
 assertion; the behavioural test proves the happy path and that the page is left clean.
+
+### 00C6 · A missed cron cost a whole week's Telegram post (26 December 2026)
+
+The 17:07 UTC results run of telegram-auto.yml never started on 26 December. The week's result was posted by
+hand at 18:03 UTC, over 50 minutes late, and only because someone was watching.
+
+The script already knew that GitHub starts scheduled runs late: `sched` posts anything due up to 10 hours
+late and leans on the SENT list so nothing goes twice. `results` had none of that. It read "now", and the
+only cron that called it was the one that did not fire, so the week was simply lost. Worse, had that run
+started after midnight Berlin, `today` would have been Sunday: the Saturday branch would not match, and the
+key `results-<Sunday>` would have been marked as done.
+
+Fixed in social/tools/tgauto.py: the hourly run (`sched`, cron '23 * * * *') now also posts a result that is
+owed and still unposted, through `catchup()`. It is bounded on both sides: nothing before 18:05 Berlin,
+because the week is not closed yet, and nothing after midnight, because a week result sent under a new day is
+stale rather than late. The existing SENT key `results-<date>` keeps it to one post whichever run gets there
+first, and the workflow cache carries that list between runs. With this, 26 December would have recovered by
+itself at 18:23 Berlin.
+
+One seam was added for the test and for nothing else: `nowb()` / `nowu()` are the single source of the clock
+and honour MODE_NOW, and SITE can be pointed at a stand-in. Production behaviour with neither set is
+unchanged.
+
+Guard: .github/tests/telegram-catchup.js, in the CI list. It stands up a stub for the site and runs the
+script at eight different moments: the Saturday evening recovery, before 18:05, late that evening, after
+midnight, an ordinary weekday, a result already posted, and the 1st of a month. Verified both ways on
+26 December: with `catchup()` removed, five of the eleven assertions fail.
+
+Note for anyone writing a test like it: the stub must not be served from the same process that waits on the
+child. execFileSync blocks the event loop, so the server never answers and the run hangs until its timeout.
