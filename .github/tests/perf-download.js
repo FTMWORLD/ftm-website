@@ -91,6 +91,59 @@ async function grab(p,sec){
   ok(/^-?\d+,\d\d$/.test(d.lines[1].split(';')[7]),'and the figures use their decimal mark: '+d.lines[1].split(';')[7]);
   await g2.close();
 
+  // Arabic writes its sentences right to left, and Intl puts an invisible direction mark before every
+  // negative number. A spreadsheet reads such a cell as text, not as a figure, so the file would open
+  // for an Arabic reader and add up to nothing. A cell holds the figure and nothing else.
+  const ar=await b.newContext({viewport:{width:1366,height:900},acceptDownloads:true});
+  const a=await ar.newPage();
+  await a.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+  await a.goto(BASE+'/performance.html?lang=ar',{waitUntil:'load'});
+  await a.waitForSelector('html[data-i18n-ready="ar"]',{timeout:40000});
+  const A=await grab(a,'trades-a');
+  ok(!/[\u200E\u200F\u061C\u2066-\u2069]/.test(A.lines.join('')),'no invisible direction marks in the file');
+  const ab=A.lines.slice(1).map(l=>l.split(','));
+  const anet=ab.reduce((x,r)=>x+parseFloat(r[7]),0);
+  ok(Math.abs(Math.round((anet/10000)*100)-132410)<=200,'the Arabic file adds up to the same published figure: '+Math.round((anet/10000)*100).toLocaleString('en-GB'));
+  ok(A.lines[0].split(',')[0]!=='Opened','its headings are translated too: '+A.lines[0].split(',')[0]);
+  await ar.close();
+
+  // A figure is one thing. In a right-to-left sentence the bidirectional algorithm treats a leading
+  // sign as a neutral and lets it drift to the far side of the words, so "-8 to -6" on the trust
+  // engine would be read as "8 to 6" - a loss bucket shown as a gain.
+  for(const lang of ['ar','he','ur','fa']){
+    const rc=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const q=await rc.newPage();
+    await q.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
+    await q.goto(BASE+'/performance.html?lang='+lang,{waitUntil:'load'});
+    await q.waitForSelector('html[data-i18n-ready="'+lang+'"]',{timeout:40000});
+    await q.waitForTimeout(1500);
+    const r=await q.evaluate(()=>{
+      const scrolls=e=>{ for(let n=e;n&&n!==document.body;n=n.parentElement){ const st=getComputedStyle(n);
+        if(/auto|scroll/.test(st.overflowX)&&n.scrollWidth>n.clientWidth+2) return true; } return false; };
+      let outside=0, split=[];
+      document.querySelectorAll('.mblock:not(.mk-off) .chart').forEach(ch=>{
+        const cb=ch.getBoundingClientRect(); if(cb.width<20||scrolls(ch)) return;
+        ch.querySelectorAll('*').forEach(e=>{
+          if(e.children.length||!(e.textContent||'').trim()||scrolls(e)) return;
+          const b=e.getBoundingClientRect(); if(b.width<1) return;
+          if(Math.max(cb.left-b.left,b.right-cb.right)>6) outside++;
+        });
+      });
+      document.querySelectorAll('.mblock:not(.mk-off) svg text').forEach(t=>{
+        const s=t.textContent||''; const m=s.match(/[+\-]\d[\d.,]*%?/);
+        if(!m||!/[\u0590-\u08FF]/.test(s)) return;
+        const n=t.firstChild; if(!n||n.nodeType!==3) return;
+        const i=s.indexOf(m[0]); const rg=document.createRange();
+        rg.setStart(n,i); rg.setEnd(n,i+m[0].length);
+        if(rg.getClientRects().length>1) split.push(s.trim().slice(0,26));
+      });
+      return {outside, split};
+    });
+    ok(r.outside===0,lang+': every chart label stays inside its chart ('+r.outside+' outside)');
+    ok(r.split.length===0,lang+': a signed figure is never broken apart '+JSON.stringify(r.split.slice(0,3)));
+    await rc.close();
+  }
+
   // A finger, not a mouse.
   const m=await b.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true});
   const r=await m.newPage();

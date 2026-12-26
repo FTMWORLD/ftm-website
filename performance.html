@@ -226,6 +226,8 @@ section{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .sec-head .eyebrow{color:var(--blue)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;min-width:0}
 .chart{width:100%;overflow-x:auto}
+.chart svg{direction:ltr}
+.chart svg text,.chart svg tspan{unicode-bidi:plaintext}
 .chart-cap{margin:8px 0 0 20px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .chart svg{display:block;width:100%;height:auto;min-width:560px}
 .pf-foot{width:100vw;margin:56px 0 -64px calc(50% - 50vw);background:#0b1640;color:#c9cfe6;border-top:3px solid #D4AF37}
@@ -1875,7 +1877,7 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
 </script>
 <script src="/search.js?v=a71ca323af" defer></script>
 <script src="/live.js?v=3" defer></script>
-<script src="/legal-i18n.js?v=13" data-dir="perf" data-base="1" data-host=".topbar" data-note="" defer></script>
+<script src="/legal-i18n.js?v=14" data-dir="perf" data-base="1" data-host=".topbar" data-note="" defer></script>
 <script>
 (function(){
   var SER={gold:'GS',btc:'BS',jpy:'SJ',ndx:'SU',boom:'SX',hk:'SHK',all:'SA'},
@@ -1940,7 +1942,7 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
     batch().then(function(){
       if(!rows.length) throw 0;
       var d=dec(), sep=d===','?';':',', p2=nf(2,2), px=nf(0,5), one=mname(mk),
-          num=function(v,f){ return f?f.format(v):String(v); },
+          num=function(v,f){ return (f?f.format(v):String(v)).replace(/[\u200E\u200F\u061C\u2066-\u2069]/g,''); },
           out=[HEAD.map(function(h){ return cell(T(h),sep); }).join(sep)];
       rows.sort(function(a,b){ return a[1]-b[1]; });
       rows.forEach(function(t){

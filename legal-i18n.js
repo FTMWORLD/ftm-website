@@ -50,9 +50,15 @@
   // A figure dropped into a translated sentence still carries English grouping: "+132,410%" reads as
   // 132.41% to a German or French visitor, which is our headline claim off by a thousand. The grouping
   // is settled in one place for the whole site, FTMNUM in live.js.
+  /* In Arabic, Hebrew, Farsi and Urdu the sentence runs right to left, and the bidirectional algorithm
+     reads a leading "+" or "-" as a neutral character: it drifts to the far side of the words and leaves
+     the digits behind, so "-8 to -6" is read as "8 to 6" and a loss bucket on the trust engine becomes a
+     gain. A figure is one thing, so it is wrapped in an isolate (U+2066 ... U+2069), which keeps its sign,
+     digits and per-cent sign together whichever way the words around it run. */
   function grp(v){
-    if(!window.FTMNUM||cur==='en') return v;
-    try{ return window.FTMNUM.group(v,cur); }catch(e){ return v; }
+    var t=v;
+    if(window.FTMNUM&&cur!=='en'){ try{ t=window.FTMNUM.group(v,cur); }catch(e){ t=v; } }
+    return RTL[cur]?'\u2066'+t+'\u2069':t;
   }
   function fill(out,m){
     var i=1;

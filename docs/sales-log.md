@@ -2477,3 +2477,41 @@ wrong column), the headings are translated into all 49, and the button is a 48 p
 How it will be measured: sign-ups from the trust engine, against the fortnight before. Not downloads.
 
 Test: `.github/tests/perf-download.js` (26 assertions). Detail in HANDOFF.md 00B5.
+
+## 26 December 2026, night - a loss shown as a gain, in four languages
+
+Health was green (home 0.66 s, performance.html 0.45 s, every workflow run passing), so I went looking
+rather than fixing. I checked the three doubts this job names - who are you, where is my money, can I
+stop - and the page answers all three already ("Your money stays with your broker. FTM only places the
+trades.", "Pause or stop any time", "Follow The Market Ltd. Registered and trading since 2021"). So I
+looked at the audience we translate into 50 languages for and almost never actually look at.
+
+**The trust engine was broken for every reader of Arabic, Hebrew, Farsi and Urdu.** Not cosmetically.
+
+Seven chart labels per language hung outside their charts, including the growth curve's end figure, and
+the y-axis ticks were aligned to the wrong edge. The cause is that a chart's labels are positioned with
+`text-anchor="end"` in left-to-right pixel coordinates, and the SVG was inheriting the page's
+right-to-left direction, which reverses what "end" means.
+
+Then the real one. Fixing the direction exposed that the bidirectional algorithm treats a leading
+minus sign as a neutral character, so in a right-to-left sentence it drifts away from its digits. The
+distribution axis bucket `-8 to -6` was being shown to an Arabic reader as `8 إلى 6` with the minus
+signs adrift - **a loss bucket displayed as a gain, on the page we ask people to trust.** Eight labels
+per language, in four languages. I measured it with `Range.getClientRects()`, which returns one
+rectangle per visual piece: `+5.77%` came back in three.
+
+The fix is one line, in the one place a figure is already prepared for a translated sentence: `grp()`
+in legal-i18n.js now wraps a figure in a bidi isolate, so its sign, digits and per-cent sign stay
+together whichever way the words run.
+
+While I was there I checked yesterday's new download in Arabic and found it would not have added up:
+Intl puts an invisible mark before every negative number, 8,874 of them in one file, and a spreadsheet
+reads such a cell as text. The CSV now strips them, and the Arabic file reconciles to the same
++132,410%.
+
+Why this is worth a run: we spend real effort translating every word into 50 languages to reach exactly
+these markets, and a visitor there was meeting charts with labels falling off them and a minus sign in
+the wrong place. No wording would have fixed that, and no English test would ever have caught it.
+
+How it will be measured: sign-ups from Arabic, Hebrew, Farsi and Urdu visitors, against the fortnight
+before. Test: `.github/tests/perf-download.js`, now 35 assertions. Detail in HANDOFF.md 00B6.

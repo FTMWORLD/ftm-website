@@ -2302,3 +2302,45 @@ reconciles, and it is the one the test checks. Do not "fix" the headline to matc
 
 Test: `.github/tests/perf-download.js` - 26 assertions, laptop, German, and a 360 px phone. The CI list
 is now 218 tests in the workflow.
+
+## 00B6 A figure read backwards in Arabic (26 December 2026)
+
+Found while checking the trust engine in the four languages that read right to left (Arabic, Hebrew,
+Farsi, Urdu). Two separate faults, both invisible in English, both on the page whose whole job is to be
+believed.
+
+**1. The chart labels hung outside their charts.** Seven of them per language, including the growth
+curve's end figure. A chart is drawn in pixel coordinates that run left to right, and its labels are
+placed with `text-anchor="end"`, which means "the text ENDS at this x". When the SVG inherits
+`direction: rtl` from `<html dir="rtl">`, `end` becomes the logical end - the LEFT - so every label
+extended the wrong way and walked out of its box. The y-axis ticks were wrong too: all seven sat at the
+same left edge instead of sharing a right edge. A time series runs left to right in Arabic financial
+media as it does everywhere, so the chart's coordinate system is simply held left to right:
+`.chart svg{direction:ltr}`.
+
+**2. Worse: a minus sign left its number.** `direction: ltr` alone fixed the position and broke the
+text, so this needed a second, different fix. The bidirectional algorithm treats a leading `+` or `-`
+as a NEUTRAL character: it does not belong to the digits, so in a right-to-left sentence it drifts to
+the far side of the words. `-8 to -6` on the distribution axis was rendered to an Arabic reader as
+`8 إلى 6` with two minus signs adrift - **a loss bucket shown as a gain, on the trust engine.** Eight
+labels per language. Measured with `Range.getClientRects()`, which returns one rectangle per visual
+piece: `+5.77%` came back in three.
+
+The fix is one line in one place. Every one of those eight labels is a `{}` pattern filled by
+`legal-i18n.js`, and `grp()` is already the single place a figure is prepared for a translated sentence
+(it is where the thousands separator is settled). A figure is one thing, so `grp()` now wraps it in a
+bidi isolate, `U+2066 ... U+2069`, which keeps sign, digits and per-cent sign together whichever way the
+words around them run. All four languages: 0 broken figures, 0 labels outside a chart. English unchanged.
+
+**3. And the Arabic spreadsheet would not have added up.** Checking the new download in Arabic:
+`Intl.NumberFormat` puts an invisible LRM before every negative number, so the file carried 8,874 of
+them and a spreadsheet would read those cells as text rather than figures. The CSV builder now strips
+`\u200E \u200F \u061C \u2066-\u2069`: a cell holds the figure and nothing else. The Arabic file adds up
+to the same published +132,410%.
+
+`legal-i18n.js` is now `?v=14` on performance.html, terms.html and privacy.html - the isolate helps the
+legal pages too, wherever a figure sits in a right-to-left sentence.
+
+Test: `.github/tests/perf-download.js`, extended to 35 assertions - the four right-to-left languages,
+no label outside its chart, no signed figure broken apart, no invisible marks in the file, and the
+Arabic file reconciling to the published figure.

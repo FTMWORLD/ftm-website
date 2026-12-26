@@ -1550,5 +1550,9 @@
   {
     "date": "2026-12-25",
     "text": "The trust engine now hands you the trades themselves: Download every trade in the Trades section gives you a spreadsheet of every closed trade of the seven years, for the account size and risk profile you have chosen."
+  },
+  {
+    "date": "2026-12-26",
+    "text": "In Arabic, Hebrew, Farsi and Urdu the figures on the trust engine now read correctly: every chart label sits inside its chart, and a minus or plus sign always stays with its number."
   }
 ]
