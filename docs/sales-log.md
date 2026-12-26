@@ -2645,3 +2645,32 @@ hit tests; against the fix, 15 and 27.
 The profile also named `heroH` and `onScroll` (ftm-app.js) and `upd` (index.html), together about
 120 ms, which re-measure the hero on every frame. Smaller, same shape, and a separate change.
 
+
+### 26 December 2026, evening run - Download every trade answered an early tap with a false error
+
+**What.** On the trust engine, "Download every trade" is live from the moment it is painted, but the months it
+builds the spreadsheet from arrive later, in their own script. A visitor who tapped inside that window was told
+"Something went wrong. Please try again." when nothing had gone wrong. A tap now waits for its data and then
+hands over the file.
+
+**Why it matters for sales.** The trust engine is the page that answers "are these numbers real?", and the
+download is the strongest answer we have: here are the trades, check them yourself. A sceptic who taps the
+proof button and is told something went wrong does not try again; they leave. The window is widest on a slow
+phone and a slow network, which is most of the people we are trying to win.
+
+**How it was found.** CI went red with a bare 300 s timeout in perf-download.js, and it reproduced locally about
+one run in four. Bisection cleared both of the day's changes, and the download passed ten times in isolation,
+so it was neither slowness nor a regression. Instrumenting the page inside the real test flow caught it: at the
+moment of failure not one trade file had been requested and the button carried the error text. Raising the
+test's limit from 120 s to 300 s that morning had treated the symptom.
+
+**Also fixed in the same path.** A month file is fetched with a timeout and up to three tries, and a month that
+cannot be read now fails the whole download instead of quietly producing a file missing a month on a page that
+promises every trade. The object URL is revoked after 60 s rather than 4 s, so a download slow to start on a
+loaded phone is not killed. The one shared flag that made a second market's button do nothing at all, without a
+word, is gone.
+
+**How it is measured.** Downloads started from the trust engine, and the share of sessions that reach the
+download at all. The guard is the last block of .github/tests/perf-download.js: it holds the months script back
+by 6 s, taps the button inside that window and requires the spreadsheet. Verified both ways - the old behaviour
+reports NO FILE, the fix DELIVERED.

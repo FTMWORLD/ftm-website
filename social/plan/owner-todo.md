@@ -314,3 +314,6 @@ yet that you are happy with them.
   "5 years" left are the investment contract length and the five-year plan price, which are both correct.
 - ⬜ **Look at the FTM Facebook page for today's 10:47 reel** ("The promise that never lasts"). Metricool reported an error on the cover, so it may not have gone out. Tell me if it is missing and I post it again at once; the 18:12 Facebook video is already fixed so it cannot happen again.
 - ⬜ Send the Sabinus letter: FTM staff > Messages > Write to a partner > **Take the Sabinus letter** > **Send the letter**, then confirm. The code is off partner letters now, so it is one tap and it is gone.
+- ⬜ **Send the six image prompts for Sunday 27 December to ChatGPT** and send me the six pictures: the
+  prompts are in `social/briefs/2026-12-27-0930.md`, numbered 1 to 6, same woman in all six (a Lagos Sunday
+  evening, a money promise for next year).
