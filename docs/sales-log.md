@@ -2566,3 +2566,18 @@ steps, so it answers the same on any machine - that is what reproduced the GitHu
 both ways: red on the code from before last night (the hero button taken at its middle), green now.
 Scroll cost back to 0 ms.
 
+## 26 December 2026, morning - "$13.3M from $10k" with no date on it
+
+What: every result figure on the join screens now says over what period it was made. Eight figures had
+none at all, including the first one a stranger meets on the Auto Trading card.
+
+Why: this is the "does anything look fake?" question. An unqualified $13.3M either promises something
+FTM never promised or reads as invented, and a sceptic leaves rather than argue. FTM already labels the
+same figure correctly on the sign-up panel, so the entry screen was simply behind its own standard.
+Nothing about the claims changed - only what they say about themselves.
+
+How measured: each label was measured in the page's own font against the real 167 px card before being
+written (the first attempt at the money line needed 175 px and was shortened). Nothing wraps in English,
+German, French or Arabic at 360 px or 390 px. Guard: .github/tests/figure-period.js, which finds all
+eight on the old markup.
+

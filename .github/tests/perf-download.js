@@ -15,7 +15,16 @@ const SECT=[['all','trades-a'],['gold','trades'],['btc','trades-b'],['jpy','trad
 const rows=t=>t.replace(/^\uFEFF/,'').split('\r\n').filter(Boolean);
 
 async function grab(p,sec){
-  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:120000}),p.locator('#'+sec+' .dlbtn').click()]);
+  // The button carries [disabled] until that market's trades have arrived, and a click on a disabled
+  // button does nothing at all - no download is ever started. So waiting for the download was really
+  // waiting for the data, and on a loaded runner the data can take longer than the download's own
+  // timeout, which then reports "no download" for what is actually "not loaded yet" (26 Dec 2026).
+  // The two waits are separate now, so each one fails saying what really did not happen.
+  const btn=p.locator('#'+sec+' .dlbtn');
+  await btn.waitFor({state:'visible',timeout:120000});
+  await p.waitForFunction(s=>{const b=document.querySelector('#'+s+' .dlbtn');return !!b&&!b.disabled;},sec,{timeout:180000})
+    .catch(()=>{ throw new Error('the trades for '+sec+' never arrived: its download button stayed disabled'); });
+  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:120000}),btn.click()]);
   const s=await dl.createReadStream(); let buf='';
   for await (const c of s) buf+=c.toString('utf8');
   return {name:dl.suggestedFilename(), bom:buf.charCodeAt(0)===0xFEFF, lines:rows(buf)};

@@ -2426,3 +2426,35 @@ ways: red on the pre-00B7 code (4 broken, the hero button taken at its middle), 
 
 Test: `.github/tests/float-clear.js`.
 
+## 00B9 A result figure that does not say when is not a result (26 December 2026)
+
+On the join screen the Auto Trading card read "$13.3M / from $10k, Portfolio". No period, and no word
+saying it is a backtest. FTM's own standard is already on the sign-up panel one tap away - "FTM MACHINE
+Portfolio, Growth, backtest since 2020" - so the entry screen was the one place not holding to it.
+
+A stranger from TikTok reads an unqualified "$13.3M from $10k" one of two ways: as a promise FTM never
+made, or as an invented number. Neither sells anything. Reading every little card found seven more of
+the same kind: "+3,658% Gold, Growth", "+570% Bitcoin, Growth", "+232% US Tech 100, Growth", "+1,638%
+HK50, Growth", "+176.1% average a year", and "95-183% Conservative to Growth." - that last one next to
+an identical figure that DOES say "a year, Portfolio since 2020".
+
+Every one of them now carries its period, in 13 places across the three cards that share the reel.
+Measured first, not guessed: the card is 167 px wide at 360 px, and each new label was measured in the
+page's own font before being written - "from $10k, Portfolio, 2020-2026" needed 175 px, so it is "from
+$10k, 2020-2026" (123 px); the sibling slide names the Portfolio. Nothing wraps in English, German,
+French or Arabic at 360 px or 390 px.
+
+The market names stay English (`i18n/_tools/keep_english.json`, as "Bitcoin, Growth" already did); the
+four strings with real words in them are translated into all 49 languages, built from each language's
+existing wording and its own comma (، for Arabic, 、 for Japanese, ， for Chinese).
+
+Guard: `.github/tests/figure-period.js`. It reads every `<b>figure</b><small>what</small>` card and
+requires a period on anything that states a RESULT. A plain "50%" is a share of something, not a result,
+so a sign or a range is what marks one.
+
+Also fixed here: `.github/tests/perf-download.js` failed on GitHub with "no download in 120 s" on a
+commit that did not touch it. The download button carries `[disabled]` until that market's trades have
+arrived, and a click on a disabled button starts nothing, so the download timeout was really a data
+timeout wearing the wrong name. The two waits are separate now and each says what actually did not
+happen.
+
