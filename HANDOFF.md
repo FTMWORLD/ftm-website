@@ -2474,3 +2474,14 @@ which is also why the diff is 147 lines and not 300.
 
 ftm-app.js is in the no-comments list, so the reasoning lives in `.github/tests/kyc-refusal.js`.
 
+## 00C1 view-speed sits on its limit, and the limit is right (26 December 2026)
+
+Do not loosen it, and do not read one run as a verdict. Measured today on one unchanged tree: scrolling
+123, 116, 212 ms against a 150 ms limit on an idle container, 469 ms under the full suite, and the
+PRE-change baseline worse than the change under test (246 vs 183). The variance is this container, not
+the diff - but 120 ms of blocking work per scroll here is close to a second on a cheap phone, which is
+what the limit is protecting.
+
+What is actually needed is a scroll-path profile of the dashboard, and for the test to report its spread
+rather than a single sample. Logged as an open finding at the end of docs/sales-log.md.
+

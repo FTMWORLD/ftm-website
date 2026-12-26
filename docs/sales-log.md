@@ -2581,3 +2581,27 @@ written (the first attempt at the money line needed 175 px and was shortened). N
 German, French or Arabic at 360 px or 390 px. Guard: .github/tests/figure-period.js, which finds all
 eight on the old markup.
 
+## 26 December 2026, afternoon - the run that went to the daily review, and one open finding
+
+The 12:49 sales firing and the daily review landed in the same minute. The review's build (Know Your
+Customer never answers with a blank refusal, see docs/benchmark.md) was already committed and under test,
+so this firing added no second build: editing the tree while run-ci.sh is running is how a green suite
+turns into a false pass. The next firing should start fresh rather than repeat either item.
+
+### Open finding: the client area sits on its own speed limit
+
+Not fixed today, and recorded so it is not mistaken for noise next time. `.github/tests/view-speed.js`
+allows 150 ms of blocking work while scrolling the dashboard. On an idle container the same unchanged
+tree measured 123, 116 and 212 ms over three runs, and under the full suite 469 ms. The pre-change
+baseline measured WORSE than the change that was being tested (246 ms against 183 ms), which is how we
+know the variance is the machine and not the diff.
+
+Two things follow, and neither is "raise the limit":
+- A real visitor on a cheap phone runs about 6x slower than this container. 120 ms of blocking work per
+  scroll here is most of a second of jank there, so the figure is close to the limit for a reason.
+- The limit cannot be judged from one run. The test should report the spread it measured, the way
+  perf-download now separates its two waits, so a loaded machine is told apart from a slow page.
+
+The root-cause work is a scroll-path profile of the dashboard: what runs on scroll, and why. That is a
+build of its own and belongs to a run that can finish it.
+
