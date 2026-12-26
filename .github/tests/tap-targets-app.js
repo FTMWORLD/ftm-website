@@ -61,10 +61,17 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
            for, so finding it and measuring it both happen on the same page. */
         await p.evaluate(function(){ var w=document.getElementById('wiPop');
           if(w && !w.hidden){ var b=document.getElementById('wiLater'); if(b) b.click(); else w.hidden=true; } }).catch(()=>{});
+        /* The control is taken ONCE and held, never looked up again by its place in the list. The client area
+           lays out more of itself as it is scrolled, so a control added or dropped anywhere above shifts every
+           later position: looking position k up a second time can land on a different element, or on one not
+           laid out yet. That is what made this test report a control it had just measured as unmeasurable
+           (26 December 2026, 144 of 145 at 390 px, on a page byte for byte identical to a green run). */
+        const hv=await p.evaluateHandle(function(a){ return document.querySelectorAll(a.sel)[a.k]||null; },{sel:SEL,k:k});
+        const el=hv.asElement();
+        if(!el){ await hv.dispose(); continue; }
         let ready=false, nm='';
         for(let t=0;t<12;t++){
-          const st=await p.evaluate(function(a){
-            const e=document.querySelectorAll(a.sel)[a.k];
+          const st=await p.evaluate(function(z){ const e=z[0], a=z[1];
             if(!e||!e.offsetParent) return null;
             const b=e.getBoundingClientRect();
             if(b.width<2||b.height<2||b.height>=44) return null;
@@ -75,15 +82,14 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
               return (e.textContent||e.getAttribute('aria-label')||e.tagName).trim().replace(/\s+/g,' ').slice(0,22)||'control';
             if(b.bottom>innerHeight-56||b.top<bb+4) e.scrollIntoView({block:'center'});
             return 'again';
-          },{sel:SEL,ctrl:CTRL,k:k}).catch(()=>null);
+          },[el,{ctrl:CTRL}]).catch(()=>null);
           if(st===null) break;
           if(st!=='again'){ ready=true; nm=st; break; }
           await p.waitForTimeout(110);
         }
-        if(!ready) continue;
+        if(!ready){ await hv.dispose(); continue; }
         seen++;
-        const m=await p.evaluate(function(a){
-          const e=document.querySelectorAll(a.sel)[a.k];
+        const m=await p.evaluate(function(z){ const e=z[0], a=z[1];
           if(!e||!e.offsetParent) return null;
           const b=e.getBoundingClientRect();
           const cx=b.left+b.width/2, cy=b.top+b.height/2;
@@ -97,7 +103,8 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
           };
           const d=21;
           return {h:Math.round(b.height),w:Math.round(b.width),mid:mine(cy),up:mine(cy-d),dn:mine(cy+d),cl:(e.className||'').toString().slice(0,24)};
-        },{sel:SEL,ctrl:CTRL,k:k}).catch(()=>null);
+        },[el,{ctrl:CTRL}]).catch(()=>null);
+        await hv.dispose();
         if(!m) continue;
         measured++;
         if(!m.mid||!m.up||!m.dn) bad.push(v+' '+m.w+'x'+m.h+' '+(m.mid?1:0)+(m.up?1:0)+(m.dn?1:0)+' '+nm+' ['+m.cl+']');
