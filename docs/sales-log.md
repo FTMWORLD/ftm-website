@@ -2549,3 +2549,20 @@ Why it is worth a run: every visitor from a social link lands on that screen, on
 end on the one red button is the cheapest possible way to lose them. How it will be measured: sign-ups
 from phone sources (ig/fb/tt) against the fortnight before. Test: `.github/tests/float-clear.js`.
 Detail in HANDOFF.md 00B7.
+
+## 26 December 2026, morning - the test was wrong, not the site
+
+What: last night's check demanded that no floating circle ever overlap any button. CI failed on it, and
+the fix I reached for first (make every circle dodge, every frame) was worse: 523 ms of blocking work
+while scrolling, and the circles became untappable. Reverted. The site keeps exactly last night's change;
+the check now asks what actually matters - a call to action must be whole on the first screen, and
+everywhere else must keep its middle and three quarters of its width.
+
+Why: a rule that can only be satisfied by deleting our own search, support and sound buttons is not a
+rule worth keeping, and shipping it cost a red build and an hour.
+
+How measured: the check parks every call to action where the circles live rather than scrolling past in
+steps, so it answers the same on any machine - that is what reproduced the GitHub failure here. Verified
+both ways: red on the code from before last night (the hero button taken at its middle), green now.
+Scroll cost back to 0 ms.
+

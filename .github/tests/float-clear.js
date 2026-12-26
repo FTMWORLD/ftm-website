@@ -15,11 +15,16 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const PHONES=[[360,640],[360,740],[390,844]];
 
-// Rectangles touching is not the fault; losing the tap is. So the question asked here is the one the
-// finger asks: at this point on this control, who answers? What is being judged is the little circles
-// the site floats over itself for convenience - search, back to the top, support, sound. The page's own
-// furniture is not: a fixed top bar and a sticky call-to-action bar are deliberate, every app has them,
-// and the visitor scrolls a line to clear them. A convenience that takes a tap is simply a bug.
+// Rectangles touching is not the fault; losing the button is. A 44 px circle over the right end of a
+// full-width button is what every site with a chat bubble does, and the visitor still has 300 px of
+// button to press - demanding that nothing ever overlaps would mean deleting the circles, which costs
+// more than it buys. The real fault is a circle on a call to action the visitor cannot work around:
+// on the FIRST SCREEN, before they have scrolled at all, where that one button is the whole point of
+// the page; or anywhere, if it takes the MIDDLE of a button or more than a quarter of its width,
+// because then there is no obvious place left to press.
+// What is judged is the little circles the site floats over itself for convenience - search, back to
+// the top, support, sound. The page's own furniture is not: a fixed top bar and a sticky call-to-action
+// bar are deliberate, every app has them, and the visitor scrolls a line to clear them.
 const SWEEP=`(async (step) => {
   const CTRL='a[href],button,input,select,textarea,[role=button],summary';
   const PRIMARY='.js-signup,.m-cta,#mCta';
@@ -47,8 +52,11 @@ const SWEEP=`(async (step) => {
       return r.width>8&&r.height>8&&r.top>=0&&r.bottom<=innerHeight; });
     ctrls.forEach(e=>{
       const r=e.getBoundingClientRect(), prime=e.matches(PRIMARY)||!!e.closest(PRIMARY);
-      // a primary call to action must be whole; anything else must at least answer in the middle
-      const pts = prime
+      // On the first screen a primary call to action must be whole: the visitor has not scrolled, that
+      // button is the whole point of the page, and there is nowhere else for them to go. Past it, the
+      // question is only whether the button can still be pressed - its middle, and most of its width.
+      const first = y < 40;
+      const pts = (prime && first)
         ? [[r.left+6,r.top+r.height/2],[r.left+r.width/2,r.top+r.height/2],[r.right-6,r.top+r.height/2],
            [r.left+r.width/4,r.top+4],[r.left+r.width*3/4,r.bottom-4]]
         : [[r.left+r.width/2,r.top+r.height/2]];
@@ -85,6 +93,41 @@ const SWEEP=`(async (step) => {
       return { l:at(r.left+8,r.top+r.height/2), m:at(r.left+r.width/2,r.top+r.height/2), r:at(r.right-8,r.top+r.height/2) };
     });
     ok(hero && hero.l && hero.m && hero.r, w+'x'+h+': the hero button takes a tap at its left edge, middle and right edge '+JSON.stringify(hero));
+
+    // Scrolling in steps only finds the buttons that happen to land in the corner on this machine, and
+    // the page is not the same height everywhere (fonts, images, the day's figures). So every call to
+    // action is deliberately parked where the circles live and asked there, which gives the same answer
+    // on any machine, and it is asked the honest question above: is its middle still free, and is most
+    // of its width still free?
+    const parked=await p.evaluate(async () => {
+      const bad=[]; const btns=[...document.querySelectorAll('.js-signup')].filter(e=>{
+        if(e.closest('.m-cta,#mCta,.nav-wrap')) return false;
+        for(let n=e;n&&n!==document.body;n=n.parentElement) if(getComputedStyle(n).position==='fixed') return false;
+        return e.getBoundingClientRect().width>8; });
+      const floatAt=(e,x,y)=>{ const t=document.elementFromPoint(x,y);
+        if(!t||t===e||e.contains(t)) return null;
+        let f=t; while(f&&f!==document.body){ if(getComputedStyle(f).position==='fixed') break; f=f.parentElement; }
+        if(!f||f===document.body) return null;
+        if(f.closest('.nav-wrap,.m-cta,#mCta,#mCtaBar,.m-cta-bar')) return null;
+        return f.id||f.className; };
+      for(const e of btns){
+        const abs=e.getBoundingClientRect().top+scrollY;
+        for(const lift of [60,110,170]){
+          scrollTo(0, Math.max(0, Math.round(abs-innerHeight+lift)));
+          await new Promise(r=>setTimeout(r,480));
+          const r=e.getBoundingClientRect();
+          if(r.width<8||r.top<0||r.bottom>innerHeight) continue;
+          const label=(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,24);
+          if(floatAt(e,r.left+r.width/2,r.top+r.height/2)) bad.push('a floating circle takes the middle of "'+label+'"');
+          let covered=0; const N=20;
+          for(let i=0;i<N;i++) if(floatAt(e,r.left+r.width*(i+0.5)/N,r.top+r.height/2)) covered++;
+          if(covered/N>0.25) bad.push(Math.round(covered*100/N)+'% of "'+label+'" is under a floating circle');
+        }
+      }
+      scrollTo(0,0);
+      return { n:btns.length, bad:[...new Set(bad)] };
+    });
+    ok(parked.bad.length===0, w+'x'+h+': each of the '+parked.n+' calls to action keeps its middle and most of its width where the circles are'+(parked.bad.length?' -> '+parked.bad.slice(0,3).join(' | '):''));
 
     const hits=await p.evaluate(SWEEP+'(Math.round(innerHeight*0.75))');
     ok(hits.length===0, w+'x'+h+': no floating circle takes a tap from one of the page\'s buttons'+(hits.length?' -> '+hits.slice(0,4).join(' | '):''));

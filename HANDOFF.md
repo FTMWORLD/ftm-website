@@ -2393,3 +2393,36 @@ who answers? - rather than comparing rectangles, because a sticky bar sitting be
 carries is the design, not a bug. The page's own furniture (the fixed top bar, the sticky call-to-action
 bar) is excluded for the same reason; what is judged is the convenience circles. Verified against the
 old search.js: it reports the hero button's left edge dead and names the thief.
+
+## 00B8 The rule I wrote last night was wrong, and CI said so (26 December 2026)
+
+00B7 shipped with a test demanding that NO floating circle overlap ANY control at ANY scroll position.
+It passed here and failed on GitHub: at 390x844 the sound circle, bottom right, sat on a full-width
+"Create your account" button.
+
+My first answer was to make all three floating clusters dodge: hide whichever one sat on a control, on
+every scroll frame. That was worse, and the suite caught it - three tests red:
+- `view-speed`: 523 ms of blocking work while scrolling (limit 150). The dodge hit-tested 3 clusters x
+  25 points on every frame.
+- `site-sound`, `search-anywhere`: TimeoutError. A hidden circle is `pointer-events:none`, so the
+  buttons could no longer be used at all. I had made the circles unusable to stop them being in the way.
+
+The rule itself was the fault. A 44 px circle over the right end of a full-width button is what every
+site with a chat bubble does, and the visitor still has 300 px of button. Demanding zero overlap can
+only be satisfied by deleting the circles, which costs more than it buys. What was genuinely wrong in
+00B7 was narrower and still is: the search circle covered a FIFTH of the hero's call to action on the
+FIRST SCREEN, before the visitor has scrolled, where that one button is the whole point of the page and
+there is nowhere else to go.
+
+So the site keeps exactly the 00B7 fix (on a phone the search circle waits until the visitor is past the
+hero, and it rides above the sticky button) and nothing more. The test now asks the honest question:
+- on the first screen, a primary call to action must be whole;
+- anywhere else, a button must keep its MIDDLE and at least three quarters of its WIDTH.
+
+It also parks every call to action in the corner where the circles live instead of scrolling past in
+steps of three quarters of a screen, because which buttons land there depends on the page's exact height,
+which is not the same on two machines. That is what made it pass here and fail on GitHub. Checked both
+ways: red on the pre-00B7 code (4 broken, the hero button taken at its middle), green on the shipped code.
+
+Test: `.github/tests/float-clear.js`.
+
