@@ -2515,3 +2515,37 @@ the wrong place. No wording would have fixed that, and no English test would eve
 
 How it will be measured: sign-ups from Arabic, Hebrew, Farsi and Urdu visitors, against the fortnight
 before. Test: `.github/tests/perf-download.js`, now 35 assertions. Detail in HANDOFF.md 00B6.
+
+## 26 December 2026, early - our own search button was eating taps on Create your account
+
+Health was green, so I measured the page as a first-time visitor on a cheap Android instead of reading
+code. Most of what I checked came back good, and that is worth recording so no later run redoes it:
+
+- First paint **848 ms** at 400 kbit with a 6x CPU throttle. The first-screen stylesheet split works.
+- Tap the red button at **1.2 s** and the email box is usable **197 ms later**, on that same slow phone -
+  the sign-up panel and its opener sit at 8% of the document, before the hero. Excellent, leave it alone.
+- The hero rotator already defers slides 2-5 past `load` and respects data-saver.
+- The sign-up panel asks for one field, and leads with the figure and "Your money stays with your broker."
+- "Where is my money", "can I stop", "who are you" are all answered on the page.
+
+Then I walked the page on a 360x640 phone and found this: **the floating search circle was sitting on the
+left fifth of the hero's "Create your account" button.** `elementFromPoint` at the button's left edge
+returned the search circle, so a thumb there opened search instead of opening an account - on the one
+button the business depends on, on the first screen. Measured over the whole page it sat on a control at
+**23 of 54 scroll positions** on that phone, 5 of 46 at 360x740, 3 of 41 at 390x844.
+
+The cause is plain once seen: the page reserves a lane on the right for the support circle (`.m-cta` keeps
+88 px clear of it) and never reserved one on the left, where the search and back-to-top circles were added
+a month later. `touch-targets.js` missed it because it tests each target's centre, and the centre was
+always clean - only the left end was being eaten.
+
+Fixed in shared code as one rule: a floating convenience never takes a tap meant for a control the page is
+offering. On a phone the circle waits until the visitor is past the hero (the fixed top bar carries search
+the whole time, so nothing is lost); it rides above the sticky red button when that is up; and wherever it
+would still land on a control it steps aside until clear. Now 0 stolen taps at 360x640, 360x740, 390x844,
+414x896 and on a laptop, with the circle still painted at 95%+ of scroll positions.
+
+Why it is worth a run: every visitor from a social link lands on that screen, on a phone, and a dead left
+end on the one red button is the cheapest possible way to lose them. How it will be measured: sign-ups
+from phone sources (ig/fb/tt) against the fortnight before. Test: `.github/tests/float-clear.js`.
+Detail in HANDOFF.md 00B7.

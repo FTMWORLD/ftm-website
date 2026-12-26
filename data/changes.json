@@ -1554,5 +1554,9 @@
   {
     "date": "2026-12-26",
     "text": "In Arabic, Hebrew, Farsi and Urdu the figures on the trust engine now read correctly: every chart label sits inside its chart, and a minus or plus sign always stays with its number."
+  },
+  {
+    "date": "2026-12-26",
+    "text": "On a phone the Create your account button on the first screen now takes a tap anywhere along it: the floating search circle used to sit on its left end, and it now waits until you are past the first screen and steps aside wherever it would cover a button."
   }
 ]

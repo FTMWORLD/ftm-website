@@ -2344,3 +2344,52 @@ legal pages too, wherever a figure sits in a right-to-left sentence.
 Test: `.github/tests/perf-download.js`, extended to 35 assertions - the four right-to-left languages,
 no label outside its chart, no signed figure broken apart, no invisible marks in the file, and the
 Arabic file reconciling to the published figure.
+
+## 00B7 The search circle was taking taps meant for Create your account (26 December 2026)
+
+Found by walking the home page as a visitor on a cheap Android rather than by reading the code.
+
+**What was wrong.** `.srch-corner` (search.js) is pinned `position:fixed; inset-inline-start:16px;
+bottom:20px; z-index:88`. The page's own sticky red button, `.m-cta`, is `left:16px; right:88px` - it
+reserves 88 px on the RIGHT for the support and sound circles, because that cluster was there first.
+Nothing was ever reserved on the LEFT, where the search and back-to-top circles were added later
+(21-22 December). So the left corner had no lane, and on a phone it landed on whatever was there.
+
+Measured at three phone sizes, at half-screen steps down the whole page:
+
+| | search circle over a control |
+|---|---|
+| 360x640 | **23 of 54 stops**, including scroll 0 |
+| 360x740 | 5 of 46 |
+| 390x844 | 3 of 41, including scroll 0 |
+
+At 360x640 it covered **19% of the hero's "Create your account" button**, at its left end, on the first
+screen a visitor ever sees. `elementFromPoint` at the button's left edge returned the search circle: a
+thumb there opened search instead of opening an account.
+
+**Why no test caught it.** `touch-targets.js` checks each target's CENTRE (and a 12 px reach). The
+centre was always clean; only the left end was stolen. A test that samples one point per control cannot
+see a corner being eaten.
+
+**The fix, three rules in one idea - a floating convenience never takes a tap meant for a control the
+page is offering.** All in search.js:
+1. On a phone the first screen belongs to one thing, so the corner's search circle waits until the
+   visitor is past the hero (`y > 600`, the line the back-to-top arrow already used). Nothing is lost:
+   the top bar is `position:fixed` and carries its own search at every moment, and the menu carries
+   "Search FTM". A laptop is untouched - the circle is there from the first screen as before.
+2. When the page's sticky red button is up, the corner rides above it
+   (`body:has(.m-cta.on) .srch-corner{bottom:calc(112px + safe-area)}`).
+3. Lifting alone only moves the problem up the page, where there are buttons too, so the corner also
+   reads what is beneath it each scroll frame (nine sample points, `elementsFromPoint`) and steps aside
+   when it would land on a control. It keeps its box while away - only the paint and the taps go
+   (`opacity:0;pointer-events:none`) - so what it reads next frame is the page and never its own state,
+   which is what stops it flickering between two answers.
+
+**After:** 0 stolen taps at 360x640, 360x740, 390x844, 414x896 and on a laptop, with the corner still
+painted at 95%+ of scroll positions, so back-to-top is still there when it is wanted.
+
+Test: `.github/tests/float-clear.js`. It asks the question a finger asks - at this point on this control,
+who answers? - rather than comparing rectangles, because a sticky bar sitting behind the button it
+carries is the design, not a bug. The page's own furniture (the fixed top bar, the sticky call-to-action
+bar) is excluded for the same reason; what is judged is the convenience circles. Verified against the
+old search.js: it reports the hero button's left edge dead and names the thief.

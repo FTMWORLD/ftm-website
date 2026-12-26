@@ -348,7 +348,13 @@
     if (D.getElementById('srchTop')) return;
     var css = D.createElement('style');
     css.textContent =
-      '.srch-corner{position:fixed;inset-inline-start:16px;bottom:20px;z-index:88;display:flex;flex-direction:column;align-items:flex-start;gap:10px}' +
+      '.srch-corner{position:fixed;inset-inline-start:16px;bottom:20px;z-index:88;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:bottom .3s ease}' +
+      /* The page reserves a lane on the right for the support circle (.m-cta keeps 88px clear of it)
+         but nothing was reserved on the left, where this corner was added later. So the corner sat on
+         the page's own sticky red button. A floating convenience never sits on a control the page is
+         offering: when that button is up, the corner rides above it. */
+      'body:has(.m-cta.on) .srch-corner{bottom:calc(112px + env(safe-area-inset-bottom,0px))}' +
+      '.srch-corner.clear{opacity:0;pointer-events:none}' +
       'body:has(.mobile-menu.open) .srch-corner,body:has(.pk-sheet:not([hidden])) .srch-corner{display:none}' +
       '.srch-corner button{border:1px solid rgba(255,255,255,.18);background:#152a7a;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(5,10,35,.7);transition:transform .18s,opacity .25s,background .18s}' +
       '.srch-corner button:hover{background:#1e3a9e;transform:translateY(-2px)}' +
@@ -357,6 +363,13 @@
       '.js-top.on{opacity:1;transform:none;pointer-events:auto}' +
       '.srch-corner .js-search{width:46px;height:46px;border-color:rgba(212,175,55,.5);background:#0B1440;color:#D4AF37}' +
       '.srch-corner .js-search:hover{background:#152a7a;color:#E3B62F}' +
+      /* On a phone the first screen belongs to one thing: Create your account. This circle was sitting
+         on its left end (a fifth of the button on a 360x640 phone), so a finger there opened search
+         instead of the account. Nothing is lost by waiting: the top bar is fixed and carries its own
+         search at every moment, and the menu carries Search FTM. The corner joins once the visitor is
+         past the hero, on the same line the back-to-top arrow already uses. */
+      '@media (max-width:820px){.srch-corner .js-search{opacity:0;transform:translateY(10px);pointer-events:none}'
+        + '.srch-corner.on .js-search{opacity:1;transform:none;pointer-events:auto}}' +
       '.srch-found{animation:srchRing 2.4s ease-out}' +
       '@keyframes srchRing{0%,70%{box-shadow:0 0 0 3px rgba(212,175,55,.55)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}' +
       '@media (max-width:520px){.srch-corner{gap:8px}.srch-corner .js-search{width:42px;height:42px}.js-top{width:38px;height:38px}}' +
@@ -369,13 +382,42 @@
       '<button type="button" class="js-search" aria-label="' + esc(tr('Search FTM')) + '" title="' + esc(tr('Search FTM')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>';
     D.body.appendChild(box);
     var up = D.getElementById('srchTop'), ticking = false;
+    /* Riding above the sticky button is not enough on its own: higher up the page there are buttons
+       too, and a long page has one almost everywhere. So the corner also looks at what is beneath it
+       and steps aside, which is the whole rule in one place - a floating convenience never takes a tap
+       meant for something the page is offering. It keeps its box while it is away (only the paint and
+       the taps go), so what it reads next frame is the page, never its own state, and it cannot
+       flicker between two answers. */
+    var CTRL = 'a[href],button,input,select,textarea,[role=button],summary';
+    function sitsOnAControl() {
+      var b = box.getBoundingClientRect();
+      if (b.width < 4 || b.height < 4) return false;
+      for (var i = 1; i <= 3; i++) {
+        for (var j = 1; j <= 3; j++) {
+          var x = b.left + b.width * i / 4, y2 = b.top + b.height * j / 4;
+          var stack = D.elementsFromPoint(x, y2), k;
+          for (k = 0; k < stack.length; k++) {
+            var e = stack[k];
+            if (e === box || box.contains(e)) continue;
+            var c = e.closest && e.closest(CTRL);
+            if (c && c.getBoundingClientRect().width > 8) return true;
+            break;
+          }
+        }
+      }
+      return false;
+    }
     function spy() {
       ticking = false;
       var app = D.getElementById('appView'), body = app && !app.hidden ? app.querySelector('.app-body') : null;
       var y = Math.max(W.pageYOffset || 0, body ? body.scrollTop : 0);
-      up.classList.toggle('on', y > 600);
+      var past = y > 600;
+      up.classList.toggle('on', past);
+      box.classList.toggle('on', past);
+      box.classList.toggle('clear', sitsOnAControl());
     }
     W.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    W.addEventListener('resize', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     D.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, true);
     spy();
   }
