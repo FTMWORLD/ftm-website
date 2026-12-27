@@ -325,3 +325,6 @@ yet that you are happy with them.
 - ⬜ **Pay ElevenLabs.** This is now costing posts, not just quality: the evening trust-engine video at 18:12
   did not go out on 25, 26 or 27 December, because every one of our videos needs Jon's voice and the account
   answers "payment required". The stories still go out (they carry no voice). Nothing else unblocks this.
+- ✅ **Tomorrow's five stories are scheduled (27 December, evening).** 08:00, 10:30, 12:00, 15:30 and 20:30 on
+  Instagram and Facebook. The two feed videos (09:30 and 18:12) are NOT scheduled, because they need Jon's
+  voice. Nothing for you to do beyond the ElevenLabs invoice above.

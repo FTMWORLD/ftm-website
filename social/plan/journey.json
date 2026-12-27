@@ -5348,5 +5348,11 @@
    "#FTMWealthNation"
   ],
   "brief": "social/briefs/2026-12-28-0930.md"
+ },
+ "2026-12-28-stories": {
+  "audience": "story viewers",
+  "angle": "08:00 the NBS November inflation reading; 10:30 48 of 48 three-year stretches in profit; 12:00 a myth; 15:30 gold's 51% share of the total profit; 20:30 a POV",
+  "format": "5 x 15 s story, Instagram and Facebook",
+  "note": "the fact rotation was fixed today: the day now takes the next PAIR of facts, so two days running cannot share a figure (stories.py). Before this, 28 Dec would have repeated 27 Dec's +51.6%."
  }
 }
