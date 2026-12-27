@@ -7,13 +7,17 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
-- ⬜ **NEW, URGENT: pay the ElevenLabs invoice (25 Dec 2026; still open on 27 Dec).** Every FTM video is spoken
-  by Jon through ElevenLabs, and the account is refusing every request: "Your subscription has a failed or
-  incomplete payment. Complete the latest invoice to continue usage." So NO video with a voice can be made at
-  all. THREE DAYS of 09:30 videos, 18:12 videos and 20:30 TikTok clips are now lost, and Saturday's weekly
-  result with them. Telegram has had nothing since 25 December. The daily stories still go out, because they
-  are figures, text and music and need no voice: Sunday's five are built and scheduled. Go to elevenlabs.io,
-  Billing, and pay the open invoice; tell me when it is done and I build and schedule the videos within the hour.
+- ⬜ **NEW, URGENT: pay the ElevenLabs invoice (25 Dec 2026; checked again at 00:01 on 28 Dec, still refusing).**
+  Every FTM video is spoken by Jon through ElevenLabs, and the account answers every request with "Your
+  subscription has a failed or incomplete payment. Complete the latest invoice to continue usage." So NO video
+  with a voice can be made at all. What that has cost, exactly: the last video went out on 25 December, and
+  Friday 26, Saturday 27 and Monday 28 December each lose their 09:30 video, their 18:12 video and their 20:30
+  TikTok clip - NINE posts - plus Saturday's weekly result. Telegram and the FTM Community feed have had nothing
+  since 25 December, because both carry the feed videos. The daily stories DO still go out, because they are
+  figures, text and music and need no voice: Monday's five are built and scheduled for 08:00, 10:30, 12:00,
+  15:30 and 20:30 on Instagram and Facebook. Monday's 09:30 script and its six image prompts are written and
+  waiting. Go to elevenlabs.io, Billing, and pay the open invoice; tell me when it is done and I build and
+  schedule the videos within the hour.
 - ⬜ **NEW: top up the Runway credits (24 Dec 2026).** Two credits are left, so tomorrow's three videos were
   built with our own animation over your earlier ChatGPT photos. They are good, but no new moving shot can be
   made until the developer credits are topped up: runway.com, Settings, Billing.
