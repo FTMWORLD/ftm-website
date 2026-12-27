@@ -311,7 +311,7 @@
   })();
   (function pkInit(){
     var P=window.FTM&&window.FTM.pk, T=$('pkToast'); if(!T && document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',pkInit); return; } if(!P||!T) return;
-    var msg=$('pkMsg'), yes=$('pkYes'), no=$('pkNo'), offB=$('pkOff'), offered=false;
+    var msg=$('pkToastMsg'), yes=$('pkYes'), no=$('pkNo'), offB=$('pkOff'), offered=false;
     function show(m,mode){ if(mode==='offer'){ yes.disabled=true; P.prepRegister().then(function(){ yes.disabled=false; },function(){ yes.disabled=false; }); } msg.textContent=tr(m); yes.hidden=mode!=='offer'; no.hidden=false; no.textContent=tr(mode==='offer'?'Not now':'Close'); offB.hidden=mode!=='on'; T.hidden=false; requestAnimationFrame(function(){ T.classList.add('in'); }); }
     function hide(){ T.classList.remove('in'); setTimeout(function(){ T.hidden=true; },250); }
     no.addEventListener('click',function(){ if(!yes.hidden){ try{ localStorage.setItem('ftm_pk_no',String(Date.now())); }catch(e){} } hide(); });

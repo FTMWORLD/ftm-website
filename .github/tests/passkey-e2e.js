@@ -35,10 +35,10 @@ for(const [n,opt] of [['laptop',{viewport:{width:1280,height:900}}],['phone',{vi
   // turn on Face ID from the menu prompt: Turn on waits until it is ready, then goes straight to Face ID
   await p.evaluate(()=>{ FTM.session={email:'pk@ftm.com',products:['auto'],name:'PK'}; return FTM.loadLive().then(()=>FTM.openArea('auto')); }); await p.waitForTimeout(1500);
   await p.evaluate(()=>{ const b=document.querySelector('.um-pk'); b.dispatchEvent(new MouseEvent('click',{bubbles:true})); });
-  await p.waitForFunction(()=>{ const y=document.getElementById('pkYes'); return y&&!y.hidden&&!y.disabled; },null,{timeout:8000}).catch(()=>{}); if(process.env.DBG) console.log('DBG',await p.evaluate(()=>({t:document.getElementById('pkToast').hidden,y:document.getElementById('pkYes').hidden,d:document.getElementById('pkYes').disabled,m:document.getElementById('pkMsg').textContent,on:FTM.pk.isOn(),um:document.querySelectorAll('.um-pk').length})));
+  await p.waitForFunction(()=>{ const y=document.getElementById('pkYes'); return y&&!y.hidden&&!y.disabled; },null,{timeout:8000}).catch(()=>{}); if(process.env.DBG) console.log('DBG',await p.evaluate(()=>({t:document.getElementById('pkToast').hidden,y:document.getElementById('pkYes').hidden,d:document.getElementById('pkYes').disabled,m:document.getElementById('pkToastMsg').textContent,on:FTM.pk.isOn(),um:document.querySelectorAll('.um-pk').length})));
   await p.evaluate(()=>{ window.__f=0; window.__calls=[]; }); await p.click('#pkYes');
-  await p.waitForFunction(()=>/is on for this device/.test(document.getElementById('pkMsg').textContent),null,{timeout:10000}).catch(()=>{});
-  await p.evaluate(()=>{ window.__regR=/is on for this device/.test(document.getElementById('pkMsg').textContent)?'ok':'msg: '+document.getElementById('pkMsg').textContent; });
+  await p.waitForFunction(()=>/is on for this device/.test(document.getElementById('pkToastMsg').textContent),null,{timeout:10000}).catch(()=>{});
+  await p.evaluate(()=>{ window.__regR=/is on for this device/.test(document.getElementById('pkToastMsg').textContent)?'ok':'msg: '+document.getElementById('pkToastMsg').textContent; });
   let r=await p.evaluate(()=>({reg:window.__regR,calls:window.__calls.slice()}));
   ok(r.reg==='ok' && (U.app_metadata.passkeys||[]).length===1, n+': turning on Face ID stores a passkey for this person ('+r.reg+')');
   ok(r.calls[0] && r.calls[0][0]==='create' && r.calls[0][1]===0, n+': tapping Turn on starts Face ID within the tap itself (what Safari requires)');
