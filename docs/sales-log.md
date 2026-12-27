@@ -2693,6 +2693,40 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 27 December 2026, afternoon - every visitor was asking FTM the same question twice
+
+**What was wrong.** `/api/v1/site` carries the owner's Technicals settings: the words he has changed and
+the day's music. Two scripts want it on every page load - `ftm-app.js` reads `j.words`, `sound.js` reads
+`j.music` - and each fetched it for itself. Seen in the waterfall of the live home page on a throttled
+phone: `site?page=home` twice, one millisecond apart. Every visitor, on every page, paid for two round
+trips and FTM paid for two server reads where one would do.
+
+**The fix, in one place.** `window.FTMSite(page)` in live.js asks once per page key and hands the same
+promise to every caller; both callers now go through it and keep a direct fetch only as a fallback if
+live.js never arrived. A failed read is not kept, so a later caller can still try. The key is the page
+('home', 'app', 'other'), which is exactly what makes sound.js ask again when the visitor opens or leaves
+the client area - a different key is a different question, so that behaviour is unchanged.
+
+**Measured.** Home, trust engine, terms and privacy: 2 requests each before, 1 each after. On a Lagos
+connection with 150 ms of latency that is a round trip saved on every page a visitor opens, and half the
+invocations of that function on our side.
+
+**How it was checked.** `.github/tests/site-once.js` (22 assertions, phone and laptop): the page asks
+once, asking twice for the same page returns the same answer rather than a second request, the client
+area is still its own question, and every page serves the new live.js and sound.js. Against the previous
+code the same test reports "asks for the site document once (2 times)", so it cannot pass by accident.
+site-sound, day-music, technicals, app-script and dates-live all still pass.
+
+**Not added to data/changes.json:** a saved round trip is not something a customer can point at, and that
+file is the record the Monthly Letter is written from.
+
+**Nothing else was worth changing this run, and that is the finding.** The live home page on a simulated
+cheap phone at 1.6 Mbps: first paint 1,140 ms, 453 ms of blocked main thread, longest task 206 ms, three
+number-formatter calls in the whole load. It is healthy. The 220 kB prefetch of the trust engine looked
+wasteful until I read the code: it is already skipped outright on `saveData` and on 2g/3g, so the cheap
+phone this loop is meant to serve never downloads it. The four changes with the biggest remaining effect
+on sign-ups are all at the top of this file waiting on the owner, and have been for days.
+
 ## 27 December 2026 - the trust engine built a number formatter for every number it wrote
 
 **What.** `pct`, `usd` and the promo `fmt` in performance.html called

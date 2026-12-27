@@ -1,3 +1,21 @@
+/* One reader for the site document (api/v1/site), which carries the owner's Technicals settings:
+   the words he has changed and the day's music. Two scripts want it on every page load - ftm-app.js
+   reads j.words, sound.js reads j.music - and until 27 December 2026 each fetched it for itself, so
+   every visitor paid for the same request twice. The answer is asked for once per page key and the
+   same promise is handed to both. A failed read is not kept, so a later caller can try again. The
+   key is the page ('home', 'app', 'other'), which is what makes sound.js ask again when the visitor
+   opens or leaves the client area: a different key is a different question. */
+window.FTMSite = (function(){
+  var P = {};
+  return function(page){
+    var k = String(page || 'home');
+    if(!P[k]) P[k] = fetch('/api/v1/site?page=' + encodeURIComponent(k))
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .catch(function(){ delete P[k]; return null; });
+    return P[k];
+  };
+})();
+
 (function(){
   var Y=String(new Date().getFullYear()), SPOTS='footer,.risk,[data-now]';
   function fill(){ var l=document.querySelectorAll('[data-now="year"]'), i;

@@ -80,7 +80,7 @@
   var askedPage='';
   function wantPage(){ return inApp()?'app':(PAGE==='home'?'home':'other'); }
   function ask(){ var w=wantPage(); if(w===askedPage) return; askedPage=w;
-    fetch('/api/v1/site?page='+w).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j||!j.music) return; window.FTM_MUSIC=j.music; reload(j.music); }).catch(function(){ askedPage=''; }); }
+    (window.FTMSite?window.FTMSite(w):fetch('/api/v1/site?page='+w).then(function(r){ return r.ok?r.json():null; })).then(function(j){ if(!j||!j.music) return; window.FTM_MUSIC=j.music; reload(j.music); }).catch(function(){ askedPage=''; }); }
   function mount(){ label(); document.body.appendChild(b); place(); auto(); if(document.readyState==='complete') setTimeout(ask,0); else addEventListener('load',function(){ setTimeout(ask,0); }); }
   if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
   function reload(m){ if(m&&m.vol) VOL.site=Math.min(1,Math.max(.05,+m.vol||.5));

@@ -443,7 +443,8 @@
   window.FTM_I18N=I18NE;
   window.I18NE=I18NE;
   (function(){
-    var go=function(){ fetch('/api/v1/site?page='+(window.__ftmAppOpen?'app':'home')).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    var go=function(){ var pg=(window.__ftmAppOpen?'app':'home');
+      (window.FTMSite?window.FTMSite(pg):fetch('/api/v1/site?page='+pg).then(function(r){ return r.ok?r.json():null; })).then(function(j){
       if(!j) return;
       if(j.words&&Object.keys(j.words).length) try{ I18NE.words(j.words); }catch(e){}
     }).catch(function(){}); };
