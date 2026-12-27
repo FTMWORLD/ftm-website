@@ -4,6 +4,15 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
+6. **The only words permanently on a stranger's screen are "Log in" and "Activate FTM MACHINE".** The top bar
+   and the red bottom bar follow the visitor down all 21 screens of the home page, and those are the two labels
+   they carry. Neither speaks to somebody who has no account and has never heard of FTM: "Log in" is for people
+   who are already in, and you cannot activate a machine you have not bought. "Create your account" appears at
+   708 px and then not again for 3,025 px. The bottom bar is where almost every finance site puts the one thing
+   it wants a first-time visitor to do. Changing its words is a headline decision, so it waits for you: shall
+   the sticky bottom bar say "Create your account" for a visitor who is not signed in, and keep "Activate FTM
+   MACHINE" for one who is?
+
 5. **Our headline figures are gross of the subscription.** +132,410%, 95-183% a year and every month on the trust
    engine are the engine's results before the member pays for FTM MACHINE. On a small account the subscription is a
    real share of the year, and every serious house states returns "net of fees" (Man Group does it in every quarterly
@@ -2692,6 +2701,40 @@ live NodeList and looked each position up twice; the client area renders more of
 two looks could land on different elements. Red CI is not cosmetic here - it mails the owner "Run failed" and
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
+
+## 27 December 2026, night - two elements were answering to the same name
+
+**What was wrong.** An id names one element; `getElementById` returns whichever comes first and the second is
+unreachable, so what is written for it lands somewhere else. Two pairs were live on index.html. The Face ID
+toast's sentence and the FTM Community profile's "Message" button both answered to `pkMsg`, and the button
+comes first - so every Face ID message ftm-dash.js wrote ("Face ID login is on for this device.", "Face ID was
+cancelled. Tap Turn on to try again.") replaced the Message button's label, while the toast the member was
+reading kept its old sentence. And the FTM Community dialog said `aria-labelledby="ppTitle"`, which resolved to
+the plan picker's "Choose your plan" heading, so a member on a screen reader was told they had opened the plan
+picker.
+
+**Proved in a browser before fixing.** Two elements carry `pkMsg` (a BUTTON "Message" and a P "Log in faster
+next time with Face ID..."); `getElementById('pkMsg')` returns the BUTTON; the Community dialog is announced
+as "Choose your plan". Each now has its own name.
+
+**The passkey test was green on the broken behaviour** - it asserted on `getElementById('pkMsg')`, the same
+wrong element - so it now reads the toast, which is what a member actually sees.
+
+**How it cannot come back.** `.github/tests/unique-ids.js` reads the markup of index.html, performance.html,
+terms.html and privacy.html and holds that every id names one element and that every `aria-labelledby`,
+`aria-describedby`, `aria-controls` and `for` points at exactly one. Against the previous files it reports 6
+failures naming `ppTitle x2` and `pkMsg x2`. 232 CI tests, 0 failed.
+
+**Four ideas were measured and dropped this run, which is the other half of the work.** Loading the 57 kB
+Supabase library only when needed: it already downloads in parallel and finishes a full second before
+ftm-app.js, so deferring it saves nothing, and `FTM.auth.ready()` is read synchronously at parse time.
+Brotli instead of gzip on the critical script: the edge serves brotli at 147,391 bytes against gzip's 144,062,
+so visitors already get the smaller one. Minifying ftm-app.js (482 kB raw, 144 kB on the wire): that needs a
+build step this repository does not have, and the no-comments rule means the source is the artifact. More
+calls to action down the page: the top bar and a bottom bar both follow the visitor, so a way in is on screen
+at every scroll depth.
+
+**What that last measurement did show, and it is the owner's call: proposal 6 below.**
 
 ## 27 December 2026, afternoon - every visitor was asking FTM the same question twice
 
