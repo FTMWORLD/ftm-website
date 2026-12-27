@@ -43,16 +43,16 @@
  "2026-12-28": {
   "kicker": "Checked · 27 Dec",
   "hook": "Inflation fell. <b>Your basket did not.</b>",
-  "title": "Headline <b>13.92%</b>, food <b>17.94%</b>.",
+  "title": "Food is still up <b>17.94%</b>",
   "chips": [
-   "Lowest headline since September 2020",
+   "Headline 13.92%, lowest since September 2020",
    "Month on month 1.10%, up from 0.43%",
-   "Prices rose faster in November than October"
+   "The headline is a year. Your shopping is a month."
   ],
-  "src": "Source: Nigeria National Bureau of Statistics, November 2026 (reported by Tribune, Vanguard, Blueprint, Leadership and others) · verified 27 December 2026",
+  "src": "Nigeria National Bureau of Statistics · November 2026",
   "theme": "navy",
   "sound": "news",
-  "cta": "Every trade is on our website · link in bio",
+  "cta": "Every trade is on our website",
   "note": "For the 28 Dec 09:30 video. Use the dated NBS figures only; the cumulative 2020-to-2026 multiple is NOT usable (sources range 152.7% to 259.4% because the index was rebased in January 2025). Never say FTM beats inflation."
  }
 }

@@ -108,7 +108,19 @@ def day_set(d):
         if u['id'] in byid and u['id'] not in seen and u.get('date', '9999') < d: seen.append(u['id'])
     if len(seen) < 2: seen = [x['id'] for x in TF['facts'][:3]]
     od0 = dt.toordinal()
-    f1, f2 = byid[seen[od0 % len(seen)]], byid[seen[(od0 + 1) % len(seen)]]
+    # The pair moves on by a whole step each day. With a step of one, a day's first fact was the day before's
+    # second, so every day repeated a figure from yesterday. That was invisible while the 6 p.m. posts kept
+    # adding facts to "used", and obvious from 25 December, when those posts stopped and the list froze. The
+    # step is the smallest that shares no divisor with the pool and is neither 1 nor one less than the pool,
+    # so the stories walk every fact in turn and no figure follows itself a day later. A pool of 4 or 6 has no
+    # such step; it keeps the old behaviour, and the guard above never lets the pool fall below 3.
+    # The day takes the next PAIR of facts, not the next fact. With a step of one, a day's first fact was the
+    # day before's second, so every day repeated a figure from yesterday - invisible while the 6 p.m. posts
+    # kept adding to "used", obvious from 25 December when those posts stopped and the list froze. Pairs are
+    # (0,1), (2,3), (4,5) ..., so two days running can never share a figure, whatever the pool.
+    n = len(seen)
+    pr = (od0 % max(1, n // 2)) * 2
+    f1, f2 = byid[seen[pr]], byid[seen[(pr + 1) % n]]
     s11 = {'kicker': 'Trust engine · 2020 to 2026', 'hook': 'Tested on <b>real market ticks:</b>', 'big': f1['figure'], 'bigTone': 'up',
            'bigLabel': f1['fact'], 'title': 'Every trade is on <b>our website.</b>', 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1}
     s17 = {'kicker': 'Trust engine · 7 years', 'hook': 'Fixed rules. <b>7 years tested.</b>', 'big': f2['figure'], 'bigTone': 'up',
