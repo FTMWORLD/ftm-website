@@ -2800,3 +2800,22 @@ ftm-app.js is fingerprinted: `?v=bf4c398873` became `?v=f0906a20fe` in both plac
   fails only if more than three do. The real tap check is untouched. The other red run of that day
   (16:20) was `perf-download.js` timing out on a download; that was already fixed at its root by
   `b40bad37` at 18:01 the same day and has passed in every run since.
+
+## 00C14 - Why the 18:12 evening post stopped going out (27 December 2026)
+
+Two things have to be true for the daily 18:12 trust-engine fact post to appear, and both stopped being true:
+
+1. **The pre-scheduled run ended.** The autopilot of 3 December filled Metricool with 09:30 and 18:12 posts for
+   4 to 17 December only. From 18 December each day's 18:12 post has to be built and scheduled on the day.
+2. **Every FTM video needs Jon's voice, and the voice account is unpaid.** ElevenLabs answers HTTP 401
+   `payment_required`, so `buildvid.py` cannot render a single line. Stories are unaffected because they carry
+   no narration (their signature is the pre-rendered `social/videos/assets/signature.mp4`), which is why the
+   five daily stories keep going out while the two feed videos do not.
+
+Checked on 27 December with `getScheduledPosts` for 17:00-24:00 Berlin: the only posts in that window were the
+two 20:30 stories (Instagram and Facebook, both PENDING). No 18:12 post existed on any network, and the slot had
+already passed when the job's notification arrived. A late post is worse than none - it would break the one
+post per network per slot rule and land at a minute the rules reserve - so nothing was posted.
+
+This is not a code fault and there is nothing to fix in the repository. It is one unpaid invoice. It is on the
+owner's list twice now, with the cost named: three evening posts lost so far.

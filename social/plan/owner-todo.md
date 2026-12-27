@@ -318,3 +318,10 @@ yet that you are happy with them.
 - ⬜ **Send the six image prompts for Sunday 27 December to ChatGPT** and send me the six pictures: the
   prompts are in `social/briefs/2026-12-27-0930.md`, numbered 1 to 6, same woman in all six (a Lagos Sunday
   evening, a money promise for next year).
+- ⬜ **Send the six image prompts for Monday 28 December to ChatGPT** and send me the six pictures: the prompts
+  are in `social/briefs/2026-12-28-0930.md`, numbered 1 to 6, the same Lagos man in all six (a market at
+  opening time). The video says the inflation headline fell to its lowest in six years while food is still up
+  almost 18% - the official NBS November figures, checked against eight reports.
+- ⬜ **Pay ElevenLabs.** This is now costing posts, not just quality: the evening trust-engine video at 18:12
+  did not go out on 25, 26 or 27 December, because every one of our videos needs Jon's voice and the account
+  answers "payment required". The stories still go out (they carry no voice). Nothing else unblocks this.
