@@ -2710,3 +2710,44 @@ Not done, and the next real win on this page: perf-months.js is 2.67 MB raw and 
 keyed by month rather than held in [label, value] pairs, so this packer does not apply to it; it needs its
 own. It is lazy-loaded 300 ms after load, so it is not what a visitor waits for, but it is the largest file
 FTM serves.
+
+## 00C10 · The trust engine built fifteen thousand number formatters to draw one page (27 December 2026)
+
+Measured on a cheap phone (390 px, 1.6 Mbps, 4× CPU throttle), performance.html froze for about a
+second shortly after loading. The first guess was the data: perf-months.js is 2.67 MB and is fetched
+300 ms after load whether or not anyone opens a month. That guess was wrong, and the test that proved
+it is worth keeping: blocking the file outright changed total blocking time not at all (2438–2723 ms
+with it, 2526–3040 ms without). Parsing it is not what costs the time.
+
+A CPU profile pointed at the page's own small helpers instead: `pct` 7% of all samples, `css` 3%,
+`fmt` 2%, `usd` 2%. All three number helpers call `Number.prototype.toLocaleString(locale, options)`,
+and **every such call builds a fresh `Intl.NumberFormat` inside the browser**. Measured directly:
+118.67 µs a call that way against 2.63 µs with a formatter that is kept — 45× — and a real page load
+made **14,901 of them, costing 1,667 ms**. Attribution put 14,050 of those 14,901 on three lines.
+
+So three lines changed, plus a six-line helper (`NFC`, `nf(a,b)`) that builds one `Intl.NumberFormat`
+per language and digit count and reuses it, falling back to `toLocaleString` if `Intl` ever throws:
+
+- `usd` → `nf().format(...)`
+- `pct` → `nf(d).format(...)`
+- `fmt` (the promo figures) → `nf().format(...)`
+
+After: **719 calls, 68 ms** (was 14,901 / 1,667 ms). Total blocking **2438–2723 ms → 1693–1740 ms**,
+worst single task **~990 ms → ~565 ms**, consistent over three runs. Output is byte-identical: 3,825
+comparisons across all 51 languages, zero differences, which matters because `LOC()` appends
+`-u-nu-latn` and Arabic, Farsi, Hebrew, Urdu, Hindi, Bengali and Thai all had to come back the same.
+
+Test: `.github/tests/perf-formatters.js` — it pins both halves (the formatters are kept; a page load
+makes under 2,000 such calls) and fails on the old page with 5 BROKEN.
+
+Two things for whoever picks this up:
+
+- **`css()` is still 3% of samples**: it calls `getComputedStyle(document.documentElement)` on every
+  single call. Same shape of waste, not yet measured properly, not yet touched.
+- **A stale test server invalidated a measurement, and nearly a decision.** The scratch brotli server
+  caches compressed bodies in a `Map` at first read, so after editing a file every measurement was of
+  the old bytes. A packed perf-months.js (`var PM=JSON.parse('…')`, which cold-parses in 99 ms against
+  308 ms as an object literal) appeared to give nothing and was reverted on that reading. The revert
+  still stands on the blocking test above, which was fair because both of its arms were equally stale
+  — but the direct before/after was never honestly taken. Restart the server after every edit, and
+  re-measure that idea properly before dismissing it.

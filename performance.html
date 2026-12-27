@@ -1242,9 +1242,11 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 let SUF='';
 const $=id=>document.getElementById(id+SUF)||document.getElementById(id);
 const LOC=(function(){var c={};return function(){var l=(document.documentElement.getAttribute('lang')||'en').toLowerCase();if(c[l]!==undefined) return c[l];var t=l+'-u-nu-latn';try{(1).toLocaleString(t);}catch(e){t='en-US';}return (c[l]=t);};})();
-const usd=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString(LOC());
+const NFC={};
+const nf=(a,b)=>{const l=LOC(),k=l+'|'+(a===undefined?'':a)+'|'+(b===undefined?'':b);let f=NFC[k];if(f===undefined){const o=a===undefined?null:{minimumFractionDigits:a,maximumFractionDigits:b===undefined?a:b};try{f=o?new Intl.NumberFormat(l,o):new Intl.NumberFormat(l);}catch(e){f=null;}if(!f||typeof f.format!=='function')f={format:v=>o?Number(v).toLocaleString(l,o):Number(v).toLocaleString(l)};NFC[k]=f;}return f;};
+const usd=v=>(v<0?'-$':'$')+nf().format(Math.abs(Math.round(v)));
 const kfmt=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'k';
-const pct=(v,d=1)=>(v>0?'+':'')+Number(v).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const pct=(v,d=1)=>(v>0?'+':'')+nf(d).format(Number(v))+'%';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const wk=k=>{const y=+k.slice(0,4),w=+k.slice(6),j=new Date(Date.UTC(y,0,4)),d=(j.getUTCDay()+6)%7,m=new Date(j.getTime()+((w-1)*7-d)*864e5);return 'week of '+m.getUTCDate()+' '+MON[m.getUTCMonth()]+' '+y};
 let YEARS=6.77;
@@ -1713,7 +1715,7 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
 
 (function(){
   var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fmt=function(v){return '$'+Math.round(v).toLocaleString(LOC())};
+  var fmt=function(v){return '$'+nf().format(Math.round(v))};
   document.querySelectorAll('[data-promo]').forEach(function(box){
     var mk=box.dataset.promo,p=mk==='gold'?GS['100000'].g2:mk==='btc'?BS['100000'].g2:mk==='jpy'?PJ.g2:mk==='boom'?PX.g2:mk==='hk'?SHK['100000'].g2:mk==='all'?PA.g2:PU.g2,lbl='Growth',st=p.start||100000,wb=p.weekly_bal.map(function(w){return w[1]});
     var ys=p.yearly,best=ys.reduce(function(a,b){return b[1]>a[1]?b:a}),upY=ys.filter(function(y){return y[1]>0}).length;

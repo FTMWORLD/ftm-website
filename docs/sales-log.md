@@ -2693,6 +2693,32 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 27 December 2026 - the trust engine built a number formatter for every number it wrote
+
+**What.** `pct`, `usd` and the promo `fmt` in performance.html called
+`Number.prototype.toLocaleString(locale, options)`, which builds a fresh `Intl.NumberFormat` on every
+call. Three lines now take a formatter kept per language and digit count.
+
+**Why.** On a cheap phone (390 px, 1.6 Mbps, 4x CPU) the trust engine froze for about a second after
+loading. Profiling found the cost was not the data but these helpers: a real load made 14,901 such
+calls costing 1,667 ms, 14,050 of them on three lines. A kept formatter is 45x cheaper per call
+(2.63 us against 118.67 us).
+
+**How measured.** 14,901 calls / 1,667 ms -> 719 calls / 68 ms. Total blocking time 2438-2723 ms ->
+1693-1740 ms over three runs each; worst single task ~990 ms -> ~565 ms. Output identical in 3,825
+comparisons across all 51 languages. Guarded by .github/tests/perf-formatters.js.
+
+**Not done, and why.** Two leads found and deliberately left:
+- `css()` calls `getComputedStyle` per call and is still 3% of samples.
+- perf-months.js as `JSON.parse` of a string cold-parses in 99 ms against 308 ms as an object literal,
+  at the same compressed size. It was built, tested and then reverted because it showed no page-level
+  gain - but that reading came from a test server serving cached bytes, so it deserves an honest
+  re-measure rather than the conclusion recorded against it.
+
+**Checked and found healthy, so not changed.** The homepage first screen is complete at ~1.1 s on the
+same phone, and the hero "Create your account" button works from 480 ms, before window.FTM exists:
+the early-tap catcher in the head of index.html does its job and .github/tests/early-tap.js pins it.
+
 ## 27 December 2026, early - half of the trust engine's data was the same dates written twice over
 
 **What.** perf-data.js, the file every figure on performance.html is drawn from, was 1.44 MB raw and
