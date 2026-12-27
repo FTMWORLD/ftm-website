@@ -2672,3 +2672,41 @@ The test pins it both ways (.github/tests/perf-fonts.js): no subset for a script
 AND all 50 languages present at load in their own scripts, AND real Cyrillic for a Russian reader. Without
 those last two, the check could be satisfied by emptying the picker or by dropping the font declarations,
 which are both worse than the fault.
+
+### 00C9 · Half of perf-data.js was the same dates written out again (27 December 2026)
+
+The trust engine's data file was 1.44 MB raw and Vercel served 349 KB of it to every first visitor. 57%
+of those bytes - 822 KB - were date labels. weekly_bal, weekly_dd and weekly all walk the same calendar in
+every one of the 66 profiles, and each wrote its own copy of every label: 43,100 dates in one file.
+
+The first finding was about the compressor, not the data. Brotli at quality 11 takes that same file to
+133 KB, so Vercel's on-the-fly compression is leaving 216 KB on the table (and 152 KB on perf-months.js,
+79 KB on index.html). We cannot choose Vercel's compressor. Serving pre-compressed bytes through a
+function was considered and rejected: a function in front of the trust engine's data turns a page that is
+merely slow into a page that can be blank, and the brotli measurement shows exactly why the repetition
+costs so much - a weak compressor cannot see it. So the repetition was taken out of the source, where it
+helps whatever compressor runs.
+
+Each of the five date series now ships as [firstLabel, values] when its calendar has no gap, and
+[firstLabel, values, gaps] when it has, and a rehydrator at the top of the file puts the [label, value]
+pairs back on load. Nothing downstream changed: performance.html, perf-months.js and every test see the
+same structures they always saw. 1.44 MB -> 538 KB raw, and on a 1.6 Mbps phone at 4x CPU throttle, served
+compressed, 253 KB -> 158 KB transferred, download 1794 ms -> 1329 ms, DOMContentLoaded 4406 ms -> 4138 ms.
+
+Two things the work turned up. The HK50 weekly series are not sorted - they step backwards in places
+(2023-08-14 followed by 2023-08-07) - so the encoding carries signed gaps and reproduces them exactly
+rather than tidying them; that is data for FTM MACHINE to look at, not for the website to silently correct.
+And my own ISO-week arithmetic was wrong on the first attempt: the weeks-in-year value was reused across
+points instead of being recomputed per point, so any series crossing a 53-week year drifted by one week.
+The packer caught it because it refuses to write unless the file it produces, actually evaluated,
+deep-equals the data that went in. That check is the whole safety of this change and must stay.
+
+Run `node .github/tools/packperf.js` whenever FTM MACHINE delivers a new month and perf-data.js is
+regenerated; it is idempotent and reports what it saved. `.github/tests/perf-data-pack.js` fails until it
+has been run. One consumer had to change with it: headline-figures.js was JSON.parsing a text slice of the
+file, which is what its sibling perf-data.js test had already stopped doing - both now evaluate it in a vm.
+
+Not done, and the next real win on this page: perf-months.js is 2.67 MB raw and 278 KB from Vercel. It is
+keyed by month rather than held in [label, value] pairs, so this packer does not apply to it; it needs its
+own. It is lazy-loaded 300 ms after load, so it is not what a visitor waits for, but it is the largest file
+FTM serves.

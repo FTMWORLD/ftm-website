@@ -2693,6 +2693,37 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 27 December 2026, early - half of the trust engine's data was the same dates written twice over
+
+**What.** perf-data.js, the file every figure on performance.html is drawn from, was 1.44 MB raw and
+349 KB over the wire. 57% of it was date labels: weekly_bal, weekly_dd and weekly walk the same calendar in
+every one of the 66 profiles and each wrote out every label, 43,100 dates in one file. They now ship as a
+first label plus the values (plus signed gaps where the calendar has one), rehydrated into the same
+[label, value] pairs on load. New tool `.github/tools/packperf.js`, new test
+`.github/tests/perf-data-pack.js`.
+
+**Why.** Measured on a 1.6 Mbps phone at 4x CPU throttle, the trust engine's shell paints in under a second
+and then the visitor waits with no figures while this file arrives. It is the page a sceptic opens to decide
+whether FTM is real, so that wait is paid for in sign-ups. A side finding worth keeping: Vercel's on-the-fly
+brotli is weak. The same file at brotli q11 is 133 KB against Vercel's 349 KB, perf-months.js 126 KB against
+278 KB, index.html 206 KB against 285 KB. We cannot choose Vercel's compressor, and putting a function in
+front of the trust engine's data to serve pre-compressed bytes would turn a slow page into one that can be
+blank, so the fix was to remove the redundancy at the source, which helps whatever compressor runs.
+
+**How measured.** Median of 3 loads, served compressed as production serves it: transfer 253 KB -> 158 KB,
+download 1794 ms -> 1329 ms, DOMContentLoaded 4406 ms -> 4138 ms. Raw 1.44 MB -> 538 KB, so roughly half the
+JSON for a cheap phone to parse. Every headline figure unchanged and checked: +132,410%, 95-183%, 7 of 7,
++183% a year. The packer refuses to write unless the file it produces, evaluated, deep-equals the data that
+went in, and that check caught a real bug in my own ISO-week arithmetic before anything shipped.
+
+**Next on this page, not done.** perf-months.js is 2.67 MB raw, 278 KB from Vercel, the largest file FTM
+serves. It is keyed by month instead of held in pairs, so this packer does not apply; it needs its own. It
+is lazy-loaded 300 ms after load, so no visitor waits on it, which is why it was not done tonight.
+
+**For FTM MACHINE, not a website fault.** The HK50 weekly series are not in date order - 2023-08-14 is
+followed by 2023-08-07, and there are three such steps. The packing reproduces them exactly rather than
+tidying them. Worth a look at whichever export produces them.
+
 ## 27 December 2026 - the trust engine stopped paying for fonts nobody reads
 
 Measured the trust engine's waterfall on a 390 px phone instead of guessing at it: 716 KB gzipped in all,
