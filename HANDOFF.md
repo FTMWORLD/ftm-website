@@ -2641,3 +2641,34 @@ every real check stands as it was. tap-targets-app.js now reports 143 of 143 at 
 full suite is 225 of 225.
 
 General point for any test that walks a list of elements: an index is not an identity. Hold the element.
+
+### 00C8 · 133 KB of lettering nobody could read (27 December 2026)
+
+The trust engine downloaded four Inter files an English visitor never sees rendered: Cyrillic, Greek,
+Vietnamese and Latin-ext, 133 KB, at about 670 ms, straight into the window where perf-data.js is still
+arriving on a phone. Found by recording the request waterfall, not by reading the page.
+
+Cause: the language picker lists all 50 languages in their own scripts, so Русский, Ελληνικά, Tiếng Việt,
+Română and Čeština sit in the document from first paint. The browser needs a font to measure them even
+though they are inside a closed select, and Inter is self-hosted here in seven subsets, so it fetched four
+of them. terms.html and privacy.html carry the same picker and fetch nothing, because they self-host no
+Inter at all; the home page declares all seven and fetches none, because its picker holds no foreign names.
+So performance.html was the only page paying for this.
+
+Two wrong turns worth recording. The CSS is not the cause: removing text-overflow:ellipsis and lifting the
+98 px cap changed nothing, all four still came down. And filling the picker only when it is touched does
+work -- 0 subsets at rest, all 50 on the first pointer -- but Playwright's selectOption looks for the option
+element rather than the value, and timed out, which is the same thing assistive technology does when it
+enumerates a control before interacting with it. A language picker that reads as one item until touched is
+the wrong trade for the control a non-English visitor most needs, so that version was thrown away even
+though it was built and passing.
+
+What shipped is one line of CSS: the picker is drawn in the device's own UI font. All 50 names stay in the
+page, in their own scripts, and nothing about the control changes -- same 98x40 pill, same weight, same
+position, indistinguishable in a 2x screenshot. A visitor reading the page in Russian still gets real
+Cyrillic Inter for the page itself, and now gets only Cyrillic and Latin where they used to get five files.
+
+The test pins it both ways (.github/tests/perf-fonts.js): no subset for a script the visitor is not reading,
+AND all 50 languages present at load in their own scripts, AND real Cyrillic for a Russian reader. Without
+those last two, the check could be satisfied by emptying the picker or by dropping the font declarations,
+which are both worse than the fault.

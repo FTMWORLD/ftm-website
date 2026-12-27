@@ -2692,3 +2692,20 @@ live NodeList and looked each position up twice; the client area renders more of
 two looks could land on different elements. Red CI is not cosmetic here - it mails the owner "Run failed" and
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
+
+## 27 December 2026 - the trust engine stopped paying for fonts nobody reads
+
+Measured the trust engine's waterfall on a 390 px phone instead of guessing at it: 716 KB gzipped in all,
+and inside that, four Inter font files totalling 133 KB that an English visitor never sees rendered. They
+arrive at about 670 ms, exactly while perf-data.js is still coming down, so on a slow Nigerian connection
+they compete with the figures the page exists to show. Cause was the language picker: 50 names in their own
+scripts sit in the document from first paint and the browser loads fonts to measure them. Fixed by drawing
+the picker in the device's own UI font - one line, no visible difference at 2x, all 50 languages still
+there. Why it matters for sales: this is the page a sceptic opens before paying, and it was the slowest
+thing we serve. Measured by: the page's transferred bytes on a cold load, and .github/tests/perf-fonts.js.
+
+Next on this page, not done tonight: perf-data.js is 329 KB gzipped and blocks DOMContentLoaded (124 ms to
+653 ms locally, far worse on a phone) to deliver a handful of headline figures the first screen needs. The
+rest - every account size crossed with every risk profile - is read only when a visitor changes a filter.
+Splitting the first-screen figures out of it is the biggest remaining speed win on the site, and it is a
+real refactor with tests attached, not a one-run job.

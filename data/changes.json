@@ -1586,5 +1586,9 @@
   {
     "date": "2026-12-26",
     "text": "The Saturday result now reaches our Telegram channel even when the job that posts it does not start on time."
+  },
+  {
+    "date": "2026-12-27",
+    "text": "The results page now opens lighter on a phone: it no longer downloads lettering for alphabets you are not reading."
   }
 ]
