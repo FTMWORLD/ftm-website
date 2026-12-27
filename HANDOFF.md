@@ -2751,3 +2751,52 @@ Two things for whoever picks this up:
   still stands on the blocking test above, which was fair because both of its arms were equally stale
   — but the direct before/after was never honestly taken. Restart the server after every edit, and
   re-measure that idea properly before dismissing it.
+
+## 00C11 · The Monthly Letter was going to forget half of December (27 December 2026)
+
+Found by the daily review, not by a complaint. `data/changes.json` is the record the Monthly Letter
+is written from. 41 entries covering 17-19 December had been written as `{on, what}` instead of
+`{date, text}`. `api/_lib/reach.js` reads `x.text || x.what`, so the weekly sweep saw them;
+`api/_lib/letterAuto.js` filtered on `c.date` and `c.text` and dropped every one. The letter going
+out on 2 January would have been missing the day's music, Sub-Earn stars, the Portfolio, the 2030
+shares goal, the 5,000 ceiling and the three ways to pay for a prop account - most of what FTM
+shipped in the second half of the month.
+
+Fixed at the root, three ways: the 41 entries are rewritten to `{date, text}`; `letterAuto.js` now
+reads either shape, as `reach.js` already did; and `.github/tests/changes-shape.js` holds one shape,
+so the next writer who invents a key name fails in CI rather than quietly emptying a letter.
+December went from 255 readable changes to 296.
+
+## 00C12 · The Portfolio drew itself with 972 throwaway formatters (27 December 2026)
+
+The same fault fixed on the trust engine this morning also lived on the first screen a member lands
+on. Measured at 4x CPU throttle on a 390 px phone, across all twelve client-area views: 979 calls to
+`Number.prototype.toLocaleString` costing 165 ms, of which **972 calls and 149 ms were the Portfolio
+alone**. Attribution: `F.moneyIn` 691, `money` (ftm-app.js:3495) 172, `n2` (:2820) 90, then `eur`
+and `pct`. `F.moneyIn` was the worst - besides the number it built a whole currency
+`Intl.NumberFormat` on every single call just to read one symbol.
+
+`window.FTM.nfmt(loc, dp)` and `window.FTM.csym(currency)` now build each formatter once and keep
+it. Both are pure functions of their arguments, and the locale is part of the key, so a language
+switch is safe. Result: **2 calls, 5 ms**. Proof that nothing a member reads changed:
+`.github/tests/app-formatters.js` compares 3,436 values across all 49 languages, 14 amounts, five
+decimal settings and six currencies - zero differences - and the rendered Portfolio text is the same
+length to the character (1597) before and after.
+
+ftm-app.js is fingerprinted: `?v=bf4c398873` became `?v=f0906a20fe` in both places in index.html.
+
+## 00C13 · Two leads measured and closed, so nobody chases them again (27 December 2026)
+
+- **`css()` on performance.html.** The CPU profile put it at 3% of samples and it does call
+  `getComputedStyle` every time. Measured properly in the page at 4x throttle: 2.23 us live against
+  0.13 us cached, over 6,479 calls a load - about **14 ms**. Not worth a cache plus its two
+  invalidation paths (the `prefers-color-scheme` media query and the `data-theme` attribute, both of
+  which really do redefine `--up`, `--down`, `--ink`, `--gold`, `--grid`). Dead lead.
+- **The CI flake in `tap-targets-app.js`.** The red run of 26 December 21:07 was
+  `BROKEN 390px: every one of them was really measured (144 of 145)`. The test measures each control
+  in two steps - confirm it is in view, then read it - and counted an element that disappeared
+  between the two as seen-but-unmeasured. It now tells a vanished control (`!isConnected` or no
+  `offsetParent`) apart from one it genuinely could not measure, reports how many vanished, and
+  fails only if more than three do. The real tap check is untouched. The other red run of that day
+  (16:20) was `perf-download.js` timing out on a download; that was already fixed at its root by
+  `b40bad37` at 18:01 the same day and has passed in every run since.

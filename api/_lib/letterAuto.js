@@ -34,7 +34,7 @@ async function masterFigures(admin, ym, users) {
   return { month_pct: +M.seg(a, z).pct.toFixed(4), ytd_pct: +M.seg(y0, z).pct.toFixed(4), trades: inM.length, win_pct: inM.length ? wins / inM.length * 100 : null, account: String(m.number || 'MASTER'), at: new Date().toISOString() };
 }
 
-function changesFor(ym) { let C = []; try { C = require('../../data/changes.json'); } catch (e) { C = []; } return (Array.isArray(C) ? C : []).filter(c => String(c.date || '').slice(0, 7) === ym && c.text).map(c => String(c.text)); }
+function changesFor(ym) { let C = []; try { C = require('../../data/changes.json'); } catch (e) { C = []; } return (Array.isArray(C) ? C : []).filter(c => String(c.date || c.on || '').slice(0, 7) === ym && (c.text || c.what)).map(c => String(c.text || c.what)); }
 function pc(v) { return v == null || !isFinite(v) ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%'; }
 
 function plainText(f, ym, changes) {

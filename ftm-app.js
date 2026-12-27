@@ -1,4 +1,19 @@
   window.FTM = window.FTM || {};
+  window.FTM.nfmt = (function(){ var C={}; return function(loc,dp){
+    var k=loc+'|'+(dp===undefined?'':dp), f=C[k];
+    if(f===undefined){
+      var o = dp===undefined ? null : {minimumFractionDigits:dp,maximumFractionDigits:dp};
+      try{ f = o ? new Intl.NumberFormat(loc,o) : new Intl.NumberFormat(loc); }catch(e){ f=null; }
+      if(!f || typeof f.format!=='function') f={format:function(v){ return o?Number(v).toLocaleString(loc,o):Number(v).toLocaleString(loc); }};
+      C[k]=f;
+    }
+    return f; }; })();
+  window.FTM.csym = (function(){ var C={}; return function(currency){
+    if(C[currency]!==undefined) return C[currency];
+    var s=null;
+    try{ s=new Intl.NumberFormat('de-DE',{style:'currency',currency:currency,currencyDisplay:'narrowSymbol'})
+            .formatToParts(0).filter(function(p){return p.type==='currency';})[0].value; }catch(e){ s=null; }
+    C[currency]=s; return s; }; })();
   window.FTM.saveFile = function(blob,name){
     var u=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=u; a.download=name||'FTM'; a.rel='noopener'; a.style.display='none';
@@ -608,7 +623,7 @@
     const logAmt=el=>{if(el.dataset.exact)return +el.dataset.exact;const lo=+el.dataset.lo,hi=+el.dataset.hi,v=lo*Math.pow(hi/lo,+el.value/1000),q=Math.pow(10,Math.max(2,Math.floor(Math.log10(v))-1));return Math.min(hi,Math.max(lo,Math.round(v/q)*q))};
     const st=document.getElementById('cStart'),rt=document.getElementById('cRate'),yr=document.getElementById('cYears');
     if(!st)return;
-    const eur=n=>Math.round(n).toLocaleString(window.FTM_NUMLOCALE||'en-GB')+'€';
+    const eur=n=>window.FTM.nfmt(window.FTM_NUMLOCALE||'en-GB').format(Math.round(n))+'€';
     const calc=()=>{
       const P=logAmt(st),r=+rt.value/100,Y=+yr.value;
       document.getElementById('cStartOut').textContent=eur(P);
@@ -1265,14 +1280,11 @@
       if(currency && F.dispCcy && F.dispCcy!==currency && F.fx && F.fx[currency] && F.fx[F.dispCcy]){ n=n/F.fx[currency]*F.fx[F.dispCcy]; currency=F.dispCcy; }
       dp = dp || 0;
       var loc = window.FTM_NUMLOCALE || 'en-GB';
-      var v = Math.abs(n).toLocaleString(loc,{minimumFractionDigits:dp,maximumFractionDigits:dp});
+      var v = F.nfmt(loc,dp).format(Math.abs(n));
       var sign = n<0 ? '-' : '';
       if(!currency) return sign+v;
-      var sym;
-      try{
-        sym = new Intl.NumberFormat('de-DE',{style:'currency',currency:currency,currencyDisplay:'narrowSymbol'})
-                .formatToParts(0).filter(function(p){return p.type==='currency';})[0].value;
-      }catch(e){ return sign+v+' '+currency; }
+      var sym = F.csym(currency);
+      if(sym===null) return sign+v+' '+currency;
       return sign + (currency==='EUR' ? v+sym : (/^[A-Za-z]{2,}$/.test(sym) ? sym+'\u00a0'+v : sym+v));
     };
     function cur(n){ return F.moneyIn(n,2,F.data.account.currency); }
@@ -2817,7 +2829,7 @@
         facts('pxWorst',e?[['Worst trade','—'],['Worst day','—'],['Worst week','—'],['Worst month','—']]:[['Worst trade',tv(X,wt)],['Worst day',fv(worst(X.D))+' · '+dS(worst(X.D).k)],['Worst week',fv(worst(X.W))+' · '+dS(worst(X.W).k)],['Worst month',fv(worst(X.M))+' · '+mS(worst(X.M).k||'2000-01')]]);
         var Y2=sub('pbest'), T2=Y2.tr, bt=T2.reduce(function(a,x){return x.p>a?x.p:a;},T2.length?T2[0].p:0), e2=!Y2.cov.length;
         facts('pxBest',e2?[['Best trade','—'],['Best day','—'],['Best week','—'],['Best month','—']]:[['Best trade',tv(Y2,bt)],['Best day',fv(best(Y2.D))+' · '+dS(best(Y2.D).k)],['Best week',fv(best(Y2.W))+' · '+dS(best(Y2.W).k)],['Best month',fv(best(Y2.M))+' · '+mS(best(Y2.M).k||'2000-01')]]); })();
-      (function(){ var XS=sub('pts'), cov=XS.cov, ord=XS.ord, G=XS.G, ES=XS.r?null:(F.es?F.es():null), TX=XS.r&&m.range?m.range(XS.r[0],XS.r[1]):(m.tradeX||{}), loc=window.FTM_LOCALE||'en-GB', n2=function(v,d){ return (+v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+      (function(){ var XS=sub('pts'), cov=XS.cov, ord=XS.ord, G=XS.G, ES=XS.r?null:(F.es?F.es():null), TX=XS.r&&m.range?m.range(XS.r[0],XS.r[1]):(m.tradeX||{}), loc=window.FTM_LOCALE||'en-GB', n2=function(v,d){ return window.FTM.nfmt('en-US',d).format(+v); };
         var wins=cov.filter(function(t){ return t.pl>0.004; }).length, losses=cov.filter(function(t){ return t.pl<-0.004; }).length;
         var total=ES&&ES.tradesClosed!=null?ES.tradesClosed:cov.length; if(ES&&ES.wins!=null) wins=ES.wins; if(ES&&ES.losses!=null) losses=ES.losses;
         var even=Math.max(0,total-wins-losses), wl=wins+losses, wp=ES&&ES.winRatePct!=null?ES.winRatePct:(wl?wins/wl*100:0), lp=wl?100-wp:0;
@@ -3492,7 +3504,7 @@
   (function(){
     var F=window.FTM; if(!F||!F.data||!F.data.leaderboard)return;
     var SYM=F.data.account.currency==='USD'?'$':'€';
-    function money(n){ var v=Math.abs(Math.round(n)).toLocaleString(window.FTM_NUMLOCALE||'en-GB');
+    function money(n){ var v=F.nfmt(window.FTM_NUMLOCALE||'en-GB').format(Math.abs(Math.round(n)));
       return (n<0?'-':'')+(SYM==='$'?SYM+v:v+SYM); }
     var SIZES=[['All',0],['10K',10000],['25K',25000],['50K',50000],['100K',100000],['200K',200000],['400K',400000]];
     var filter=0;
@@ -4500,7 +4512,7 @@
 
     function t(x){ return (window.I18NE&&I18NE.t)?I18NE.t(x):x; }
     function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-    function eur(n,dp){ var v=Math.abs(n).toLocaleString(window.FTM_NUMLOCALE||'en-GB',{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0}); return (n<0?'-':'')+v+'€'; }
+    function eur(n,dp){ var v=F.nfmt(window.FTM_NUMLOCALE||'en-GB',dp||0).format(Math.abs(n)); return (n<0?'-':'')+v+'€'; }
     function pct(n,d){ return (n>0?'+':'')+n.toFixed(d===undefined?2:d)+'%'; }
     function fmt(d){ return d.toLocaleDateString((window.FTM_LOCALE||'en-GB'),{day:'numeric',month:'long',year:'numeric'}); }
     function fmtS(d){ return d.toLocaleDateString((window.FTM_LOCALE||'en-GB'),{day:'numeric',month:'short',year:'numeric'}); }
@@ -4913,7 +4925,7 @@
     var h=''; YRS.forEach(function(y,k){ h+='<div class="lcx-b'+(k===YRS.length-1?' now':'')+'" data-i="'+k+'"><div class="lcx-bw"><span class="lcx-bv"></span><i></i></div><em>'+y+'</em></div>'; });
     bars.innerHTML=h;
     var cols=Array.prototype.slice.call(bars.children);
-    function pct(v,d){ return '+'+v.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})+'%'; }
+    function pct(v,d){ return '+'+window.FTM.nfmt(lang,d).format(v)+'%'; }
     function paint(grow){
       lang=document.documentElement.lang||'en';
       cols.forEach(function(c,k){ var v=PR[p].y[k], w=c.firstChild, i=w.lastChild, room=Math.max(20,w.clientHeight-20);

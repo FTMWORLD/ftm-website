@@ -156,6 +156,8 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/perf-data.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-data-pack.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-formatters.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/app-formatters.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/changes-shape.js
           bash .github/tests/retry-flake.sh node .github/tests/app-script.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/telegram-catchup.js
           bash .github/tests/retry-flake.sh node .github/tests/early-tap.js http://localhost:8765

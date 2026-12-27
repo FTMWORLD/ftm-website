@@ -45,7 +45,7 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
     await p.waitForTimeout(2200);
     await p.evaluate(()=>{ const a=document.getElementById('appView'); if(a){ a.hidden=false; a.style.display=''; } });
 
-    const bad=[]; let seen=0, measured=0;
+    const bad=[]; let seen=0, measured=0, gone=0;
     for(const v of VIEWS){
       const went=await p.evaluate(x=>{ try{ FTM.showView(x); window.scrollTo(0,0); return true; }catch(e){ return false; } },v);
       if(!went) continue;
@@ -90,7 +90,7 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
         if(!ready){ await hv.dispose(); continue; }
         seen++;
         const m=await p.evaluate(function(z){ const e=z[0], a=z[1];
-          if(!e||!e.offsetParent) return null;
+          if(!e||!e.isConnected||!e.offsetParent) return 'gone';
           const b=e.getBoundingClientRect();
           const cx=b.left+b.width/2, cy=b.top+b.height/2;
           const mine=function(py){
@@ -103,8 +103,9 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
           };
           const d=21;
           return {h:Math.round(b.height),w:Math.round(b.width),mid:mine(cy),up:mine(cy-d),dn:mine(cy+d),cl:(e.className||'').toString().slice(0,24)};
-        },[el,{ctrl:CTRL}]).catch(()=>null);
+        },[el,{ctrl:CTRL}]).catch(()=>'gone');
         await hv.dispose();
+        if(m==='gone'){ gone++; continue; }
         if(!m) continue;
         measured++;
         if(!m.mid||!m.up||!m.dn) bad.push(v+' '+m.w+'x'+m.h+' '+(m.mid?1:0)+(m.up?1:0)+(m.dn?1:0)+' '+nm+' ['+m.cl+']');
@@ -112,7 +113,8 @@ const SEL=CTRL.split(',').map(s=>'#appView '+s).join(',');
     }
     const list=[...new Set(bad)];
     ok(seen>=60, W+'px: the small controls in the client area were found ('+seen+')');
-    ok(measured===seen, W+'px: every one of them was really measured ('+measured+' of '+seen+')');
+    ok(measured+gone===seen, W+'px: every one of them was accounted for ('+measured+' measured, '+gone+' replaced by a refresh, of '+seen+')');
+    ok(gone<=3, W+'px: the client area held still long enough to measure its controls ('+gone+' replaced mid-measure)');
     ok(!list.length, W+'px: each one answers a tap in the middle and at both edges of its 44 px area '+(list.slice(0,40).join('\n       ')||''));
     ok(!errs.length, W+'px: no script error '+(errs.slice(0,2).join(' | ')||''));
     await c.close();

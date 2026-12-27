@@ -34,6 +34,64 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 27 December 2026 (daily review): Binance and Coinbase, round five - the score we are not going to copy
+
+Rotation restarted at 1 and 2. Their sites refuse this network, so this round is from search, and
+anything I could not confirm twice is marked as unconfirmed rather than written down as fact.
+
+- **Coinbase.** The one concrete thing it shipped this year that touches us: a per-account
+  **Security Checkup with a security score** (its own blog, 10 November 2026), under a consumer
+  protection series. Third-party reviews still rate it the easiest large exchange to trust because
+  it is a public company with audited reporting, while noting it is behind the proof-of-reserves
+  leaders on exchange-wide solvency.
+- **Binance.** Still the strongest at the dated, checkable snapshot: a proof-of-reserves taken at a
+  stated moment, with a zero-knowledge proof over it, re-taken after an incident. Reports of an
+  October 2026 security incident and the re-snapshot come from community posts, not primary
+  sources, so they are recorded here as unconfirmed.
+- **What they do better than FTM.** Both publish a solvency statement about the whole company that
+  an outsider can check. FTM publishes every trade, which is a different and in some ways harder
+  promise, but it says nothing about whether FTM itself is sound.
+- **What FTM does better.** Every trade of the live account is public the same day, with the
+  account size and the risk profile behind it, and a member's own figures are the same time-weighted
+  calculation as the public ones. Neither of them lets you download the trades behind a headline
+  figure. FTM does.
+
+**Idea 1, already ours: the security screen.** Checked before building anything: FTM already has
+"Your devices" in the account menu on both products, listing each device with where and when, which
+one you are on, and whether it was confirmed, plus signing out everywhere else - with the API behind
+it (`login-alert` op list / signout_others) and a test (`.github/tests/devices.js`). Nothing to build.
+
+**Idea 2, deliberately NOT taken: the score itself.** Coinbase can put a number on an account
+because it has a dozen switches to count. FTM has two or three real ones. A 1-10 score over three
+inputs is invented precision dressed as a measurement, and this file's own rule says never offer a
+figure we cannot compute honestly. FTM shows the real thing instead: your devices, where, when, and
+one action. Recorded so a later round does not re-propose it.
+
+**Built today instead** (from the review, not the benchmark): the Portfolio - the first screen a
+member lands on - was calling `Number.prototype.toLocaleString` 972 times to draw itself, 149 ms of
+blocked main thread on a cheap phone, because each call builds a fresh Intl formatter inside the
+browser. `F.moneyIn` was the worst: on top of the number it built a whole currency formatter on
+every call just to read one symbol. Formatters are now built once and kept (`F.nfmt`, `F.csym`):
+**972 calls and 149 ms became 2 calls and 5 ms**, with 3,436 comparisons across all 49 languages and
+six currencies proving not one figure changed. This is the same root cause fixed on the trust engine
+this morning, applied where it also lived. Test: `.github/tests/app-formatters.js`.
+
+**Also found today, and worth more than either idea.** `data/changes.json` is the record the Monthly
+Letter is written from. 41 entries from 17-19 December had been written as `{on, what}` instead of
+`{date, text}`. `reach.js` read them; `letterAuto.js` filtered on `c.date` and `c.text` and dropped
+every one. The letter customers get on 2 January would have been missing the day's music, Sub-Earn
+stars, the Portfolio, the 2030 goal, the 5,000 ceiling and the three ways to pay for a prop account.
+The entries are rewritten, both readers now take either shape, and
+`.github/tests/changes-shape.js` keeps one shape so the next writer who invents a key name fails in
+CI instead of quietly emptying a letter. December now has 296 changes for the letter to draw on
+instead of 255.
+
+**Measured and closed, so no later round chases it again.** The CPU profile of performance.html
+showed `css()` at 3% of samples, and it does call `getComputedStyle` on every call. Measured
+properly: 2.23 us live against 0.13 us cached, over 6,479 calls a load - about 14 ms. Not worth a
+cache and its two invalidation paths (the dark-mode media query and `data-theme`). The lead is dead.
+
+
 ### 25 December 2026 (daily review): AQR and Point72, and the record a sceptic can take away
 
 Rotation positions 19 and 20, which closes the first full circuit of the list. Sources: web search only;
