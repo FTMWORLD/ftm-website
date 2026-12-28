@@ -20,10 +20,21 @@ for(const f of ['ftm-app.js','sound.js']){
   ok(/window\.FTMSite\?window\.FTMSite\(/.test(src),f+' asks through the one reader');
   ok((src.match(/fetch\('\/api\/v1\/site/g)||[]).length<=1,f+' keeps a single direct fetch only as a fallback');
 }
+// Both files are hand-versioned, so the real risk is a bump applied to one page and not the others:
+// a visitor on the page that was missed keeps the cached old file. Hold the agreement, not a number,
+// so raising a version is never a test to edit.
+const vers={};
 for(const f of ['index.html','performance.html','terms.html','privacy.html']){
   const h=fs.readFileSync(path.join(ROOT,f),'utf8');
-  ok(/live\.js\?v=4/.test(h),f+' serves the new live.js');
-  ok(/sound\.js\?v=18/.test(h),f+' serves the new sound.js');
+  for(const js of ['live.js','sound.js']){
+    const m=h.match(new RegExp(js.replace('.','\\.')+'\\?v=(\\d+)'));
+    ok(!!m, f+' serves '+js+' with a version');
+    if(m){ (vers[js]=vers[js]||{})[f]=m[1]; }
+  }
+}
+for(const js of Object.keys(vers)){
+  const seen=[...new Set(Object.values(vers[js]))];
+  ok(seen.length===1, 'every page serves the same '+js+' ('+JSON.stringify(vers[js])+')');
 }
 
 (async()=>{
