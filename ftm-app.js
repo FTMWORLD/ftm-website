@@ -2059,7 +2059,7 @@
           {id:'lukas', name:'Lukas B.', flag:'\uD83C\uDDE9\uD83C\uDDEA', country:'DE', bio:'Indices overnight. Conservative profile.', gain:9.4, following:true},
           {id:'priya', name:'Priya S.', flag:'\uD83C\uDDEE\uD83C\uDDF3', country:'IN', bio:'Started on demo, live since March.', gain:22.8, following:true},
           {id:'mateo', name:'Mateo R.', flag:'\uD83C\uDDE6\uD83C\uDDF7', country:'AR', bio:'Growth profile. Not for the faint hearted.', gain:31.2, following:false},
-          {id:'chloe', name:'Chlo\u00E9 D.', flag:'\uD83C\uDDEB\uD83C\uDDF7', country:'FR', bio:'Swing trader turned automation convert.', gain:11.6, following:false},
+          {id:'chloe', name:'Chlo\u00E9 D.', flag:'\uD83C\uDDEB\uD83C\uDDF7', country:'FR', bio:'Did it by hand for years. Now hands off.', gain:11.6, following:false},
           {id:'tunde', name:'Tunde A.', flag:'\uD83C\uDDF3\uD83C\uDDEC', country:'NG', bio:'Eight months hands off. Checks the app, not charts.', gain:18.3, following:false},
           {id:'yuki',  name:'Yuki T.', flag:'\uD83C\uDDEF\uD83C\uDDF5', country:'JP', bio:'Five year plan holder. Tokyo session watcher.', gain:16.0, following:false},
           {id:'sofia', name:'Sofia M.', flag:'\uD83C\uDDF5\uD83C\uDDF9', country:'PT', bio:'Risk first. Knows her max loss before entry.', gain:7.9, following:false},

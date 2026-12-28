@@ -2702,6 +2702,47 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 28 December 2026, morning - FTM called one of its own members a trader
+
+**What I looked for.** The run's own checklist had one line no earlier run had tested: is the price
+clear? It is not on the page at all - the section says "One plan. Every market, every risk profile"
+and the figures (99EUR, 499EUR, 1,999EUR, 4,999EUR) appear only after a tap. That is proposal 2 and
+proposal 3 at the top of this file, so it stays the owner's call, not mine. I also checked the
+monthly plan's "+1 extra month" badge, which looked like the annual plan's benefit pasted onto the
+wrong card; it is not, the plan's own fields say "2 months for the price of 1" in all three labels,
+so it is an offer the owner set and I left it alone. The link preview a shared FTM page gives on
+WhatsApp is correct: 1200x630, 302 KB, on brand.
+
+**What I found instead.** Of the 66 rules in CLAUDE.md, 35 name a test; all 35 exist and all 35 run
+in CI. 38 sections name none. Most of those are posting process that CI cannot check, but one is a
+plain text rule about the site: "FTM is for everyone, not only traders. In every text (all pages,
+emails, Ask here, all languages) call customers and members 'people' or 'members', never 'traders'."
+(owner, 10 November). Nothing was checking it, and it had drifted: a member in the community list
+was introduced as **"Swing trader turned automation convert."** FTM, in its own words, calling one of
+its members a trader - in the one place on the site where members are meant to recognise themselves.
+
+**What I did not change.** The word "trader" is in six other places and every one of them is right:
+MetaTrader 5 is the platform the backtests ran in, Trader's Hub is Deriv's own screen that a member
+has to find by its name, and the rest are broker web addresses and an MT5 server name. Five languages
+also carry a legacy line saying FTM was "built by traders, analysts, investors and programmers" - that
+says who built FTM, not what we call the people who use it, and the live dictionaries override every
+one of them anyway. I checked that by loading the page in English, French, Spanish, German, Portuguese
+and Italian: all six show the current sentence, none shows the legacy one.
+
+**The fix.** The bio now reads "Did it by hand for years. Now hands off." - she is introduced by what
+she did, not by a label. The bios are stand-ins for text members write themselves, so they are not
+translated, and the checker confirms nothing went missing.
+
+**The guard.** `.github/tests/people-not-traders.js`, 21 checks. It does not ban the word; it lists
+every occurrence that exists today with the reason it is allowed, and fails on anything new. Proved
+twice: it reports BROKEN on the original bio, and on a freshly invented "A trader who stopped
+guessing." Whoever writes the next one must either reword it or put it on that list on purpose.
+
+**How it is measured.** Not by sign-ups - this is one sentence. It is measured by the rule holding:
+an owner instruction that was drifting silently for seven weeks now cannot drift again. No line in
+data/changes.json: a sample bio is not a change worth a paragraph in the monthly letter, and padding
+that file makes the letter worth less.
+
 ## 28 December 2026 - anyone who arrived on the trust engine was remembered as nobody
 
 **What was wrong.** Where a visitor came from is kept in `ftm_src` for 30 days, and `live.js` reads it on all
