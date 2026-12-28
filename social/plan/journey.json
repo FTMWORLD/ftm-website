@@ -5212,6 +5212,24 @@
    ],
    "source": "",
    "auto": 1
+  },
+  {
+   "date": "2026-12-29-0930",
+   "slot": "0930",
+   "stage": "education",
+   "format": "countdown",
+   "audience": "people back at a desk this week while everyone else is still off",
+   "pillar": "time",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12, eleven_v3), music under the voice",
+   "title": "Three days left. You are at a desk.",
+   "vote": {
+    "q": "Who is working your last three days of 2026?",
+    "a": "Me, when I get a minute",
+    "b": "Nobody, I stopped last week"
+   },
+   "open": "Jon: Three days left in the trading year.",
+   "note": "Countdown on calendar arithmetic (29-31 Dec are the last three trading days of 2026; 1 Jan is a holiday). Turn figure: 7 profit years out of 7. Character: a young woman at a desk in Nairobi, deliberately not Lagos after 27 and 28 Dec. Brief: social/briefs/2026-12-29-0930.md"
   }
  ],
  "2026-11-24-1800": {
