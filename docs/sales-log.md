@@ -2729,6 +2729,12 @@ version failed a test nothing was wrong with. It now reads the version from each
 agree, which is the real risk: a bump applied to one page and not the others leaves that page's visitors on
 the cached old file.
 
+**A follow-up at 04:49: that new test turned CI red, and it was my mistake.** source-memory.js asked for
+Playwright at /opt/node-tools, which is where this container keeps it; the GitHub runner has it under the
+plain name. So it passed every local run and died on the runner with "Cannot find module". The test now asks
+by name first, as every other browser test already did, and retry-flake-check.js reads every test file and
+holds that rule, so the next one cannot repeat it. The site code was never affected - only the signal.
+
 **Six more ideas were measured and dropped this run.** The home page under a total API outage: identical when
 every /api/v1 call returns 500 and when every call hangs - no spinners, no zeros, no script errors, on the
 whole 18,000 px page. "Read our reviews onTrustpilot": the span is `display:none` on phones by design and
