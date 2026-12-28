@@ -2702,6 +2702,42 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 28 December 2026 - anyone who arrived on the trust engine was remembered as nobody
+
+**What was wrong.** Where a visitor came from is kept in `ftm_src` for 30 days, and `live.js` reads it on all
+four public pages. Only index.html ever wrote it. So a person whose FIRST page was performance.html,
+terms.html or privacy.html reached the sign-up with no source and was recorded as "direct".
+
+**Why that matters more than it sounds.** performance.html carries 49 hreflang links and 49 sitemap entries,
+so Google sends people straight to it, and it is the page every post points to for proof. Every one of those
+arrivals was invisible to the staff console's source counts - the one figure the owner judges all of social
+media by ("judge every change by sign-ups, not by likes"). A broken instrument makes every judgement made
+with it wrong.
+
+**The fix.** live.js stores the source itself, guarded by `window.FTM_START`, which the home page sets in its
+head before this deferred file runs. The home page therefore writes exactly what it wrote before and the a/b
+split that ads need stays in one place; the other three pages gain the memory they were already reading. The
+source is cleaned the same way the home page cleans it, so a link with junk in it cannot store junk.
+
+**Measured.** Against the previous files the new test reports 12 failures, among them the trust engine
+storing `null`. After: landing on each of the three pages with `?start=tg`, walking to the home page and
+checking again returns `tg` every time; `/?start=ig` still stores `ig` with its nudge, and `/?start=ttads`
+still becomes `ttads_a` or `ttads_b`. Test: `.github/tests/source-memory.js`. 233 CI tests, 0 failed.
+
+**One test of mine was brittle and is now not.** site-once.js named `live.js?v=4` outright, so raising the
+version failed a test nothing was wrong with. It now reads the version from each page and holds that the four
+agree, which is the real risk: a bump applied to one page and not the others leaves that page's visitors on
+the cached old file.
+
+**Six more ideas were measured and dropped this run.** The home page under a total API outage: identical when
+every /api/v1 call returns 500 and when every call hangs - no spinners, no zeros, no script errors, on the
+whole 18,000 px page. "Read our reviews onTrustpilot": the span is `display:none` on phones by design and
+154 px on laptop, so there is no missing space. The red bar over the sign-up panel: it is `opacity:0` and
+`elementFromPoint` at the bottom of the screen returns the overlay, so it cannot be tapped by mistake. The
+odd `start=null`, `start=value` and `start=ttad` in the repository: all three are my own search matching
+JavaScript (`start=valueAt(...)`), not links. And the funnel itself is one tap from the home page to a panel
+with the email field in it.
+
 ## 27 December 2026, night - two elements were answering to the same name
 
 **What was wrong.** An id names one element; `getElementById` returns whichever comes first and the second is
