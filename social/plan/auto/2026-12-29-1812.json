@@ -1,0 +1,199 @@
+{
+ "id": "2026-12-29-1812",
+ "slot": "18:12",
+ "stage": "Trust engine fact",
+ "format": "one statistic from the seven years: a single market on its own",
+ "audience": "people who doubt a system works on the one market they actually follow",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 118,
+ "chord": 2,
+ "title": "One market. On its own. Every year in profit.",
+ "vote": {
+  "q": "Would one market be enough for you?",
+  "a": "One is enough",
+  "b": "I want all five"
+ },
+ "cover": {
+  "top": "One market, on its own",
+  "big": "+231.5%",
+  "title": "US Tech 100 at Growth<br><b>every year in profit</b>",
+  "sub": "Watch",
+  "tone": "gold"
+ },
+ "applause": "figure:1.5",
+ "fact": "f45",
+ "source": "social/plan/trust-facts.json f45; perf-data.js SU['100000'].g2 (US Tech 100, Growth): final 331,504 from 100,000 = +231.50%; yearly 2022 +31.49, 2023 +41.29, 2024 +10.08, 2025 +4.63, 2026 +54.92 - all five positive. Verified from the data file on 28 December 2026, not from the rounded page ticker (+232%).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Pick the one market you actually follow.",
+   "type": "text",
+   "hue": "#14506a",
+   "flash": true,
+   "items": [
+    {
+     "t": "kick",
+     "text": "PICK ONE MARKET",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "The one you actually follow.",
+     "size": 72,
+     "color": "soft",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "vo": "Jon: For most people it is the US Tech 100.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "line",
+     "text": "For most people",
+     "size": 68,
+     "color": "soft",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "it is the US Tech 100",
+     "size": 84,
+     "color": "white",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: On its own, it grew two hundred and thirty one percent!",
+   "type": "text",
+   "hue": "#152a7a",
+   "conf": 1.5,
+   "items": [
+    {
+     "t": "line",
+     "text": "On its own",
+     "size": 66,
+     "color": "soft",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": 231.5,
+     "dp": 1,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.6,
+     "color": "gold",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "years",
+   "vo": "Jon: Five years. Not one of them in loss.",
+   "type": "text",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Five years.",
+     "size": 78,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Not one in loss.",
+     "size": 90,
+     "color": "gold",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "vo": "Jon: Same fixed rules. No emotions.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SAME FIXED RULES",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "No emotions.",
+     "size": 74,
+     "color": "soft",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "line",
+     "text": "Taken automatically",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "while they live their life",
+     "size": 66,
+     "color": "soft",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "vo": "Jon: Every trade is on our website.",
+   "type": "text",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website",
+     "size": 84,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Tap the link in our bio.",
+   "type": "cta",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Tap the link in our bio",
+     "size": 80,
+     "color": "white",
+     "d": 0
+    }
+   ]
+  }
+ ]
+}

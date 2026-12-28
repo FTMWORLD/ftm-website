@@ -1,0 +1,135 @@
+{
+ "id": "2026-12-29-2030",
+ "slot": "20:30",
+ "stage": "Trust engine fact (TikTok only)",
+ "format": "one year counted up, about 15 s",
+ "audience": "TikTok viewers who think a tested year means a small year",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 120,
+ "chord": 3,
+ "title": "2025 alone did this.",
+ "vote": {
+  "q": "What would a year like that change?",
+  "a": "Everything",
+  "b": "I would still doubt it"
+ },
+ "cover": {
+  "top": "One year of seven",
+  "big": "+116.68%",
+  "title": "All in one at Growth<br><b>2025 alone</b>",
+  "sub": "Watch",
+  "tone": "gold"
+ },
+ "applause": "year:1.2",
+ "fact": "f30",
+ "source": "social/plan/trust-facts.json f30; perf-data.js SA['10000'].g2.yearly 2025 = +116.68% (All in one, Growth). Verified from the data file on 28 December 2026 alongside the full seven: 2020 +218.05, 2021 +191.22, 2022 +95.97, 2023 +638.56, 2024 +151.56, 2025 +116.68, 2026 +81.34.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: People think a tested year is a small year.",
+   "type": "text",
+   "hue": "#14506a",
+   "flash": true,
+   "items": [
+    {
+     "t": "kick",
+     "text": "A TESTED YEAR",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "People think that means small.",
+     "size": 68,
+     "color": "soft",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "year",
+   "vo": "Jon: Twenty twenty five alone did this!",
+   "type": "text",
+   "hue": "#152a7a",
+   "conf": 1.2,
+   "items": [
+    {
+     "t": "line",
+     "text": "2025 alone",
+     "size": 66,
+     "color": "soft",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": 116.68,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.4,
+     "color": "gold",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: Taken automatically in our customers' accounts.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "line",
+     "text": "Taken automatically",
+     "size": 78,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "in our customers' accounts",
+     "size": 64,
+     "color": "soft",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "vo": "Jon: Every trade is on our website.",
+   "type": "text",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website",
+     "size": 84,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Tap the link in our bio.",
+   "type": "cta",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Tap the link in our bio",
+     "size": 80,
+     "color": "white",
+     "d": 0
+    }
+   ]
+  }
+ ]
+}

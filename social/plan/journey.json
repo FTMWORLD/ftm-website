@@ -5230,6 +5230,43 @@
    },
    "open": "Jon: Three days left in the trading year.",
    "note": "Countdown on calendar arithmetic (29-31 Dec are the last three trading days of 2026; 1 Jan is a holiday). Turn figure: 7 profit years out of 7. Character: a young woman at a desk in Nairobi, deliberately not Lagos after 27 and 28 Dec. Brief: social/briefs/2026-12-29-0930.md"
+  },
+  {
+   "date": "2026-12-29-2030",
+   "slot": "20:30",
+   "stage": "Trust engine fact (TikTok only)",
+   "format": "one year counted up, about 15 s",
+   "audience": "TikTok viewers who think a tested year means a small year",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "2025 alone did this.",
+   "vote": {
+    "q": "What would a year like that change?",
+    "a": "Everything",
+    "b": "I would still doubt it"
+   },
+   "open": "Jon: People think a tested year is a small year.",
+   "scenes": [
+    [
+     "year",
+     "Jon: Twenty twenty five alone did this!"
+    ],
+    [
+     "auto",
+     "Jon: Taken automatically in our customers' accounts."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Tap the link in our bio."
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f30; perf-data.js SA['10000'].g2.yearly 2025 = +116.68% (All in one, Growth). Verified from the data file on 28 December 2026 alongside the full seven: 2020 +218.05, 2021 +191.22, 2022 +95.97, 2023 +638.56, 2024 +151.56, 2025 +116.68, 2026 +81.34.",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
