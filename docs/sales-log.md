@@ -2702,6 +2702,34 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 28 December 2026 - OPEN LEAD for the next run: the client area is doing a second of work while nobody touches it
+
+Not a change, a measurement, left here so the next run starts from it instead of rediscovering it.
+
+Running the suite after the bio fix, six tests failed. Five were the machine being busy: run alone,
+scroll-hittest, signup-race, trust-shares, site-search and figures-fit all pass. The sixth is real.
+`view-speed` reports, on an idle container (load 0.16):
+
+- idle 15 s on the dashboard: **1013 ms** of blocking work, limit 150
+- opening metrics: **1242 ms**, limit 700
+- scrolling: **685 ms**, limit 150
+- opening accounts, community: ~260 ms each, limit 250
+
+It is NOT from today's work: the same test on the previous commit (2d9cc007) gives 934 / 998 / 446.
+It is pre-existing, and it passes on GitHub's runner, which is faster than this container - that is
+why CI is green and the owner sees nothing.
+
+Why it matters for sales: the runner is not the customer. The owner's own words for this run are "a
+cheap phone and slow network", and a cheap phone is far slower than this container, not faster. A
+second of blocking work while a member is doing nothing is the "mobile lag in the client area" he
+reported before (task 76). The budgets in view-speed were set at 150 ms for a reason, and we are
+seven times over on an idle dashboard.
+
+What to do next: find what runs during those 15 idle seconds. First suspects, in order - the What if
+pop-up timer for members without a plan (10 s, then every 2 minutes), the live figure polling, and
+whatever metrics builds on open (1242 ms is the single biggest number on the page). Measure first
+with a profile, fix the one that dominates, and only then look at the rest.
+
 ## 28 December 2026, morning - FTM called one of its own members a trader
 
 **What I looked for.** The run's own checklist had one line no earlier run had tested: is the price
