@@ -4,6 +4,12 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
+**8. Shall the trust engine hero offer a way in?** Google lands people straight on performance.html in
+49 languages, and its first screen has no "Create your account" - the follow-along dock only appears
+after about 2,300 px of scrolling. The home page offers the action immediately. Adding one gold button
+to that hero is a change to a design you shaped yourself (the watch, 7 of 7 inside the dial), so it is
+yours to say yes or no to.
+
 7. **Shall Ask here be able to answer "how did MY account do last month"?** Interactive Brokers and
    Robinhood both spent 2026 building exactly this (benchmark, 28 December). FTM's Ask here today knows
    the company and the solved problems, and nothing about the person asking. FTM is better placed than
@@ -2709,6 +2715,41 @@ live NodeList and looked each position up twice; the client area renders more of
 two looks could land on different elements. Red CI is not cosmetic here - it mails the owner "Run failed" and
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
+
+## 28 December 2026, evening - the trust engine funnel is sound. Nothing built, and that is the finding.
+
+**The lead.** The trust engine is the page every post points at ("Every trade is on our website") and
+the page Google lands people on in 49 languages. No run had ever checked what a visitor convinced by
+the proof can actually DO there. It is 20.3 phone screens tall.
+
+**What I thought I found, and why it was wrong.** Two probes said there was no call to action between
+3,793 px and 15,919 px - over 14 screens of proof with nothing to tap. Both were my own measurement
+error. The first recorded each element's `top + scrollY` after scrolling to the end, which for a
+POSITION:FIXED element gives a coordinate near the bottom of the document - so the dock appeared in my
+data as a footer link at "17,182 px". The second listed what was on screen but printed only the first
+seven items, and the dock's link fell outside the cut. Lesson, the same one as this morning: a fixed
+element has no document position, and a truncated debug print is not evidence.
+
+**What is actually true.** The page already carries a follow-along dock - "Let FTM MACHINE trade for
+you / Take a plan" - and it is up and on screen continuously from 3,000 px to 16,000 px, hiding only at
+the very bottom where the real calls to action sit. Tapping it lands on the subscription section at
+6,035 px with the plans, the prices (499 EUR, "About 42 EUR a month", "13 months for the price of 12"),
+"Pay by card, USDT or Bitcoin" and "Activate FTM MACHINE" all on screen. The funnel works.
+
+**Also verified, and worth keeping.** The dock's wording is not in the trust engine's own dictionary -
+only "Let FTM MACHINE trade for you" is; "Take a plan" lives in the site dictionary. That is the shared
+dictionary design working as intended, and it resolves: read in the browser, the dock says "Souscrire
+une formule" in French, "Contrata un plan" in Spanish, "Plan buchen" in German and the correct Arabic,
+and fits the phone in all four including right-to-left. A string already translated for the home page
+genuinely does not need translating twice.
+
+**Nothing was built.** Two leads examined, both closed clean. After this morning's wrong diagnosis the
+right answer to a clean page is to say so, not to find something to change.
+
+**One thing for the owner, written up as proposal 8.** The dock only arrives at about 2,300 px, so the
+trust engine's FIRST screen offers no way in - and that is the screen Google delivers people to. The
+home page has "Create your account" on screen at 0 px. Changing the trust engine hero is his design
+call, so it is a proposal, not a change.
 
 ## 28 December 2026, afternoon - a blind visitor was told the home page was called "Payment received"
 

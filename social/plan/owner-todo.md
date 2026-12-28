@@ -332,3 +332,4 @@ yet that you are happy with them.
 - ✅ **Tomorrow's five stories are scheduled (27 December, evening).** 08:00, 10:30, 12:00, 15:30 and 20:30 on
   Instagram and Facebook. The two feed videos (09:30 and 18:12) are NOT scheduled, because they need Jon's
   voice. Nothing for you to do beyond the ElevenLabs invoice above.
+- ⬜ Trust engine hero: shall it carry a "Create your account" button? Google lands people there first and its first screen has no way in (proposal 8 in docs/sales-log.md).
