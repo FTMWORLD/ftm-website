@@ -160,6 +160,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/changes-shape.js
           bash .github/tests/retry-flake.sh node .github/tests/site-once.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/unique-ids.js
+          bash .github/tests/retry-flake.sh node .github/tests/source-memory.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/app-script.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/telegram-catchup.js
           bash .github/tests/retry-flake.sh node .github/tests/early-tap.js http://localhost:8765

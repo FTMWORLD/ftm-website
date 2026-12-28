@@ -36,8 +36,24 @@ window.FTMSite = (function(){
 (function(){
   var sent=false, t0=Date.now(), nth=1;
   try{ nth=Math.min(200,(parseInt(sessionStorage.getItem('ftm_pages'),10)||0)+1); sessionStorage.setItem('ftm_pages',String(nth)); }catch(e){}
-  function src(){ try{ var q=new URLSearchParams(location.search).get('start'); if(q) return q;
+  /* Where a visitor came from, remembered for 30 days. The home page stores this in its own head
+     script, because its later scripts read it while the page is still parsing. The other three pages
+     did not store it at all until 28 December 2026: they read the memory through this same function
+     but never wrote to it, so anybody whose FIRST page was the trust engine, the terms or the privacy
+     page was remembered as nobody. That is not a rare path - performance.html carries 49 hreflang
+     links and 49 sitemap entries, so Google sends people straight to it, and it is the page our posts
+     send people to for proof. Every one of them reached the sign-up with no source, and the staff
+     console counted them as "direct", which is the one figure the owner steers the whole of social
+     media by. The guard is window.FTM_START: the home page sets it in the head, before this deferred
+     file runs, so there it writes nothing and the home page's own rules - among them the a/b split
+     that ads need - are untouched. Ads land on the home page, so that split stays where it is rather
+     than being written out a second time here. */
+  function keep(st){ try{ localStorage.setItem('ftm_src',JSON.stringify({s:st,t:Date.now()})); }catch(e){} }
+  function src(){ try{ var q=new URLSearchParams(location.search).get('start');
+    if(q){ var st=String(q).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);
+      if(st){ if(!window.FTM_START){ window.FTM_START=st; keep(st); } return window.FTM_START; } }
     var v=JSON.parse(localStorage.getItem('ftm_src')||'null'); if(v&&v.s&&Date.now()-v.t<30*864e5) return v.s; }catch(e){} return ''; }
+  try{ src(); }catch(e){}
   function send(){
     if(sent) return; sent=true;
     var d={p:location.pathname,r:document.referrer||'',s:src(),l:(navigator.language||''),n:nth,t:Math.round((Date.now()-t0)/1000)};
