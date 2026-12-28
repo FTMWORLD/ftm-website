@@ -45,5 +45,17 @@ ok(/\$\('pkToastMsg'\)/.test(dash),'ftm-dash.js writes the Face ID message into 
 ok(/<b id="ppcTitle">FTM Community<\/b>/.test(idx),'the FTM Community dialog has its own title');
 ok(/aria-labelledby="ppcTitle"/.test(idx),'and is announced by it');
 
+/* One page, one top-level heading. A screen reader user navigates by heading level, so every <h1>
+   is announced as "the heading of this page". index.html had three: the hero, the FAQ dialog and the
+   payment-received dialog - so a blind visitor on the home page was told the page was called
+   "Payment received" when nothing had been paid. The two dialog titles keep their <h1> tag (their
+   size comes from contextual CSS) and carry aria-level="2", which is what assistive tech reads. */
+for (const f of ['index.html', 'performance.html', 'terms.html', 'privacy.html']) {
+  const h = markup(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  const tops = (h.match(/<h1\b[^>]*>/gi) || []).filter(t => !/aria-level\s*=\s*["'](?!1["'])/i.test(t));
+  ok(tops.length === 1, f + ' has exactly one top-level heading (found ' + tops.length + ': ' +
+     tops.join(' ') + ')');
+}
+
 console.log(fails?('UNIQUE IDS FAILED: '+fails):'UNIQUE IDS OK');
 process.exit(fails?1:0);

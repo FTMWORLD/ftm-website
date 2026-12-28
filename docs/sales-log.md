@@ -2710,6 +2710,34 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 28 December 2026, afternoon - a blind visitor was told the home page was called "Payment received"
+
+**What I checked first, and closed.** The trigger's own list has two items no run had measured.
+*Slow network:* index.html is 1.2 MB on disk but 285 KB over the wire (brotli), plus 147 KB of script.
+On an emulated 400 Kbps connection with a 4x slower phone, first paint is 4.2 s; on Fast 3G, 1.1 s.
+That is the two-stylesheet design working as intended - a visitor sees the first screen long before the
+rest arrives. Nothing to fix. *"Who are you":* answered already - Follow The Market Ltd, the company
+number in the page's structured data, and "Registered and trading since 2021" on the page itself.
+
+**What I found.** index.html had THREE `<h1>` elements: the hero, the FAQ dialog ("Frequently asked
+questions") and the payment dialog ("Payment received"). An `<h1>` is not decoration - it is the
+element that tells assistive software what this page IS. So a blind visitor opening the FTM home page
+was told it had three titles, one of them "Payment received", on a page where nobody had paid
+anything.
+
+**The fix, and why it is this one and not the obvious one.** The obvious fix is to make them `<h2>`.
+I measured first: neither has a class, and their sizes (28px and 32px on a phone, 40px and 50px on a
+laptop) come from contextual CSS that selects them by tag. Changing the tag would have shrunk both and
+forced a stylesheet change and a first-screen rebuild - a visible risk for an invisible gain. Instead
+both keep the tag and carry `aria-level="2"`, which is what assistive technology actually reads.
+Verified on phone and laptop: identical sizes, identical weight, no script errors, and a screen reader
+now hears exactly one top-level heading, "Invest Today, Secure Tomorrow".
+
+**The guard.** `.github/tests/unique-ids.js` now checks all four public pages have exactly one
+top-level heading. Proved by reverting one attribute and watching it fail.
+
+**How it is measured.** Not by sign-ups. By the page saying what it is to a visitor who cannot see it.
+
 ## 28 December 2026, afternoon - I WAS WRONG about the idle dashboard. There is no lag.
 
 This replaces the "OPEN LEAD" entry that stood here. I am leaving the correction in full rather than
