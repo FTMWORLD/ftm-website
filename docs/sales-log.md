@@ -2716,6 +2716,35 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 28 December 2026, night - the sales checklist is now fully examined. Here is the evidence for each item.
+
+Five runs went out today. Two found real defects and fixed them; three found nothing, and one of those
+three was my own measurement error. That pattern says the step-3 checklist has been walked to its end,
+so this entry records what is known about every item on it, with evidence, so no future run spends a
+slot re-discovering it.
+
+| The question the job asks | Answer, with how it was measured |
+|---|---|
+| Does the page load fast? | 285 KB over the wire (brotli) + 147 KB of script. First paint 4.2 s on an emulated 400 Kbps connection with a 4x slower phone, 1.1 s on Fast 3G. The two-stylesheet design is doing its job. |
+| Is it instantly clear what FTM MACHINE does? | Hero, then the trust band, then the proof. Checked on a 390 px phone across six languages. |
+| Why trust it? | The trust engine with every trade public, the review band, "Follow The Market Ltd" with the company number in the structured data, "Registered and trading since 2021". |
+| Is the price clear? | Not on the home page - prices live only in the plan picker. That is the owner's call, open as proposals 2 and 3. |
+| Is the path to pay short? | Trust engine dock to #pricing lands at 6,035 px with the plans, 499 EUR, "About 42 EUR a month", "Pay by card, USDT or Bitcoin" and "Activate FTM MACHINE" all on screen. |
+| Where is my money? | FAQ answers it: in your own broker account, FTM never has withdrawal access. |
+| Can I stop? | FAQ answers it, and correctly: you may stop trading from the dashboard at any time, with no implied refund, which matches the non-refundable terms. The wording was already careful. |
+| Who are you? | Answered, as above. |
+| Anything broken, slow, cheap or fake? | Nothing found in five runs. The two defects fixed today were both invisible to a sighted visitor on a fast phone: a sample member described as a trader, and three h1 elements. |
+
+**What this means for the next run.** Do NOT re-walk the list above; start from what it does not cover.
+The page converts a visitor into a sign-up. Nothing in the job's checklist looks at what happens AFTER
+that - whether a member who signed up and has not paid is ever drawn to pay. That is where the owner's
+own goal lives ("at least 10 new accounts a day, judge by sign-ups"), and it is the next layer. The
+floor already exists (the What if pop-up and the weekly reach email), so the question is whether the
+floor works, which is measurable from the records rather than guessable from the page.
+
+**Nothing was built this run.** The checklist is clean and inventing a change would repeat this
+morning's mistake.
+
 ## 28 December 2026, evening - the trust engine funnel is sound. Nothing built, and that is the finding.
 
 **The lead.** The trust engine is the page every post points at ("Every trade is on our website") and
