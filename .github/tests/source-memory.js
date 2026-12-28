@@ -7,7 +7,7 @@
 // still parsing, and because the a/b split for ads lives there. live.js must not disturb it.
 // Run: node .github/tests/source-memory.js [http://localhost:8765]
 const fs=require('fs'),path=require('path');
-const pw=require('/opt/node-tools/node_modules/playwright');
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765';
 const ROOT=path.join(__dirname,'..','..');
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };

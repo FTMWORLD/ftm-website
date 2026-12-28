@@ -45,5 +45,16 @@ ok(lines.length > 150 && !bare.length, 'every CI test goes through the wrapper (
 const cmds = execFileSync('bash', ['-c', 'awk \'/name: Click every client-area button/{f=1;next} f&&/^      - name:/{f=0} f&&/^ *(bash \\.github\\/tests\\/retry-flake\\.sh )?node \\.github\\/tests\\//{sub(/^ +/,"");print}\' ' + path.join(__dirname, '../workflows/buttons.yml') + ' | wc -l'], { encoding: 'utf8' }).trim();
 ok(+cmds === lines.length, 'run-ci.sh still reads the whole list from the workflow (' + cmds + ' of ' + lines.length + ')');
 
+// A test must find Playwright on the GitHub runner, not only in this container. /opt/node-tools is
+// where our own machine keeps it; the runner has it under the plain name. A test that asks only for
+// the /opt path passes every local run and dies on GitHub with "Cannot find module", which mails the
+// owner a failure. Found on 28 December 2026, when source-memory.js did exactly that.
+const bad = fs.readdirSync(__dirname).filter(f => f.endsWith('.js')).filter(f => {
+  const t = fs.readFileSync(path.join(__dirname, f), 'utf8');
+  if (!/node_modules\/playwright/.test(t)) return false;
+  return !/require\(['"]playwright['"]\)/.test(t);
+});
+ok(!bad.length, 'every test asks for playwright by name before falling back to /opt' + (bad.length ? ' (' + bad.join(', ') + ')' : ''));
+
 fs.rmSync(dir, { recursive: true, force: true });
 console.log(fails ? 'FAILED: ' + fails : 'RETRY FLAKE OK'); process.exit(fails ? 1 : 0);
