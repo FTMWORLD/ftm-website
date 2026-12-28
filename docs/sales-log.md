@@ -4,6 +4,14 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
+7. **Shall Ask here be able to answer "how did MY account do last month"?** Interactive Brokers and
+   Robinhood both spent 2026 building exactly this (benchmark, 28 December). FTM's Ask here today knows
+   the company and the solved problems, and nothing about the person asking. FTM is better placed than
+   either of them, because every figure is exact from the engine and every trade is already public.
+   It is your call because it means a member's own figures go to a model. The safe shape: the model
+   never calculates anything - it chooses which engine figure answers the question, and the page prints
+   that figure exactly as the dashboard prints it. Yes or no?
+
 6. **The only words permanently on a stranger's screen are "Log in" and "Activate FTM MACHINE".** The top bar
    and the red bottom bar follow the visitor down all 21 screens of the home page, and those are the two labels
    they carry. Neither speaks to somebody who has no account and has never heard of FTM: "Log in" is for people
@@ -2702,33 +2710,46 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
-## 28 December 2026 - OPEN LEAD for the next run: the client area is doing a second of work while nobody touches it
+## 28 December 2026, afternoon - I WAS WRONG about the idle dashboard. There is no lag.
 
-Not a change, a measurement, left here so the next run starts from it instead of rediscovering it.
+This replaces the "OPEN LEAD" entry that stood here. I am leaving the correction in full rather than
+deleting it quietly, because the wrong version was written as the next run's first candidate and
+somebody would have spent a day chasing it.
 
-Running the suite after the bio fix, six tests failed. Five were the machine being busy: run alone,
-scroll-hittest, signup-race, trust-shares, site-search and figures-fit all pass. The sixth is real.
-`view-speed` reports, on an idle container (load 0.16):
+**What I claimed this morning.** That `view-speed` showed 1013 ms of blocking work on an idle
+dashboard against a 150 ms budget, that the same numbers appeared on the previous commit so it was
+pre-existing, and that it was the "mobile lag" the owner reported.
 
-- idle 15 s on the dashboard: **1013 ms** of blocking work, limit 150
-- opening metrics: **1242 ms**, limit 700
-- scrolling: **685 ms**, limit 150
-- opening accounts, community: ~260 ms each, limit 250
+**What is actually true.** The client area does NOTHING measurable while idle:
 
-It is NOT from today's work: the same test on the previous commit (2d9cc007) gives 934 / 998 / 446.
-It is pre-existing, and it passes on GitHub's runner, which is faster than this container - that is
-why CI is green and the owner sees nothing.
+- On GitHub's runner, the same commit: **idle 15 s = 0 ms. Scrolling = 0 ms.** Opening metrics 449
+  against a 700 budget. Read from the job log of the green run on a18c494e.
+- On this container once it was genuinely quiet: 0 ms on one run, 153 ms on the next.
+- The 934-1013 ms readings were taken while the container's 15-minute load average was 3.45-3.84,
+  right after a 234-test suite. The test counts *long tasks*, and a long task is any main-thread task
+  over 50 ms - so on a loaded box the same small chunks of work stretch past the threshold and get
+  counted. Same code, 0 ms or 1000 ms, depending on nothing but the machine.
 
-Why it matters for sales: the runner is not the customer. The owner's own words for this run are "a
-cheap phone and slow network", and a cheap phone is far slower than this container, not faster. A
-second of blocking work while a member is doing nothing is the "mobile lag in the client area" he
-reported before (task 76). The budgets in view-speed were set at 150 ms for a reason, and we are
-seven times over on an idle dashboard.
+**What I did about it.** I had already started a fix: give `fitStats` the observer-driven treatment
+its neighbour `fitNums` has, and slow its blind 1.2 s sweep to 4 s. It worked as designed (that timer
+went from 192 ms to 55 ms over 15 seconds) and I have thrown it away, because measuring properly
+showed there was nothing to fix. index.html is untouched. A change that makes a real number smaller
+is still the wrong change when the number did not matter.
 
-What to do next: find what runs during those 15 idle seconds. First suspects, in order - the What if
-pop-up timer for members without a plan (10 s, then every 2 minutes), the live figure polling, and
-whatever metrics builds on open (1242 ms is the single biggest number on the page). Measure first
-with a profile, fix the one that dominates, and only then look at the rest.
+**What the measuring did teach, and it is worth keeping.** Instrumenting every timer, animation frame
+and observer on a 4x-slower phone showed where the client area's idle work actually sits: ~380 ms in
+timers (the 1.2 s number-fitting sweep and a 2 s dashboard sync are the two biggest), and the rest in
+one animation-frame callback that the timers themselves wake by writing to the DOM. None of it
+reaches the long-task threshold on a healthy machine, which is why both the runner and a quiet
+container report zero. It is headroom, not a defect. If the client area ever does get heavy, that is
+the map.
+
+**The one thing to be careful of.** `view-speed`'s idle budget is 150 ms and a quiet container
+produced 153 ms once. On the runner it is 0 ms, so CI is not at risk today, but the margin is thinner
+on a slow machine than the numbers suggest. I tried to make the test detect a loaded machine with a
+calibration workload and measured that it does not work: with four cores pegged the calibration came
+back *faster* (50 ms) than on the quiet box (60 ms), because Chromium's CPU throttling masks real
+contention. So that approach is closed. Noted here so nobody tries it again.
 
 ## 28 December 2026, morning - FTM called one of its own members a trader
 

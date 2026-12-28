@@ -34,6 +34,42 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 28 December 2026 (daily review): Interactive Brokers and Robinhood - both spent 2026 building the same thing
+
+Their sites are blocked from this container, so this is from their own newsroom, investor releases and
+trade press, not from browsing the products.
+
+- **Interactive Brokers: "Ask IBKR".** Launched October 2025, extended through 2026. A client opens it
+  from an icon in the Client Portal and asks questions about their OWN account: compare performance
+  across accounts, which holdings did best. IBKR's own Q4 release describes it as letting clients query
+  portfolio performance. The roadmap adds statements and reporting.
+- **Robinhood: the same bet, twice.** Cortex Assistant for real-time insight, plus Robinhood Strategies,
+  whose stated purpose is "helping customers understand how and why their money moves so they can invest
+  with confidence". Strategies reached 350,000 funded customers and over $2bn under management in Q3 2026.
+- **The pattern.** Two firms with nothing else in common spent the year on one idea: a member should be
+  able to ASK about their own money in their own words, instead of reading a dashboard and working it out.
+  Both pitch it as confidence, which is a trust product, not a reporting product.
+
+- **What they do better than FTM.** FTM's Ask here (`api/v1/chat.js`) is a 372-line knowledge prompt:
+  what the plans cost, how withdrawal works, and a growing list of solved problems. It is good at that
+  and it knows nothing about the person asking. A member cannot ask "how did my account do last month",
+  "which market made me the most this year", or "why is my drawdown higher than last month" - the three
+  questions a member actually has.
+- **What FTM does better, and it is the whole point.** Neither firm publishes the record the answer would
+  come from. FTM already has every figure, exact, from the engine, and every trade of the live account is
+  public the same day. IBKR's assistant answers from a private account nobody else can check; FTM's could
+  answer from numbers the member can verify on the trust engine the same minute. That is a different and
+  stronger thing than what either of them shipped.
+
+- **Idea 1 (the owner's call, written up as a proposal in docs/sales-log.md).** Let Ask here see the
+  signed-in member's own engine figures and answer questions about them. It is his decision and not a
+  small one: it means a member's financial figures go to a model, and CLAUDE.md requires every customer
+  figure to be exact - a model that paraphrases a number is a model that can get one wrong. The safe shape,
+  if he wants it: the model never does arithmetic. It picks which stored figure answers the question, and
+  the page prints that figure straight from the engine, exactly as the dashboard would.
+- **Idea 2, considered and dropped:** copying Robinhood's "Strategies" framing. FTM has one system and
+  three risk profiles, which is already simpler than a menu of managed portfolios. Nothing to take.
+
 ### 27 December 2026 (daily review): Binance and Coinbase, round five - the score we are not going to copy
 
 Rotation restarted at 1 and 2. Their sites refuse this network, so this round is from search, and
