@@ -60,7 +60,15 @@ const ROOT=path.join(__dirname,'..','..');
 
   // ---- what the owner's choice does
   const doc=m=>({words:{},music:Object.assign({mode:'day',pick:'',on:false,v:'',vol:0.5},m)});
-  ok(/\/sound\/day\//.test(S.pub(doc({}),'home').music.src),'with nothing switched, the day decides');
+  // Pinned to a date the world calendar certainly carries. Read on "today" this failed on 29 December
+  // 2026, a day with no event anywhere, where the FTM song is the CORRECT answer (CLAUDE.md: "On a day
+  // the calendar carries nothing, the FTM song plays"). Both branches are checked now, so the test no
+  // longer depends on the day it happens to run.
+  const XMAS = Date.parse(Y + '-12-25T12:00:00Z'), QUIET = Date.parse('2099-06-11T12:00:00Z');
+  ok(/\/sound\/day\//.test(S.pub(doc({}), 'home', XMAS).music.src),
+     'with nothing switched, the day decides on a day the world marks');
+  ok(S.pub(doc({}), 'home', QUIET).music.src === '/sound/site.mp3?v=3',
+     'and on a day the world marks nothing, the FTM song plays, never silence');
   ok(S.pub(doc({mode:'ftm'}),'home').music.src==='/sound/site.mp3?v=3','"only the FTM song" plays the FTM song');
   ok(S.pub(doc({mode:'pick',pick:'eid'}),'home').music.src==='/sound/day/eid.mp3','a piece he picks plays on every page');
   ok(S.pub(doc({mode:'own',on:true,v:'abc1234567',name:'His song'}),'home').music.src==='/api/v1/site?music=abc1234567','his own song wins over the day');
