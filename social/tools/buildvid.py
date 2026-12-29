@@ -69,6 +69,7 @@ if os.environ.get('VOICE_ENGINE', 'eleven') != 'eleven':  # 27 Nov: Kokoro is on
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(T, 'kokoro-v1.0.onnx'), os.path.join(T, 'voices-v1.0.bin'))
 durs, amp = [], {}
+FELL_BACK = set()  # lines the offline voice read because ElevenLabs refused (29 Dec 2026)
 def clean_own(a, sr):
     """Owner/wife recordings: remove steady room noise, trim the silence at both ends to 60 ms, fade 25 ms in and out."""
     import noisereduce as nr
@@ -208,6 +209,19 @@ for sid, vo in [(l[0], l[1]) for l in lines]:
         for _take in range(4):
             body = json.dumps({'text': said, 'model_id': _vm, 'voice_settings': _vs})
             code = subprocess.run(['curl', '-s', '-m', '90', '-X', 'POST', 'https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128' % vid, '-H', 'content-type: application/json', '-d', body, '-o', mp3, '-w', '%{http_code}'], capture_output=True, text=True).stdout
+            # owner 29 Dec 2026 ("whatsoever goes down, we improvise until it returns"): when ElevenLabs refuses for want of
+            # payment (401/402) or is unreachable, the line is read by the offline voice on this machine (Kokoro,
+            # FALLBACK_VOICE, am_michael by default) and goes through the same loudness and clarity checks. Never a stopped post.
+            if code != '200' and (code in ('401', '402', '000', '429', '500', '502', '503') or os.environ.get('VOICE_FALLBACK') == '1'):
+                if k is None:
+                    from kokoro_onnx import Kokoro
+                    k = Kokoro(os.path.join(T, 'kokoro-v1.0.onnx'), os.path.join(T, 'voices-v1.0.bin'))
+                _fb = os.environ.get('FALLBACK_VOICE', 'am_michael')
+                print('VOICE FALLBACK:', sid, 'ElevenLabs HTTP', code, '-> offline voice', _fb)
+                _sa, _sr = k.create(re.sub(r'\[[a-z ]+\]\s*', '', said), voice=_fb, speed=float(os.environ.get('FALLBACK_SPEED', '1.08')), lang='en-us')
+                sf.write(mp3 + '.fb.wav', _sa, _sr)
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mp3 + '.fb.wav', '-ar', '44100', '-b:a', '128k', mp3], check=True, timeout=120, stdin=subprocess.DEVNULL); os.remove(mp3 + '.fb.wav')
+                code = '200'; FELL_BACK.add(sid)
             if code != '200': raise SystemExit('ElevenLabs voice failed for %s (HTTP %s): %s' % (sid, code, open(mp3, errors='ignore').read()[:200]))
             wav = os.path.join(D, 'vo', sid + '.wav')
             # owner 25 Nov: every voice equally loud (one quiet voice in the sample): each line is loudness-normalised the same way
@@ -280,4 +294,5 @@ print('SOUND CHECK:', '; '.join(bad) if bad else 'clean')
 import covercheck  # owner 1 Dec: the Lagos ad opened on a dark, blurry fade-in frame; frame 1 and the cover must be sharp and designed
 cb = covercheck.check(out, cov if os.path.exists(cov) else None)
 print('COVER CHECK:', '; '.join(cb) if cb else 'ok', '' if os.path.exists(cov) else '(no cover yet: make one with render.js cover, then run social/tools/covercheck.py)')
+if FELL_BACK: print('VOICE FALLBACK USED for %d line(s): %s (ElevenLabs refused; the offline voice read them)' % (len(FELL_BACK), ', '.join(sorted(FELL_BACK))))
 print('ok', out)

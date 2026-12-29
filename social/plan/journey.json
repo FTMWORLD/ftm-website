@@ -5267,6 +5267,55 @@
    ],
    "source": "social/plan/trust-facts.json f30; perf-data.js SA['10000'].g2.yearly 2025 = +116.68% (All in one, Growth). Verified from the data file on 28 December 2026 alongside the full seven: 2020 +218.05, 2021 +191.22, 2022 +95.97, 2023 +638.56, 2024 +151.56, 2025 +116.68, 2026 +81.34.",
    "auto": 1
+  },
+  {
+   "date": "2026-12-29-1812",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "one statistic from the seven years: a single market on its own",
+   "audience": "people who doubt a system works on the one market they actually follow",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "One market. On its own. Every year in profit.",
+   "vote": {
+    "q": "Would one market be enough for you?",
+    "a": "One is enough",
+    "b": "I want all five"
+   },
+   "open": "Jon: Pick the one market you actually follow.",
+   "scenes": [
+    [
+     "market",
+     "Jon: For most people it is the US Tech 100."
+    ],
+    [
+     "figure",
+     "Jon: On its own, it grew two hundred and thirty one percent!"
+    ],
+    [
+     "years",
+     "Jon: Five years. Not one of them in loss."
+    ],
+    [
+     "rules",
+     "Jon: Same fixed rules. No emotions."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Tap the link in our bio."
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f45; perf-data.js SU['100000'].g2 (US Tech 100, Growth): final 331,504 from 100,000 = +231.50%; yearly 2022 +31.49, 2023 +41.29, 2024 +10.08, 2025 +4.63, 2026 +54.92 - all five positive. Verified from the data file on 28 December 2026, not from the rounded page ticker (+232%).",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
