@@ -5372,7 +5372,20 @@
     ]
    ],
    "source": "Calendar: 1 January 2027 is a Friday. Record: SA['10000'].g2 in perf-data.js, All in one Growth, 7 profit years of 7, Jan 2020 to Nov 2026. No money amounts.",
-   "auto": 1
+   "auto": 1,
+   "tags": [
+    "#PassiveIncome",
+    "#FinancialFreedom",
+    "#TradingPsychology",
+    "#FTMWealthNation"
+   ],
+   "scene": "the January rent: a young man in a city flat at night, the landlord message on his phone",
+   "metricool": [
+    492887844,
+    492888187,
+    492888634,
+    492888955
+   ]
   },
   {
    "date": "2026-12-30-1812",
@@ -5422,7 +5435,21 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f53; perf-data.js SA['1000000'].g2.yearly (All in one, $1,000,000 account, Growth): 2020 +60.51, 2021 +40.00, 2022 +62.32, 2023 +49.58, 2024 +38.61, 2025 +56.87, 2026 +54.75; the lowest is 2024. Verified from the data file on 29 December 2026.",
-   "auto": 1
+   "auto": 1,
+   "tags": [
+    "#WealthBuilding",
+    "#AlgoTrading",
+    "#RiskManagement",
+    "#FTMWealthNation"
+   ],
+   "metricool": [
+    492889410,
+    492889893,
+    492890417,
+    492890765,
+    492891066,
+    492891315
+   ]
   }
  ],
  "2026-11-24-1800": {
@@ -5565,5 +5592,11 @@
   "angle": "08:00 the NBS November inflation reading; 10:30 48 of 48 three-year stretches in profit; 12:00 a myth; 15:30 gold's 51% share of the total profit; 20:30 a POV",
   "format": "5 x 15 s story, Instagram and Facebook",
   "note": "the fact rotation was fixed today: the day now takes the next PAIR of facts, so two days running cannot share a figure (stories.py). Before this, 28 Dec would have repeated 27 Dec's +51.6%."
+ },
+ "2026-12-30-stories": {
+  "audience": "story viewers",
+  "angle": "08:00 POV asleep while Bitcoin moves at 3 a.m.; 10:30 72 of 72 twelve-month stretches; 12:00 myth vs fact: only for traders; 15:30 60 of 60 two-year stretches; 20:30 five markets, one account",
+  "format": "5 x 15 s story, Instagram and Facebook",
+  "note": "built by stories.py on 29 Dec evening; Metricool 492895066, 492895479, 492895843, 492896169 and the 20:30 one"
  }
 }
