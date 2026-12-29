@@ -34,6 +34,58 @@ After 20, start again at 1 and look for what changed.
 
 ## Verdicts
 
+### 29 December 2026 (daily review): eToro and Charles Schwab - risk as a line, not a number
+
+**eToro.** Their Popular Investor stats page is five cards, and the one worth studying is Risk. The
+headline is not a snapshot: it is the average risk score over the last seven days, on a 1-10 scale
+built from a standard value-at-risk calculation, and under it sits a chart of that average month by
+month for the past twelve months. They also publish the maximum drawdown as three separate figures -
+daily, weekly and yearly - and state that the page is recomputed every day at 00:00 GMT.
+
+Two things they get right. First, an average cannot be dressed up on the day someone looks: a trader
+can close positions an hour before you visit and a snapshot would flatter them, while a seven-day
+average would not. Second, risk is shown as a SHAPE over time, next to the return, so a person can
+see whether a good year was bought with rising risk.
+
+**What FTM already does better.** Their page carries one fixed period and one fixed definition. FTM's
+cards each carry their own period drop-down - All time, today, this week, last week, this month, last
+month, this year, last year - so a member recalculates any figure for the window they care about
+(the 14 December rule). FTM's drawdown is the engine's own max_drawdown_closed_balance_pct, not a
+website estimate, and the Risk level card reads it against the normal band for the member's profile.
+eToro's risk score is a number from 1 to 10 whose meaning a person has to go and look up; FTM says
+"Growth: 40% and more is normal" in words they already understand.
+
+**What they do better, honestly.** FTM shows risk as one number per chosen period. It never shows
+risk as a line. A member cannot see, at a glance, whether this month is riskier than the six before
+it - only what the figure is for the window they picked.
+
+**Charles Schwab.** Little to take on performance: their public pages are pricing and onboarding, not
+figures. Two habits are worth noting anyway. Their pricing guide carries a date on its face (January
+2026, and July 2026 for the advisor edition), so a reader knows how old the terms they are reading
+are. And they send you to an INDEPENDENT register, FINRA BrokerCheck, to look them up rather than
+asking you to take their word. FTM already does the second thing in its own way - the company number
+and legal name are in the page's structured data and the reviews link out to Trustpilot - and the
+first is covered by the rule that nothing on the site may carry a typed year.
+
+**Ideas, ranked**
+1. **Risk over time.** A small line under the Risk level card: the member's realised drawdown month by
+   month for the last twelve months, from the engine's own history, with the profile's normal band
+   drawn behind it, so rising risk is visible rather than inferred. Better than eToro's because it is
+   a real figure in percent, not a 1-10 score, and because the band says what is normal FOR THAT
+   MEMBER'S profile. Needs: the series computed from the engine's full history (never estimated),
+   hover details per point, the money/% switch, 50 languages, and a check in charts-hover.js.
+2. The same line on the trust engine, per account size and profile, so a stranger sees it before
+   signing up as well as after.
+3. Each figure saying when it was last recomputed, as eToro does, wherever it is not already obvious.
+
+**Not built today, deliberately.** Idea 1 is the right build and it is a real one - an engine-derived
+series, a new chart with per-point details, the unit switch and 49 translations. Starting it with
+what was left of this run would have produced a half-finished chart in the client area, which is
+worse than none. It is the next daily review's build, and it is specified above so that review can
+start on it directly. Two improvements did ship today, from the sales runs: the welcome emails and
+Ask here now describe what FTM actually sends, and the two payment pop-ups now share one answer about
+which coins FTM takes.
+
 ### 28 December 2026 (daily review): Interactive Brokers and Robinhood - both spent 2026 building the same thing
 
 Their sites are blocked from this container, so this is from their own newsroom, investor releases and
