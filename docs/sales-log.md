@@ -13,6 +13,18 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 29 December 2026, night - the market strip in the client area gets its own band
+
+- **What:** the moving market strip under the client-area top bar (markets, today, this week, profit years 7 / 7) was
+  laid over whatever came first: white words over the white Featured card and over the top of the menu, half visible,
+  on the laptop and on the owner's iPad ("things overlapping on each other"). It now sits on a slim navy band of its
+  own under the top bar, from one edge of the screen to the other, and the first card starts under it. Nothing else
+  moves; phones are unchanged.
+- **Why:** the owner's standing order of 29 December: every screen in plumb, nothing on top of something else. A
+  ghosted strip over the first card is the first thing a member sees after logging in.
+- **How measured:** `.github/tests/app-ticker.js` now checks, on the laptop and on an iPad in landscape, that the
+  strip's words sit on a dark band the full width of the screen and that the first card starts below it.
+
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
 **9. Should the first screen say what FTM does?** Walking the home page tonight as a stranger on a

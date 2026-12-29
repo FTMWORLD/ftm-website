@@ -54,9 +54,25 @@ ok(/m\.seg\(from,to\)/.test(idx), 'its percentages come from the shared figure (
     ok(v.inner.t >= v.tick.t && v.inner.b <= v.tick.b + 1, name + ': the words sit inside the space, not clipped above or below');
     ok(/XAUUSD/.test(v.text) && /BTCUSD/.test(v.text), name + ': it names the markets FTM MACHINE trades');
     ok(!/\$|€/.test(v.text), name + ': no money amounts, percentages only');
+    // 29 December 2026 (the owner's iPad): the strip was drawn over the white card and over the menu, white on white.
+    // Its words must sit on a dark band, never on something light, and the first card must start below it.
+    const band = await p.evaluate(() => {
+      const t = document.getElementById('appTick'); const r = t.getBoundingClientRect(); if (r.height === 0) return null;
+      const body = document.querySelector('#appView .app-body'); const ps = getComputedStyle(body, '::before');
+      if (!ps || ps.content === 'none' || ps.content === 'normal') return { has: false };
+      const m = (ps.backgroundColor.match(/\d+/g) || []).map(Number);
+      const dark = m.length >= 3 && (m[0] + m[1] + m[2]) < 300 && (m.length < 4 || m[3] > 0.5);
+      const view = document.querySelector('#appView .app-content .app-view:not([hidden])');
+      const first = view ? [...view.children].find(e => e.getBoundingClientRect().height > 0) : null;
+      return { has: true, dark, h: parseFloat(ps.height), w: parseFloat(ps.width), tickH: r.height, docW: document.documentElement.clientWidth,
+        firstTop: first ? Math.round(first.getBoundingClientRect().top) : null, bottom: Math.round(r.bottom) };
+    });
+    if (band && (band.has || w > 860)) { ok(band.has && band.dark && band.h >= band.tickH && Math.abs(band.w - band.docW) <= 1, name + ': the words sit on a dark band from end to end ' + JSON.stringify(band));
+      ok(band.firstTop === null || band.firstTop >= band.bottom, name + ': the first card starts below the band (' + band.firstTop + ' vs ' + band.bottom + ')'); }
     await c.close();
   };
   await look(1440, 900, 'laptop');
+  await look(1024, 768, 'iPad landscape');
   await look(390, 844, 'iPhone 13');
   await look(360, 640, 'small phone');
   await b.close();
