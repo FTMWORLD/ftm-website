@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% àkókò iṣẹ́",
 "{}, type a value": "{}, tẹ iye kan sí",
 "{}× your subscription": "{}× ìforúkọsílẹ̀ rẹ",
-"← Back to leaderboard": "← Padà sí pátákó àwọn olórí"
+"← Back to leaderboard": "← Padà sí pátákó àwọn olórí",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "A ti dá ìṣòwò dúró fún ìgbà díẹ̀. Kò ní sí ìṣòwò tuntun; àwọn ìṣòwò rẹ tó ṣí sílẹ̀ wà bí wọ́n ṣe wà.",
+"Trading paused and every open trade closed.": "A ti dá ìṣòwò dúró, a sì ti pa gbogbo ìṣòwò tó ṣí sílẹ̀.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Ìṣòwò ti bẹ̀rẹ̀ padà. FTM MACHINE ń ṣòwò lórí àkáǹtì yìí lẹ́ẹ̀kan sí i.",
+"Avg day win / loss": "Àpapọ̀ ọjọ́ ìṣẹ́gun / ìpàdánù"
 }

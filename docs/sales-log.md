@@ -2,6 +2,17 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 29 December 2026, evening - the trust engine on a phone: one line instead of four screens of choices
+
+Owner's words the same afternoon: "especially in the trust engine ... you have to scroll 4 times" before a figure. Measured on a 390 px
+phone: the account-size buttons (194 px) and the risk-profile buttons (137 px) in every market head, and the market picker in the hero
+(405 px), put the first result 4.6 screens down. Now on a phone each market head shows one line, "$10k · Growth ▾", and the hero one
+line, "All in one · $100k ▾"; a tap opens the rows of buttons, a choice closes them again and redraws the figures. The first results
+card of All in one is 0.4 screens under its heading. Laptop unchanged. The same evening, from the owner's iPad: the Initial deposit box
+and "Updated just now" now sit on one line at every width, the dashboard top is one column under 1180 px (the My accounts card was
+cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
+Tests: phone-words.js, hero-row.js, pause-told.js.
+
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
 **9. Should the first screen say what FTM does?** Walking the home page tonight as a stranger on a

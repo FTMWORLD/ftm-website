@@ -2755,5 +2755,9 @@
 "{}% uptime": "{}% διαθεσιμότητα",
 "{}, type a value": "{}, εισαγάγετε μια τιμή",
 "{}× your subscription": "{}× η συνδρομή σας",
-"← Back to leaderboard": "← Πίσω στην κατάταξη"
+"← Back to leaderboard": "← Πίσω στην κατάταξη",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Οι συναλλαγές τέθηκαν σε παύση. Δεν θα ανοίξουν νέες συναλλαγές· οι ανοιχτές σας παραμένουν ως έχουν.",
+"Trading paused and every open trade closed.": "Οι συναλλαγές τέθηκαν σε παύση και όλες οι ανοιχτές συναλλαγές έκλεισαν.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Οι συναλλαγές συνεχίζονται. Το FTM MACHINE συναλλάσσεται ξανά σε αυτόν τον λογαριασμό.",
+"Avg day win / loss": "Μέσο ημερήσιο κέρδος / ζημία"
 }

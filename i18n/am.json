@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% የሥራ ጊዜ",
 "{}, type a value": "{}፣ ዋጋ ያስገቡ",
 "{}× your subscription": "{}× ምዝገባዎ",
-"← Back to leaderboard": "← ወደ የመሪዎች ሰሌዳ ተመለስ"
+"← Back to leaderboard": "← ወደ የመሪዎች ሰሌዳ ተመለስ",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "ግብይት ቆሟል። አዲስ ግብይቶች አይከፈቱም፤ ክፍት ግብይቶችዎ እንዳሉ ይቆያሉ።",
+"Trading paused and every open trade closed.": "ግብይት ቆሟል እና ሁሉም ክፍት ግብይቶች ተዘግተዋል።",
+"Trading resumed. FTM MACHINE is trading this account again.": "ግብይት ቀጥሏል። FTM MACHINE ይህን መለያ እንደገና እየገበያየ ነው።",
+"Avg day win / loss": "አማካይ የቀን ትርፍ / ኪሳራ"
 }

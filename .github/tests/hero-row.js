@@ -1,0 +1,45 @@
+// Owner 29 December 2026, from the iPad: "that deposit figure, that initial deposit, try to bring it down so it stays on
+// the same parallel line with the other one that says updated 2 minutes ago". And on the iPad in landscape (1024 px)
+// the My accounts card was cut off at its right edge: the two-column dashboard was kept down to 1000 px, where the
+// second column was narrower than what it holds. So: the Initial deposit box and the Updated line sit on ONE line in
+// the account-value card at every width (laptop, iPad both ways, phone), and under 1180 px the dashboard is one column
+// so no card is wider than its track, and the Open positions table (whose figures ran into each other and the Close
+// button at 1024 px, "every information there was glitching around") has a full-width card between 901 and 1199 px. Run: node .github/tests/hero-row.js [baseUrl]
+let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
+const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
+const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+const POS={ ok:true, positions:[{position_ref:'1',market:'XAUUSD',side:'BUY',volume:0.12,open_price:4312.5,current_price:4320.1,floating_profit:91.2,opened_at:'2026-12-29T14:12:00Z',target_profit:570,estimated_loss:-270},{position_ref:'2',market:'BTCUSD',side:'SELL',volume:0.05,open_price:97215,current_price:97102,floating_profit:5.65,opened_at:'2026-12-29T15:40:00Z',target_profit:120.5,estimated_loss:-60.25}] };
+const ACC={ ok:true, account_limit:{max:3,used:1}, accounts:[{ account_id:'a1', account_number:'2022', currency:'USD', is_trading:true, balance:'12345.67', equity:'12411.20', display_status:'ACTIVE', deposits:'10000', withdrawals:'0', risk_tier:'GROWTH', created_at:'2026-11-02T10:00:00Z' }] };
+(async()=>{ const b=await pw.chromium.launch({args:['--no-sandbox']});
+  for(const [nm,W,H] of [['laptop',1366,900],['iPad landscape',1024,768],['iPad',820,1180],['iPad mini',768,1024],['phone',390,844],['small phone',360,740]]){
+    const p=await b.newPage({viewport:{width:W,height:H},isMobile:W<1000,hasTouch:W<1000}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    await p.route(/(binance|coinbase|gold-api)/,r=>r.abort());
+    await p.route('**/api/v1/**',r=>{ const u=r.request().url();
+      if(/\/customer\/accounts(\?|$)/.test(u)) return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(ACC)});
+      if(/\/positions/.test(u)) return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(POS)});
+      if(u.includes('/billing')) return r.fulfill({status:200,contentType:'application/json',body:'{"status":"ACTIVE"}'});
+      return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}); });
+    const sess=()=>{ const F=window.FTM; F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()}); F.session={email:'a@ftm.com',products:['auto'],name:'A'}; };
+    await p.goto(BASE+'/'); await p.waitForTimeout(500); await p.evaluate(sess); await p.goto(BASE+'/'); await p.waitForTimeout(500); await p.evaluate(sess);
+    await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto'))); await p.waitForTimeout(2500);
+    await p.evaluate(()=>{ const d=document.getElementById('dxInit'); d.hidden=false; document.getElementById('dxInitV').textContent='$10,000.00'; document.getElementById('dxInitD').textContent='2 Nov 2026'; });
+    await p.waitForTimeout(300);
+    const m=await p.evaluate(()=>{ const g=s=>{ const e=document.querySelector(s); const r=e.getBoundingClientRect(); return {l:r.left,t:r.top,r:r.right,b:r.bottom,c:(r.top+r.bottom)/2}; };
+      const init=g('#dxInit'), upd=g('.hx .dx-upd'), hero=g('.dx-hero'); const top=document.querySelector('.dx-top'); const cols=getComputedStyle(top).gridTemplateColumns.split(' ').length;
+      const cards=[...top.children].map(e=>{ const r=e.getBoundingClientRect(); return {w:Math.round(r.width),sw:e.scrollWidth,right:Math.round(r.right)}; }); return {init,upd,hero,cols,cards,iw:innerWidth}; });
+    const L=nm+' ('+W+'px): ';
+    ok(Math.abs(m.init.c-m.upd.c)<6,L+'Initial deposit and Updated sit on one line (centres '+Math.round(m.init.c)+' and '+Math.round(m.upd.c)+')');
+    ok(m.init.l<m.upd.l&&m.init.r<=m.upd.l,L+'the deposit on the left, Updated on the right');
+    ok(m.upd.r<=m.hero.r&&m.init.l>=m.hero.l,L+'both inside the card');
+    ok(W<=1180?m.cols===1:m.cols===2,L+'the dashboard top is '+(W<=1180?'one column':'two columns')+' ('+m.cols+')');
+    ok(m.cards.every(c=>c.sw<=c.w+1&&c.right<=m.iw+1),L+'no card wider than its track or past the screen '+JSON.stringify(m.cards));
+    const op=await p.evaluate(()=>{ const c=document.querySelector('.op-card'); if(!c) return null; const cr=c.getBoundingClientRect(); let touch=0,over=0,out=0,n=0;
+      c.querySelectorAll('tbody tr').forEach(tr=>{ const tds=[...tr.querySelectorAll('td')].filter(td=>td.textContent.trim()).map(td=>({td,r:td.getBoundingClientRect()})); n+=tds.length;
+        tds.forEach(a=>{ if(a.td.scrollWidth>a.td.clientWidth+1) over++; if(a.r.right>cr.right+1||a.r.left<cr.left-1) out++; });
+        for(let i=0;i<tds.length;i++) for(let j=i+1;j<tds.length;j++){ const a=tds[i].r,b=tds[j].r; const sameLine=a.top<b.bottom-2&&b.top<a.bottom-2; if(sameLine&&a.left<b.right-1&&b.left<a.right-1) touch++; } });
+      return {w:Math.round(cr.width),n,touch,over,out}; });
+    if(op&&op.n) ok(op.touch===0&&op.over===0&&op.out===0,L+'the open positions figures never run into each other, out of their cell or out of the card '+JSON.stringify(op));
+    ok(errs.length===0,L+'no script error '+JSON.stringify(errs));
+    await p.close();
+  }
+  await b.close(); console.log(fails?'FAILED: '+fails:'HERO ROW OK'); process.exit(fails?1:0); })();

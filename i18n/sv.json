@@ -2755,5 +2755,9 @@
 "{}% uptime": "{} % drifttid",
 "{}, type a value": "{}, ange ett värde",
 "{}× your subscription": "{}× ditt abonnemang",
-"← Back to leaderboard": "← Tillbaka till topplistan"
+"← Back to leaderboard": "← Tillbaka till topplistan",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Handeln pausad. Inga nya affärer öppnas; dina öppna affärer ligger kvar som de är.",
+"Trading paused and every open trade closed.": "Handeln pausad och alla öppna affärer stängda.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Handeln återupptagen. FTM MACHINE handlar på det här kontot igen.",
+"Avg day win / loss": "Snitt vinst- / förlustdag"
 }

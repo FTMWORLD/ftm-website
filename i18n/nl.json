@@ -2755,5 +2755,9 @@
 "{}% uptime": "{}% uptime",
 "{}, type a value": "{}, voer een waarde in",
 "{}× your subscription": "{}× je abonnement",
-"← Back to leaderboard": "← Terug naar ranglijst"
+"← Back to leaderboard": "← Terug naar ranglijst",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Trading gepauzeerd. Er worden geen nieuwe trades geopend; uw open trades blijven zoals ze zijn.",
+"Trading paused and every open trade closed.": "Trading gepauzeerd en alle open trades gesloten.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Trading hervat. FTM MACHINE handelt weer op dit account.",
+"Avg day win / loss": "Gem. winst- / verliesdag"
 }

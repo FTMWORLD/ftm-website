@@ -2753,5 +2753,9 @@
 "{}% uptime": "{}% thời gian hoạt động",
 "{}, type a value": "{}, nhập một giá trị",
 "{}× your subscription": "{}× gói đăng ký của bạn",
-"← Back to leaderboard": "← Quay lại bảng xếp hạng"
+"← Back to leaderboard": "← Quay lại bảng xếp hạng",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Đã tạm dừng giao dịch. Sẽ không mở lệnh mới; các lệnh đang mở của bạn vẫn giữ nguyên.",
+"Trading paused and every open trade closed.": "Đã tạm dừng giao dịch và đóng toàn bộ lệnh đang mở.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Đã tiếp tục giao dịch. FTM MACHINE lại đang giao dịch trên tài khoản này.",
+"Avg day win / loss": "Lãi / lỗ trung bình ngày"
 }

@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% ਅੱਪਟਾਈਮ",
 "{}, type a value": "{}, ਇੱਕ ਮੁੱਲ ਦਰਜ ਕਰੋ",
 "{}× your subscription": "ਤੁਹਾਡੀ ਗਾਹਕੀ ਦਾ {}×",
-"← Back to leaderboard": "← ਲੀਡਰਬੋਰਡ 'ਤੇ ਵਾਪਸ"
+"← Back to leaderboard": "← ਲੀਡਰਬੋਰਡ 'ਤੇ ਵਾਪਸ",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "ਟ੍ਰੇਡਿੰਗ ਰੋਕੀ ਗਈ। ਕੋਈ ਨਵਾਂ ਟ੍ਰੇਡ ਨਹੀਂ ਖੁੱਲ੍ਹੇਗਾ; ਤੁਹਾਡੇ ਖੁੱਲ੍ਹੇ ਟ੍ਰੇਡ ਜਿਵੇਂ ਹਨ ਉਵੇਂ ਰਹਿਣਗੇ।",
+"Trading paused and every open trade closed.": "ਟ੍ਰੇਡਿੰਗ ਰੋਕੀ ਗਈ ਅਤੇ ਸਾਰੇ ਖੁੱਲ੍ਹੇ ਟ੍ਰੇਡ ਬੰਦ ਕੀਤੇ ਗਏ।",
+"Trading resumed. FTM MACHINE is trading this account again.": "ਟ੍ਰੇਡਿੰਗ ਮੁੜ ਸ਼ੁਰੂ। FTM MACHINE ਇਸ ਖਾਤੇ ਵਿੱਚ ਫਿਰ ਟ੍ਰੇਡ ਕਰ ਰਿਹਾ ਹੈ।",
+"Avg day win / loss": "ਔਸਤ ਦਿਨ ਦਾ ਲਾਭ / ਘਾਟਾ"
 }

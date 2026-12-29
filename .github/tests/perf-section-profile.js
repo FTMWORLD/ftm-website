@@ -8,6 +8,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 (async()=>{ const b=await pw.chromium.launch({...(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{})});
   for(const [n,vp] of [['laptop',{width:1366,height:900}],['phone',{width:390,height:844}],['small phone',{width:360,height:740}]]){
     const p=await b.newPage({viewport:vp}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+    const press=async sel=>{ if(vp.width<=600){ await p.evaluate(s=>{ const b=document.querySelector(s); const h=b&&b.closest('.mh-left'); const t=h&&h.querySelector('.pick-sum'); if(t&&!h.classList.contains('pick-open')) t.click(); },sel); await p.waitForTimeout(250); } await p.click(sel); };
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort()).catch(()=>{});
     await p.goto(BASE+'/performance.html',{waitUntil:'load'}); await p.waitForTimeout(1500);
     for(const [mk,suf,want] of [['all','-a',7],['gold','',6]]){
@@ -29,14 +30,14 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(b0.m===b1.m&&b0.g===b1.g&&b0.k===b1.k,L+'the other sections stay on their own profile');
       await p.selectOption('.mblock[data-mk="'+mk+'"] select.sec-prof[data-sec="growth"]','conservative'); await p.waitForTimeout(300);
       ok(await h('h-growth')!==b0.g,L+'Account growth switches to Conservative: '+await h('h-growth'));
-      await p.click('#p-balanced'+suf); await p.waitForTimeout(400);
+      await press('#p-balanced'+suf); await p.waitForTimeout(400);
       const vals=await p.evaluate(mk=>[...document.querySelectorAll('.mblock[data-mk="'+mk+'"] select.sec-prof')].map(s=>s.value),mk);
       ok(vals.every(v=>v==='balanced'),L+'the top Risk profile switch sets every section at once '+JSON.stringify(vals));
       await p.selectOption('.mblock[data-mk="'+mk+'"] select.sec-prof[data-sec="months"]','conservative'); await p.waitForTimeout(300);
       await p.click('#heat'+suf+' [data-m]'); await p.waitForTimeout(500);
       ok(/Conservative$/.test(await p.evaluate(()=>document.getElementById('m-title').textContent)),L+'a month opened from Month by month shows the profile chosen there');
       await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-      await p.click('#p-g2'+suf); await p.waitForTimeout(300);
+      await press('#p-g2'+suf); await p.waitForTimeout(300);
     }
     ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,n+': nothing runs off the screen');
     ok(!errs.length,n+': no script error '+JSON.stringify(errs));

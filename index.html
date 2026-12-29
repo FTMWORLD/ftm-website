@@ -652,7 +652,7 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
 @keyframes hxP{50%{transform:translate(50%,-50%) scale(1.25)}}
 @keyframes wnUp{50%{transform:translateY(-3px)}}
 body.op-lock{overflow:hidden}
-@container hx (max-width:600px){#appView .hx .hx-bot{flex-wrap:wrap}#appView .hx-sep{display:none}#appView .hx-stats{flex:1 1 100%}#appView .hx .dx-cash{flex:1 1 100%}#appView .hx .dx-cash .dx-cbtn{flex:1 1 0;justify-content:center}}
+@container hx (max-width:600px){#appView .hx .hx-bot{flex-wrap:wrap}#appView .hx-sep{display:none}#appView .hx-stats{flex:0 1 auto}#appView .hx .dx-cash{flex:1 1 100%}#appView .hx .dx-cash .dx-cbtn{flex:1 1 0;justify-content:center}}
 @container hx (max-width:470px){#appView .hx .hx-top{flex-wrap:wrap}#appView .hx .hx-top .dx-lbl{flex:1 1 100%}#appView .hx-tf{margin-inline-start:auto}#appView .hx .hx-mid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px}#appView .hx .dx-right,#appView .hx .dx-spark:not([hidden]){height:86px!important}#appView .hx .dx-val{font-size:clamp(30px,9vw,38px)}#appView .hx .dx-upd{font-size:11px}}
 @container hx (max-width:470px){#appView .hx .dx-right,#appView .hx .dx-spark:not([hidden]){height:86px!important}#appView .hx .dx-val{font-size:28px}#appView .dx-hero.hx{gap:8px!important}#appView .hx .dx-cbtn{padding:7px 6px!important}}
 @keyframes shpGlow{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.75}50%{transform:translate3d(-14px,12px,0) scale(1.14);opacity:1}}
@@ -1706,7 +1706,7 @@ body.op-lock{overflow:hidden}
   #appView .app-content:has(.app-view[data-view="metrics"]:not([hidden])) .app-view:not([hidden])>.app-main{padding-bottom:0}
   #appView .app-content:has(.app-view[data-view="metrics"]:not([hidden])) .app-view:not([hidden]){padding-bottom:40px}
   #appView .app-content:has(.app-view[data-view="metrics"]:not([hidden])) .app-view:not([hidden]):last-of-type{padding-bottom:72px}
-  @media (max-width:1000px){.dx-top{grid-template-columns:1fr}}
+  @media (max-width:1180px){.dx-top{grid-template-columns:1fr}}
   @media (max-width:860px){.sb-ask,.sb-foot{display:none}.dx-feat{grid-template-columns:1fr}.dx-hero{padding:22px}}
   @media (prefers-reduced-motion:reduce){.sb-pill i,.dx-ref.spin svg{animation:none}}
 
@@ -4786,6 +4786,8 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
   .op-list tbody td:nth-child(5){grid-column:1/-1;justify-self:start;margin-top:8px}
   .op-list tbody td:nth-child(5):empty{display:none}
 }
+.op-card{container-type:inline-size;container-name:op}
+@container op (max-width:470px){.op-list thead{display:none}.op-list tr{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"m m c" "f t l";row-gap:10px;column-gap:8px;align-items:start}.op-list td:nth-child(1){grid-area:m}.op-list tbody td:nth-child(5){grid-area:c;justify-self:end;align-self:start;margin:0}.op-list td:nth-child(2){grid-area:f}.op-list td:nth-child(3){grid-area:t}.op-list td:nth-child(4){grid-area:l}.op-list td:nth-child(2),.op-list td:nth-child(3),.op-list td:nth-child(4){text-align:left;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch}.op-list td:nth-child(2)::before,.op-list td:nth-child(3)::before,.op-list td:nth-child(4)::before{content:attr(data-label);display:block;font-size:10.5px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;color:#8a90a6;font-weight:700;margin-bottom:3px;white-space:normal}.op-list td:nth-child(1) small{display:inline;margin:0 0 0 6px}}
 .op-list td[colspan]{grid-column:1/-1;font-weight:500;color:#5b6378;text-align:left!important;font-size:14px!important}
 .pos-close{appearance:none;border:1px solid rgba(229,50,62,.35);background:#fff;color:#E5323E;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .2s,color .2s}
 .pos-close:hover{background:#E5323E;color:#fff}
@@ -4876,7 +4878,7 @@ html.cw-lock,html.cw-lock body{overflow:hidden}
   #appView .hx .hx-bot>.dx-upd,.hx .hx-bot>.dx-upd{order:2;flex:0 0 auto;margin-inline-start:auto;align-self:center}
   #appView .hx .hx-sep,.hx .hx-sep{display:none}
   #appView .hx .dx-cash,.hx .dx-cash{order:3;flex:1 1 100%;width:100%;align-self:stretch}
-  #appView .hx .dx-val,.hx .dx-val{font-size:44px}.hx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hx-stat{padding:8px 10px}.hx-stat em{font-size:11.5px}.hx-stat b{font-size:16px}.hx-stat small{font-size:11px}
+  #appView .hx .dx-val,.hx .dx-val{font-size:44px}.hx-stats{display:flex;flex-wrap:wrap;gap:8px}.hx-stat{flex:1 1 auto;padding:8px 10px}.hx-stat em{font-size:11.5px}.hx-stat b{font-size:16px}.hx-stat small{font-size:11px}
   .hx .dx-cash{gap:8px}.hx .dx-cbtn{padding:10px 10px!important;font-size:13.5px!important;gap:6px!important}.hx .hx-bot{padding:10px;border-radius:16px}}
 @media (max-width:380px){.hx-stats{grid-template-columns:1fr 1fr}.hx-stats>#dxInit{grid-column:1/-1}.hx .dx-cash{flex-wrap:wrap}.hx .dx-cash .dx-cbtn{flex:1 1 40%}}
 
@@ -4954,7 +4956,7 @@ body.op-lock{overflow:hidden}
 #appView .hx .dx-cash{gap:6px}
 #appView .hx .dx-cbtn{padding:6px 11px!important;font-size:12px!important;gap:5px!important;border-width:1px!important}
 #appView .hx .dx-cbtn svg{width:13px!important;height:13px!important}
-@container hx (max-width:600px){#appView .hx .hx-bot{flex-wrap:wrap}#appView .hx-sep{display:none}#appView .hx-stats{flex:1 1 100%}#appView .hx .dx-cash{flex:1 1 100%}#appView .hx .dx-cash .dx-cbtn{flex:1 1 0;justify-content:center}}
+@container hx (max-width:600px){#appView .hx .hx-bot{flex-wrap:wrap}#appView .hx-sep{display:none}#appView .hx-stats{flex:0 1 auto}#appView .hx .dx-cash{flex:1 1 100%}#appView .hx .dx-cash .dx-cbtn{flex:1 1 0;justify-content:center}}
 @container hx (max-width:470px){#appView .hx .hx-top{flex-wrap:wrap}#appView .hx .hx-top .dx-lbl{flex:1 1 100%}#appView .hx-tf{margin-inline-start:auto}#appView .hx .hx-mid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px}#appView .hx .dx-right,#appView .hx .dx-spark:not([hidden]){height:86px!important}#appView .hx .dx-val{font-size:clamp(30px,9vw,38px)}#appView .hx .dx-upd{font-size:11px}}
 
 #appView .hx-stat em{white-space:normal;line-height:1.15;overflow:visible;text-overflow:clip}
@@ -4979,7 +4981,7 @@ body.op-lock{overflow:hidden}
 .bar-title .bar-cash .dx-cbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1.5px solid rgba(200,210,255,.45);color:#fff;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;text-decoration:none;transition:background .15s}
 .bar-title .bar-cash .dx-cbtn:hover{background:rgba(227,182,47,.18)}.bar-title .bar-cash .hx-dep{border-color:#E3B62F}.bar-title .bar-cash .dx-cbtn[hidden]{display:none!important}
 .bar-title .bar-cash .dx-cbtn svg{width:14px;height:14px;color:#E3B62F}.bar-title .bar-cash #dxPause svg{color:#fff}
-#appView .hx-sep{display:none}#appView .hx .hx-bot{padding:6px}#appView .hx-stats{flex:1 1 100%;gap:8px}#appView .hx-stat{flex:1 1 0;padding:7px 14px}#appView .hx-stat em{font-size:11px}#appView .hx-stat b{font-size:16px}
+#appView .hx-sep{display:none}#appView .hx .hx-bot{padding:6px}#appView .hx-stats{flex:0 1 auto;gap:8px}#appView .hx-stat{flex:1 1 0;padding:7px 14px}#appView .hx-stat em{font-size:11px}#appView .hx-stat b{font-size:16px}
 @media (max-width:1320px){.bar-title .bar-cash .dx-cbtn{padding:7px 10px;font-size:12px}.bar-title .app-title-meta>div{padding-inline:10px!important}}
 @media (max-width:1380px){.bar-title .bar-cash .dx-cbtn span,.bar-title .bar-cash .dx-cbtn{font-size:0;gap:0;padding:8px}.bar-title .bar-cash .dx-cbtn svg{width:16px;height:16px}}
 @media (max-width:860px){.bar-title .bar-cash{flex:1 1 100%;order:5}.bar-title .bar-cash .dx-cbtn{flex:1 1 0;justify-content:center;font-size:13px;gap:6px;padding:8px 6px}.bar-title .bar-cash .dx-cbtn svg{width:14px;height:14px}}
@@ -6311,7 +6313,7 @@ body.op-lock{overflow:hidden}
                   <div class="gauge-leg" id="calGaugeLeg"></div>
                 </div>
                 <div class="app-card">
-                  <div class="pd-row"><span class="app-label">Avg day win / avg day loss</span><select class="pd-sel" data-pd="cavg" aria-label="Period"></select></div>
+                  <div class="pd-row"><span class="app-label">Avg day win / loss</span><select class="pd-sel" data-pd="cavg" aria-label="Period"></select></div>
                   <b class="app-big" id="calRatio">&mdash;</b>
                   <div class="ratio-bar"><i id="ratioWin"></i><i id="ratioLoss"></i></div>
                   <div class="ratio-legend"><span id="ratioWinV">&mdash;</span><span id="ratioLossV">&mdash;</span></div>
@@ -7431,7 +7433,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
   rows.addEventListener('click',function(e){
     var b=e.target.closest('[data-pauseclose]'); if(!b) return;
     var a=F.data.accounts[+b.dataset.pauseclose]; if(!a||!a.accountId) return;
-    F.warnFirst('pause',function(){ if(!confirm('Pause trading and close all open trades on this account now?')) return; F.remote.pauseAccount(a.accountId,true).then(function(){ refresh(a); }).catch(function(err){ alert(F.why(err,'Trading could not be paused. Please try again.')); }); });
+    F.warnFirst('pause',function(){ if(!confirm('Pause trading and close all open trades on this account now?')) return; F.remote.pauseAccount(a.accountId,true).then(function(){ if(F.told) F.told(F.CLOSED_MSG||'Trading paused and every open trade closed.'); refresh(a); }).catch(function(err){ alert(F.why(err,'Trading could not be paused. Please try again.')); }); });
   });
   var box=document.createElement('div');box.className='rk-back';box.hidden=true;
   box.innerHTML='<div class="rk-box" role="dialog" aria-modal="true"><h3>Change risk profile</h3><select id="rkTier"><option value="CONSERVATIVE">Conservative</option><option value="BALANCED">Balanced</option><option value="GROWTH">Growth</option></select><label class="rk-ack" id="rkAckW" hidden><input type="checkbox" id="rkAck"> <span id="rkAckT"></span></label><p class="rk-err" id="rkErr" hidden></p><div class="rk-btns"><button type="button" class="btn btn-outline btn-sm" id="rkCancel">Cancel</button><button type="button" class="btn btn-red btn-sm" id="rkSave">Save</button></div></div>';

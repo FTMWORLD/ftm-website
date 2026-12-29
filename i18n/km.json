@@ -2754,5 +2754,9 @@
 "{}% uptime": "ដំណើរការ {}%",
 "{}, type a value": "{} សូមបញ្ចូលតម្លៃ",
 "{}× your subscription": "{}× នៃការជាវរបស់អ្នក",
-"← Back to leaderboard": "← ត្រឡប់ទៅតារាងចំណាត់ថ្នាក់"
+"← Back to leaderboard": "← ត្រឡប់ទៅតារាងចំណាត់ថ្នាក់",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "បានផ្អាកការជួញដូរ។ នឹងមិនបើកការជួញដូរថ្មីទេ ហើយការជួញដូរដែលកំពុងបើករបស់អ្នកនៅដដែល។",
+"Trading paused and every open trade closed.": "បានផ្អាកការជួញដូរ ហើយបានបិទការជួញដូរដែលកំពុងបើកទាំងអស់។",
+"Trading resumed. FTM MACHINE is trading this account again.": "បានបន្តការជួញដូរ។ FTM MACHINE កំពុងជួញដូរនៅលើគណនីនេះម្ដងទៀត។",
+"Avg day win / loss": "ថ្ងៃចំណេញ / ខាតជាមធ្យម"
 }

@@ -1602,5 +1602,9 @@
   {
     "date": "2026-12-29",
     "text": "The price in your own currency now appears on the plan screen written as money, with its symbol and its commas: ₦873,000 rather than 873000. It also arrives faster, and it no longer stays missing for the rest of the visit if your connection drops at the wrong moment."
+  },
+  {
+    "date": "2026-12-29",
+    "text": "On a phone the trust engine shows one line per market, \"$10k · Growth\", with an arrow: tap it to change the account size or risk profile. The results start right under the heading instead of four screens down. In the client area, Pause trading, Pause and close all trades and Resume trading now confirm on screen what was done and what happens next, and the Initial deposit box sits on the same line as the Updated time on every screen size."
   }
 ]

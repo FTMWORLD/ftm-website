@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% అప్‌టైమ్",
 "{}, type a value": "{}, ఒక విలువను నమోదు చేయండి",
 "{}× your subscription": "మీ సబ్‌స్క్రిప్షన్‌కు {}×",
-"← Back to leaderboard": "← లీడర్‌బోర్డ్‌కు తిరిగి"
+"← Back to leaderboard": "← లీడర్‌బోర్డ్‌కు తిరిగి",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "ట్రేడింగ్ పాజ్ చేయబడింది. కొత్త ట్రేడ్‌లు తెరవబడవు; మీ ఓపెన్ ట్రేడ్‌లు ఉన్నట్లే ఉంటాయి.",
+"Trading paused and every open trade closed.": "ట్రేడింగ్ పాజ్ చేసి, ఓపెన్ ట్రేడ్‌లన్నీ మూసివేయబడ్డాయి.",
+"Trading resumed. FTM MACHINE is trading this account again.": "ట్రేడింగ్ మళ్లీ ప్రారంభమైంది. FTM MACHINE ఈ ఖాతాలో మళ్లీ ట్రేడ్ చేస్తోంది.",
+"Avg day win / loss": "సగటు రోజు లాభం / నష్టం"
 }

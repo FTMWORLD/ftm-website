@@ -1595,7 +1595,8 @@
         var cls=t.pl==null?'':(t.pl>=0?'pl-up':'pl-down');
         var plCell=t.pl==null?na:(F.unitPct&&F.unitPct()&&m.balance>0?F.pctS(t.pl/m.balance*100):((t.pl>=0?'+':'')+cur(t.pl)));
         var sub=String(t.dir)+' \u00b7 '+t.lots.toFixed(2);
-        return '<tr><td><b>'+t.symbol+'</b>'+tlab(t)+'<small>'+sub+'</small></td><td class="'+cls+'">'+plCell+'</td><td>'+money(level(t,'tp'))+'</td><td>'+money(level(t,'sl'))+'</td><td>'+((canClose&&t.positionRef&&window.FTM.remote&&window.FTM.remote.ready()&&window.FTM.session)?'<button type="button" class="conn-btn pos-close" data-ref="'+String(t.positionRef).replace(/"/g,'')+'">Close</button>':'')+'</td></tr>';
+        var lab=function(k){ return (window.FTM_T?FTM_T(k):k).replace(/"/g,''); };
+        return '<tr><td><b>'+t.symbol+'</b>'+tlab(t)+'<small>'+sub+'</small></td><td class="'+cls+'" data-label="'+lab('Floating')+'">'+plCell+'</td><td data-label="'+lab('Target profit')+'">'+money(level(t,'tp'))+'</td><td data-label="'+lab('Estimated loss')+'">'+money(level(t,'sl'))+'</td><td>'+((canClose&&t.positionRef&&window.FTM.remote&&window.FTM.remote.ready()&&window.FTM.session)?'<button type="button" class="conn-btn pos-close" data-ref="'+String(t.positionRef).replace(/"/g,'')+'">Close</button>':'')+'</td></tr>';
       }).join('');
       var oN=m.open.length;
       set('mOpenHint', oN+' position'+(oN===1?'':'s')+' currently open.');
@@ -3038,11 +3039,15 @@
         alert(err.code==='ACCOUNT_NOT_READY'?'This account is not ready yet. Wait until it shows as connected, then try again.':F.why(err,'The trading account could not be switched. Please try again.'));
       });
     });
+    F.told=function(msg){ var old=document.querySelector('.ftm-toast.ftm-told'); if(old) old.remove(); var t=document.createElement('div'); t.className='ftm-toast ftm-told'; t.setAttribute('role','status'); t.textContent=window.FTM_T?FTM_T(msg):msg; document.body.appendChild(t); setTimeout(function(){ t.style.transition='opacity .4s'; t.style.opacity='0'; setTimeout(function(){ t.remove(); },450); },6000); return t; };
+    var PAUSED_MSG='Trading paused. No new trades will be opened; your open trades stay as they are.';
+    F.CLOSED_MSG='Trading paused and every open trade closed.';
+    var RESUMED_MSG='Trading resumed. FTM MACHINE is trading this account again.';
     el('acctRows').addEventListener('click',function(e){
       var b=e.target.closest('[data-pause]'); if(!b)return;
       closeAcctMenus();
       var a=F.data.accounts[+b.dataset.pause]; if(!a||!a.accountId)return;
-      F.warnFirst('pause',function(){ F.remote.pauseAccount(a.accountId).then(function(){ F.viewAccount(F.viewNum||a.number); }).catch(function(err){ alert(F.why(err,'Trading could not be paused. Please try again.')); }); });
+      F.warnFirst('pause',function(){ F.remote.pauseAccount(a.accountId).then(function(){ F.told(PAUSED_MSG); F.viewAccount(F.viewNum||a.number); }).catch(function(err){ alert(F.why(err,'Trading could not be paused. Please try again.')); }); });
     });
 
     el('acctRows').addEventListener('click',function(e){
@@ -3175,9 +3180,9 @@
         var A=F.data.accounts||[], on=A.filter(function(a){return a.active;})[0];
         var paused=(F.viewedAccount&&F.viewedAccount()&&!F.viewedAccount().active)?F.viewedAccount():A.filter(function(a){return a.displayStatus==='PAUSED';})[0];
         if(on){
-          F.warnFirst('pause',function(){ F.remote.pauseAccount(on.accountId).then(function(){ F.viewAccount(F.viewNum||on.number); }).catch(function(err){ alert(F.why(err,'Trading could not be paused. Please try again.')); }); });
+          F.warnFirst('pause',function(){ F.remote.pauseAccount(on.accountId).then(function(){ F.told(PAUSED_MSG); F.viewAccount(F.viewNum||on.number); }).catch(function(err){ alert(F.why(err,'Trading could not be paused. Please try again.')); }); });
         } else if(paused){
-          F.remote.resumeAccount(paused.accountId).then(function(){ F.viewAccount(paused.number); }).catch(function(err){ alert(F.why(err,'Trading could not be resumed. Please try again.')); });
+          F.remote.resumeAccount(paused.accountId).then(function(){ F.told(RESUMED_MSG); F.viewAccount(paused.number); }).catch(function(err){ alert(F.why(err,'Trading could not be resumed. Please try again.')); });
         }
       });
     }

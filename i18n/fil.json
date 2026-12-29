@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% uptime",
 "{}, type a value": "{}, maglagay ng halaga",
 "{}× your subscription": "{}× ng iyong subscription",
-"← Back to leaderboard": "← Bumalik sa leaderboard"
+"← Back to leaderboard": "← Bumalik sa leaderboard",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Naka-pause ang trading. Walang bubuksang bagong trade; mananatili ang iyong mga bukas na trade.",
+"Trading paused and every open trade closed.": "Naka-pause ang trading at isinara ang lahat ng bukas na trade.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Ipinagpatuloy ang trading. Nagte-trade muli ang FTM MACHINE sa account na ito.",
+"Avg day win / loss": "Avg na panalo / talo sa araw"
 }

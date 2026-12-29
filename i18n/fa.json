@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}٪ زمان فعالیت",
 "{}, type a value": "{}، یک مقدار وارد کنید",
 "{}× your subscription": "{}× اشتراک شما",
-"← Back to leaderboard": "→ بازگشت به جدول رتبه‌بندی"
+"← Back to leaderboard": "→ بازگشت به جدول رتبه‌بندی",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "معامله متوقف شد. معامله جدیدی باز نمی‌شود؛ معاملات باز شما همان‌طور که هستند می‌مانند.",
+"Trading paused and every open trade closed.": "معامله متوقف شد و همه معاملات باز بسته شدند.",
+"Trading resumed. FTM MACHINE is trading this account again.": "معامله از سر گرفته شد. FTM MACHINE دوباره روی این حساب معامله می‌کند.",
+"Avg day win / loss": "میانگین سود / زیان روز"
 }

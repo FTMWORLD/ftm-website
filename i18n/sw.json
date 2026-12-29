@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% ya muda wa kufanya kazi",
 "{}, type a value": "{}, weka thamani",
 "{}× your subscription": "{}× ya usajili wako",
-"← Back to leaderboard": "← Rudi kwenye ubao wa viongozi"
+"← Back to leaderboard": "← Rudi kwenye ubao wa viongozi",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Biashara imesitishwa. Hakuna biashara mpya zitakazofunguliwa; biashara zako zilizo wazi zinabaki jinsi zilivyo.",
+"Trading paused and every open trade closed.": "Biashara imesitishwa na biashara zote zilizo wazi zimefungwa.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Biashara imeendelea. FTM MACHINE inafanya biashara tena kwenye akaunti hii.",
+"Avg day win / loss": "Wastani wa siku ya ushindi / hasara"
 }

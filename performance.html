@@ -1844,6 +1844,7 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
 .fs-ic svg{width:19px;height:19px}
 @media (max-width:520px){.float-support{right:14px;bottom:14px}.fs-panel{width:calc(100vw - 28px)}}
 @media print{.float-support{display:none}}
+.pick-sum{display:none}@media (max-width:600px){.mh-left .pick-sum,.hb-pick .pick-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.32);border-radius:96px;padding:12px 18px;cursor:pointer;text-align:left}.pick-sum svg{width:14px;height:14px;flex:none;transition:transform .2s}.pick-sum[aria-expanded="true"] svg{transform:rotate(180deg)}.pick-sum:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.mh-left .switch,.mh-left .pick-hint,.hb-pick .jump{display:none}.mh-left.pick-open .switch{display:grid}.mh-left.pick-open .pick-hint{display:block}.hb-pick.pick-open .jump{display:grid}}
 </style>
 <div class="float-support" id="floatSupport">
   <div class="fs-panel" id="fsPanel" hidden>
@@ -1988,6 +1989,35 @@ document.querySelectorAll('[data-msz]').forEach(function(b){b.addEventListener('
   document.addEventListener('click',function(e){
     var b=e.target&&e.target.closest&&e.target.closest('.dlbtn');
     if(b) run(b);
+  });
+})();
+</script>
+<script>
+(function(){
+  var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  function own(el){ var t=''; if(!el) return t; for(var i=0;i<el.childNodes.length;i++){ var n=el.childNodes[i]; if(n.nodeType===3) t+=n.textContent; } return t.trim(); }
+  function make(host,before,read){
+    var b=document.createElement('button'); b.type='button'; b.className='pick-sum'; b.setAttribute('aria-expanded','false'); b.innerHTML='<span></span>'+CH;
+    host.insertBefore(b,before);
+    function close(){ host.classList.remove('pick-open'); b.setAttribute('aria-expanded','false'); }
+    function up(){ var t=read(); if(b.firstChild.textContent!==t) b.firstChild.textContent=t; }
+    b.addEventListener('click',function(){ var o=host.classList.toggle('pick-open'); b.setAttribute('aria-expanded',o?'true':'false'); });
+    host.addEventListener('click',function(e){ var x=e.target.closest&&e.target.closest('.switch button,.jump a'); if(x&&host.contains(x)) setTimeout(function(){ up(); close(); },0); });
+    new MutationObserver(up).observe(host,{subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-current','class'],characterData:true,childList:true});
+    up(); return b;
+  }
+  document.querySelectorAll('.mhead .mh-left').forEach(function(h){
+    var first=h.querySelector('.switch'); if(!first) return;
+    make(h,first,function(){
+      var z=h.querySelector('.switch button[aria-pressed="true"][data-msz],.switch button[aria-pressed="true"][data-z],.switch button[aria-pressed="true"][data-bz]');
+      var pr=h.querySelector('.switch button[aria-pressed="true"][data-p]');
+      return [own(z),own(pr)].filter(Boolean).join(' \u00b7 ');
+    });
+  });
+  var hp=document.querySelector('.hb-pick'); var nav=hp&&hp.querySelector('.jump');
+  if(nav) make(hp,nav,function(){
+    var m=nav.querySelector('a.on[href^="#mk-"]')||nav.querySelector('a.j-best'); var z=nav.querySelector('.sz a[aria-current="true"]');
+    return [own(m),own(z)].filter(Boolean).join(' \u00b7 ');
   });
 })();
 </script>

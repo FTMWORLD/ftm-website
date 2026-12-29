@@ -405,6 +405,23 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   "no email arrived" is answered from the record, not guessed at.
 - Tests: .github/tests/signup-code.js, .github/tests/signup-e2e.js, .github/tests/email-fallback.js.
 
+## STANDING ORDER: every screen, in plumb (owner 29 December 2026, from the iPad)
+- "Design with precision ... things being in plumb with each other ... in the same measurement ... in the same line with
+  the other box ... symmetric. Imagine you are building a house: the windows in the top floor are not going to be hanging
+  on the left while the ones on the down floor are hanging diagonal." Measured that evening: on an iPad in landscape
+  (1024 px) the My accounts card was cut off at its right edge; the Initial deposit box sat on a different line from
+  "Updated just now"; a label said "Avg day win / avg day loss".
+- EVERY change is looked at on the laptop (1366), the iPad both ways (1024x768, 820x1180, 768x1024) AND the phones (390,
+  360) before it is pushed; a layout that is right on one of them is not done. Every test that measures a layout runs at
+  the iPad widths too, not only laptop and phone.
+- Things that sit side by side are on one line and the same height; nothing overlaps, nothing is cut by its box, no card
+  is wider than its track (a two-column grid becomes one column before its second column is narrower than what it holds:
+  the dashboard top is one column under 1180 px).
+- Never a repeated word in a label: "Avg day win / loss", never "Avg day win / avg day loss". Say a thing once.
+- Every action a member takes answers on screen at once (29 Dec: Pause trading, Pause and close, Resume trading each
+  show a line saying what was done and what happens now, in the member's language: `F.told` in ftm-app.js).
+- Tests: .github/tests/hero-row.js, .github/tests/pause-told.js, .github/tests/phone-words.js.
+
 ## STANDING ORDER: whatever stops, we improvise (owner 29 December 2026)
 - "There must always be an improvised strategy, always, with every service, with every person, with everything. You are
   telling me that we'll have to wait till ElevenLabs until we post. Never again." Every service FTM depends on has a

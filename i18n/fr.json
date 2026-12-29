@@ -2753,5 +2753,9 @@
 "{}% uptime": "{} % de disponibilité",
 "{}, type a value": "{}, saisissez une valeur",
 "{}× your subscription": "{}× votre abonnement",
-"← Back to leaderboard": "← Retour au classement"
+"← Back to leaderboard": "← Retour au classement",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Trading en pause. Aucune nouvelle position ne sera ouverte ; vos positions ouvertes restent telles quelles.",
+"Trading paused and every open trade closed.": "Trading en pause et toutes les positions ouvertes fermées.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Trading repris. FTM MACHINE trade à nouveau sur ce compte.",
+"Avg day win / loss": "Gain / perte moyen du jour"
 }

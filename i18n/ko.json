@@ -2752,5 +2752,9 @@
 "{}% uptime": "가동률 {}%",
 "{}, type a value": "{}, 값을 입력하세요",
 "{}× your subscription": "구독료의 {}×",
-"← Back to leaderboard": "← 리더보드로 돌아가기"
+"← Back to leaderboard": "← 리더보드로 돌아가기",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "거래가 일시 중지되었습니다. 새 거래는 열리지 않으며, 보유 중인 거래는 그대로 유지됩니다.",
+"Trading paused and every open trade closed.": "거래가 일시 중지되고 보유 중인 거래가 모두 청산되었습니다.",
+"Trading resumed. FTM MACHINE is trading this account again.": "거래가 재개되었습니다. FTM MACHINE이 이 계좌에서 다시 거래하고 있습니다.",
+"Avg day win / loss": "평균 수익일 / 손실일"
 }

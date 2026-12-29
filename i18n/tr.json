@@ -2755,5 +2755,9 @@
 "{}% uptime": "%{} çalışma süresi",
 "{}, type a value": "{}, bir değer girin",
 "{}× your subscription": "Aboneliğinizin {}×",
-"← Back to leaderboard": "← Sıralamaya dön"
+"← Back to leaderboard": "← Sıralamaya dön",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "İşlem duraklatıldı. Yeni işlem açılmayacak; açık işlemleriniz olduğu gibi kalır.",
+"Trading paused and every open trade closed.": "İşlem duraklatıldı ve tüm açık işlemler kapatıldı.",
+"Trading resumed. FTM MACHINE is trading this account again.": "İşlem yeniden başladı. FTM MACHINE bu hesapta yeniden işlem yapıyor.",
+"Avg day win / loss": "Ort. günlük kazanç / kayıp"
 }

@@ -2754,5 +2754,9 @@
 "{}% uptime": "เวลาทำงาน {}%",
 "{}, type a value": "{} กรอกค่า",
 "{}× your subscription": "{}× ของค่าสมัครสมาชิกของคุณ",
-"← Back to leaderboard": "← กลับไปที่อันดับ"
+"← Back to leaderboard": "← กลับไปที่อันดับ",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "หยุดการเทรดชั่วคราวแล้ว จะไม่เปิดเทรดใหม่ ส่วนเทรดที่เปิดอยู่ของคุณยังคงอยู่ตามเดิม",
+"Trading paused and every open trade closed.": "หยุดการเทรดชั่วคราวและปิดเทรดที่เปิดอยู่ทั้งหมดแล้ว",
+"Trading resumed. FTM MACHINE is trading this account again.": "กลับมาเทรดต่อแล้ว FTM MACHINE กำลังเทรดในบัญชีนี้อีกครั้ง",
+"Avg day win / loss": "กำไร / ขาดทุนเฉลี่ยต่อวัน"
 }

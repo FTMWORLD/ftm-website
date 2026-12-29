@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% လည်ပတ်ချိန်",
 "{}, type a value": "{} တန်ဖိုးတစ်ခု ထည့်ပါ",
 "{}× your subscription": "သင့်စာရင်းသွင်းမှု၏ {}×",
-"← Back to leaderboard": "← ထိပ်တန်းဇယားသို့ ပြန်သွားရန်"
+"← Back to leaderboard": "← ထိပ်တန်းဇယားသို့ ပြန်သွားရန်",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "အရောင်းအဝယ်ကို ခေတ္တရပ်ထားသည်။ အရောင်းအဝယ်အသစ် ဖွင့်မည်မဟုတ်ပါ၊ သင့်ဖွင့်ထားသော အရောင်းအဝယ်များ ရှိသည့်အတိုင်း ဆက်ရှိနေပါမည်။",
+"Trading paused and every open trade closed.": "အရောင်းအဝယ်ကို ခေတ္တရပ်ပြီး ဖွင့်ထားသော အရောင်းအဝယ်အားလုံးကို ပိတ်လိုက်ပါပြီ။",
+"Trading resumed. FTM MACHINE is trading this account again.": "အရောင်းအဝယ် ပြန်စပါပြီ။ FTM MACHINE သည် ဤအကောင့်တွင် ပြန်လည် အရောင်းအဝယ်လုပ်နေပါသည်။",
+"Avg day win / loss": "ပျမ်းမျှ နေ့စဉ် အမြတ် / အရှုံး"
 }

@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% ಅಪ್‌ಟೈಮ್",
 "{}, type a value": "{}, ಒಂದು ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ",
 "{}× your subscription": "ನಿಮ್ಮ ಚಂದಾದಾರಿಕೆಯ {}×",
-"← Back to leaderboard": "← ಲೀಡರ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ"
+"← Back to leaderboard": "← ಲೀಡರ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "ವಹಿವಾಟು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಹೊಸ ವಹಿವಾಟುಗಳು ತೆರೆಯುವುದಿಲ್ಲ; ನಿಮ್ಮ ತೆರೆದ ವಹಿವಾಟುಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ.",
+"Trading paused and every open trade closed.": "ವಹಿವಾಟು ನಿಲ್ಲಿಸಿ ಎಲ್ಲಾ ತೆರೆದ ವಹಿವಾಟುಗಳನ್ನು ಮುಚ್ಚಲಾಗಿದೆ.",
+"Trading resumed. FTM MACHINE is trading this account again.": "ವಹಿವಾಟು ಮತ್ತೆ ಆರಂಭ. FTM MACHINE ಈ ಖಾತೆಯಲ್ಲಿ ಮತ್ತೆ ವಹಿವಾಟು ನಡೆಸುತ್ತಿದೆ.",
+"Avg day win / loss": "ಸರಾಸರಿ ದಿನದ ಲಾಭ / ನಷ್ಟ"
 }

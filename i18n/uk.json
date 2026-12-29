@@ -2755,5 +2755,9 @@
 "{}% uptime": "{}% доступності",
 "{}, type a value": "{}, введіть значення",
 "{}× your subscription": "{}× вашої підписки",
-"← Back to leaderboard": "← Назад до рейтингу"
+"← Back to leaderboard": "← Назад до рейтингу",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Торгівлю призупинено. Нові угоди не відкриватимуться; ваші відкриті угоди залишаються як є.",
+"Trading paused and every open trade closed.": "Торгівлю призупинено, всі відкриті угоди закрито.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Торгівлю відновлено. FTM MACHINE знову торгує на цьому рахунку.",
+"Avg day win / loss": "Середній день прибутку / збитку"
 }

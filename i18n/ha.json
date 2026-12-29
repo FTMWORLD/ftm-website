@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% lokacin aiki",
 "{}, type a value": "{}, shigar da ƙima",
 "{}× your subscription": "{}× na biyan kuɗinka",
-"← Back to leaderboard": "← Koma allon shugabanni"
+"← Back to leaderboard": "← Koma allon shugabanni",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "An dakatar da ciniki. Ba za a buɗe sabbin ciniki ba; cinikinka da ke buɗe sun kasance yadda suke.",
+"Trading paused and every open trade closed.": "An dakatar da ciniki kuma an rufe duk cinikin da ke buɗe.",
+"Trading resumed. FTM MACHINE is trading this account again.": "An ci gaba da ciniki. FTM MACHINE yana sake ciniki a wannan asusun.",
+"Avg day win / loss": "Matsakaicin ranar nasara / asara"
 }

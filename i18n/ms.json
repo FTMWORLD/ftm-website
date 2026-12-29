@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% masa operasi",
 "{}, type a value": "{}, masukkan nilai",
 "{}× your subscription": "{}× langganan anda",
-"← Back to leaderboard": "← Kembali ke papan pendahulu"
+"← Back to leaderboard": "← Kembali ke papan pendahulu",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Dagangan dijeda. Tiada dagangan baharu akan dibuka; dagangan terbuka anda kekal seperti sedia ada.",
+"Trading paused and every open trade closed.": "Dagangan dijeda dan semua dagangan terbuka ditutup.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Dagangan disambung semula. FTM MACHINE berdagang semula di akaun ini.",
+"Avg day win / loss": "Purata untung / rugi harian"
 }

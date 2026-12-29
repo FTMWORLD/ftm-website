@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% இயக்க நேரம்",
 "{}, type a value": "{}, ஒரு மதிப்பை உள்ளிடவும்",
 "{}× your subscription": "உங்கள் சந்தாவின் {}×",
-"← Back to leaderboard": "← முன்னணிப் பட்டியலுக்குத் திரும்பு"
+"← Back to leaderboard": "← முன்னணிப் பட்டியலுக்குத் திரும்பு",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "வர்த்தகம் இடைநிறுத்தப்பட்டது. புதிய வர்த்தகங்கள் திறக்கப்படாது; உங்கள் திறந்த வர்த்தகங்கள் அப்படியே இருக்கும்.",
+"Trading paused and every open trade closed.": "வர்த்தகம் இடைநிறுத்தப்பட்டு, திறந்த வர்த்தகங்கள் அனைத்தும் மூடப்பட்டன.",
+"Trading resumed. FTM MACHINE is trading this account again.": "வர்த்தகம் மீண்டும் தொடங்கியது. FTM MACHINE இந்தக் கணக்கில் மீண்டும் வர்த்தகம் செய்கிறது.",
+"Avg day win / loss": "சராசரி நாள் லாபம் / நஷ்டம்"
 }

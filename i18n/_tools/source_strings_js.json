@@ -4328,7 +4328,19 @@
   "js"
  ],
  [
+  "Trading paused and every open trade closed.",
+  "js"
+ ],
+ [
+  "Trading paused. No new trades will be opened; your open trades stay as they are.",
+  "js"
+ ],
+ [
   "Trading result",
+  "js"
+ ],
+ [
+  "Trading resumed. FTM MACHINE is trading this account again.",
   "js"
  ],
  [

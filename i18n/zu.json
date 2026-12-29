@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% wesikhathi sokusebenza",
 "{}, type a value": "{}, faka inani",
 "{}× your subscription": "{}× yokubhalisa kwakho",
-"← Back to leaderboard": "← Buyela ebhodini labaholi"
+"← Back to leaderboard": "← Buyela ebhodini labaholi",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Ukuhweba kumisiwe okwesikhashana. Akukho kuhweba okusha okuzovulwa; ukuhweba kwakho okuvuliwe kuhlala kunjalo.",
+"Trading paused and every open trade closed.": "Ukuhweba kumisiwe futhi konke ukuhweba okuvuliwe kuvaliwe.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Ukuhweba kuqhubekile. I-FTM MACHINE iyahweba futhi kule akhawunti.",
+"Avg day win / loss": "Isilinganiso sosuku lwenzuzo / lokulahlekelwa"
 }

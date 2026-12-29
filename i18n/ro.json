@@ -2755,5 +2755,9 @@
 "{}% uptime": "{}% disponibilitate",
 "{}, type a value": "{}, introduceți o valoare",
 "{}× your subscription": "{}× abonamentul tău",
-"← Back to leaderboard": "← Înapoi la clasament"
+"← Back to leaderboard": "← Înapoi la clasament",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Tranzacționare în pauză. Nu se vor deschide tranzacții noi; tranzacțiile dvs. deschise rămân așa cum sunt.",
+"Trading paused and every open trade closed.": "Tranzacționare în pauză și toate tranzacțiile deschise închise.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Tranzacționare reluată. FTM MACHINE tranzacționează din nou pe acest cont.",
+"Avg day win / loss": "Câștig / pierdere medie pe zi"
 }

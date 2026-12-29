@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% അപ്‌ടൈം",
 "{}, type a value": "{}, ഒരു മൂല്യം നൽകുക",
 "{}× your subscription": "നിങ്ങളുടെ സബ്സ്ക്രിപ്ഷന്റെ {}×",
-"← Back to leaderboard": "← ലീഡർബോർഡിലേക്ക് മടങ്ങുക"
+"← Back to leaderboard": "← ലീഡർബോർഡിലേക്ക് മടങ്ങുക",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "ട്രേഡിംഗ് താൽക്കാലികമായി നിർത്തി. പുതിയ ട്രേഡുകൾ തുറക്കില്ല; നിങ്ങളുടെ തുറന്ന ട്രേഡുകൾ അതേപടി തുടരും.",
+"Trading paused and every open trade closed.": "ട്രേഡിംഗ് നിർത്തി, തുറന്ന എല്ലാ ട്രേഡുകളും ക്ലോസ് ചെയ്തു.",
+"Trading resumed. FTM MACHINE is trading this account again.": "ട്രേഡിംഗ് പുനരാരംഭിച്ചു. FTM MACHINE ഈ അക്കൗണ്ടിൽ വീണ്ടും ട്രേഡ് ചെയ്യുന്നു.",
+"Avg day win / loss": "ശരാശരി ദിന ലാഭം / നഷ്ടം"
 }

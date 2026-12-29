@@ -2754,5 +2754,9 @@
 "{}% uptime": "{}% זמינות",
 "{}, type a value": "{}, הזינו ערך",
 "{}× your subscription": "{}× מהמנוי שלך",
-"← Back to leaderboard": "→ חזרה ללוח התוצאות"
+"← Back to leaderboard": "→ חזרה ללוח התוצאות",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "המסחר הושהה. לא ייפתחו עסקאות חדשות; העסקאות הפתוחות שלך נשארות כפי שהן.",
+"Trading paused and every open trade closed.": "המסחר הושהה וכל העסקאות הפתוחות נסגרו.",
+"Trading resumed. FTM MACHINE is trading this account again.": "המסחר חודש. FTM MACHINE שוב סוחר בחשבון הזה.",
+"Avg day win / loss": "ממוצע רווח / הפסד יומי"
 }

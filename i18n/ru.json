@@ -2753,5 +2753,9 @@
 "{}% uptime": "{}% доступности",
 "{}, type a value": "{}, введите значение",
 "{}× your subscription": "{}× вашей подписки",
-"← Back to leaderboard": "← Назад к рейтингу"
+"← Back to leaderboard": "← Назад к рейтингу",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Торговля приостановлена. Новые сделки открываться не будут; ваши открытые сделки остаются как есть.",
+"Trading paused and every open trade closed.": "Торговля приостановлена, все открытые сделки закрыты.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Торговля возобновлена. FTM MACHINE снова торгует на этом счёте.",
+"Avg day win / loss": "Средний день прибыли / убытка"
 }

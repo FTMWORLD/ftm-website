@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% ක්‍රියාකාරී කාලය",
 "{}, type a value": "{}, අගයක් ඇතුළු කරන්න",
 "{}× your subscription": "ඔබේ දායකත්වය මෙන් {}×",
-"← Back to leaderboard": "← ප්‍රමුඛ පුවරුවට ආපසු"
+"← Back to leaderboard": "← ප්‍රමුඛ පුවරුවට ආපසු",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "වෙළඳාම නවතා ඇත. නව වෙළඳාම් විවෘත නොවේ; ඔබේ විවෘත වෙළඳාම් ඒ අයුරින්ම පවතී.",
+"Trading paused and every open trade closed.": "වෙළඳාම නවතා විවෘත සියලු වෙළඳාම් වසා ඇත.",
+"Trading resumed. FTM MACHINE is trading this account again.": "වෙළඳාම නැවත ආරම්භ විය. FTM MACHINE මෙම ගිණුමේ නැවත වෙළඳාම් කරයි.",
+"Avg day win / loss": "සාමාන්‍ය දින ලාභය / අලාභය"
 }

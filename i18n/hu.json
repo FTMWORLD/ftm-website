@@ -2755,5 +2755,9 @@
 "{}% uptime": "{}% rendelkezésre állás",
 "{}, type a value": "{}, adjon meg egy értéket",
 "{}× your subscription": "Az előfizetésed {}×-ese",
-"← Back to leaderboard": "← Vissza a ranglistához"
+"← Back to leaderboard": "← Vissza a ranglistához",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Kereskedés szüneteltetve. Új ügylet nem nyílik; a nyitott ügyletei változatlanul megmaradnak.",
+"Trading paused and every open trade closed.": "Kereskedés szüneteltetve, és minden nyitott ügylet lezárva.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Kereskedés folytatva. Az FTM MACHINE újra kereskedik ezen a számlán.",
+"Avg day win / loss": "Átl. napi nyereség / veszteség"
 }

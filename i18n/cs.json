@@ -2755,5 +2755,9 @@
 "{}% uptime": "{} % dostupnost",
 "{}, type a value": "{}, zadejte hodnotu",
 "{}× your subscription": "{}× vaše předplatné",
-"← Back to leaderboard": "← Zpět na žebříček"
+"← Back to leaderboard": "← Zpět na žebříček",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Obchodování pozastaveno. Nové obchody se neotevřou; vaše otevřené obchody zůstávají beze změny.",
+"Trading paused and every open trade closed.": "Obchodování pozastaveno a všechny otevřené obchody uzavřeny.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Obchodování obnoveno. FTM MACHINE na tomto účtu opět obchoduje.",
+"Avg day win / loss": "Prům. denní zisk / ztráta"
 }

@@ -2755,5 +2755,9 @@
 "{}% uptime": "{}% ishlash vaqti",
 "{}, type a value": "{}, qiymat kiriting",
 "{}× your subscription": "Obunangizning {}× miqdori",
-"← Back to leaderboard": "← Peshqadamlar jadvaliga qaytish"
+"← Back to leaderboard": "← Peshqadamlar jadvaliga qaytish",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Savdo to‘xtatildi. Yangi savdolar ochilmaydi; ochiq savdolaringiz o‘z holicha qoladi.",
+"Trading paused and every open trade closed.": "Savdo to‘xtatildi va barcha ochiq savdolar yopildi.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Savdo davom ettirildi. FTM MACHINE bu hisobda yana savdo qilmoqda.",
+"Avg day win / loss": "O‘rtacha kunlik foyda / zarar"
 }

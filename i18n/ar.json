@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% مدة التشغيل",
 "{}, type a value": "{}، أدخل قيمة",
 "{}× your subscription": "{}× اشتراكك",
-"← Back to leaderboard": "← العودة إلى لوحة الصدارة"
+"← Back to leaderboard": "← العودة إلى لوحة الصدارة",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "تم إيقاف التداول مؤقتًا. لن تُفتح صفقات جديدة؛ وتبقى صفقاتك المفتوحة كما هي.",
+"Trading paused and every open trade closed.": "تم إيقاف التداول مؤقتًا وإغلاق كل الصفقات المفتوحة.",
+"Trading resumed. FTM MACHINE is trading this account again.": "استُؤنف التداول. FTM MACHINE يتداول على هذا الحساب من جديد.",
+"Avg day win / loss": "متوسط ربح / خسارة اليوم"
 }

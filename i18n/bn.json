@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% আপটাইম",
 "{}, type a value": "{}, একটি মান লিখুন",
 "{}× your subscription": "আপনার সাবস্ক্রিপশনের {}×",
-"← Back to leaderboard": "← লিডারবোর্ডে ফিরে যান"
+"← Back to leaderboard": "← লিডারবোর্ডে ফিরে যান",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "ট্রেডিং বিরতিতে। নতুন কোনো ট্রেড খোলা হবে না; আপনার খোলা ট্রেডগুলো যেমন আছে তেমনই থাকবে।",
+"Trading paused and every open trade closed.": "ট্রেডিং বিরতিতে এবং সব খোলা ট্রেড বন্ধ করা হয়েছে।",
+"Trading resumed. FTM MACHINE is trading this account again.": "ট্রেডিং আবার চালু। FTM MACHINE এই অ্যাকাউন্টে আবার ট্রেড করছে।",
+"Avg day win / loss": "গড় দিনের লাভ / ক্ষতি"
 }

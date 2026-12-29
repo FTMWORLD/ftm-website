@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% ажилласан хугацаа",
 "{}, type a value": "{}, утга оруулна уу",
 "{}× your subscription": "Таны захиалгын {}×",
-"← Back to leaderboard": "← Тэргүүлэгчид рүү буцах"
+"← Back to leaderboard": "← Тэргүүлэгчид рүү буцах",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "Арилжаа түр зогслоо. Шинэ арилжаа нээгдэхгүй; таны нээлттэй арилжаа хэвээр үлдэнэ.",
+"Trading paused and every open trade closed.": "Арилжаа түр зогсож, нээлттэй бүх арилжаа хаагдлаа.",
+"Trading resumed. FTM MACHINE is trading this account again.": "Арилжаа үргэлжиллээ. FTM MACHINE энэ дансанд дахин арилжаа хийж байна.",
+"Avg day win / loss": "Дундаж өдрийн ашиг / алдагдал"
 }

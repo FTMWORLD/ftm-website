@@ -2752,5 +2752,9 @@
 "{}% uptime": "{}% 可用率",
 "{}, type a value": "{}，請輸入數值",
 "{}× your subscription": "您訂閱費的 {}×",
-"← Back to leaderboard": "← 返回排行榜"
+"← Back to leaderboard": "← 返回排行榜",
+"Trading paused. No new trades will be opened; your open trades stay as they are.": "交易已暫停。不會再開新單；您的持倉維持不變。",
+"Trading paused and every open trade closed.": "交易已暫停，並已平掉所有持倉。",
+"Trading resumed. FTM MACHINE is trading this account again.": "交易已恢復。FTM MACHINE 再次在此帳戶交易。",
+"Avg day win / loss": "平均盈利 / 虧損日"
 }
