@@ -13,11 +13,25 @@ for(const [nm,dev] of [['iPhone SE',devices['iPhone SE']],['iPhone 13',devices['
   await p.goto(BASE+'/',{waitUntil:'load'}); await p.waitForTimeout(900);
   await p.evaluate(()=>document.querySelector('.js-start').click()); await p.waitForTimeout(400);
   await p.click('#gsOverlay .gs-card[href="#partner"]'); await p.waitForTimeout(1200);
-  // the partner cards slide in; on a loaded machine the neighbour card is still over the button when Playwright clicks
-  await p.evaluate(()=>document.querySelector('#partner a[href="#affiliate"]').scrollIntoView({block:'center'}));
-  await p.waitForFunction(()=>{const a=document.querySelector('#partner a[href="#affiliate"]'); if(!a) return false;
-    const r=a.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) return false;
-    const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return !!e&&(e===a||a.contains(e));},{timeout:15000});
+  // The partner cards are a sticky stack by design (one rule: .partner-grid>*{position:sticky;top:84px}): as the
+  // page scrolls, the next card slides OVER the one above it, and the Apply button at the foot of a card is the
+  // first thing the next card covers. On a phone the button is clear in a band of only about 30 px of scroll.
+  // Centring the link, as this test did until 29 December 2026, lands past that band, and the click only won on
+  // an idle machine where the smooth scroll had not finished (red on GitHub). So: no animated scroll, and walk
+  // the page in 4 px steps around the card's resting place until the button is really the top element, as a
+  // careful thumb does. If no position in the walk is clear, that is a real finding and the test fails loudly.
+  const landed=await p.evaluate(()=>{
+    const a=document.querySelector('#partner a[href="#affiliate"]'); if(!a) return null;
+    const card=a.closest('.partner-card'); card.scrollIntoView({block:'start',behavior:'instant'});
+    const base=window.scrollY;
+    const clear=()=>{ const r=a.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) return false;
+      const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return !!e&&(e===a||a.contains(e)); };
+    for(let k=0;k<=120;k++){ for(const sign of (k?[-1,1]:[1])){ window.scrollTo({top:base+sign*k*4,behavior:'instant'}); if(clear()) return {at:sign*k*4}; } }
+    return {at:null};
+  });
+  ok(!!landed&&landed.at!==null,nm+': a scroll position exists where Apply now is the top element ('+(landed&&landed.at)+'px from the card\'s resting place)');
+  if(!landed||landed.at===null){ await c.close(); continue; }
+  await p.waitForTimeout(150);
   await p.click('#partner a[href="#affiliate"]'); await p.waitForTimeout(500);
   const f=await p.evaluate(()=>{const m=document.getElementById('afModal'),n=m&&m.querySelector('#afName'),W=innerWidth,H=innerHeight; if(!m||m.hidden||!n) return null; const r=n.getBoundingClientRect(),c=m.querySelector('.af-mcard').getBoundingClientRect();
     return {top:Math.round(r.top),inView:r.top>=0&&r.bottom<=H,cardFits:c.left>=-1&&c.right<=W+1,over:[...m.querySelectorAll('*')].filter(e=>{const R=e.getBoundingClientRect();return R.width&&R.right>W+1}).length,locked:document.body.style.position}});

@@ -333,3 +333,13 @@ yet that you are happy with them.
   Instagram and Facebook. The two feed videos (09:30 and 18:12) are NOT scheduled, because they need Jon's
   voice. Nothing for you to do beyond the ElevenLabs invoice above.
 - ⬜ Trust engine hero: shall it carry a "Create your account" button? Google lands people there first and its first screen has no way in (proposal 8 in docs/sales-log.md).
+
+## 29 December 2026 (from the owner's note at 16:24)
+- ⬜ Contabo restart from 18:00 CET (CVE-2026-137688, under 10 min per server): confirm with FTM ENGINE that the engine's
+  services are enabled to start on boot and the terminal logs in by itself, so the server comes back trading without a hand.
+- ⬜ Pause test by the owner's wife: press Pause BEFORE 17:45 CET or after the engine is confirmed back (about 18:15); a press
+  during the restart fails. Pause with "close open trades" closes her positions.
+- ⬜ Hosting: decide between Hetzner (or a cloud) with a second provider as fallback, versus the friend's own server
+  (4,000-8,000). Recommendation written in the reply of 29 December: no own hardware; redundancy is what prevents a repeat.
+- ⬜ ElevenLabs invoice (elevenlabs.io > Billing): the voice is why no video has gone out since 25 December, not Runway.
+- ⬜ Phone wording standing order recorded in CLAUDE.md; trust engine first.

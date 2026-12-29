@@ -405,6 +405,22 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   "no email arrived" is answered from the record, not guessed at.
 - Tests: .github/tests/signup-code.js, .github/tests/signup-e2e.js, .github/tests/email-fallback.js.
 
+## STANDING ORDER: the phone shows few words, the rest is behind a drop-down (owner 29 December 2026)
+- "The area of the phone is really small. The wordings, the way we write in the laptop should not be the same way in
+  the phone. Most of the wordings you write in the phone should have a drop-down button or a drop-down arrow. Customers
+  do not have the time and interest to read all the blah blah blah. If it is information that must be there, then put
+  it on a drop-down. Whoever is interested should click on the drop-down and read it." Measured reason: 15 of 35
+  visitors never came back.
+- On a phone every section shows its headline, its figure and its button. Explanations, lists of options, help text and
+  anything a visitor does not need in order to act live behind a drop-down arrow (closed by default) or are cut.
+- The trust engine first (owner: "especially in the trust engine ... you have to scroll 4 times" before a figure):
+  account size and risk profile are ONE drop-down that shows the current choice ("$100,000 · Growth ▾"), never a
+  wall of choices before the performance. Then the home page, the client area and the staff console.
+- Benchmark Deriv and the established sites: short labels, one line, the detail one tap away.
+- A laptop may show more, but the same discipline applies: precise, short, summarised.
+- Test: .github/tests/phone-words.js (to be written with the first section): on 360 and 390 px no section above the fold
+  of its own first screen carries more than a set number of words outside a drop-down.
+
 ## Nothing a member must read stands on every page (owner instruction, 20 December 2026)
 - "Instead of just keeping it static there and especially on the phone, when you switch from different page to
   different page, because it is stuck there, that what if stuff, you don't even know if you're changing." A panel that
