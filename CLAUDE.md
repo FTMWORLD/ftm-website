@@ -405,6 +405,34 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   "no email arrived" is answered from the record, not guessed at.
 - Tests: .github/tests/signup-code.js, .github/tests/signup-e2e.js, .github/tests/email-fallback.js.
 
+## STANDING ORDER: whatever stops, we improvise (owner 29 December 2026)
+- "There must always be an improvised strategy, always, with every service, with every person, with everything. You are
+  telling me that we'll have to wait till ElevenLabs until we post. Never again." Every service FTM depends on has a
+  fallback that is already built and tested, and a post is never skipped because a supplier is down.
+- Voice: when ElevenLabs refuses (401, 402, 429, a server error), buildvid.py reads the line with the offline Kokoro voice
+  on this machine (am_michael, the owner's pick of 29 December) through the same loudness and clarity checks, and prints
+  VOICE FALLBACK. The models live in the scratchpad tts folder (kokoro-v1.0.onnx, voices-v1.0.bin; re-download from the
+  kokoro-onnx releases on GitHub if the container is new). Second fallback: a caption-led video with music and no voice.
+- Pictures: Runway out of credit = reuse the designs and photos already in social/videos and social/posts; never wait.
+- Apply the same thinking to email (Resend down = the record keeps the mail and a retry sends it), payments (card down =
+  transfer and crypto stay open) and the engine (a second machine, see the server brief of 29 December).
+
+## STANDING ORDER: every post a different scene of life (owner 29 December 2026)
+- "It's really boring that you post almost everything the same ... Everything connects to everything. So you can start
+  from anything and then still lead it back to FTM. In 2027 I need real growth."
+- Every video and every story starts from a DIFFERENT real-life scene and only then leads back to FTM: the year's end
+  and what the year gave, New Year plans made in December, the January rent, a wedding, a first salary, a night shift, a
+  market day, a graduation, a child's school fees, a father's question. Never two days with the same story, look, sound,
+  layout or opening; the stories (statuses) never repeat a template two days running. social/plan/journey.json is the
+  record; the evening batch reads the last 7 entries and must differ from all of them in scene AND format.
+- TikTok (measured 29 December: 30-180 views on 1-4 December, 0 views every video since 23 December, 12 followers):
+  ONE TikTok a day, the 18:12 video, no 20:30 clip and no second post; no percentage figure in the TikTok caption, title
+  or opening frame (TikTok treats promised returns as a violation): the figure stays in the video's body and on the other
+  networks; fresh hashtags every day; the account is a Business account from 29 December (link in bio works at once).
+  Measure for 7 days before changing anything else.
+- Ads for the Community Ads tab (owner: "so when we start wanting to post ads, we'll have a lot of ads there"): the
+  evening batch makes one new ad every three days (social/tools/adslist.py lists them), each from a different scene.
+
 ## STANDING ORDER: the phone shows few words, the rest is behind a drop-down (owner 29 December 2026)
 - "The area of the phone is really small. The wordings, the way we write in the laptop should not be the same way in
   the phone. Most of the wordings you write in the phone should have a drop-down button or a drop-down arrow. Customers

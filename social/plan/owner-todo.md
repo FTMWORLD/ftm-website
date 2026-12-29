@@ -341,5 +341,7 @@ yet that you are happy with them.
   during the restart fails. Pause with "close open trades" closes her positions.
 - ⬜ Hosting: decide between Hetzner (or a cloud) with a second provider as fallback, versus the friend's own server
   (4,000-8,000). Recommendation written in the reply of 29 December: no own hardware; redundancy is what prevents a repeat.
-- ⬜ ElevenLabs invoice (elevenlabs.io > Billing): the voice is why no video has gone out since 25 December, not Runway.
+- ⬜ ElevenLabs invoice (elevenlabs.io > Billing). Until then the offline voice (Michael) reads every video; the 29 Dec 18:12 post is the first.
+- ✅ TikTok switched to a Business account, no violation notice (29 Dec, the owner's wife).
+- ⬜ Reconnect TikTok in Metricool after the switch: https://app.metricool.com/brands/connections?blogId=8233028
 - ⬜ Phone wording standing order recorded in CLAUDE.md; trust engine first.
