@@ -57,6 +57,39 @@ const LANGS=['en','ar','es','el','ml','my','ro','zu','ru','de'];
     ok(!s.loginCut,n+'the log in label is not shortened with dots ("'+s.loginTxt+'")');
     ok(s.segEven&&!s.segOut&&s.thumbOn,n+'the risk profiles are three equal buttons with the gold mark on the chosen one');
     ok(errs.length===0,n+'no script errors ('+errs.slice(0,2).join(' | ')+')');
+    // The screen where the money is decided. Every check above reads the page as a visitor FINDS it; none of
+    // them had ever opened the plan pop-up, so the one surface a paying customer must get through was tested
+    // in English only. A price or a Continue button half out of its sheet in Greek or Arabic is a sale lost at
+    // the last step, and nothing would have caught it.
+    await p.evaluate(()=>{ const a=document.querySelector('.js-activate'); if(a) a.click(); });
+    await p.waitForTimeout(900);
+    const pay = await p.evaluate(()=>{
+      const m=document.querySelector('#planPick .pp-box');
+      if(!m) return {open:false};
+      const mr=m.getBoundingClientRect();
+      if(mr.width<10||mr.height<10) return {open:false};
+      const out=[];
+      m.querySelectorAll('a,button,h3,p,label,li,select,span').forEach(e=>{
+        const c=getComputedStyle(e); if(c.visibility==='hidden'||c.display==='none') return;
+        const r=e.getBoundingClientRect(); if(r.width<8||r.height<6) return;
+        if(e.children.length) return;
+        if(r.right>innerWidth+2||r.left<-2||r.right>mr.right+2||r.left<mr.left-2)
+          out.push(((e.innerText||'').trim().slice(0,20)||e.tagName));
+      });
+      const has=id=>{ const e=document.getElementById(id); if(!e) return false;
+        const c=getComputedStyle(e), r=e.getBoundingClientRect();
+        return c.display!=='none'&&c.visibility!=='hidden'&&r.width>8&&r.right<=mr.right+2&&r.left>=mr.left-2; };
+      return {open:true, out:[...new Set(out)].slice(0,5), wide:document.documentElement.scrollWidth-innerWidth,
+              price:has('ppNow'), go:has('ppGo'), usdt:has('ppUsdt'), btc:has('ppBtc')};
+    });
+    ok(pay.open, n+'the plan pop-up opens');
+    if(pay.open){
+      ok(pay.out.length===0, n+'nothing in the plan pop-up is outside its sheet ('+(pay.out.join(' ; ')||'all inside')+')');
+      ok(pay.wide<=0, n+'the plan pop-up does not push the page sideways ('+pay.wide+')');
+      ok(pay.price&&pay.go, n+'the price and Continue are both whole inside the sheet');
+      ok(pay.usdt&&pay.btc, n+'both the USDT and the Bitcoin way to pay are whole inside the sheet');
+    }
+
     await c.close();
   }
   await b.close(); console.log(fails?('FITS EVERY LANGUAGE '+fails+' BROKEN'):'FITS EVERY LANGUAGE OK'); process.exit(fails?1:0);

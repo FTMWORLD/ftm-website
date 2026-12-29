@@ -4,6 +4,19 @@ Every 4 hours the sales improvement loop picks ONE change with the biggest effec
 
 ## FOR THE OWNER TO DECIDE (nothing changed, these are his calls)
 
+**9. Should the first screen say what FTM does?** Walking the home page tonight as a stranger on a
+360 px phone: the first screen is the headline "Invest Today, Secure Tomorrow", the photo of four
+people, "Built for busy people: workers, doctors, pilots, students, professionals... anyone" and the
+button. Nowhere on it does FTM say what it actually does. The first statement of the product,
+"Money working 24/7 - automate your trading and investments with proven strategies", is at about
+600 px, one full swipe down; "Gold, forex, crypto and stocks, traded automatically in your own
+account" is at 2,400 px. Someone arriving from a TikTok link has to swipe once on faith before they
+learn what they are looking at. The sign-up panel says it well the moment it opens, so the words
+exist - they are just behind a tap. This is the hero, which you have tuned yourself more than once,
+so I have changed nothing: it is your call whether the subline keeps speaking only to who it is for,
+or also says what it is.
+
+
 **8. Shall the trust engine hero offer a way in?** Google lands people straight on performance.html in
 49 languages, and its first screen has no "Create your account" - the follow-along dock only appears
 after about 2,300 px of scrolling. The home page offers the action immediately. Adding one gold button
@@ -2715,6 +2728,41 @@ live NodeList and looked each position up twice; the client area renders more of
 two looks could land on different elements. Red CI is not cosmetic here - it mails the owner "Run failed" and
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
+
+## 29 December 2026, early - the screen where the money is decided was only ever tested in English
+
+This run walked the whole funnel as a first-time visitor on a 360 and a 390 px phone instead of
+reading code, and the honest headline is that it is in good shape. Worth recording what was measured,
+so no later run repeats it:
+
+- The home page is 285 KB on the wire (brotli) and answers in 0.43 s. Media is 166 KB over four files,
+  WebP, with phone-sized hero variants. Speed is not what is costing us sign-ups.
+- "Create your account" opens a panel that says what FTM MACHINE does, that the money stays with your
+  own broker, and that no card is needed - the three things a stranger needs at that moment.
+- "Activate FTM MACHINE" opens the plan chooser in one tap: the price, "About 42 EUR a month", three
+  reassurances (money in your own broker account, pause or stop any time, FTM takes 0% of your profit),
+  Continue to a real Stripe link, and USDT and Bitcoin underneath. The path to pay is one tap long.
+- The pop-up is clean in all ten languages checked at 360 px, right-to-left Arabic included.
+
+**What was missing.** Not a defect in the page - a hole in what we guard. `fits-every-language.js`
+walks the home page in ten languages at 360 and 390 px, and it is the test that caught fifteen broken
+languages on 15 December. But it only ever read the page as a visitor finds it. It never opened the
+plan pop-up. So the one surface every paying customer has to get through was tested in English alone,
+and a price or a Continue button half out of its sheet in Greek or Arabic would have reached
+production with every check green.
+
+**Done.** The same loop now opens the plan pop-up in each language and checks four things: that it
+opens at all, that nothing inside it sits outside its sheet, that it does not push the page sideways,
+and that the price, Continue, USDT and Bitcoin are each whole inside it. Proved by widening the USDT
+button on purpose and watching it fail in every language, naming the translated label. The test grew
+from 46 to 58 seconds against CI's 600-second limit.
+
+Two things found on the way, neither worth a change tonight: the page carries a second, hidden plan
+sheet (`#ppModal.pk-sheet`) that nothing opens - the live one is `#planPick .pp-box` - and the first
+screen never says what FTM does, which is proposal 9 above.
+
+**How it is measured.** By whether a layout break on the money screen can ever again reach production
+in a language nobody reads here.
 
 ## 29 December 2026 - FTM was promising every new member a daily email it stopped sending in December
 
