@@ -2796,6 +2796,55 @@ screen never says what FTM does, which is proposal 9 above.
 **How it is measured.** By whether a layout break on the money screen can ever again reach production
 in a language nobody reads here.
 
+## 29 December 2026, afternoon - the price a Nigerian sees at the payment screen read "About 873000"
+
+**What was wrong.** Two things on the one screen where the money is decided.
+
+First, the number was not money. The plan pop-up writes the price in the visitor's own currency, and it
+read "About 873000 · charged in euros": no naira mark, no thousands separators. The cause is a name
+collision of the kind we have hit before. Line 5503 of index.html declares `var money = function(x)` - a
+plain digit-grouping helper - and twenty lines later, in the SAME script block, sits
+`function money(n, c)`, the currency formatter. JavaScript hoists the declaration, then the `var`
+assignment overwrites it, so the currency formatter could never run. It was dead code, and every visitor
+outside the euro zone saw a naked run of digits at the moment they decide to pay. Renamed to `ccyMoney`,
+which nothing can overwrite: it now reads "About ₦873,000 · charged in euros".
+
+**Second, the page asked for the exchange rates four times.** Four places in index.html each fetched
+`/api/v1/fx` and kept their own copy: the plan pop-up, the currency switch, the income figures and the
+shares page. So one visitor could hold four answers to one question, and if one call failed while
+another succeeded the page disagreed with itself about the rate. Worse, the plan pop-up asked for the
+rates AGAIN at the moment of payment, chained after its own geo call - two round trips, about three
+seconds on the connection a cheap phone gets, before a Nigerian saw their price. They now share one
+memoised `FTM.rates()`, exactly as the coin list was shared this morning. Measured on the home page:
+two fx requests before, one after.
+
+**Third, a bad moment no longer lasts the whole visit.** If the rate read failed, `sniff()` had already
+set `asked = true` and never tried again, so the local price stayed missing however many times the
+visitor opened the plan screen. It retries on the next open now. Proved with a route that fails the
+first call and succeeds the second: before, the line stayed empty; after, it appears.
+
+**Measured.** Phone (390 px) and laptop (1280 px) screenshots of the payment screen, Nigeria geo: the
+gold line reads "About ₦873,000 · charged in euros", nothing out of its box, no script error.
+Guarded by .github/tests/local-price.js, which now demands the currency mark and the commas instead of
+tolerating a bare number, and asserts one fx fetch, four readers of the shared answer, and that the
+local price is written by the formatter nothing can overwrite. Restoring the old call made three checks
+fail; restoring the fix made them pass.
+
+**Open question for the next run.** The same `var money = ...` shadowing pattern may exist elsewhere:
+index.html carries three functions called `money` in different scopes. Worth one careful sweep for a
+declared function that a `var` of the same name overwrites in the same block.
+
+**Specified, not built: the log in library should not be downloaded by people who never log in.**
+`/vendor/supabase-2.119.0.min.js` is 57 KB and every visitor fetches it, though only members use it;
+it finished at 6.6 s on a 400 kbps link. The site already does exactly this for the staff console
+("a visitor who is not staff never downloads the staff console", head-speed.js). The reason it was not
+done today: `FTM.auth.ready()` currently means "the client exists", and several places read it to
+decide live-versus-sample data, so deferring the library changes what a logged-out visitor is shown
+unless every one of those is handled. The safe shape: load it eagerly when a Supabase session token is
+already in localStorage (members behave exactly as today), lazily otherwise, with every async auth
+method wrapped so no call site can be missed, and head-speed.js updated to the new contract. It needs a
+run where the whole login path can be exercised, which is worth doing properly.
+
 ## 29 December 2026 - FTM was promising every new member a daily email it stopped sending in December
 
 Last night's entry said the next run should stop re-walking the page and look at what happens AFTER a

@@ -24,15 +24,25 @@ async function run(b,geo,label,check){
  await run(b,{ok:true,country:'NG',ccy:'NGN'},'Nigeria',async(p,read)=>{
    let r=await read();
    ok(r.shown, 'Nigeria: the plan pop-up shows the price in naira ('+r.text+')');
-   ok(/814,000|814000/.test(r.text.replace(/ /g,' ')), 'Nigeria: 499€ a year reads as about 814,000 naira ('+r.text+')');
+   // Written as MONEY, not a bare run of digits. Until 29 December 2026 this read "About 814000": a
+   // var money=... earlier in the SAME script block overwrote the hoisted currency formatter, so the one
+   // every non-euro visitor needs could never run and the payment screen showed a naked number.
+   ok(/(₦|NGN\s?)814,000/.test(r.text.replace(/ /g,' ')), 'Nigeria: 499€ a year reads as about ₦814,000, with its mark and its commas ('+r.text+')');
    ok(/^About /.test(r.text)&&/euro/i.test(r.text), 'Nigeria: it says about, and that the charge is in euros ('+r.text+')');
    ok(r.now.indexOf('499')===0, 'Nigeria: the euro price stays the headline figure ('+r.now+')');
    await p.evaluate(()=>document.querySelector('#ppPills .pp-pill[data-k="monthly"]').click());
    await p.waitForTimeout(250); r=await read();
-   ok(/161,000|161000/.test(r.text.replace(/ /g,' ')), 'Nigeria: switching to Monthly updates the naira figure ('+r.text+')');
+   ok(/(₦|NGN\s?)161,000/.test(r.text.replace(/ /g,' ')), 'Nigeria: switching to Monthly updates the naira figure, still as money ('+r.text+')');
  });
  await run(b,{ok:true,country:'DE',ccy:'EUR'},'Germany',async(p,read)=>{
    const r=await read(); ok(!r.shown, 'Germany: a euro country sees no second price ('+r.text+')'); });
  await run(b,{ok:true,country:'',ccy:''},'Unknown',async(p,read)=>{
    const r=await read(); ok(!r.shown, 'Unknown country: no second price, the euro price stands alone'); });
+ // One question, one answer. Four places on this page used to fetch the exchange rates themselves, so a
+ // visitor could hold four answers to one question, and the plan pop-up asked for them AGAIN at the moment
+ // of payment, after its own geo call: two round trips on a slow phone before a Nigerian sees their price.
+ const html=require('fs').readFileSync(require('path').join(__dirname,'../../index.html'),'utf8');
+ ok((html.match(/fetch\('\/api\/v1\/fx'\)/g)||[]).length===1, 'the page asks for the exchange rates in exactly one place');
+ ok((html.match(/FTM\.rates\(\)/g)||[]).length===4, 'and all four places that need them read that one answer');
+ ok(/ccyMoney\(Math\.round/.test(html), 'the local price is written by the currency formatter, which nothing can overwrite');
  await b.close(); console.log(fails?'FAILED: '+fails:'LOCAL PRICE OK'); process.exit(fails?1:0); })();
