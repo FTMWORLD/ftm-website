@@ -5316,6 +5316,113 @@
    ],
    "source": "social/plan/trust-facts.json f45; perf-data.js SU['100000'].g2 (US Tech 100, Growth): final 331,504 from 100,000 = +231.50%; yearly 2022 +31.49, 2023 +41.29, 2024 +10.08, 2025 +4.63, 2026 +54.92 - all five positive. Verified from the data file on 28 December 2026, not from the rounded page ticker (+232%).",
    "auto": 1
+  },
+  {
+   "date": "2026-12-30-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "texting: one message on a phone at night",
+   "audience": "young renters in a big city whose first bill of 2027 is already on the phone",
+   "pillar": "emotion",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Rent is due on the 1st.",
+   "vote": {
+    "q": "How does your January usually start?",
+    "a": "Calm, it is planned",
+    "b": "One message from the landlord"
+   },
+   "open": "Jon: Thirty-first of December. One message.",
+   "scenes": [
+    [
+     "rent",
+     "Jon: Rent. Due on the first."
+    ],
+    [
+     "type",
+     "Jon: You type: no problem. You delete it."
+    ],
+    [
+     "fear",
+     "Jon: That is how most Januaries begin. Afraid."
+    ],
+    [
+     "badly",
+     "Jon: And fear makes people trade badly."
+    ],
+    [
+     "turn",
+     "Jon: FTM MACHINE has no fear. Fixed rules!"
+    ],
+    [
+     "years",
+     "Jon: Seven profit years out of seven."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Send this to someone who got that message. Tap the link in our bio!"
+    ]
+   ],
+   "source": "Calendar: 1 January 2027 is a Friday. Record: SA['10000'].g2 in perf-data.js, All in one Growth, 7 profit years of 7, Jan 2020 to Nov 2026. No money amounts.",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-30-1812",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "one statistic from the seven years: the worst year on the largest account",
+   "audience": "people who ask what the bad year looks like, not the best one",
+   "pillar": "system",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "The worst year was still a profit year.",
+   "vote": {
+    "q": "What was your worst year in the market?",
+    "a": "A loss",
+    "b": "A small profit",
+    "c": "I was not in it"
+   },
+   "open": "Jon: Everyone shows you their best year.",
+   "scenes": [
+    [
+     "ask",
+     "Jon: Here is our worst one."
+    ],
+    [
+     "figure",
+     "Jon: Twenty twenty-four. Plus thirty-eight point six percent!"
+    ],
+    [
+     "account",
+     "Jon: On the largest account we test. Seven years, none in loss."
+    ],
+    [
+     "rules",
+     "Jon: Same fixed rules in the worst year as the best."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Tap the link in our bio."
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f53; perf-data.js SA['1000000'].g2.yearly (All in one, $1,000,000 account, Growth): 2020 +60.51, 2021 +40.00, 2022 +62.32, 2023 +49.58, 2024 +38.61, 2025 +56.87, 2026 +54.75; the lowest is 2024. Verified from the data file on 29 December 2026.",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {
