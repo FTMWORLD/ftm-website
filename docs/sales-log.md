@@ -2729,6 +2729,38 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 29 December 2026, morning - every visit asked FTM twice which coins it takes
+
+Measured the site the way a visitor in Lagos meets it: a cheap phone, CPU throttled four times, 400
+kbps with 300 ms of latency. The results are good and worth recording so no later run re-measures them:
+
+- Live, with compression: first paint 1.2 s, whole page 14.3 s, 353 KB of resources beyond the HTML.
+  A 1.2 s first paint on slow 3G is better than most finance sites manage. The split stylesheet is
+  earning its keep.
+- With the API refused outright, the page is identical: hero, buttons, no NaN, no script error, no
+  empty box. One rolling figure shows "-", which is the honest answer. FTM survives its own outage.
+
+**What the measurement turned up.** `/api/v1/usdt?coins=1` was fetched TWICE on every single visit.
+The plan pop-up asked which coins FTM can take so it could show or hide its USDT and Bitcoin buttons,
+and the investment pop-up asked the same question for its own two buttons, each with its own fetch
+written out in full. Two requests, one answer, every visitor, every time.
+
+The waste is the smaller half of it. The real fault is that two separate answers can disagree: if one
+fetch failed and the other succeeded, FTM would offer Bitcoin in one pop-up and not in the other, on
+the same screen, in the same second. That is the kind of thing a person notices and does not ask about
+- they just leave.
+
+**Done.** One `FTM.coins()` asks once, remembers the answer and hands the same one to both pop-ups.
+Verified in a browser: one call instead of two; with only USDT switched on, Bitcoin is hidden in BOTH
+pop-ups; with the coin list failing, both are left exactly as before. The guard lives in the usdt test,
+which now fails if the page asks more than once or if a pop-up stops reading the shared answer - proved
+by putting a second fetch back and watching it break.
+
+No line in changes.json: a customer cannot see this, except on the failure day it prevents.
+
+**How it is measured.** By that endpoint's invocations halving, and by the two pop-ups never being able
+to disagree again.
+
 ## 29 December 2026, early - the screen where the money is decided was only ever tested in English
 
 This run walked the whole funnel as a first-time visitor on a 360 and a 390 px phone instead of

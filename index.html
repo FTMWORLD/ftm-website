@@ -5554,16 +5554,15 @@ body.op-lock{overflow:hidden}
     if('IntersectionObserver' in window){ new IntersectionObserver(function(es,o){ es.forEach(function(en){ if(en.isIntersecting){ arm(); o.disconnect(); } }); },{rootMargin:'900px 0px'}).observe(v); new IntersectionObserver(function(es){ es.forEach(function(en){ seen=en.isIntersecting; if(seen){ arm(); play(); } else v.pause(); }); },{rootMargin:'200px'}).observe(v); } else { arm(); seen=true; play(); }
   }
   window.FTM=window.FTM||{}; FTM.openPlans=open;
+  FTM.coins=FTM.coins||function(){ return FTM._coins||(FTM._coins=fetch('/api/v1/usdt?coins=1',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ if(!j||!j.ok||!j.coins) return null; var have={}; j.coins.forEach(function(c){ have[c.coin]=1; }); return have; }).catch(function(){ return null; })); };
   (function(){
     var uo=$('usdtPay'), ub=$('ppUsdt'), bb=$('ppBtc'); if(!uo||!ub) return;
     var cur=null, order=null, poll=null, coin='usdt', msgs={PLAN:'Choose a plan first.',BAD_EMAIL:'Enter a valid email address.',DISPOSABLE_EMAIL:'Use a real email address you can read; temporary addresses are not accepted.',RATE_UNAVAILABLE:'The live rate is not available right now. Try again in a minute.',TX:'That transaction ID does not look right. Copy the full 64-character ID from your wallet.',NOT_OURS:'That transaction is not a payment to FTM.',UNCONFIRMED:'That payment is not confirmed yet. Wait a few minutes and check again.',EXPLORER:'We cannot read the Bitcoin network right now. Your payment is safe; try again in a minute.',COIN:'Choose how you want to pay.',COIN_UNAVAILABLE:'That way of paying is not available right now. Use the card or USDT.',USED:'That payment already belongs to another order.',TOO_OLD:'That payment was made before this order. Contact us with your transaction ID and we will sort it out.',NOT_FOUND:'That order was not found. Start again.',NET:'Connection hiccup. Check your signal and try again.'};
     var COIN={usdt:{title:'Pay with USDT',note1:'USDT on the TRON network (TRC-20). The price follows the live USD rate.',adr:'Send the exact amount in USDT, network TRON (TRC-20), to this address:',note2:'Payments in USDT are final. Send only USDT on the TRON network.',dp:2},
               btc:{title:'Pay with Bitcoin',note1:'Bitcoin on the Bitcoin network. The price follows the live Bitcoin rate.',adr:'Send the exact amount in Bitcoin to this address:',note2:'Payments in Bitcoin are final. Send only Bitcoin on the Bitcoin network.',dp:8}};
-    fetch('/api/v1/usdt?coins=1',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
-      if(!j||!j.ok||!j.coins) return;
-      var have={}; j.coins.forEach(function(c){ have[c.coin]=1; });
+    FTM.coins().then(function(have){ if(!have) return;
       if(ub) ub.hidden=!have.usdt; if(bb) bb.hidden=!have.btc;
-    }).catch(function(){});
+    });
     function F2(){ return window.FTM||{}; }
     function fmt(n){ return (Math.round(+n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
     function amt(n){ var dp=(COIN[coin]||COIN.usdt).dp; return (+n).toFixed(dp).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,''); }
@@ -5618,10 +5617,9 @@ body.op-lock{overflow:hidden}
       $('ipCard').addEventListener('click',function(){ closeI(); if(cardHref) window.location.href=cardHref; });
       $('ipUsdt').addEventListener('click',function(){ ask('usdt'); });
       $('ipBtc').addEventListener('click',function(){ ask('btc'); });
-      fetch('/api/v1/usdt?coins=1',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
-        if(!j||!j.ok||!j.coins) return; var have={}; j.coins.forEach(function(c){ have[c.coin]=1; });
+      FTM.coins().then(function(have){ if(!have) return;
         $('ipUsdt').hidden=!have.usdt; $('ipBtc').hidden=!have.btc;
-      }).catch(function(){});
+      });
       $('ipForm').addEventListener('submit',function(e){ e.preventDefault();
         var eur=parseFloat(String($('ipAmt').value).replace(',','.')), em=$('ipEmail');
         if(!(eur>=1000)){ ierr('AMOUNT'); $('ipAmt').focus(); return; }

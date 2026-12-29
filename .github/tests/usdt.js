@@ -109,6 +109,15 @@ const path = require('path'), Module = require('module'); let fails = 0; const o
   ok(html.indexOf('TReXnVsGG2pThRz6f7QcwG1iJ3axcVe2qn') < 0, 'FTM’s address is never written into the website’s code');
   ok(/Payments in USDT are final/.test(html), 'the customer is told a USDT payment is final before they send it');
 
+  // One question, one answer. The plan pop-up and the investment pop-up each used to fetch the coin list
+  // themselves, so every visit asked the server twice which coins FTM takes, and if one of the two answers
+  // failed the two pop-ups disagreed: Bitcoin offered in one and missing in the other. They share FTM.coins()
+  // now, which asks once and hands the same answer to both.
+  const asks = (html.match(/usdt\?coins=1/g) || []).length;
+  ok(asks === 1, 'the page asks which coins FTM takes exactly once (found ' + asks + ')');
+  const reads = (html.match(/FTM\.coins\(\)/g) || []).length;
+  ok(reads === 2, 'both the plan and the investment pop-up read that one answer (found ' + reads + ')');
+
   console.log(fails ? 'FAILED: ' + fails : 'USDT OK');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error('BROKEN', e); process.exit(1); });
