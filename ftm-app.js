@@ -2068,7 +2068,7 @@
         threads:[
           {id:'amara', msgs:[
             {from:'them', text:'Hey, saw you are on Balanced too. How has gold been treating you this month?'},
-            {from:'me',   text:'Steady. Two red days but the rest held up.'},
+            {from:'me',   text:'Steady. Two loss days but the rest held up.'},
             {from:'them', text:'Same here. I stopped watching the charts entirely, honestly better for my sleep.'}
           ]},
           {id:'lukas', msgs:[

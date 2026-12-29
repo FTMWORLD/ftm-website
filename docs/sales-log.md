@@ -2716,6 +2716,52 @@ two looks could land on different elements. Red CI is not cosmetic here - it mai
 it stops the next change from shipping. Fixed by holding the element instead of counting to it, proved both
 ways on the real page. Measured by: buttons staying green across pushes that do not touch the client area.
 
+## 29 December 2026 - FTM was promising every new member a daily email it stopped sending in December
+
+Last night's entry said the next run should stop re-walking the page and look at what happens AFTER a
+sign-up. It did, and the first thing it found is the worst wording defect of the week.
+
+**What a new member was told.** The day-0 welcome email, sent to every person who signs up, said:
+"Every evening at 11 p.m. (Berlin time) we post the day's result: good days and bad days." The day-5
+email was titled "Every day, shown. Even the red ones." and said "FTM shows you every day" and that
+every trade's "size" is posted. And Ask here, the support assistant, told customers in three separate
+places that they would receive their own account's result "every evening at 23:00" with "a weekly
+summary every Friday at 23:00".
+
+**Why every line of that is wrong.**
+- The 23:00 result post ended on 22 November 2026, and the owner's standing order of 9 December ended
+  the daily result outright: one post a week, Saturday at 18:00.
+- His standing order of 10 December ended the daily result EMAIL: members are emailed the week
+  (Saturday 18:00 to Saturday 18:00) and the month, and nothing else.
+- "good days and bad days" and "the red ones" are the exact phrases he banned on 21 November: it is
+  "profit days" and "loss days".
+- "FTM shows you every day" is the claim he forbade on 27 November, because the live alerts
+  deliberately do not carry every loss day. The approved line is "Every trade is on our website".
+- Lot sizes are never in a result email (24 November), so promising each trade's size was wrong twice.
+
+So a person who signed up in December was told to expect an email at 11 p.m. that was never going to
+arrive, in words the company had already stopped using, and when they asked Ask here about it they were
+told the same thing again. That is the opposite of how a financial company earns trust, and it lands on
+exactly the people the sales loop exists to convert.
+
+**Fixed.** The welcome email now says the week comes on Saturday evening and the statement on the first
+of the month. The day-5 email is now "Every trade is on our website" and points at the seven-year
+record on the trust engine. Ask here's three answers now describe the Saturday week, the monthly
+statement, "there is no daily result email to anyone", and that members without an account of their own
+are still written to every week. The sample Community message that said "two red days" now says loss
+days. The emails are translated automatically from a hash of the English, so all 49 languages follow
+with no separate translation step.
+
+**Why it was possible, and the guard.** `.github/tests/words.js` is the wording guard, and it only ever
+read the four public pages and the three front-end scripts. It had never looked at `api/`, which is
+where everything FTM SENDS a member is written. It reads journeyMail.js, chat.js, ftm-app.js and
+ftm-dash.js now, for seven patterns: the banned day words, the "every day shown" claim, a daily 11 p.m.
+or 23:00 promise, and a Friday week. Proved by restoring the old welcome email and watching it name
+both breaches.
+
+**How it is measured.** By what the day-0 and day-5 emails say matching what FTM actually sends, which
+the guard now holds. Not by sign-ups.
+
 ## 28 December 2026, night - the sales checklist is now fully examined. Here is the evidence for each item.
 
 Five runs went out today. Two found real defects and fixed them; three found nothing, and one of those

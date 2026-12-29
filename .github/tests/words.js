@@ -84,5 +84,34 @@ SCRIPTS.forEach(f => {
 ok(jbad.length === 0, 'every label a script builds is directional too'
   + (jbad.length ? ' — ' + jbad.slice(0, 6).join(' | ') : ''));
 
+// Owner 21 November 2026: "Say 'profit days' and 'loss days' (and 'loss weeks'), never 'good days / bad days' or
+// 'green days / red days'." Owner 27 November: because some loss days are not posted, FTM never claims it shows every
+// day; it says "Every trade is on our website". And the standing orders of 9 and 10 December 2026 ended the daily
+// result: one post a week on Saturday at 18:00, and the week and the month by email, never the day.
+// These rules were broken for weeks in the texts FTM SENDS a member - the welcome email promised a result "every
+// evening at 11 p.m." with "good days and bad days", and Ask here told customers a daily 23:00 email existed - because
+// this guard only ever read the four public pages. It reads the member-facing texts too now.
+const SENT = ['api/_lib/journeyMail.js', 'api/v1/chat.js', 'ftm-app.js', 'ftm-dash.js'].filter(f => fs.existsSync(root + f));
+const DRIFT = [
+  [/good days and bad days|\bgood days? *\/ *bad\b/i, '"good days and bad days" — say "profit days and loss days"'],
+  [/\b(red|green) days\b/i, '"red / green days" — say "loss days" and "profit days"'],
+  [/\bred ones\b/i, '"the red ones" — say "loss days"'],
+  [/every day,? shown|shows? you every day\b/i, 'claims every day is shown — say "Every trade is on our website"'],
+  [/\bwe show every loss day\b/i, 'claims every loss day is shown — not true, and the owner forbade it'],
+  [/(every evening|each evening|daily)[^.\n]{0,40}(11 ?p\.?m\.?|23:00)/i,
+   'promises a daily result at 11 p.m. — the daily result ended on 9 December 2026'],
+  [/every Friday at 23:00|Friday weekly/i, 'a Friday week — the week runs Saturday 18:00 to Saturday 18:00']
+];
+const sbad = [];
+SENT.forEach(f => {
+  const t = fs.readFileSync(root + f, 'utf8');
+  t.split('\n').forEach((ln, i) => {
+    if (/^\s*(\/\/|\*|\/\*)/.test(ln)) return;
+    DRIFT.forEach(([re, why]) => { if (re.test(ln)) sbad.push(f + ':' + (i + 1) + ' ' + why); });
+  });
+});
+ok(sbad.length === 0, 'what FTM sends a member matches what FTM actually does'
+  + (sbad.length ? ' — ' + sbad.slice(0, 6).join(' | ') : ''));
+
 console.log(fails ? 'FAILED: ' + fails : 'WORDS OK');
 process.exit(fails ? 1 : 0);
