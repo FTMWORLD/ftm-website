@@ -7,6 +7,7 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
+- ⬜ **Six image prompts for Thursday 31 December (when you are back).** Open `social/briefs/2026-12-31-0930.md`, send its six numbered prompts to ChatGPT and send me the pictures. Until then the video is built from our own photos.
 - ⬜ **NEW, URGENT: pay the ElevenLabs invoice (25 Dec 2026; checked again at 00:01 on 28 Dec, still refusing).**
   Every FTM video is spoken by Jon through ElevenLabs, and the account answers every request with "Your
   subscription has a failed or incomplete payment. Complete the latest invoice to continue usage." So NO video
