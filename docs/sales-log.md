@@ -13,6 +13,17 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 30 December 2026, evening - the precision sweep is complete (measurement only, nothing to change)
+
+- **What:** after the two fixes of today (calendar cards, the no-trades note), all 14 client-area views and both
+  public pages (home, trust engine) were swept at 1366, 1024, 820, 768, 390 and 360 px for sideways scroll,
+  anything past the screen, cards side by side whose titles or bottoms differ, and buttons whose text wraps.
+- **Result:** clean. What the sweep still reports is by design: the moving strips (`#lvList`, `.sess-tick`) fade at
+  their edges, and the Portfolio, shares, Prop and Affiliate heroes clip a decorative glow. Card titles that sit in a
+  row with a drop-down are centred on the drop-down, so they can be 4-10 px off a neighbour without one; that is
+  one global rule (`.pd-row` centring) and was left as it is.
+- **Do not repeat:** the next precision pass starts from the staff console, which this sweep does not cover.
+
 ## 30 December 2026, afternoon - every card's title stays at the top, even with no trades yet
 
 - **What:** for a member with no closed trades yet, each statistics card shows a "No closed trades" note. It was
