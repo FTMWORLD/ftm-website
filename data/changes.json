@@ -1610,5 +1610,9 @@
  {
   "date": "2026-12-29",
   "text": "In the client area the moving market strip under the top bar now has its own navy band, so it never sits over the first card or the menu."
+ },
+ {
+  "date": "2026-12-30",
+  "text": "On Accounts, \"No activity yet.\" now reads on one line on every screen instead of one word under the other."
  }
 ]

@@ -13,6 +13,16 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 30 December 2026, night - an empty Account activity reads on one line
+
+- **What:** on Accounts, a member with no trades yet saw "No activity yet." stacked one word under the other on the
+  iPad and the laptop: the empty line inherited the three-column row of a real activity line and squeezed its words
+  into the 38 px icon column. It is now a plain full-width line at every width.
+- **Why:** the owner's standing order of 29 December (every screen in plumb). A new member, who has no activity, is
+  exactly the person who sees it, right after creating an account.
+- **How measured:** `.github/tests/hero-row.js` now checks the empty line is one line at 1366, 1024, 820, 768, 390
+  and 360 px.
+
 ## 29 December 2026, night - the market strip in the client area gets its own band
 
 - **What:** the moving market strip under the client-area top bar (markets, today, this week, profit years 7 / 7) was
