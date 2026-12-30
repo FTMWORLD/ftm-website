@@ -5450,6 +5450,110 @@
     492891066,
     492891315
    ]
+  },
+  {
+   "date": "2026-12-31-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "unpopular opinion: a money resolution on New Year's Eve",
+   "audience": "people writing a money resolution tonight",
+   "pillar": "emotion",
+   "sound": "cinema",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Your money resolution won't survive January.",
+   "vote": {
+    "q": "What happens to your money resolution by February?",
+    "a": "Still going",
+    "b": "Forgotten",
+    "c": "I never make one"
+   },
+   "open": "Jon: Unpopular opinion. Your money resolution won't survive January.",
+   "scenes": [
+    [
+     "weak",
+     "Jon: Not because you're weak. Because feelings fade."
+    ],
+    [
+     "week3",
+     "Jon: By week three, life wins. It always does."
+    ],
+    [
+     "rush",
+     "Jon: Work. Bills. Family. No time to watch a market."
+    ],
+    [
+     "rules",
+     "Jon: Rules don't fade. Rules don't get tired!"
+    ],
+    [
+     "machine",
+     "Jon: FTM MACHINE runs fixed rules. Every day."
+    ],
+    [
+     "years",
+     "Jon: Seven years. Seven profit years!"
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Make the one resolution that keeps itself. Tap the link in our bio!"
+    ]
+   ],
+   "source": "Calendar: 31 December 2026 is a Thursday. Record: SA['10000'].g2 in perf-data.js, All in one Growth, 7 profit years of 7, Jan 2020 to Nov 2026. No statistic about resolutions (none confirmed by two sources). Brief: social/briefs/2026-12-31-0930.md.",
+   "auto": 1
+  },
+  {
+   "date": "2026-12-31-1812",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "one statistic from the seven years: the year that just closed, on the last night of the next one",
+   "audience": "people looking back at their own year tonight",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "One year ago tonight.",
+   "vote": {
+    "q": "How was 2026 for your money?",
+    "a": "Better than 2025",
+    "b": "About the same",
+    "c": "Worse"
+   },
+   "open": "Jon: One year ago tonight, 2025 closed.",
+   "scenes": [
+    [
+     "figure",
+     "Jon: Plus one hundred sixteen point six eight percent!"
+    ],
+    [
+     "years",
+     "Jon: Seven years on our trust engine. Every one in profit."
+    ],
+    [
+     "rules",
+     "Jon: Same fixed rules. No resolutions needed."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Start 2027 with rules. Tap the link in our bio."
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f30; perf-data.js All in one, $10,000 account, Growth, yearly 2020-2026: 218.05, 191.22, 95.97, 638.56, 151.56, 116.68, 81.34 (2026 to Nov). Verified 30 December 2026.",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

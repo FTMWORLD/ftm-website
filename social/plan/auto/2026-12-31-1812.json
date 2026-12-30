@@ -1,0 +1,206 @@
+{
+ "id": "2026-12-31-1812",
+ "slot": "18:12",
+ "stage": "Trust engine fact",
+ "format": "one statistic from the seven years: the year that just closed, on the last night of the next one",
+ "audience": "people looking back at their own year tonight",
+ "pillar": "system",
+ "sound": "drive",
+ "bpm": 112,
+ "chord": 3,
+ "title": "One year ago tonight.",
+ "vote": {
+  "q": "How was 2026 for your money?",
+  "a": "Better than 2025",
+  "b": "About the same",
+  "c": "Worse"
+ },
+ "cover": {
+  "top": "One year ago tonight",
+  "big": "+116.68%",
+  "title": "2025 closed<br><b>in profit</b>",
+  "sub": "Watch",
+  "tone": "gold"
+ },
+ "applause": "figure:1.5",
+ "fact": "f30",
+ "source": "social/plan/trust-facts.json f30; perf-data.js All in one, $10,000 account, Growth, yearly 2020-2026: 218.05, 191.22, 95.97, 638.56, 151.56, 116.68, 81.34 (2026 to Nov). Verified 30 December 2026.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: One year ago tonight, 2025 closed.",
+   "type": "text",
+   "hue": "#14506a",
+   "flash": true,
+   "items": [
+    {
+     "t": "kick",
+     "text": "ONE YEAR AGO TONIGHT",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "2025 closed.",
+     "size": 110,
+     "color": "white",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: Plus one hundred sixteen point six eight percent!",
+   "type": "text",
+   "hue": "#152a7a",
+   "conf": 1.5,
+   "items": [
+    {
+     "t": "pill",
+     "text": "2025, All in one Growth",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": 116.68,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.6,
+     "color": "gold",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "years",
+   "vo": "Jon: Seven years on our trust engine. Every one in profit.",
+   "type": "bars",
+   "hue": "#123f6b",
+   "bars": [
+    [
+     "2020",
+     218.05,
+     "+218%"
+    ],
+    [
+     "2021",
+     191.22,
+     "+191%"
+    ],
+    [
+     "2022",
+     95.97,
+     "+96%"
+    ],
+    [
+     "2023",
+     638.56,
+     "+639%"
+    ],
+    [
+     "2024",
+     151.56,
+     "+152%"
+    ],
+    [
+     "2025",
+     116.68,
+     "+117%"
+    ],
+    [
+     "2026",
+     81.34,
+     "+81%"
+    ]
+   ],
+   "items": [
+    {
+     "t": "line",
+     "text": "Seven years. Seven in profit.",
+     "size": 68,
+     "color": "white",
+     "d": 0
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "vo": "Jon: Same fixed rules. No resolutions needed.",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SAME FIXED RULES",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "no resolutions needed",
+     "size": 72,
+     "color": "soft",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "line",
+     "text": "Taken automatically",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "while they live their life",
+     "size": 66,
+     "color": "soft",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "vo": "Jon: Every trade is on our website.",
+   "type": "text",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website",
+     "size": 84,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Start 2027 with rules. Tap the link in our bio.",
+   "type": "cta",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "line",
+     "text": "Start 2027 with rules",
+     "size": 78,
+     "color": "white",
+     "d": 0
+    }
+   ]
+  }
+ ]
+}
