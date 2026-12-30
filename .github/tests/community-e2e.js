@@ -10,14 +10,14 @@ Module._load=function(r,...a){ if(r==='@supabase/supabase-js') return fake; retu
 process.env.SUPABASE_SERVICE_ROLE_KEY='test';
 const H=require(path.join(__dirname,'../../api/v1/community.js'));
 const BASE=process.argv[2]||'http://localhost:8765';
-let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
+let fails=0; let slowReact=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 async function open(b,tok,name){
   const p=await b.newPage({viewport:{width:1280,height:900}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.route(/(binance|coinbase|gold-api)/,r=>r.abort());
   await p.route('**/api/v1/**',async r=>{ const u=r.request().url();
     if(u.includes('/api/v1/community?postimg=')){ const d=files['posts/'+decodeURIComponent(u.match(/postimg=([^&]+)/)[1])+'.jpg']; return d?r.fulfill({status:200,contentType:'image/jpeg',body:d}):r.fulfill({status:404,body:''}); }
     if(u.includes('/api/v1/community?avatar=')){ const d=files['avatars/'+decodeURIComponent(u.match(/avatar=([^&]+)/)[1])+'.jpg']; return d?r.fulfill({status:200,contentType:'image/jpeg',body:d}):r.fulfill({status:404,body:''}); }
-    if(u.includes('/api/v1/community')){ const auth=r.request().headers()['authorization']||''; const body=JSON.parse(r.request().postData()||'{}');
+    if(u.includes('/api/v1/community')){ const auth=r.request().headers()['authorization']||''; const body=JSON.parse(r.request().postData()||'{}'); if(body.action==='react'&&slowReact) await new Promise(z=>setTimeout(z,slowReact));
       const out=await new Promise(res=>{ const rs={s:200,status(c){this.s=c;return this;},json(j){res([this.s,j]);},end(){res([this.s,{}]);}}; H({method:'POST',headers:{authorization:auth},body},rs); });
       return r.fulfill({status:out[0],contentType:'application/json',body:JSON.stringify(out[1])}); }
     if(/\/customer\/accounts(\?|$)/.test(u)) return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,account_limit:{max:3,used:1},accounts:[{account_id:'f7a00000-0000-4000-8000-0000000000'+(tok==='tokA'?'a1':'b1'),account_number:tok==='tokA'?'1001':'1002',currency:'USD',balance:'500',equity:'500',display_status:'ACTIVE',status_reason:'OK',is_trading:true,deposits:'500',withdrawals:'0'}]})});
@@ -84,6 +84,16 @@ const tab=(p,t)=>p.click('#cTabs [data-tab="'+t+'"]');
     if(await A.waitForSelector('#cChatLog .msg-row.them .bub-r',{timeout:2500}).then(()=>true,()=>false)) break;
   }
   ok(await A.evaluate(()=>!!document.querySelector('#cChatLog .msg-row.them .bub-r')),'Tanaya reacts to Marine\'s message (tap, then a reaction)');
+  // 30 Dec 2026 (red on GitHub 29 Dec): a chat refresh that lands while the reaction is being saved replaced the messages,
+  // the reply went into the old message, and the reaction vanished. Now it is kept while it is pending.
+  slowReact=1800;
+  { const kept=await A.evaluate(async()=>{ const row=[...document.querySelectorAll('#cChatLog .msg-row.them')].pop(); row.querySelector('.bub').click();
+      await new Promise(r=>setTimeout(r,200)); const b=document.querySelector('#cChatLog .msg-row.open .bub-acts [data-react]:not(.on)'); if(!b) return 'no button'; const e=b.dataset.react; b.click();
+      const has=()=>{ const r2=[...document.querySelectorAll('#cChatLog .msg-row.them .bub-r')].pop(); return !!r2&&r2.textContent.indexOf(e)!==-1; };
+      await FTM.communityLoad(false); await new Promise(r=>setTimeout(r,300)); const during=has();
+      await new Promise(r=>setTimeout(r,2200)); return during&&has()?true:(during?'gone after the save':'gone during the save'); });
+    ok(kept===true,'a refresh during the save keeps the reaction the member chose ('+kept+')'); }
+  slowReact=0;
   await B.bringToFront(); await B.waitForTimeout(4800);
   ok(await B.evaluate(()=>!!document.querySelector('#cChatLog .msg-row.me .bub-r')),'Marine sees the reaction on her message live');
   ok(await B.evaluate(()=>/\uD83D\uDE80/.test(document.querySelector('#cChatLog').textContent)),'Marine receives the emojis');

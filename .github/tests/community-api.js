@@ -42,6 +42,10 @@ let fails=0; const ok=(c,m)=>{ console.log((c?'OK   ':'FAIL ')+m); if(!c) fails+
     r=await call('tokA',{action:'react',mid:mB,t:t0,e:'❤️'}); ok(r[0]===200&&r[1].message.reactions.me==='❤️','Tanaya reacts with a heart');
     r=await call('tokB',{action:'messages',mid:mA}); ok(r[1].messages.find(x=>x.t===t0).reactions.them==='❤️','Marine sees the heart on her message');
     r=await call('tokA',{action:'react',mid:mB,t:t0,e:'<b>'}); ok(r[1].error==='INVALID','only the offered reactions are accepted');
+    // 30 Dec 2026: the page sends the state it wants (set:1), so a second tap after a refresh can never turn it off behind the member's back
+    r=await call('tokA',{action:'react',mid:mB,t:t0,e:'❤️',set:1}); ok(r[1].message.reactions.me==='❤️','a repeated set keeps the reaction (no toggle)');
+    r=await call('tokA',{action:'react',mid:mB,t:t0,e:'',set:1}); ok(!(r[1].message.reactions||{}).me,'an empty set removes it');
+    r=await call('tokA',{action:'react',mid:mB,t:t0,e:'❤️',set:1}); ok(r[1].message.reactions.me==='❤️','and it can be set again');
     r=await call('tokB',{action:'send',mid:mA,text:'Thanks!',reply:mine}); ok(r[1].message.reply&&r[1].message.reply.from==='them'&&/Hello Marine/.test(r[1].message.reply.text),'Marine replies to a specific message (quoted)');
     // The "typing…" signal is deliberately short-lived: it is only true for 7 s after the last
     // keystroke, so a bubble never lingers after someone has walked away. Asserting it across two HTTP

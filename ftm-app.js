@@ -3625,7 +3625,7 @@
         var mv=document.querySelector('#cTabs [data-tab="messages"].is-on'); if(mv && openThread) return loadThread(openThread);
       }).catch(function(e){ console.warn('community:', e&&e.code); });
     }
-    function loadThread(mid){ if(!LIVE()||!mid) return Promise.resolve(); return capi('messages',{mid:mid}).then(function(j){ var th=T.filter(function(t){return t.id===mid;})[0]; if(!th){ th={id:mid,msgs:[],name:j.nickname}; T.unshift(th); } var sig=JSON.stringify([j.messages,j.seen_at,!!j.typing]); var pend=(th.msgs||[]).filter(function(m){ return m.sending||m.failed; }); th.msgs=j.messages.concat(pend); if(pend.length) sig+='#'+pend.length; th.unread=false; th.name=j.nickname; th.av=j.av||th.av; th.seen=j.online||th.seen; th.seenAt=j.seen_at||null; th.typing=!!j.typing; if(openThread===mid && (sig!==th.sig || !el('cChatLog').children.length)){ th.sig=sig; renderChat(); } }).catch(function(){}); }
+    function loadThread(mid){ if(!LIVE()||!mid) return Promise.resolve(); return capi('messages',{mid:mid}).then(function(j){ var th=T.filter(function(t){return t.id===mid;})[0]; if(!th){ th={id:mid,msgs:[],name:j.nickname}; T.unshift(th); } var sig=JSON.stringify([j.messages,j.seen_at,!!j.typing]); var pend=(th.msgs||[]).filter(function(m){ return m.sending||m.failed; }); th.msgs=j.messages.concat(pend); if(pend.length) sig+='#'+pend.length; var rx=CM.rx||{}; th.msgs.forEach(function(m){ var k=mid+'|'+m.t; if(k in rx){ m.reactions=m.reactions||{}; if(rx[k]) m.reactions.me=rx[k]; else delete m.reactions.me; sig+='~'+k+rx[k]; } }); th.unread=false; th.name=j.nickname; th.av=j.av||th.av; th.seen=j.online||th.seen; th.seenAt=j.seen_at||null; th.typing=!!j.typing; if(openThread===mid && (sig!==th.sig || !el('cChatLog').children.length)){ th.sig=sig; renderChat(); } }).catch(function(){}); }
     (function(){ var sec=document.querySelector('#appView .app-view[data-view="community"]'); if(!sec) return;
       var shown=function(){ return !sec.hidden && sec.offsetParent!==null; }; CM.ensure=function(){ if(!CM.poll && shown() && LIVE()) CM.poll=setInterval(tick,4000); };
       var tick=function(){ if(!shown()){ clearInterval(CM.poll); CM.poll=null; return; } if(document.hidden) return; liveLoad(false); };
@@ -3803,7 +3803,8 @@
     function curThread(){ return T.filter(function(t){return t.id===openThread;})[0]; }
     function msgByT(t){ var th=curThread(); return th?th.msgs.filter(function(m){return m.t===t;})[0]:null; }
     function react(t,e){ var th=curThread(), m=msgByT(t); if(!th||!m||m.removed) return; m.reactions=m.reactions||{}; if(m.reactions.me===e) delete m.reactions.me; else m.reactions.me=e; CM.actT=null; renderChat();
-      if(LIVE()) capi('react',{mid:th.id,t:t,e:e}).then(function(j){ if(j.message){ m.reactions=j.message.reactions; th.sig=null; renderChat(); } }).catch(function(er){ var ce=el('cChatErr'); if(ce){ ce.textContent=cerr(er); ce.hidden=false; } loadThread(th.id); }); }
+      var want=m.reactions.me||''; CM.rx=CM.rx||{}; CM.rx[th.id+'|'+t]=want;
+      if(LIVE()) capi('react',{mid:th.id,t:t,e:want,set:1}).then(function(j){ if(CM.rx[th.id+'|'+t]===want) delete CM.rx[th.id+'|'+t]; var mm=msgByT(t); if(j.message&&mm){ mm.reactions=j.message.reactions; th.sig=null; renderChat(); } }).catch(function(er){ var ce=el('cChatErr'); if(ce){ ce.textContent=cerr(er); ce.hidden=false; } delete CM.rx[th.id+'|'+t]; loadThread(th.id); }); }
     function showReply(){ var bar=el('cReplyBar'), r=CM.reply; if(!bar) return; bar.hidden=!r; if(r){ el('cReplyWho').textContent=chatName(r.from,member(openThread)); el('cReplyTxt').textContent=r.text; } }
     el('cReplyX').addEventListener('click',function(){ CM.reply=null; showReply(); });
     el('cChatLog').addEventListener('click',function(e){

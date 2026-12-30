@@ -389,7 +389,7 @@ module.exports = async function handler(req, res) {
       if (action === 'react') {
         const e = String(body.e || '');
         if (e && REACTIONS.indexOf(e) === -1) return res.status(400).json({ ok: false, error: 'INVALID' });
-        x.r = x.r || {}; if (!e || x.r[me] === e) delete x.r[me]; else x.r[me] = e; if (!Object.keys(x.r).length) delete x.r;
+        x.r = x.r || {}; if (!e || (!body.set && x.r[me] === e)) delete x.r[me]; else x.r[me] = e; if (!Object.keys(x.r).length) delete x.r;
       } else {
         if (x.f !== me) return res.status(403).json({ ok: false, error: 'NOT_YOURS' });
         x.d = 1; x.x = ''; delete x.r; delete x.q;
