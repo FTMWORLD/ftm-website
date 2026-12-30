@@ -1614,5 +1614,9 @@
  {
   "date": "2026-12-30",
   "text": "On Accounts, \"No activity yet.\" now reads on one line on every screen instead of one word under the other."
+ },
+ {
+  "date": "2026-12-30",
+  "text": "The FTM shares page now says how many payments each figure counts, with no loose marks in its header."
  }
 ]

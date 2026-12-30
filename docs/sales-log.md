@@ -13,6 +13,16 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 30 December 2026, early morning - the FTM shares page reads like a statement
+
+- **What:** on a member's FTM shares page the line under the title began with a loose "·" when no name was stored,
+  the Invested and Paid out cards carried a bare number under the figure ("0", "1"), and the revenue card could read
+  "12 payments since —". Now the header joins only what exists, the cards say "Payments · 3" (or nothing when there
+  is nothing), and a missing date drops the "since".
+- **Why:** this page is what a shareholder shows other people; a loose dot or a lone digit looks unfinished.
+- **How measured:** `.github/tests/shares-popup.js` checks the header has no loose "·" and no caption is a bare
+  number or ends in a dash, on the laptop and both phones.
+
 ## 30 December 2026, night - an empty Account activity reads on one line
 
 - **What:** on Accounts, a member with no trades yet saw "No activity yet." stacked one word under the other on the

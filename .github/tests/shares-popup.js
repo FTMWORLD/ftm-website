@@ -131,6 +131,10 @@ const BASE=process.argv[2]||'http://localhost:8765'; let fails=0; const ok=(c,m)
     ok(/5\.8% of revenue/.test(inc.small.join(' '))&&/7 payments since/.test(inc.small.join(' '))&&/2023/.test(inc.small.join(' ')),
       n+': each figure says what it is, and the date is named '+JSON.stringify(inc.small));
     ok(inc.pd&&inc.tiles,n+': the figures carry their own period drop-down and every figure fits '+JSON.stringify({pd:inc.pd,tiles:inc.tiles}));
+    // 30 December 2026: the header began with a stray "·" when a name was missing, and two captions were bare numbers ("0", "1").
+    const hdr=await p.evaluate(()=>{ const m=document.getElementById('shpModal'); return { sub:m.querySelector('.shp-hero p').textContent.trim(),
+      caps:[...m.querySelectorAll('.shp-tiles small')].map(x=>x.textContent.trim()) }; });
+    ok(!/^·|·$|· ·/.test(hdr.sub)&&hdr.caps.every(c=>!/^\d+$/.test(c)&&!/ —$/.test(c)),n+': the header has no loose "·" and no caption is a bare number or ends in a dash '+JSON.stringify(hdr));
     askedQ=[];
     await p.selectOption('#shpModal select.pd-sel[data-pd="shinc"]','month'); await p.waitForTimeout(800);
     let inc2=await p.evaluate(()=>{ const b=document.querySelector('#shpModal .shp-inc');
