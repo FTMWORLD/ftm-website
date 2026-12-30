@@ -13,6 +13,17 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 30 December 2026, afternoon - every card's title stays at the top, even with no trades yet
+
+- **What:** for a member with no closed trades yet, each statistics card shows a "No closed trades" note. It was
+  put ABOVE the card's title, so a card with the note had its title up to 80 px lower than the card beside it
+  (Sessions, Metrics, Calendar), and the title no longer led the card. The note now goes under the title row in
+  every card.
+- **Why:** owner's standing order of 29 December (every screen in plumb, by 1 January). New members are the ones
+  who see these empty cards first.
+- **How measured:** a sweep of all 14 client-area views at 1366, 1024, 820, 768, 390 and 360 px found it;
+  `.github/tests/hero-row.js` now checks at all six widths that no note sits above its card's title.
+
 ## 30 December 2026, morning - the calendar's two cards line up, and nothing sits on the gauge
 
 - **What:** on the Trading calendar, the Daily win rate and Avg day win / loss cards sit side by side. On an iPad the

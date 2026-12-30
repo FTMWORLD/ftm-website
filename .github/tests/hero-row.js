@@ -6,7 +6,7 @@
 // so no card is wider than its track, and the Open positions table (whose figures ran into each other and the Close
 // button at 1024 px, "every information there was glitching around") has a full-width card between 901 and 1199 px.
 // 30 December: on the calendar, with no closed trades yet, the note took the first row of the two cards' 4-row subgrid and
-// the win-rate legend was laid over the gauge's 0% and 100%; and the empty Account activity line stood one word under the other on the iPad (it took the 38 px icon column). Run: node .github/tests/hero-row.js [baseUrl]
+// the win-rate legend was laid over the gauge's 0% and 100%; and in every card the note now goes under the title row (Sessions and Metrics titles sat up to 80 px apart); the empty Account activity line stood one word under the other on the iPad (it took the 38 px icon column). Run: node .github/tests/hero-row.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
@@ -54,6 +54,9 @@ const ACC={ ok:true, account_limit:{max:3,used:1}, accounts:[{ account_id:'a1', 
     if(cal){ if(cal.side) ok(cal.titles[0]===cal.titles[1]&&Math.abs(cal.figs[0]-cal.figs[1])<3,L+'the two calendar cards side by side keep their titles and figures on one line '+JSON.stringify(cal));
       ok(cal.clip.every(x=>x<=1),L+'no calendar card cuts off what it holds '+JSON.stringify(cal.clip));
       ok(cal.legTop>=cal.labBottom,L+'the win-rate legend sits under the gauge, never over its 0% and 100% '+JSON.stringify({leg:cal.legTop,labels:cal.labBottom,empty:cal.empty})); }
+    for(const v of ['sessions','metrics']){ await p.evaluate(v=>FTM.showView(v),v); await p.waitForTimeout(2600);
+      const nb=await p.evaluate(()=>[...document.querySelectorAll('#appView .app-view:not([hidden]) .hist-note')].filter(n=>n.offsetParent&&!n.previousElementSibling).map(n=>n.parentElement.className));
+      ok(nb.length===0,L+v+': the no-trades note sits under its card title, never above it, so side-by-side titles stay on one line '+JSON.stringify(nb)); }
     ok(errs.length===0,L+'no script error '+JSON.stringify(errs));
     await p.close();
   }

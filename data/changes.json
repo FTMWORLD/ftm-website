@@ -1626,5 +1626,9 @@
  {
   "date": "2026-12-30",
   "text": "A reaction on a chat message in FTM Community now stays on screen while it saves."
+ },
+ {
+  "date": "2026-12-30",
+  "text": "In the client area, every card keeps its title at the top before the first trades arrive, so cards side by side line up."
  }
 ]
