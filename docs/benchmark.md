@@ -904,6 +904,29 @@ Average winning week, Biggest win, Streaks and about twenty more), the period dr
 OPTION are in the engine's skip list, so all 121 read "All time" in every language), and the chart
 labels drawn inside the SVG, which the engine skips by design.
 
+## 30 December 2026 - Binance and Coinbase, third round: a dated monthly proof, and a wallet redesign
+
+Third circuit, positions 1 and 2. Both sites are blocked from this container, so this is from public search
+results only (secondary outlets), not from reading their pages.
+
+**Binance.** It still publishes a dated proof-of-reserves snapshot every month, with one ratio per asset; the
+December report (about 7 December) put every major asset above 100%. The strength is the rhythm, not the figure: a
+visitor knows a new proof arrives each month and can see its date. **FTM does better** on depth: every trade of seven
+years is public on the trust engine, not one ratio. **FTM does worse** on rhythm: nothing on our pages says "updated
+for November, next update early January".
+- Idea: put the month the trust engine's data runs to, and the month the next one lands, in one short dated line
+  at the top of the trust engine (read from data/trades, never typed, per the 14 December rule).
+
+**Coinbase.** December was a redesign of its self-custody wallet (17 December), admin roles for business accounts
+(1 December) and a phishing-protection post. Nothing there that FTM's members need; the one thing worth taking is
+the same as AQR's on 26 December: telling people plainly where the real FTM is and that FTM never asks for a
+password or code by message.
+- Idea: one line in the client area's Security section and the footer: "FTM never asks for your code or password
+  by message or call." (all 50 languages).
+
+**Built today instead:** the red GitHub run of 29 December traced to a real member bug in Community chat (a reaction
+vanished if the chat refreshed while it was saving, and a second tap could remove it). Fixed at its root and tested.
+
 ## 26 December 2026 - AQR and Point72: the two things they do that we already do
 
 Hosts still blocked from this container (aqr.com, point72.com), so this is from public search results,
