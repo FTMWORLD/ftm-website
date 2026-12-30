@@ -33,6 +33,9 @@ const fails=[]; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) 
 
     // Correctness is the other half: whatever the throttle does, the state a finger meets must be
     // the true one. Once the page is still, the circle is clear exactly when a control is under it.
+    // The page scrolls smoothly, so it is still gliding when the loop above returns, and on a busy machine for longer
+    // than any fixed wait: wait until it has really stopped, then give the settle check its moment.
+    await p.waitForFunction(()=>{ const y=Math.round(scrollY); const ok=window.__lastY===y; window.__lastY=y; return ok; },null,{polling:300,timeout:15000}).catch(()=>{});
     await p.waitForTimeout(400);
     const truth=await p.evaluate(()=>{
       const box=document.querySelector('.srch-corner'); if(!box) return {no:true};
