@@ -5507,7 +5507,20 @@
     ]
    ],
    "source": "Calendar: 31 December 2026 is a Thursday. Record: SA['10000'].g2 in perf-data.js, All in one Growth, 7 profit years of 7, Jan 2020 to Nov 2026. No statistic about resolutions (none confirmed by two sources). Brief: social/briefs/2026-12-31-0930.md.",
-   "auto": 1
+   "auto": 1,
+   "metricool": [
+    494934595,
+    494934986,
+    494935260,
+    494935385
+   ],
+   "scene": "New Year's Eve: a woman writing a money resolution, then work, bills and family taking over by week three",
+   "tags": [
+    "#MoneyTips",
+    "#NewYearResolution",
+    "#AutomatedTrading",
+    "#FTMWealthNation"
+   ]
   },
   {
    "date": "2026-12-31-1812",
@@ -5553,7 +5566,21 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f30; perf-data.js All in one, $10,000 account, Growth, yearly 2020-2026: 218.05, 191.22, 95.97, 638.56, 151.56, 116.68, 81.34 (2026 to Nov). Verified 30 December 2026.",
-   "auto": 1
+   "auto": 1,
+   "metricool": [
+    494935656,
+    494935848,
+    494936138,
+    494936362,
+    494936574,
+    494936784
+   ],
+   "tags": [
+    "#Investing",
+    "#TradingBot",
+    "#NewYear",
+    "#FTMWealthNation"
+   ]
   }
  ],
  "2026-11-24-1800": {
@@ -5702,5 +5729,11 @@
   "angle": "08:00 POV asleep while Bitcoin moves at 3 a.m.; 10:30 72 of 72 twelve-month stretches; 12:00 myth vs fact: only for traders; 15:30 60 of 60 two-year stretches; 20:30 five markets, one account",
   "format": "5 x 15 s story, Instagram and Facebook",
   "note": "built by stories.py on 29 Dec evening; Metricool 492895066, 492895479, 492895843, 492896169 and the 20:30 one"
+ },
+ "2026-12-31-stories": {
+  "audience": "story viewers",
+  "angle": "08:00 myth vs fact: results only after you pay; 10:30 226 of 360 weeks in profit; 12:00 quick question: feelings or fixed rules; 15:30 2020 +218.05%; 20:30 POV revenge trading",
+  "format": "5 x 15 s story, Instagram and Facebook",
+  "note": "built by stories.py on 30 Dec evening; Metricool 494948658, 494948689, 494948727, 494948760, 494948798"
  }
 }
