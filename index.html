@@ -281,7 +281,7 @@ section{padding-block:72px}
 .gs-reel.r4{background:radial-gradient(120% 120% at 100% 0,rgba(212,175,55,.45),transparent 60%),linear-gradient(140deg,#5a420a,#0a1238)}
 .float-support.over-app,body.ftm-app .float-support{z-index:130}
 @keyframes rfp{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-@supports (grid-template-rows:subgrid){.cal-two{grid-auto-rows:auto;row-gap:20px}.cal-two>.app-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.cal-two>.app-card>.app-label{align-self:start}.cal-two>.app-card>.ratio-bar{align-self:center}.cal-two>.app-card>.ratio-legend,.cal-two>.app-card>.gauge-leg{align-self:end}}
+@supports (grid-template-rows:subgrid){.cal-two{grid-auto-rows:auto;row-gap:20px}.cal-two>.app-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.cal-two>.app-card.hist-empty{grid-row:span 5}.cal-two>.app-card>.app-label{align-self:start}.cal-two>.app-card>.ratio-bar{align-self:center}.cal-two>.app-card>.ratio-legend,.cal-two>.app-card>.gauge-leg{align-self:end}}
 @keyframes obGlow{to{transform:translate(-30px,20px) scale(1.15)}}
 @keyframes wiIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes eqHalo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -646,6 +646,7 @@ body.ss-lock{overflow:hidden}
 html.cw-lock,html.cw-lock body{overflow:hidden}
 @media (max-width:600px){@keyframes cwUp{from{transform:translateY(40%)}to{transform:none}}}
 @media (min-width:901px){@media (max-width:1199px){#appView .app-view[data-view="metrics"] .app-cols>.app-side:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}#appView .app-view[data-view="metrics"] .app-cols>.app-side:last-child>.app-card:last-child{grid-column:1/-1}}}
+@container op (max-width:470px){.op-list thead{display:none}.op-list tr{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"m m c" "f t l";row-gap:10px;column-gap:8px;align-items:start}.op-list td:nth-child(1){grid-area:m}.op-list tbody td:nth-child(5){grid-area:c;justify-self:end;align-self:start;margin:0}.op-list td:nth-child(2){grid-area:f}.op-list td:nth-child(3){grid-area:t}.op-list td:nth-child(4){grid-area:l}.op-list td:nth-child(2),.op-list td:nth-child(3),.op-list td:nth-child(4){text-align:left;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch}.op-list td:nth-child(2)::before,.op-list td:nth-child(3)::before,.op-list td:nth-child(4)::before{content:attr(data-label);display:block;font-size:10.5px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;color:#8a90a6;font-weight:700;margin-bottom:3px;white-space:normal}.op-list td:nth-child(1) small{display:inline;margin:0 0 0 6px}}
 @keyframes actShine{to{background-position:-200% 0}}
 @keyframes actPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.45)}50%{box-shadow:0 0 0 7px rgba(212,175,55,0)}}
 @media (max-width:900px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
@@ -1818,8 +1819,8 @@ body.op-lock{overflow:hidden}
   .cal-cell.tot .q{color:var(--gold-light)}
   .cal-cell.tot.down .v{color:#ff9aa2}
   .cal-side{display:grid;gap:20px}
-  .cal-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  @supports (grid-template-rows:subgrid){.cal-two{grid-auto-rows:auto;row-gap:20px}.cal-two>.app-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.cal-two>.app-card>.app-label{align-self:start}.cal-two>.app-card>.ratio-bar{align-self:center}.cal-two>.app-card>.ratio-legend,.cal-two>.app-card>.gauge-leg{align-self:end}}
+  .cal-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cal-two>.app-card>.pd-row{flex-direction:column;align-items:flex-start}#appView .cal-two>.app-card>.pd-row>.pd-ctl{flex:0 0 auto;align-self:stretch;width:100%;min-width:0}.cal-two>.app-card>.pd-row>.pd-ctl>.pd-sel{min-width:0;max-width:100%}
+  @supports (grid-template-rows:subgrid){.cal-two{grid-auto-rows:auto;row-gap:20px}.cal-two>.app-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.cal-two>.app-card.hist-empty{grid-row:span 5}.cal-two>.app-card>.app-label{align-self:start}.cal-two>.app-card>.ratio-bar{align-self:center}.cal-two>.app-card>.ratio-legend,.cal-two>.app-card>.gauge-leg{align-self:end}}
 
   .cal-two .app-card,.cal-side>.app-card{overflow:hidden}
   .gauge{width:100%;max-width:240px;max-height:124px;height:auto;aspect-ratio:200/124;display:block;margin:10px auto 0}

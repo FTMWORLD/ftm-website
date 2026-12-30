@@ -13,6 +13,18 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 30 December 2026, morning - the calendar's two cards line up, and nothing sits on the gauge
+
+- **What:** on the Trading calendar, the Daily win rate and Avg day win / loss cards sit side by side. On an iPad the
+  second card's title was pushed up by its money/% switch, so the two titles sat at different heights. For a member
+  with no closed trades yet, the "No closed trades" note took the first of the cards' four shared rows, and the
+  win-rate legend was laid over the gauge's 0% and 100%. Now both titles sit on their own line with the controls
+  under them, and the cards get a fifth row while the note is showing.
+- **Why:** the owner's standing order of 29 December (every screen in plumb). New members, who have no trades yet,
+  are the ones who saw the overlap.
+- **How measured:** `.github/tests/hero-row.js` checks at 1366, 1024, 820, 768, 390 and 360 px that the titles and
+  figures are on one line, no card cuts off what it holds, and the legend sits under the gauge's labels.
+
 ## 30 December 2026, early morning - the FTM shares page reads like a statement
 
 - **What:** on a member's FTM shares page the line under the title began with a loose "·" when no name was stored,

@@ -5,7 +5,8 @@
 // the account-value card at every width (laptop, iPad both ways, phone), and under 1180 px the dashboard is one column
 // so no card is wider than its track, and the Open positions table (whose figures ran into each other and the Close
 // button at 1024 px, "every information there was glitching around") has a full-width card between 901 and 1199 px.
-// 30 December: the empty Account activity line stood one word under the other on the iPad (it took the 38 px icon column). Run: node .github/tests/hero-row.js [baseUrl]
+// 30 December: on the calendar, with no closed trades yet, the note took the first row of the two cards' 4-row subgrid and
+// the win-rate legend was laid over the gauge's 0% and 100%; and the empty Account activity line stood one word under the other on the iPad (it took the 38 px icon column). Run: node .github/tests/hero-row.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
 const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
@@ -44,6 +45,15 @@ const ACC={ ok:true, account_limit:{max:3,used:1}, accounts:[{ account_id:'a1', 
     const em=await p.evaluate(()=>{ const e=document.querySelector('#alList li.al-empty'); if(!e) return null; const r=e.getBoundingClientRect(); const lh=parseFloat(getComputedStyle(e).lineHeight)||parseFloat(getComputedStyle(e).fontSize)*1.4;
       const t=document.createRange(); t.selectNodeContents(e); const lines=new Set([...t.getClientRects()].map(x=>Math.round(x.top))).size; return {lines,w:Math.round(r.width),text:e.textContent.trim()}; });
     if(em) ok(em.lines===1,L+'an empty Account activity says so on one line, never one word under the other '+JSON.stringify(em));
+    await p.evaluate(()=>FTM.showView('calendar')); await p.waitForTimeout(3200);
+    const cal=await p.evaluate(()=>{ const cs=[...document.querySelectorAll('.cal-two>.app-card')]; if(cs.length<2) return null;
+      const R=e=>e.getBoundingClientRect(); const g=cs[0].querySelector('.gauge'), l=cs[0].querySelector('.gauge-leg');
+      const labs=[...g.querySelectorAll('text')].filter(t=>/%/.test(t.textContent)).map(t=>R(t).bottom);
+      return { side:Math.abs(R(cs[0]).top-R(cs[1]).top)<2, titles:cs.map(c=>Math.round(R(c.querySelector('.app-label')).top)), figs:cs.map(c=>Math.round(R(c.querySelector('.app-big')).top)),
+        clip:cs.map(c=>c.scrollHeight-c.clientHeight), legTop:Math.round(R(l).top), labBottom:Math.round(Math.max(...labs)), empty:cs[0].classList.contains('hist-empty') }; });
+    if(cal){ if(cal.side) ok(cal.titles[0]===cal.titles[1]&&Math.abs(cal.figs[0]-cal.figs[1])<3,L+'the two calendar cards side by side keep their titles and figures on one line '+JSON.stringify(cal));
+      ok(cal.clip.every(x=>x<=1),L+'no calendar card cuts off what it holds '+JSON.stringify(cal.clip));
+      ok(cal.legTop>=cal.labBottom,L+'the win-rate legend sits under the gauge, never over its 0% and 100% '+JSON.stringify({leg:cal.legTop,labels:cal.labBottom,empty:cal.empty})); }
     ok(errs.length===0,L+'no script error '+JSON.stringify(errs));
     await p.close();
   }
