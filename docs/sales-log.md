@@ -13,6 +13,18 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, evening - a crypto payment the chain did not match is never invisible
+
+What: the owner's screenshot of the FTM prop tab at zero while a member's USDT was in the wallet. The chain is read by
+itself, but a coin sent on another network or with a rounded amount never meets its order, and that open order lived
+in the payments file the tab did not read. Now the tab reads the chain when it opens, lists every open crypto order
+as a payment to confirm (red point), and finance confirms it with the transaction id (proved on the chain) or by
+hand under their name, or refuses it; coins that arrived without an order are listed and attached with one tap.
+Confirming writes the paid prop order and emails the member. Live 17:40 Berlin.
+
+How measured: staff-area.js (the ops and the tab on every width), usdt.js, crypto-bitcoin.js, prop-pay.js. From now
+"paid but nothing happened" is answered on one tab in one tap; the measure is prop orders confirmed the same day.
+
 ## 31 December 2026, afternoon - a paid prop customer is never left in silence (owner, by phone)
 
 What: a member paid for a prop account in USDT; the chain confirmed it and the order was written, but no email went out,
