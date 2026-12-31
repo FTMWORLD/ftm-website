@@ -7705,7 +7705,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 </script>
 <script>(function(){
   var done=false, who=null, busy=false, tries=0, settled=null;
-  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=0e4a8dd18e'; document.body.appendChild(x); };
+  var go=function(){ if(done) return; done=true; var x=document.createElement('script'); x.src='/ftm-staff.js?v=b586c4aff8'; document.body.appendChild(x); };
   function look(){
     if(done||busy) return; var f=window.FTM||{}, e=f.session&&f.session.email?String(f.session.email).toLowerCase():null;
     if(e&&settled===e) return;
