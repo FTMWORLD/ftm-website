@@ -5642,7 +5642,8 @@
     ]
    ],
    "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +1.82% (chained day results), 179 trades (87 wins, 92 losses, profit factor 1.03), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
-   "auto": 1
+   "auto": 1,
+   "metricool": "Metricool 496830424 (IG reel), 496830701 (FB reel), 496831014 (YT short), 496831291 (LI); no TikTok at 09:30"
   },
   {
    "date": "2027-01-01-1812",
@@ -5692,7 +5693,8 @@
     ]
    ],
    "source": "social/plan/trust-facts.json f09; performance.html All in one, Conservative: +9,846%, largest drop 11.71%, Jan 2020 to Nov 2026. Brief: social/briefs/2027-01-01-1812.md.",
-   "auto": 1
+   "auto": 1,
+   "metricool": "Metricool 496831546 (IG), 496831901 (FB), 496832181 (TT), 496832609 (YT), 496832631 (LI), poll 496832642 at 18:42"
   }
  ],
  "2026-11-24-1800": {
@@ -5847,5 +5849,11 @@
   "angle": "08:00 myth vs fact: results only after you pay; 10:30 226 of 360 weeks in profit; 12:00 quick question: feelings or fixed rules; 15:30 2020 +218.05%; 20:30 POV revenge trading",
   "format": "5 x 15 s story, Instagram and Facebook",
   "note": "built by stories.py on 30 Dec evening; Metricool 494948658, 494948689, 494948727, 494948760, 494948798"
+ },
+ "2027-01-01-stories": {
+  "audience": "story viewers",
+  "angle": "08:00 POV: you check the app at lunch and the move already happened; 10:30 tested on real market ticks, +183.4% a year; 12:00 myth vs fact: one good month proves a strategy; 15:30 11 of 11 months of 2026 in profit; 20:30 how it works: 3 steps, about 10 minutes",
+  "format": "5 x 15 s story, Instagram and Facebook",
+  "note": "built by stories.py on 31 Dec evening; Metricool 496832990, 496833013, 496833031, 496833052, 496833070"
  }
 }
