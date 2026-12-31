@@ -41,6 +41,13 @@ const ACCT={accountId:'a1',number:'7001',active:true,currency:'USD',balance:1050
     ok(/FTM/.test(v.txt)&&v.txt.length>30,n+'it says plainly what is happening');
     ok(!!v.btn,n+'it offers Service status: '+JSON.stringify(v.btn));
     ok(v.sw<=1,n+'the bar does not make the page scroll sideways ('+v.sw+'px)');
+    // 30 Dec 2026: Balance read "—" but Profit, Gain, Trade count and Best streak read 0.00% / 0, and My accounts said
+    // "No account". A figure FTM could not read is a dash, never a zero, and an account FTM could not ask about is unknown.
+    const figs=()=>p.evaluate(()=>{ const o={}; ['mBalance','mEquity','mYear','mNet','mDDtile','mGain','mCount','mStreakDays','mStreakTrades','mWin','crumbAcct','dxAcct'].forEach(i=>{ const e=document.getElementById(i); if(e) o[i]=e.textContent.trim(); }); return o; });
+    let f=await figs();
+    const zeros=Object.keys(f).filter(k=>k!=='crumbAcct'&&k!=='dxAcct'&&(/\d/.test(f[k])||/^[+\-]\u2014/.test(f[k])));
+    ok(!zeros.length,n+'while the engine is down no figure reads as a number: '+JSON.stringify(f));
+    ok(!/No account|Kein Konto/i.test((f.crumbAcct||'')+' '+(f.dxAcct||'')),n+'the account is not called "No account" while FTM cannot ask: '+JSON.stringify([f.crumbAcct,f.dxAcct]));
     if(lang==='de'){
       ok(!/cannot be loaded|Nothing is lost/.test(v.txt),n+'it is translated: '+JSON.stringify(v.txt.slice(0,70)));
       ok(/Service/.test(v.btn)||v.btn!=='Service status',n+'the button is translated or kept: '+JSON.stringify(v.btn));
@@ -50,6 +57,8 @@ const ACCT={accountId:'a1',number:'7001',active:true,currency:'USD',balance:1050
     await p.evaluate(()=>{ clearTimeout(FTM._liveRetryT); FTM._liveRetryT=null; return FTM.loadLive(); }).catch(()=>{});
     await p.waitForTimeout(1200); v=await bar();
     ok(!v.vis,n+'the engine answers again: the bar is gone');
+    f=await figs();
+    ok(/\d/.test(f.mBalance||'')&&!/^\u2014$|No account|Kein Konto/.test(f.crumbAcct||''),n+'and the real balance and account come back: '+JSON.stringify([f.mBalance,f.crumbAcct,f.dxAcct]));
     ok(!errs.length,n+'no script errors '+errs.join(' | '));
     await p.close();
   }

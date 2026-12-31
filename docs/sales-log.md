@@ -13,6 +13,23 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, night - an outage shows a dash, never a zero or "No account"
+
+What: while FTM cannot reach the trading engine, every figure on the dashboard reads "—" (Profit, Gain, Net P&L,
+Trade count, Best streak, Win rate, Max drawdown), and the account name reads "—" instead of "No account". The real
+figures return by themselves when the engine answers.
+
+Why: the owner's screenshot during the 30 December outage (engine 530 from ~13:43 to ~00:00 Berlin) showed Balance
+"—" next to Profit 0.00%, Gain 0.00%, Trade count 0, Best streak 0/0 and "No account · Active". A member seeing that
+believes their account is empty or gone. Root cause: the dashboard's own set()/pct() helpers ignored F._noLive,
+which moneyIn() and pctS() already respected, and the account label said "No account" whenever the list was empty,
+even when FTM had never been told what the list was (F._acctsKnown false).
+
+How measured: .github/tests/engine-outage.js now checks the figures, not only the bar: on the old code 9 checks
+failed (laptop, phone, German phone: 0.00%, 0, "+—", "No account"/"Kein Konto"); on the fix all pass, and the real
+balance returns when the engine answers. Measure in use: no support message "my account is empty" during the next
+outage.
+
 ## 30 December 2026, evening - the precision sweep is complete (measurement only, nothing to change)
 
 - **What:** after the two fixes of today (calendar cards, the no-trades note), all 14 client-area views and both

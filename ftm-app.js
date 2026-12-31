@@ -1302,11 +1302,12 @@
       [F.render,F.renderPerfX,F.renderCalendar,F.renderSessionPerf,F.redrawAllViews].forEach(function(fn){ try{ if(fn) fn(); }catch(e){} }); var cu=document.querySelector('#curveUnit [data-u="'+F.unit+'"]'); if(cu&&!cu.classList.contains('is-on')) cu.click(); };
     document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.u-tf button[data-u]'); if(b) F.setUnit(b.getAttribute('data-u')); });
     function cur0(n){ return F.moneyIn(Math.round(n),0,F.data.account.currency); }
-    function pct(n,d){ return (n>0?'+':'') + n.toFixed(d===undefined?2:d) + '%'; }
+    function pct(n,d){ if(F._noLive) return '\u2014'; return (n>0?'+':'') + n.toFixed(d===undefined?2:d) + '%'; }
     function tlab(t){ if(!t||!t.label) return ''; var l=(typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(t.label):t.label; return ' <span class="tr-lab">'+String(l).replace(/[<>&"]/g,'')+'</span>'; }
     window.FTM.tlab=tlab;
     function set(id,text,tone){
       var el=document.getElementById(id); if(!el)return;
+      if(F._noLive && /^[+\-\u2212]?([\d.,\s]*\d[\d.,\s]*%?|\u2014)$/.test(String(text))){ text='\u2014'; tone=null; }
       el.textContent=text;
       el.classList.remove('val-up','val-down');
       if(tone==='up')el.classList.add('val-up');
@@ -3368,7 +3369,7 @@
       var acctLabel = on ? ('Account '+(name==='metrics'?'metrics ':'')+on.number) : 'No account connected';
       document.getElementById('crumbView').textContent=meta.t;
 
-      document.getElementById('crumbAcct').textContent= lead ? (lead.name+' '+lead.number) : window.FTM_T('No account');
+      document.getElementById('crumbAcct').textContent= lead ? (lead.name+' '+lead.number) : (F._acctsKnown ? window.FTM_T('No account') : '\u2014');
       var ptEl=document.getElementById('pageTitle'), ptNm=(function(){ var n=(F.myName&&F.myName())||(F.session&&F.session.name)||''; n=String(n).trim().split(/\s+/)[0]||''; if(!n&&F.session&&F.session.email) n=String(F.session.email).split('@')[0]; return n?n.charAt(0).toUpperCase()+n.slice(1):''; })();
       if(name==='metrics'){ var ptT=(window.I18NE&&I18NE.t?I18NE.t('Account metrics'):'Account metrics'), ptH=ptNm?ptT+' <span class="pt-name"></span>':ptT+' '+(lead?lead.number:''); if(ptEl._h!==ptH+ptNm){ ptEl._h=ptH+ptNm; ptEl.innerHTML=ptH; var sp=ptEl.querySelector('.pt-name'); if(sp) sp.textContent=ptNm; } ptEl.title=lead?String(lead.name||'')+' '+lead.number:''; } else { ptEl._h=''; ptEl.textContent=meta.t; ptEl.title=''; }
       document.getElementById('pageSub').textContent = (lead && on && lead!==on && name==='metrics') ? 'Viewing statistics of {}. FTM MACHINE keeps trading on {}.'.replace('{}',lead.name+' '+lead.number).replace('{}',on.name+' '+on.number) : ((lead && !on && name==='metrics' && (F.data.accounts||[]).length) ? (/CONNECT|PENDING|PROVISION|STARTING|SYNC/i.test(String(lead.displayStatus||'')+' '+String(lead.statusReason||''))?'Connecting your account. FTM MACHINE starts as soon as it is ready.':'View only. FTM MACHINE is not trading on any of your accounts.') : meta.s);
