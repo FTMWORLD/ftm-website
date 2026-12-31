@@ -22,7 +22,9 @@ search.js: a label counts, the circle is clear for the whole slide (transitionst
 scrollend; the hidden state switches pointer events off on the buttons too. The client-area hero link "Open the full
 test" is a 44 px pill instead of a 21 px text line.
 
-How measured: .github/tests/float-clear.js and tap-targets-app.js, both red before, green after.
+How measured: .github/tests/float-clear.js and tap-targets-app.js, both red before, green after. search-anywhere.js
+had passed by that accident (its tap on the arrow went through a faded corner on the trust engine, where a profile row
+sits under it); it now taps from the first resting place where the corner is out.
 
 ## 31 December 2026, morning - FTM prop: its own entrance, its own page (owner, by phone, after a customer call)
 

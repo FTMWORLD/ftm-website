@@ -45,6 +45,13 @@ const say = (ok, m) => { if (!ok) fail++; console.log((ok ? 'ok   ' : 'BAD  ') +
     await p.evaluate(() => window.scrollTo(0, 2200));
     await p.waitForTimeout(400);
     say(await p.$eval('#srchTop', el => el.classList.contains('on')), name + ': the arrow appears once the visitor is far down');
+    // the corner steps aside while a control of the page is under it (that is float-clear's rule), so the
+    // tap is made from the first resting place where it is out again
+    for (let k = 0; k < 12 && await p.$eval('.srch-corner', el => el.classList.contains('clear')); k++) {
+      await p.evaluate(() => window.scrollBy(0, 140));
+      await p.waitForTimeout(350);
+    }
+    say(!(await p.$eval('.srch-corner', el => el.classList.contains('clear'))), name + ': there is a resting place where the corner is out and takes the tap');
     await p.click('#srchTop');
     await p.waitForTimeout(1200);
     const y = await p.evaluate(() => window.pageYOffset);
