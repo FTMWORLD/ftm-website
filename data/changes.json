@@ -1634,5 +1634,9 @@
  {
   "date": "2026-12-31",
   "text": "When FTM cannot reach the trading engine for a while, your dashboard, calendar, performance and sessions pages show a dash instead of 0.00% or 0, and never say \"No account\": a figure FTM cannot confirm is never shown as zero."
+ },
+ {
+  "date": "2026-12-31",
+  "text": "FTM prop is open to every member: tap Take this account and pay by card, bank transfer or crypto, with no FTM MACHINE plan needed first."
  }
 ]

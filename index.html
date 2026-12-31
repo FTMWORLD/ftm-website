@@ -10295,22 +10295,7 @@ html.ed-playing{overflow:hidden}
   }
   function el(){ return document.getElementById('propView'); }
   function standing(){
-    if(S.stand) return Promise.resolve(S.stand);
-    var app=document.getElementById('appView');
-    var F0=window.FTM||{}; var S0=F0.session||{}; var signed=!!S0.email;
-    var prod=(S0.products&&S0.products.length)?S0.products:[];
-    var auto=!!(signed&&prod.indexOf('auto')!==-1&&!(app&&app.classList.contains('lapsed')));
-    var F=window.FTM||{};
-    var inv=(prod.indexOf('invest')!==-1)?Promise.resolve(true):(F.fetchInvestments?F.fetchInvestments().then(function(l){ return !!(l&&l.length); })['catch'](function(){ return false; }):Promise.resolve(false));
-    var sh=(F.auth&&F.auth.getAccessToken)?F.auth.getAccessToken().then(function(tk){
-        return fetch('/api/v1/shares',{headers:tk?{Authorization:'Bearer '+tk}:{}}).then(function(r){ return r.json(); }).then(function(j){ return !!(j&&j.holder); });
-      })['catch'](function(){ return false; }):Promise.resolve(false);
-    var af=(F.auth&&F.auth.getAccessToken)?F.auth.getAccessToken().then(function(tk){
-        return fetch('/api/v1/affiliate',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({action:'me'})})
-          .then(function(r){ return r.json(); }).then(function(j){ var s=(j&&j.stats)||{}; return (+s.payable||0)>=AFF_MIN; });
-      })['catch'](function(){ return false; }):Promise.resolve(false);
-    if(!signed){ S.stand={auto:false,invest:false,holder:false,aff:false,ok:false}; return Promise.resolve(S.stand); }
-    return Promise.all([inv,sh,af]).then(function(r){ S.stand={auto:auto,invest:r[0],holder:r[1],aff:r[2],ok:auto||r[0]||r[1]||r[2]}; return S.stand; });
+    var S0=(window.FTM||{}).session||{}; S.stand={ok:!!S0.email}; return Promise.resolve(S.stand);
   }
   function hero(){
     return '<div class="pr-hero"><h3>'+esc(tr('FTM prop'))+'</h3>'
@@ -10321,14 +10306,6 @@ html.ed-playing{overflow:hidden}
     return '<div class="app-card"><h3>'+esc(tr('Tested on a funded account'))+'</h3><div class="pr-figs">'
       +fig('Challenges passed','97%')+fig('Challenges lost','0 / 178')+fig('Months in profit','88%')+fig('Years in profit','5 / 5')+'</div>'
       +'<a class="btn" href="/performance.html#prop-a" target="_blank" rel="noopener" style="margin-top:14px;display:inline-flex">'+esc(tr('Open the full test'))+'</a></div>';
-  }
-  function gate(){
-    return '<div class="pr-wrap">'+hero()+'<div class="app-card pr-gate"><h3>'+esc(tr('First, an FTM account'))+'</h3>'
-      +'<p>'+esc(tr('FTM prop is for members who already run FTM.'))+'</p>'
-      +'<ul><li>'+esc(tr('An auto-trading subscription'))+'</li><li>'+esc(tr('An investment'))+'</li><li>'+esc(tr('FTM shares'))+'</li>'
-      +'<li>'+esc(tr('Affiliate commission of {} or more, not yet paid out').replace('{}',eur(AFF_MIN)))+'</li></ul>'
-      +'<button type="button" class="btn btn-gold js-free-plans">'+esc(tr('Take a plan'))+'</button></div>'
-      +proof()+'<div class="pr-locked" aria-hidden="true">'+chooser(1)+terms(1)+'</div></div>';
   }
   function chooser(lock){
     var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.size===o.k?' is-on':'')+'" data-size="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
@@ -10467,7 +10444,7 @@ html.ed-playing{overflow:hidden}
   function render(){
     var v=el(); if(!v) return;
     if(!S.stand){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
-    if(!S.stand.ok){ v.innerHTML=gate(); return; }
+    if(!S.stand.ok){ v.innerHTML='<div class="pr-wrap">'+hero()+proof()+'</div>'; return; }
     if(S.acct){ v.innerHTML=running(S.acct); return; }
     if(S.order){ v.innerHTML=settingUp(S.order); return; }
     if(S.pay){ v.innerHTML='<div class="pr-wrap">'+hero()+cryptoPanel(S.pay)+proof()+'</div>'; return; }

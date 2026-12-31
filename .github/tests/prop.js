@@ -93,41 +93,9 @@ const open = async (p) => {
     ok(v.h > 0, 'the section actually has a size on a phone (' + v.h + 'px)');
     ok(v.nav.join(',').indexOf('shares,aff,prop') !== -1, 'the menu runs FTM shares, FTM affiliates, FTM prop (' + v.nav.join(',') + ')');
     ok(v.nav[v.nav.length - 1] === 'kyc', 'Know Your Customer is the last item, under FTM staff (' + v.nav.join(',') + ')');
-    ok(/First, an FTM account/.test(v.txt) && v.plans && !v.take, 'a free member is told to get an FTM account first, with the way to do it');
-    ok(/auto-trading subscription/.test(v.txt) && /An investment/.test(v.txt) && /FTM shares/.test(v.txt) && /not yet paid out/.test(v.txt),
-      'the gate names all four routes in: subscription, investment, shares, affiliate commission');
-    // Owner 13 Dec 2026: FTM prop is available on every account, so a free member sees the whole offer.
-    // What they must not get is a way to buy it before they hold one of the four FTM positions.
-    ok(v.sizes.length === 2 && !v.take && !v.lockedTap, 'a free member sees the accounts but has no way to buy one');
-    await c.close(); }
-
-  { const { c, p } = await page(390, 844);
-    await signIn(p, { free: false, invest: false, holder: false, payable: 0 });
-    const v = await open(p);
-    ok(v.sizes.length === 2 && /100,000|100 000|100.000/.test(v.sizes[0]) && /200,000|200 000|200.000/.test(v.sizes[1]),
-      'a paying member sees exactly two sizes (' + v.sizes.join(' | ').replace(/\s+/g, ' ') + ')');
-    ok(/1,000|1 000|1\.000/.test(v.sizes[0]) && /2,000|2 000|2\.000/.test(v.sizes[1]), 'the prices are 1,000 and 2,000 euro');
-    // Owner 14 December 2026: the styles carry the same three names as a normal account; what makes them the
-    // prop version is what the engine does with risk_tier on a PROP account, not what the button is called.
-    ok(v.styles.join(',') === 'Conservative,Balanced,Growth', 'three styles (' + v.styles.join(',') + ')');
-    ok(v.bars.join(',') === '40%,60%,80%', 'the bars show the funded size each style trades (' + v.bars.join(',') + ')');
-    ok(/50\/50/.test(v.txt) && /after the prop firm takes its cut/.test(v.txt), 'the 50/50 split is stated, and that it comes after the prop firm cut');
-    ok(/is not returned/.test(v.txt), 'it says plainly that a failed account does not get the subscription back');
-    ok(/not refundable/.test(v.txt), 'subscriptions are not refundable (owner, 12 November 2026)');
-    ok(v.take && !v.plans, 'a paying member gets the button to take an account, not the plans button');
-    ok(!v.over.length, 'nothing hangs off the side of a phone ' + JSON.stringify(v.over));
-    await c.close(); }
-
-  { const { c, p } = await page(390, 844);
-    await signIn(p, { free: true, invest: false, holder: false, payable: 1000 });
-    const v = await open(p);
-    ok(v.take, 'an affiliate holding 1,000 euro of unpaid commission may take a prop account');
-    await c.close(); }
-
-  { const { c, p } = await page(390, 844);
-    await signIn(p, { free: true, invest: false, holder: false, payable: 900 });
-    const v = await open(p);
-    ok(!v.take && /First, an FTM account/.test(v.txt), 'an affiliate holding 900 euro may not: the bar is 1,000');
+    // Owner 31 December 2026: a customer who wanted a prop account was sent to the FTM MACHINE plans instead.
+    // FTM prop is its own product: any signed-in member takes it, with nothing else first.
+    ok(v.take && !v.plans && !/First, an FTM account/.test(v.txt), 'a member with nothing else takes a prop account straight away, with no plan in the way');
     await c.close(); }
 
   { const { c, p } = await page(390, 844);
@@ -157,14 +125,11 @@ const open = async (p) => {
     await signIn(p, who);
     const v = await open(p);
     ok(v.visible, who.what + ' can open FTM prop from the menu');
-    if (who.free) {
-      // The page must sell, not just refuse: a member who cannot take one yet still sees the two sizes,
-      // their prices and the three styles, shown as a locked preview they cannot tap.
-      ok(v.locked && v.sizes.length === 2 && v.styles.length === 3,
-        who.what + ' sees the whole offer as a locked preview (' + v.sizes.length + ' sizes, ' + v.styles.length + ' styles)');
-      ok(v.lockedTap === 0 && !v.take, who.what + ' cannot tap the locked preview or take an account');
-      ok(/1,000/.test(v.txt) && /2,000/.test(v.txt), who.what + ' sees both prices');
-    }
+    // Owner 31 December 2026: nobody is locked out. Every member sees the two sizes, their prices, the three styles
+    // and the Take this account button, whatever else they hold.
+    ok(!v.locked && v.sizes.length === 2 && v.styles.length === 3 && v.take,
+      who.what + ' sees the whole offer open (' + v.sizes.length + ' sizes, ' + v.styles.length + ' styles, take button)');
+    ok(/1,000/.test(v.txt) && /2,000/.test(v.txt), who.what + ' sees both prices');
     ok(/FTM prop/i.test(v.head) && !/Account metrics/i.test(v.head), who.what + ' sees the FTM prop heading, not another page\'s (' + v.head + ')');
     ok(/half of the profit/i.test(v.sub), who.what + ' sees the FTM prop line under it (' + v.sub.slice(0, 60) + ')');
     await c.close();
