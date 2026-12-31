@@ -351,3 +351,4 @@ yet that you are happy with them.
 - ✅ Phone wording standing order recorded in CLAUDE.md; trust engine drop-down live (29 Dec).
 - ⬜ Design in plumb on iPad (29 Dec): dashboard, open positions, Avg day win / loss fixed; tell me the next place you see wrong and I fix it the same day.
 - ⬜ **The USDT prop customer (31 Dec 2026).** Buy his prop account at the firm, then FTM staff > FTM prop > Link the account: server, login, password, Prop, his style. He is emailed by itself. Tell me his style if the order shows the wrong one.
+- ⬜ **A Stripe link for the 50,000 prop account (31 Dec 2026).** The 50,000 size is live for transfer and crypto; card needs its own Stripe payment link (fee 500 euros). Create it in Stripe > Payment links and send me the link; until then the page offers transfer and crypto for that size.
