@@ -265,6 +265,14 @@ link the bought account to the member, and he had no email. Built the same day; 
 - Engine side: REQ-022 in docs/engine-requests.md (exact request and the field names). Messaging the engine session
   is still refused from this container; the file is the channel.
 - Tests: prop.js, prop-pay.js (crypto email), staff-area.js (server ops and the tab on every width).
+- Same evening, the owner's screenshot: the tab at zero while a member's USDT was in the wallet. The crypto order lives in
+  `pay/usdt-orders.json` until the chain matches it, and the tab read only `staff/prop.json`. Now `prop_list` sweeps the
+  chain first (within 8 s), returns `crypto: {orders, unmatched, last}` from `usdt.pendingList`, and `needs.toConfirm`
+  counts the open crypto orders. Ops `crypto_paid` {id, tx?, note?} (tx → `usdt.claim`, else `confirmByHand`, both end
+  in `grant` → the prop order + paidEmail) and `crypto_refuse`. The tab shows the chain line (last read, open, matched,
+  error), the crypto rows in Needs a person with Money is in / Refuse, and the fold "Crypto received without an order"
+  with Attach. The sweep workflow (.github/workflows/usdt-sweep.yml, every 10 min) is throttled by GitHub to a few runs
+  a day, so the tab's own read is the reliable one. `d.last` in the orders file remembers the last pass.
 
 ## 00m. Sub-Earn, 17 December 2026: a star is the whole task, and nobody waits
 

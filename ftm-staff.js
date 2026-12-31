@@ -1054,6 +1054,8 @@
     var PD={'await':'Waiting for the transfer',claimed:'Says they paid',confirmed:'Paid',refused:'Refused'};
     var STG={paid:'Paid, not yet bought',buying:'FTM is buying it',live:'Trading'};
     var O=PROP.orders||[], R=PROP.requests||[], N=PROP.needs||{}, can=!!PROP.canLink;
+    var C=PROP.crypto||{}, CO=C.orders||[], CU=C.unmatched||[], SW=PROP.sweep||null;
+    var cwait=CO.filter(function(x){ return x.status==='open'||x.status==='partial'; }), cgone=CO.filter(function(x){ return cwait.indexOf(x)===-1; });
     var todo=O.filter(function(x){ return (x.paid==='await'||x.paid==='claimed')||(x.paid==='confirmed'&&x.stage!=='live'); });
     var live=O.filter(function(x){ return x.stage==='live'; });
     var rest=O.filter(function(x){ return todo.indexOf(x)===-1&&live.indexOf(x)===-1; });
@@ -1075,21 +1077,40 @@
       if(x.paid==='confirmed'&&x.stage==='paid') return '<button type="button" class="btn btn-sm" data-propstage="buying" data-propid="'+esc(x.id)+'">FTM is buying it</button> <button type="button" class="btn btn-sm btn-gold" data-proplink="'+esc(x.id)+'">Link the account</button>';
       if(x.paid==='confirmed'&&x.stage==='buying') return '<button type="button" class="btn btn-sm btn-gold" data-proplink="'+esc(x.id)+'">Link the account</button>';
       return ''; };
-    var table=function(list,empty){ return '<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>State</th><th>Action</th></tr></thead><tbody>'
-      +(list.length?list.map(function(x){ return '<tr data-proprow="'+esc(x.id)+'"><td>'+when(x)+'</td><td>'+who(x)+'</td><td>'+what(x)+'</td><td>'+state(x)+'</td><td>'+act(x)+'</td></tr>'
+    var CST={open:'Waiting on the chain',partial:'Part of it arrived',expired:'Expired (48 h, nothing arrived)',refused:'Refused'};
+    var crow=function(x){ var pr=x.prop||{}, amt=String(x.amount)+' '+esc(x.label||'USDT');
+      var w='<td>'+esc(bfDay(x.at))+'</td><td><b>'+esc(x.email)+'</b>'+(x.name?'<br><small>'+esc(x.name)+'</small>':'')+'</td>'
+        +'<td>'+esc(SZ[pr.size]||pr.size||'?')+' · '+esc(ST[pr.style]||pr.style||'')+'<br><small>'+bfCur(x.eur,'EUR')+' = '+amt+' expected'+(+x.received>0?' · '+x.received+' '+esc(x.label||'')+' arrived':'')+'</small></td>'
+        +'<td><span class="stf-pill'+(x.status==='open'||x.status==='partial'?' warn':'')+'">'+esc(CST[x.status]||x.status)+'</span><br><small>'+esc(x.label||'USDT')+' on '+esc(x.network||'')+'</small></td>'
+        +'<td>'+(!can?'<small>Only finance may act</small>':(x.status==='open'||x.status==='partial'||x.status==='expired')
+          ?'<button type="button" class="btn btn-sm btn-gold" data-cpaid="'+esc(x.id)+'">Money is in</button> '+(x.status!=='expired'?'<button type="button" class="btn btn-sm btn-dark" data-crefuse="'+esc(x.id)+'">Refuse</button>':''):'')+'</td>';
+      return '<tr data-crow="'+esc(x.id)+'">'+w+'</tr>'+(CPAY===x.id?'<tr class="stf-linkrow"><td colspan="5">'+cryptoForm(x)+'</td></tr>':''); };
+    var table=function(list,empty,clist){ clist=clist||[]; return '<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>State</th><th>Action</th></tr></thead><tbody>'
+      +(list.length||clist.length?clist.map(crow).join('')+list.map(function(x){ return '<tr data-proprow="'+esc(x.id)+'"><td>'+when(x)+'</td><td>'+who(x)+'</td><td>'+what(x)+'</td><td>'+state(x)+'</td><td>'+act(x)+'</td></tr>'
         +(PROPLINK===x.id?'<tr class="stf-linkrow"><td colspan="5">'+propLinkForm(x)+'</td></tr>':''); }).join(''):'<tr><td colspan="5">'+empty+'</td></tr>')+'</tbody></table></div>'; };
+    var chain=function(){ var L=C.last||null, at=L&&L.at?new Date(L.at):null, t=at&&!isNaN(at)?at.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'never';
+      var bad=(SW&&SW.error)||(C.error)||(L&&(L.log||[]).filter(function(l){ return /chain|no address/.test(l); }).join('; '))||'';
+      return '<p class="stf-note'+(bad?' bad':'')+'" id="propChain">Chain check '+esc(t)+(L?' · '+n0(L.open)+' open · '+n0(L.matched)+' matched':'')+(bad?' · '+esc(bad):' · the explorer answered')
+        +' <button type="button" class="btn btn-sm" data-cchk>Check the chain now</button></p>'; };
+    var cunm=function(){ var opts=cwait.map(function(x){ return '<option value="'+esc(x.id)+'">'+esc(x.email)+' · '+esc(String(x.amount))+' '+esc(x.label||'')+'</option>'; }).join('');
+      return '<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Arrived</th><th>Amount</th><th>Transaction</th><th>Action</th></tr></thead><tbody>'
+        +(CU.length?CU.map(function(u){ var lab=(u.coin==='btc'?'BTC':'USDT'); return '<tr data-unm="'+esc(u.tx)+'"><td>'+esc(bfDay(u.at))+'</td><td><b>'+esc(String(u.amount))+' '+lab+'</b></td><td><small>'+esc(String(u.tx).slice(0,14))+'\u2026</small></td>'
+            +'<td>'+(can&&cwait.length?'<select data-usel="'+esc(u.tx)+'">'+opts+'</select> <button type="button" class="btn btn-sm btn-gold" data-cattach="'+esc(u.tx)+'">Attach to this order</button>':can?'<small>No order is waiting; the member creates one on their prop page, then attach it here.</small>':'<small>Only finance may act</small>')+'</td></tr>'; }).join('')
+          :'<tr><td colspan="4">Every coin that arrived met its order.</td></tr>')+'</tbody></table></div>'; };
     var reqs='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Asked</th><th>Member</th><th>Wants</th><th>Amount</th><th>State</th></tr></thead><tbody>'
       +(R.length?R.map(function(x){ return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.kind==='stop'?'Stop the trading':'Take money out')+'</td>'
           +'<td>'+(x.amount==null?'—':bfCur(x.amount,x.cur||'EUR'))+'</td><td>'+esc(x.state==='open'?'Waiting':x.state==='done'?'Done '+bfDay(x.doneAt):'Refused')+'</td></tr>'; }).join('')
         :'<tr><td colspan="5">No member has asked FTM for anything on a prop account.</td></tr>')+'</tbody></table></div>';
     p.innerHTML='<div class="stf-head"><h2>FTM prop</h2><p>A member pays, FTM buys the account at the firm, and here it is linked to that member in FTM MACHINE. From that second every trade and every figure is theirs, read live from the account.</p></div>'
-      +'<div class="app-card stf-card">'+tiles+(PROPMSG?'<p class="stf-note'+(PROPMSG[1]==='bad'?' bad':' ok')+'" id="propOut">'+PROPMSG[0]+'</p>':'')+'</div>'
-      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Needs a person at FTM</h3><span class="stf-fn">'+todo.length+'</span></div>'+table(todo,'Nothing is waiting. Every paid account is trading.')+'</div>'
+      +'<div class="app-card stf-card">'+tiles+chain()+(PROPMSG?'<p class="stf-note'+(PROPMSG[1]==='bad'?' bad':' ok')+'" id="propOut">'+PROPMSG[0]+'</p>':'')+'</div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Needs a person at FTM</h3><span class="stf-fn">'+(todo.length+cwait.length)+'</span></div>'+table(todo,'Nothing is waiting. Every paid account is trading.',cwait)
+      +'<p class="stf-note">A crypto order waits here until the chain matches it by itself (every 10 minutes and each time this tab opens). When the coin is in the wallet and the row still says waiting, tap Money is in: paste the transaction id and the chain proves it, or confirm by hand.</p></div>'
+      +fold('Crypto received without an order',CU.length,cunm(),!!CU.length)
       +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Link an account to a member</h3></div>'
       +'<p class="stf-note">For an account bought outside an order, or a normal account FTM connects for a member: the engine trades it from the moment it is linked, as that member. Prop tells the engine to trade the prop plan; normal is the member\u2019s own plan.</p>'
       +(can?propLinkForm(null):'<p class="stf-note">Only someone who may change finance can link an account.</p>')+'</div>'
       +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Accounts trading</h3><span class="stf-fn">'+live.length+'</span></div>'+table(live,'No prop account is trading yet.')+'</div>'
-      +fold('Every other order',rest.length,table(rest,'None.'),false)
+      +fold('Every other order',rest.length+cgone.length,table(rest,'None.',cgone),false)
       +fold('What members asked FTM to do',R.length,reqs,!!N.asks)
       +'<p class="stf-note">Where FTM takes a transfer (the euro and naira accounts) is on Finance. A member is emailed when the payment is in and again when the account is linked; both are in the record.</p>';
     if(PROPLINK){ var f=p.querySelector('.stf-linkrow input'); if(f) f.focus(); }
@@ -1097,9 +1118,37 @@
       p.addEventListener('click',function(e){
         var lk=e.target.closest&&e.target.closest('[data-proplink]'); if(lk){ PROPLINK=lk.dataset.proplink||null; propRender(); return; }
         var sg=e.target.closest&&e.target.closest('[data-propstage]'); if(sg){ propStage(sg); return; }
-        var cb=e.target.closest&&e.target.closest('[data-propset]'); if(cb){ bfPropSet(cb); return; } });
-      p.addEventListener('submit',function(e){ var f=e.target.closest&&e.target.closest('form.stf-linkform'); if(!f) return; e.preventDefault(); propLinkSend(f); }); } }
-  var PROPLINK=null;
+        var cb=e.target.closest&&e.target.closest('[data-propset]'); if(cb){ bfPropSet(cb); return; }
+        var cp=e.target.closest&&e.target.closest('[data-cpaid]'); if(cp){ CPAY=(CPAY===cp.dataset.cpaid)?null:(cp.dataset.cpaid||null); propRender(); return; }
+        var cr=e.target.closest&&e.target.closest('[data-crefuse]'); if(cr){ cryptoRefuse(cr); return; }
+        var ca=e.target.closest&&e.target.closest('[data-cattach]'); if(ca){ cryptoAttach(ca); return; }
+        var ck=e.target.closest&&e.target.closest('[data-cchk]'); if(ck){ ck.disabled=true; PROPMSG=null; propLoad(true); return; } });
+      p.addEventListener('submit',function(e){ var f=e.target.closest&&e.target.closest('form.stf-linkform'); if(f){ e.preventDefault(); propLinkSend(f); return; }
+        var c=e.target.closest&&e.target.closest('form.stf-cform'); if(c){ e.preventDefault(); cryptoPaidSend(c); } }); } }
+  var PROPLINK=null, CPAY=null;
+  function cryptoForm(x){
+    return '<form class="stf-cform" data-cid="'+esc(x.id)+'" autocomplete="off"><div class="stf-edl">'
+      +'<label><span>Transaction id (optional)</span><input type="text" data-cf="tx" placeholder="paste it from the wallet or the explorer" autocomplete="off"></label>'
+      +'<label><span>Note (optional)</span><input type="text" data-cf="note" placeholder="e.g. seen in the wallet, sent on another network" autocomplete="off"></label>'
+      +'</div><div class="stf-fin-bar"><button type="submit" class="btn btn-sm btn-gold">Confirm: the money is in</button><button type="button" class="btn btn-sm" data-cpaid="'+esc(x.id)+'">Close</button><span class="stf-out" data-cout></span></div>'
+      +'<p class="stf-note">With a transaction id the chain proves the payment. Without one, FTM takes your word that '+esc(String(x.amount))+' '+esc(x.label||'')+' is in the wallet. Either way the order is written as paid, the member is emailed that the account is on the way, and the act is in the record under your name.</p></form>'; }
+  function cryptoPaidSend(form){
+    var g=function(n){ var e=form.querySelector('[data-cf="'+n+'"]'); return e?e.value.trim():''; }, out=form.querySelector('[data-cout]'), btn=form.querySelector('button[type="submit"]');
+    var tx=g('tx').replace(/\s/g,''); if(tx&&!/^(0x)?[0-9a-f]{64}$/i.test(tx)){ out.className='stf-out bad'; out.textContent='A transaction id is 64 characters; paste the whole of it, or leave it empty to confirm by hand.'; return; }
+    btn.disabled=true; out.className='stf-out'; out.textContent='Saving\u2026';
+    S({op:'crypto_paid',id:form.dataset.cid,tx:tx||undefined,note:g('note')||undefined}).then(function(j){
+      CPAY=null; PROP=null; say('\u2713 Saved.');
+      PROPMSG=j.partial?['Only part of the amount is in that transaction ('+j.order.received+' '+j.order.label+' of '+j.order.amount+'). The order stays open for the rest; confirm by hand if that is all that will come.','bad']
+        :['\u2713 Payment confirmed'+(tx?' on the chain':' by hand')+'. The member has been emailed that the account is on the way; now buy it and link it below.'+(j.grant&&j.grant.error?' (Writing the order said: '+j.grant.error+')':''),'ok'];
+      propLoad(); })
+      ['catch'](function(e){ btn.disabled=false; out.className='stf-out bad';
+        out.textContent={TX:'That is not a transaction id (64 characters).',NOT_OURS:'That transaction did not pay FTM\u2019s address.',USED:'That transaction already paid another order.',TOO_OLD:'That transaction is older than the order.',UNCONFIRMED:'The chain has not confirmed that transaction yet; try again in a few minutes.',
+          OWNERS_ONLY:'Only someone who may change finance can confirm a payment.',NOT_FOUND:'That order is gone; open the tab again.'}[e.code]||('Could not save ('+(e.code||e.message)+').'); }); }
+  function cryptoRefuse(btn){ if(!confirm('Refuse this crypto order? The member is not given an account and can take one again.')) return; btn.disabled=true;
+    S({op:'crypto_refuse',id:btn.dataset.crefuse}).then(function(){ say('\u2713 Saved.'); PROP=null; PROPMSG=['Order refused.','ok']; propLoad(); })['catch'](function(e){ btn.disabled=false; say('Could not save ('+(e.code||e.message)+').',true); }); }
+  function cryptoAttach(btn){ var p=pane('prop'), sel=p&&p.querySelector('[data-usel="'+btn.dataset.cattach+'"]'); if(!sel||!sel.value) return; btn.disabled=true;
+    S({op:'crypto_paid',id:sel.value,tx:btn.dataset.cattach}).then(function(j){ say('\u2713 Saved.'); PROP=null; PROPMSG=j.partial?['Attached, but it covers only part of the order ('+j.order.received+' of '+j.order.amount+' '+j.order.label+').','bad']:['\u2713 Attached. The order is paid and the member has been emailed; now buy the account and link it below.','ok']; propLoad(); })
+      ['catch'](function(e){ btn.disabled=false; say('Could not attach ('+(e.code||e.message)+').',true); }); }
   function propLinkForm(x){ var id=x?x.id:'';
     var fld=function(n,lab,v,type,ph){ return '<label><span>'+esc(lab)+'</span><input type="'+(type||'text')+'" data-lf="'+n+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+' autocomplete="off"></label>'; };
     var sel=function(n,lab,opts,v){ return '<label><span>'+esc(lab)+'</span><select data-lf="'+n+'">'+opts.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></label>'; };

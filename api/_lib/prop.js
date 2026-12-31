@@ -110,9 +110,9 @@ function openRequest(doc, email, account, kind) {
 
 /* What still needs a person at FTM: money to confirm, and a paid account not yet bought and linked. The staff
    console shows it as a red point on FTM prop until it is done (owner 17 December 2026: a red point, never a band). */
-function needs(doc) {
+function needs(doc, cryptoWaiting) {
   const o = (doc && doc.orders) || [];
-  const toConfirm = o.filter(x => x.paid === 'await' || x.paid === 'claimed').length;
+  const toConfirm = o.filter(x => x.paid === 'await' || x.paid === 'claimed').length + (+cryptoWaiting || 0);
   const toLink = o.filter(x => x.paid === 'confirmed' && x.stage !== 'live').length;
   const asks = ((doc && doc.requests) || []).filter(r => r.state === 'open').length;
   return { toConfirm, toLink, asks, total: toConfirm + toLink + asks };

@@ -343,6 +343,12 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - FTM never says it has money it has not seen: a transfer is recorded `paid: 'await'` until FTM staff confirm it in
   FTM staff > Finance (Money is in / Refuse, and an unpaid request is a red point). A crypto payment confirms itself
   on the chain and writes the paid order by itself, once, under `ref: crypto_<order>`.
+- A crypto order the chain has NOT matched is never invisible (owner 31 December 2026, a tab at zero while the coin
+  was in the wallet): FTM staff > FTM prop lists every open crypto order (`usdt.pendingList`), counts it as a payment to
+  confirm (red point), reads the chain each time the tab opens, and lets finance confirm it with the transaction id
+  (the chain proves it) or by hand (`crypto_paid`, under the staff member's name) or refuse it (`crypto_refuse`). A
+  coin that arrived without an order is listed under the same tab and attached to an order with one tap. Any new way
+  a payment can arrive gets the same: a list of what waits, a person's way to confirm it, and the member's email.
 - The transfer accounts are personal banking data: they live only in the private document `staff/prop.json` (`bank`),
   filled in by an owner in the console, never in the repository. The record keeps only the last four digits.
 - Any new way to pay, anywhere on FTM, follows the same three rules: the member is told exactly what to do next, the

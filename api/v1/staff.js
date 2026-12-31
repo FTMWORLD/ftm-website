@@ -21,7 +21,8 @@
    letter_send {id, segment, dry?}   in batches, once per member, each in their own language
    letter_auto                  write last month's letter now (normally the daily job does it on the 1st)
    letter_hold {id, hold}       stop or release an automatic letter before it goes out
-   prop_list                FTM prop: every order and every member request (owner 14 December 2026)
+   prop_list                FTM prop: every order and every member request (owner 14 December 2026); reads the chain first, lists the crypto orders still waiting
+   crypto_paid / crypto_refuse  a crypto order the chain has not matched: confirm (tx or by hand) or refuse (31 December 2026)
    prop_paid {id, paid, ref?}        mark a prop order's payment claimed | confirmed | refused (check Stripe first)
    prop_stage {id, stage}   move the setting-up forward: paid -> buying -> live
    prop_link {id? | email, server, login, password, kind:'prop'|'normal', style?, size?}
@@ -699,9 +700,35 @@ module.exports = async function handler(req, res) {
        for lands here: staff confirm the payment in Stripe, buy the account, and carry out the member's stop
        and withdraw requests on it. The figures themselves are the engine's and are never written here. */
     if (op === 'prop_list') {
-      const Prop = require('../_lib/prop'), doc = await Prop.get(admin);
+      const Prop = require('../_lib/prop'), U = require('../_lib/usdt');
+      /* Opening the tab reads the chain first, so a coin that arrived a minute ago is already matched when the
+         list is drawn; a slow or refused explorer never holds the list, it is said in `sweep`. */
+      let sweep = null; try { sweep = await within(8000, U.sweep(admin, { force: true })); } catch (e) { sweep = { ok: false, error: String(e.message || e).slice(0, 120) }; }
+      const doc = await Prop.get(admin);
+      const crypto = await U.pendingList(admin, 'prop').catch(e => ({ orders: [], unmatched: [], last: null, error: String(e.message || e).slice(0, 120) }));
+      const waiting = crypto.orders.filter(o => o.status === 'open' || o.status === 'partial').length;
       return res.status(200).json({ ok: true, orders: (doc.orders || []).slice().reverse(), requests: (doc.requests || []).slice().reverse(), bank: doc.bank || null, updated: doc.updated || null,
-        needs: Prop.needs(doc), canLink: can('finance'), sizes: Prop.SIZE_LIST });
+        needs: Prop.needs(doc, waiting), canLink: can('finance'), sizes: Prop.SIZE_LIST, crypto, sweep: sweep && { ok: !!sweep.ok, open: sweep.open || 0, matched: (sweep.matched || []).length, error: sweep.error || null, log: sweep.log || [] } });
+    }
+    /* A crypto order the chain has not matched: a person at FTM confirms it (with the transaction id, which the chain
+       then proves, or by hand when the coin is in the wallet and the chain and the order simply do not meet), or
+       refuses it. Confirming writes the paid prop order and emails the member exactly as the chain would have. */
+    if (op === 'crypto_paid' || op === 'crypto_refuse') {
+      if (!can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const U = require('../_lib/usdt'), id = clean(body.id, 20);
+      if (!/^[0-9a-f]{12}$/.test(id)) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      if (op === 'crypto_refuse') {
+        const r = await U.refuseOrder(admin, id, by);
+        if (!r.ok) return res.status(r.error === 'NOT_FOUND' ? 404 : 400).json(r);
+        await logIt(admin, by, 'crypto_refuse', r.order.email, r.order.amount + ' ' + r.order.label + ' · ' + r.order.name);
+        return res.status(200).json(r);
+      }
+      const tx = clean(body.tx, 100).replace(/\s/g, '');
+      const r = tx ? await U.claim(admin, id, tx) : await U.confirmByHand(admin, id, by, body.note);
+      if (!r.ok) return res.status(r.error === 'NOT_FOUND' ? 404 : 400).json(r);
+      if (tx && r.order.status !== 'paid') return res.status(200).json(Object.assign({ partial: true }, r));
+      await logIt(admin, by, 'crypto_paid', r.order.email, (tx ? 'tx ' + tx : 'by hand') + ' · ' + r.order.amount + ' ' + r.order.label + ' · ' + r.order.name);
+      return res.status(200).json(r);
     }
     /* Linking an account to a member: the one thing the prop flow had nowhere to do (owner 31 December 2026: "I
        can't find ... where to link the prop account to ftm machine and connect it to his prop account so he can

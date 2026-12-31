@@ -299,7 +299,9 @@ async function sweep(admin, o) {
           alert(COINS[ck].label + ' received without an order', mine.map(u => ['Transfer', u.amount + ' ' + COINS[ck].label + ' · ' + u.at + ' · ' + u.tx])).catch(() => {});
         }
       }
-    } else await save(admin, d);
+    }
+    d.last = { at: new Date().toISOString(), open: opens.length, matched: matched.length, log: log.slice(0, 20) };
+    await save(admin, d);
     return { ok: true, open: opens.length, matched, log };
   })();
   try { return await sweeping; } finally { sweeping = null; }
@@ -319,7 +321,7 @@ async function claim(admin, id, txid) {
   const t = await c.transferById(txid, addr); if (t.error) return { ok: false, error: t.error };
   if (d.list.some(x => (x.txs || []).some(y => y.tx === t.tx))) return { ok: false, error: 'USED' };
   if (Date.parse(o.at) - 10 * 60e3 > t.at) return { ok: false, error: 'TOO_OLD' };
-  applyTransfer(o, t, Date.now()); await save(admin, d);
+  applyTransfer(o, t, Date.now()); (d.unmatched || []).forEach(u => { if (u.tx === t.tx) u.attached = o.id; }); await save(admin, d);
   if (o.status === 'paid' && !o.grant) { try { o.grant = await grant(admin, o); } catch (e) { o.grant = { error: String(e.message || e).slice(0, 200) }; } await save(admin, d); }
   return { ok: true, order: pub(o) };
 }
@@ -383,7 +385,8 @@ async function grantProp(admin, o) {
     doc.orders = (doc.orders || []).concat([{ id: Prop.id(), email: o.email, size, style, fee: Prop.FEE[size],
       at: o.paidAt || now, paid: 'confirmed', paidAt: o.paidAt || now, stage: 'paid', stageAt: now,
       via: coinOf(o.coin).key === 'btc' ? 'btc' : 'usdt', payer: o.name || '', ref,
-      note: 'Paid in ' + cl(o) + ': ' + o.received + ' ' + cl(o) }]);
+      note: o.byHand ? 'Confirmed by hand by ' + o.byHand.by + (o.byHand.note ? ': ' + o.byHand.note : '') + (+o.received > 0 ? ' (' + o.received + ' ' + cl(o) + ' seen on the chain)' : '')
+        : 'Paid in ' + cl(o) + ': ' + o.received + ' ' + cl(o) }]);
     await Prop.save(admin, doc, o.email);
     out.granted = true;
     /* The member is told at once, like a card payer (31 December 2026: a member paid in USDT and heard nothing). */
@@ -433,6 +436,34 @@ async function grant(admin, o) {
 }
 
 /* What this email has paid in USDT: for the login safety net and the billing page (plan name, end date). */
+/* --- what FTM staff see and do (owner 31 December 2026: a member paid a prop fee in USDT, the coin was in the
+   wallet, and the console showed nothing: "at least after the customer has signified that they paid, on the staff
+   we should have somewhere to confirm it"). The chain is still read by itself; this is the person's way when the
+   chain and the order do not meet (a different network, a rounded amount, an explorer down). --- */
+async function pendingList(admin, kind) {
+  const d = await load(admin), now = Date.now(); expireOld(d, now);
+  const recent = (o, days) => now - Date.parse(o.at) < days * 86400e3;
+  const orders = d.list.filter(o => (!kind || (o.kind || 'plan') === kind) && (open(o) || (o.status === 'expired' && recent(o, 14))))
+    .map(o => Object.assign(pub(o), { name: o.name || '', txs: (o.txs || []).slice(-3), byHand: o.byHand || null }));
+  const unmatched = (d.unmatched || []).filter(u => !u.attached && recent(u, 30));
+  return { orders, unmatched, last: d.last || null };
+}
+async function confirmByHand(admin, id, by, note) {
+  const d = await load(admin), o = d.list.find(x => x.id === id); if (!o) return { ok: false, error: 'NOT_FOUND' };
+  if (o.status === 'paid') return { ok: true, order: pub(o), grant: o.grant || null, already: true };
+  const now = new Date().toISOString();
+  o.status = 'paid'; o.paidAt = o.paidAt || now; o.byHand = { by: String(by || ''), at: now, note: String(note || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 300) };
+  await save(admin, d);
+  if (!o.grant) { try { o.grant = await grant(admin, o); } catch (e) { o.grant = { error: String(e.message || e).slice(0, 200) }; } await save(admin, d); }
+  return { ok: true, order: pub(o), grant: o.grant };
+}
+async function refuseOrder(admin, id, by) {
+  const d = await load(admin), o = d.list.find(x => x.id === id); if (!o) return { ok: false, error: 'NOT_FOUND' };
+  if (o.status === 'paid') return { ok: false, error: 'ALREADY_PAID' };
+  o.status = 'refused'; o.refused = { by: String(by || ''), at: new Date().toISOString() }; await save(admin, d);
+  return { ok: true, order: pub(o) };
+}
+
 async function paidFor(admin, email) {
   if (!admin) { const { createClient } = require('@supabase/supabase-js'); if (!process.env.SUPABASE_URL) return { products: [] }; admin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY); }
   email = normEmail(email); const d = await load(admin); let best = null;
@@ -453,4 +484,4 @@ async function paymentsList(admin) {
 async function qrSvg(text) {
   try { return await require('qrcode').toString(text, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b1640', light: '#ffffff' } }); } catch (e) { return ''; }
 }
-module.exports = { PLANS, DISCOUNT_PCT, INVEST_MIN, INVEST_MAX, USDT_CONTRACT, DEFAULT_ADDRESS, COINS, coinOf, coins, validAddress, sameAddr, base58Hex, address, setAddress, usdPerEur, quote, createOrder, createInvestOrder, createPropOrder, status, sweep, claim, grant, paidFor, paymentsList, qrSvg, matchInto, applyTransfer, remaining, _load: load };
+module.exports = { PLANS, DISCOUNT_PCT, INVEST_MIN, INVEST_MAX, USDT_CONTRACT, DEFAULT_ADDRESS, COINS, coinOf, coins, validAddress, sameAddr, base58Hex, address, setAddress, usdPerEur, quote, createOrder, createInvestOrder, createPropOrder, status, sweep, claim, grant, paidFor, paymentsList, qrSvg, matchInto, applyTransfer, remaining, pendingList, confirmByHand, refuseOrder, _load: load, _save: save };
