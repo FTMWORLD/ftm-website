@@ -5693,7 +5693,8 @@
     ]
    ],
    "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +2.28% (final, re-read 1 Jan 00:27 Berlin) (chained day results), 181 trades (89 wins, 92 losses), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
-   "auto": 1
+   "auto": 1,
+   "metricool": "Metricool 497010939 (IG reel), 497010983 (FB reel), 497011009 (YT short), 497011045 (LI); no TikTok at 09:30. Rebuilt 00:35 with the final December figures (+2.28%, 181 trades)."
   }
  ],
  "2026-11-24-1800": {
