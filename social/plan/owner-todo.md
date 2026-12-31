@@ -7,6 +7,7 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 
 ## 1. Waiting for you — nothing moves until you do these
 
+- ⬜ **The Tajikistan customer (31 Dec 2026).** Send him www.ftmwealthnation.com/?open=prop: it opens FTM prop straight away (card, transfer or crypto). Tell me when he has paid, so I check his order is recorded and his account is set up.
 - ⬜ **FTM MACHINE engine is offline (30 Dec 2026, last trade 13:43 Berlin).** The website reaches the server but the server does not answer (error 530), so the client area cannot show live figures. my.contabo.com → the server → three dots → VNC console. If Windows is at the login screen, log in and start the FTM engine and its tunnel (or ask FTM ENGINE how they start). If the console shows nothing, press Restart there.
 - ⬜ **Connect your Gmail to Claude** so I can watch FTM emails while you study: https://claude.ai/customize/connectors → Gmail → Connect, with the FTM mailbox.
 - ⬜ **Six image prompts for Thursday 31 December (when you are back).** Open `social/briefs/2026-12-31-0930.md`, send its six numbered prompts to ChatGPT and send me the pictures. Until then the video is built from our own photos.
