@@ -5581,6 +5581,118 @@
     "#NewYear",
     "#FTMWealthNation"
    ]
+  },
+  {
+   "date": "2027-01-01-0930",
+   "slot": "09:30",
+   "stage": "Monthly results (the 1st)",
+   "format": "December's results read out as a month statement: the loss-day count first, the profit second",
+   "audience": "the person waking up on 1 January asking whether anything of theirs grew last year",
+   "pillar": "system",
+   "sound": "bright",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "December: 15 loss days, and still in profit.",
+   "vote": {
+    "q": "Could you have sat through 15 loss days?",
+    "a": "Yes, rules are rules",
+    "b": "No, I'd have stopped",
+    "c": "I'd have doubled down"
+   },
+   "open": "Jon: Happy New Year! Here's what December actually did.",
+   "scenes": [
+    [
+     "days",
+     "Jon: Fifteen loss days. Eleven profit days."
+    ],
+    [
+     "quit",
+     "Jon: Most people would have quit by the ninth."
+    ],
+    [
+     "ninth",
+     "Jon: Ninth of December: minus six point three."
+    ],
+    [
+     "rules",
+     "Jon: The rules didn't change. Not one!"
+    ],
+    [
+     "figure",
+     "Jon: December closed in profit. Plus one point eight percent!"
+    ],
+    [
+     "markets",
+     "Jon: Hong Kong 50 led the month. Then USD JPY. Then Bitcoin."
+    ],
+    [
+     "auto",
+     "Jon: One hundred seventy-nine trades. All taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "years",
+     "Jon: Seven years tested. Seven profit years!"
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Start the year with rules that hold. Tap the link in our bio!"
+    ]
+   ],
+   "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +1.82% (chained day results), 179 trades (87 wins, 92 losses, profit factor 1.03), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
+   "auto": 1
+  },
+  {
+   "date": "2027-01-01-1812",
+   "slot": "18:12",
+   "stage": "Trust engine fact",
+   "format": "one statistic from the seven years: the calmest profile, on the first day of the year",
+   "audience": "people who promised to be careful with money this year",
+   "pillar": "system",
+   "sound": "lofi",
+   "voice": "Jon only (VO_TEMPO 1.12), music under the voice",
+   "title": "Careful doesn't mean standing still.",
+   "vote": {
+    "q": "This year, your money is:",
+    "a": "Careful and growing",
+    "b": "Careful and parked",
+    "c": "Not careful at all"
+   },
+   "open": "Jon: New Year's promise: be careful with money.",
+   "scenes": [
+    [
+     "still",
+     "Jon: Careful doesn't mean standing still!"
+    ],
+    [
+     "figure",
+     "Jon: Our calmest profile: plus nine thousand eight hundred forty-six percent!"
+    ],
+    [
+     "drop",
+     "Jon: Largest drop on the way: eleven point seven percent."
+    ],
+    [
+     "years",
+     "Jon: Seven years. Real market ticks. Fixed rules."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Careful, and growing. Tap the link in our bio!"
+    ]
+   ],
+   "source": "social/plan/trust-facts.json f09; performance.html All in one, Conservative: +9,846%, largest drop 11.71%, Jan 2020 to Nov 2026. Brief: social/briefs/2027-01-01-1812.md.",
+   "auto": 1
   }
  ],
  "2026-11-24-1800": {

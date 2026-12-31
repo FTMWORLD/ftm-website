@@ -1,0 +1,298 @@
+{
+ "id": "2027-01-01-0930",
+ "slot": "09:30",
+ "stage": "Monthly results (the 1st)",
+ "format": "December's results read out as a month statement: the loss-day count first, the profit second",
+ "audience": "the person waking up on 1 January asking whether anything of theirs grew last year",
+ "pillar": "system",
+ "sound": "bright",
+ "bpm": 118,
+ "chord": 1,
+ "title": "December: 15 loss days, and still in profit.",
+ "vote": {
+  "q": "Could you have sat through 15 loss days?",
+  "a": "Yes, rules are rules",
+  "b": "No, I'd have stopped",
+  "c": "I'd have doubled down"
+ },
+ "cover": {
+  "top": "December results",
+  "title": "15 loss days.<br><b>Still in profit.</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-27-1300/2026-11-27-1300-05.jpg"
+ },
+ "applause": "figure:1.5",
+ "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +1.82% (chained day results), 179 trades (87 wins, 92 losses, profit factor 1.03), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: Happy New Year! Here's what December actually did.",
+   "type": "photo",
+   "img": "2026-11-27-1300/2026-11-27-1300-05.jpg",
+   "flash": true,
+   "items": [
+    {
+     "t": "kick",
+     "text": "HAPPY NEW YEAR",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "What December actually did.",
+     "size": 84,
+     "color": "white",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "days",
+   "vo": "Jon: Fifteen loss days. Eleven profit days.",
+   "type": "bars",
+   "hue": "#123f6b",
+   "bars": [
+    [
+     "Loss days",
+     -15,
+     "15"
+    ],
+    [
+     "Profit days",
+     11,
+     "11"
+    ]
+   ],
+   "items": [
+    {
+     "t": "line",
+     "text": "26 trading days",
+     "size": 66,
+     "color": "soft",
+     "d": 0
+    }
+   ]
+  },
+  {
+   "id": "quit",
+   "vo": "Jon: Most people would have quit by the ninth.",
+   "type": "photo",
+   "img": "2026-11-30-0930/2026-11-30-0930-02.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Most people quit",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "by the ninth.",
+     "size": 84,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "ninth",
+   "vo": "Jon: Ninth of December: minus six point three.",
+   "type": "text",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "pill",
+     "text": "9 December",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": -6.32,
+     "dp": 2,
+     "suf": "%",
+     "dur": 1.2,
+     "color": "red",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "vo": "Jon: The rules didn't change. Not one!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "kick",
+     "text": "THE RULES DIDN'T CHANGE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Not one.",
+     "size": 96,
+     "color": "gold",
+     "d": 0.8
+    }
+   ]
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: December closed in profit. Plus one point eight percent!",
+   "type": "text",
+   "hue": "#152a7a",
+   "conf": 1.5,
+   "items": [
+    {
+     "t": "pill",
+     "text": "December 2026, Portfolio",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": 1.82,
+     "dp": 2,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.6,
+     "color": "gold",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "vo": "Jon: Hong Kong 50 led the month. Then USD JPY. Then Bitcoin.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "kick",
+     "text": "STRONGEST MARKETS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "1. Hong Kong 50",
+     "size": 72,
+     "color": "gold",
+     "d": 0.5
+    },
+    {
+     "t": "line",
+     "text": "2. USD/JPY",
+     "size": 66,
+     "color": "white",
+     "d": 1.0
+    },
+    {
+     "t": "line",
+     "text": "3. Bitcoin",
+     "size": 66,
+     "color": "white",
+     "d": 1.5
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: One hundred seventy-nine trades. All taken in our customers' accounts automatically, while they live their life.",
+   "type": "photo",
+   "img": "2026-11-27-1300/2026-11-27-1300-06.jpg",
+   "items": [
+    {
+     "t": "big",
+     "count": 179,
+     "dp": 0,
+     "dur": 1.2,
+     "color": "gold",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "trades, taken automatically",
+     "size": 66,
+     "color": "white",
+     "d": 0.6
+    },
+    {
+     "t": "line",
+     "text": "while they live their life",
+     "size": 60,
+     "color": "soft",
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "id": "years",
+   "vo": "Jon: Seven years tested. Seven profit years!",
+   "type": "text",
+   "hue": "#0B1440",
+   "conf": 1.0,
+   "items": [
+    {
+     "t": "big",
+     "count": 7,
+     "dp": 0,
+     "dur": 0.8,
+     "color": "gold",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "years, seven in profit",
+     "size": 70,
+     "color": "white",
+     "d": 0.5
+    },
+    {
+     "t": "line",
+     "text": "Jan 2020 to Nov 2026",
+     "size": 54,
+     "color": "soft",
+     "d": 1.0
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "vo": "Jon: Every trade is on our website.",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website",
+     "size": 84,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Start the year with rules that hold. Tap the link in our bio!",
+   "type": "cta",
+   "hue": "#0B1440",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Rules that hold.",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    }
+   ]
+  }
+ ]
+}

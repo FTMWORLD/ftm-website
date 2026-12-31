@@ -1,0 +1,206 @@
+{
+ "id": "2027-01-01-1812",
+ "slot": "18:12",
+ "stage": "Trust engine fact",
+ "format": "one statistic from the seven years: the calmest profile, on the first day of the year",
+ "audience": "people who promised to be careful with money this year",
+ "pillar": "system",
+ "sound": "lofi",
+ "bpm": 92,
+ "chord": 4,
+ "title": "Careful doesn't mean standing still.",
+ "vote": {
+  "q": "This year, your money is:",
+  "a": "Careful and growing",
+  "b": "Careful and parked",
+  "c": "Not careful at all"
+ },
+ "cover": {
+  "top": "Careful with money this year?",
+  "title": "Careful doesn't mean<br><b>standing still.</b>",
+  "sub": "Watch",
+  "tone": "gold",
+  "bg": "2026-11-26-1300/2026-11-26-1300-03.jpg"
+ },
+ "applause": "figure:1.5",
+ "fact": "f09",
+ "source": "social/plan/trust-facts.json f09; performance.html All in one, Conservative: +9,846%, largest drop 11.71%, Jan 2020 to Nov 2026. Brief: social/briefs/2027-01-01-1812.md.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Jon: New Year's promise: be careful with money.",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-03.jpg",
+   "flash": true,
+   "items": [
+    {
+     "t": "kick",
+     "text": "NEW YEAR'S PROMISE",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "Be careful with money.",
+     "size": 84,
+     "color": "white",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "vo": "Jon: Careful doesn't mean standing still!",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Careful doesn't mean",
+     "size": 80,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "standing still.",
+     "size": 92,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "figure",
+   "vo": "Jon: Our calmest profile: plus nine thousand eight hundred forty-six percent!",
+   "type": "text",
+   "hue": "#152a7a",
+   "conf": 1.5,
+   "items": [
+    {
+     "t": "pill",
+     "text": "Conservative, All in one",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": 9846,
+     "dp": 0,
+     "pre": "+",
+     "suf": "%",
+     "dur": 1.8,
+     "color": "gold",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "vo": "Jon: Largest drop on the way: eleven point seven percent.",
+   "type": "text",
+   "hue": "#123f6b",
+   "items": [
+    {
+     "t": "pill",
+     "text": "Largest drop",
+     "d": 0
+    },
+    {
+     "t": "big",
+     "count": 11.71,
+     "dp": 2,
+     "suf": "%",
+     "dur": 1.2,
+     "color": "white",
+     "d": 0.3
+    }
+   ]
+  },
+  {
+   "id": "years",
+   "vo": "Jon: Seven years. Real market ticks. Fixed rules.",
+   "type": "text",
+   "hue": "#0B1440",
+   "items": [
+    {
+     "t": "kick",
+     "text": "SEVEN YEARS",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "real market ticks",
+     "size": 70,
+     "color": "white",
+     "d": 0.6
+    },
+    {
+     "t": "line",
+     "text": "fixed rules",
+     "size": 70,
+     "color": "gold",
+     "d": 1.1
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "vo": "Jon: All trades taken in our customers' accounts automatically, while they live their life.",
+   "type": "photo",
+   "img": "2026-11-26-1300/2026-11-26-1300-05.jpg",
+   "items": [
+    {
+     "t": "line",
+     "text": "Taken automatically",
+     "size": 76,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "while they live their life",
+     "size": 66,
+     "color": "soft",
+     "d": 0.7
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "vo": "Jon: Every trade is on our website.",
+   "type": "text",
+   "hue": "#14506a",
+   "items": [
+    {
+     "t": "line",
+     "text": "Every trade is",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    },
+    {
+     "t": "line",
+     "text": "on our website",
+     "size": 84,
+     "color": "gold",
+     "d": 0.6
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "vo": "Jon: Careful, and growing. Tap the link in our bio!",
+   "type": "cta",
+   "hue": "#0B1440",
+   "od": 1.1,
+   "items": [
+    {
+     "t": "line",
+     "text": "Careful, and growing.",
+     "size": 84,
+     "color": "white",
+     "d": 0
+    }
+   ]
+  }
+ ]
+}

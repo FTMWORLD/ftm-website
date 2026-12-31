@@ -643,6 +643,12 @@
    "id": "f30",
    "date": "2026-12-31",
    "slot": "18:12"
+  },
+  {
+   "date": "2027-01-01",
+   "id": "f09",
+   "angle": "New Year's promise: careful with money; careful does not mean standing still",
+   "file": "social/posts/v2/vid-2027-01-01-1812.mp4"
   }
  ]
 }
