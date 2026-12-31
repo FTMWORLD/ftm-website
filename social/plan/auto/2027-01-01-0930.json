@@ -23,7 +23,7 @@
   "bg": "2026-11-27-1300/2026-11-27-1300-05.jpg"
  },
  "applause": "figure:1.5",
- "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +1.82% (chained day results), 179 trades (87 wins, 92 losses, profit factor 1.03), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
+ "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +2.28% (final, re-read 1 Jan 00:27 Berlin) (chained day results), 181 trades (89 wins, 92 losses), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
  "scenes": [
   {
    "id": "hook",
@@ -139,7 +139,7 @@
   },
   {
    "id": "figure",
-   "vo": "Jon: December closed in profit. Plus one point eight percent!",
+   "vo": "Jon: December closed in profit. Plus two point two eight percent!",
    "type": "text",
    "hue": "#152a7a",
    "conf": 1.5,
@@ -151,7 +151,7 @@
     },
     {
      "t": "big",
-     "count": 1.82,
+     "count": 2.28,
      "dp": 2,
      "pre": "+",
      "suf": "%",
@@ -197,13 +197,13 @@
   },
   {
    "id": "auto",
-   "vo": "Jon: One hundred seventy-nine trades. All taken in our customers' accounts automatically, while they live their life.",
+   "vo": "Jon: One hundred eighty-one trades. All taken in our customers' accounts automatically, while they live their life.",
    "type": "photo",
    "img": "2026-11-27-1300/2026-11-27-1300-06.jpg",
    "items": [
     {
      "t": "big",
-     "count": 179,
+     "count": 181,
      "dp": 0,
      "dur": 1.2,
      "color": "gold",

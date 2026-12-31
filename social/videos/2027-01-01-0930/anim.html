@@ -25,7 +25,7 @@ const SHADE=(a,b)=>`<div class="shade" style="background:linear-gradient(180deg,
 const LOGO=(s)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}"><rect width="120" height="120" rx="35" fill="#1F3A93"/><path d="M30 85 L55 57 L72 73 L96 41" stroke="#D4AF37" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 window.GAP = 0.15;
 window.NOCAP = 1;
-// December: 15 loss days, and still in profit. | Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +1.82% (chained day results), 179 trades (87 wins, 92 losses, profit factor 1.03), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.
+// December: 15 loss days, and still in profit. | Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +2.28% (final, re-read 1 Jan 00:27 Berlin) (chained day results), 181 trades (89 wins, 92 losses), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.
 const BG = (t, hue) => {
   const pts = []; for (let i = 0; i <= 40; i++) { const x = i * 27, y = 1500 - i * 18 - 60 * sin(i * .55 + t * 1.6) * (1 - i / 60); pts.push(x + ',' + y.toFixed(1)); }
   const sh = (t * 40) % 80;
@@ -62,9 +62,9 @@ const SCN = {
   quit(t, d) { return IMG("../assets/2026-11-30-0930/2026-11-30-0930-02.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + line(t,"Most people quit",796,84,"#fff",0) + line(t,"by the ninth.",922,84,"#E3B62F",0.6); },
   ninth(t, d) { return BG(t,"#0B1440") + pill(t,"9 December",713,0) + big(t,""+cnt(t,-6.32,1.2,2,0.3,false)+"%","#ff6b74",857,240,0.3); },
   rules(t, d) { return BG(t,"#14506a") + kick(t,"THE RULES DIDN'T CHANGE",787,0) + line(t,"Not one.",917,96,"#E3B62F",0.8); },
-  figure(t, d) { return BG(t,"#152a7a") + (t>1.5?CONF(t-1.5):"") + pill(t,"December 2026, Portfolio",713,0) + big(t,"+"+cnt(t,1.82,1.6,2,0.3,false)+"%","#E3B62F",857,240,0.3); },
+  figure(t, d) { return BG(t,"#152a7a") + (t>1.5?CONF(t-1.5):"") + pill(t,"December 2026, Portfolio",713,0) + big(t,"+"+cnt(t,2.28,1.6,2,0.3,false)+"%","#E3B62F",857,240,0.3); },
   markets(t, d) { return BG(t,"#123f6b") + kick(t,"STRONGEST MARKETS",694,0) + line(t,"1. Hong Kong 50",824,72,"#E3B62F",0.5) + line(t,"2. USD/JPY",937,66,"#fff",1.0) + line(t,"3. Bitcoin",1043,66,"#fff",1.5); },
-  auto(t, d) { return IMG("../assets/2026-11-27-1300/2026-11-27-1300-06.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + big(t,""+cnt(t,179,1.2,0,0,false)+"","#E3B62F",682,240,0) + line(t,"trades, taken automatically",956,66,"#fff",0.6) + line(t,"while they live their life",1062,60,"#dfe4ff",1.2); },
+  auto(t, d) { return IMG("../assets/2026-11-27-1300/2026-11-27-1300-06.jpg",t,{z0:1.04,dz:.1,d:d})+SHADE(.45,.92)+`<div style="position:absolute;inset:0;background:rgba(5,9,31,.38)"></div>` + big(t,""+cnt(t,181,1.2,0,0,false)+"","#E3B62F",682,240,0) + line(t,"trades, taken automatically",956,66,"#fff",0.6) + line(t,"while they live their life",1062,60,"#dfe4ff",1.2); },
   years(t, d) { return BG(t,"#0B1440") + (t>1.0?CONF(t-1.0):"") + big(t,""+cnt(t,7,0.8,0,0,false)+"","#E3B62F",683,240,0) + line(t,"years, seven in profit",957,70,"#fff",0.5) + line(t,"Jan 2020 to Nov 2026",1068,54,"#dfe4ff",1.0); },
   open(t, d) { return BG(t,"#14506a") + line(t,"Every trade is",796,84,"#fff",0) + line(t,"on our website",922,84,"#E3B62F",0.6); },
   cta(t, d) { return BG(t,"#0B1440") + line(t,"Rules that hold.",503,84,"#fff",0) + cta(t,629,"Could you have sat through 15 loss days?","Yes, rules are rules","No, I'd have stopped","I'd have doubled down",1.1); }
