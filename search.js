@@ -354,7 +354,7 @@
          the page's own sticky red button. A floating convenience never sits on a control the page is
          offering: when that button is up, the corner rides above it. */
       'body:has(.m-cta.on) .srch-corner{bottom:calc(112px + env(safe-area-inset-bottom,0px))}' +
-      '.srch-corner.clear{opacity:0;pointer-events:none}' +
+      '.srch-corner.clear,.srch-corner.clear .js-search,.srch-corner.on.clear .js-search,.srch-corner.clear .js-top{opacity:0;pointer-events:none}' +
       'body:has(.mobile-menu.open) .srch-corner,body:has(.pk-sheet:not([hidden])) .srch-corner{display:none}' +
       '.srch-corner button{border:1px solid rgba(255,255,255,.18);background:#152a7a;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(5,10,35,.7);transition:transform .18s,opacity .25s,background .18s}' +
       '.srch-corner button:hover{background:#1e3a9e;transform:translateY(-2px)}' +
@@ -388,7 +388,7 @@
        meant for something the page is offering. It keeps its box while it is away (only the paint and
        the taps go), so what it reads next frame is the page, never its own state, and it cannot
        flicker between two answers. */
-    var CTRL = 'a[href],button,input,select,textarea,[role=button],summary';
+    var CTRL = 'a[href],button,input,select,textarea,[role=button],summary,label';
     function sitsOnAControl() {
       var b = box.getBoundingClientRect();
       if (b.width < 4 || b.height < 4) return false;
@@ -417,10 +417,10 @@
        before; only a fling, when nobody is tapping, may hold the previous answer for a moment.
        The test cannot be skipped while the circle is hidden: on a laptop it is never hidden, and
        this class is the only thing that keeps it off a control there. */
-    var checkT = 0, checked = 0;
+    var checkT = 0, checked = 0, sliding = false;
     function clearCheck() {
       checkT = 0; checked = Date.now();
-      box.classList.toggle('clear', sitsOnAControl());
+      box.classList.toggle('clear', sliding || sitsOnAControl());
     }
     function spy() {
       ticking = false;
@@ -434,6 +434,13 @@
       else if (!checkT) checkT = W.setTimeout(clearCheck, 270 - since);
     }
     W.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    W.addEventListener('scrollend', function () { if (checkT) { W.clearTimeout(checkT); } clearCheck(); }, { passive: true });
+    /* While the corner slides (its bottom moves when the sticky bar comes or goes) it passes over whatever
+       is there, so it takes no tap until it has settled, and then it looks again. Only its own slide
+       counts: the buttons' fades bubble up here too and must not start the question again. */
+    box.addEventListener('transitionstart', function (e) { if (e.target === box && e.propertyName === 'bottom') { sliding = true; box.classList.add('clear'); } });
+    box.addEventListener('transitionend', function (e) { if (e.target !== box || e.propertyName !== 'bottom') return; sliding = false; if (checkT) { W.clearTimeout(checkT); } clearCheck(); });
+    box.addEventListener('transitioncancel', function (e) { if (e.target === box && e.propertyName === 'bottom') { sliding = false; clearCheck(); } });
     W.addEventListener('resize', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     D.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, true);
     spy();

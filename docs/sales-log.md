@@ -13,6 +13,17 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, midday - the floating search circle takes no tap while it slides
+
+What: found by the longer home page. On a phone, when the sticky bar goes away near the footer, the search circle slides
+down over 0.3 s and could land on a control (the newsletter checkbox, the Facebook link); its check did not count a
+`label` as a control, and a hidden circle still answered taps on phones because the button re-enabled pointer events.
+search.js: a label counts, the circle is clear for the whole slide (transitionstart to transitionend) and re-checks on
+scrollend; the hidden state switches pointer events off on the buttons too. The client-area hero link "Open the full
+test" is a 44 px pill instead of a 21 px text line.
+
+How measured: .github/tests/float-clear.js and tap-targets-app.js, both red before, green after.
+
 ## 31 December 2026, morning - FTM prop: its own entrance, its own page (owner, by phone, after a customer call)
 
 What: a customer from Tajikistan who wanted a prop account tapped Take this account and was sent to the FTM MACHINE
