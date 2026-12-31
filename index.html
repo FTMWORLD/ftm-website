@@ -302,6 +302,7 @@ html.ftm-in-app,html.ftm-in-app body{overflow:hidden!important}
 .pw-eye:hover{background:var(--bg-2);color:var(--ink)}
 .pw-eye svg{width:18px;height:18px}
 .pw-hint{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:-4px}
+@keyframes propPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,182,47,.45)}50%{box-shadow:0 0 0 9px rgba(227,182,47,0)}}
 .gs{position:fixed;inset:0;z-index:101;background:radial-gradient(900px 500px at 85% 0%,rgba(212,175,55,.2),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(31,58,147,.75),transparent 60%),var(--blue-deep);overflow-y:auto;padding:24px}
 .gs[hidden]{display:none!important}
 .gs-close{position:absolute;top:22px;right:24px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
@@ -852,6 +853,11 @@ body.op-lock{overflow:hidden}
             <a href="#invest">Minimum<small>The smallest investment FTM accepts is 1,000&euro;.</small></a>
             <a href="#invest">Work out your share<small>An example of how your profit share is worked out.</small></a>
           </div>
+          <div class="dd-col">
+            <div class="dd-head">FTM prop</div>
+            <a href="#prop">A funded account, traded for you<small>FTM MACHINE trades a prop account for you. You keep half of the profit.</small></a>
+            <a href="#prop" class="js-prop">Open your prop account<small>Card, transfer or crypto</small></a>
+          </div>
           <div class="dd-cta"><span class="gs-reel dx-reel dd-reel r2" aria-hidden="true"><svg viewBox="0 0 120 50" preserveAspectRatio="none"><path class="gr-a" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3 L120 50 L0 50 Z"/><path class="gr-l" d="M0 46 C15 44 22 40 34 41 S52 30 64 31 S84 18 96 16 S112 6 120 3"/></svg><span class="gr-s" style="animation-delay:0.0s"><b>50%</b><small>of the profit is yours</small></span><span class="gr-s" style="animation-delay:2.5s"><b>No broker</b><small>nothing to set up</small></span><span class="gr-s" style="animation-delay:5.0s"><b>20% a year</b><small>of your profit share, from month 13</small></span><span class="gr-s" style="animation-delay:7.5s"><b>5 years</b><small>one simple contract</small></span><i class="gr-live">FTM</i></span>
             <b>Invest with FTM or own FTM shares</b>
             <p>No broker and nothing to install. Deposit into the FTM account, follow it in your client area and share in the profit over a 5-year contract.</p>
@@ -1210,7 +1216,7 @@ body.op-lock{overflow:hidden}
 <div class="mobile-menu" id="mobileMenu">
   <button type="button" class="mm-search js-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Search FTM</button>
   <details class="mm-sec"><summary>Auto Trading</summary><div class="mm-links"><a href="#auto">FTM MACHINE</a><a href="#how">How it works</a><a href="#pricing">Subscription plans</a><a href="/performance.html">Performance record</a></div></details>
-  <details class="mm-sec"><summary>Investment</summary><div class="mm-links"><a href="#invest">Investment</a><a href="#ivCalc">Work out your share</a><a href="#faq" class="js-faq">Frequently asked questions</a></div></details>
+  <details class="mm-sec"><summary>Investment</summary><div class="mm-links"><a href="#invest">Investment</a><a href="#ivCalc">Work out your share</a><a href="#prop">FTM prop</a><a href="#faq" class="js-faq">Frequently asked questions</a></div></details>
   <details class="mm-sec"><summary>Performance</summary><div class="mm-links"><a href="/performance.html">Trust engine</a><a href="/performance.html#mk-all">Portfolio</a><a href="/performance.html#mk-gold">Gold</a><a href="/performance.html#mk-btc">Bitcoin</a><a href="/performance.html#mk-jpy">USD/JPY</a><a href="/performance.html#mk-ndx">US Tech 100</a><a href="/performance.html#mk-boom">Boom 1000</a><a href="/performance.html#mk-hk">HK50</a></div></details>
   <details class="mm-sec"><summary>Markets</summary><div class="mm-links"><a href="#markets">Forex</a><a href="#markets">Stocks</a><a href="#markets">Commodities</a><a href="#markets">Cryptos</a><a href="#markets">Stock Indices</a></div></details>
   <details class="mm-sec"><summary>Partner</summary><div class="mm-links"><a href="#affiliate">Become an FTM affiliate</a><a href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Deriv affiliates via FTM</a><a href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Introducing broker</a><a href="https://t.deriv.link?t=XBTNX2FUBYN9" target="_blank" rel="noopener">Partner login</a></div></details>
@@ -2488,6 +2494,16 @@ body.op-lock{overflow:hidden}
   .invest::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 0%,rgba(212,175,55,.16),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(31,58,147,.7),transparent 60%);pointer-events:none}
   .invest .container{position:relative}
   .inv-eyebrow{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-light);margin-bottom:12px}
+.prop{background:linear-gradient(160deg,#0b1640 0%,#152a7a 100%)}
+.prop-steps{display:grid;gap:12px;align-self:center}
+.prop-st{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.prop-st i{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;color:#0b1640;background:linear-gradient(135deg,#D4AF37,#E3B62F);box-shadow:0 0 0 0 rgba(227,182,47,.45);animation:propPulse 2.6s ease-in-out infinite}
+.prop-st:nth-child(2) i{animation-delay:.85s}.prop-st:nth-child(3) i{animation-delay:1.7s}
+@keyframes propPulse{0%,100%{box-shadow:0 0 0 0 rgba(227,182,47,.45)}50%{box-shadow:0 0 0 9px rgba(227,182,47,0)}}
+@media (prefers-reduced-motion:reduce){.prop-st i{animation:none}}
+.prop-st b{color:#fff;font-size:17px}
+.prop-st small{color:rgba(255,255,255,.72);font-size:14px}
+@media (max-width:860px){.prop-deal{grid-template-columns:1fr}.prop-steps{grid-template-columns:1fr}.prop-st{padding:12px 14px}}
   .inv-title{color:#fff;font-size:clamp(34px,5vw,56px);max-width:820px;margin-bottom:18px}
   .inv-lead{font-size:18px;color:rgba(255,255,255,.85);max-width:720px;margin-bottom:44px}
   .inv-marquee{margin-bottom:28px}
@@ -5645,6 +5661,14 @@ body.op-lock{overflow:hidden}
       },true);
       FTM.openInvest=openI;
     })();
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('.js-prop'); if(!t) return;
+      e.preventDefault(); e.stopPropagation();
+      try{ sessionStorage.setItem('ftm_open','prop'); }catch(x){}
+      var F=window.FTM||{};
+      if(F.session&&F.session.email&&F.openArea){ F.openArea('auto'); setTimeout(function(){ if(F.showView){ F.showView('prop'); try{ sessionStorage.removeItem('ftm_open'); }catch(x){} } },260); return; }
+      if(window.FTM_openSignup) window.FTM_openSignup(); else location.href='/?open=prop';
+    },true);
   })();
   if(location.hash==='#pricing') setTimeout(open,600);
 })();
@@ -5789,6 +5813,33 @@ body.op-lock{overflow:hidden}
   </div>
 </section>
 
+
+<section class="invest prop" id="prop">
+  <div class="container">
+    <div class="inv-deal prop-deal">
+      <div class="inv-deal-txt">
+        <p class="inv-eyebrow">FTM prop</p>
+        <h2 class="inv-title">A funded account, traded for you</h2>
+        <p class="inv-lead">FTM MACHINE trades a prop account for you. You keep half of the profit.</p>
+        <div class="inv-cta">
+          <a class="btn btn-red js-prop" href="/?open=prop">Open your prop account</a>
+          <a class="btn btn-blue" href="/performance.html#prop-a">Open the full test</a>
+        </div>
+      </div>
+      <div class="prop-steps" aria-hidden="true">
+        <div class="prop-st"><i>1</i><b>Choose</b><small>100,000 or 200,000</small></div>
+        <div class="prop-st"><i>2</i><b>Pay</b><small>Card, transfer or crypto</small></div>
+        <div class="prop-st"><i>3</i><b>FTM trades</b><small>Every trade in your client area</small></div>
+      </div>
+    </div>
+    <div class="inv-keys inv-keys-line">
+      <div class="inv-key"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b data-no-i18n>97%</b><small>Challenges passed</small></div>
+      <div class="inv-key"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><b data-no-i18n>0 / 178</b><small>Challenges lost</small></div>
+      <div class="inv-key"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none"/></svg></span><b data-no-i18n>50%</b><small>of the profit is yours</small></div>
+      <div class="inv-key"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20"/></svg></span><b data-no-i18n>1,000&euro;</b><small>for a 100,000 account</small></div>
+    </div>
+  </div>
+</section>
 
 <section class="partner" id="partner">
   <div class="container">
@@ -9131,8 +9182,6 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 })();
 </script>
 <style>
-.pr-locked{position:relative;opacity:.62;filter:saturate(.75);pointer-events:none;user-select:none}
-  .pr-locked .pr-opt{cursor:default}
   .pr-wrap{display:grid;gap:18px}
 .pr-hero{background:linear-gradient(135deg,#0b1640,#1F3A93);color:#fff;border-radius:24px;padding:26px 28px;position:relative;overflow:hidden}
 .pr-hero h3{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;color:#fff}
@@ -9140,9 +9189,31 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 .pr-hero::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(227,182,47,.32),transparent 70%);animation:prGlow 7s ease-in-out infinite}
 @keyframes prGlow{50%{transform:translate(-16px,12px) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.pr-hero::after{animation:none}}
-.pr-gate{display:grid;gap:10px;justify-items:start}
-.pr-gate ul{margin:0;padding-left:18px;color:#4a5673}
-.pr-gate li{margin:0 0 4px}
+.pr-hero{display:grid;gap:16px}
+.pr-hero-txt p{font-size:16px}
+.pr-proof{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;position:relative;z-index:1}
+.pr-proof span{display:grid;line-height:1.15}
+.pr-proof b{font-size:22px;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr-proof small{color:#c9d2ff;font-size:12px}
+.pr-proof a{color:var(--gold-light,#E3B62F);font-weight:700;font-size:14px;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.pr-steps-top{margin:4px 0 0}
+.pr-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.pr-card-head h3{margin:0}
+.pr-step-no{width:30px;height:30px;border-radius:50%;background:#0b1640;color:#E3B62F;font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.pr-sub{margin:18px 0 10px;font-weight:700;color:#0b1640}
+.pr-style{gap:10px}
+.pr-style b{font-size:17px}
+.pr-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#0b1640,#1F3A93);color:#fff;margin:0 0 16px}
+.pr-sum b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr-sum span{color:#c9d2ff}
+.pr-sum em{font-style:normal;font-weight:800;color:#E3B62F;margin-left:auto;font-variant-numeric:tabular-nums}
+.pr-take{margin-top:16px;width:100%;justify-content:center}
+.pr-more{margin-top:16px;border-top:1px solid rgba(11,20,64,.08);padding-top:12px}
+.pr-more summary{cursor:pointer;font-weight:700;color:#0b1640;list-style:none;display:flex;align-items:center;gap:8px}
+.pr-more summary::-webkit-details-marker{display:none}
+.pr-more summary::after{content:"";width:8px;height:8px;border-right:2px solid #0b1640;border-bottom:2px solid #0b1640;transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.pr-more[open] summary::after{transform:rotate(-135deg)}
+.pr-more .pr-terms{margin:12px 0 0}
 .pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pr-opt{position:relative;display:grid;gap:4px;padding:18px;border-radius:18px;border:2px solid #dde2ee;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
 .pr-opt:hover{transform:translateY(-2px)}
@@ -9417,8 +9488,8 @@ html.ed-playing{overflow:hidden}
 .pr-steps li.is-now{color:#fff}.pr-steps li.is-now i{background:linear-gradient(90deg,#D4AF37,#E3B62F);animation:prStep 1.8s ease-in-out infinite}
 @keyframes prStep{0%,100%{opacity:.55}50%{opacity:1}}
 .pr-setup .pr-figs{margin-top:16px}
-@media (max-width:860px){.pr-styles{grid-template-columns:1fr}.pr-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-figs>.pr-fig:last-child:nth-child(odd){grid-column:1/-1}}
-@media (max-width:600px){.pr-grid{grid-template-columns:1fr}.pr-hero{padding:22px 20px}.pr-hero h3{font-size:21px}}
+@media (max-width:860px){.pr-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-figs>.pr-fig:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:600px){.pr-hero{padding:22px 20px}.pr-hero h3{font-size:21px}.pr-opt{padding:14px}.pr-opt b{font-size:19px}.pr-proof{gap:8px 16px}.pr-proof b{font-size:19px}.pr-proof a{width:100%;margin:0}.pr-styles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pr-style{padding:12px 10px}.pr-style b{font-size:14px}}
 </style>
 <script>(function(){
   function tr(x){ return (typeof I18NE!=='undefined'&&I18NE.t)?I18NE.t(x):x; }
@@ -10268,7 +10339,7 @@ html.ed-playing{overflow:hidden}
   var AFF_MIN=1000;
   var VIA=[{k:'card',n:'Card',d:'Visa · Mastercard · Apple Pay · Google Pay'},{k:'transfer',n:'Bank transfer',d:'A euro account for Europe, a naira account for Nigeria'},{k:'crypto',n:'Crypto',d:'USDT or Bitcoin, straight to FTM'}];
   var COIN=[{k:'usdt',n:'USDT'},{k:'btc',n:'Bitcoin'}];
-  var S={size:'200',style:'bal',stand:null,acct:null,order:null,asked:false,em:'',via:'card',region:'eur',coin:'usdt',name:'',bank:{},pay:null,busy:false};
+  var S={size:'200',style:'grow',stand:null,acct:null,order:null,asked:false,em:'',via:'card',region:'eur',coin:'usdt',name:'',bank:{},pay:null,busy:false};
   function propMe(){ try{ var f=window.FTM||{}; return f.whoseData?f.whoseData():''; }catch(e){ return ''; } }
   function propWipe(){ S.acct=null; S.order=null; S.asked=false; S.pay=null; S.bank={}; S.name=''; S.em=propMe(); }
   try{ if(window.FTM&&FTM.forget) FTM.forget(propWipe); }catch(e){}
@@ -10297,46 +10368,52 @@ html.ed-playing{overflow:hidden}
   function standing(){
     var S0=(window.FTM||{}).session||{}; S.stand={ok:!!S0.email}; return Promise.resolve(S.stand);
   }
-  function hero(){
-    return '<div class="pr-hero"><h3>'+esc(tr('FTM prop'))+'</h3>'
-      +'<p>'+esc(tr('FTM MACHINE trades a prop account for you.'))+'</p>'
-      +'<p>'+esc(tr('FTM buys the account. You watch every trade and stop it whenever you want.'))+'</p></div>';
+  function proofRow(){
+    return '<div class="pr-proof">'+[['97%','Challenges passed'],['0 / 178','Challenges lost'],['5 / 5','Years in profit']].map(function(x){
+      return '<span><b>'+esc(x[0])+'</b><small>'+esc(tr(x[1]))+'</small></span>'; }).join('')
+      +'<a href="/performance.html#prop-a" target="_blank" rel="noopener">'+esc(tr('Open the full test'))+'</a></div>';
   }
-  function proof(){
-    return '<div class="app-card"><h3>'+esc(tr('Tested on a funded account'))+'</h3><div class="pr-figs">'
-      +fig('Challenges passed','97%')+fig('Challenges lost','0 / 178')+fig('Months in profit','88%')+fig('Years in profit','5 / 5')+'</div>'
-      +'<a class="btn" href="/performance.html#prop-a" target="_blank" rel="noopener" style="margin-top:14px;display:inline-flex">'+esc(tr('Open the full test'))+'</a></div>';
+  function hero(step){
+    var steps=['Choose','Pay','FTM trades'];
+    var li=steps.map(function(t,i){ return '<li class="'+(i<step?'is-done':i===step?'is-now':'')+'"><i></i><b>'+esc(tr(t))+'</b></li>'; }).join('');
+    return '<div class="pr-hero"><div class="pr-hero-txt"><h3>'+esc(tr('FTM prop'))+'</h3>'
+      +'<p>'+esc(tr('FTM MACHINE trades a prop account for you.'))+' '+esc(tr('You keep half of the profit.'))+'</p></div>'
+      +proofRow()+(step===undefined?'':'<ol class="pr-steps pr-steps-top">'+li+'</ol>')+'</div>';
   }
-  function chooser(lock){
-    var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.size===o.k?' is-on':'')+'" data-size="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
+  function proof(){ return ''; }
+  function chooser(){
+    var sizes=SIZE.map(function(o){ return '<button type="button" class="pr-opt'+(S.size===o.k?' is-on':'')+'" data-size="'+o.k+'">'
       +'<b>'+num(o.size)+'</b><small>'+esc(tr('account'))+'</small><em>'+eur(o.fee)+'</em></button>'; }).join('');
-    var styles=STYLE.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.style===o.k?' is-on':'')+'" data-style="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
-      +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr('Sets how big the funded account trades. Conservative smallest, Growth largest.'))+'</small>'
-      +'<span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('');
-    return '<div class="app-card"><h3>'+esc(tr('Choose the account'))+'</h3><div class="pr-grid">'+sizes+'</div></div>'
-      +'<div class="app-card"><h3>'+esc(tr('Choose how it trades'))+'</h3><div class="pr-styles">'+styles+'</div>'
-      +'<p class="pr-note">'+esc(tr('All three pass in about the same time, roughly a month. The style sets what the account earns once it is funded.'))+'</p>'
-      +'<p class="pr-note">'+esc(tr('It takes effect when your account is funded.'))+'</p>'
-      +'<p class="pr-note">'+esc(tr('A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.'))+'</p></div>';
+    var styles=STYLE.map(function(o){ return '<button type="button" class="pr-opt pr-style'+(S.style===o.k?' is-on':'')+'" data-style="'+o.k+'">'
+      +'<b>'+esc(tr(o.n))+'</b><span class="pr-bar"><i style="width:'+o.use+'%"></i></span></button>'; }).join('');
+    return '<div class="app-card pr-card"><div class="pr-card-head"><h3>'+esc(tr('Choose the account'))+'</h3><span class="pr-step-no">1</span></div>'
+      +'<div class="pr-grid">'+sizes+'</div>'
+      +'<p class="pr-sub">'+esc(tr('Choose how it trades'))+'</p><div class="pr-styles">'+styles+'</div>'
+      +'<p class="pr-note">'+esc(tr('Growth earns the most. All three pass in about a month.'))+'</p></div>';
   }
   function nameNow(){ var i=document.getElementById('prName'); if(i) S.name=i.value; }
-  function payPanel(lock){
-    var opts=VIA.map(function(o){ return '<button type="button" class="pr-opt'+(!lock&&S.via===o.k?' is-on':'')+'" data-via="'+o.k+'"'+(lock?' disabled tabindex="-1"':'')+'>'
+  function payPanel(){
+    var opts=VIA.map(function(o){ return '<button type="button" class="pr-opt'+(S.via===o.k?' is-on':'')+'" data-via="'+o.k+'">'
       +'<b>'+esc(tr(o.n))+'</b><small>'+esc(tr(o.d))+'</small></button>'; }).join('');
     var nm=S.name||holderName();
     var extra='';
-    if(!lock&&S.via==='transfer'){
+    if(S.via==='transfer'){
       extra='<label class="pr-fld"><span>'+esc(tr('Which account you send to'))+'</span>'
         +'<select id="prRegion"><option value="eur"'+(S.region==='eur'?' selected':'')+'>'+esc(tr('Euro account (Europe and elsewhere)'))+'</option>'
         +'<option value="ngn"'+(S.region==='ngn'?' selected':'')+'>'+esc(tr('Naira account (Nigeria)'))+'</option></select></label>';
     }
-    if(!lock&&S.via==='crypto'){
+    if(S.via==='crypto'){
       extra='<div class="pr-coins">'+COIN.map(function(c){ return '<button type="button" class="pr-chip'+(S.coin===c.k?' is-on':'')+'" data-coin="'+c.k+'">'+esc(c.n)+'</button>'; }).join('')+'</div>';
     }
-    return '<div class="app-card"><h3>'+esc(tr('Choose how you pay'))+'</h3><div class="pr-vias">'+opts+'</div>'
+    var sz=(SIZE.filter(function(x){ return x.k===S.size; })[0]||SIZE[0]), stl=(STYLE.filter(function(x){ return x.k===S.style; })[0]||STYLE[1]);
+    return '<div class="app-card pr-card"><div class="pr-card-head"><h3>'+esc(tr('Choose how you pay'))+'</h3><span class="pr-step-no">2</span></div>'
+      +'<div class="pr-sum"><b>'+num(sz.size)+'</b><span>'+esc(tr(stl.n))+'</span><em>'+eur(sz.fee)+'</em></div>'
+      +'<div class="pr-vias">'+opts+'</div>'
       +'<div class="pr-form"><label class="pr-fld"><span>'+esc(tr('Your full name'))+'</span>'
-      +'<input type="text" id="prName" autocomplete="name" value="'+esc(nm)+'"'+(lock?' disabled tabindex="-1"':'')+'></label>'+extra+'</div>'
-      +'<p class="pr-note">'+esc(tr('The name on your FTM prop account.'))+'</p></div>';
+      +'<input type="text" id="prName" autocomplete="name" value="'+esc(nm)+'"></label>'+extra+'</div>'
+      +'<button type="button" class="btn btn-gold pr-take" id="prTake">'+esc(tr('Take this account'))+'</button>'
+      +'<p class="pr-note" id="prMsg" aria-live="polite" hidden></p>'
+      +'<details class="pr-more"><summary>'+esc(tr('What you agree to'))+'</summary>'+terms()+'</details></div>';
   }
   function holderName(){ var S0=(window.FTM||{}).session||{}; return String(S0.name||'').trim(); }
   function row(l,v,copy){ return '<div class="pr-brow"><span>'+esc(tr(l))+'</span><b'+(copy?' class="pr-copy" data-copy="'+esc(v)+'" title="'+esc(tr('Copy'))+'"':'')+'>'+esc(v)+'</b></div>'; }
@@ -10369,24 +10446,23 @@ html.ed-playing{overflow:hidden}
       +'<button type="button" class="btn btn-outline" id="prTxGo">'+esc(tr('Tell FTM'))+'</button>'
       +'<p class="pr-note" id="prTxMsg" aria-live="polite" hidden></p></div></div>';
   }
-  function terms(lock){
-    return '<div class="app-card"><h3>'+esc(tr('Before you take one'))+'</h3><ul class="pr-terms">'
+  function terms(){
+    return '<ul class="pr-terms">'
       +'<li>'+esc(tr('FTM buys the account and FTM MACHINE trades it.'))+'</li>'
       +'<li>'+esc(tr('You see every trade, and you can stop the trading at any time. When you stop it, the withdrawal starts.'))+'</li>'
       +'<li>'+esc(tr('Profit is shared 50/50 after the prop firm takes its cut. FTM earns only when the account earns.'))+'</li>'
       +'<li>'+esc(tr('The first withdrawal opens one year after the account is funded. From then on you can withdraw in any month the account is in profit, and you take half.'))+'</li>'
       +'<li>'+esc(tr('On your first withdrawal, a fifth of your half opens your own FTM trading account, pays its first year of auto trading and is deposited on it to trade.'))+'</li>'
+      +'<li>'+esc(tr('A prop firm closes an account the moment a rule is broken, so every style stays well inside the limits.'))+'</li>'
       +'<li>'+esc(tr('If the account does not pass, or the prop firm closes it, the subscription is not returned.'))+'</li>'
-      +'<li>'+esc(tr('Subscriptions are not refundable.'))+'</li></ul>'
-      +(lock?'':'<button type="button" class="btn btn-gold" id="prTake">'+esc(tr('Take this account'))+'</button>'
-        +'<p class="pr-note" id="prMsg" aria-live="polite" hidden></p>')+'</div>';
+      +'<li>'+esc(tr('Subscriptions are not refundable.'))+'</li></ul>';
   }
   function fig(l,v){ return '<div class="pr-fig"><span>'+esc(tr(l))+'</span><b>'+esc(v)+'</b></div>'; }
   function holder(){ var S0=(window.FTM||{}).session||{}; var n=(S0.name||'').trim();
     if(!n&&S0.email) n=String(S0.email).split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,function(c){ return c.toUpperCase(); });
     return n||tr('You'); }
   function settingUp(o){
-    if(o.paid==='await'&&o.via==='transfer') return '<div class="pr-wrap">'+hero()+transferPanel(o)+proof()+'</div>';
+    if(o.paid==='await'&&o.via==='transfer') return '<div class="pr-wrap">'+hero(1)+transferPanel(o)+'</div>';
     var steps=[['paid','Payment received'],['buying','Account bought'],['live','Trading']];
     var now=o.paid==='claimed'?0:(o.stage==='buying'?1:0);
     var lead=o.paid==='claimed'
@@ -10401,7 +10477,7 @@ html.ed-playing{overflow:hidden}
       +'<ol class="pr-steps">'+li+'</ol>'
       +'<div class="pr-figs">'+fig('Account holder',holder())+fig('Account',num(sz.size))+fig('Risk profile',tr(stl.n))+'</div>'
       +'<p class="pr-note">'+esc(tr('You do not need to do anything. We will email you when your account starts trading.'))+'</p></div>'
-      +proof()+'</div>';
+      +'</div>';
   }
   function withdrawals(a){
     var C=window.FTMCalc; if(!C||!C.propPayout) return '';
@@ -10444,11 +10520,11 @@ html.ed-playing{overflow:hidden}
   function render(){
     var v=el(); if(!v) return;
     if(!S.stand){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
-    if(!S.stand.ok){ v.innerHTML='<div class="pr-wrap">'+hero()+proof()+'</div>'; return; }
+    if(!S.stand.ok){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
     if(S.acct){ v.innerHTML=running(S.acct); return; }
     if(S.order){ v.innerHTML=settingUp(S.order); return; }
-    if(S.pay){ v.innerHTML='<div class="pr-wrap">'+hero()+cryptoPanel(S.pay)+proof()+'</div>'; return; }
-    v.innerHTML='<div class="pr-wrap">'+hero()+proof()+chooser()+payPanel()+terms()+'</div>';
+    if(S.pay){ v.innerHTML='<div class="pr-wrap">'+hero(1)+cryptoPanel(S.pay)+'</div>'; return; }
+    v.innerHTML='<div class="pr-wrap">'+hero(0)+chooser()+payPanel()+'</div>';
   }
   document.addEventListener('click',function(e){
     var v=el(); if(!v||!e.target.closest||!v.contains(e.target)) return;

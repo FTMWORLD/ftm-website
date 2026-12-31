@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Tranzacționare în pauză. Nu se vor deschide tranzacții noi; tranzacțiile dvs. deschise rămân așa cum sunt.",
 "Trading paused and every open trade closed.": "Tranzacționare în pauză și toate tranzacțiile deschise închise.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Tranzacționare reluată. FTM MACHINE tranzacționează din nou pe acest cont.",
-"Avg day win / loss": "Câștig / pierdere medie pe zi"
+"Avg day win / loss": "Câștig / pierdere medie pe zi",
+"100,000 or 200,000": "100.000 sau 200.000",
+"A funded account, traded for you": "Un cont finanțat, tranzacționat pentru dvs.",
+"Card, transfer or crypto": "Card, transfer sau cripto",
+"Choose": "Alegeți",
+"Every trade in your client area": "Fiecare tranzacție în zona dvs. de client",
+"Growth earns the most. All three pass in about a month.": "Creștere câștigă cel mai mult. Toate trei trec în aproximativ o lună.",
+"Open your prop account": "Deschideți contul dvs. prop",
+"Pay": "Plătiți",
+"What you agree to": "Ce acceptați",
+"You keep half of the profit.": "Jumătate din profit este a dvs.",
+"for a 100,000 account": "pentru un cont de 100.000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE tranzacționează un cont prop pentru dumneavoastră. Jumătate din profit este a dvs."
 }

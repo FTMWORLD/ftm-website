@@ -13,6 +13,28 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, morning - FTM prop: its own entrance, its own page (owner, by phone, after a customer call)
+
+What: a customer from Tajikistan who wanted a prop account tapped Take this account and was sent to the FTM MACHINE
+plans. Cause: the client-area prop page required an FTM MACHINE subscription, an investment, shares or 1,000 EUR of
+affiliate commission first, and the public site had no FTM prop entry at all (no menu item, no section), so the only
+way in was the FTM MACHINE sign-up. Done in two pushes:
+1. The gate is gone: every signed-in member takes a prop account at once (card, transfer or crypto). Live at 11:40 Berlin.
+2. The entrance and the page: a home-page section (#prop, after Investment) with Open your prop account, Open the full
+   test, the three steps and four proof figures; FTM prop in the laptop drop-down (its own column) and the phone menu;
+   the button keeps the prop intent through sign-up and, signed in, opens the prop page. The client-area page is now one
+   hero (proof figures, Open the full test, the Choose / Pay / FTM trades strip), card 1 Choose the account (two sizes,
+   three styles on one row, Growth the default), card 2 Choose how you pay (the choice repeated as size, style, price;
+   card, transfer, crypto; the name; Take this account), and the terms behind What you agree to, closed by default.
+   12 new strings in all 49 languages.
+
+Why: a paying customer, on the phone, could not buy. FTM prop and FTM MACHINE are different products with different
+onboarding (owner, 31 Dec); the page must sell a prop account on its own.
+
+How measured: .github/tests/prop.js (54 checks: the gate is gone, the section and menus exist, signed out the button
+opens the sign-up and keeps the intent, signed in it opens the prop page with the hero, two cards and the closed
+drop-down); prop-pay.js for the three ways to pay; screenshots on 390, 1024 and 1366 px.
+
 ## 31 December 2026, early morning - the same rule on every view, not only the dashboard
 
 What: during an engine outage the Calendar (win rate, trades, wins), Performance and Sessions views now show "—"

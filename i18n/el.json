@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Οι συναλλαγές τέθηκαν σε παύση. Δεν θα ανοίξουν νέες συναλλαγές· οι ανοιχτές σας παραμένουν ως έχουν.",
 "Trading paused and every open trade closed.": "Οι συναλλαγές τέθηκαν σε παύση και όλες οι ανοιχτές συναλλαγές έκλεισαν.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Οι συναλλαγές συνεχίζονται. Το FTM MACHINE συναλλάσσεται ξανά σε αυτόν τον λογαριασμό.",
-"Avg day win / loss": "Μέσο ημερήσιο κέρδος / ζημία"
+"Avg day win / loss": "Μέσο ημερήσιο κέρδος / ζημία",
+"100,000 or 200,000": "100.000 ή 200.000",
+"A funded account, traded for you": "Ένας χρηματοδοτούμενος λογαριασμός, που τον διαχειριζόμαστε για εσάς",
+"Card, transfer or crypto": "Κάρτα, μεταφορά ή κρυπτονόμισμα",
+"Choose": "Επιλέξτε",
+"Every trade in your client area": "Κάθε συναλλαγή στον χώρο πελάτη σας",
+"Growth earns the most. All three pass in about a month.": "Το Ανάπτυξη κερδίζει τα περισσότερα. Και τα τρία περνούν σε περίπου έναν μήνα.",
+"Open your prop account": "Ανοίξτε τον prop λογαριασμό σας",
+"Pay": "Πληρώστε",
+"What you agree to": "Με τι συμφωνείτε",
+"You keep half of the profit.": "Κρατάτε το μισό κέρδος.",
+"for a 100,000 account": "για λογαριασμό 100.000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "Το FTM MACHINE κάνει συναλλαγές σε λογαριασμό prop για εσάς. Κρατάτε το μισό κέρδος."
 }

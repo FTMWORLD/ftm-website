@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "交易已暫停。不會再開新單；您的持倉維持不變。",
 "Trading paused and every open trade closed.": "交易已暫停，並已平掉所有持倉。",
 "Trading resumed. FTM MACHINE is trading this account again.": "交易已恢復。FTM MACHINE 再次在此帳戶交易。",
-"Avg day win / loss": "平均盈利 / 虧損日"
+"Avg day win / loss": "平均盈利 / 虧損日",
+"100,000 or 200,000": "100,000 或 200,000",
+"A funded account, traded for you": "一個由我們為您操盤的資助帳戶",
+"Card, transfer or crypto": "卡片、轉帳或加密貨幣",
+"Choose": "選擇",
+"Every trade in your client area": "每一筆交易都在您的客戶專區",
+"Growth earns the most. All three pass in about a month.": "進取型 收益最高。三者都約在一個月內通過。",
+"Open your prop account": "開立您的 prop 帳戶",
+"Pay": "付款",
+"What you agree to": "您同意的內容",
+"You keep half of the profit.": "利潤的一半歸您。",
+"for a 100,000 account": "以 100,000 帳戶計",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE 代你在自營帳戶上交易。 利潤的一半歸您。"
 }

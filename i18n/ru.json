@@ -2757,5 +2757,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Торговля приостановлена. Новые сделки открываться не будут; ваши открытые сделки остаются как есть.",
 "Trading paused and every open trade closed.": "Торговля приостановлена, все открытые сделки закрыты.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Торговля возобновлена. FTM MACHINE снова торгует на этом счёте.",
-"Avg day win / loss": "Средний день прибыли / убытка"
+"Avg day win / loss": "Средний день прибыли / убытка",
+"100,000 or 200,000": "100 000 или 200 000",
+"A funded account, traded for you": "Фондированный счёт, которым торгуют за вас",
+"Card, transfer or crypto": "Карта, перевод или криптовалюта",
+"Choose": "Выберите",
+"Every trade in your client area": "Каждая сделка в вашем кабинете клиента",
+"Growth earns the most. All three pass in about a month.": "Рост приносит больше всего. Все три проходят примерно за месяц.",
+"Open your prop account": "Откройте свой проп-счёт",
+"Pay": "Оплатите",
+"What you agree to": "С чем вы соглашаетесь",
+"You keep half of the profit.": "Половина прибыли — ваша.",
+"for a 100,000 account": "за счёт 100 000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE торгует проп-счётом за вас. Половина прибыли — ваша."
 }

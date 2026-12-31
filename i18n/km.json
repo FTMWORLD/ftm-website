@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "បានផ្អាកការជួញដូរ។ នឹងមិនបើកការជួញដូរថ្មីទេ ហើយការជួញដូរដែលកំពុងបើករបស់អ្នកនៅដដែល។",
 "Trading paused and every open trade closed.": "បានផ្អាកការជួញដូរ ហើយបានបិទការជួញដូរដែលកំពុងបើកទាំងអស់។",
 "Trading resumed. FTM MACHINE is trading this account again.": "បានបន្តការជួញដូរ។ FTM MACHINE កំពុងជួញដូរនៅលើគណនីនេះម្ដងទៀត។",
-"Avg day win / loss": "ថ្ងៃចំណេញ / ខាតជាមធ្យម"
+"Avg day win / loss": "ថ្ងៃចំណេញ / ខាតជាមធ្យម",
+"100,000 or 200,000": "100,000 ឬ 200,000",
+"A funded account, traded for you": "គណនីដែលមានទុន ជួញដូរជំនួសអ្នក",
+"Card, transfer or crypto": "កាត ផ្ទេរប្រាក់ ឬគ្រីបតូ",
+"Choose": "ជ្រើសរើស",
+"Every trade in your client area": "រាល់ការជួញដូរនៅក្នុងតំបន់អតិថិជនរបស់អ្នក",
+"Growth earns the most. All three pass in about a month.": "កំណើន រកបានច្រើនជាងគេ។ ទាំងបីឆ្លងក្នុងរយៈពេលប្រហែលមួយខែ។",
+"Open your prop account": "បើកគណនី prop របស់អ្នក",
+"Pay": "បង់ប្រាក់",
+"What you agree to": "អ្វីដែលអ្នកយល់ព្រម",
+"You keep half of the profit.": "ពាក់កណ្តាលនៃប្រាក់ចំណេញជារបស់អ្នក។",
+"for a 100,000 account": "សម្រាប់គណនី 100,000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ធ្វើពាណិជ្ជកម្មលើគណនីព្រប់ជំនួសអ្នក។ ពាក់កណ្តាលនៃប្រាក់ចំណេញជារបស់អ្នក។"
 }

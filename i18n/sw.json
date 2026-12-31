@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Biashara imesitishwa. Hakuna biashara mpya zitakazofunguliwa; biashara zako zilizo wazi zinabaki jinsi zilivyo.",
 "Trading paused and every open trade closed.": "Biashara imesitishwa na biashara zote zilizo wazi zimefungwa.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Biashara imeendelea. FTM MACHINE inafanya biashara tena kwenye akaunti hii.",
-"Avg day win / loss": "Wastani wa siku ya ushindi / hasara"
+"Avg day win / loss": "Wastani wa siku ya ushindi / hasara",
+"100,000 or 200,000": "100,000 au 200,000",
+"A funded account, traded for you": "Akaunti iliyofadhiliwa, inayofanyiwa biashara kwa niaba yako",
+"Card, transfer or crypto": "Kadi, uhamisho au crypto",
+"Choose": "Chagua",
+"Every trade in your client area": "Kila biashara katika eneo lako la mteja",
+"Growth earns the most. All three pass in about a month.": "Ukuaji hupata zaidi. Zote tatu hufaulu ndani ya takriban mwezi mmoja.",
+"Open your prop account": "Fungua akaunti yako ya prop",
+"Pay": "Lipa",
+"What you agree to": "Unachokubali",
+"You keep half of the profit.": "Nusu ya faida ni yako.",
+"for a 100,000 account": "kwa akaunti ya 100,000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE hufanya biashara kwenye akaunti ya prop kwa niaba yako. Nusu ya faida ni yako."
 }

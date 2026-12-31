@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Ukuhweba kumisiwe okwesikhashana. Akukho kuhweba okusha okuzovulwa; ukuhweba kwakho okuvuliwe kuhlala kunjalo.",
 "Trading paused and every open trade closed.": "Ukuhweba kumisiwe futhi konke ukuhweba okuvuliwe kuvaliwe.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ukuhweba kuqhubekile. I-FTM MACHINE iyahweba futhi kule akhawunti.",
-"Avg day win / loss": "Isilinganiso sosuku lwenzuzo / lokulahlekelwa"
+"Avg day win / loss": "Isilinganiso sosuku lwenzuzo / lokulahlekelwa",
+"100,000 or 200,000": "100,000 noma 200,000",
+"A funded account, traded for you": "I-akhawunti exhasiwe, ehwetshelwa wena",
+"Card, transfer or crypto": "Ikhadi, ukudlulisa noma i-crypto",
+"Choose": "Khetha",
+"Every trade in your client area": "Yonke ingxoxo yokuhweba endaweni yakho yekhasimende",
+"Growth earns the most. All three pass in about a month.": "Ukukhula ihola kakhulu. Zontathu ziphumelela cishe ngenyanga eyodwa.",
+"Open your prop account": "Vula i-akhawunti yakho ye-prop",
+"Pay": "Khokha",
+"What you agree to": "Lokho ovumelana nakho",
+"You keep half of the profit.": "Ingxenye yenzuzo ingeyakho.",
+"for a 100,000 account": "nge-akhawunti ye-100,000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "I-FTM MACHINE ihwebela wena ku-akhawunti ye-prop. Ingxenye yenzuzo ingeyakho."
 }

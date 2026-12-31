@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Торгівлю призупинено. Нові угоди не відкриватимуться; ваші відкриті угоди залишаються як є.",
 "Trading paused and every open trade closed.": "Торгівлю призупинено, всі відкриті угоди закрито.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Торгівлю відновлено. FTM MACHINE знову торгує на цьому рахунку.",
-"Avg day win / loss": "Середній день прибутку / збитку"
+"Avg day win / loss": "Середній день прибутку / збитку",
+"100,000 or 200,000": "100 000 або 200 000",
+"A funded account, traded for you": "Фондований рахунок, яким торгують за вас",
+"Card, transfer or crypto": "Картка, переказ або криптовалюта",
+"Choose": "Оберіть",
+"Every trade in your client area": "Кожна угода у вашому кабінеті клієнта",
+"Growth earns the most. All three pass in about a month.": "Зростання приносить найбільше. Усі три проходять приблизно за місяць.",
+"Open your prop account": "Відкрийте свій проп-рахунок",
+"Pay": "Оплатіть",
+"What you agree to": "З чим ви погоджуєтесь",
+"You keep half of the profit.": "Половина прибутку — ваша.",
+"for a 100,000 account": "за рахунок 100 000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE торгує проп-рахунком за вас. Половина прибутку — ваша."
 }

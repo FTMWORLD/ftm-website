@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "거래가 일시 중지되었습니다. 새 거래는 열리지 않으며, 보유 중인 거래는 그대로 유지됩니다.",
 "Trading paused and every open trade closed.": "거래가 일시 중지되고 보유 중인 거래가 모두 청산되었습니다.",
 "Trading resumed. FTM MACHINE is trading this account again.": "거래가 재개되었습니다. FTM MACHINE이 이 계좌에서 다시 거래하고 있습니다.",
-"Avg day win / loss": "평균 수익일 / 손실일"
+"Avg day win / loss": "평균 수익일 / 손실일",
+"100,000 or 200,000": "100,000 또는 200,000",
+"A funded account, traded for you": "당신을 위해 운용되는 펀디드 계좌",
+"Card, transfer or crypto": "카드, 송금 또는 암호화폐",
+"Choose": "선택",
+"Every trade in your client area": "모든 거래를 고객 영역에서",
+"Growth earns the most. All three pass in about a month.": "성장형가 가장 많이 법니다. 세 가지 모두 약 한 달 안에 통과합니다.",
+"Open your prop account": "프롭 계좌 열기",
+"Pay": "결제",
+"What you agree to": "동의하는 내용",
+"You keep half of the profit.": "수익의 절반은 당신의 것입니다.",
+"for a 100,000 account": "100,000 계좌 기준",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE이 당신을 대신해 프롭 계좌에서 매매합니다. 수익의 절반은 당신의 것입니다."
 }

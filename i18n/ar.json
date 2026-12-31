@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "تم إيقاف التداول مؤقتًا. لن تُفتح صفقات جديدة؛ وتبقى صفقاتك المفتوحة كما هي.",
 "Trading paused and every open trade closed.": "تم إيقاف التداول مؤقتًا وإغلاق كل الصفقات المفتوحة.",
 "Trading resumed. FTM MACHINE is trading this account again.": "استُؤنف التداول. FTM MACHINE يتداول على هذا الحساب من جديد.",
-"Avg day win / loss": "متوسط ربح / خسارة اليوم"
+"Avg day win / loss": "متوسط ربح / خسارة اليوم",
+"100,000 or 200,000": "100,000 أو 200,000",
+"A funded account, traded for you": "حساب ممول، يُتداول من أجلك",
+"Card, transfer or crypto": "بطاقة أو تحويل أو عملة رقمية",
+"Choose": "اختر",
+"Every trade in your client area": "كل صفقة في منطقة العميل الخاصة بك",
+"Growth earns the most. All three pass in about a month.": "نمو يحقق الأكثر. الثلاثة تجتاز في نحو شهر.",
+"Open your prop account": "افتح حساب البروب الخاص بك",
+"Pay": "ادفع",
+"What you agree to": "ما توافق عليه",
+"You keep half of the profit.": "تحتفظ بنصف الربح.",
+"for a 100,000 account": "لحساب 100,000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE يتداول حساب بروب نيابة عنك. تحتفظ بنصف الربح."
 }

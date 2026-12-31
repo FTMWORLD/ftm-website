@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "ട്രേഡിംഗ് താൽക്കാലികമായി നിർത്തി. പുതിയ ട്രേഡുകൾ തുറക്കില്ല; നിങ്ങളുടെ തുറന്ന ട്രേഡുകൾ അതേപടി തുടരും.",
 "Trading paused and every open trade closed.": "ട്രേഡിംഗ് നിർത്തി, തുറന്ന എല്ലാ ട്രേഡുകളും ക്ലോസ് ചെയ്തു.",
 "Trading resumed. FTM MACHINE is trading this account again.": "ട്രേഡിംഗ് പുനരാരംഭിച്ചു. FTM MACHINE ഈ അക്കൗണ്ടിൽ വീണ്ടും ട്രേഡ് ചെയ്യുന്നു.",
-"Avg day win / loss": "ശരാശരി ദിന ലാഭം / നഷ്ടം"
+"Avg day win / loss": "ശരാശരി ദിന ലാഭം / നഷ്ടം",
+"100,000 or 200,000": "100,000 അല്ലെങ്കിൽ 200,000",
+"A funded account, traded for you": "നിങ്ങൾക്കായി ട്രേഡ് ചെയ്യുന്ന ഫണ്ടഡ് അക്കൗണ്ട്",
+"Card, transfer or crypto": "കാർഡ്, ട്രാൻസ്ഫർ അല്ലെങ്കിൽ ക്രിപ്റ്റോ",
+"Choose": "തിരഞ്ഞെടുക്കുക",
+"Every trade in your client area": "നിങ്ങളുടെ ക്ലയന്റ് ഏരിയയിലെ ഓരോ ട്രേഡും",
+"Growth earns the most. All three pass in about a month.": "വളർച്ച ഏറ്റവും കൂടുതൽ നേടുന്നു. മൂന്നും ഏകദേശം ഒരു മാസത്തിനുള്ളിൽ പാസാകുന്നു.",
+"Open your prop account": "നിങ്ങളുടെ പ്രോപ്പ് അക്കൗണ്ട് തുറക്കുക",
+"Pay": "പണമടയ്ക്കുക",
+"What you agree to": "നിങ്ങൾ സമ്മതിക്കുന്നത്",
+"You keep half of the profit.": "ലാഭത്തിന്റെ പകുതി നിങ്ങളുടേതാണ്.",
+"for a 100,000 account": "100,000 അക്കൗണ്ടിന്",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE നിങ്ങൾക്കായി ഒരു പ്രോപ്പ് അക്കൗണ്ടിൽ ട്രേഡ് ചെയ്യുന്നു. ലാഭത്തിന്റെ പകുതി നിങ്ങളുടേതാണ്."
 }

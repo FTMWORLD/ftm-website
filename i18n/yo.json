@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "A ti dá ìṣòwò dúró fún ìgbà díẹ̀. Kò ní sí ìṣòwò tuntun; àwọn ìṣòwò rẹ tó ṣí sílẹ̀ wà bí wọ́n ṣe wà.",
 "Trading paused and every open trade closed.": "A ti dá ìṣòwò dúró, a sì ti pa gbogbo ìṣòwò tó ṣí sílẹ̀.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ìṣòwò ti bẹ̀rẹ̀ padà. FTM MACHINE ń ṣòwò lórí àkáǹtì yìí lẹ́ẹ̀kan sí i.",
-"Avg day win / loss": "Àpapọ̀ ọjọ́ ìṣẹ́gun / ìpàdánù"
+"Avg day win / loss": "Àpapọ̀ ọjọ́ ìṣẹ́gun / ìpàdánù",
+"100,000 or 200,000": "100,000 tàbí 200,000",
+"A funded account, traded for you": "Àkáǹtì tí a ti fowó sí, tí a ń ṣòwò fún ọ",
+"Card, transfer or crypto": "Káàdì, ìgbéwọ́lé tàbí crypto",
+"Choose": "Yan",
+"Every trade in your client area": "Gbogbo òwò nínú agbègbè oníbàárà rẹ",
+"Growth earns the most. All three pass in about a month.": "Ìdàgbàsókè ló ń mú èrè jùlọ. Gbogbo mẹ́tẹ̀ẹ̀ta ń yege láàárín bíi oṣù kan.",
+"Open your prop account": "Ṣí àkáǹtì prop rẹ",
+"Pay": "Sanwó",
+"What you agree to": "Ohun tí o fọwọ́ sí",
+"You keep half of the profit.": "Ìdajì èrè náà jẹ́ tìrẹ.",
+"for a 100,000 account": "fún àkáǹtì 100,000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ni ó ń ta lórí àkàǹtì prop fún ọ. Ìdajì èrè náà jẹ́ tìrẹ."
 }

@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Handeln pausad. Inga nya affärer öppnas; dina öppna affärer ligger kvar som de är.",
 "Trading paused and every open trade closed.": "Handeln pausad och alla öppna affärer stängda.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Handeln återupptagen. FTM MACHINE handlar på det här kontot igen.",
-"Avg day win / loss": "Snitt vinst- / förlustdag"
+"Avg day win / loss": "Snitt vinst- / förlustdag",
+"100,000 or 200,000": "100 000 eller 200 000",
+"A funded account, traded for you": "Ett finansierat konto, handlat åt dig",
+"Card, transfer or crypto": "Kort, överföring eller krypto",
+"Choose": "Välj",
+"Every trade in your client area": "Varje affär i ditt kundområde",
+"Growth earns the most. All three pass in about a month.": "Tillväxt ger mest. Alla tre klarar sig på ungefär en månad.",
+"Open your prop account": "Öppna ditt prop-konto",
+"Pay": "Betala",
+"What you agree to": "Det du godkänner",
+"You keep half of the profit.": "Hälften av vinsten är din.",
+"for a 100,000 account": "för ett 100 000-konto",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE handlar ett prop-konto åt dig. Hälften av vinsten är din."
 }

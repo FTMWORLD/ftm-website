@@ -220,7 +220,45 @@ const open = async (p) => {
     ok(went.ready, 'the button is there once a size is chosen');
     await c.close(); }
 
+// Owner, 31 December 2026, after a customer from Tajikistan who wanted a prop account was led into the FTM MACHINE
+// plans: "FTM prop is different from FTM MACHINE ... the entrance is different." The home page carries its own FTM prop
+// section with its own button, the menus carry the entry, and the client-area page is one hero, one card to choose and
+// one card to pay, with the terms behind a drop-down.
+ok(/<section class="invest prop" id="prop">/.test(idx), 'the home page has its own FTM prop section');
+ok(/class="btn btn-red js-prop" href="\/\?open=prop">Open your prop account</.test(idx), 'the section leads with Open your prop account, kept as a prop intent through sign-up');
+ok(/<div class="dd-head">FTM prop<\/div>/.test(idx) && /<a href="#prop">FTM prop<\/a>/.test(idx), 'FTM prop is in the laptop menu and the phone menu');
+ok(!/First, an FTM account/.test(idx) && !/pr-gate/.test(idx), 'no gate text or gate markup is left on the page');
+ok(/<details class="pr-more">/.test(idx) && /What you agree to/.test(idx), 'the terms sit behind a What you agree to drop-down, closed by default');
+
+{ // signed out: the button opens the sign-up panel and remembers the prop intent
+  const { c, p } = await page(390, 844);
+  await p.evaluate(() => { const b = document.querySelector('#prop .js-prop'); b.scrollIntoView(); b.click(); });
+  await p.waitForTimeout(900);
+  const v = await p.evaluate(() => ({ kept: sessionStorage.getItem('ftm_open'), panel: !!(document.getElementById('authOverlay') && !document.getElementById('authOverlay').hidden && document.getElementById('authOverlay').offsetParent !== null), app: !document.getElementById('appView').hidden }));
+  ok(v.kept === 'prop', 'the prop intent is kept for after the sign-up (' + v.kept + ')');
+  ok(v.panel || !v.app, 'a signed-out visitor is taken to the sign-up panel, never into the FTM MACHINE area');
+  await c.close(); }
+
+{ // signed in: the button opens the prop page of the client area, and that page is the new layout
+  const { c, p } = await page(390, 844);
+  await signIn(p, { free: true, invest: false, holder: false, payable: 0 });
+  await p.evaluate(() => { const b = document.querySelector('#prop .js-prop'); b.scrollIntoView(); b.click(); });
+  await p.waitForTimeout(1500);
+  const v = await p.evaluate(() => { const V = document.getElementById('propView'); return {
+    view: (document.querySelector('.app-view:not([hidden])') || {}).dataset ? document.querySelector('.app-view:not([hidden])').dataset.view : '',
+    proof: V.querySelectorAll('.pr-proof b').length, steps: [...V.querySelectorAll('.pr-steps-top li')].map(l => l.className),
+    cards: V.querySelectorAll('.pr-card').length, open: !!V.querySelector('.pr-more[open]'), termsIn: !!V.querySelector('.pr-more .pr-terms'),
+    take: !!V.querySelector('#prTake'), sum: (V.querySelector('.pr-sum') || {}).textContent || '' }; });
+  ok(v.view === 'prop', 'a signed-in member lands on the FTM prop page (' + v.view + ')');
+  ok(v.proof === 3 && v.steps.length === 3 && v.steps[0] === 'is-now', 'the hero carries the three proof figures and the three steps, Choose lit');
+  ok(v.cards === 2 && v.take, 'two cards: choose the account, then pay and take it');
+  ok(v.termsIn && !v.open, 'the terms are inside the drop-down and the drop-down starts closed');
+  ok(/200,000/.test(v.sum) && /2,000/.test(v.sum), 'the pay card repeats the choice: size and price (' + v.sum.trim() + ')');
+  await c.close(); }
+
+
   await b.close();
   console.log(fails ? 'FAILED: ' + fails : 'PROP OK');
+
   process.exit(fails ? 1 : 0);
 })();

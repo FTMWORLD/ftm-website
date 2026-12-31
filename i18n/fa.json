@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "معامله متوقف شد. معامله جدیدی باز نمی‌شود؛ معاملات باز شما همان‌طور که هستند می‌مانند.",
 "Trading paused and every open trade closed.": "معامله متوقف شد و همه معاملات باز بسته شدند.",
 "Trading resumed. FTM MACHINE is trading this account again.": "معامله از سر گرفته شد. FTM MACHINE دوباره روی این حساب معامله می‌کند.",
-"Avg day win / loss": "میانگین سود / زیان روز"
+"Avg day win / loss": "میانگین سود / زیان روز",
+"100,000 or 200,000": "۱۰۰٬۰۰۰ یا ۲۰۰٬۰۰۰",
+"A funded account, traded for you": "یک حساب سرمایه‌دار، که برای شما معامله می‌شود",
+"Card, transfer or crypto": "کارت، انتقال یا رمزارز",
+"Choose": "انتخاب کنید",
+"Every trade in your client area": "هر معامله در ناحیه مشتری شما",
+"Growth earns the most. All three pass in about a month.": "رشد بیشترین سود را دارد. هر سه در حدود یک ماه قبول می‌شوند.",
+"Open your prop account": "حساب پراپ خود را باز کنید",
+"Pay": "پرداخت کنید",
+"What you agree to": "آنچه می‌پذیرید",
+"You keep half of the profit.": "نیمی از سود برای شماست.",
+"for a 100,000 account": "برای حساب ۱۰۰٬۰۰۰",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE برای شما روی حساب پراپ معامله می‌کند. نیمی از سود برای شماست."
 }

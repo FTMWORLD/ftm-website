@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Trading dijeda. Tidak ada trade baru yang dibuka; trade terbuka Anda tetap seperti adanya.",
 "Trading paused and every open trade closed.": "Trading dijeda dan semua trade terbuka ditutup.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Trading dilanjutkan. FTM MACHINE kembali trading di akun ini.",
-"Avg day win / loss": "Rata-rata untung / rugi harian"
+"Avg day win / loss": "Rata-rata untung / rugi harian",
+"100,000 or 200,000": "100.000 atau 200.000",
+"A funded account, traded for you": "Akun berpendanaan, ditradingkan untuk Anda",
+"Card, transfer or crypto": "Kartu, transfer, atau kripto",
+"Choose": "Pilih",
+"Every trade in your client area": "Setiap trade di area klien Anda",
+"Growth earns the most. All three pass in about a month.": "Pertumbuhan menghasilkan paling banyak. Ketiganya lulus dalam sekitar satu bulan.",
+"Open your prop account": "Buka akun prop Anda",
+"Pay": "Bayar",
+"What you agree to": "Yang Anda setujui",
+"You keep half of the profit.": "Separuh keuntungan milik Anda.",
+"for a 100,000 account": "untuk akun 100.000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE melakukan trading di akun prop untuk Anda. Separuh keuntungan milik Anda."
 }

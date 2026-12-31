@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "ವಹಿವಾಟು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಹೊಸ ವಹಿವಾಟುಗಳು ತೆರೆಯುವುದಿಲ್ಲ; ನಿಮ್ಮ ತೆರೆದ ವಹಿವಾಟುಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ.",
 "Trading paused and every open trade closed.": "ವಹಿವಾಟು ನಿಲ್ಲಿಸಿ ಎಲ್ಲಾ ತೆರೆದ ವಹಿವಾಟುಗಳನ್ನು ಮುಚ್ಚಲಾಗಿದೆ.",
 "Trading resumed. FTM MACHINE is trading this account again.": "ವಹಿವಾಟು ಮತ್ತೆ ಆರಂಭ. FTM MACHINE ಈ ಖಾತೆಯಲ್ಲಿ ಮತ್ತೆ ವಹಿವಾಟು ನಡೆಸುತ್ತಿದೆ.",
-"Avg day win / loss": "ಸರಾಸರಿ ದಿನದ ಲಾಭ / ನಷ್ಟ"
+"Avg day win / loss": "ಸರಾಸರಿ ದಿನದ ಲಾಭ / ನಷ್ಟ",
+"100,000 or 200,000": "100,000 ಅಥವಾ 200,000",
+"A funded account, traded for you": "ಫಂಡೆಡ್ ಖಾತೆ, ನಿಮಗಾಗಿ ಟ್ರೇಡ್ ಮಾಡಲಾಗುತ್ತದೆ",
+"Card, transfer or crypto": "ಕಾರ್ಡ್, ವರ್ಗಾವಣೆ ಅಥವಾ ಕ್ರಿಪ್ಟೋ",
+"Choose": "ಆಯ್ಕೆಮಾಡಿ",
+"Every trade in your client area": "ನಿಮ್ಮ ಕ್ಲೈಂಟ್ ಏರಿಯಾದಲ್ಲಿ ಪ್ರತಿ ಟ್ರೇಡ್",
+"Growth earns the most. All three pass in about a month.": "ಬೆಳವಣಿಗೆ ಅತಿ ಹೆಚ್ಚು ಗಳಿಸುತ್ತದೆ. ಮೂರೂ ಸುಮಾರು ಒಂದು ತಿಂಗಳಲ್ಲಿ ಪಾಸ್ ಆಗುತ್ತವೆ.",
+"Open your prop account": "ನಿಮ್ಮ ಪ್ರಾಪ್ ಖಾತೆಯನ್ನು ತೆರೆಯಿರಿ",
+"Pay": "ಪಾವತಿಸಿ",
+"What you agree to": "ನೀವು ಒಪ್ಪುವುದು",
+"You keep half of the profit.": "ಲಾಭದ ಅರ್ಧ ನಿಮ್ಮದು.",
+"for a 100,000 account": "100,000 ಖಾತೆಗೆ",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ನಿಮ್ಮ ಪರವಾಗಿ ಪ್ರಾಪ್ ಖಾತೆಯಲ್ಲಿ ವಹಿವಾಟು ಮಾಡುತ್ತದೆ. ಲಾಭದ ಅರ್ಧ ನಿಮ್ಮದು."
 }

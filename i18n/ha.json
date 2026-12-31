@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "An dakatar da ciniki. Ba za a buɗe sabbin ciniki ba; cinikinka da ke buɗe sun kasance yadda suke.",
 "Trading paused and every open trade closed.": "An dakatar da ciniki kuma an rufe duk cinikin da ke buɗe.",
 "Trading resumed. FTM MACHINE is trading this account again.": "An ci gaba da ciniki. FTM MACHINE yana sake ciniki a wannan asusun.",
-"Avg day win / loss": "Matsakaicin ranar nasara / asara"
+"Avg day win / loss": "Matsakaicin ranar nasara / asara",
+"100,000 or 200,000": "100,000 ko 200,000",
+"A funded account, traded for you": "Asusun da aka ba da jari, ana ciniki a madadinka",
+"Card, transfer or crypto": "Kati, canja wuri ko crypto",
+"Choose": "Zaɓa",
+"Every trade in your client area": "Kowane ciniki a cikin shafin abokin ciniki naka",
+"Growth earns the most. All three pass in about a month.": "Girma ya fi samun riba. Dukkan ukun suna cin jarrabawa a cikin wata ɗaya kusan.",
+"Open your prop account": "Buɗe asusun prop naka",
+"Pay": "Biya",
+"What you agree to": "Abin da ka amince da shi",
+"You keep half of the profit.": "Rabin ribar naka ne.",
+"for a 100,000 account": "don asusun 100,000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE yana yin ciniki a asusun prop a madadinka. Rabin ribar naka ne."
 }

@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Kereskedés szüneteltetve. Új ügylet nem nyílik; a nyitott ügyletei változatlanul megmaradnak.",
 "Trading paused and every open trade closed.": "Kereskedés szüneteltetve, és minden nyitott ügylet lezárva.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Kereskedés folytatva. Az FTM MACHINE újra kereskedik ezen a számlán.",
-"Avg day win / loss": "Átl. napi nyereség / veszteség"
+"Avg day win / loss": "Átl. napi nyereség / veszteség",
+"100,000 or 200,000": "100 000 vagy 200 000",
+"A funded account, traded for you": "Finanszírozott számla, amelyet Ön helyett kereskedünk",
+"Card, transfer or crypto": "Kártya, átutalás vagy kripto",
+"Choose": "Válasszon",
+"Every trade in your client area": "Minden ügylet az ügyfélterületén",
+"Growth earns the most. All three pass in about a month.": "A Növekedés hozza a legtöbbet. Mindhárom körülbelül egy hónap alatt teljesít.",
+"Open your prop account": "Nyissa meg prop számláját",
+"Pay": "Fizessen",
+"What you agree to": "Amit elfogad",
+"You keep half of the profit.": "A nyereség fele az Öné.",
+"for a 100,000 account": "egy 100 000-es számláért",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "Az FTM MACHINE prop számlát kereskedik Önnek. A nyereség fele az Öné."
 }

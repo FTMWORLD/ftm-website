@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "வர்த்தகம் இடைநிறுத்தப்பட்டது. புதிய வர்த்தகங்கள் திறக்கப்படாது; உங்கள் திறந்த வர்த்தகங்கள் அப்படியே இருக்கும்.",
 "Trading paused and every open trade closed.": "வர்த்தகம் இடைநிறுத்தப்பட்டு, திறந்த வர்த்தகங்கள் அனைத்தும் மூடப்பட்டன.",
 "Trading resumed. FTM MACHINE is trading this account again.": "வர்த்தகம் மீண்டும் தொடங்கியது. FTM MACHINE இந்தக் கணக்கில் மீண்டும் வர்த்தகம் செய்கிறது.",
-"Avg day win / loss": "சராசரி நாள் லாபம் / நஷ்டம்"
+"Avg day win / loss": "சராசரி நாள் லாபம் / நஷ்டம்",
+"100,000 or 200,000": "100,000 அல்லது 200,000",
+"A funded account, traded for you": "உங்களுக்காக வர்த்தகம் செய்யப்படும் நிதியளிக்கப்பட்ட கணக்கு",
+"Card, transfer or crypto": "கார்டு, பரிமாற்றம் அல்லது கிரிப்டோ",
+"Choose": "தேர்வு செய்யுங்கள்",
+"Every trade in your client area": "உங்கள் வாடிக்கையாளர் பகுதியில் ஒவ்வொரு வர்த்தகமும்",
+"Growth earns the most. All three pass in about a month.": "வளர்ச்சி அதிகம் ஈட்டுகிறது. மூன்றும் சுமார் ஒரு மாதத்தில் தேர்ச்சி பெறுகின்றன.",
+"Open your prop account": "உங்கள் பிராப் கணக்கைத் திறக்கவும்",
+"Pay": "பணம் செலுத்துங்கள்",
+"What you agree to": "நீங்கள் ஒப்புக்கொள்வது",
+"You keep half of the profit.": "லாபத்தில் பாதி உங்களுடையது.",
+"for a 100,000 account": "100,000 கணக்கிற்கு",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE உங்களுக்காக ஒரு ப்ராப் கணக்கில் வர்த்தகம் செய்கிறது. லாபத்தில் பாதி உங்களுடையது."
 }

@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "İşlem duraklatıldı. Yeni işlem açılmayacak; açık işlemleriniz olduğu gibi kalır.",
 "Trading paused and every open trade closed.": "İşlem duraklatıldı ve tüm açık işlemler kapatıldı.",
 "Trading resumed. FTM MACHINE is trading this account again.": "İşlem yeniden başladı. FTM MACHINE bu hesapta yeniden işlem yapıyor.",
-"Avg day win / loss": "Ort. günlük kazanç / kayıp"
+"Avg day win / loss": "Ort. günlük kazanç / kayıp",
+"100,000 or 200,000": "100.000 veya 200.000",
+"A funded account, traded for you": "Sizin için işlem yapılan fonlanmış bir hesap",
+"Card, transfer or crypto": "Kart, havale veya kripto",
+"Choose": "Seçin",
+"Every trade in your client area": "Müşteri alanınızdaki her işlem",
+"Growth earns the most. All three pass in about a month.": "Büyüme en çok kazandırır. Üçü de yaklaşık bir ayda geçer.",
+"Open your prop account": "Prop hesabınızı açın",
+"Pay": "Ödeyin",
+"What you agree to": "Kabul ettikleriniz",
+"You keep half of the profit.": "Kârın yarısı sizin.",
+"for a 100,000 account": "100.000'lik bir hesap için",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE sizin için bir prop hesabında işlem yapar. Kârın yarısı sizin."
 }

@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "取引を一時停止しました。新しい取引は開かれず、保有中の取引はそのままです。",
 "Trading paused and every open trade closed.": "取引を一時停止し、保有中の取引をすべて決済しました。",
 "Trading resumed. FTM MACHINE is trading this account again.": "取引を再開しました。FTM MACHINE がこの口座で再び取引しています。",
-"Avg day win / loss": "平均勝ち日 / 負け日"
+"Avg day win / loss": "平均勝ち日 / 負け日",
+"100,000 or 200,000": "100,000または200,000",
+"A funded account, traded for you": "あなたのために運用されるファンデッド口座",
+"Card, transfer or crypto": "カード、振込、または暗号資産",
+"Choose": "選ぶ",
+"Every trade in your client area": "すべての取引をクライアントエリアで",
+"Growth earns the most. All three pass in about a month.": "成長型が最も稼ぎます。3つとも約1か月で合格します。",
+"Open your prop account": "プロップ口座を開く",
+"Pay": "支払う",
+"What you agree to": "同意する内容",
+"You keep half of the profit.": "利益の半分はあなたのものです。",
+"for a 100,000 account": "100,000口座の場合",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE があなたの代わりにプロップ口座で取引します。 利益の半分はあなたのものです。"
 }

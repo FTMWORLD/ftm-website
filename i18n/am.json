@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "ግብይት ቆሟል። አዲስ ግብይቶች አይከፈቱም፤ ክፍት ግብይቶችዎ እንዳሉ ይቆያሉ።",
 "Trading paused and every open trade closed.": "ግብይት ቆሟል እና ሁሉም ክፍት ግብይቶች ተዘግተዋል።",
 "Trading resumed. FTM MACHINE is trading this account again.": "ግብይት ቀጥሏል። FTM MACHINE ይህን መለያ እንደገና እየገበያየ ነው።",
-"Avg day win / loss": "አማካይ የቀን ትርፍ / ኪሳራ"
+"Avg day win / loss": "አማካይ የቀን ትርፍ / ኪሳራ",
+"100,000 or 200,000": "100,000 ወይም 200,000",
+"A funded account, traded for you": "ለእርስዎ የሚነገድ የተደገፈ መለያ",
+"Card, transfer or crypto": "ካርድ፣ ዝውውር ወይም ክሪፕቶ",
+"Choose": "ይምረጡ",
+"Every trade in your client area": "እያንዳንዱ ንግድ በደንበኛ አካባቢዎ",
+"Growth earns the most. All three pass in about a month.": "ዕድገት ከሁሉም የበለጠ ያገኛል። ሦስቱም በአንድ ወር ገደማ ያልፋሉ።",
+"Open your prop account": "የፕሮፕ መለያዎን ይክፈቱ",
+"Pay": "ይክፈሉ",
+"What you agree to": "የሚስማሙበት",
+"You keep half of the profit.": "የትርፉን ግማሽ ይይዛሉ።",
+"for a 100,000 account": "ለ100,000 መለያ",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE በእርስዎ ምትክ በፕሮፕ ሒሳብ ላይ ይነግዳል። የትርፉን ግማሽ ይይዛሉ።"
 }

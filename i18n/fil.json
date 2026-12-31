@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Naka-pause ang trading. Walang bubuksang bagong trade; mananatili ang iyong mga bukas na trade.",
 "Trading paused and every open trade closed.": "Naka-pause ang trading at isinara ang lahat ng bukas na trade.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ipinagpatuloy ang trading. Nagte-trade muli ang FTM MACHINE sa account na ito.",
-"Avg day win / loss": "Avg na panalo / talo sa araw"
+"Avg day win / loss": "Avg na panalo / talo sa araw",
+"100,000 or 200,000": "100,000 o 200,000",
+"A funded account, traded for you": "Isang funded account, ini-trade para sa iyo",
+"Card, transfer or crypto": "Card, transfer o crypto",
+"Choose": "Pumili",
+"Every trade in your client area": "Bawat trade sa iyong client area",
+"Growth earns the most. All three pass in about a month.": "Pinakamalaki ang kita ng Paglago. Pumapasa ang tatlo sa halos isang buwan.",
+"Open your prop account": "Buksan ang iyong prop account",
+"Pay": "Magbayad",
+"What you agree to": "Ang sinasang-ayunan mo",
+"You keep half of the profit.": "Sa iyo ang kalahati ng kita.",
+"for a 100,000 account": "para sa 100,000 na account",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "Ang FTM MACHINE ang nag-ta-trade ng prop account para sa iyo. Sa iyo ang kalahati ng kita."
 }

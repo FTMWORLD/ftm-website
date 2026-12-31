@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "ট্রেডিং বিরতিতে। নতুন কোনো ট্রেড খোলা হবে না; আপনার খোলা ট্রেডগুলো যেমন আছে তেমনই থাকবে।",
 "Trading paused and every open trade closed.": "ট্রেডিং বিরতিতে এবং সব খোলা ট্রেড বন্ধ করা হয়েছে।",
 "Trading resumed. FTM MACHINE is trading this account again.": "ট্রেডিং আবার চালু। FTM MACHINE এই অ্যাকাউন্টে আবার ট্রেড করছে।",
-"Avg day win / loss": "গড় দিনের লাভ / ক্ষতি"
+"Avg day win / loss": "গড় দিনের লাভ / ক্ষতি",
+"100,000 or 200,000": "100,000 বা 200,000",
+"A funded account, traded for you": "একটি ফান্ডেড অ্যাকাউন্ট, আপনার জন্য ট্রেড করা হয়",
+"Card, transfer or crypto": "কার্ড, ট্রান্সফার বা ক্রিপ্টো",
+"Choose": "বেছে নিন",
+"Every trade in your client area": "আপনার ক্লায়েন্ট এরিয়ায় প্রতিটি ট্রেড",
+"Growth earns the most. All three pass in about a month.": "প্রবৃদ্ধি সবচেয়ে বেশি আয় করে। তিনটিই প্রায় এক মাসে পাস করে।",
+"Open your prop account": "আপনার প্রপ অ্যাকাউন্ট খুলুন",
+"Pay": "পরিশোধ করুন",
+"What you agree to": "আপনি যাতে সম্মত হন",
+"You keep half of the profit.": "লাভের অর্ধেক আপনার।",
+"for a 100,000 account": "100,000 অ্যাকাউন্টের জন্য",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE আপনার হয়ে একটি প্রপ অ্যাকাউন্টে ট্রেড করে। লাভের অর্ধেক আপনার।"
 }

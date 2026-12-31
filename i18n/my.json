@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "အရောင်းအဝယ်ကို ခေတ္တရပ်ထားသည်။ အရောင်းအဝယ်အသစ် ဖွင့်မည်မဟုတ်ပါ၊ သင့်ဖွင့်ထားသော အရောင်းအဝယ်များ ရှိသည့်အတိုင်း ဆက်ရှိနေပါမည်။",
 "Trading paused and every open trade closed.": "အရောင်းအဝယ်ကို ခေတ္တရပ်ပြီး ဖွင့်ထားသော အရောင်းအဝယ်အားလုံးကို ပိတ်လိုက်ပါပြီ။",
 "Trading resumed. FTM MACHINE is trading this account again.": "အရောင်းအဝယ် ပြန်စပါပြီ။ FTM MACHINE သည် ဤအကောင့်တွင် ပြန်လည် အရောင်းအဝယ်လုပ်နေပါသည်။",
-"Avg day win / loss": "ပျမ်းမျှ နေ့စဉ် အမြတ် / အရှုံး"
+"Avg day win / loss": "ပျမ်းမျှ နေ့စဉ် အမြတ် / အရှုံး",
+"100,000 or 200,000": "100,000 သို့မဟုတ် 200,000",
+"A funded account, traded for you": "သင့်အတွက် အရောင်းအဝယ်လုပ်ပေးသော ရန်ပုံငွေအကောင့်",
+"Card, transfer or crypto": "ကတ်၊ ငွေလွှဲ သို့မဟုတ် crypto",
+"Choose": "ရွေးချယ်ပါ",
+"Every trade in your client area": "သင့်ဖောက်သည်နေရာရှိ အရောင်းအဝယ်တိုင်း",
+"Growth earns the most. All three pass in about a month.": "ကြီးထွားမှု က အများဆုံးရရှိသည်။ သုံးခုလုံး တစ်လခန့်အတွင်း အောင်မြင်သည်။",
+"Open your prop account": "သင့် prop အကောင့်ကို ဖွင့်ပါ",
+"Pay": "ငွေပေးချေပါ",
+"What you agree to": "သင်သဘောတူသည့်အရာ",
+"You keep half of the profit.": "အမြတ်၏ တစ်ဝက်သည် သင့်အတွက်ဖြစ်သည်။",
+"for a 100,000 account": "100,000 အကောင့်အတွက်",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE သည် သင့်ကိုယ်စား ပရော့ပ်အကောင့်တွင် ကုန်သွယ်ပေးသည်။ အမြတ်၏ တစ်ဝက်သည် သင့်အတွက်ဖြစ်သည်။"
 }

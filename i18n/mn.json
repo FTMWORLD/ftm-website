@@ -2756,5 +2756,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Арилжаа түр зогслоо. Шинэ арилжаа нээгдэхгүй; таны нээлттэй арилжаа хэвээр үлдэнэ.",
 "Trading paused and every open trade closed.": "Арилжаа түр зогсож, нээлттэй бүх арилжаа хаагдлаа.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Арилжаа үргэлжиллээ. FTM MACHINE энэ дансанд дахин арилжаа хийж байна.",
-"Avg day win / loss": "Дундаж өдрийн ашиг / алдагдал"
+"Avg day win / loss": "Дундаж өдрийн ашиг / алдагдал",
+"100,000 or 200,000": "100,000 эсвэл 200,000",
+"A funded account, traded for you": "Таны өмнөөс арилжаалагддаг санхүүжүүлсэн данс",
+"Card, transfer or crypto": "Карт, шилжүүлэг эсвэл крипто",
+"Choose": "Сонгох",
+"Every trade in your client area": "Таны үйлчлүүлэгчийн хэсэг дэх арилжаа бүр",
+"Growth earns the most. All three pass in about a month.": "Өсөлт хамгийн ихийг олдог. Гурвуулаа ойролцоогоор нэг сарын дотор тэнцдэг.",
+"Open your prop account": "Проп дансаа нээх",
+"Pay": "Төлөх",
+"What you agree to": "Таны зөвшөөрч буй зүйл",
+"You keep half of the profit.": "Ашгийн тал нь таных.",
+"for a 100,000 account": "100,000 дансны хувьд",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE танд зориулж prop данс дээр арилжаа хийнэ. Ашгийн тал нь таных."
 }

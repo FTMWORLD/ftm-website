@@ -2757,5 +2757,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Handel wstrzymany. Nowe transakcje nie będą otwierane; Twoje otwarte transakcje pozostają bez zmian.",
 "Trading paused and every open trade closed.": "Handel wstrzymany, a wszystkie otwarte transakcje zamknięte.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Handel wznowiony. FTM MACHINE znów handluje na tym koncie.",
-"Avg day win / loss": "Śr. dzień zysku / straty"
+"Avg day win / loss": "Śr. dzień zysku / straty",
+"100,000 or 200,000": "100 000 lub 200 000",
+"A funded account, traded for you": "Finansowane konto, prowadzone za Ciebie",
+"Card, transfer or crypto": "Karta, przelew lub krypto",
+"Choose": "Wybierz",
+"Every trade in your client area": "Każda transakcja w Twojej strefie klienta",
+"Growth earns the most. All three pass in about a month.": "Wzrostowy zarabia najwięcej. Wszystkie trzy zaliczają w około miesiąc.",
+"Open your prop account": "Otwórz swoje konto prop",
+"Pay": "Zapłać",
+"What you agree to": "Na co się zgadzasz",
+"You keep half of the profit.": "Połowa zysku jest Twoja.",
+"for a 100,000 account": "za konto 100 000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE handluje kontem prop za Ciebie. Połowa zysku jest Twoja."
 }

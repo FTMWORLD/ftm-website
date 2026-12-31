@@ -2758,5 +2758,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "ట్రేడింగ్ పాజ్ చేయబడింది. కొత్త ట్రేడ్‌లు తెరవబడవు; మీ ఓపెన్ ట్రేడ్‌లు ఉన్నట్లే ఉంటాయి.",
 "Trading paused and every open trade closed.": "ట్రేడింగ్ పాజ్ చేసి, ఓపెన్ ట్రేడ్‌లన్నీ మూసివేయబడ్డాయి.",
 "Trading resumed. FTM MACHINE is trading this account again.": "ట్రేడింగ్ మళ్లీ ప్రారంభమైంది. FTM MACHINE ఈ ఖాతాలో మళ్లీ ట్రేడ్ చేస్తోంది.",
-"Avg day win / loss": "సగటు రోజు లాభం / నష్టం"
+"Avg day win / loss": "సగటు రోజు లాభం / నష్టం",
+"100,000 or 200,000": "100,000 లేదా 200,000",
+"A funded account, traded for you": "మీ కోసం ట్రేడ్ చేయబడే ఫండెడ్ ఖాతా",
+"Card, transfer or crypto": "కార్డ్, బదిలీ లేదా క్రిప్టో",
+"Choose": "ఎంచుకోండి",
+"Every trade in your client area": "మీ క్లయింట్ ఏరియాలో ప్రతి ట్రేడ్",
+"Growth earns the most. All three pass in about a month.": "వృద్ధి అత్యధికంగా సంపాదిస్తుంది. మూడూ దాదాపు ఒక నెలలో పాస్ అవుతాయి.",
+"Open your prop account": "మీ ప్రాప్ ఖాతాను తెరవండి",
+"Pay": "చెల్లించండి",
+"What you agree to": "మీరు అంగీకరించేది",
+"You keep half of the profit.": "లాభంలో సగం మీదే.",
+"for a 100,000 account": "100,000 ఖాతాకు",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE మీ కోసం ఒక ప్రాప్ ఖాతాలో ట్రేడ్ చేస్తుంది. లాభంలో సగం మీదే."
 }

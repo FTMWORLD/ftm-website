@@ -2759,5 +2759,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Savdo to‘xtatildi. Yangi savdolar ochilmaydi; ochiq savdolaringiz o‘z holicha qoladi.",
 "Trading paused and every open trade closed.": "Savdo to‘xtatildi va barcha ochiq savdolar yopildi.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Savdo davom ettirildi. FTM MACHINE bu hisobda yana savdo qilmoqda.",
-"Avg day win / loss": "O‘rtacha kunlik foyda / zarar"
+"Avg day win / loss": "O‘rtacha kunlik foyda / zarar",
+"100,000 or 200,000": "100 000 yoki 200 000",
+"A funded account, traded for you": "Siz uchun savdo qilinadigan moliyalashtirilgan hisob",
+"Card, transfer or crypto": "Karta, o‘tkazma yoki kripto",
+"Choose": "Tanlang",
+"Every trade in your client area": "Mijoz hududingizdagi har bir savdo",
+"Growth earns the most. All three pass in about a month.": "O‘sish eng ko‘p daromad keltiradi. Uchalasi ham taxminan bir oyda o‘tadi.",
+"Open your prop account": "Prop hisobingizni oching",
+"Pay": "To‘lang",
+"What you agree to": "Siz rozi bo‘lgan narsa",
+"You keep half of the profit.": "Foydaning yarmi sizniki.",
+"for a 100,000 account": "100 000 hisob uchun",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE siz uchun prop hisobida savdo qiladi. Foydaning yarmi sizniki."
 }

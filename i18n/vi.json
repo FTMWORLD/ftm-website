@@ -2757,5 +2757,17 @@
 "Trading paused. No new trades will be opened; your open trades stay as they are.": "Đã tạm dừng giao dịch. Sẽ không mở lệnh mới; các lệnh đang mở của bạn vẫn giữ nguyên.",
 "Trading paused and every open trade closed.": "Đã tạm dừng giao dịch và đóng toàn bộ lệnh đang mở.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Đã tiếp tục giao dịch. FTM MACHINE lại đang giao dịch trên tài khoản này.",
-"Avg day win / loss": "Lãi / lỗ trung bình ngày"
+"Avg day win / loss": "Lãi / lỗ trung bình ngày",
+"100,000 or 200,000": "100.000 hoặc 200.000",
+"A funded account, traded for you": "Một tài khoản được cấp vốn, giao dịch thay cho bạn",
+"Card, transfer or crypto": "Thẻ, chuyển khoản hoặc tiền mã hóa",
+"Choose": "Chọn",
+"Every trade in your client area": "Mọi giao dịch trong khu vực khách hàng của bạn",
+"Growth earns the most. All three pass in about a month.": "Tăng trưởng sinh lời nhiều nhất. Cả ba đều đạt trong khoảng một tháng.",
+"Open your prop account": "Mở tài khoản prop của bạn",
+"Pay": "Thanh toán",
+"What you agree to": "Những gì bạn đồng ý",
+"You keep half of the profit.": "Một nửa lợi nhuận là của bạn.",
+"for a 100,000 account": "cho tài khoản 100.000",
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE giao dịch tài khoản prop thay bạn. Một nửa lợi nhuận là của bạn."
 }
