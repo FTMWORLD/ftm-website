@@ -13,6 +13,21 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, afternoon - a paid prop customer is never left in silence (owner, by phone)
+
+What: a member paid for a prop account in USDT; the chain confirmed it and the order was written, but no email went out,
+the staff console had no prop view, and there was no way to link the bought account to the member. A paid customer who
+hears nothing is the most expensive loss there is. Now: `paidEmail` at every payment (card webhook, crypto grant, a
+transfer confirmed in the console), a FTM prop tab in the staff console with a red point for every order that needs a
+person, `prop_link` that opens the bought account in the engine as the member and marks it prop (REQ-022 to the
+engine for the prop phase and size fields), `liveEmail` with the login when it is linked, and the member's prop page
+reading the account live (balance, equity, open profit, growth) with Stop trading and withdraw. Sizes are one list
+(50,000 added, fee 1%). Eight new strings in 49 languages.
+
+How measured: prop.js, prop-pay.js (the crypto email), staff-area.js (the ops and the tab on 1366/1024/390/360).
+From now, FTM staff > FTM prop shows 0 orders waiting when nothing is owed to a customer; today it shows 1 until the
+owner buys and links the USDT customer's account.
+
 ## 31 December 2026, midday - the floating search circle takes no tap while it slides
 
 What: found by the longer home page. On a phone, when the sticky bar goes away near the footer, the search circle slides
