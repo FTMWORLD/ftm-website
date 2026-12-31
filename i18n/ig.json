@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "Akwụsịla ịzụ ahịa nwa oge ma mechie ahịa niile mepere emepe.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ịzụ ahịa amalitela ọzọ. FTM MACHINE na-azụ ahịa ọzọ na akaụntụ a.",
 "Avg day win / loss": "Nkezi ụbọchị mmeri / mfu",
-"100,000 or 200,000": "100,000 ma ọ bụ 200,000",
 "A funded account, traded for you": "Akaụntụ e nyere ego, a na-azụ ahịa ya maka gị",
 "Card, transfer or crypto": "Kaadị, mbufe ma ọ bụ crypto",
 "Choose": "Họrọ",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "Ọkara uru ahụ bụ nke gị.",
 "for a 100,000 account": "maka akaụntụ 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE na-azụ ahịa n'akaụntụ prop maka gị. Ọkara uru ahụ bụ nke gị.",
-"FTM never asks for your code or password.": "FTM anaghị arịọ koodu gị ma ọ bụ paswọdu gị."
+"FTM never asks for your code or password.": "FTM anaghị arịọ koodu gị ma ọ bụ paswọdu gị.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Akaụntụ prop gị na-azụ ahịa",
+"All trades taken automatically, while you live your life.": "A na-eme azụmahịa niile n’onwe ha, mgbe ị na-ebi ndụ gị.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "A na-agụ azụmahịa ọ bụla na ọnụọgụ ọ bụla ozugbo site n’akaụntụ. Mepee Dashboard gị maka akụkọ zuru ezu.",
+"Open my Dashboard": "Mepee Dashboard m",
+"Login": "Nbanye",
+"Open profit": "Uru mepere emepe",
+"Reading the account…": "Na-agụ akaụntụ…",
+"Asked. FTM stops the trading on the account and emails you.": "Arịọla ya. FTM ga-akwụsị ịzụ ahịa n’akaụntụ ahụ ma zitere gị email."
 }

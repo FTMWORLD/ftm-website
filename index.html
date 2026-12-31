@@ -2244,6 +2244,7 @@ body.op-lock{overflow:hidden}
 .stf-afn{flex:1;min-width:0}.stf-afn b{display:block;color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stf-afn small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stf-afs{flex:none;font-size:12px;font-weight:700;color:#152a7a;white-space:nowrap}
 .stf-afr[open]>summary .stf-fc{transform:rotate(225deg) translateY(-2px)}.stf-afr .stf-aff{border-top:0;padding:4px 4px 14px}
 .stf-fin-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}.stf-fin-bar .stf-note{margin:0}
+.stf-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef1f8;color:#4a5673;white-space:nowrap}.stf-pill.ok{background:#e4f5ec;color:#1f8a5b}.stf-pill.warn{background:#fdf3d7;color:#8a6508}.stf-linkrow td{background:#f9fafc}.stf-linkform .stf-edl input,.stf-linkform .stf-edl select{min-height:40px}.stf-note.ok{color:#1f8a5b}
 .stf-fin-g{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px;font-size:13px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}.stf-fin-g:first-child{margin-top:2px}.stf-fin-g small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px}.stf-fin-g em{margin-left:auto;white-space:nowrap;font-style:normal;font-size:12px;letter-spacing:0;text-transform:none;color:#152a7a}
 .stf-spring{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:4px 0 14px;box-shadow:inset 0 0 0 1px rgba(11,20,64,.06)}.stf-spring i{display:block}
 .stf-sp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.5fr) auto;align-items:center;gap:14px;padding:11px 2px;border-top:1px solid var(--line)}
@@ -5827,7 +5828,7 @@ body.op-lock{overflow:hidden}
         </div>
       </div>
       <div class="prop-steps" aria-hidden="true">
-        <div class="prop-st"><i>1</i><b>Choose</b><small>100,000 or 200,000</small></div>
+        <div class="prop-st"><i>1</i><b>Choose</b><small>50,000 · 100,000 · 200,000</small></div>
         <div class="prop-st"><i>2</i><b>Pay</b><small>Card, transfer or crypto</small></div>
         <div class="prop-st"><i>3</i><b>FTM trades</b><small>Every trade in your client area</small></div>
       </div>
@@ -9215,7 +9216,7 @@ window.ftmLinkify=function(h){ return String(h).replace(/(^|[\s(>])((?:https?:\/
 .pr-more summary::after{content:"";width:8px;height:8px;border-right:2px solid #0b1640;border-bottom:2px solid #0b1640;transform:rotate(45deg);margin-left:auto;transition:transform .2s}
 .pr-more[open] summary::after{transform:rotate(-135deg)}
 .pr-more .pr-terms{margin:12px 0 0}
-.pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
 .pr-opt{position:relative;display:grid;gap:4px;padding:18px;border-radius:18px;border:2px solid #dde2ee;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
 .pr-opt:hover{transform:translateY(-2px)}
 .pr-opt.is-on{border-color:#D4AF37;box-shadow:0 0 0 4px rgba(212,175,55,.16)}
@@ -9489,6 +9490,8 @@ html.ed-playing{overflow:hidden}
 .pr-steps li.is-now{color:#fff}.pr-steps li.is-now i{background:linear-gradient(90deg,#D4AF37,#E3B62F);animation:prStep 1.8s ease-in-out infinite}
 @keyframes prStep{0%,100%{opacity:.55}50%{opacity:1}}
 .pr-setup .pr-figs{margin-top:16px}
+.pr-live-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.pr-live-btns .btn{flex:1 1 200px;min-width:0}
+.pr-state{display:inline-block;font-weight:700;color:#1f8a5b;margin-inline-end:4px}.pr-state::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f8a5b;margin-inline-end:6px;vertical-align:middle;animation:prPulse 1.6s ease-in-out infinite}@keyframes prPulse{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.pr-state::before{animation:none}}
 @media (max-width:860px){.pr-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-figs>.pr-fig:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:600px){.pr-hero{padding:22px 20px}.pr-hero h3{font-size:21px}.pr-opt{padding:14px}.pr-opt b{font-size:19px}.pr-proof{gap:8px 16px}.pr-proof b{font-size:19px}.pr-proof a{width:100%;margin:4px 0 0;justify-content:center}.pr-styles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pr-style{padding:12px 10px}.pr-style b{font-size:14px}}
 </style>
@@ -10334,7 +10337,7 @@ html.ed-playing{overflow:hidden}
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function num(v){ try{ return new Intl.NumberFormat(window.FTM_LOCALE||undefined).format(v); }catch(e){ return String(v); } }
   function eur(v){ try{ return new Intl.NumberFormat(window.FTM_LOCALE||undefined,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v); }catch(e){ return 'EUR '+v; } }
-  var SIZE=[{k:'100',size:100000,fee:1000},{k:'200',size:200000,fee:2000}];
+  var SIZE=[{k:'50',size:50000,fee:500},{k:'100',size:100000,fee:1000},{k:'200',size:200000,fee:2000}];
   var STYLE=[{k:'cons',n:'Conservative',use:40},{k:'bal',n:'Balanced',use:60},{k:'grow',n:'Growth',use:80}];
   var PAY={'100':'https://buy.stripe.com/3cI8wOfyr7Jq3t80Be7wA0o','200':'https://buy.stripe.com/4gM3cu85ZbZG4xc1Fi7wA0p'};
   var AFF_MIN=1000;
@@ -10466,6 +10469,7 @@ html.ed-playing{overflow:hidden}
     if(o.paid==='await'&&o.via==='transfer') return '<div class="pr-wrap">'+hero(1)+transferPanel(o)+'</div>';
     var steps=[['paid','Payment received'],['buying','Account bought'],['live','Trading']];
     var now=o.paid==='claimed'?0:(o.stage==='buying'?1:0);
+    if(o.stage==='live') now=2;
     var lead=o.paid==='claimed'
       ? 'We are checking your payment. FTM buys your account as soon as it is confirmed.'
       : 'FTM is buying your account at the prop firm.';
@@ -10479,6 +10483,37 @@ html.ed-playing{overflow:hidden}
       +'<div class="pr-figs">'+fig('Account holder',holder())+fig('Account',num(sz.size))+fig('Risk profile',tr(stl.n))+'</div>'
       +'<p class="pr-note">'+esc(tr('You do not need to do anything. We will email you when your account starts trading.'))+'</p></div>'
       +'</div>';
+  }
+  function ownAcct(o){
+    var F=window.FTM||{}, all=((F.data&&F.data.accounts)||[]).concat(F.propAccounts||[]);
+    return all.filter(function(a){ return String(a.number||'')===String(o.account||''); })[0]||null;
+  }
+  function linked(o){
+    var a=ownAcct(o), F=window.FTM||{};
+    var sz=(SIZE.filter(function(x){ return x.k===o.size; })[0]||SIZE[0]);
+    var stl=(STYLE.filter(function(x){ return x.k===o.style; })[0]||STYLE[1]);
+    var cur=(a&&a.currency)||'USD';
+    var money=function(n){ if(n==null||!isFinite(+n)) return '\u2014'; try{ return F.moneyIn?F.moneyIn(+n,2,cur):new Intl.NumberFormat(window.FTM_LOCALE||undefined,{style:'currency',currency:cur}).format(+n); }catch(e){ return String(n); } };
+    var pct=function(n){ return (n==null||!isFinite(+n))?'\u2014':((+n>=0?'+':'')+(+n).toFixed(2)+'%'); };
+    var gain=a&&a.balance>0&&sz.size>0?((a.balance-sz.size)/sz.size*100):null;
+    var state=a?(a.status==='ACTIVE'||a.isTrading?tr('Trading'):tr('Connected')):tr('Reading the account\u2026');
+    var figs=fig('Account holder',holder())+fig('Account',num(sz.size))+fig('Risk profile',tr(stl.n))+fig('Login',o.account||'\u2014')
+      +fig('Balance',a?money(a.balance):'\u2014')+fig('Equity',a?money(a.equity):'\u2014')
+      +fig('Open profit',a?money(a.floating):'\u2014')+fig('Growth',a?pct(gain):'\u2014');
+    return '<div class="pr-wrap">'+hero(2)
+      +'<div class="app-card pr-setup pr-live"><h3>'+esc(tr('Your prop account is trading'))+'</h3>'
+      +'<p class="pr-note"><span class="pr-state">'+esc(state)+'</span> '+esc(tr('All trades taken automatically, while you live your life.'))+'</p>'
+      +'<div class="pr-figs">'+figs+'</div>'
+      +'<p class="pr-note">'+esc(tr('Every trade and every figure is read live from the account. Open your Dashboard for the full history.'))+'</p>'
+      +'<div class="pr-live-btns"><button type="button" class="btn btn-gold" data-go-view="accounts">'+esc(tr('Open my Dashboard'))+'</button>'
+      +'<button type="button" class="btn" id="prAskStop">'+esc(tr('Stop trading and withdraw'))+'</button></div>'
+      +'<p class="pr-note" id="prAskMsg" aria-live="polite" hidden></p></div></div>';
+  }
+  function askStop(){
+    var m=document.getElementById('prAskMsg'); if(m){ m.textContent=tr('One moment\u2026'); m.hidden=false; }
+    api('/api/v1/customer/prop-order',{action:'request',kind:'stop'}).then(function(j){
+      if(m){ m.textContent=(j&&j.ok)?tr('Asked. FTM stops the trading on the account and emails you.'):tr('That did not work. Please try again.'); } })
+      ['catch'](function(){ if(m) m.textContent=tr('That did not work. Please try again.'); });
   }
   function withdrawals(a){
     var C=window.FTMCalc; if(!C||!C.propPayout) return '';
@@ -10523,13 +10558,16 @@ html.ed-playing{overflow:hidden}
     if(!S.stand){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
     if(!S.stand.ok){ v.innerHTML='<div class="pr-wrap">'+hero()+'</div>'; return; }
     if(S.acct){ v.innerHTML=running(S.acct); return; }
+    if(S.order&&S.order.stage==='live'&&S.order.account){ v.innerHTML=linked(S.order); return; }
     if(S.order){ v.innerHTML=settingUp(S.order); return; }
     if(S.pay){ v.innerHTML='<div class="pr-wrap">'+hero(1)+cryptoPanel(S.pay)+'</div>'; return; }
     v.innerHTML='<div class="pr-wrap">'+hero(0)+chooser()+payPanel()+'</div>';
   }
   document.addEventListener('click',function(e){
     var v=el(); if(!v||!e.target.closest||!v.contains(e.target)) return;
-    var b=e.target.closest('[data-size],[data-style],[data-live-style],[data-via],[data-coin],[data-copy],#prTake,#prStop,#prTxGo'); if(!b) return;
+    var b=e.target.closest('[data-size],[data-style],[data-live-style],[data-via],[data-coin],[data-copy],[data-go-view],#prTake,#prStop,#prTxGo,#prAskStop'); if(!b) return;
+    if(b.id==='prAskStop'){ askStop(); return; }
+    if(b.dataset.goView){ var FF=window.FTM||{}; if(FF.showView) FF.showView(b.dataset.goView); return; }
     if(b.dataset.size){ nameNow(); S.size=b.dataset.size; render(); return; }
     if(b.dataset.style){ nameNow(); S.style=b.dataset.style; render(); return; }
     if(b.dataset.via){ nameNow(); S.via=b.dataset.via; render(); return; }
@@ -10610,6 +10648,7 @@ html.ed-playing{overflow:hidden}
   window.FTM.renderProp=function(){
     if(S.em!==propMe()) propWipe();
     render();
+    if(!S.tick){ S.tick=setInterval(function(){ var v=el(); if(!v||v.closest('[hidden]')||!(S.order&&S.order.stage==='live')) return; render(); },15000); }
     standing().then(function(){ render(); if(S.stand&&S.stand.ok&&!S.asked){ S.asked=true; orders().then(render); } });
   };
 })();

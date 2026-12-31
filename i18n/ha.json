@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "An dakatar da ciniki kuma an rufe duk cinikin da ke buɗe.",
 "Trading resumed. FTM MACHINE is trading this account again.": "An ci gaba da ciniki. FTM MACHINE yana sake ciniki a wannan asusun.",
 "Avg day win / loss": "Matsakaicin ranar nasara / asara",
-"100,000 or 200,000": "100,000 ko 200,000",
 "A funded account, traded for you": "Asusun da aka ba da jari, ana ciniki a madadinka",
 "Card, transfer or crypto": "Kati, canja wuri ko crypto",
 "Choose": "Zaɓa",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "Rabin ribar naka ne.",
 "for a 100,000 account": "don asusun 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE yana yin ciniki a asusun prop a madadinka. Rabin ribar naka ne.",
-"FTM never asks for your code or password.": "FTM ba ta taɓa neman lambarka ko kalmar sirrinka ba."
+"FTM never asks for your code or password.": "FTM ba ta taɓa neman lambarka ko kalmar sirrinka ba.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Asusun prop ɗinka yana ciniki",
+"All trades taken automatically, while you live your life.": "Ana yin duk ciniki ta atomatik, yayin da kake rayuwarka.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Ana karanta kowane ciniki da kowace lamba kai tsaye daga asusun. Buɗe Dashboard naka don cikakken tarihi.",
+"Open my Dashboard": "Buɗe Dashboard na",
+"Login": "Shiga",
+"Open profit": "Ribar da ke buɗe",
+"Reading the account…": "Ana karanta asusun…",
+"Asked. FTM stops the trading on the account and emails you.": "An nema. FTM za ta dakatar da ciniki a asusun kuma ta aiko maka da imel."
 }

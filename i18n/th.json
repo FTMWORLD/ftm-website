@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "หยุดการเทรดชั่วคราวและปิดเทรดที่เปิดอยู่ทั้งหมดแล้ว",
 "Trading resumed. FTM MACHINE is trading this account again.": "กลับมาเทรดต่อแล้ว FTM MACHINE กำลังเทรดในบัญชีนี้อีกครั้ง",
 "Avg day win / loss": "กำไร / ขาดทุนเฉลี่ยต่อวัน",
-"100,000 or 200,000": "100,000 หรือ 200,000",
 "A funded account, traded for you": "บัญชีที่ได้รับทุน เทรดให้คุณ",
 "Card, transfer or crypto": "บัตร โอนเงิน หรือคริปโต",
 "Choose": "เลือก",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "คุณได้รับกำไรครึ่งหนึ่ง",
 "for a 100,000 account": "สำหรับบัญชี 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE เทรดบัญชีพร็อพแทนคุณ คุณได้รับกำไรครึ่งหนึ่ง",
-"FTM never asks for your code or password.": "FTM ไม่เคยขอรหัสหรือรหัสผ่านของคุณ"
+"FTM never asks for your code or password.": "FTM ไม่เคยขอรหัสหรือรหัสผ่านของคุณ",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "บัญชีพร็อพของคุณกำลังเทรด",
+"All trades taken automatically, while you live your life.": "ทุกการเทรดทำโดยอัตโนมัติ ขณะที่คุณใช้ชีวิตของคุณ",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "ทุกการเทรดและทุกตัวเลขอ่านสดจากบัญชี เปิดแดชบอร์ดของคุณเพื่อดูประวัติทั้งหมด",
+"Open my Dashboard": "เปิดแดชบอร์ดของฉัน",
+"Login": "ล็อกอิน",
+"Open profit": "กำไรที่ยังไม่ปิด",
+"Reading the account…": "กำลังอ่านบัญชี…",
+"Asked. FTM stops the trading on the account and emails you.": "ส่งคำขอแล้ว FTM จะหยุดการเทรดในบัญชีและส่งอีเมลถึงคุณ"
 }

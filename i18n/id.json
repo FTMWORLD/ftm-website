@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Trading dijeda dan semua trade terbuka ditutup.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Trading dilanjutkan. FTM MACHINE kembali trading di akun ini.",
 "Avg day win / loss": "Rata-rata untung / rugi harian",
-"100,000 or 200,000": "100.000 atau 200.000",
 "A funded account, traded for you": "Akun berpendanaan, ditradingkan untuk Anda",
 "Card, transfer or crypto": "Kartu, transfer, atau kripto",
 "Choose": "Pilih",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "Separuh keuntungan milik Anda.",
 "for a 100,000 account": "untuk akun 100.000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE melakukan trading di akun prop untuk Anda. Separuh keuntungan milik Anda.",
-"FTM never asks for your code or password.": "FTM tidak pernah meminta kode atau kata sandi Anda."
+"FTM never asks for your code or password.": "FTM tidak pernah meminta kode atau kata sandi Anda.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Akun prop Anda sedang trading",
+"All trades taken automatically, while you live your life.": "Semua trade dilakukan otomatis, sementara Anda menjalani hidup Anda.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Setiap trade dan setiap angka dibaca langsung dari akun. Buka Dasbor Anda untuk riwayat lengkap.",
+"Open my Dashboard": "Buka Dasbor saya",
+"Login": "Login",
+"Open profit": "Laba terbuka",
+"Reading the account…": "Membaca akun…",
+"Asked. FTM stops the trading on the account and emails you.": "Diminta. FTM menghentikan trading di akun dan mengirimi Anda email."
 }

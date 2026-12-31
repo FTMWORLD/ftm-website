@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "取引を一時停止し、保有中の取引をすべて決済しました。",
 "Trading resumed. FTM MACHINE is trading this account again.": "取引を再開しました。FTM MACHINE がこの口座で再び取引しています。",
 "Avg day win / loss": "平均勝ち日 / 負け日",
-"100,000 or 200,000": "100,000または200,000",
 "A funded account, traded for you": "あなたのために運用されるファンデッド口座",
 "Card, transfer or crypto": "カード、振込、または暗号資産",
 "Choose": "選ぶ",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "利益の半分はあなたのものです。",
 "for a 100,000 account": "100,000口座の場合",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE があなたの代わりにプロップ口座で取引します。 利益の半分はあなたのものです。",
-"FTM never asks for your code or password.": "FTMがコードやパスワードをお尋ねすることは決してありません。"
+"FTM never asks for your code or password.": "FTMがコードやパスワードをお尋ねすることは決してありません。",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "あなたのプロップ口座は取引中です",
+"All trades taken automatically, while you live your life.": "あなたが日常を送る間に、すべての取引は自動で行われます。",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "すべての取引と数字は口座からリアルタイムで読み取られます。全履歴はダッシュボードでご覧ください。",
+"Open my Dashboard": "ダッシュボードを開く",
+"Login": "ログイン",
+"Open profit": "含み益",
+"Reading the account…": "口座を読み込み中…",
+"Asked. FTM stops the trading on the account and emails you.": "受け付けました。FTMが口座の取引を停止し、メールでお知らせします。"
 }

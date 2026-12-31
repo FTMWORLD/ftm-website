@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "המסחר הושהה וכל העסקאות הפתוחות נסגרו.",
 "Trading resumed. FTM MACHINE is trading this account again.": "המסחר חודש. FTM MACHINE שוב סוחר בחשבון הזה.",
 "Avg day win / loss": "ממוצע רווח / הפסד יומי",
-"100,000 or 200,000": "100,000 או 200,000",
 "A funded account, traded for you": "חשבון ממומן, שנסחר עבורך",
 "Card, transfer or crypto": "כרטיס, העברה או קריפטו",
 "Choose": "בחרו",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "מחצית הרווח שלכם.",
 "for a 100,000 account": "לחשבון של 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE סוחר עבורך בחשבון פרופ. מחצית הרווח שלכם.",
-"FTM never asks for your code or password.": "FTM לעולם לא מבקשת את הקוד או הסיסמה שלך."
+"FTM never asks for your code or password.": "FTM לעולם לא מבקשת את הקוד או הסיסמה שלך.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "חשבון הפרופ שלך נסחר",
+"All trades taken automatically, while you live your life.": "כל העסקאות מבוצעות אוטומטית, בזמן שאתם חיים את חייכם.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "כל עסקה וכל מספר נקראים בשידור חי מהחשבון. פתחו את לוח בקרה להיסטוריה המלאה.",
+"Open my Dashboard": "פתיחת לוח בקרה",
+"Login": "שם משתמש",
+"Open profit": "רווח פתוח",
+"Reading the account…": "קורא את החשבון…",
+"Asked. FTM stops the trading on the account and emails you.": "התבקש. FTM עוצרת את המסחר בחשבון ושולחת לכם אימייל."
 }

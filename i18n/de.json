@@ -2758,7 +2758,6 @@
 "Trading paused and every open trade closed.": "Trading pausiert und alle offenen Trades geschlossen.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Trading fortgesetzt. FTM MACHINE handelt auf diesem Konto wieder.",
 "Avg day win / loss": "Ø Gewinn- / Verlusttag",
-"100,000 or 200,000": "100.000 oder 200.000",
 "A funded account, traded for you": "Ein finanziertes Konto, für Sie gehandelt",
 "Card, transfer or crypto": "Karte, Überweisung oder Krypto",
 "Choose": "Wählen",
@@ -2770,5 +2769,14 @@
 "You keep half of the profit.": "Die Hälfte des Gewinns gehört Ihnen.",
 "for a 100,000 account": "für ein 100.000-Konto",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE handelt ein Prop-Konto für Sie. Die Hälfte des Gewinns gehört Ihnen.",
-"FTM never asks for your code or password.": "FTM fragt nie nach Ihrem Code oder Passwort."
+"FTM never asks for your code or password.": "FTM fragt nie nach Ihrem Code oder Passwort.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Ihr Prop-Konto handelt",
+"All trades taken automatically, while you live your life.": "Alle Trades automatisch ausgeführt, während Sie Ihr Leben leben.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Jeder Trade und jede Zahl wird live vom Konto gelesen. Öffnen Sie Ihr Dashboard für die ganze Historie.",
+"Open my Dashboard": "Mein Dashboard öffnen",
+"Login": "Login",
+"Open profit": "Offener Gewinn",
+"Reading the account…": "Konto wird gelesen…",
+"Asked. FTM stops the trading on the account and emails you.": "Angefragt. FTM stoppt den Handel auf dem Konto und schreibt Ihnen eine E-Mail."
 }

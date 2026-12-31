@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Trading gepauzeerd en alle open trades gesloten.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Trading hervat. FTM MACHINE handelt weer op dit account.",
 "Avg day win / loss": "Gem. winst- / verliesdag",
-"100,000 or 200,000": "100.000 of 200.000",
 "A funded account, traded for you": "Een gefinancierde rekening, voor u verhandeld",
 "Card, transfer or crypto": "Kaart, overschrijving of crypto",
 "Choose": "Kies",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "De helft van de winst is voor u.",
 "for a 100,000 account": "voor een rekening van 100.000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE handelt een prop account voor u. De helft van de winst is voor u.",
-"FTM never asks for your code or password.": "FTM vraagt nooit om uw code of wachtwoord."
+"FTM never asks for your code or password.": "FTM vraagt nooit om uw code of wachtwoord.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Uw prop-rekening handelt",
+"All trades taken automatically, while you live your life.": "Alle trades automatisch genomen, terwijl u uw leven leeft.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Elke trade en elk cijfer wordt live van de rekening gelezen. Open uw Dashboard voor de volledige historie.",
+"Open my Dashboard": "Mijn Dashboard openen",
+"Login": "Login",
+"Open profit": "Open winst",
+"Reading the account…": "Rekening wordt gelezen…",
+"Asked. FTM stops the trading on the account and emails you.": "Aangevraagd. FTM stopt het handelen op de rekening en mailt u."
 }

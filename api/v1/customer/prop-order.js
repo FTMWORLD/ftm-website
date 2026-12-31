@@ -35,7 +35,6 @@ const { sendMail } = require('../../_lib/mail');
 const SUPPORT = () => process.env.SUPPORT_EMAIL || 'ftmwebnation@gmail.com';
 const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const p = t => '<p style="font-size:15px;line-height:1.6;color:#1a2246;margin:0 0 14px;">' + t + '</p>';
-const SIZE_NAME = { '100': '100,000', '200': '200,000' };
 const STYLE_NAME = { cons: 'Conservative', bal: 'Balanced', grow: 'Growth' };
 
 function admin() {
@@ -47,20 +46,20 @@ function admin() {
    bought before the member's first day is wasted. A failed email never fails the order. */
 async function tellStaff(o, email) {
   const body = p('<b>' + esc(email) + '</b> paid for an FTM prop account.<br>'
-      + 'Size: ' + esc(SIZE_NAME[o.size] || o.size) + ' &middot; Style: ' + esc(STYLE_NAME[o.style] || o.style)
+      + 'Size: ' + esc(Prop.sizeName(o.size)) + ' &middot; Style: ' + esc(STYLE_NAME[o.style] || o.style)
       + '<br>Price recorded: EUR ' + esc(String(o.fee)) + '<br>Order: ' + esc(o.id))
     + p('<b>Check the payment in Stripe first</b>, mark it confirmed in the staff console (tab FTM prop), then buy the account and enter its login.');
-  await sendMail({ to: SUPPORT(), subject: 'FTM prop: ' + (SIZE_NAME[o.size] || o.size) + ' account paid by ' + email, html: Tpl.shell('New FTM prop order', body) });
+  await sendMail({ to: SUPPORT(), subject: 'FTM prop: ' + Prop.sizeName(o.size) + ' account paid by ' + email, html: Tpl.shell('New FTM prop order', body) });
 }
 
 /* A transfer is the one route FTM cannot see by itself, so staff must know the name the money will come from. */
 async function tellStaffTransfer(o, email) {
   const body = p('<b>' + esc(email) + '</b> is paying for an FTM prop account by local transfer.<br>'
-      + 'Size: ' + esc(SIZE_NAME[o.size] || o.size) + ' &middot; Style: ' + esc(STYLE_NAME[o.style] || o.style)
+      + 'Size: ' + esc(Prop.sizeName(o.size)) + ' &middot; Style: ' + esc(STYLE_NAME[o.style] || o.style)
       + '<br>Amount: EUR ' + esc(String(o.fee)) + '<br>Account: ' + esc(o.country === 'NG' ? 'naira' : 'euro')
       + '<br>Sending as: ' + esc(o.payer || 'not given') + '<br>Reference: ' + esc(o.id))
     + p('<b>When the money is in the account</b>, mark the order confirmed in the staff console (tab FTM prop), then buy the account and enter its login. Nothing is bought before it arrives.');
-  await sendMail({ to: SUPPORT(), subject: 'FTM prop: ' + (SIZE_NAME[o.size] || o.size) + ' account by transfer from ' + email, html: Tpl.shell('FTM prop transfer coming', body) });
+  await sendMail({ to: SUPPORT(), subject: 'FTM prop: ' + Prop.sizeName(o.size) + ' account by transfer from ' + email, html: Tpl.shell('FTM prop transfer coming', body) });
 }
 
 async function tellStaffRequest(r, email) {

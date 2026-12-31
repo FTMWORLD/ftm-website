@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "အရောင်းအဝယ်ကို ခေတ္တရပ်ပြီး ဖွင့်ထားသော အရောင်းအဝယ်အားလုံးကို ပိတ်လိုက်ပါပြီ။",
 "Trading resumed. FTM MACHINE is trading this account again.": "အရောင်းအဝယ် ပြန်စပါပြီ။ FTM MACHINE သည် ဤအကောင့်တွင် ပြန်လည် အရောင်းအဝယ်လုပ်နေပါသည်။",
 "Avg day win / loss": "ပျမ်းမျှ နေ့စဉ် အမြတ် / အရှုံး",
-"100,000 or 200,000": "100,000 သို့မဟုတ် 200,000",
 "A funded account, traded for you": "သင့်အတွက် အရောင်းအဝယ်လုပ်ပေးသော ရန်ပုံငွေအကောင့်",
 "Card, transfer or crypto": "ကတ်၊ ငွေလွှဲ သို့မဟုတ် crypto",
 "Choose": "ရွေးချယ်ပါ",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "အမြတ်၏ တစ်ဝက်သည် သင့်အတွက်ဖြစ်သည်။",
 "for a 100,000 account": "100,000 အကောင့်အတွက်",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE သည် သင့်ကိုယ်စား ပရော့ပ်အကောင့်တွင် ကုန်သွယ်ပေးသည်။ အမြတ်၏ တစ်ဝက်သည် သင့်အတွက်ဖြစ်သည်။",
-"FTM never asks for your code or password.": "FTM သည် သင့်ကုဒ် သို့မဟုတ် စကားဝှက်ကို ဘယ်တော့မှ မတောင်းပါ။"
+"FTM never asks for your code or password.": "FTM သည် သင့်ကုဒ် သို့မဟုတ် စကားဝှက်ကို ဘယ်တော့မှ မတောင်းပါ။",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "သင့် prop အကောင့် အရောင်းအဝယ်လုပ်နေပါသည်",
+"All trades taken automatically, while you live your life.": "သင်ဘဝကို နေထိုင်နေစဉ် အရောင်းအဝယ်အားလုံးကို အလိုအလျောက် လုပ်ဆောင်ပါသည်။",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "အရောင်းအဝယ်တိုင်းနှင့် ကိန်းဂဏန်းတိုင်းကို အကောင့်မှ တိုက်ရိုက်ဖတ်ပါသည်။ မှတ်တမ်းအပြည့်အစုံအတွက် သင့် ဒက်ရှ်ဘုတ် ကို ဖွင့်ပါ။",
+"Open my Dashboard": "ကျွန်ုပ်၏ ဒက်ရှ်ဘုတ် ကို ဖွင့်ရန်",
+"Login": "လော့ဂ်အင်",
+"Open profit": "ပွင့်နေသော အမြတ်",
+"Reading the account…": "အကောင့်ကို ဖတ်နေသည်…",
+"Asked. FTM stops the trading on the account and emails you.": "တောင်းဆိုပြီးပါပြီ။ FTM သည် အကောင့်ပေါ်ရှိ အရောင်းအဝယ်ကို ရပ်ပြီး သင့်ထံ အီးမေးလ်ပို့ပါမည်။"
 }

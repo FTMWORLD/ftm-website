@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "Ukuhweba kumisiwe futhi konke ukuhweba okuvuliwe kuvaliwe.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ukuhweba kuqhubekile. I-FTM MACHINE iyahweba futhi kule akhawunti.",
 "Avg day win / loss": "Isilinganiso sosuku lwenzuzo / lokulahlekelwa",
-"100,000 or 200,000": "100,000 noma 200,000",
 "A funded account, traded for you": "I-akhawunti exhasiwe, ehwetshelwa wena",
 "Card, transfer or crypto": "Ikhadi, ukudlulisa noma i-crypto",
 "Choose": "Khetha",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "Ingxenye yenzuzo ingeyakho.",
 "for a 100,000 account": "nge-akhawunti ye-100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "I-FTM MACHINE ihwebela wena ku-akhawunti ye-prop. Ingxenye yenzuzo ingeyakho.",
-"FTM never asks for your code or password.": "I-FTM ayilokothi icele ikhodi noma iphasiwedi yakho."
+"FTM never asks for your code or password.": "I-FTM ayilokothi icele ikhodi noma iphasiwedi yakho.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "I-akhawunti yakho ye-prop iyahweba",
+"All trades taken automatically, while you live your life.": "Konke ukuhweba kwenziwa ngokuzenzakalela, ngenkathi wena uphila impilo yakho.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Konke ukuhweba nazo zonke izibalo kufundwa bukhoma ku-akhawunti. Vula i-I-dashboard yakho ukuze ubone wonke umlando.",
+"Open my Dashboard": "Vula i-I-dashboard yami",
+"Login": "Ukungena",
+"Open profit": "Inzuzo evulekile",
+"Reading the account…": "Ifunda i-akhawunti…",
+"Asked. FTM stops the trading on the account and emails you.": "Kucelwe. I-FTM imisa ukuhweba ku-akhawunti futhi ikuthumelele i-imeyili."
 }

@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "ट्रेडिङ रोकियो र सबै खुला ट्रेड बन्द गरियो।",
 "Trading resumed. FTM MACHINE is trading this account again.": "ट्रेडिङ फेरि सुरु भयो। FTM MACHINE यस खातामा फेरि ट्रेड गर्दैछ।",
 "Avg day win / loss": "औसत दिनको नाफा / नोक्सान",
-"100,000 or 200,000": "100,000 वा 200,000",
 "A funded account, traded for you": "फन्डेड खाता, तपाईंका लागि ट्रेड गरिन्छ",
 "Card, transfer or crypto": "कार्ड, ट्रान्सफर वा क्रिप्टो",
 "Choose": "छान्नुहोस्",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "नाफाको आधा तपाईंको हो।",
 "for a 100,000 account": "100,000 खाताका लागि",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ले तपाईंको लागि प्रप खातामा ट्रेड गर्छ। नाफाको आधा तपाईंको हो।",
-"FTM never asks for your code or password.": "FTM ले कहिल्यै तपाईंको कोड वा पासवर्ड माग्दैन।"
+"FTM never asks for your code or password.": "FTM ले कहिल्यै तपाईंको कोड वा पासवर्ड माग्दैन।",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "तपाईंको प्रप खाता ट्रेड गरिरहेको छ",
+"All trades taken automatically, while you live your life.": "तपाईं आफ्नो जीवन बाँच्दै गर्दा, सबै ट्रेड स्वतः हुन्छन्।",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "हरेक ट्रेड र हरेक अंक खाताबाट प्रत्यक्ष पढिन्छ। पूरा इतिहासका लागि आफ्नो ड्यासबोर्ड खोल्नुहोस्।",
+"Open my Dashboard": "मेरो ड्यासबोर्ड खोल्नुहोस्",
+"Login": "लगइन",
+"Open profit": "खुला नाफा",
+"Reading the account…": "खाता पढ्दै…",
+"Asked. FTM stops the trading on the account and emails you.": "अनुरोध गरियो। FTM ले खातामा ट्रेडिङ रोक्छ र तपाईंलाई इमेल पठाउँछ।"
 }

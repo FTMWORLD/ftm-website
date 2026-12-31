@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "வர்த்தகம் இடைநிறுத்தப்பட்டு, திறந்த வர்த்தகங்கள் அனைத்தும் மூடப்பட்டன.",
 "Trading resumed. FTM MACHINE is trading this account again.": "வர்த்தகம் மீண்டும் தொடங்கியது. FTM MACHINE இந்தக் கணக்கில் மீண்டும் வர்த்தகம் செய்கிறது.",
 "Avg day win / loss": "சராசரி நாள் லாபம் / நஷ்டம்",
-"100,000 or 200,000": "100,000 அல்லது 200,000",
 "A funded account, traded for you": "உங்களுக்காக வர்த்தகம் செய்யப்படும் நிதியளிக்கப்பட்ட கணக்கு",
 "Card, transfer or crypto": "கார்டு, பரிமாற்றம் அல்லது கிரிப்டோ",
 "Choose": "தேர்வு செய்யுங்கள்",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "லாபத்தில் பாதி உங்களுடையது.",
 "for a 100,000 account": "100,000 கணக்கிற்கு",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE உங்களுக்காக ஒரு ப்ராப் கணக்கில் வர்த்தகம் செய்கிறது. லாபத்தில் பாதி உங்களுடையது.",
-"FTM never asks for your code or password.": "FTM ஒருபோதும் உங்கள் குறியீட்டையோ கடவுச்சொல்லையோ கேட்காது."
+"FTM never asks for your code or password.": "FTM ஒருபோதும் உங்கள் குறியீட்டையோ கடவுச்சொல்லையோ கேட்காது.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "உங்கள் பிராப் கணக்கு வர்த்தகம் செய்கிறது",
+"All trades taken automatically, while you live your life.": "நீங்கள் உங்கள் வாழ்க்கையை வாழும்போது, எல்லா வர்த்தகங்களும் தானாகவே நடக்கின்றன.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "ஒவ்வொரு வர்த்தகமும் ஒவ்வொரு எண்ணும் கணக்கிலிருந்து நேரடியாகப் படிக்கப்படுகின்றன. முழு வரலாற்றுக்கு உங்கள் டாஷ்போர்டு-ஐத் திறக்கவும்.",
+"Open my Dashboard": "என் டாஷ்போர்டு-ஐத் திற",
+"Login": "உள்நுழைவு",
+"Open profit": "திறந்த லாபம்",
+"Reading the account…": "கணக்கு படிக்கப்படுகிறது…",
+"Asked. FTM stops the trading on the account and emails you.": "கோரப்பட்டது. FTM கணக்கில் வர்த்தகத்தை நிறுத்தி உங்களுக்கு மின்னஞ்சல் அனுப்புகிறது."
 }

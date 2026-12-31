@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "Арилжаа түр зогсож, нээлттэй бүх арилжаа хаагдлаа.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Арилжаа үргэлжиллээ. FTM MACHINE энэ дансанд дахин арилжаа хийж байна.",
 "Avg day win / loss": "Дундаж өдрийн ашиг / алдагдал",
-"100,000 or 200,000": "100,000 эсвэл 200,000",
 "A funded account, traded for you": "Таны өмнөөс арилжаалагддаг санхүүжүүлсэн данс",
 "Card, transfer or crypto": "Карт, шилжүүлэг эсвэл крипто",
 "Choose": "Сонгох",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "Ашгийн тал нь таных.",
 "for a 100,000 account": "100,000 дансны хувьд",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE танд зориулж prop данс дээр арилжаа хийнэ. Ашгийн тал нь таных.",
-"FTM never asks for your code or password.": "FTM таны код эсвэл нууц үгийг хэзээ ч асуухгүй."
+"FTM never asks for your code or password.": "FTM таны код эсвэл нууц үгийг хэзээ ч асуухгүй.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Таны проп данс арилжаа хийж байна",
+"All trades taken automatically, while you live your life.": "Та амьдралаа амьдарч байх зуур бүх арилжаа автоматаар хийгдэнэ.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Арилжаа бүр, тоо бүр данснаас шууд уншигдана. Бүх түүхийг харахын тулд Хяналтын самбар-аа нээнэ үү.",
+"Open my Dashboard": "Миний Хяналтын самбар-ыг нээх",
+"Login": "Нэвтрэх нэр",
+"Open profit": "Нээлттэй ашиг",
+"Reading the account…": "Дансыг уншиж байна…",
+"Asked. FTM stops the trading on the account and emails you.": "Хүсэлт илгээгдлээ. FTM дансны арилжааг зогсоож танд имэйл илгээнэ."
 }

@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Savdo to‘xtatildi va barcha ochiq savdolar yopildi.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Savdo davom ettirildi. FTM MACHINE bu hisobda yana savdo qilmoqda.",
 "Avg day win / loss": "O‘rtacha kunlik foyda / zarar",
-"100,000 or 200,000": "100 000 yoki 200 000",
 "A funded account, traded for you": "Siz uchun savdo qilinadigan moliyalashtirilgan hisob",
 "Card, transfer or crypto": "Karta, o‘tkazma yoki kripto",
 "Choose": "Tanlang",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "Foydaning yarmi sizniki.",
 "for a 100,000 account": "100 000 hisob uchun",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE siz uchun prop hisobida savdo qiladi. Foydaning yarmi sizniki.",
-"FTM never asks for your code or password.": "FTM hech qachon kodingiz yoki parolingizni soʻramaydi."
+"FTM never asks for your code or password.": "FTM hech qachon kodingiz yoki parolingizni soʻramaydi.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Prop hisobingiz savdo qilmoqda",
+"All trades taken automatically, while you live your life.": "Siz hayotingizni yashayotgan paytda barcha savdolar avtomatik bajariladi.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Har bir savdo va har bir raqam hisobdan jonli o‘qiladi. To‘liq tarix uchun Boshqaruv paneli sahifangizni oching.",
+"Open my Dashboard": "Mening Boshqaruv paneli sahifamni ochish",
+"Login": "Login",
+"Open profit": "Ochiq foyda",
+"Reading the account…": "Hisob o‘qilmoqda…",
+"Asked. FTM stops the trading on the account and emails you.": "So‘raldi. FTM hisobdagi savdoni to‘xtatadi va sizga elektron xat yuboradi."
 }

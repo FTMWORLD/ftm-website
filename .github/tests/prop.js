@@ -1,6 +1,7 @@
 // FTM Prop (owner 13 December 2026).
 // FTM buys the prop account, FTM MACHINE trades it, the member watches it and can stop it at any time.
-// Two sizes only: 100,000 for EUR 1,000 and 200,000 for EUR 2,000. Profit is shared 50/50 after the prop
+// The sizes are one list (api/_lib/prop.js SIZE_LIST; owner 31 Dec 2026 through FTM MACHINE: 50,000 too, and any later
+// size): the fee is 1% of the account. Profit is shared 50/50 after the prop
 // firm's own cut. If the account does not pass, the subscription is not returned (owner, same day:
 // "if the account fails, it's on the customer's risk. We only come in play when there is profit").
 // Who may take one: an auto-trading subscription, an investment, FTM shares, or an affiliate with at
@@ -127,7 +128,7 @@ const open = async (p) => {
     ok(v.visible, who.what + ' can open FTM prop from the menu');
     // Owner 31 December 2026: nobody is locked out. Every member sees the two sizes, their prices, the three styles
     // and the Take this account button, whatever else they hold.
-    ok(!v.locked && v.sizes.length === 2 && v.styles.length === 3 && v.take,
+    ok(!v.locked && v.sizes.length === 3 && v.styles.length === 3 && v.take,
       who.what + ' sees the whole offer open (' + v.sizes.length + ' sizes, ' + v.styles.length + ' styles, take button)');
     ok(/1,000/.test(v.txt) && /2,000/.test(v.txt), who.what + ' sees both prices');
     ok(/FTM prop/i.test(v.head) && !/Account metrics/i.test(v.head), who.what + ' sees the FTM prop heading, not another page\'s (' + v.head + ')');
@@ -204,6 +205,7 @@ const open = async (p) => {
     ok(v.take, 'the member is offered "Take this account"');
     ok(/'100':'https:\/\/buy\.stripe\.com\//.test(v.pay), 'the 100,000 account has its payment page (' + v.pay.slice(0, 60) + ')');
     ok(/'200':'https:\/\/buy\.stripe\.com\//.test(v.pay), 'the 200,000 account has its payment page');
+    ok(/\{k:'50',size:50000,fee:500\}/.test(idx), 'the 50,000 account is on the chooser (owner 31 Dec 2026), fee 1%');
     // Clicking it must leave for Stripe with the choice attached, never silently do nothing.
     const went = await p.evaluate(() => new Promise(res => {
       const was = location.href; let to = '';

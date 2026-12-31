@@ -2758,7 +2758,6 @@
 "Trading paused and every open trade closed.": "Đã tạm dừng giao dịch và đóng toàn bộ lệnh đang mở.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Đã tiếp tục giao dịch. FTM MACHINE lại đang giao dịch trên tài khoản này.",
 "Avg day win / loss": "Lãi / lỗ trung bình ngày",
-"100,000 or 200,000": "100.000 hoặc 200.000",
 "A funded account, traded for you": "Một tài khoản được cấp vốn, giao dịch thay cho bạn",
 "Card, transfer or crypto": "Thẻ, chuyển khoản hoặc tiền mã hóa",
 "Choose": "Chọn",
@@ -2770,5 +2769,14 @@
 "You keep half of the profit.": "Một nửa lợi nhuận là của bạn.",
 "for a 100,000 account": "cho tài khoản 100.000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE giao dịch tài khoản prop thay bạn. Một nửa lợi nhuận là của bạn.",
-"FTM never asks for your code or password.": "FTM không bao giờ hỏi mã hoặc mật khẩu của bạn."
+"FTM never asks for your code or password.": "FTM không bao giờ hỏi mã hoặc mật khẩu của bạn.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Tài khoản prop của bạn đang giao dịch",
+"All trades taken automatically, while you live your life.": "Mọi giao dịch được thực hiện tự động, trong khi bạn sống cuộc sống của mình.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Mọi giao dịch và mọi con số được đọc trực tiếp từ tài khoản. Mở Bảng điều khiển để xem toàn bộ lịch sử.",
+"Open my Dashboard": "Mở Bảng điều khiển của tôi",
+"Login": "Đăng nhập",
+"Open profit": "Lợi nhuận mở",
+"Reading the account…": "Đang đọc tài khoản…",
+"Asked. FTM stops the trading on the account and emails you.": "Đã yêu cầu. FTM dừng giao dịch trên tài khoản và gửi email cho bạn."
 }

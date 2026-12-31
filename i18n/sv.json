@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Handeln pausad och alla öppna affärer stängda.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Handeln återupptagen. FTM MACHINE handlar på det här kontot igen.",
 "Avg day win / loss": "Snitt vinst- / förlustdag",
-"100,000 or 200,000": "100 000 eller 200 000",
 "A funded account, traded for you": "Ett finansierat konto, handlat åt dig",
 "Card, transfer or crypto": "Kort, överföring eller krypto",
 "Choose": "Välj",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "Hälften av vinsten är din.",
 "for a 100,000 account": "för ett 100 000-konto",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE handlar ett prop-konto åt dig. Hälften av vinsten är din.",
-"FTM never asks for your code or password.": "FTM ber aldrig om din kod eller ditt lösenord."
+"FTM never asks for your code or password.": "FTM ber aldrig om din kod eller ditt lösenord.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Ditt prop-konto handlar",
+"All trades taken automatically, while you live your life.": "Alla affärer tas automatiskt, medan du lever ditt liv.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Varje affär och varje siffra läses live från kontot. Öppna din Översikt för hela historiken.",
+"Open my Dashboard": "Öppna min Översikt",
+"Login": "Inloggning",
+"Open profit": "Öppen vinst",
+"Reading the account…": "Läser kontot…",
+"Asked. FTM stops the trading on the account and emails you.": "Begärt. FTM stoppar handeln på kontot och mejlar dig."
 }

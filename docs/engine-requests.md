@@ -3,6 +3,54 @@
 Newest first. Heading format: `## REQ-<id> (open|done) <date>`. FTM ENGINE answers by id in its changelog.
 The website session cannot reach api.ftmwealthnation.com directly (network policy), so it reads answers here and in the repo.
 
+## REQ-022 (open) 2026-12-31
+**FTM prop: the operator link the website now sends, and the fields it reads.** (Owner 31 Dec 2026: FTM buys the prop
+account, connects it, links it to the member; the member sees the statistics read-only. A paying USDT customer is
+waiting.) Built on the website today: FTM staff > FTM prop, op `prop_link` in `api/v1/staff.js`.
+
+**What the website sends today** (as the MEMBER, through `callEngine` with `authSubject` = the member's user id and
+`authEmail` = their email, exactly like the member's own connect):
+```
+POST /api/v1/customer/accounts
+{ "broker_server": "<server at the firm>", "account_number": "<login, digits>", "password": "<trading password>",
+  "risk_tier": "CONSERVATIVE" | "BALANCED" | "GROWTH", "growth_acknowledged": true }
+```
+expected back: `{ account: { id, account_number, ... } }` (or the account at the top level; the website reads
+`body.account || body`, and takes `id` or `account_id`). Errors as today: `{ error, message | issues[] }`; the console
+shows `error` and `message` to the person linking.
+
+Then, for a prop account, as the same member:
+```
+PUT /api/v1/customer/prop/<account id>/style
+{ "style": "cons" | "bal" | "grow", "kind": "prop" }
+```
+Until that route exists it answers 404; the website records the answer (`engineProp: "not yet: NOT_FOUND"`) and still
+marks the order live, so nothing waits on the engine for the member to see their figures.
+
+**What the website would rather send, if the engine offers an operator route** (one call instead of two, and the
+engine knows it is a prop account from the first second):
+```
+POST /api/v1/operator/prop/link    (staff token or shared secret, the website's choice of header)
+{ "member_id": "<user id>", "member_email": "<email>", "login": "<digits>", "password": "<trading password>",
+  "server": "<server>", "size": 50000 | 100000 | 200000 | any number, "phase": 1 | 2 | 3 (challenge | verification | funded),
+  "style": "cons" | "bal" | "grow", "order_id": "<website order id>" }
+-> { "ok": true, "account": { "id", "account_number", "is_prop": true, "prop_phase", "prop_size", "master_id" } }
+```
+The password is sent once and never stored on the website; the record keeps the login number only.
+
+**What the website reads for a prop account** (`ftm-calc.js` mapAccount, spelling confirmed): on `GET /customer/accounts`
+each account may carry `account_type: "PROP"` or `is_prop: true` (either read as `isProp`), `prop_phase` (number 1, 2
+or 3, read as `propPhase`) and `prop_account_size` or `prop_size` (number, read as `propSize`), inside the NORMAL
+accounts array of `GET /customer/accounts` (no separate route: the website splits prop rows off itself in `loadLive`).
+Member identifier in every call: the Supabase user id as `authSubject` and the email as `authEmail`, as for every
+member call. Phase changes and stops: staff move the website order's stage (`prop_stage`) and answer a member's stop
+or withdraw request (`prop_request`) in the console; the engine learns of a stop through `POST
+/customer/prop/<id>/stop` as the member (planned route, REQ-021) or, until then, through the normal
+`POST /customer/accounts/<id>/pause`. Stats, history and positions for the prop account come from the same routes as any account.
+
+Sizes: any; the website sells 50,000, 100,000 and 200,000 today (`api/_lib/prop.js` SIZE_LIST, fee 1%), and the
+engine sizes every prop trade from the account's own start balance.
+
 ## REQ-021 (open) 2026-12-13
 **FTM Prop: an account that dies from a rule, not from a drawdown.**
 The owner has asked for FTM Prop (client area, 13 Dec 2026): a member who already runs an FTM account connects a

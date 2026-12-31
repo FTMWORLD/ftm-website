@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "معامله متوقف شد و همه معاملات باز بسته شدند.",
 "Trading resumed. FTM MACHINE is trading this account again.": "معامله از سر گرفته شد. FTM MACHINE دوباره روی این حساب معامله می‌کند.",
 "Avg day win / loss": "میانگین سود / زیان روز",
-"100,000 or 200,000": "۱۰۰٬۰۰۰ یا ۲۰۰٬۰۰۰",
 "A funded account, traded for you": "یک حساب سرمایه‌دار، که برای شما معامله می‌شود",
 "Card, transfer or crypto": "کارت، انتقال یا رمزارز",
 "Choose": "انتخاب کنید",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "نیمی از سود برای شماست.",
 "for a 100,000 account": "برای حساب ۱۰۰٬۰۰۰",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE برای شما روی حساب پراپ معامله می‌کند. نیمی از سود برای شماست.",
-"FTM never asks for your code or password.": "FTM هرگز کد یا رمز عبور شما را نمی‌پرسد."
+"FTM never asks for your code or password.": "FTM هرگز کد یا رمز عبور شما را نمی‌پرسد.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "حساب پراپ شما در حال معامله است",
+"All trades taken automatically, while you live your life.": "همه معاملات به‌صورت خودکار انجام می‌شوند، در حالی که شما زندگی‌تان را می‌کنید.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "هر معامله و هر عدد به‌صورت زنده از حساب خوانده می‌شود. برای تاریخچه کامل داشبورد را باز کنید.",
+"Open my Dashboard": "باز کردن داشبورد",
+"Login": "شناسه ورود",
+"Open profit": "سود باز",
+"Reading the account…": "در حال خواندن حساب…",
+"Asked. FTM stops the trading on the account and emails you.": "درخواست شد. FTM معامله روی حساب را متوقف می‌کند و برایتان ایمیل می‌فرستد."
 }

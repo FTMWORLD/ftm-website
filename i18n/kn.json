@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "ವಹಿವಾಟು ನಿಲ್ಲಿಸಿ ಎಲ್ಲಾ ತೆರೆದ ವಹಿವಾಟುಗಳನ್ನು ಮುಚ್ಚಲಾಗಿದೆ.",
 "Trading resumed. FTM MACHINE is trading this account again.": "ವಹಿವಾಟು ಮತ್ತೆ ಆರಂಭ. FTM MACHINE ಈ ಖಾತೆಯಲ್ಲಿ ಮತ್ತೆ ವಹಿವಾಟು ನಡೆಸುತ್ತಿದೆ.",
 "Avg day win / loss": "ಸರಾಸರಿ ದಿನದ ಲಾಭ / ನಷ್ಟ",
-"100,000 or 200,000": "100,000 ಅಥವಾ 200,000",
 "A funded account, traded for you": "ಫಂಡೆಡ್ ಖಾತೆ, ನಿಮಗಾಗಿ ಟ್ರೇಡ್ ಮಾಡಲಾಗುತ್ತದೆ",
 "Card, transfer or crypto": "ಕಾರ್ಡ್, ವರ್ಗಾವಣೆ ಅಥವಾ ಕ್ರಿಪ್ಟೋ",
 "Choose": "ಆಯ್ಕೆಮಾಡಿ",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "ಲಾಭದ ಅರ್ಧ ನಿಮ್ಮದು.",
 "for a 100,000 account": "100,000 ಖಾತೆಗೆ",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ನಿಮ್ಮ ಪರವಾಗಿ ಪ್ರಾಪ್ ಖಾತೆಯಲ್ಲಿ ವಹಿವಾಟು ಮಾಡುತ್ತದೆ. ಲಾಭದ ಅರ್ಧ ನಿಮ್ಮದು.",
-"FTM never asks for your code or password.": "FTM ಎಂದಿಗೂ ನಿಮ್ಮ ಕೋಡ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳುವುದಿಲ್ಲ."
+"FTM never asks for your code or password.": "FTM ಎಂದಿಗೂ ನಿಮ್ಮ ಕೋಡ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳುವುದಿಲ್ಲ.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "ನಿಮ್ಮ ಪ್ರಾಪ್ ಖಾತೆ ವಹಿವಾಟು ನಡೆಸುತ್ತಿದೆ",
+"All trades taken automatically, while you live your life.": "ನೀವು ನಿಮ್ಮ ಜೀವನ ನಡೆಸುತ್ತಿರುವಾಗ, ಎಲ್ಲಾ ವಹಿವಾಟುಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಡೆಯುತ್ತವೆ.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "ಪ್ರತಿ ವಹಿವಾಟು ಮತ್ತು ಪ್ರತಿ ಅಂಕಿ ಖಾತೆಯಿಂದ ನೇರವಾಗಿ ಓದಲಾಗುತ್ತದೆ. ಸಂಪೂರ್ಣ ಇತಿಹಾಸಕ್ಕಾಗಿ ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ.",
+"Open my Dashboard": "ನನ್ನ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ",
+"Login": "ಲಾಗಿನ್",
+"Open profit": "ತೆರೆದ ಲಾಭ",
+"Reading the account…": "ಖಾತೆ ಓದಲಾಗುತ್ತಿದೆ…",
+"Asked. FTM stops the trading on the account and emails you.": "ವಿನಂತಿಸಲಾಗಿದೆ. FTM ಖಾತೆಯಲ್ಲಿ ವಹಿವಾಟು ನಿಲ್ಲಿಸಿ ನಿಮಗೆ ಇಮೇಲ್ ಕಳುಹಿಸುತ್ತದೆ."
 }

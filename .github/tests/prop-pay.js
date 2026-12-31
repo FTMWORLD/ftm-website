@@ -98,6 +98,7 @@ ok(/data-propset="confirmed"/.test(staffJs) && /data-propset="refused"/.test(sta
       if (/stripe\/webhook/.test(r)) return { alertFtm: async () => ({}) };
       return orig.call(this, r, ...a);
     };
+    const cmails = [];
     /* Each block keeps its own store, so the libraries are loaded afresh against this one. */
     Object.keys(require.cache).filter(k => /api\/(_lib|v1)\//.test(k)).forEach(k => { delete require.cache[k]; });
     const realFetch = global.fetch;
@@ -106,6 +107,9 @@ ok(/data-propset="confirmed"/.test(staffJs) && /data-propset="refused"/.test(sta
     const U = require(path.join(__dirname, '../../api/_lib/usdt.js'));
     const Prop = require(path.join(__dirname, '../../api/_lib/prop.js'));
     Module._load = orig;
+    /* The mailer and the record are reached when the grant runs, so they are swapped on the loaded modules. */
+    require(path.join(__dirname, '../../api/_lib/mail.js')).sendMail = async m => { cmails.push(m); return 'test'; };
+    require(path.join(__dirname, '../../api/_lib/record.js')).add = async () => 1;
 
     let o = await U.createPropOrder({}, { email: 'm@example.test', size: '999', style: 'bal', coin: 'usdt', name: 'A Member' });
     ok(!o.ok && o.error === 'SIZE', 'crypto refuses an account size FTM does not sell');
@@ -125,6 +129,11 @@ ok(/data-propset="confirmed"/.test(staffJs) && /data-propset="refused"/.test(sta
     let L = (await Prop.get({})).orders || [];
     ok(g1.granted && L.length === 1 && L[0].paid === 'confirmed', 'a confirmed crypto payment writes a paid prop order by itself, with nobody to press anything');
     ok(L[0].via === 'usdt' && L[0].ref === 'crypto_' + o.order.id, 'the row says how it was paid and which payment it came from');
+    /* 31 December 2026: a member paid in USDT and heard nothing. The crypto route now emails like the card route. */
+    const toM = cmails.filter(m => m.to === 'm@example.test');
+    ok(toM.length === 1 && /100,000 account is on the way/.test(toM[0].subject) && /Open my prop page/.test(toM[0].html),
+      'the member is emailed the moment the chain confirms: the account is on the way, with a button to their prop page');
+    ok(g1.email === 'sent', 'and the grant records that the email went');
     await U.grant({}, paid);
     L = (await Prop.get({})).orders || [];
     ok(L.length === 1, 'a second sweep of the same payment never buys a second account');

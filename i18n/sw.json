@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "Biashara imesitishwa na biashara zote zilizo wazi zimefungwa.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Biashara imeendelea. FTM MACHINE inafanya biashara tena kwenye akaunti hii.",
 "Avg day win / loss": "Wastani wa siku ya ushindi / hasara",
-"100,000 or 200,000": "100,000 au 200,000",
 "A funded account, traded for you": "Akaunti iliyofadhiliwa, inayofanyiwa biashara kwa niaba yako",
 "Card, transfer or crypto": "Kadi, uhamisho au crypto",
 "Choose": "Chagua",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "Nusu ya faida ni yako.",
 "for a 100,000 account": "kwa akaunti ya 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE hufanya biashara kwenye akaunti ya prop kwa niaba yako. Nusu ya faida ni yako.",
-"FTM never asks for your code or password.": "FTM haiombi kamwe msimbo wako au nenosiri lako."
+"FTM never asks for your code or password.": "FTM haiombi kamwe msimbo wako au nenosiri lako.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Akaunti yako ya prop inafanya biashara",
+"All trades taken automatically, while you live your life.": "Biashara zote hufanywa kiotomatiki, wakati wewe unaishi maisha yako.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Kila biashara na kila tarakimu husomwa moja kwa moja kutoka kwenye akaunti. Fungua Dashibodi yako kwa historia kamili.",
+"Open my Dashboard": "Fungua Dashibodi yangu",
+"Login": "Jina la kuingia",
+"Open profit": "Faida iliyo wazi",
+"Reading the account…": "Inasoma akaunti…",
+"Asked. FTM stops the trading on the account and emails you.": "Imeombwa. FTM inasimamisha biashara kwenye akaunti na kukutumia barua pepe."
 }

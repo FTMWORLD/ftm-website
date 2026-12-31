@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "Dagangan dijeda dan semua dagangan terbuka ditutup.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Dagangan disambung semula. FTM MACHINE berdagang semula di akaun ini.",
 "Avg day win / loss": "Purata untung / rugi harian",
-"100,000 or 200,000": "100,000 atau 200,000",
 "A funded account, traded for you": "Akaun berdana, didagangkan untuk anda",
 "Card, transfer or crypto": "Kad, pindahan atau kripto",
 "Choose": "Pilih",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "Separuh keuntungan milik anda.",
 "for a 100,000 account": "untuk akaun 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE berdagang akaun prop untuk anda. Separuh keuntungan milik anda.",
-"FTM never asks for your code or password.": "FTM tidak pernah meminta kod atau kata laluan anda."
+"FTM never asks for your code or password.": "FTM tidak pernah meminta kod atau kata laluan anda.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Akaun prop anda sedang berdagang",
+"All trades taken automatically, while you live your life.": "Semua dagangan dibuat secara automatik, sementara anda menjalani hidup anda.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Setiap dagangan dan setiap angka dibaca secara langsung daripada akaun. Buka Papan pemuka anda untuk sejarah penuh.",
+"Open my Dashboard": "Buka Papan pemuka saya",
+"Login": "Log masuk",
+"Open profit": "Untung terbuka",
+"Reading the account…": "Membaca akaun…",
+"Asked. FTM stops the trading on the account and emails you.": "Diminta. FTM menghentikan dagangan pada akaun dan menghantar e-mel kepada anda."
 }

@@ -56,8 +56,8 @@
   function flash(el,msg,bad){ if(el){ el.className='stf-out'+(bad?' bad':''); el.innerHTML=msg; }
     if(bad||/^\s*\u2713/.test(String(msg==null?'':msg).replace(/<[^>]*>/g,''))) say(msg,bad); }
   function remove(){ var wasOn=!!(view&&!view.hidden); if(nav) nav.remove(); if(view) view.remove(); nav=view=null; D=null; if(wasOn&&F().showView) F().showView('metrics'); }
-  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['aff','Affiliates'],['earnday','Earn daily'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['tech','Technicals'],['activity','Activity']];
-  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',earnday:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',tech:'<path d="M14.7 6.3a4 4 0 0 0 5 5L15 16l-3 3-3-3 4.7-4.7a4 4 0 0 1-5-5z"/><path d="M6 18h.01"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  var TABS=[['board','Board','Overview'],['jobs','Jobs'],['problems','Problems'],['customers','Customers','People'],['accounts','Accounts'],['prop','FTM prop'],['aff','Affiliates'],['earnday','Earn daily'],['messages','Messages','Communication'],['finance','Finance','Company'],['services','Services'],['shareholders','Shares'],['team','Team'],['health','Health','System'],['tech','Technicals'],['activity','Activity']];
+  var TICON={board:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/>',jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',problems:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',customers:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',accounts:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',prop:'<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z"/><path d="M8 21h8"/>',aff:'<circle cx="9" cy="8" r="3.4"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.2a3.4 3.4 0 0 1 0 6.6M17 20a6 6 0 0 0-2.2-4.6"/>',messages:'<path d="M4 5h16v11H8l-4 4z"/>',letter:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',shareholders:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.2c3.5-.6 6.5 1.9 6.5 5.8"/>',finance:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.8c0 4.7 10 2.6 10 7.4 0 2.2-2.2 3.3-5 3.3s-5-1.1-5-3"/>',services:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',team:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',earnday:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/>',health:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',tech:'<path d="M14.7 6.3a4 4 0 0 0 5 5L15 16l-3 3-3-3 4.7-4.7a4 4 0 0 1-5-5z"/><path d="M6 18h.01"/>',activity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
   function foldCards(root,openRe){ if(!root) return; [].slice.call(root.querySelectorAll('.app-card.stf-card')).forEach(function(c){ if(c.closest('.stf-fold')||c.classList.contains('stf-chc')) return; var h=c.querySelector('.stf-ttl h3')||(c.firstElementChild&&c.firstElementChild.tagName==='H3'?c.firstElementChild:null); if(!h) return;
       var t=h.textContent, d=document.createElement('details'); d.className='stf-fold'; if(openRe&&openRe.test(t)) d.open=true; d.innerHTML='<summary><span class="stf-ft"></span><i class="stf-fc" aria-hidden="true"></i></summary><div class="stf-fb"></div>'; d.querySelector('.stf-ft').textContent=t;
       var ttl=h.parentNode.classList&&h.parentNode.classList.contains('stf-ttl')?h.parentNode:null; h.remove(); if(ttl&&!ttl.children.length) ttl.remove(); c.parentNode.insertBefore(d,c); d.lastChild.appendChild(c); }); }
@@ -74,7 +74,7 @@
       '<nav class="stf-tabs" id="stfTabs" role="tablist" aria-label="Staff sections">'+tabs.map(function(t){ return '<button type="button" role="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TICON[t[0]]||'')+'</svg><span>'+t[1]+'</span>'+'<em class="stf-dot" data-dot="'+t[0]+'" hidden aria-label="Needs attention"></em>'+'</button>'; }).join('')+'</nav>'+
       '<span class="stf-badge"><i class="stf-live"></i>'+(ROLE==='owner'?'Owner':ROLE==='support'?'Support':'Staff')+'</span></div>'+
       '<div class="stf-shell">'+
-      '<div class="stf-panes">'+['board','jobs','problems','accounts','customers','messages','letter','finance','services','shareholders','health','tech','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
+      '<div class="stf-panes">'+['board','jobs','problems','accounts','prop','customers','messages','letter','finance','services','shareholders','health','tech','activity','aff','earnday','team'].map(function(k,i){ return '<div class="stf-pane" data-p="'+k+'"'+(i?' hidden':'')+'></div>'; }).join('')+'</div></div></div>';
     content.appendChild(view);
     view.addEventListener('click',onClick);
     view.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('[data-grow]'); if(g){ GRO[g.dataset.grow]=g.value; render(); }
@@ -99,7 +99,7 @@
   function go(t){ if(t==='letter') t='messages'; tab=t; try{ sessionStorage.setItem('ftm_staff_tab',t); }catch(e){} view.querySelectorAll('.stf-tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.t===t); b.setAttribute('aria-selected',b.dataset.t===t?'true':'false'); if(b.dataset.t===t){ var ml=view.querySelector('#stfMenuT'); if(ml) ml.textContent=b.querySelector('span').textContent; } }); var bar=view.querySelector('.stf-bar'); if(bar){ bar.classList.remove('open'); view.querySelector('#stfMenu').setAttribute('aria-expanded','false'); }
     view.querySelectorAll('.stf-pane').forEach(function(p){ p.hidden=p.dataset.p!==t; });
     if(t==='board'||t==='problems'||t==='accounts'){ if(!D) load(false); else render(); }
-    if(t==='health') health(); if(t==='tech') techLoad(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
+    if(t==='health') health(); if(t==='tech') techLoad(); if(t==='activity') activity(); if(t==='aff') affLoad(); if(t==='earnday') edLoad(); if(t==='team') teamLoad(); if(t==='services') svcLoad(); if(t==='finance') bfLoad(); if(t==='prop') propLoad(); if(t==='shareholders') shLoad(); if(t==='jobs') jobsLoad();
  }
   function pane(n){ return view.querySelector('.stf-pane[data-p="'+n+'"]'); }
   function done(msg,bad){
@@ -237,8 +237,11 @@
         K.map(function(k){ var p=pay[k]||0; return '<tr><td><b>'+esc(k)+'</b></td><td>'+n0(o[k])+'</td><td>'+n0(p)+'</td><td>'+(o[k]?Math.round(p/o[k]*1000)/10:0)+'%</td></tr>'; }).join('')+
         '</tbody></table></div>':'<p class="stf-note">No sign-ups in this period.</p>')+'</div>';
   }
-  function marks(n){ n=+n||0; if(nav) nav.classList.toggle('has-alert',n>0);
-    var d=view&&view.querySelector('.stf-dot[data-dot="problems"]'); if(d){ d.hidden=!n; d.setAttribute('aria-label',n+' thing'+(n===1?'':'s')+' need attention'); } }
+  var PROPN=0;
+  function marks(n){ n=+n||0; if(nav) nav.classList.toggle('has-alert',n+PROPN>0);
+    var d=view&&view.querySelector('.stf-dot[data-dot="problems"]'); if(d){ d.hidden=!n; d.setAttribute('aria-label',n+' thing'+(n===1?'':'s')+' need attention'); }
+    var e=view&&view.querySelector('.stf-dot[data-dot="prop"]'); if(e){ e.hidden=!PROPN; e.setAttribute('aria-label',PROPN+' prop account'+(PROPN===1?'':'s')+' need'+(PROPN===1?'s':'')+' attention'); } }
+  function propMark(j){ PROPN=(j&&j.needs&&+j.needs.total)||0; marks(D&&D.problems?D.problems.length:0); }
   function render(){
     if(!D||!view) return; var s=D.stats, pb=D.problems||[];
     marks(pb.length);
@@ -1038,11 +1041,95 @@
         +(unl?' '+n0(unl)+' shareholder row'+(unl===1?' has':'s have')+' no email yet, so nobody can be paid on '+(unl===1?'it':'them')+' \u2014 add it in Shares.':'')+'</p>',false)
       +bfGate('dividends')+'</div>';
   }
+  var PROP=null, PROPMSG=null;
+  function propSizes(){ var m={}; ((PROP&&PROP.sizes)||[]).forEach(function(z){ m[z.k]=(+z.size).toLocaleString('en-US'); });
+    return new Proxy(m,{get:function(t,k){ if(k in t) return t[k]; return isFinite(+k)?(+k*1000).toLocaleString('en-US'):k; }}); }
+  function propLoad(force){ var p=pane('prop'); if(!p) return; if(force) PROPMSG=null;
+    if(!PROP) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every prop order…</p></div>';
+    S({op:'prop_list'}).then(function(j){ PROP=j; propMark(j); propRender(); })
+      ['catch'](function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  function propRender(){ var p=pane('prop'); if(!p||!PROP) return;
+    var SZ=propSizes(), ST={cons:'Conservative',bal:'Balanced',grow:'Growth'};
+    var VIA={stripe:'Card',transfer:'Transfer',usdt:'USDT',btc:'Bitcoin',staff:'Linked by staff'};
+    var PD={'await':'Waiting for the transfer',claimed:'Says they paid',confirmed:'Paid',refused:'Refused'};
+    var STG={paid:'Paid, not yet bought',buying:'FTM is buying it',live:'Trading'};
+    var O=PROP.orders||[], R=PROP.requests||[], N=PROP.needs||{}, can=!!PROP.canLink;
+    var todo=O.filter(function(x){ return (x.paid==='await'||x.paid==='claimed')||(x.paid==='confirmed'&&x.stage!=='live'); });
+    var live=O.filter(function(x){ return x.stage==='live'; });
+    var rest=O.filter(function(x){ return todo.indexOf(x)===-1&&live.indexOf(x)===-1; });
+    var tiles='<div class="stf-tiles stf-t4"><div><b>'+n0(N.toConfirm||0)+'</b><span>payments to confirm</span></div>'
+      +'<div><b>'+n0(N.toLink||0)+'</b><span>paid, waiting for the account</span></div>'
+      +'<div><b>'+n0(live.length)+'</b><span>accounts trading</span></div>'
+      +'<div><b>'+n0(N.asks||0)+'</b><span>members asking to stop or take out</span></div></div>';
+    var who=function(x){ return '<b>'+esc(x.email)+'</b>'+(x.payer?'<br><small>'+esc(x.payer)+'</small>':'')+(x.country?'<br><small>'+esc(x.country)+'</small>':''); };
+    var what=function(x){ return esc(SZ[x.size]||x.size)+' · '+esc(ST[x.style]||x.style)+'<br><small>'+bfCur(x.fee,x.cur||'EUR')+' by '+esc(VIA[x.via||'stripe']||x.via)+(x.ref?' · '+esc(x.ref):'')+'</small>'; };
+    var when=function(x){ return esc(bfDay(x.at))+(x.linkedAt?'<br><small>linked '+esc(bfDay(x.linkedAt))+'</small>':x.stageAt&&x.stage!=='paid'?'<br><small>'+esc(bfDay(x.stageAt))+'</small>':''); };
+    var state=function(x){ var wait=x.paid==='await'||x.paid==='claimed';
+      if(wait) return '<span class="stf-pill warn">'+esc(PD[x.paid])+'</span>';
+      if(x.paid==='refused') return '<span class="stf-pill">Refused</span>';
+      return '<span class="stf-pill'+(x.stage==='live'?' ok':' warn')+'">'+esc(STG[x.stage]||x.stage)+'</span>'
+        +(x.account?'<br><small>account '+esc(x.account)+(x.engineProp&&x.engineProp!=='ok'?' · engine: '+esc(x.engineProp):'')+'</small>':''); };
+    var act=function(x){ if(!can) return '<small>Only finance may act</small>';
+      var wait=x.paid==='await'||x.paid==='claimed';
+      if(wait) return '<button type="button" class="btn btn-sm btn-gold" data-propset="confirmed" data-propid="'+esc(x.id)+'">Money is in</button> <button type="button" class="btn btn-sm btn-dark" data-propset="refused" data-propid="'+esc(x.id)+'">Refuse</button>';
+      if(x.paid==='confirmed'&&x.stage==='paid') return '<button type="button" class="btn btn-sm" data-propstage="buying" data-propid="'+esc(x.id)+'">FTM is buying it</button> <button type="button" class="btn btn-sm btn-gold" data-proplink="'+esc(x.id)+'">Link the account</button>';
+      if(x.paid==='confirmed'&&x.stage==='buying') return '<button type="button" class="btn btn-sm btn-gold" data-proplink="'+esc(x.id)+'">Link the account</button>';
+      return ''; };
+    var table=function(list,empty){ return '<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>State</th><th>Action</th></tr></thead><tbody>'
+      +(list.length?list.map(function(x){ return '<tr data-proprow="'+esc(x.id)+'"><td>'+when(x)+'</td><td>'+who(x)+'</td><td>'+what(x)+'</td><td>'+state(x)+'</td><td>'+act(x)+'</td></tr>'
+        +(PROPLINK===x.id?'<tr class="stf-linkrow"><td colspan="5">'+propLinkForm(x)+'</td></tr>':''); }).join(''):'<tr><td colspan="5">'+empty+'</td></tr>')+'</tbody></table></div>'; };
+    var reqs='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Asked</th><th>Member</th><th>Wants</th><th>Amount</th><th>State</th></tr></thead><tbody>'
+      +(R.length?R.map(function(x){ return '<tr><td>'+esc(bfDay(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.kind==='stop'?'Stop the trading':'Take money out')+'</td>'
+          +'<td>'+(x.amount==null?'—':bfCur(x.amount,x.cur||'EUR'))+'</td><td>'+esc(x.state==='open'?'Waiting':x.state==='done'?'Done '+bfDay(x.doneAt):'Refused')+'</td></tr>'; }).join('')
+        :'<tr><td colspan="5">No member has asked FTM for anything on a prop account.</td></tr>')+'</tbody></table></div>';
+    p.innerHTML='<div class="stf-head"><h2>FTM prop</h2><p>A member pays, FTM buys the account at the firm, and here it is linked to that member in FTM MACHINE. From that second every trade and every figure is theirs, read live from the account.</p></div>'
+      +'<div class="app-card stf-card">'+tiles+(PROPMSG?'<p class="stf-note'+(PROPMSG[1]==='bad'?' bad':' ok')+'" id="propOut">'+PROPMSG[0]+'</p>':'')+'</div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Needs a person at FTM</h3><span class="stf-fn">'+todo.length+'</span></div>'+table(todo,'Nothing is waiting. Every paid account is trading.')+'</div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Link an account to a member</h3></div>'
+      +'<p class="stf-note">For an account bought outside an order, or a normal account FTM connects for a member: the engine trades it from the moment it is linked, as that member. Prop tells the engine to trade the prop plan; normal is the member\u2019s own plan.</p>'
+      +(can?propLinkForm(null):'<p class="stf-note">Only someone who may change finance can link an account.</p>')+'</div>'
+      +'<div class="app-card stf-card"><div class="stf-ttl"><h3>Accounts trading</h3><span class="stf-fn">'+live.length+'</span></div>'+table(live,'No prop account is trading yet.')+'</div>'
+      +fold('Every other order',rest.length,table(rest,'None.'),false)
+      +fold('What members asked FTM to do',R.length,reqs,!!N.asks)
+      +'<p class="stf-note">Where FTM takes a transfer (the euro and naira accounts) is on Finance. A member is emailed when the payment is in and again when the account is linked; both are in the record.</p>';
+    if(PROPLINK){ var f=p.querySelector('.stf-linkrow input'); if(f) f.focus(); }
+    if(!p._prOn){ p._prOn=1;
+      p.addEventListener('click',function(e){
+        var lk=e.target.closest&&e.target.closest('[data-proplink]'); if(lk){ PROPLINK=lk.dataset.proplink||null; propRender(); return; }
+        var sg=e.target.closest&&e.target.closest('[data-propstage]'); if(sg){ propStage(sg); return; }
+        var cb=e.target.closest&&e.target.closest('[data-propset]'); if(cb){ bfPropSet(cb); return; } });
+      p.addEventListener('submit',function(e){ var f=e.target.closest&&e.target.closest('form.stf-linkform'); if(!f) return; e.preventDefault(); propLinkSend(f); }); } }
+  var PROPLINK=null;
+  function propLinkForm(x){ var id=x?x.id:'';
+    var fld=function(n,lab,v,type,ph){ return '<label><span>'+esc(lab)+'</span><input type="'+(type||'text')+'" data-lf="'+n+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+' autocomplete="off"></label>'; };
+    var sel=function(n,lab,opts,v){ return '<label><span>'+esc(lab)+'</span><select data-lf="'+n+'">'+opts.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></label>'; };
+    return '<form class="stf-linkform" data-linkid="'+esc(id)+'" autocomplete="off"><div class="stf-edl">'
+      +(x?'<label><span>Member</span><input type="text" value="'+esc(x.email)+'" disabled></label>':fld('email','Member\u2019s email','', 'email','name@example.com'))
+      +fld('server','Server at the firm','', 'text','e.g. FirmName-Server02')+fld('login','Login (account number)','', 'text','7772222')
+      +fld('password','Investor or trading password','', 'password','')
+      +sel('kind','Kind',[['prop','Prop account (prop plan)'],['normal','Normal account (member\u2019s own plan)']],x?'prop':'prop')
+      +sel('style','Risk profile',[['cons','Conservative'],['bal','Balanced'],['grow','Growth']],x?x.style:'grow')
+      +(x?'':sel('size','Prop size',((PROP&&PROP.sizes)||[]).map(function(z){ return [z.k,propSizes()[z.k]]; }),'100'))
+      +'</div><div class="stf-fin-bar"><button type="submit" class="btn btn-sm btn-gold">Link and start trading</button>'
+      +(x?'<button type="button" class="btn btn-sm" data-proplink="">Close</button>':'')+'<span class="stf-out" data-lout></span></div>'
+      +'<p class="stf-note">The password goes to the engine only; FTM keeps the login number. The member is emailed the moment it is linked.</p></form>'; }
+  function propLinkSend(form){
+    var g=function(n){ var e=form.querySelector('[data-lf="'+n+'"]'); return e?e.value:''; }, out=form.querySelector('[data-lout]'), btn=form.querySelector('button[type="submit"]');
+    var id=form.dataset.linkid||'', body={op:'prop_link',id:id||undefined,email:id?undefined:g('email'),server:g('server').trim(),login:g('login').trim(),password:g('password'),kind:g('kind'),style:g('style'),size:g('size')||undefined};
+    if(!/^\d{3,20}$/.test(body.login)){ flash(out,'The login is the account number at the firm: digits only.',true); return; }
+    if(body.server.length<3){ flash(out,'Type the server name exactly as the firm gives it.',true); return; }
+    if(body.password.length<4){ flash(out,'The password is needed: the engine cannot connect without it.',true); return; }
+    if(!id&&!/@/.test(body.email)){ flash(out,'Type the member\u2019s email.',true); return; }
+    btn.disabled=true; flash(out,'Linking in the engine\u2026');
+    S(body).then(function(j){ PROPLINK=null; PROPMSG=['\u2713 Linked. Account '+esc(j.account&&j.account.number)+' trades for '+esc((j.order&&j.order.email)||body.email)+' as '+esc(j.account&&j.account.kind)+(j.engineProp&&j.engineProp!=='ok'?'. The engine\u2019s prop service answered: '+esc(j.engineProp)+' (the website keeps the prop mark until it is built).':'.')+' Email: '+esc(j.email||'')+'.','ok']; PROP=null; propLoad(); })
+      ['catch'](function(e){ btn.disabled=false; var M={OWNERS_ONLY:'Only finance may link an account.',LOGIN_NEEDED:'The login is the account number at the firm: digits only.',SERVER_NEEDED:'Type the server name exactly as the firm gives it.',PASSWORD_NEEDED:'The password is needed.',EMAIL_NEEDED:'Type the member\u2019s email.',MEMBER_NOT_FOUND:'No FTM member has that email. They create their FTM account first.',NOT_FOUND:'That order is gone. Reload the page.',ENGINE_REFUSED:'The engine refused the account'+(e.code?': '+esc(e.code):'')+(e.message&&e.message!==e.code?' \u00b7 '+esc(e.message):'')+'. Check the server, login and password with the firm.'};
+        flash(out,M[e.code]||('Could not link ('+esc(e.code||e.message)+').'),true); }); }
+  function propStage(btn){ btn.disabled=true; S({op:'prop_stage',id:btn.dataset.propid,stage:btn.dataset.propstage}).then(function(){ PROP=null; propLoad(); })['catch'](function(e){ btn.disabled=false; PROPMSG=['Could not save ('+esc(e.code||e.message)+').','bad']; propRender(); }); }
   function bfProp(){
     var O=POUT&&POUT.owes, P=O&&O.prop;
     if(!P) return '';
-    var head='<div class="stf-ttl"><h3>FTM prop</h3></div>';
-    var SZ={'100':'100,000','200':'200,000'}, ST={cons:'Conservative',bal:'Balanced',grow:'Growth'};
+    var head='<div class="stf-ttl"><h3>FTM prop</h3><button type="button" class="btn btn-sm btn-gold" data-a="tab" data-t="prop">Open FTM prop</button></div>';
+    var SZ=propSizes(), ST={cons:'Conservative',bal:'Balanced',grow:'Growth'};
     var VIA={stripe:'Card',transfer:'Transfer',usdt:'USDT',btc:'Bitcoin'};
     var PD={'await':'Waiting for the transfer',claimed:'Says they paid',confirmed:'Confirmed',refused:'Refused'};
     var ords='<div class="app-scroll"><table class="stf-tbl"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>Profile</th><th>Paid FTM</th><th>How</th><th>Payment</th><th>Stage</th></tr></thead><tbody>'
@@ -1167,7 +1254,7 @@
     var st=btn.dataset.propset;
     if(st==='refused'&&!confirm('Refuse this payment? The member is not given an account and can take one again.')) return;
     btn.disabled=true;
-    S({op:'prop_paid',id:btn.dataset.propid,paid:st}).then(function(){ say('\u2713 Saved.'); POUT=null; bfLoad(); })
+    S({op:'prop_paid',id:btn.dataset.propid,paid:st}).then(function(){ say('\u2713 Saved.'); POUT=null; PROP=null; if(tab==='prop'){ PROPMSG=[st==='confirmed'?'\u2713 Payment confirmed. The member has been emailed; now buy the account and link it.':'\u2713 Refused.',st==='confirmed'?'ok':'bad']; propLoad(); } else bfLoad(); })
       ['catch'](function(e){ btn.disabled=false; say('Could not save ('+(e.code||e.message)+').',true); });
   }
   function bfBankSave(btn){

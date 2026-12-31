@@ -422,19 +422,7 @@ module.exports.recordProp = recordProp;
 /* What the member gets the moment the payment lands: no redirect back to the website is needed
    (owner 14 December 2026 - he keeps Stripe's own page after payment), so this email is how they come
    back. One button, straight to their prop page. */
-async function propEmail(email, name, size) {
-  const Tpl = require('../_lib/passwordEmail');
-  const { sendMail } = require('../_lib/mail');
-  const esc = v => String(v).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  const p = t => '<p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#0b1640;">' + t + '</p>';
-  const body = p('Hello' + (name ? ' ' + esc(name.split(' ')[0]) : '') + ',')
-    + p('Your payment for the <b>' + esc(size) + ',000 account</b> has arrived. FTM is buying the account now.')
-    + p('You do not have to do anything. We buy it, connect FTM MACHINE and start trading it for you; your prop page shows every step and, from the first trade, every figure.')
-    + '<table cellpadding="0" cellspacing="0" style="margin:20px 0;"><tr><td style="background:#D4AF37;border-radius:10px;"><a href="https://www.ftmwealthnation.com/?open=prop" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:bold;color:#0b1640;text-decoration:none;">Open my prop page</a></td></tr></table>'
-    + p('While the account is funded you cannot trade on it yourself - the firm allows only FTM\'s connection - so the page has buttons to ask us to withdraw or to stop. We carry it out on the account for you.');
-  await sendMail({ to: email, subject: 'FTM prop: your ' + size + ',000 account is on the way', html: Tpl.shell('Your FTM prop account', body), fromName: 'FTM' });
-  return 'sent';
-}
+async function propEmail(email, name, size) { return require('../_lib/prop').paidEmail(email, name, size); }
 
 /* Monthly plan (owner 27 Nov 2026): 99 EUR for 1 month + 1 month free = 2 months active. Recognised by its amount
    (99 EUR, or less with an affiliate discount) until its payment link id is added to the two maps above. */

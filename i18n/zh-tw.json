@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "交易已暫停，並已平掉所有持倉。",
 "Trading resumed. FTM MACHINE is trading this account again.": "交易已恢復。FTM MACHINE 再次在此帳戶交易。",
 "Avg day win / loss": "平均盈利 / 虧損日",
-"100,000 or 200,000": "100,000 或 200,000",
 "A funded account, traded for you": "一個由我們為您操盤的資助帳戶",
 "Card, transfer or crypto": "卡片、轉帳或加密貨幣",
 "Choose": "選擇",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "利潤的一半歸您。",
 "for a 100,000 account": "以 100,000 帳戶計",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE 代你在自營帳戶上交易。 利潤的一半歸您。",
-"FTM never asks for your code or password.": "FTM 絕不會向您索取驗證碼或密碼。"
+"FTM never asks for your code or password.": "FTM 絕不會向您索取驗證碼或密碼。",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "您的自營交易帳戶正在交易",
+"All trades taken automatically, while you live your life.": "所有交易自動完成，您只管過好自己的生活。",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "每筆交易和每個數字都從帳戶即時讀取。完整紀錄請開啟儀表板。",
+"Open my Dashboard": "開啟我的儀表板",
+"Login": "登入帳號",
+"Open profit": "浮動獲利",
+"Reading the account…": "正在讀取帳戶…",
+"Asked. FTM stops the trading on the account and emails you.": "已提出。FTM 將停止該帳戶的交易並寄電子郵件給您。"
 }

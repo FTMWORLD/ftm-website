@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "Naka-pause ang trading at isinara ang lahat ng bukas na trade.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ipinagpatuloy ang trading. Nagte-trade muli ang FTM MACHINE sa account na ito.",
 "Avg day win / loss": "Avg na panalo / talo sa araw",
-"100,000 or 200,000": "100,000 o 200,000",
 "A funded account, traded for you": "Isang funded account, ini-trade para sa iyo",
 "Card, transfer or crypto": "Card, transfer o crypto",
 "Choose": "Pumili",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "Sa iyo ang kalahati ng kita.",
 "for a 100,000 account": "para sa 100,000 na account",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "Ang FTM MACHINE ang nag-ta-trade ng prop account para sa iyo. Sa iyo ang kalahati ng kita.",
-"FTM never asks for your code or password.": "Hindi kailanman hihingin ng FTM ang iyong code o password."
+"FTM never asks for your code or password.": "Hindi kailanman hihingin ng FTM ang iyong code o password.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Nagte-trade na ang iyong prop account",
+"All trades taken automatically, while you live your life.": "Lahat ng trade ay awtomatikong ginagawa, habang isinasabuhay mo ang iyong buhay.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Bawat trade at bawat numero ay binabasa nang live mula sa account. Buksan ang iyong Dashboard para sa buong kasaysayan.",
+"Open my Dashboard": "Buksan ang aking Dashboard",
+"Login": "Login",
+"Open profit": "Bukas na kita",
+"Reading the account…": "Binabasa ang account…",
+"Asked. FTM stops the trading on the account and emails you.": "Hiniling na. Ititigil ng FTM ang trading sa account at mag-e-email sa iyo."
 }

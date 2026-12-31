@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "A ti dá ìṣòwò dúró, a sì ti pa gbogbo ìṣòwò tó ṣí sílẹ̀.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Ìṣòwò ti bẹ̀rẹ̀ padà. FTM MACHINE ń ṣòwò lórí àkáǹtì yìí lẹ́ẹ̀kan sí i.",
 "Avg day win / loss": "Àpapọ̀ ọjọ́ ìṣẹ́gun / ìpàdánù",
-"100,000 or 200,000": "100,000 tàbí 200,000",
 "A funded account, traded for you": "Àkáǹtì tí a ti fowó sí, tí a ń ṣòwò fún ọ",
 "Card, transfer or crypto": "Káàdì, ìgbéwọ́lé tàbí crypto",
 "Choose": "Yan",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "Ìdajì èrè náà jẹ́ tìrẹ.",
 "for a 100,000 account": "fún àkáǹtì 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ni ó ń ta lórí àkàǹtì prop fún ọ. Ìdajì èrè náà jẹ́ tìrẹ.",
-"FTM never asks for your code or password.": "FTM kò ní béèrè kóòdù tàbí ọ̀rọ̀ aṣínà rẹ láé."
+"FTM never asks for your code or password.": "FTM kò ní béèrè kóòdù tàbí ọ̀rọ̀ aṣínà rẹ láé.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Àkáǹtì prop rẹ ń ṣòwò",
+"All trades taken automatically, while you live your life.": "Gbogbo òwò ni a ń ṣe láìfọwọ́ṣe, nígbà tí o ń gbé ayé rẹ.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "A ń ka gbogbo òwò àti gbogbo nọ́mbà ní tààrà láti inú àkáǹtì. Ṣí Dashboard rẹ fún gbogbo ìtàn.",
+"Open my Dashboard": "Ṣí Dashboard mi",
+"Login": "Ìwọlé",
+"Open profit": "Èrè tí ó ṣí",
+"Reading the account…": "Ń ka àkáǹtì…",
+"Asked. FTM stops the trading on the account and emails you.": "A ti béèrè. FTM yóò dá òwò dúró lórí àkáǹtì náà yóò sì fi ímeèlì ránṣẹ́ sí ọ."
 }

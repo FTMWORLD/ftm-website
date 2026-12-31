@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Obchodování pozastaveno a všechny otevřené obchody uzavřeny.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Obchodování obnoveno. FTM MACHINE na tomto účtu opět obchoduje.",
 "Avg day win / loss": "Prům. denní zisk / ztráta",
-"100,000 or 200,000": "100 000 nebo 200 000",
 "A funded account, traded for you": "Financovaný účet, obchodovaný za vás",
 "Card, transfer or crypto": "Karta, převod nebo krypto",
 "Choose": "Vyberte",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "Polovina zisku je vaše.",
 "for a 100,000 account": "za účet 100 000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE obchoduje prop účet za vás. Polovina zisku je vaše.",
-"FTM never asks for your code or password.": "FTM nikdy nežádá o váš kód ani heslo."
+"FTM never asks for your code or password.": "FTM nikdy nežádá o váš kód ani heslo.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Váš prop účet obchoduje",
+"All trades taken automatically, while you live your life.": "Všechny obchody probíhají automaticky, zatímco vy žijete svůj život.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Každý obchod a každé číslo se čte živě z účtu. Otevřete svůj Panel pro celou historii.",
+"Open my Dashboard": "Otevřít můj Panel",
+"Login": "Login",
+"Open profit": "Otevřený zisk",
+"Reading the account…": "Načítání účtu…",
+"Asked. FTM stops the trading on the account and emails you.": "Požádáno. FTM zastaví obchodování na účtu a pošle vám e-mail."
 }

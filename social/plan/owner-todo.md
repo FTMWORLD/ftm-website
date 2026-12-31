@@ -350,3 +350,4 @@ yet that you are happy with them.
 - ✅ TikTok in Metricool still posts after the switch (18:12 video published to TikTok, 29 Dec); reconnect only if a post fails: https://app.metricool.com/brands/connections?blogId=8233028
 - ✅ Phone wording standing order recorded in CLAUDE.md; trust engine drop-down live (29 Dec).
 - ⬜ Design in plumb on iPad (29 Dec): dashboard, open positions, Avg day win / loss fixed; tell me the next place you see wrong and I fix it the same day.
+- ⬜ **The USDT prop customer (31 Dec 2026).** Buy his prop account at the firm, then FTM staff > FTM prop > Link the account: server, login, password, Prop, his style. He is emailed by itself. Tell me his style if the order shows the wrong one.

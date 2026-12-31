@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "ਟ੍ਰੇਡਿੰਗ ਰੋਕੀ ਗਈ ਅਤੇ ਸਾਰੇ ਖੁੱਲ੍ਹੇ ਟ੍ਰੇਡ ਬੰਦ ਕੀਤੇ ਗਏ।",
 "Trading resumed. FTM MACHINE is trading this account again.": "ਟ੍ਰੇਡਿੰਗ ਮੁੜ ਸ਼ੁਰੂ। FTM MACHINE ਇਸ ਖਾਤੇ ਵਿੱਚ ਫਿਰ ਟ੍ਰੇਡ ਕਰ ਰਿਹਾ ਹੈ।",
 "Avg day win / loss": "ਔਸਤ ਦਿਨ ਦਾ ਲਾਭ / ਘਾਟਾ",
-"100,000 or 200,000": "100,000 ਜਾਂ 200,000",
 "A funded account, traded for you": "ਇੱਕ ਫੰਡਡ ਖਾਤਾ, ਤੁਹਾਡੇ ਲਈ ਟ੍ਰੇਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ",
 "Card, transfer or crypto": "ਕਾਰਡ, ਟ੍ਰਾਂਸਫਰ ਜਾਂ ਕ੍ਰਿਪਟੋ",
 "Choose": "ਚੁਣੋ",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "ਮੁਨਾਫ਼ੇ ਦਾ ਅੱਧਾ ਹਿੱਸਾ ਤੁਹਾਡਾ ਹੈ।",
 "for a 100,000 account": "100,000 ਖਾਤੇ ਲਈ",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ਤੁਹਾਡੇ ਲਈ ਪ੍ਰਾਪ ਖਾਤੇ 'ਤੇ ਟਰੇਡ ਕਰਦੀ ਹੈ। ਮੁਨਾਫ਼ੇ ਦਾ ਅੱਧਾ ਹਿੱਸਾ ਤੁਹਾਡਾ ਹੈ।",
-"FTM never asks for your code or password.": "FTM ਕਦੇ ਵੀ ਤੁਹਾਡਾ ਕੋਡ ਜਾਂ ਪਾਸਵਰਡ ਨਹੀਂ ਮੰਗਦਾ।"
+"FTM never asks for your code or password.": "FTM ਕਦੇ ਵੀ ਤੁਹਾਡਾ ਕੋਡ ਜਾਂ ਪਾਸਵਰਡ ਨਹੀਂ ਮੰਗਦਾ।",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "ਤੁਹਾਡਾ ਪ੍ਰੌਪ ਖਾਤਾ ਟਰੇਡ ਕਰ ਰਿਹਾ ਹੈ",
+"All trades taken automatically, while you live your life.": "ਸਾਰੇ ਟਰੇਡ ਆਪਣੇ ਆਪ ਹੁੰਦੇ ਹਨ, ਜਦੋਂ ਤੁਸੀਂ ਆਪਣੀ ਜ਼ਿੰਦਗੀ ਜੀਉਂਦੇ ਹੋ।",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "ਹਰ ਟਰੇਡ ਅਤੇ ਹਰ ਅੰਕੜਾ ਖਾਤੇ ਤੋਂ ਲਾਈਵ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ। ਪੂਰੇ ਇਤਿਹਾਸ ਲਈ ਆਪਣਾ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ।",
+"Open my Dashboard": "ਮੇਰਾ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",
+"Login": "ਲੌਗਇਨ",
+"Open profit": "ਖੁੱਲ੍ਹਾ ਲਾਭ",
+"Reading the account…": "ਖਾਤਾ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
+"Asked. FTM stops the trading on the account and emails you.": "ਬੇਨਤੀ ਕੀਤੀ ਗਈ। FTM ਖਾਤੇ ਉੱਤੇ ਟਰੇਡਿੰਗ ਰੋਕਦਾ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਈਮੇਲ ਭੇਜਦਾ ਹੈ।"
 }

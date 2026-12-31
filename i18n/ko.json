@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "거래가 일시 중지되고 보유 중인 거래가 모두 청산되었습니다.",
 "Trading resumed. FTM MACHINE is trading this account again.": "거래가 재개되었습니다. FTM MACHINE이 이 계좌에서 다시 거래하고 있습니다.",
 "Avg day win / loss": "평균 수익일 / 손실일",
-"100,000 or 200,000": "100,000 또는 200,000",
 "A funded account, traded for you": "당신을 위해 운용되는 펀디드 계좌",
 "Card, transfer or crypto": "카드, 송금 또는 암호화폐",
 "Choose": "선택",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "수익의 절반은 당신의 것입니다.",
 "for a 100,000 account": "100,000 계좌 기준",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE이 당신을 대신해 프롭 계좌에서 매매합니다. 수익의 절반은 당신의 것입니다.",
-"FTM never asks for your code or password.": "FTM은 절대 코드나 비밀번호를 묻지 않습니다."
+"FTM never asks for your code or password.": "FTM은 절대 코드나 비밀번호를 묻지 않습니다.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "프롭 계좌가 거래 중입니다",
+"All trades taken automatically, while you live your life.": "모든 거래는 자동으로 이루어집니다. 당신은 일상을 살아가세요.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "모든 거래와 숫자는 계좌에서 실시간으로 읽어옵니다. 전체 내역은 대시보드에서 확인하세요.",
+"Open my Dashboard": "내 대시보드 열기",
+"Login": "로그인",
+"Open profit": "미실현 수익",
+"Reading the account…": "계좌를 읽는 중…",
+"Asked. FTM stops the trading on the account and emails you.": "요청되었습니다. FTM이 계좌의 거래를 중단하고 이메일을 보내드립니다."
 }

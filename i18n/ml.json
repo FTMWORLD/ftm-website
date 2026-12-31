@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "ട്രേഡിംഗ് നിർത്തി, തുറന്ന എല്ലാ ട്രേഡുകളും ക്ലോസ് ചെയ്തു.",
 "Trading resumed. FTM MACHINE is trading this account again.": "ട്രേഡിംഗ് പുനരാരംഭിച്ചു. FTM MACHINE ഈ അക്കൗണ്ടിൽ വീണ്ടും ട്രേഡ് ചെയ്യുന്നു.",
 "Avg day win / loss": "ശരാശരി ദിന ലാഭം / നഷ്ടം",
-"100,000 or 200,000": "100,000 അല്ലെങ്കിൽ 200,000",
 "A funded account, traded for you": "നിങ്ങൾക്കായി ട്രേഡ് ചെയ്യുന്ന ഫണ്ടഡ് അക്കൗണ്ട്",
 "Card, transfer or crypto": "കാർഡ്, ട്രാൻസ്ഫർ അല്ലെങ്കിൽ ക്രിപ്റ്റോ",
 "Choose": "തിരഞ്ഞെടുക്കുക",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "ലാഭത്തിന്റെ പകുതി നിങ്ങളുടേതാണ്.",
 "for a 100,000 account": "100,000 അക്കൗണ്ടിന്",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE നിങ്ങൾക്കായി ഒരു പ്രോപ്പ് അക്കൗണ്ടിൽ ട്രേഡ് ചെയ്യുന്നു. ലാഭത്തിന്റെ പകുതി നിങ്ങളുടേതാണ്.",
-"FTM never asks for your code or password.": "FTM ഒരിക്കലും നിങ്ങളുടെ കോഡോ പാസ്‌വേഡോ ചോദിക്കില്ല."
+"FTM never asks for your code or password.": "FTM ഒരിക്കലും നിങ്ങളുടെ കോഡോ പാസ്‌വേഡോ ചോദിക്കില്ല.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "നിങ്ങളുടെ പ്രോപ് അക്കൗണ്ട് ട്രേഡ് ചെയ്യുന്നു",
+"All trades taken automatically, while you live your life.": "നിങ്ങൾ ജീവിതം ജീവിക്കുമ്പോൾ, എല്ലാ ട്രേഡുകളും സ്വയമേവ നടക്കുന്നു.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "ഓരോ ട്രേഡും ഓരോ കണക്കും അക്കൗണ്ടിൽ നിന്ന് തത്സമയം വായിക്കുന്നു. മുഴുവൻ ചരിത്രത്തിനായി നിങ്ങളുടെ ഡാഷ്ബോർഡ് തുറക്കുക.",
+"Open my Dashboard": "എന്റെ ഡാഷ്ബോർഡ് തുറക്കുക",
+"Login": "ലോഗിൻ",
+"Open profit": "തുറന്ന ലാഭം",
+"Reading the account…": "അക്കൗണ്ട് വായിക്കുന്നു…",
+"Asked. FTM stops the trading on the account and emails you.": "അഭ്യർത്ഥിച്ചു. FTM അക്കൗണ്ടിലെ ട്രേഡിംഗ് നിർത്തി നിങ്ങൾക്ക് ഇമെയിൽ അയയ്ക്കുന്നു."
 }

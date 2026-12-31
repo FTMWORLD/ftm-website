@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "ግብይት ቆሟል እና ሁሉም ክፍት ግብይቶች ተዘግተዋል።",
 "Trading resumed. FTM MACHINE is trading this account again.": "ግብይት ቀጥሏል። FTM MACHINE ይህን መለያ እንደገና እየገበያየ ነው።",
 "Avg day win / loss": "አማካይ የቀን ትርፍ / ኪሳራ",
-"100,000 or 200,000": "100,000 ወይም 200,000",
 "A funded account, traded for you": "ለእርስዎ የሚነገድ የተደገፈ መለያ",
 "Card, transfer or crypto": "ካርድ፣ ዝውውር ወይም ክሪፕቶ",
 "Choose": "ይምረጡ",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "የትርፉን ግማሽ ይይዛሉ።",
 "for a 100,000 account": "ለ100,000 መለያ",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE በእርስዎ ምትክ በፕሮፕ ሒሳብ ላይ ይነግዳል። የትርፉን ግማሽ ይይዛሉ።",
-"FTM never asks for your code or password.": "FTM ኮድዎን ወይም የይለፍ ቃልዎን በፍጹም አይጠይቅም።"
+"FTM never asks for your code or password.": "FTM ኮድዎን ወይም የይለፍ ቃልዎን በፍጹም አይጠይቅም።",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "የፕሮፕ መለያዎ እየነገደ ነው",
+"All trades taken automatically, while you live your life.": "እርስዎ ሕይወትዎን ሲኖሩ፣ ሁሉም ንግዶች በራስ-ሰር ይከናወናሉ።",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "እያንዳንዱ ንግድ እና እያንዳንዱ አኃዝ ከመለያው በቀጥታ ይነበባል። ለሙሉ ታሪክ ዳሽቦርድዎን ይክፈቱ።",
+"Open my Dashboard": "ዳሽቦርድዬን ክፈት",
+"Login": "መግቢያ",
+"Open profit": "ክፍት ትርፍ",
+"Reading the account…": "መለያው እየተነበበ ነው…",
+"Asked. FTM stops the trading on the account and emails you.": "ተጠይቋል። FTM በመለያው ላይ ንግዱን ያቆማል እና ኢሜይል ይልክልዎታል።"
 }

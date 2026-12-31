@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "تم إيقاف التداول مؤقتًا وإغلاق كل الصفقات المفتوحة.",
 "Trading resumed. FTM MACHINE is trading this account again.": "استُؤنف التداول. FTM MACHINE يتداول على هذا الحساب من جديد.",
 "Avg day win / loss": "متوسط ربح / خسارة اليوم",
-"100,000 or 200,000": "100,000 أو 200,000",
 "A funded account, traded for you": "حساب ممول، يُتداول من أجلك",
 "Card, transfer or crypto": "بطاقة أو تحويل أو عملة رقمية",
 "Choose": "اختر",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "تحتفظ بنصف الربح.",
 "for a 100,000 account": "لحساب 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE يتداول حساب بروب نيابة عنك. تحتفظ بنصف الربح.",
-"FTM never asks for your code or password.": "FTM لا تطلب رمزك أو كلمة مرورك أبداً."
+"FTM never asks for your code or password.": "FTM لا تطلب رمزك أو كلمة مرورك أبداً.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "حساب البروب الخاص بك يتداول",
+"All trades taken automatically, while you live your life.": "تُنفَّذ كل الصفقات تلقائيًا، بينما تعيش حياتك.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "تُقرأ كل صفقة وكل رقم مباشرة من الحساب. افتح لوحة التحكم لعرض السجل كاملًا.",
+"Open my Dashboard": "فتح لوحة التحكم",
+"Login": "رقم الدخول",
+"Open profit": "الربح المفتوح",
+"Reading the account…": "جارٍ قراءة الحساب…",
+"Asked. FTM stops the trading on the account and emails you.": "تم الطلب. توقف FTM التداول على الحساب وترسل لك بريدًا."
 }

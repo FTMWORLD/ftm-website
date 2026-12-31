@@ -386,6 +386,9 @@ async function grantProp(admin, o) {
       note: 'Paid in ' + cl(o) + ': ' + o.received + ' ' + cl(o) }]);
     await Prop.save(admin, doc, o.email);
     out.granted = true;
+    /* The member is told at once, like a card payer (31 December 2026: a member paid in USDT and heard nothing). */
+    out.email = await Prop.paidEmail(o.email, o.name, size).catch(e => { console.error('crypto prop email:', e.message); return 'failed: ' + e.message; });
+    await require('./record').add(admin, { kind: 'member', who: o.email, role: 'member', what: 'prop_paid', target: size, detail: 'crypto · email ' + out.email }).catch(() => {});
   } catch (e) { out.error = e.message; console.error('crypto prop:', e.message); }
   await alert(cl(o) + ' FTM prop account paid: ' + o.eur + ' EUR', [['Customer', o.email], ['Size', (o.prop && o.prop.size) || '?'],
     ['Style', (o.prop && o.prop.style) || '?'], ['Received', o.received + ' ' + cl(o)], ['Order', o.id], ['Written into FTM prop', String(out.granted)]]);

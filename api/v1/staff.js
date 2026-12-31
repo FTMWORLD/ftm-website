@@ -23,7 +23,13 @@
    letter_hold {id, hold}       stop or release an automatic letter before it goes out
    prop_list                FTM prop: every order and every member request (owner 14 December 2026)
    prop_paid {id, paid, ref?}        mark a prop order's payment claimed | confirmed | refused (check Stripe first)
-   prop_stage {id, stage}   move the setting-up forward: paid -> buying (the engine owns credentials and live)
+   prop_stage {id, stage}   move the setting-up forward: paid -> buying -> live
+   prop_link {id? | email, server, login, password, kind:'prop'|'normal', style?, size?}
+                            owner or finance: connect a bought account to the member IN THE ENGINE, as that member
+                            (owner 31 December 2026: "the master account or any staff it permits can link and activate
+                            as many accounts as possible ... specify that it is a prop or normal account ... linked to
+                            the customer who owns the account"). A prop link moves its order to live and emails the
+                            member; the engine is told the prop style when its prop service answers.
    prop_request {id, state, note?}   a member's stop or withdraw request: done | refused, after FTM did it on the account
    prop_bank {bank}         where FTM takes a local transfer for a prop account: the euro account and the naira
                             account, filled in by an owner (owner 20 December 2026). Never in the public repository.
@@ -693,8 +699,62 @@ module.exports = async function handler(req, res) {
        for lands here: staff confirm the payment in Stripe, buy the account, and carry out the member's stop
        and withdraw requests on it. The figures themselves are the engine's and are never written here. */
     if (op === 'prop_list') {
-      const doc = await require('../_lib/prop').get(admin);
-      return res.status(200).json({ ok: true, orders: (doc.orders || []).slice().reverse(), requests: (doc.requests || []).slice().reverse(), bank: doc.bank || null, updated: doc.updated || null });
+      const Prop = require('../_lib/prop'), doc = await Prop.get(admin);
+      return res.status(200).json({ ok: true, orders: (doc.orders || []).slice().reverse(), requests: (doc.requests || []).slice().reverse(), bank: doc.bank || null, updated: doc.updated || null,
+        needs: Prop.needs(doc), canLink: can('finance'), sizes: Prop.SIZE_LIST });
+    }
+    /* Linking an account to a member: the one thing the prop flow had nowhere to do (owner 31 December 2026: "I
+       can't find ... where to link the prop account to ftm machine and connect it to his prop account so he can
+       begin seeing the statistics"). The website connects the account in the engine exactly as the member's own
+       wizard would, but as FTM acting for that member, so from that second the engine owns every figure and the
+       member's Dashboard and prop page read it live. The kind (prop or normal) is recorded here and sent to the
+       engine's prop service; while that service is not built the website says so, it never pretends. */
+    if (op === 'prop_link') {
+      if (!can('finance')) return res.status(403).json({ ok: false, error: 'OWNERS_ONLY' });
+      const Prop = require('../_lib/prop'), doc = await Prop.get(admin);
+      const id = clean(body.id, 20), kind = Prop.ACCOUNT_KINDS.indexOf(String(body.kind)) !== -1 ? String(body.kind) : 'prop';
+      const login = clean(body.login, 40).replace(/\s/g, ''), server = clean(body.server, 80), password = String(body.password || '');
+      if (!/^\d{3,20}$/.test(login)) return res.status(400).json({ ok: false, error: 'LOGIN_NEEDED' });
+      if (server.length < 3) return res.status(400).json({ ok: false, error: 'SERVER_NEEDED' });
+      if (password.length < 4 || password.length > 120) return res.status(400).json({ ok: false, error: 'PASSWORD_NEEDED' });
+      let row = id ? (doc.orders || []).find(o => o.id === id) : null;
+      if (id && !row) return res.status(404).json({ ok: false, error: 'NOT_FOUND' });
+      const email = String(row ? row.email : clean(body.email, 160)).toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'EMAIL_NEEDED' });
+      const u = await findUser(admin, email);
+      if (!u) return res.status(404).json({ ok: false, error: 'MEMBER_NOT_FOUND' });
+      const style = Prop.STYLES.indexOf(String(body.style)) !== -1 ? String(body.style) : (row ? row.style : 'grow');
+      const TIER = { cons: 'CONSERVATIVE', bal: 'BALANCED', grow: 'GROWTH' };
+      const r = await within(20000, Engine.callEngine('/api/v1/customer/accounts', { method: 'POST', authSubject: u.id, authEmail: u.email, timeoutMs: 19000,
+        body: { broker_server: server, account_number: login, password, risk_tier: TIER[style], growth_acknowledged: true } })).catch(e => ({ ok: false, status: 0, body: { error: 'ENGINE_UNREACHABLE', message: e.message } }));
+      if (!r.ok) {
+        const eb = r.body || {};
+        await logIt(admin, by, 'prop_link_refused', email, 'account ' + login + ' · ' + (eb.error || ('HTTP ' + r.status)));
+        return res.status(502).json({ ok: false, error: 'ENGINE_REFUSED', code: eb.error || ('HTTP ' + r.status), message: eb.message || (Array.isArray(eb.issues) ? eb.issues.map(i => i.message).join(' ') : '') });
+      }
+      const acc = (r.body && (r.body.account || r.body)) || {};
+      const accountId = clean(acc.id || acc.account_id || '', 60);
+      const now = new Date().toISOString();
+      let engineProp = '';
+      if (kind === 'prop') {
+        /* The engine's prop service (REQ-021): style per prop account. Not built yet on 31 December 2026; its answer
+           is recorded as it is, so the console shows whether the engine knows this is a prop account. */
+        const pr = accountId ? await within(12000, Engine.callEngine('/api/v1/customer/prop/' + encodeURIComponent(accountId) + '/style', { method: 'PUT', authSubject: u.id, authEmail: u.email, timeoutMs: 11000, body: { style, kind: 'prop' } })).catch(e => ({ ok: false, status: 0, body: { error: e.message } })) : { ok: false, status: 0, body: { error: 'NO_ACCOUNT_ID' } };
+        engineProp = pr.ok ? 'ok' : ('not yet: ' + ((pr.body && pr.body.error) || ('HTTP ' + pr.status)));
+        if (!row) {
+          const size = Prop.SIZES.indexOf(String(body.size)) !== -1 ? String(body.size) : '100';
+          row = { id: Prop.id(), email, size, style, fee: Prop.FEE[size], at: now, paid: 'confirmed', paidAt: now, stage: 'paid', via: 'staff', ref: 'staff_link', note: 'Linked by ' + by + ' without an order' };
+          doc.orders = (doc.orders || []).concat([row]);
+        }
+        Object.assign(row, { account: login, accountId, server, kind: 'prop', style, stage: 'live', stageAt: now, linkedAt: now, linkedBy: by, engineProp });
+        await Prop.save(admin, doc, by);
+      }
+      const name = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || '';
+      const mail = kind === 'prop' ? await Prop.liveEmail(email, name, row.size, login).catch(e => 'failed: ' + e.message)
+        : await Prop.linkedEmail(email, name, login).catch(e => 'failed: ' + e.message);
+      await logIt(admin, by, 'prop_link', email, kind + ' account ' + login + (engineProp ? ' · engine prop ' + engineProp : '') + ' · email ' + mail);
+      await Rec.add(admin, { kind: 'member', who: email, role: 'member', what: 'account_linked', target: login, detail: kind + ' · by ' + by + ' · email ' + mail }).catch(() => {});
+      return res.status(200).json({ ok: true, order: row || null, account: { id: accountId, number: login, kind }, engineProp, email: mail });
     }
     if (op === 'prop_bank') {
       const Prop = require('../_lib/prop'), doc = await Prop.get(admin);
@@ -726,13 +786,19 @@ module.exports = async function handler(req, res) {
       if (op === 'prop_paid') {
         const pd = Prop.PAID.indexOf(String(body.paid)) !== -1 ? String(body.paid) : null;
         if (!pd) return res.status(400).json({ ok: false, error: 'PAID_UNKNOWN' });
+        const wasPaid = row.paid;
         row.paid = pd; row.paidAt = now; if (body.ref) row.ref = String(body.ref).slice(0, 60);
+        /* A transfer or card payment confirmed by hand tells the member the same as the webhook does. */
+        if (pd === 'confirmed' && wasPaid !== 'confirmed') row.note = ((row.note ? row.note + ' · ' : '') + 'email ' + await Prop.paidEmail(row.email, row.payer, row.size).catch(e => 'failed: ' + e.message)).slice(0, 500);
       } else {
         const stg = Prop.STAGES.indexOf(String(body.stage)) !== -1 ? String(body.stage) : null;
         if (!stg) return res.status(400).json({ ok: false, error: 'STAGE_UNKNOWN' });
         /* The stage only ever moves forward: the engine owns credentials and live, and a member must never
            see the setting-up go backwards. */
         if (Prop.STAGES.indexOf(stg) < Prop.STAGES.indexOf(row.stage)) return res.status(409).json({ ok: false, error: 'STAGE_BACKWARDS' });
+        /* 'live' is reached by linking the account (prop_link), never by a word: a member must never read
+           "trading" over an account FTM has not connected. */
+        if (stg === 'live' && !row.account) return res.status(400).json({ ok: false, error: 'LINK_FIRST' });
         row.stage = stg; row.stageAt = now;
       }
       if (body.note) row.note = String(body.note).slice(0, 500);

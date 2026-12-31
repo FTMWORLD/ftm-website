@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "වෙළඳාම නවතා විවෘත සියලු වෙළඳාම් වසා ඇත.",
 "Trading resumed. FTM MACHINE is trading this account again.": "වෙළඳාම නැවත ආරම්භ විය. FTM MACHINE මෙම ගිණුමේ නැවත වෙළඳාම් කරයි.",
 "Avg day win / loss": "සාමාන්‍ය දින ලාභය / අලාභය",
-"100,000 or 200,000": "100,000 හෝ 200,000",
 "A funded account, traded for you": "ඔබ වෙනුවෙන් වෙළඳාම් කරන අරමුදල් සහිත ගිණුමක්",
 "Card, transfer or crypto": "කාඩ්පත, මාරුව හෝ ක්‍රිප්ටෝ",
 "Choose": "තෝරන්න",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "ලාභයෙන් අඩක් ඔබගේය.",
 "for a 100,000 account": "100,000 ගිණුමක් සඳහා",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ඔබ වෙනුවෙන් ප්‍රොප් ගිණුමක වෙළඳාම් කරයි. ලාභයෙන් අඩක් ඔබගේය.",
-"FTM never asks for your code or password.": "FTM කිසිවිටෙක ඔබේ කේතය හෝ මුරපදය ඉල්ලන්නේ නැත."
+"FTM never asks for your code or password.": "FTM කිසිවිටෙක ඔබේ කේතය හෝ මුරපදය ඉල්ලන්නේ නැත.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "ඔබේ ප්‍රොප් ගිණුම වෙළඳාම් කරයි",
+"All trades taken automatically, while you live your life.": "ඔබ ඔබේ ජීවිතය ගත කරන අතරතුර, සියලු වෙළඳාම් ස්වයංක්‍රීයව සිදු වේ.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "සෑම වෙළඳාමක්ම සහ සෑම අංකයක්ම ගිණුමෙන් සජීවීව කියවේ. සම්පූර්ණ ඉතිහාසය සඳහා ඔබේ උපකරණ පුවරුව විවෘත කරන්න.",
+"Open my Dashboard": "මගේ උපකරණ පුවරුව විවෘත කරන්න",
+"Login": "පිවිසුම",
+"Open profit": "විවෘත ලාභය",
+"Reading the account…": "ගිණුම කියවමින්…",
+"Asked. FTM stops the trading on the account and emails you.": "ඉල්ලා ඇත. FTM ගිණුමේ වෙළඳාම නවත්වා ඔබට විද්‍යුත් තැපෑලක් එවයි."
 }

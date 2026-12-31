@@ -2757,7 +2757,6 @@
 "Trading paused and every open trade closed.": "ট্রেডিং বিরতিতে এবং সব খোলা ট্রেড বন্ধ করা হয়েছে।",
 "Trading resumed. FTM MACHINE is trading this account again.": "ট্রেডিং আবার চালু। FTM MACHINE এই অ্যাকাউন্টে আবার ট্রেড করছে।",
 "Avg day win / loss": "গড় দিনের লাভ / ক্ষতি",
-"100,000 or 200,000": "100,000 বা 200,000",
 "A funded account, traded for you": "একটি ফান্ডেড অ্যাকাউন্ট, আপনার জন্য ট্রেড করা হয়",
 "Card, transfer or crypto": "কার্ড, ট্রান্সফার বা ক্রিপ্টো",
 "Choose": "বেছে নিন",
@@ -2769,5 +2768,14 @@
 "You keep half of the profit.": "লাভের অর্ধেক আপনার।",
 "for a 100,000 account": "100,000 অ্যাকাউন্টের জন্য",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE আপনার হয়ে একটি প্রপ অ্যাকাউন্টে ট্রেড করে। লাভের অর্ধেক আপনার।",
-"FTM never asks for your code or password.": "FTM কখনও আপনার কোড বা পাসওয়ার্ড চায় না।"
+"FTM never asks for your code or password.": "FTM কখনও আপনার কোড বা পাসওয়ার্ড চায় না।",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "আপনার প্রপ অ্যাকাউন্ট ট্রেড করছে",
+"All trades taken automatically, while you live your life.": "সব ট্রেড স্বয়ংক্রিয়ভাবে হয়, আপনি যখন নিজের জীবন যাপন করেন।",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "প্রতিটি ট্রেড ও প্রতিটি সংখ্যা অ্যাকাউন্ট থেকে সরাসরি পড়া হয়। পুরো ইতিহাসের জন্য আপনার ড্যাশবোর্ড খুলুন।",
+"Open my Dashboard": "আমার ড্যাশবোর্ড খুলুন",
+"Login": "লগইন",
+"Open profit": "খোলা লাভ",
+"Reading the account…": "অ্যাকাউন্ট পড়া হচ্ছে…",
+"Asked. FTM stops the trading on the account and emails you.": "অনুরোধ করা হয়েছে। FTM অ্যাকাউন্টে ট্রেডিং বন্ধ করে এবং আপনাকে ইমেল পাঠায়।"
 }

@@ -2758,7 +2758,6 @@
 "Trading paused and every open trade closed.": "Торговля приостановлена, все открытые сделки закрыты.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Торговля возобновлена. FTM MACHINE снова торгует на этом счёте.",
 "Avg day win / loss": "Средний день прибыли / убытка",
-"100,000 or 200,000": "100 000 или 200 000",
 "A funded account, traded for you": "Фондированный счёт, которым торгуют за вас",
 "Card, transfer or crypto": "Карта, перевод или криптовалюта",
 "Choose": "Выберите",
@@ -2770,5 +2769,14 @@
 "You keep half of the profit.": "Половина прибыли — ваша.",
 "for a 100,000 account": "за счёт 100 000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE торгует проп-счётом за вас. Половина прибыли — ваша.",
-"FTM never asks for your code or password.": "FTM никогда не запрашивает ваш код или пароль."
+"FTM never asks for your code or password.": "FTM никогда не запрашивает ваш код или пароль.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Ваш проп-счёт торгует",
+"All trades taken automatically, while you live your life.": "Все сделки совершаются автоматически, пока вы живёте своей жизнью.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Каждая сделка и каждая цифра читаются со счёта в реальном времени. Откройте Панель управления, чтобы увидеть всю историю.",
+"Open my Dashboard": "Открыть мой Панель управления",
+"Login": "Логин",
+"Open profit": "Открытая прибыль",
+"Reading the account…": "Читаем счёт…",
+"Asked. FTM stops the trading on the account and emails you.": "Запрошено. FTM останавливает торговлю на счёте и пишет вам на почту."
 }

@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "İşlem duraklatıldı ve tüm açık işlemler kapatıldı.",
 "Trading resumed. FTM MACHINE is trading this account again.": "İşlem yeniden başladı. FTM MACHINE bu hesapta yeniden işlem yapıyor.",
 "Avg day win / loss": "Ort. günlük kazanç / kayıp",
-"100,000 or 200,000": "100.000 veya 200.000",
 "A funded account, traded for you": "Sizin için işlem yapılan fonlanmış bir hesap",
 "Card, transfer or crypto": "Kart, havale veya kripto",
 "Choose": "Seçin",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "Kârın yarısı sizin.",
 "for a 100,000 account": "100.000'lik bir hesap için",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE sizin için bir prop hesabında işlem yapar. Kârın yarısı sizin.",
-"FTM never asks for your code or password.": "FTM asla kodunuzu veya şifrenizi istemez."
+"FTM never asks for your code or password.": "FTM asla kodunuzu veya şifrenizi istemez.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Prop hesabınız işlem yapıyor",
+"All trades taken automatically, while you live your life.": "Tüm işlemler otomatik yapılır, siz hayatınızı yaşarken.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Her işlem ve her rakam hesaptan canlı okunur. Tüm geçmiş için Panel sayfanızı açın.",
+"Open my Dashboard": "Panel sayfamı aç",
+"Login": "Giriş",
+"Open profit": "Açık kâr",
+"Reading the account…": "Hesap okunuyor…",
+"Asked. FTM stops the trading on the account and emails you.": "İstendi. FTM hesaptaki işlemleri durdurur ve size e-posta gönderir."
 }

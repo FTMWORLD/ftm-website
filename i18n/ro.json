@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Tranzacționare în pauză și toate tranzacțiile deschise închise.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Tranzacționare reluată. FTM MACHINE tranzacționează din nou pe acest cont.",
 "Avg day win / loss": "Câștig / pierdere medie pe zi",
-"100,000 or 200,000": "100.000 sau 200.000",
 "A funded account, traded for you": "Un cont finanțat, tranzacționat pentru dvs.",
 "Card, transfer or crypto": "Card, transfer sau cripto",
 "Choose": "Alegeți",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "Jumătate din profit este a dvs.",
 "for a 100,000 account": "pentru un cont de 100.000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE tranzacționează un cont prop pentru dumneavoastră. Jumătate din profit este a dvs.",
-"FTM never asks for your code or password.": "FTM nu vă cere niciodată codul sau parola."
+"FTM never asks for your code or password.": "FTM nu vă cere niciodată codul sau parola.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "Contul tău prop tranzacționează",
+"All trades taken automatically, while you live your life.": "Toate tranzacțiile sunt făcute automat, în timp ce tu îți trăiești viața.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Fiecare tranzacție și fiecare cifră se citesc live din cont. Deschide Panou pentru tot istoricul.",
+"Open my Dashboard": "Deschide Panou",
+"Login": "Login",
+"Open profit": "Profit deschis",
+"Reading the account…": "Se citește contul…",
+"Asked. FTM stops the trading on the account and emails you.": "Solicitat. FTM oprește tranzacționarea pe cont și îți trimite un e-mail."
 }

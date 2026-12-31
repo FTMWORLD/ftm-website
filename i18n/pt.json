@@ -2758,7 +2758,6 @@
 "Trading paused and every open trade closed.": "Trading em pausa e todas as operações abertas fechadas.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Trading retomado. O FTM MACHINE volta a operar nesta conta.",
 "Avg day win / loss": "Ganho / perda médio do dia",
-"100,000 or 200,000": "100.000 ou 200.000",
 "A funded account, traded for you": "Uma conta financiada, operada por nós para si",
 "Card, transfer or crypto": "Cartão, transferência ou cripto",
 "Choose": "Escolha",
@@ -2770,5 +2769,14 @@
 "You keep half of the profit.": "Metade do lucro é sua.",
 "for a 100,000 account": "por uma conta de 100.000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "A FTM MACHINE negocia uma conta prop por si. Metade do lucro é sua.",
-"FTM never asks for your code or password.": "A FTM nunca pede o seu código nem a sua senha."
+"FTM never asks for your code or password.": "A FTM nunca pede o seu código nem a sua senha.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "A sua conta prop está a negociar",
+"All trades taken automatically, while you live your life.": "Todas as operações são feitas automaticamente, enquanto vive a sua vida.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Cada operação e cada número é lido em direto da conta. Abra o seu Painel para todo o histórico.",
+"Open my Dashboard": "Abrir o meu Painel",
+"Login": "Login",
+"Open profit": "Lucro aberto",
+"Reading the account…": "A ler a conta…",
+"Asked. FTM stops the trading on the account and emails you.": "Pedido. A FTM para a negociação na conta e envia-lhe um e-mail."
 }

@@ -242,6 +242,30 @@ paid for the day.
 - Test: `.github/tests/earn-daily.js` (the arithmetic, the member door and every no-skipping rule, the
   staff ops and permissions, the page, the cards and the player at 1440/390/360). It replaces
   `data/community-schedule.json` with its own plan, so it never depends on what we happen to be posting.
+## 00n. FTM prop onboarding: pay, buy, link, see (31 December 2026)
+Owner, by phone: a member paid for a prop account in USDT, the console showed nothing about it, there was nowhere to
+link the bought account to the member, and he had no email. Built the same day; FTM MACHINE relayed two more orders
+(sizes are a list, 50,000 included; FTM buys and links, the member reads only).
+- One list of sizes: `api/_lib/prop.js` SIZE_LIST (50/100/200 thousand, fee 1%). `SIZES`, `FEE` and `sizeName()` derive
+  from it; the page's `SIZE` array in the prop script and the staff console (`prop_list` answers `sizes`) follow it.
+  A size without a Stripe link says so and offers transfer or crypto.
+- Emails, all in `api/_lib/prop.js`: `paidEmail` (payment in: card webhook, crypto `grantProp`, a transfer confirmed in
+  the console), `liveEmail` (account linked, with the login), `linkedEmail` (a normal account connected by staff).
+  Each is in the permanent record (`member` / `prop_paid`, `account_linked`).
+- Staff: tab FTM prop (`ftm-staff.js` propLoad/propRender), red point `.stf-dot[data-dot="prop"]` from
+  `Prop.needs()` (payments to confirm + paid accounts not yet live + open requests). Orders needing a person on top with
+  Money is in / Refuse, FTM is buying it, Link the account; a free form to link any account to any member.
+- Op `prop_link` (finance right): POST `/customer/accounts` in the engine AS the member (`authSubject`/`authEmail`),
+  then PUT `/customer/prop/<id>/style` (404 until the engine builds it, recorded as `engineProp: not yet`). Writes
+  `account`, `accountId`, `server`, `kind`, `linkedAt`, `linkedBy`, stage `live`; the password is never stored.
+  `prop_stage` refuses `live` without an account (`LINK_FIRST`).
+- Member: `linked(o)` on the prop page shows the account read live from `F.data.accounts`/`F.propAccounts` (balance,
+  equity, open profit, growth), Open my Dashboard, Stop trading and withdraw (`prop-order` request `stop`); redraws
+  every 15 s while shown. `ftm-calc.js` also accepts `is_prop` and `prop_size` from the engine.
+- Engine side: REQ-022 in docs/engine-requests.md (exact request and the field names). Messaging the engine session
+  is still refused from this container; the file is the channel.
+- Tests: prop.js, prop-pay.js (crypto email), staff-area.js (server ops and the tab on every width).
+
 ## 00m. Sub-Earn, 17 December 2026: a star is the whole task, and nobody waits
 
 Two owner instructions of 17 December, both in `api/_lib/earnday.js`, `api/v1/customer/earn-daily.js` and the

@@ -2760,7 +2760,6 @@
 "Trading paused and every open trade closed.": "Kereskedés szüneteltetve, és minden nyitott ügylet lezárva.",
 "Trading resumed. FTM MACHINE is trading this account again.": "Kereskedés folytatva. Az FTM MACHINE újra kereskedik ezen a számlán.",
 "Avg day win / loss": "Átl. napi nyereség / veszteség",
-"100,000 or 200,000": "100 000 vagy 200 000",
 "A funded account, traded for you": "Finanszírozott számla, amelyet Ön helyett kereskedünk",
 "Card, transfer or crypto": "Kártya, átutalás vagy kripto",
 "Choose": "Válasszon",
@@ -2772,5 +2771,14 @@
 "You keep half of the profit.": "A nyereség fele az Öné.",
 "for a 100,000 account": "egy 100 000-es számláért",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "Az FTM MACHINE prop számlát kereskedik Önnek. A nyereség fele az Öné.",
-"FTM never asks for your code or password.": "Az FTM soha nem kéri el a kódját vagy jelszavát."
+"FTM never asks for your code or password.": "Az FTM soha nem kéri el a kódját vagy jelszavát.",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "A prop számlája kereskedik",
+"All trades taken automatically, while you live your life.": "Minden ügylet automatikusan történik, miközben Ön éli az életét.",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "Minden ügylet és minden szám élőben a számláról olvasódik. Nyissa meg a Irányítópult oldalt a teljes előzményekért.",
+"Open my Dashboard": "Irányítópult megnyitása",
+"Login": "Belépési azonosító",
+"Open profit": "Nyitott nyereség",
+"Reading the account…": "Számla beolvasása…",
+"Asked. FTM stops the trading on the account and emails you.": "Kérve. Az FTM leállítja a kereskedést a számlán és e-mailt küld Önnek."
 }

@@ -2759,7 +2759,6 @@
 "Trading paused and every open trade closed.": "បានផ្អាកការជួញដូរ ហើយបានបិទការជួញដូរដែលកំពុងបើកទាំងអស់។",
 "Trading resumed. FTM MACHINE is trading this account again.": "បានបន្តការជួញដូរ។ FTM MACHINE កំពុងជួញដូរនៅលើគណនីនេះម្ដងទៀត។",
 "Avg day win / loss": "ថ្ងៃចំណេញ / ខាតជាមធ្យម",
-"100,000 or 200,000": "100,000 ឬ 200,000",
 "A funded account, traded for you": "គណនីដែលមានទុន ជួញដូរជំនួសអ្នក",
 "Card, transfer or crypto": "កាត ផ្ទេរប្រាក់ ឬគ្រីបតូ",
 "Choose": "ជ្រើសរើស",
@@ -2771,5 +2770,14 @@
 "You keep half of the profit.": "ពាក់កណ្តាលនៃប្រាក់ចំណេញជារបស់អ្នក។",
 "for a 100,000 account": "សម្រាប់គណនី 100,000",
 "FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE ធ្វើពាណិជ្ជកម្មលើគណនីព្រប់ជំនួសអ្នក។ ពាក់កណ្តាលនៃប្រាក់ចំណេញជារបស់អ្នក។",
-"FTM never asks for your code or password.": "FTM មិនដែលសួររកកូដ ឬពាក្យសម្ងាត់របស់អ្នកឡើយ។"
+"FTM never asks for your code or password.": "FTM មិនដែលសួររកកូដ ឬពាក្យសម្ងាត់របស់អ្នកឡើយ។",
+"50,000 · 100,000 · 200,000": "50,000 · 100,000 · 200,000",
+"Your prop account is trading": "គណនី prop របស់អ្នកកំពុងជួញដូរ",
+"All trades taken automatically, while you live your life.": "ការជួញដូរទាំងអស់ធ្វើឡើងដោយស្វ័យប្រវត្តិ ខណៈអ្នករស់នៅជីវិតរបស់អ្នក។",
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.": "ការជួញដូរនីមួយៗ និងតួលេខនីមួយៗត្រូវបានអានផ្ទាល់ពីគណនី។ បើក ផ្ទាំងគ្រប់គ្រង របស់អ្នកសម្រាប់ប្រវត្តិពេញលេញ។",
+"Open my Dashboard": "បើក ផ្ទាំងគ្រប់គ្រង របស់ខ្ញុំ",
+"Login": "ឈ្មោះចូល",
+"Open profit": "ប្រាក់ចំណេញបើក",
+"Reading the account…": "កំពុងអានគណនី…",
+"Asked. FTM stops the trading on the account and emails you.": "បានស្នើ។ FTM បញ្ឈប់ការជួញដូរលើគណនី ហើយផ្ញើអ៊ីមែលទៅអ្នក។"
 }

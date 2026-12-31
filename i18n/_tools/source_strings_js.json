@@ -276,6 +276,10 @@
 "js"
 ],
 [
+"All trades taken automatically, while you live your life.",
+"js"
+],
+[
 "All {} positions",
 "js"
 ],
@@ -353,6 +357,10 @@
 ],
 [
 "Ask here",
+"js"
+],
+[
+"Asked. FTM stops the trading on the account and emails you.",
 "js"
 ],
 [
@@ -1232,6 +1240,10 @@
 "js"
 ],
 [
+"Every trade and every figure is read live from the account. Open your Dashboard for the full history.",
+"js"
+],
+[
 "Every trade FTM MACHINE made here.",
 "js"
 ],
@@ -1545,6 +1557,10 @@
 ],
 [
 "FTM may end the partnership if these rules are broken.",
+"js"
+],
+[
+"FTM never asks for your code or password.",
 "js"
 ],
 [
@@ -2085,6 +2101,10 @@
 ],
 [
 "Log in with the email on your FTM account. We’ll email you a code.",
+"js"
+],
+[
+"Login",
 "js"
 ],
 [
@@ -2700,6 +2720,10 @@
 "js"
 ],
 [
+"Open my Dashboard",
+"js"
+],
+[
 "Open my email",
 "js"
 ],
@@ -2713,6 +2737,10 @@
 ],
 [
 "Open profile in Community",
+"js"
+],
+[
+"Open profit",
 "js"
 ],
 [
@@ -3197,6 +3225,10 @@
 ],
 [
 "Read",
+"js"
+],
+[
+"Reading the account…",
 "js"
 ],
 [
@@ -5276,6 +5308,10 @@
 "js"
 ],
 [
+"Your prop account is trading",
+"js"
+],
+[
 "Your request could not be sent. Please try again.",
 "js"
 ],
@@ -5581,10 +5617,6 @@
 ],
 [
 "{}× your subscription",
-"js"
-],
-[
-"FTM never asks for your code or password.",
 "js"
 ]
 ]
