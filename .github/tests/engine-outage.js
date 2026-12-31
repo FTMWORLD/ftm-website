@@ -48,6 +48,15 @@ const ACCT={accountId:'a1',number:'7001',active:true,currency:'USD',balance:1050
     const zeros=Object.keys(f).filter(k=>k!=='crumbAcct'&&k!=='dxAcct'&&(/\d/.test(f[k])||/^[+\-]\u2014/.test(f[k])));
     ok(!zeros.length,n+'while the engine is down no figure reads as a number: '+JSON.stringify(f));
     ok(!/No account|Kein Konto/i.test((f.crumbAcct||'')+' '+(f.dxAcct||'')),n+'the account is not called "No account" while FTM cannot ask: '+JSON.stringify([f.crumbAcct,f.dxAcct]));
+    // 31 Dec 2026: and every other view that shows engine figures, not only the dashboard (Calendar win rate 0.00%,
+    // the Sessions table 0.00% / 0, a Performance cell 0 were found the next night).
+    for(const vw of ['calendar','perf','sessions','charts','metrics']){
+      await p.evaluate(x=>FTM.showView(x),vw).catch(()=>{}); await p.waitForTimeout(700);
+      const z=await p.evaluate(x=>{ const sec=document.querySelector('.app-view[data-view="'+x+'"]'); const out=[]; if(!sec) return out;
+        sec.querySelectorAll('b,strong,dd,td,span,em').forEach(e=>{ if(e.children.length||!e.offsetParent) return; const t=e.textContent.trim();
+          if(/^[+\-\u2212]?(?:[$\u20ac\u00a3\u20a6]\s?)?0(?:[.,]0+)?\s*%?$/.test(t)) out.push((e.id||e.className||e.tagName)+'='+t); }); return out; },vw);
+      ok(!z.length,n+'while the engine is down the '+vw+' view shows no zero figure '+JSON.stringify(z.slice(0,6)));
+    }
     if(lang==='de'){
       ok(!/cannot be loaded|Nothing is lost/.test(v.txt),n+'it is translated: '+JSON.stringify(v.txt.slice(0,70)));
       ok(/Service/.test(v.btn)||v.btn!=='Service status',n+'the button is translated or kept: '+JSON.stringify(v.btn));

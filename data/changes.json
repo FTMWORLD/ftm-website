@@ -1633,6 +1633,6 @@
  },
  {
   "date": "2026-12-31",
-  "text": "When FTM cannot reach the trading engine for a while, your dashboard shows a dash instead of 0.00% or 0, and never says \"No account\": a figure FTM cannot confirm is never shown as zero."
+  "text": "When FTM cannot reach the trading engine for a while, your dashboard, calendar, performance and sessions pages show a dash instead of 0.00% or 0, and never say \"No account\": a figure FTM cannot confirm is never shown as zero."
  }
 ]

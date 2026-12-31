@@ -13,6 +13,20 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, early morning - the same rule on every view, not only the dashboard
+
+What: during an engine outage the Calendar (win rate, trades, wins), Performance and Sessions views now show "—"
+instead of 0.00% and 0 as well. One shared helper, F.noLiveScrub in ftm-app.js, blanks pure-zero figures in the five
+engine views while the outage bar is up (the data underneath is empty then, so every zero there is unknown, never
+real); it runs when the bar appears, on every view switch and every 1.2 s, and stops the moment live data arrives.
+Community counts are FTM's own data and are left alone.
+
+Why: the house rule "every fix, every view". Last night's fix covered the dashboard only; a scan of every view in a
+simulated outage found Calendar win rate 0.00%, the Sessions table 0.00% / 0 and a Performance cell 0.
+
+How measured: .github/tests/engine-outage.js now opens calendar, perf, sessions, charts and metrics during the
+outage and looks for any zero figure: 9 failures on the previous code (laptop, phone, German phone), 0 on the fix.
+
 ## 31 December 2026, night - an outage shows a dash, never a zero or "No account"
 
 What: while FTM cannot reach the trading engine, every figure on the dashboard reads "—" (Profit, Gain, Net P&L,

@@ -2154,8 +2154,13 @@
       if(was===!!F._noLive) return;
       try{ if(F.render) F.render(); if(F.redrawAllViews) F.redrawAllViews(); if(F.renderAccounts) F.renderAccounts();
         if(F.header){ var onI=document.querySelector('.app-nav-item.is-on'); F.header(onI?onI.dataset.view:'metrics'); }
-        if(F.updStamp) F.updStamp(); }catch(e){} }
+        if(F.updStamp) F.updStamp(); if(F.noLiveScrub) setTimeout(F.noLiveScrub,0); }catch(e){} }
     F.liveBar=liveBar;
+    var ZERO=/^[+\-\u2212]?(?:[$\u20ac\u00a3\u20a6]\s?)?0(?:[.,]0+)?\s*%?$/;
+    F.noLiveScrub=function(){ if(!F._noLive) return;
+      document.querySelectorAll('.app-view[data-view="metrics"],.app-view[data-view="calendar"],.app-view[data-view="perf"],.app-view[data-view="sessions"],.app-view[data-view="charts"]').forEach(function(sec){
+        sec.querySelectorAll('b,strong,dd,td,span,em').forEach(function(e){ if(e.children.length) return; if(ZERO.test(e.textContent.trim())){ e.textContent='\u2014'; e.classList.remove('val-up','val-down','pl-up','pl-down'); } }); }); };
+    setInterval(function(){ if(F._noLive && !document.hidden) F.noLiveScrub(); },1200);
     function feedDown(down){
       var b=document.getElementById('feedBar'), was=!!F._feedDown; F._feedDown=!!down;
       if(b) b.hidden=!down;
@@ -3469,7 +3474,7 @@
     });
 
     setTimeout(function(){ show('metrics'); },0);
-    F.showView=function(name){ show(name); };
+    F.showView=function(name){ show(name); if(F._noLive){ setTimeout(F.noLiveScrub,0); setTimeout(F.noLiveScrub,400); } };
     F.navIntoView=function(smooth){ document.querySelectorAll('.app-nav').forEach(function(nav){ if(nav.scrollWidth<=nav.clientWidth+1) return; var on=nav.querySelector('.app-nav-item.is-on'); if(!on||!on.offsetParent) return;
       var nr=nav.getBoundingClientRect(), r=on.getBoundingClientRect(), pad=24; if(r.left>=nr.left+pad && r.right<=nr.right-pad) return;
       var target=nav.scrollLeft+(r.left-nr.left)-(nav.clientWidth-r.width)/2; try{ nav.scrollTo({left:Math.max(0,target),behavior:smooth===false?'auto':'smooth'}); }catch(e){ nav.scrollLeft=Math.max(0,target); } }); };
