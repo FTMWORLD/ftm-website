@@ -2770,5 +2770,6 @@
 "What you agree to": "同意する内容",
 "You keep half of the profit.": "利益の半分はあなたのものです。",
 "for a 100,000 account": "100,000口座の場合",
-"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE があなたの代わりにプロップ口座で取引します。 利益の半分はあなたのものです。"
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE があなたの代わりにプロップ口座で取引します。 利益の半分はあなたのものです。",
+"FTM never asks for your code or password.": "FTMがコードやパスワードをお尋ねすることは決してありません。"
 }

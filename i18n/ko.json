@@ -2768,5 +2768,6 @@
 "What you agree to": "동의하는 내용",
 "You keep half of the profit.": "수익의 절반은 당신의 것입니다.",
 "for a 100,000 account": "100,000 계좌 기준",
-"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE이 당신을 대신해 프롭 계좌에서 매매합니다. 수익의 절반은 당신의 것입니다."
+"FTM MACHINE trades a prop account for you. You keep half of the profit.": "FTM MACHINE이 당신을 대신해 프롭 계좌에서 매매합니다. 수익의 절반은 당신의 것입니다.",
+"FTM never asks for your code or password.": "FTM은 절대 코드나 비밀번호를 묻지 않습니다."
 }

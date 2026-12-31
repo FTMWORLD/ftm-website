@@ -32,7 +32,7 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
    ok(words(s.autoP)<=11, L+'Auto Trading says it in one line ('+words(s.autoP)+' words)');
   }
   ok(s.auto===3, L+'the three Auto Trading chips are shown ('+s.auto+')');
-  ok(s.sec===3, L+'the three "Your funds stay yours" chips are shown ('+s.sec+')');
+  ok(s.sec===4, L+'the four "Your funds stay yours" chips are shown, the last one "FTM never asks for your code or password." ('+s.sec+')');
   ok(s.stepN===3, L+'the heading says three steps and three steps are shown');
   ok(s.tl.n===6&&s.tl.last==='end'&&!s.tl.over, L+'the investment payout shows as a 6-step timeline ending with capital + the rest ('+s.tl.n+' steps)');
   ok(s.pc===6, L+'the partner cards show their key points as chips, phone included ('+s.pc+' of 6)');

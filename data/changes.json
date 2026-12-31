@@ -1642,5 +1642,9 @@
  {
   "date": "2026-12-31",
   "text": "FTM prop has its own entrance: a section on the home page with Open your prop account, FTM prop in the menus, and a new page in the client area: the proof and the three steps at the top, then choose the account, then pay by card, transfer or crypto and take it. The terms sit under What you agree to."
+ },
+ {
+  "date": "2026-12-31",
+  "text": "The home page and the Your devices window now say it plainly: FTM never asks for your code or password."
  }
 ]

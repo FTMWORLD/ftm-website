@@ -904,6 +904,31 @@ Average winning week, Biggest win, Streaks and about twenty more), the period dr
 OPTION are in the engine's skip list, so all 121 read "All time" in every language), and the chart
 labels drawn inside the SVG, which the engine skips by design.
 
+## 31 December 2026 - Interactive Brokers and Robinhood, third round: 24/7, and the line we owed since 30 December
+
+Third circuit, positions 3 and 4. Both sites are blocked from this container, so this is from public search results
+(Business Wire via Finviz and Traders Magazine for IBKR; Robinhood's own newsroom index for Robinhood), not from
+reading their pages.
+
+**Interactive Brokers.** On 17 December it launched weekend trading, so US stocks now trade 24/7 there, and it added
+US exchange routing to its overnight session. The strength is the claim itself: "the market never closes" is now a
+broker feature, not only a crypto one. **FTM does better**: FTM MACHINE has traded around the clock since 2020 and
+every trade of it is public; IBKR gives the hours, the member still has to sit there. **FTM does worse**: nothing on
+our home page says in one line that FTM MACHINE was in the market on Christmas night; "24/7" is a chip, not a proof.
+- Idea (not built, needs a real figure): one dated line on the trust engine, "Trades taken on weekends and holidays
+  this year: N", read from data/trades, never typed.
+
+**Robinhood.** Its year-end note (28 December) is a recap: staking in the app (nine assets, December), stock tokens,
+and more token features promised for 2027. Nothing a FTM member needs. What it does well is the recap itself: one
+page, dated, "this is what we shipped this year".
+- Idea: FTM already has this in data/changes.json and the monthly letter. A public "What changed on FTM" page would
+  be the same thing for visitors; put it on the list, not built today.
+
+**Built today:** the line owed from 30 December (Coinbase, AQR): "FTM never asks for your code or password." as the
+fourth chip of "Your funds stay yours" on the home page and in the Your devices pop-up of the client area, in all 50
+languages (tests short-copy.js, devices.js). Not the footer: the footer is legal lines, and a security promise next
+to the company number would read as one more legal line nobody sees.
+
 ## 30 December 2026 - Binance and Coinbase, third round: a dated monthly proof, and a wallet redesign
 
 Third circuit, positions 1 and 2. Both sites are blocked from this container, so this is from public search
