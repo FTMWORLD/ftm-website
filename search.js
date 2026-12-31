@@ -355,6 +355,7 @@
          offering: when that button is up, the corner rides above it. */
       'body:has(.m-cta.on) .srch-corner{bottom:calc(112px + env(safe-area-inset-bottom,0px))}' +
       '.srch-corner.clear,.srch-corner.clear .js-search,.srch-corner.on.clear .js-search,.srch-corner.clear .js-top{opacity:0;pointer-events:none}' +
+      '.fs-btn.clear,.snd-btn.clear{opacity:0!important;pointer-events:none!important}' +
       'body:has(.mobile-menu.open) .srch-corner,body:has(.pk-sheet:not([hidden])) .srch-corner{display:none}' +
       '.srch-corner button{border:1px solid rgba(255,255,255,.18);background:#152a7a;color:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(5,10,35,.7);transition:transform .18s,opacity .25s,background .18s}' +
       '.srch-corner button:hover{background:#1e3a9e;transform:translateY(-2px)}' +
@@ -389,8 +390,8 @@
        the taps go), so what it reads next frame is the page, never its own state, and it cannot
        flicker between two answers. */
     var CTRL = 'a[href],button,input,select,textarea,[role=button],summary,label';
-    function sitsOnAControl() {
-      var b = box.getBoundingClientRect();
+    function overAControl(el, skip) {
+      var b = el.getBoundingClientRect();
       if (b.width < 4 || b.height < 4) return false;
       for (var i = 1; i <= 3; i++) {
         for (var j = 1; j <= 3; j++) {
@@ -398,7 +399,7 @@
           var stack = D.elementsFromPoint(x, y2), k;
           for (k = 0; k < stack.length; k++) {
             var e = stack[k];
-            if (e === box || box.contains(e)) continue;
+            if (skip.some(function (k) { return e === k || k.contains(e); })) continue;
             var c = e.closest && e.closest(CTRL);
             if (c && c.getBoundingClientRect().width > 8) return true;
             break;
@@ -406,6 +407,21 @@
         }
       }
       return false;
+    }
+    function sitsOnAControl() { return overAControl(box, [box]); }
+    /* The same rule for the circles on the right (support and sound): each steps aside while a control
+       of the page is under it at rest. The support circle is left alone while its panel is open: the
+       panel is what the visitor is using, and the page under it is not on offer. */
+    function clearRight() {
+      /* The circles never count each other: the sound button sits inside the support circle in the
+         client area, and a convenience stepping aside for another convenience is nobody's tap. */
+      var sup = D.getElementById('floatSupport'), btn = D.getElementById('fsToggle'), snd = D.querySelector('.snd-btn');
+      /* Inside the client area the support circle is the member's line to FTM and stays put: a member
+         who needs help must always find it in the same place, whatever the dashboard shows under it. */
+      var open = (sup && sup.querySelector('.fs-panel') && !sup.querySelector('.fs-panel').hidden) || D.body.classList.contains('ftm-app');
+      var own = [sup, snd, box].filter(Boolean);
+      if (btn && sup) btn.classList.toggle('clear', !open && overAControl(btn, own));
+      if (snd) snd.classList.toggle('clear', !open && overAControl(snd, own));
     }
     /* The nine hit tests above ask the browser where things are, which makes it lay the page out, so
        they must not run on every frame of a scroll: at sixty frames a second they were most of the
@@ -421,6 +437,7 @@
     function clearCheck() {
       checkT = 0; checked = Date.now();
       box.classList.toggle('clear', sliding || sitsOnAControl());
+      clearRight();
     }
     function spy() {
       ticking = false;
@@ -435,6 +452,11 @@
     }
     W.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     W.addEventListener('scrollend', function () { if (checkT) { W.clearTimeout(checkT); } clearCheck(); }, { passive: true });
+    /* The page changes under the circles without a scroll too (the client area opens over the home page, a
+       sheet closes, a view switches), so the answer is refreshed at rest every 1.5 s as well: a few hit
+       tests, nothing a phone feels, and a circle never keeps a stale answer. */
+    W.setInterval(function () { if (!D.hidden && !checkT) clearCheck(); }, 1500);
+    W.addEventListener('resize', function () { if (checkT) { W.clearTimeout(checkT); } clearCheck(); });
     /* While the corner slides (its bottom moves when the sticky bar comes or goes) it passes over whatever
        is there, so it takes no tap until it has settled, and then it looks again. Only its own slide
        counts: the buttons' fades bubble up here too and must not start the question again. */
