@@ -13,6 +13,21 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 31 December 2026, night - the year turns in two hours: nothing on the site goes stale (measured, nothing to change)
+
+What: every typed "2026" on the public pages and scripts was read in context before midnight. All of them are
+facts about data (the backtest to November 2026, the "2026 (to 20 Nov)" rows, "Last updated 11 November 2026"
+on the legal pages) or dated notes; the copyright year, "this year" and every period come from the clock
+(live.js, dates-live.js). Ask here was asked a first-time visitor's four doubts from outside (where is my money,
+can I stop, who are you, how much and how to pay from Nigeria): each answer was right, short and honest, naming
+the own broker account, the non-refundable subscription, the registered company and the card, Apple Pay, Google
+Pay, USDT and Bitcoin routes. Health: homepage, trust engine and client area answer in 0.3 to 0.5 s; the last
+runs on main are green or still running.
+
+How measured: curl of the four questions against /api/v1/chat; grep of 2026 in index.html, performance.html,
+terms.html, privacy.html, ftm-app.js, ftm-calc.js, live.js, ftm-staff.js. Nothing shipped; the next run looks
+at the site as a 1 January visitor.
+
 ## 31 December 2026, evening - a crypto payment the chain did not match is never invisible
 
 What: the owner's screenshot of the FTM prop tab at zero while a member's USDT was in the wallet. The chain is read by
