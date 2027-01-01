@@ -1314,6 +1314,12 @@ profiles, stronger than what it replaced, and needing no caveat. The honesty lin
 is a separate proposal on the owner's list; the page does not depend on it.
 
 ## Proposals that need the owner (never done without him)
+- (1 January 2027, measured) On a 390 px phone the price first appears 6,038 px down a 18,962 px page: seven
+  screens after the hero, behind Money working 24/7, the automation band, the busy-people band and Performance. A
+  visitor who came to ask "how much?" scrolls seven times or leaves. Proposal for the owner: move the FTM MACHINE
+  plans band (or one price line with a button to it) to right after Money working 24/7, third on the page. It is a
+  change of the page's order, not of any price, so it waits for him; the 21 December to-do item about his one
+  sentence on price is the same question.
 - The trust engine headline says "Five years with FTM, every trade on record." but the page covers January 2020 to November 2026, and every other figure we publish says 7 of 7 years. Proposal: change it to seven years (a claim about results, so it is the owner's call).
 - The "FTM scores ★★★★★ 4.5 out of 5 based on Performance" strip under the hero uses Trustpilot-style green stars for a score FTM gives itself; scam-wary visitors may read it as a fake review score. Proposal: remove it, or replace it with the real Trustpilot rating once there are reviews (owner list A6).
 - A Nigerian payment provider (Paystack/Flutterwave) next to Stripe: many visitors from Nigeria cannot pay by card in EUR (owner list A2). Crypto is now done (USDT and Bitcoin, 13 Dec); naira by card or bank transfer still needs the owner's decision on a provider.
