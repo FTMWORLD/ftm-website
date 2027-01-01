@@ -5695,6 +5695,72 @@
    "source": "Live API /api/v1/community?dayresult=2026-12-31&preview=1 read 31 Dec 18:55 Berlin and every December day's rows: mtd +2.28% (final, re-read 1 Jan 00:27 Berlin) (chained day results), 181 trades (89 wins, 92 losses), 26 trading days (11 profit, 15 loss), best day 18 Dec +5.75%, worst 9 Dec -6.32%, markets by result: HK50, USDJPY, BTCUSD, XAUUSD, USTEC. Backtest 7 of 7 (perf-data.js). Brief: social/briefs/2027-01-01-0930.md. Figures re-read after midnight.",
    "auto": 1,
    "metricool": "Metricool 497010939 (IG reel), 497010983 (FB reel), 497011009 (YT short), 497011045 (LI); no TikTok at 09:30. Rebuilt 00:35 with the final December figures (+2.28%, 181 trades)."
+  },
+  {
+   "date": "2027-01-02-0930",
+   "slot": "09:30",
+   "stage": "Morning education",
+   "format": "year scoreboard: two red rows, then a date in history, then the machine that holds one setting",
+   "audience": "people who held gold or Bitcoin through 2026 and are reading their first statement of the year",
+   "pillar": "system",
+   "sound": "news",
+   "voice": "offline voice am_michael (owner 1 Jan: no paid subscriptions), VO_TEMPO 1.12, music under the voice",
+   "title": "2026 punished holding. Fixed rules held.",
+   "day": "2 January 2027, Saturday: Day after New Year's Day (world calendar); gold's worst year since 2013 and Bitcoin down more than 40% (news.json 2027-01-02); on this day in 1906 the first air-conditioning patent.",
+   "scene": "Saturday 2 January, morning: a man outside a shop with a gold watch, reading the first statement of the year; then the lighthouse in the storm for the 1906 beat",
+   "vote": {
+    "q": "Where was your money in 2026?",
+    "a": "Gold",
+    "b": "Bitcoin",
+    "c": "Neither"
+   },
+   "open": "Jon: Saturday, second of January. He held gold all year. Safe, he thought.",
+   "scenes": [
+    [
+     "year",
+     "Jon: Gold: worst year since twenty thirteen. Bitcoin: down more than forty percent."
+    ],
+    [
+     "hold",
+     "Jon: Twenty twenty-six punished holding and hoping."
+    ],
+    [
+     "today",
+     "Jon: On this day, nineteen oh six: the first air conditioner was patented."
+    ],
+    [
+     "fixed",
+     "Jon: A machine that holds one setting, whatever the weather."
+    ],
+    [
+     "machine",
+     "Jon: FTM MACHINE holds fixed rules, whatever the market."
+    ],
+    [
+     "figure",
+     "Jon: Twelve profitable months in a row! December twenty twenty-five to November twenty twenty-six."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "cta",
+     "Jon: Start twenty twenty-seven with rules, not hope. Tap the link in our bio!"
+    ]
+   ],
+   "source": "News: social/plan/news.json 2027-01-02 (CNBC 1 Jan 2027; two market briefs; gold about 16-17% down on the year, worst since 2013; Bitcoin under $50,000 from $87,498). History: 2 January 1906, US patent for the first spray-type air-conditioning apparatus (timeanddate.com, UPI On this day). Figure: trust-facts f11, performance.html All in one Growth monthly, 12 profitable months in a row Dec 2025 to Nov 2026. Never says FTM beats gold. Brief: social/briefs/2027-01-02-0930.md.",
+   "auto": 1,
+   "tags": [
+    "#Gold",
+    "#Bitcoin",
+    "#AutomatedTrading",
+    "#FTMWealthNation"
+   ]
   }
  ],
  "2026-11-24-1800": {
@@ -5855,5 +5921,11 @@
   "angle": "08:00 POV: you check the app at lunch and the move already happened; 10:30 tested on real market ticks, +183.4% a year; 12:00 myth vs fact: one good month proves a strategy; 15:30 11 of 11 months of 2026 in profit; 20:30 how it works: 3 steps, about 10 minutes",
   "format": "5 x 15 s story, Instagram and Facebook",
   "note": "built by stories.py on 31 Dec evening; Metricool 496832990, 496833013, 496833031, 496833052, 496833070"
+ },
+ "2027-01-02-stories": {
+  "audience": "story viewers",
+  "angle": "08:00 the day's news: gold's worst year since 2013, Bitcoin more than 40% down (percentages only); 10:30 tested on real market ticks, 8,572 trades; 12:00 quick question: what decides your trades; 15:30 fixed rules, 29 of 83 months +10% or more; 20:30 POV: you moved your stop just this once",
+  "format": "5 x 15 s story, Instagram and Facebook; first story opens with the day in the world (standing order 1 Jan)",
+  "note": "built by stories.py on 1 Jan evening; Metricool ids in the next note"
  }
 }
