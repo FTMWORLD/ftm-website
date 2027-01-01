@@ -34,6 +34,8 @@ const path = require('path'); let fails = 0; const ok = (c, m) => { console.log(
   ok(txt.indexOf('Happy New Year, Ada!') < txt.indexOf('How FTM MACHINE did in 2026') && /\+41\.50%/.test(txt) && /2026/.test(txt), 'the greeting comes first, then what FTM MACHINE did last year, with the real year figure from the December letter');
   ok(!/\b181 trades|\b331 trades/.test(txt) || /every trade/.test(txt), 'a year without all twelve letters shows no trade count it cannot add up');
   ok(!/\b\d+ trades\b/.test(txt), 'ten months of letters missing: no invented trade count');
+  ok(/email-fireworks\.gif/.test(m.html) && require('fs').existsSync(path.join(__dirname, '../../email-fireworks.gif')), 'the fireworks flash at the top of the New Year email, from a picture FTM serves itself');
+  ok(txt.split('Open my client area')[0].split(/\s+/).length < 120, 'the whole greeting is under 120 words');
   ok(/What 2027 holds/.test(txt) && /Open my client area/.test(txt) && /Invest today, secure tomorrow\./.test(txt) && /#0b1640/i.test(m.html) && /email-logo\.png/.test(m.html), 'then what the new year holds, the button and the FTM footer');
   ok(!/guarantee|promise|free/i.test(txt.split('Open my client area')[0]), 'no promise, no guarantee, never "free" in the greeting');
   r = await O.run(admin, { now: at('2027-01-01') + 3600e3, users, send });

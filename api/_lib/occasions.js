@@ -53,13 +53,16 @@ const COMMON = {
   every: 'Every trade is on our website, open to anyone, with the date, the market and the result.',
   cta: 'Open my client area'
 };
+/* The picture that flashes at the top of the email (owner 1 January 2027: "the New Year has fireworks... something that
+   just flashes in their screen"): a looping animation FTM drew itself, served from the site. */
+const ART = { newyear: '/email-fireworks.gif' };
 const NY = {
   h_last: 'How FTM MACHINE did in {year}',
   last: 'On the FTM master account, the account every FTM member can watch, FTM MACHINE closed {year} at {pct}, with {n} trades, every one of them taken automatically.',
   last0: 'On the FTM master account, the account every FTM member can watch, FTM MACHINE closed {year} at {pct}, every trade taken automatically.',
-  record: 'Seven years of real ticks, January 2020 to today: every year in profit, every 12-month window in profit.',
+  record: 'Seven years, every year in profit. Every trade is on our website.',
   h_next: 'What {year} holds',
-  next: 'The same fixed rules, every trade on our website, and FTM MACHINE working in our members\u2019 accounts while they live their life. We wish you a year of growth.'
+  next: 'The same fixed rules, and FTM MACHINE working in your account while you live your life.'
 };
 
 /* What today asks FTM to greet. world: to everyone; nat: to the members of those countries. */
@@ -118,13 +121,14 @@ async function wordsFor(occ, lang, memo) {
 
 function emailFor(occ, w, name, figs) {
   const y = +occ.year, v = { name: esc(name), year: y - 1 };
-  let body = big(esc(fill(name ? w.hi : w.hi0, v))) + p(esc(w.wish));
+  const art = ART[occ.kind] ? '<img src="' + SITE() + ART[occ.kind] + '" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border-radius:12px;margin:0 0 18px;">' : '';
+  let body = art + big(esc(fill(name ? w.hi : w.hi0, v))) + p(esc(w.wish));
   if (occ.kind === 'newyear') {
     if (figs.last) {
       body += '<p style="font-size:18px;font-weight:bold;color:#0b1640;margin:24px 0 10px;">' + esc(fill(w.h_last, v)) + '</p>'
         + box(esc(fill(figs.last.trades != null ? w.last : w.last0, { year: y - 1, pct: pct(figs.last.pct), n: figs.last.trades })))
-        + p(esc(w.record)) + p(esc(w.every));
-    } else body += p(esc(w.record)) + p(esc(w.every));
+        + p(esc(w.record));
+    } else body += p(esc(w.record));
     body += '<p style="font-size:18px;font-weight:bold;color:#0b1640;margin:24px 0 10px;">' + esc(fill(w.h_next, { year: y })) + '</p>' + p(esc(w.next));
   } else {
     body += p(esc(w.work));
@@ -182,4 +186,4 @@ async function run(admin, o) {
   return { day: T.day, list: T.list, sent: n, more, log };
 }
 
-module.exports = { run, todays, emailFor, wordsFor, lastYear, WORDS, COMMON, NY };
+module.exports = { run, todays, emailFor, wordsFor, lastYear, WORDS, COMMON, NY, ART };
