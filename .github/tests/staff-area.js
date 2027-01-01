@@ -387,7 +387,9 @@ const BASE=process.argv[2]||'http://localhost:8765';
         await p.fill('.stf-open [data-lf="login"]','77x'); await p.fill('.stf-open [data-lf="server"]','Firm-Server02'); await p.fill('.stf-open [data-lf="password"]','secret-1');
         await p.click('.stf-open button[type="submit"]'); await p.waitForTimeout(200);
         ok(await p.evaluate(()=>/digits only/.test((document.querySelector('.stf-open [data-lout]')||{}).textContent||''))&&!sent.some(x=>/^link:/.test(x)),'['+label+'] FTM prop: a wrong login is refused on the page before anything is sent');
-        await p.fill('.stf-open [data-lf="login"]','7772222'); await p.click('.stf-open button[type="submit"]'); await p.waitForFunction(()=>/Linked\./.test((document.querySelector('#propOut')||{}).textContent||''),null,{timeout:4000}).catch(()=>{});
+        await p.fill('.stf-open [data-lf="login"]','7772222'); await p.click('.stf-open button[type="submit"]');
+        // 1 Jan 2027: under CI load the answer and the redraw took longer than 4 s on the phone sizes; wait for the panel's own words, up to 10 s
+        await p.waitForFunction(()=>/Linked\. Account 7772222/.test((document.querySelector('[data-p="prop"]')||{}).innerText||''),null,{timeout:10000}).catch(()=>{});
         ok(sent.includes('link:7772222:prop')&&await p.evaluate(()=>/Linked\. Account 7772222/.test(document.querySelector('[data-p="prop"]').innerText)&&/prop service answered/.test(document.querySelector('[data-p="prop"]').innerText)),'['+label+'] FTM prop: the link is sent as a prop account and the page says what the engine answered '+JSON.stringify(sent.filter(x=>/^link/.test(x)))+' '+JSON.stringify(await p.evaluate(()=>((document.querySelector('[data-p="prop"] [data-lout]')||document.querySelector('#propOut')||{}).textContent||'').slice(0,160)))); }
       ok(pv.wide,'['+label+'] FTM prop: no sideways scroll'); }
     await tab('problems'); await p.waitForTimeout(300);

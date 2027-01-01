@@ -40,6 +40,9 @@ for(const [nm,dev] of [['iPhone SE',devices['iPhone SE']],['iPhone 13',devices['
   await p.evaluate(()=>document.querySelector('.lcx-seg [data-p="2"]').click()); await p.waitForTimeout(1500);
   const con=await p.evaluate(()=>[document.getElementById('lcRet').getAttribute('aria-label'),document.getElementById('lcDD').getAttribute('aria-label'),document.getElementById('lcBY').getAttribute('aria-label')].join(' '));
   ok(con==='+9,846% -11.71% +160.00%',nm+': Conservative shows +9,846%, -11.71%, best year +160.00% ('+con+')');
+  // owner 1 January 2027: on a phone the year bars wait behind the "Every year in profit" row; open them first
+  await p.evaluate(()=>{const c=document.getElementById('axCap');if(c&&c.getAttribute('aria-expanded')==='false'){c.scrollIntoView({block:'center'});c.click();}}); await p.waitForTimeout(700);
+  await p.evaluate(()=>document.getElementById('lcxChart').scrollIntoView({block:'center'})); await p.waitForTimeout(400);
   const cr=await p.evaluate(()=>{const r=document.getElementById('lcxChart').getBoundingClientRect();return [r.left+r.width*.5,r.top+r.height*.5]});
   await p.mouse.move(cr[0],cr[1]); await p.mouse.down(); await p.waitForTimeout(150);
   const tip=await p.evaluate(()=>{const t=document.getElementById('lcxTip');return t.hidden?'':t.textContent}); await p.mouse.up();
