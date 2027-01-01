@@ -1674,5 +1674,9 @@
   {
     "date": "2027-01-01",
     "text": "Every button on the home page that leads to FTM's trade record now says the same thing: Open the record."
+  },
+  {
+    "date": "2027-01-01",
+    "text": "The home page breathes on a phone: every section now has more room above and below it, so one part ends clearly before the next begins."
   }
 ]

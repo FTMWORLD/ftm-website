@@ -434,6 +434,10 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   is wider than its track (a two-column grid becomes one column before its second column is narrower than what it holds:
   the dashboard top is one column under 1180 px).
 - Never a repeated word in a label: "Avg day win / loss", never "Avg day win / avg day loss". Say a thing once.
+- Room between sections on a phone (owner 1 January 2027: "too jampacked, I have complained this a lot"): on phones
+  every home-page section has 104 px above and below it (`--sec` at 760 px and under, the pricing band 72 px, prop and
+  reviews the same as the rest), tablets 96-112 px. A section that gets its own padding rule must never fall back to
+  the 52 px default; add it to the `--sec` list. Never pack sections closer on a phone than on a laptop.
 - Every action a member takes answers on screen at once (29 Dec: Pause trading, Pause and close, Resume trading each
   show a line saying what was done and what happens now, in the member's language: `F.told` in ftm-app.js).
 - Tests: .github/tests/hero-row.js, .github/tests/pause-told.js, .github/tests/phone-words.js.

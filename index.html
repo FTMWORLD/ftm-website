@@ -678,6 +678,8 @@ body.op-lock{overflow:hidden}
 @media (max-width:600px){.hero-score-in{padding-block:18px 20px;font-size:15px}}
 @media (max-width:820px){.hero-score-in>span,.hs-tp>span{display:none}.hs-tp{padding-left:0;border-left:0;flex-basis:auto;justify-content:center}.hero-score-in{gap:10px}}
 :root{--sec:clamp(64px,8.4vw,132px)}
+@media (max-width:1100px){:root{--sec:clamp(96px,11vw,120px)}}
+@media (max-width:760px){:root{--sec:104px}}
 .hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#0B1440,#152a7a 58%,#0B1440);display:flex;flex-direction:column;min-height:100svh}
 .hero-shell::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px}
 .hero-shell::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px 420px at 8% 32%,rgba(227,182,47,.16),transparent 62%),radial-gradient(520px 420px at 92% 72%,rgba(229,50,62,.12),transparent 62%)}
@@ -5154,6 +5156,9 @@ body.op-lock{overflow:hidden}
   @media (max-width:820px){.hero-score-in>span,.hs-tp>span{display:none}.hs-tp{padding-left:0;border-left:0;flex-basis:auto;justify-content:center}.hero-score-in{gap:10px}}
 
   :root{--sec:clamp(64px,8.4vw,132px)}
+  @media (max-width:1100px){:root{--sec:clamp(96px,11vw,120px)}}
+  @media (max-width:760px){:root{--sec:104px}}
+  @media (max-width:1100px){main#top>section#prop,main#top>section.reviews{padding-block:var(--sec)}}
   main#top>section.trust{padding-top:var(--sec);padding-bottom:var(--sec)}
   main#top>section#auto,main#top>section#performance,main#top>section#how,main#top>section.longterm,
   main#top>section#invest,main#top>section#partner,main#top>section#affiliate,main#top>section#reviews,
@@ -5162,6 +5167,8 @@ body.op-lock{overflow:hidden}
   main#top>section.cta{padding-block:var(--sec)}
   .hero-score+*,.hero-score~section.trust{padding-top:var(--sec)}
   main#top>section.busy-band,main#top>section#pricing{padding-block:clamp(26px,3.4vw,54px)}
+  @media (max-width:1100px){main#top>section.busy-band,main#top>section#pricing{padding-block:64px}}
+  @media (max-width:760px){main#top>section.busy-band,main#top>section#pricing{padding-block:72px}}
 
   .hero-shell{position:relative;overflow:hidden;background:linear-gradient(180deg,#0B1440,#152a7a 58%,#0B1440);display:flex;flex-direction:column;min-height:100svh}
   .hero-shell::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px}
