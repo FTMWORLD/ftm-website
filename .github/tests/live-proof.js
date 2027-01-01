@@ -68,6 +68,15 @@ const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin'
   }
   ok(g.errs.length === 0, 'no script errors (' + g.errs.join(' | ') + ')');
 
+  // owner 1 January 2027: "how many percent we made and trades all time and not just last month": when the engine sends the
+  // all-time figure, the line carries it and says All time; the month is only the fallback for a cache built before that
+  g = await open({ mtd: 6.42, all: { pct: 41.3, n: 1203 } });
+  ok(g.hidden === false && g.pct === '+41.30%', 'all time: the figure is the engine\'s all-time % (' + g.pct + ')');
+  ok(g.n === '1,203', 'all time: the trade count is every trade since the start (' + g.n + ')');
+  ok(/all time/i.test(g.text) && !/this month|last month/i.test(g.text), 'the line says All time (' + g.text + ')');
+  g = await open({ mtd: 6.42, all: { pct: -3.1, n: 900 } });
+  ok(g.hidden === false && g.pct === '+6.42%' && !/all time/i.test(g.text), 'all time not in profit: the month figure stands in, never a minus (' + g.text + ')');
+
   // the engine has sent no month figure: nothing is shown rather than a guess
   g = await open({ mtd: null });
   ok(g.hidden === true, 'no month figure from the engine: the line stays hidden');

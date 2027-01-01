@@ -2860,3 +2860,17 @@ owner's list twice now, with the cost named: three evening posts lost so far.
 - Owner: "Remove this from mobile view" (the three bullets "Every trade on our website · Every year in profit
   (backtest) · 24/7, nothing to install"): `.busy-strip{display:none}` at 820 px and under; laptop unchanged.
   busy-hero.js asserts shown on a laptop, hidden on a phone.
+
+## 1 January 2027, late: the phone home page shows few words (owner, from the road)
+- The owner sent twelve phone screenshots one after the other and then the rule: "we must not have too many write-ups,
+  especially on mobile ... few key words are okay with drops that lead to more details when necessary ... make it the best".
+- Done in one commit: the live line reads all time (`dayData().all` in `api/_lib/dayCache.js`, `all` on
+  `/api/v1/community?dayresult`); the trust cards fold on phones (`.td-open`); the 2030 line and the figure badges are
+  gone and the three figures sit on one row; the chips sit on one line; "backtest" left index.html for good (trust engine
+  and terms only, owner); the hero button sits right; the year bars fold behind `#axCap` (`.ax-open`); the gold eyebrow
+  sits above the media on phones (`.eb-top`, a second copy of the eyebrow shown only under 820/900 px, the original
+  hidden); "One plan. Every market."; the security list folds behind `#hwSecT` (`.hw-open`); the calculator notes and
+  the company paragraph are phone-hidden; the top-bar search button is gold.
+- Test: `.github/tests/phone-home.js` measures all of it: at most 36 words of prose on any section's first phone screen
+  outside a drop-down, what folds and opens, what is hidden, the eyebrow above the media, the rows. The ceiling is the
+  rule for every future section on the home page.

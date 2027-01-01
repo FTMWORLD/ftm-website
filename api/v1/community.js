@@ -193,10 +193,10 @@ module.exports = async function handler(req, res) {
         D = got.data; offline = got.from === 'offline'; if (got.reader) dayMemo.reader = got.reader; } catch (e) { D = null; }
       if (!c) c = D && D.c; if (!c) throw new Error('NO_DAY');
       const rows = c.rows || [], wins = rows.filter(r => r.pl > 0).length, losses = rows.filter(r => r.pl < 0).length;
-      let mtd = D ? D.mtd : null, balance = D ? D.balance : null, cal = D ? D.cal : null, last24 = req.query.last24 === '1' && D ? D.last24 : null;
+      let mtd = D ? D.mtd : null, balance = D ? D.balance : null, cal = D ? D.cal : null, last24 = req.query.last24 === '1' && D ? D.last24 : null, all = D && D.all ? D.all : null;
       // the engine unreachable (10 Dec 2026): the dated day results we already hold are still true and keep the homepage's live
       // cards alive, but the figures that claim "right now" are not served from before the outage, so nothing posts a stale month or last-24-hours
-      if (offline) { mtd = null; balance = null; last24 = null; }
+      if (offline) { mtd = null; balance = null; last24 = null; all = null; }
       // open trades right now (owner 20 Nov: the 23:00 post shows the floating P/L, money and % of the balance), straight from the engine
       let floating = null;
       try {
@@ -209,7 +209,7 @@ module.exports = async function handler(req, res) {
       } catch (e) { floating = null; }
       const markets = [...new Set(rows.map(r => r.s))];
       res.setHeader('Cache-Control', floating || (req.query.preview === '1' && !days[day]) ? 'no-store' : 'public, max-age=600');
-      return res.status(200).json({ ok: true, date: c.date, pct: +(+c.pct).toFixed(2), trades: c.n, wins, losses, markets, mtd, balance, cal, rows: rows.map(r => ({ c: r.c, s: r.s, d: r.d, v: r.v, pl: r.pl })), cur: c.cur || 'USD', floating, last24 });
+      return res.status(200).json({ ok: true, date: c.date, pct: +(+c.pct).toFixed(2), trades: c.n, wins, losses, markets, mtd, balance, cal, all, rows: rows.map(r => ({ c: r.c, s: r.s, d: r.d, v: r.v, pl: r.pl })), cur: c.cur || 'USD', floating, last24 });
     } catch (e) { return res.status(500).json({ ok: false, error: 'UNAVAILABLE' }); }
   }
   if (req.method === 'GET' && req.query && (req.query.postjson || req.query.share)) {

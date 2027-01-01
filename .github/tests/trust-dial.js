@@ -37,19 +37,9 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(s.w>=(name==='laptop'?440:280)&&Math.abs(s.w-s.h)<2,n+'the dial is big and round ('+Math.round(s.w)+'x'+Math.round(s.h)+')');
     ok(s.core==='24/7',n+'24/7 in the centre');
     ok(s.pill===3&&s.stats===3,n+'3 promises and the 3 figures are shown ('+s.pill+','+s.stats+')');
-    // owner 11 Dec 2026: on phones the three figures take turns - each one comes up big, then the next; on laptop the strip still moves sideways
+    // owner 11 Dec 2026 had the phone figures take turns; owner 1 January 2027: they sit in ONE row, the same size (vision-goals.js measures it)
     if(name==='laptop') ok(s.anim==='marquee',n+'the figures move sideways on laptop ('+s.anim+')');
-    else {
-      const turns=await p.evaluate(()=>new Promise(res=>{
-        const items=[...document.querySelectorAll('.stats-track .stat:not([aria-hidden])')]; const seen=[]; let n=0;
-        const tick=function(){ const w=items.map(e=>e.getBoundingClientRect().width); const mx=Math.max.apply(null,w), mn=Math.min.apply(null,w);
-          seen.push({i:w.indexOf(mx),r:mx/(mn||1)}); if(++n>=11) res(seen); else setTimeout(tick,900); };
-        tick();
-      }));
-      const which=new Set(turns.map(t=>t.i)), grew=turns.some(t=>t.r>1.3);
-      ok(which.size>=3,n+'each of the three figures comes up big in turn (saw '+[...which].join(',')+')');
-      ok(grew,n+'the one in front is clearly bigger than the others ('+Math.max.apply(null,turns.map(t=>t.r)).toFixed(2)+'x)');
-    }
+    else ok(s.anim==='none',n+'phone: the figures stand still in one row ('+s.anim+')');
     ok(/2030/.test(s.vision),n+'Vision 2030 under them');
     // owner 9 Dec 2026: this section carries the navy of the homepage frame, laptop and phone, with white text on it
     ok(/11,\s*20,\s*64/.test(s.bg)&&/21,\s*42,\s*122/.test(s.bg),n+'the section has the homepage frame navy ('+s.bg.slice(0,70)+')');
@@ -58,6 +48,18 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     // owner 9 Dec 2026: "there is a spark ... it just sparks a little bit white" — the navy must never fade in from the white page
     ok(!s.fades&&s.secOp==='1'&&s.innerFades,n+'the navy is painted at once, only its contents fade in ('+s.secOp+')');
     ok(s.around,n+'the five markets sit around the dial (owner 7 Dec: on phones too)');
+    // owner 1 January 2027: on a phone each promise shows only its title with an arrow; the sentence opens on a tap. Laptop unchanged.
+    { const vis=s=>p.evaluate(s=>[...document.querySelectorAll(s)].filter(e=>{const r=e.getBoundingClientRect();return getComputedStyle(e).display!=='none'&&r.width>0&&r.height>0;}).length,s);
+      if(name==='laptop') ok(await vis('.trust .td-p p')===3,n+'laptop: the three sentences are in view');
+      else {
+        ok(await vis('.trust .td-p p')===0,n+'phone: the sentences are behind the arrow before a tap');
+        await p.evaluate(()=>document.querySelector('.trust .td-p2').scrollIntoView({block:'center'})); await p.waitForTimeout(200);
+        await p.click('.trust .td-p2 h3'); await p.waitForTimeout(300);
+        const o=await p.evaluate(()=>{ const c=document.querySelector('.trust .td-p2'), q=c.querySelector('p').getBoundingClientRect(); return {open:c.classList.contains('td-open'), shown:q.height>0, inside:q.left>=0&&q.right<=innerWidth+1, aria:c.querySelector('h3').getAttribute('aria-expanded')}; });
+        ok(o.open&&o.shown&&o.inside&&o.aria==='true',n+'a tap on the title opens its sentence on the screen '+JSON.stringify(o));
+        ok(await vis('.trust .td-p p')===1,n+'only the tapped card opened');
+      }
+    }
     // owner 22 Dec 2026: "just money working 24/7", and it stays on one straight line on laptop and phone
     if(lang==='en') ok(s.title==='Money working 24/7'&&s.sub==='Automate your trading and investments with proven strategies.'&&/^7 of 7\s*Years in profit$/i.test(s.proof),n+'title says Money working 24/7, subtitle Automate your trading and investments; proof line without (backtest)');
     const oneLine=await p.evaluate(()=>{ const e=document.querySelector('.trust-title'); if(!e) return null;

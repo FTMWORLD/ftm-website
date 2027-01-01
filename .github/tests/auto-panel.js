@@ -43,6 +43,19 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       ok(s.cardLink,n+'the panel carries its performance link');
     }
     ok(s.bars===7,n+'seven yearly towers');
+    // owner 1 January 2027: on a phone the year bars sit behind the "Every year in profit" row and open on a tap; laptop shows them at once
+    { const shown=()=>p.evaluate(()=>{ const e=document.getElementById('lcxChart'); const r=e.getBoundingClientRect(); return getComputedStyle(e).display!=='none'&&r.height>0; });
+      if(lap) ok(await shown(),n+'laptop: the year bars are in view');
+      else {
+        ok(!(await shown()),n+'phone: the year bars wait behind the row before a tap');
+        await p.evaluate(()=>document.getElementById('axCap').scrollIntoView({block:'center'})); await p.waitForTimeout(200);
+        await p.click('#axCap'); await p.waitForTimeout(700);
+        const o=await p.evaluate(()=>{ const e=document.getElementById('lcxChart'), r=e.getBoundingClientRect(); return {h:r.height, inside:r.left>=-1&&r.right<=innerWidth+1, bars:[...e.querySelectorAll('.lcx-b')].filter(x=>x.getBoundingClientRect().width>0).length, aria:document.getElementById('axCap').getAttribute('aria-expanded')}; });
+        ok(o.h>100&&o.inside&&o.bars===7&&o.aria==='true',n+'a tap on the row opens the seven bars on the screen '+JSON.stringify(o));
+        await p.click('#axCap'); await p.waitForTimeout(400);
+        ok(!(await shown()),n+'a second tap closes them again');
+      }
+    }
     ok(s.chips===3&&s.ctaVis,n+'three promises and the Explore button are shown');
     ok(!s.out&&!s.wide,n+'nothing overflows or scrolls sideways ('+s.out+')');
     ok(s.hb&&s.hb.gold&&s.hb.strike&&s.hb.bold&&(lang!=='en'||(s.hb.plan==='plan'&&s.hb.mood==='mood')),n+'"plan" in the eyebrow gold, "mood" crossed out in gold, bolder eyebrow '+JSON.stringify(s.hb));

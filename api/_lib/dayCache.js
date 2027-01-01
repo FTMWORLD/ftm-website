@@ -28,7 +28,10 @@ function dayData(h, day, now) {
   // the 6 p.m. post (owner 23 Nov): 18:00 the day before to 18:00 this day, Berlin time, with the same shared seg as every view
   const z3 = zb - 6 * 3600e3, a3 = R.midnight(y, m, d, R.TZ) - 6 * 3600e3, s3 = h.M.seg(a3, Math.min(z3, now)), n3 = R.realized(h, a3, z3).length;
   last24 = { from: a3, to: z3, pct: s3 && isFinite(s3.pct) ? +s3.pct.toFixed(2) : 0, n: n3 };
-  return { c, mtd, balance, cal, last24 };
+  // all time (owner 1 January 2027: the home page's live line says what FTM MACHINE made and traded since the account began, not last month)
+  let all = null;
+  try { const za = Math.min(zb, now), sa = h.M.seg(null, za); if (sa && isFinite(sa.pct)) all = { pct: +sa.pct.toFixed(2), n: R.realized(h, 0, za).length }; } catch (e) { all = null; }
+  return { c, mtd, balance, cal, last24, all };
 }
 function build(h, day, now) {
   const days = {}, today = new Date(now).toLocaleDateString('en-CA', { timeZone: R.TZ });

@@ -141,7 +141,10 @@ const SWEEP=`(async (step) => {
     await p.evaluate(()=>{ const x=document.getElementById('srchClose'); if(x) x.click(); });
     await p.waitForTimeout(600);
 
-    await p.evaluate(()=>scrollTo(0,1800)); await p.waitForTimeout(1400);
+    // past the hero, parked where no button of the page is under the corner (the circle hides itself over a button by design,
+    // and which section lands at a fixed scroll changes with every phone layout change): the first such spot from 1400 px down
+    await p.evaluate(async()=>{ for(let y=1400;y<4000;y+=150){ scrollTo(0,y); await new Promise(r=>setTimeout(r,450)); const w=document.querySelector('.srch-corner'); if(w&&!w.classList.contains('clear')) return; } });
+    await p.waitForTimeout(1400);
     ok(await p.evaluate(()=>+getComputedStyle(document.querySelector('.srch-corner .js-search')).opacity>0.9),
        w+'x'+h+': past the hero the corner circle is back');
     await p.locator('.srch-corner .js-search').click({timeout:15000}).catch(()=>{});

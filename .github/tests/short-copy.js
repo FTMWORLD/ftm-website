@@ -20,7 +20,7 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
    const txt=q=>[...document.querySelectorAll(q)].map(e=>e.textContent.trim());
    const over=[...document.querySelectorAll('.auto-chips li,.sec-chips li,.pc-chips li,.td-p,.partner-card,.how-steps li > *')].filter(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.textContent.trim().slice(0,30));
    return {trust:txt('.td-p p'), steps:txt('.how-steps li p'), sub:txt('#how .perf-sub,#performance .perf-sub'), tiles:txt('.perf-tile small'),
-     auto:[...document.querySelectorAll('.auto-chips li')].filter(vis).length, sec:[...document.querySelectorAll('.sec-chips li')].filter(vis).length,
+     vw:innerWidth, auto:[...document.querySelectorAll('.auto-chips li')].filter(vis).length, sec:[...document.querySelectorAll('.sec-chips li')].filter(vis).length,
      stepN:[...document.querySelectorAll('.how-steps li')].filter(vis).length, tl:(()=>{const t=document.querySelector('.calc-toggle'); const c=document.querySelector('#ivCalc .calc-toggle'); if(c&&getComputedStyle(c).display!=='none') c.click(); const L=[...document.querySelectorAll('#ivcTl li')]; return {n:L.length, last:L.length?L[L.length-1].className:'', over:L.filter(e=>e.scrollWidth>e.clientWidth+2).length}; })(), pc:[...document.querySelectorAll('.partner-card .pc-chips li')].filter(vis).length, pcFtm:(document.querySelector('.pc-ftm')||{textContent:''}).textContent, autoP:(document.querySelector('#auto .ax-copy p:not(.eyebrow)')||{textContent:''}).textContent, over, wide:document.documentElement.scrollWidth>innerWidth+1};
   });
   const L=dev+' '+lang+': ';
@@ -32,7 +32,14 @@ const words=s=>s.trim().split(/\s+/).filter(Boolean).length;
    ok(words(s.autoP)<=11, L+'Auto Trading says it in one line ('+words(s.autoP)+' words)');
   }
   ok(s.auto===3, L+'the three Auto Trading chips are shown ('+s.auto+')');
-  ok(s.sec===4, L+'the four "Your funds stay yours" chips are shown, the last one "FTM never asks for your code or password." ('+s.sec+')');
+  // owner 1 January 2027: on a phone the four chips wait behind the "Your funds stay yours" row and open on a tap
+  if(dev==='laptop'||s.vw>760) ok(s.sec===4, L+'the four "Your funds stay yours" chips are shown, the last one "FTM never asks for your code or password." ('+s.sec+')');
+  else {
+    ok(s.sec===0, L+'phone: the four security chips wait behind the row ('+s.sec+')');
+    await p.evaluate(()=>document.getElementById('hwSecT').scrollIntoView({block:'center'})); await p.click('#hwSecT'); await p.waitForTimeout(400);
+    const o=await p.evaluate(()=>[...document.querySelectorAll('.sec-chips li')].filter(e=>e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none').length);
+    ok(o===4, L+'a tap on the row shows the four chips ('+o+')');
+  }
   ok(s.stepN===3, L+'the heading says three steps and three steps are shown');
   ok(s.tl.n===6&&s.tl.last==='end'&&!s.tl.over, L+'the investment payout shows as a 6-step timeline ending with capital + the rest ('+s.tl.n+' steps)');
   ok(s.pc===6, L+'the partner cards show their key points as chips, phone included ('+s.pc+' of 6)');

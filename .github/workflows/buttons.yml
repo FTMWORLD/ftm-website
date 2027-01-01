@@ -191,6 +191,7 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/perf-section-profile.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-filters.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/phone-words.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/phone-home.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/pause-told.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/hero-row.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/perf-download.js http://localhost:8765

@@ -1,11 +1,8 @@
-// The Vision 2030 figures (10M+ users, $1T+ monthly volume) are goals for 2030, not what FTM has today.
-// On the live site they read as a claim: big numbers first, a small gold "Vision 2030" far below, and in the
-// other 49 languages that line stayed English. A visitor who reads them as today's figures stops believing
-// everything else on the page. So the strip now says in every language what it is, above the figures, and every
-// figure carries its own badge: "2030 goal" on the two goals, "Today" on "Established since 2021".
-// Checks: the line sits above the figures and is translated, every visible figure has the right badge, the badge
-// is readable and fits its figure (on laptop the strip runs sideways, so it may be half off screen there),
-// Vision 2030 stays under them (owner 7 Dec), no script errors.
+// The Vision 2030 figures (10M+ users, $1T+ monthly volume, established 2021) under the trust dial.
+// Owner 1 January 2027: the line "What FTM is building towards by 2030, not today's figures" is gone on laptop and phone,
+// the "2030 goal" / "Today" badges under the figures are gone, and on a phone the three figures sit side by side in ONE
+// row, the same size, not one under the other and not taking turns to grow. Vision 2030 stays under them (owner 7 Dec).
+// Checks: no aim line, no badge, every figure visible and inside the screen; phone: one row, same size; no script errors.
 // Run: node .github/tests/vision-goals.js [baseUrl]
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const BASE=process.argv[2]||'http://localhost:8765'; let fails=0;
@@ -22,32 +19,23 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     await p.evaluate(()=>document.querySelector('.stats-marquee').scrollIntoView({block:'center'})); await p.waitForTimeout(700);
     const s=await p.evaluate(()=>{
       const vis=e=>{ if(!e) return false; const r=e.getBoundingClientRect(),c=getComputedStyle(e); return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'; };
-      const box=document.querySelector('.stats-marquee'), aim=box.querySelector('.stats-aim'), mq=box.querySelector('.marquee');
-      const stats=[...box.querySelectorAll('.stats-track .stat:not([aria-hidden])')].map(e=>({
-        fig:(e.querySelector('b')||{}).textContent.trim(),
-        tag:vis(e.querySelector('.st-tag'))?e.querySelector('.st-tag').textContent.trim():'',
-        now:!!e.querySelector('.st-tag.st-now'),
-        fs:e.querySelector('.st-tag')?parseFloat(getComputedStyle(e.querySelector('.st-tag')).fontSize):0,
-        inside:(()=>{ const t=e.querySelector('.st-tag'); if(!t) return false; const r=t.getBoundingClientRect(); return r.left>=-1&&r.right<=innerWidth+1; })(),
-        fits:(()=>{ const t=e.querySelector('.st-tag'); if(!t) return false; return t.getBoundingClientRect().width<=e.getBoundingClientRect().width+2&&t.scrollWidth<=t.clientWidth+2; })(),
-        under:(()=>{ const t=e.querySelector('.st-tag'), g=e.querySelector('b'); return t&&g&&t.getBoundingClientRect().top>=g.getBoundingClientRect().bottom-1; })()
-      }));
+      const box=document.querySelector('.stats-marquee'), mq=box.querySelector('.marquee');
+      const stats=[...box.querySelectorAll('.stats-track .stat:not([aria-hidden])')].map(e=>{ const b=e.querySelector('b'), r=b.getBoundingClientRect(); return {
+        fig:b.textContent.trim(), top:Math.round(r.top), fs:parseFloat(getComputedStyle(b).fontSize), shown:vis(b)&&vis(e.querySelector('span')),
+        inside:r.left>=-1&&r.right<=innerWidth+1&&e.getBoundingClientRect().right<=innerWidth+1, fits:e.scrollWidth<=e.clientWidth+2,
+        anim:getComputedStyle(e).animationName }; });
       const v=box.querySelector('.stats-vision');
-      return { aim:vis(aim)?aim.textContent.trim():'', aimAbove:!!(aim&&mq&&aim.getBoundingClientRect().bottom<=mq.getBoundingClientRect().top+2),
-        aimIn:!!(aim&&aim.getBoundingClientRect().left>=-1&&aim.getBoundingClientRect().right<=innerWidth+1&&aim.scrollWidth<=aim.clientWidth+2),
-        stats, vision:vis(v)?v.textContent.trim():'',
+      return { aim:!!box.querySelector('.stats-aim'), tags:box.querySelectorAll('.st-tag').length, stats, vision:vis(v)?v.textContent.trim():'',
         visionUnder:!!(v&&mq&&v.getBoundingClientRect().top>=mq.getBoundingClientRect().bottom-2),
         wide:document.documentElement.scrollWidth>innerWidth+1 };
     });
-    ok(s.aim.length>10&&s.aim.indexOf('2030')!==-1,n+'the strip says what the figures are, above them ('+s.aim.slice(0,60)+')');
-    ok(s.aimAbove&&s.aimIn,n+'that line sits above the figures and fits the screen');
-    ok(s.stats.length===3&&s.stats.every(x=>x.tag.length>0&&x.under&&x.fits&&x.fs>=10),n+'every figure carries its own badge under it ('+s.stats.map(x=>x.fig+'='+x.tag).join(' · ')+')');
-    if(name!=='laptop') ok(s.stats.every(x=>x.inside),n+'the badges stay on the screen');
-    ok(s.stats.filter(x=>!x.now).length===2&&s.stats.filter(x=>!x.now).every(x=>/2030/.test(x.tag)),n+'the two goals are marked for 2030');
-    ok(s.stats.filter(x=>x.now).length===1&&s.stats.find(x=>x.now).fig==='2021',n+'only "Established since 2021" is marked as true today');
-    if(lang==='de'){
-      ok(!/What FTM is building/.test(s.aim)&&/2030/.test(s.aim),n+'the line is translated ('+s.aim.slice(0,50)+')');
-      ok(s.stats.filter(x=>!x.now).every(x=>!/goal/i.test(x.tag)),n+'the goal badge is translated ('+s.stats[0].tag+')');
+    ok(!s.aim,n+'the "building towards 2030" line is gone');
+    ok(s.tags===0,n+'no "2030 goal" or "Today" badge under a figure');
+    ok(s.stats.length===3&&s.stats.every(x=>x.shown&&x.fits),n+'the three figures and their names are shown ('+s.stats.map(x=>x.fig).join(' · ')+')');
+    if(name!=='laptop'){
+      ok(s.stats.every(x=>x.inside),n+'the figures stay on the screen');
+      ok(s.stats.every(x=>x.top===s.stats[0].top),n+'phone: the three figures sit in one row ('+s.stats.map(x=>x.top).join(',')+')');
+      ok(s.stats.every(x=>Math.abs(x.fs-s.stats[0].fs)<0.5)&&s.stats.every(x=>x.anim==='none'),n+'phone: the same size, none taking turns to grow ('+s.stats[0].fs+'px)');
     }
     ok(/2030/.test(s.vision)&&s.visionUnder,n+'Vision 2030 stays under the figures ('+s.vision+')');
     ok(!s.wide,n+'nothing pushes the page sideways');
