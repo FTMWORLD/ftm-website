@@ -2,6 +2,26 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 1 January 2027, 18:00 - measured on a slow 3G phone: the home page is fast, the trust engine waits 7 seconds for its data
+
+What: both pages were loaded on an emulated slow 3G phone (400 kbit/s, 400 ms latency, 390 px). The home page paints
+at 0.7 s and is ready at 0.7 s. The trust engine paints at 1.3 s but is only ready at 7.2 s: its data script is
+171 KB on the wire (538 KB before compression) and every figure on the page waits for it, because the page's own
+scripts read the tables at the top level the moment the script has arrived (GS, BS, SJ, SU, SX, SHK, six sizes each,
+every market and profile). A visitor from a video lands on this page; on a cheap phone the headline figure stands
+for six seconds with nothing under it.
+
+Not changed in this run: the cure is to serve the default view (All in one, $10,000, Growth) in a first small script
+and the other sizes, markets and profiles after it, with the page redrawing when they arrive. That touches the
+top-level reads in the trust engine's scripts and every perf test, so it gets its own run with the full list, not a
+four-hour slot. Logged as the next speed item.
+
+Also looked at: the plan path has two wordings, "Activate FTM MACHINE" (the express buttons, the owner's words of
+27 November) and "Take a plan" (the phrase the wording rule itself prescribes). Both are the owner's; they stay.
+
+How measured: Playwright with CDP network throttling, first paint and DOMContentLoaded, the response sizes of every
+request; the wire size of perf-data.js with brotli.
+
 ## 1 January 2027, 14:00 - one wording for one path: Open the record
 
 What: the home page offered the trade record under three names: "View performance record" (the hero's performance
