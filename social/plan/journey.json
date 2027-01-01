@@ -5926,6 +5926,6 @@
   "audience": "story viewers",
   "angle": "08:00 the day's news: gold's worst year since 2013, Bitcoin more than 40% down (percentages only); 10:30 tested on real market ticks, 8,572 trades; 12:00 quick question: what decides your trades; 15:30 fixed rules, 29 of 83 months +10% or more; 20:30 POV: you moved your stop just this once",
   "format": "5 x 15 s story, Instagram and Facebook; first story opens with the day in the world (standing order 1 Jan)",
-  "note": "built by stories.py on 1 Jan evening; Metricool ids in the next note"
+  "note": "built by stories.py on 1 Jan evening; Metricool 498440083 (08:00), 498440107 (10:30), 498440139 (12:00), 498440203 (15:30), 498440242 (20:30); video posts 498439953 IG, 498439981 FB, 498440021 YT, 498440050 LI"
  }
 }
