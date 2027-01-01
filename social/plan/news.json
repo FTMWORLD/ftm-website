@@ -54,5 +54,20 @@
   "sound": "news",
   "cta": "Every trade is on our website",
   "note": "For the 28 Dec 09:30 video. Use the dated NBS figures only; the cumulative 2020-to-2026 multiple is NOT usable (sources range 152.7% to 259.4% because the index was rebased in January 2025). Never say FTM beats inflation."
+ },
+ "2027-01-02": {
+  "kicker": "Checked · 1 Jan",
+  "hook": "Gold: <b>worst year since 2013</b>. Bitcoin: down more than 40%.",
+  "title": "2026 closed red for <b>gold and Bitcoin</b>",
+  "chips": [
+   "Gold about $3,560 at the close, about 16–17% down on the year",
+   "Bitcoin under $50,000 on 1 Jan 2027, from $87,498 a year before",
+   "First trading week of 2027 starts Monday"
+  ],
+  "src": "Sources: CNBC 1 Jan 2027; M2 Trading System 1 Jan 2027 (gold); Crypto Ticker and Global Markets Daily Brief 1 Jan 2027 (Bitcoin) · verified 1 Jan 2027",
+  "theme": "night",
+  "sound": "news",
+  "cta": "Every trade is on our website · link in bio",
+  "note": "For the 2 Jan 09:30 video. Say 'about 16 to 17%' and 'more than 40%'; one source says gold −36% from its record, which is a different measure: never mix them. Never say FTM beats gold."
  }
 }

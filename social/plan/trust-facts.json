@@ -324,6 +324,48 @@
    "fact": "On a mid-size account, All in one Growth grew +15,457.3%, with 7 of 7 years in profit.",
    "figure": "+15,457.3%",
    "source": "performance.html, SA['100000'].g2 (All in one, $100,000 account, Growth): final 15,557,384 / start 100,000 = +15457.384% (cut); yearly all positive."
+  },
+  {
+   "id": "f56",
+   "fact": "The Balanced profile's best month on All in one was +75.36%, December 2023.",
+   "figure": "+75.36%",
+   "source": "performance.html, SA['10000'].balanced.monthly (All in one, $10,000 account, Balanced): 2023-12 = +75.36, the highest of 83 months."
+  },
+  {
+   "id": "f57",
+   "fact": "In seven years, the calmest profile's worst month on All in one was −6.57% (December 2021).",
+   "figure": "−6.57%",
+   "source": "performance.html, SA['10000'].conservative.monthly: lowest of 83 months = 2021-12, −6.57."
+  },
+  {
+   "id": "f58",
+   "fact": "The Conservative profile's profit factor on All in one is 1.33: for every 1 lost, 1.33 won.",
+   "figure": "1.33",
+   "source": "performance.html, SA['10000'].conservative.pf = 1.33 (Growth is 1.37, fact f49; Balanced 1.35)."
+  },
+  {
+   "id": "f59",
+   "fact": "The Balanced profile ended 65 of 83 months in profit on All in one.",
+   "figure": "65 of 83",
+   "source": "performance.html, SA['10000'].balanced.monthly: 65 of 83 months positive (Growth 62, f14; Conservative 66, f41)."
+  },
+  {
+   "id": "f60",
+   "fact": "On the calmest profile, the best single trade was +6.4% and the worst −2.4%, on All in one.",
+   "figure": "+6.4% vs −2.4%",
+   "source": "performance.html, SA['10000'].conservative.best_trade 6.4, worst_trade −2.4."
+  },
+  {
+   "id": "f61",
+   "fact": "On a mid-size account, All in one Balanced grew +13,258%, with 7 of 7 years in profit.",
+   "figure": "+13,258%",
+   "source": "performance.html, SA['100000'].balanced: final 13,358,121 / start 100,000 = +13,258.1% (cut); yearly all positive."
+  },
+  {
+   "id": "f62",
+   "fact": "On a mid-size account, even the calmest profile grew +6,514% on All in one over seven tested years.",
+   "figure": "+6,514%",
+   "source": "performance.html, SA['100000'].conservative: final 6,614,377 / start 100,000 = +6,514.4% (cut)."
   }
  ],
  "used": [
