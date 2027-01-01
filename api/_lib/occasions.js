@@ -173,7 +173,7 @@ async function run(admin, o) {
       try {
         const name = (await Person.firstFor(admin, u).catch(() => '')) || '';
         const m = emailFor(occ, await wordsFor(occ, lang, memo), name, figs);
-        if (!o.dry) await send({ to: u.email, subject: m.subject, html: m.html });
+        if (!o.dry) { await send({ to: u.email, subject: m.subject, html: m.html }); await require('./record').add(admin, { kind: 'member', who: u.email, role: 'member', what: 'occasion_email', target: occ.day, detail: lang }).catch(() => {}); }
         n++; log.push(occ.key + ' ' + u.email + ' ' + lang);
       } catch (e) { log.push(occ.key + ' ' + u.email + ' failed: ' + String(e.message || '').slice(0, 60)); }
       done.add(u.id); S.sent[occ.key] = [...done];
