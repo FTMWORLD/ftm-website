@@ -1,7 +1,8 @@
 // Owner 1 Dec 2026: every client-area box has a period drop-down (all time, today, this week, last week, this month, last month, this year,
 // last year). The fixture's 11 trades close on the 4th to the 8th of LAST MONTH (dated from the clock, so the test survives every
 // month and year turn; it broke on 1 January 2027 when it was pinned to November 2026): last month, all time and the year that holds
-// last month show them, the other periods show none.
+// last month show them, the other periods show none. The page's clock is pinned to the same instant (clock.setFixedTime), because
+// on 31 December 2026 the job started at 23:34 UTC and the page ran after midnight: two different months, six red lines.
 // Laptop, phone, small phone. Run: node .github/tests/period-boxes.js (site on :8765)
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const {chromium}=(()=>{try{return require('playwright');}catch(e){return require('/opt/node-tools/node_modules/playwright');}})();const fs=require('fs');
@@ -18,7 +19,7 @@ tr.forEach(([h,sym,side,vol,p,c,sw],i)=>{const tc=t0+h*H, to=tc-45*60e3;
 const wins=tr.filter(x=>x[4]+x[5]+x[6]>0).length;
 const stats={ok:true,history:hist.slice().reverse(),history_total:hist.length,deposits_total:100000,withdrawals_total:0,closed_pl_total:+pl.toFixed(2),trades_closed:tr.length,wins,losses:tr.length-wins,win_rate_pct:+(wins/tr.length*100).toFixed(2),
  peak_balance:+peak.toFixed(2),peak_balance_at:new Date(t0+H*30).toISOString(),max_drawdown_pct:+(maxdd+1.2).toFixed(2),max_drawdown_basis:'EQUITY_READINGS_EXCLUDING_DEPOSITS_WITHDRAWALS',max_drawdown_closed_balance_pct:+maxdd.toFixed(2),growth_pct:+(pl/1000).toFixed(2)};
-(async()=>{const b=await chromium.launch({...(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{})});for(const [label,vp] of [['laptop',{width:1440,height:900}],['phone',{width:390,height:844}],['small phone',{width:360,height:740}]]){ const p=await b.newPage({viewport:vp});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+(async()=>{const b=await chromium.launch({...(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{})});for(const [label,vp] of [['laptop',{width:1440,height:900}],['phone',{width:390,height:844}],['small phone',{width:360,height:740}]]){ const p=await b.newPage({viewport:vp});await p.clock.setFixedTime(NOW);const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route(/(binance|coinbase|gold-api)/,r=>r.abort());
 await p.route('**/i18n/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{}'}));
 await p.route('**/api/v1/**',r=>{const u=r.request().url();
