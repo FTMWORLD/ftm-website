@@ -31,7 +31,11 @@ year turn too: on 1 January the 1Y cell holds every trade, so a naira member's m
 cell 62 px wide on the smallest phone and spilled out of it at the smallest readable size. Money from a million up is now
 written short in that strip (₦2.6B), as the owner's rule says, and the tap on the cell still opens the exact figures.
 
-How measured: the six tests green on 1 January; the full run-ci.sh list before the push.
+A sixth test, dates-live.js, had already gone red at 21:24 on 31 December on its own: it moved the browser's clock
+forward by 365.25 days to stand on "1 January next year", which from 31 December lands in the year after. The clock is
+now set to midday on 1 January of next year exactly.
+
+How measured: the seven tests green on 1 January; the full run-ci.sh list before the push.
 
 ## 31 December 2026, night - the year turns in two hours: nothing on the site goes stale (measured, nothing to change)
 

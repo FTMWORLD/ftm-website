@@ -88,7 +88,8 @@ function lastMonths() {
       const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
       await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort()).catch(() => {});
       await p.addInitScript(y => {
-        const R = Date, off = (y - new R().getFullYear()) * 365.25 * 864e5;
+        // the clock is moved to midday on 1 January of next year exactly: adding 365.25 days landed in 2028 on 31 December 2026
+        const R = Date, off = R.UTC(y, 0, 1, 12) - R.now();
         function D(...a) { return a.length ? new R(...a) : new R(R.now() + off); }
         D.now = () => R.now() + off; D.parse = R.parse; D.UTC = R.UTC; D.prototype = R.prototype;
         window.Date = D;
