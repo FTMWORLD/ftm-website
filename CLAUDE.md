@@ -493,6 +493,16 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - On a phone the whole row of a menu group opens its list; the arrow only closes it. An 11 px arrow is not a target a
   finger can hit, and a row that closes what the arrow opens reads as broken. Test: .github/tests/phone-nav.js.
 
+## Emails are short (owner 1 January 2027: "who do you expect to read that whole textbook you sent as a mail?")
+- The monthly Letter is at most 120 words outside its figure table (`MAX_WORDS` in `api/_lib/letterAuto.js`): one
+  sentence in, two on the month, at most three changes of one line each, one sentence out. Text over the limit is
+  replaced by the short plain letter; a long automatic letter already written is rewritten short before it goes out.
+- A letter nobody sent within two weeks of its time is closed, never sent weeks late (a November letter surfaced on
+  1 January).
+- Every greeting, result or letter FTM sends is read on a phone in twenty seconds; a celebration email starts with a
+  picture that moves (the New Year fireworks, `email-fireworks.gif`, drawn by FTM itself). Tests:
+  .github/tests/letter-auto.js, .github/tests/occasions.js.
+
 ## STANDING ORDER: FTM greets every member on every day the world celebrates (owner 1 January 2027)
 - "No one got any Happy New Year message from FTM, which is exactly against the orders I gave to you... FTM must be
   sensitive to seasons, to times, to news, to events... always you begin with the particular event happening... and

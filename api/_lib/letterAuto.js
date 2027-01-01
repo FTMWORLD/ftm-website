@@ -37,31 +37,52 @@ async function masterFigures(admin, ym, users) {
 function changesFor(ym) { let C = []; try { C = require('../../data/changes.json'); } catch (e) { C = []; } return (Array.isArray(C) ? C : []).filter(c => String(c.date || c.on || '').slice(0, 7) === ym && (c.text || c.what)).map(c => String(c.text || c.what)); }
 function pc(v) { return v == null || !isFinite(v) ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%'; }
 
+/* At most three of the month's changes, each its first sentence, never more than about sixty words together: a
+   letter names what changed, the client area shows it. */
+function shortChanges(changes) {
+  const out = []; let words = 0;
+  for (const c of changes || []) {
+    let t = String(c || '').trim().split(/(?<=[.!?])\s+/)[0] || '';
+    const w = t.split(/\s+/).filter(Boolean);
+    if (w.length > 22) t = w.slice(0, 22).join(' ').replace(/[,;:]$/, '') + '\u2026';
+    if (!t) continue;
+    if (out.length && words + Math.min(w.length, 23) > 60) break;
+    out.push(t); words += Math.min(w.length, 23);
+    if (out.length === 3) break;
+  }
+  return out;
+}
 function plainText(f, ym, changes) {
   const mn = Letter.monthName(ym).split(' ')[0], up = f.month_pct >= 0;
   return {
     title: mn + (up ? ': a month in profit' : ': a month in the red'),
-    intro: up ? 'Here is how ' + mn + ' went for FTM MACHINE, with the figures straight from the FTM engine.' : mn + ' was a harder month for FTM MACHINE. Here are the figures straight from the FTM engine, and what they mean.',
-    did: 'In ' + mn + ' FTM MACHINE closed ' + f.trades + ' trade' + (f.trades === 1 ? '' : 's') + ' on the FTM master account' + (f.win_pct != null ? ', and ' + Math.round(f.win_pct) + '% of them closed in profit' : '') + '. The month ended at ' + pc(f.month_pct) + ', and the account stands at ' + pc(f.ytd_pct) + ' since 1 January.\n\nYour own month is in your Calendar, calculated the same way.',
-    changed: changes.length ? changes.join('\n\n') : '',
-    next: 'FTM MACHINE keeps trading the same strategy and the same risk profiles. Next month\'s letter comes on the 2nd.'
+    intro: 'Here is ' + mn + ' for FTM MACHINE, straight from the FTM engine.',
+    did: 'FTM MACHINE closed ' + f.trades + ' trade' + (f.trades === 1 ? '' : 's') + ' on the FTM master account, every one automatically. ' + mn + ' ended at ' + pc(f.month_pct) + '; since 1 January the account is at ' + pc(f.ytd_pct) + '.',
+    changed: shortChanges(changes).join('\n\n'),
+    next: 'The same fixed rules next month. Your own month is in your Calendar.'
   };
 }
+/* A letter a person reads on a phone (owner 1 January 2027: "who do you expect to read that whole textbook you sent as
+   a mail?"): 120 words at most outside the figure table, and every change a single line. */
+const MAX_WORDS = 120;
+function wordCount(t) { return ['intro', 'did', 'changed', 'next'].map(k => String(t[k] || '').trim().split(/\s+/).filter(Boolean).length).reduce((a, b) => a + b, 0); }
 /* Text written from the figures and the month's changes; checked before use, otherwise the plain text above. */
 async function writeText(f, ym, changes) {
+  changes = shortChanges(changes);
   const base = plainText(f, ym, changes);
   if (!process.env.ANTHROPIC_API_KEY) return base;
   try {
     const Anthropic = require('@anthropic-ai/sdk'); const client = new Anthropic();
     const allowed = [pc(f.month_pct), pc(f.ytd_pct), f.win_pct != null ? Math.round(f.win_pct) + '%' : ''].filter(Boolean);
     const r = await within(40000, client.beta.messages.create({
-      model: 'claude-opus-5-5', max_tokens: 3000, output_config: { effort: 'low' }, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+      model: 'claude-opus-5-5', max_tokens: 1200, output_config: { effort: 'low' }, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       system: 'You write the monthly Letter from FTM (Follow The Market), a financial company whose system FTM MACHINE trades its members\' own accounts. '
         + 'Tone: calm, warm, plain English, short sentences, like a letter from a careful fund manager. Facts only from the data given. '
+        + 'SHORT: the whole letter is read on a phone in twenty seconds. At most 100 words in total across intro, did, changed and next. No paragraph longer than two sentences. '
         + 'Never promise, guarantee or predict results; never say "risk-free"; no risk warnings (the email footer has them); call customers "members" or "people", never "traders"; never name a broker. '
         + 'Use only these percentages, written exactly like this: ' + allowed.join(', ') + '. Use the trade count exactly as given. No other numbers except dates. '
         + 'If the month is negative, say so plainly and calmly, without excuses. "changed" lists the month\'s changes in plain words, one short paragraph each, from the list given (empty string if none). '
-        + 'Answer with JSON only: {"title": "max 70 characters", "intro": "2-3 sentences", "did": "1-2 short paragraphs about the month\'s trading and figures", "changed": "...", "next": "1-2 sentences about what comes next, no predictions of returns"}.',
+        + 'Answer with JSON only: {"title": "max 70 characters", "intro": "1 sentence", "did": "2 short sentences: the trades, the month, since 1 January", "changed": "at most 3 changes, one short line each, separated by a blank line", "next": "1 sentence, no predictions of returns"}.',
       messages: [{ role: 'user', content: JSON.stringify({ month: Letter.monthName(ym), master_account: { result_this_month: pc(f.month_pct), since_1_january: pc(f.ytd_pct), trades_closed: f.trades, share_closed_in_profit: allowed[2] || null }, changes_this_month: changes }) }]
     }));
     const t = r.content.filter(b => b.type === 'text').map(b => b.text).join('').trim(), j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
@@ -72,6 +93,7 @@ async function writeText(f, ym, changes) {
     const pcts = all.match(/[+\-−]?\d+(?:[.,]\d+)?\s?%/g) || [];
     if (pcts.some(x => allowed.indexOf(x.replace(/\s/g, '').replace(/^-/, '−').replace(',', '.')) === -1 && allowed.indexOf('+' + x.replace(/\s/g, '')) === -1)) return base;
     if (changes.length && !out.changed) out.changed = base.changed;
+    if (wordCount(out) > MAX_WORDS) return base;
     return out;
   } catch (e) { console.error('letter text', e.message); return base; }
 }
@@ -111,6 +133,13 @@ async function run(admin, o) {
   let more = false;
   for (const row of (await Letter.readIndex(admin)).items.filter(x => x.status === 'scheduled' || x.status === 'sending')) {
     const L = await Letter.get(admin, row.id); if (!L || L.held || Date.parse(L.send_at || 0) > now) continue;
+    /* A letter nobody sent within two weeks of its time is closed, not sent weeks late (1 January 2027: a November
+       letter surfaced in January). */
+    if (now - Date.parse(L.send_at || 0) > 14 * 864e5) { L.status = 'sent'; L.closed = 'late'; L.updated = new Date(now).toISOString(); await Letter.save(admin, L); log.push('closed late ' + row.id + ' (' + L.month + ')'); continue; }
+    /* An automatic letter written before the short rule is rewritten short before it goes out. */
+    if (L.auto && L.status === 'scheduled' && wordCount(L) > MAX_WORDS) {
+      try { const T = await writeText(L.figs || {}, L.month, changesFor(L.month)); Object.assign(L, T, { updated: new Date(now).toISOString(), v: (L.v || 1) + 1 }); delete L.words; await Letter.save(admin, L); log.push('shortened ' + row.id); } catch (e) { log.push('not shortened: ' + e.message); }
+    }
     const list = users.filter(u => u.email && u.email_confirmed_at);
     const langs = new Set(); for (const u of list) langs.add(Letter.langOf(u, await P.getBox(admin, P.midOf(u.id)).catch(() => null)));
     for (const l of langs) { if (Date.now() > deadline) { more = true; break; } if (l === 'en' || await Letter.wordsFor(admin, L, l)) continue; try { await Letter.prepare(admin, L, l); log.push('translated ' + l); } catch (e) { log.push('translation ' + l + ' failed: ' + e.message); } }
@@ -140,4 +169,4 @@ async function run(admin, o) {
   return { more, log };
 }
 
-module.exports = { run, generate, masterFigures, writeText, plainText, changesFor, prevMonth };
+module.exports = { wordCount, MAX_WORDS, shortChanges, run, generate, masterFigures, writeText, plainText, changesFor, prevMonth };

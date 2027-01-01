@@ -44,7 +44,7 @@ const SWEEP=`(async (step) => {
   }
   const hits=[]; const H=document.body.scrollHeight;
   for(let y=0; y<Math.max(1,H-innerHeight); y+=step){
-    scrollTo(0,y); await new Promise(r=>setTimeout(r,420));
+    scrollTo({top:y,left:0,behavior:'instant'}); await new Promise(r=>setTimeout(r,420));
     const ctrls=[...document.querySelectorAll(CTRL)].filter(e=>{
       if(!shown(e)) return false;
       for(let n=e;n&&n!==document.body;n=n.parentElement) if(getComputedStyle(n).position==='fixed') return false;
@@ -81,7 +81,7 @@ const SWEEP=`(async (step) => {
     await p.goto(BASE+'/',{waitUntil:'load'});
     await p.waitForTimeout(2500);
     // lay the whole page out once, the way a visitor scrolling through it would
-    await p.evaluate(async()=>{ for(let y=0;y<document.body.scrollHeight;y+=800){ scrollTo(0,y); await new Promise(r=>setTimeout(r,30)); } scrollTo(0,0); });
+    await p.evaluate(async()=>{ for(let y=0;y<document.body.scrollHeight;y+=800){ scrollTo({top:y,left:0,behavior:'instant'}); await new Promise(r=>setTimeout(r,30)); } scrollTo(0,0); });
     await p.waitForTimeout(1200);
 
     // the one button the business depends on, on the first screen

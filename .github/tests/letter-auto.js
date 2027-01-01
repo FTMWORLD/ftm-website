@@ -31,7 +31,7 @@ const path=require('path'), Module=require('module'); let fails=0; const ok=(c,m
   ok(ix.items.length===1&&L.month==='2026-11'&&L.status==='scheduled'&&L.auto,'1 Dec: November\'s letter is written automatically '+JSON.stringify(r.log));
   ok(Math.abs(L.figs.month_pct-3.95)<0.0001&&Math.abs(L.figs.ytd_pct-6.029)<0.0001&&L.figs.trades===2&&L.figs.win_pct===50,'figures come from the engine through the dashboards\' calculation: '+L.figs.month_pct+'% month, '+L.figs.ytd_pct+'% since 1 January, '+L.figs.trades+' trades, '+L.figs.win_pct+'% in profit');
   ok(/\+3\.95%/.test(L.did)&&!/12\.00/.test(JSON.stringify(L)),'a figure the engine did not give is never sent (plain text used)');
-  ok(/Free accounts can now see the leaderboard/.test(L.changed),'what changed comes from data/changes.json for that month');
+  ok(/Phone notifications/.test(L.changed)&&L.changed.split('\n\n').length<=3,'what changed comes from data/changes.json for that month, at most three lines of the 103 (a letter, not a changelog)');
   ok(L.send_at===new Date(Date.UTC(2026,11,2,9)).toISOString(),'scheduled for 2 Dec 09:00 UTC');
   ok(mails.length===1&&mails[0].to==='ftmwebnation@gmail.com'&&/^Preview: Letter from FTM: November 2026/.test(mails[0].subject),'owners get a preview by email, members get nothing yet');
   r=await Auto.run(admin,{now:dec1+3600e3,deadline:Date.now()+30000}); ok(JSON.parse(files['letters/index.json']).items.length===1&&mails.length===1,'running again the same day writes nothing twice');
@@ -42,6 +42,10 @@ const path=require('path'), Module=require('module'); let fails=0; const ok=(c,m
   let w=await Auto.writeText(L.figs,'2026-11',[]); ok(w.title==='November in profit','well-written text with the engine\'s figures is used');
   aiText=Object.assign({},aiText,{next:'We guarantee more profit next month.'}); w=await Auto.writeText(L.figs,'2026-11',[]); ok(w.title!=='November in profit','a promise or guarantee is never sent (plain text used)');
   aiText=Object.assign({},aiText,{next:'Thank you, traders.'}); w=await Auto.writeText(L.figs,'2026-11',[]); ok(w.title!=='November in profit','"traders" is never sent');
+  // 2b. a letter is read on a phone in twenty seconds (owner 1 Jan 2027: "who do you expect to read that whole textbook")
+  aiText={title:'November in profit',intro:'November was steady.',did:('FTM MACHINE closed 2 trades and the month ended at +3.95%. '+'Long sentence about the markets and the weather and the news. '.repeat(14)).trim(),changed:'',next:'We keep going.'};
+  w=await Auto.writeText(L.figs,'2026-11',[]); ok(w.title!=='November in profit'&&Auto.wordCount(w)<=Auto.MAX_WORDS,'a letter over '+Auto.MAX_WORDS+' words is never sent; the short plain text goes instead ('+Auto.wordCount(w)+' words)');
+  ok(Auto.wordCount(Auto.plainText(L.figs,'2026-11',['One change.','Two.','Three.','Four.']))<=Auto.MAX_WORDS&&Auto.plainText(L.figs,'2026-11',['a','b','c','d']).changed.split('\n\n').length===3,'the plain letter is short and lists at most three changes');
   // 3. 2 Dec: sent to every confirmed member once, in their language; FTM news; phone notifications
   mails.length=0; r=await Auto.run(admin,{now:dec2,deadline:Date.now()+30000}); L=JSON.parse(files['letters/'+ix.items[0].id+'.json']);
   const to=e=>mails.find(m=>m.to===e)||{};
@@ -61,6 +65,16 @@ const path=require('path'), Module=require('module'); let fails=0; const ok=(c,m
   ok(ix.items.length===1&&ix.items[0].id==='staffdraft1'&&ix.items[0].status==='scheduled','a letter staff wrote for the month is sent instead of a new one');
   r=await Auto.run(admin,{now:Date.UTC(2027,1,2,10),deadline:Date.now()-1}); ok(r.more&&mails.length===0,'out of time: it stops and continues on the next call');
   r=await Auto.run(admin,{now:Date.UTC(2027,1,2,10),deadline:Date.now()+30000}); ok(!r.more&&mails.length===3&&/January, by Gospel/.test(mails[0].html),'the next call finishes the send');
+  // 4b. a letter whose time passed two weeks ago is closed, never sent a month late; a long automatic letter is rewritten short before it goes
+  for(const k of Object.keys(files)) delete files[k]; mails.length=0;
+  await Letter.save(admin,{id:'oldnov001',month:'2026-11',title:'November',intro:'Hi.',did:'x',status:'scheduled',send_at:'2026-12-02T09:00:00Z',auto:true,v:1,figs:{month_pct:1},updated:now,by:'automatic'});
+  r=await Auto.run(admin,{now:Date.UTC(2027,0,1,9),deadline:Date.now()+30000}); ix=JSON.parse(files['letters/index.json']);
+  ok(mails.filter(m=>!/^Preview/.test(m.subject)).length===0&&ix.items.find(x=>x.id==='oldnov001').status==='sent'&&r.log.some(l=>/closed late oldnov001/.test(l)),'a November letter found in January is closed, not sent '+JSON.stringify(r.log));
+  for(const k of Object.keys(files)) delete files[k]; mails.length=0;
+  aiText={title:'December in profit',intro:'December was steady.',did:'FTM MACHINE closed 2 trades and the month ended at +3.95%.',changed:'',next:'We keep going.'};
+  await Letter.save(admin,{id:'longdec001',month:'2026-12',title:'December',intro:('Words. '.repeat(140)).trim(),did:'x',status:'scheduled',send_at:'2027-01-02T09:00:00Z',auto:true,v:1,figs:{month_pct:3.95,ytd_pct:6.03,trades:2},updated:now,by:'automatic'});
+  r=await Auto.run(admin,{now:Date.UTC(2027,0,2,10),deadline:Date.now()+30000}); L=JSON.parse(files['letters/longdec001.json']);
+  ok(Auto.wordCount(L)<=Auto.MAX_WORDS&&L.v===2&&mails.length===3&&!/Words\. Words\./.test(mails[0].html)&&r.log.some(l=>/shortened longdec001/.test(l)),'a long letter already written is rewritten short before it goes out ('+Auto.wordCount(L)+' words, v'+L.v+')');
   // 5. staff trade export (read-only): every closed position with the balance at open
   const SH=require(path.join(__dirname,'../../api/v1/staff.js'));
   const sc=(tok,body)=>new Promise(res=>{ const r={s:0,setHeader(){},status(c){this.s=c;return this;},json(j){res([this.s,j]);}}; SH({method:'POST',headers:{authorization:'Bearer '+tok},body},r); });

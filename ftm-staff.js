@@ -1141,10 +1141,10 @@
     var tx=g('tx').replace(/\s/g,''); if(tx&&!/^(0x)?[0-9a-f]{64}$/i.test(tx)){ out.className='stf-out bad'; out.textContent='A transaction id is 64 characters; paste the whole of it, or leave it empty to confirm by hand.'; return; }
     btn.disabled=true; out.className='stf-out'; out.textContent='Saving\u2026';
     S({op:'crypto_paid',id:form.dataset.cid,tx:tx||undefined,note:g('note')||undefined}).then(function(j){
-      CPAY=null; PROP=null; say('\u2713 Saved.');
+      CPAY=null; say('\u2713 Saved.');
       PROPMSG=j.partial?['Only part of the amount is in that transaction ('+j.order.received+' '+j.order.label+' of '+j.order.amount+'). The order stays open for the rest; confirm by hand if that is all that will come.','bad']
         :['\u2713 Payment confirmed'+(tx?' on the chain':' by hand')+'. The member has been emailed that the account is on the way; now buy it and link it below.'+(j.grant&&j.grant.error?' (Writing the order said: '+j.grant.error+')':''),'ok'];
-      propLoad(); })
+      propRender(); propLoad(); })
       ['catch'](function(e){ btn.disabled=false; out.className='stf-out bad';
         out.textContent={TX:'That is not a transaction id (64 characters).',NOT_OURS:'That transaction did not pay FTM\u2019s address.',USED:'That transaction already paid another order.',TOO_OLD:'That transaction is older than the order.',UNCONFIRMED:'The chain has not confirmed that transaction yet; try again in a few minutes.',
           OWNERS_ONLY:'Only someone who may change finance can confirm a payment.',NOT_FOUND:'That order is gone; open the tab again.'}[e.code]||('Could not save ('+(e.code||e.message)+').'); }); }
@@ -1174,7 +1174,7 @@
     if(body.password.length<4){ flash(out,'The password is needed: the engine cannot connect without it.',true); return; }
     if(!id&&!/@/.test(body.email)){ flash(out,'Type the member\u2019s email.',true); return; }
     btn.disabled=true; flash(out,'Linking in the engine\u2026');
-    S(body).then(function(j){ PROPLINK=null; PROPMSG=['\u2713 Linked. Account '+esc(j.account&&j.account.number)+' trades for '+esc((j.order&&j.order.email)||body.email)+' as '+esc(j.account&&j.account.kind)+(j.engineProp&&j.engineProp!=='ok'?'. The engine\u2019s prop service answered: '+esc(j.engineProp)+' (the website keeps the prop mark until it is built).':'.')+' Email: '+esc(j.email||'')+'.','ok']; PROP=null; propLoad(); })
+    S(body).then(function(j){ PROPLINK=null; PROPMSG=['\u2713 Linked. Account '+esc(j.account&&j.account.number)+' trades for '+esc((j.order&&j.order.email)||body.email)+' as '+esc(j.account&&j.account.kind)+(j.engineProp&&j.engineProp!=='ok'?'. The engine\u2019s prop service answered: '+esc(j.engineProp)+' (the website keeps the prop mark until it is built).':'.')+' Email: '+esc(j.email||'')+'.','ok']; propRender(); propLoad(); })
       ['catch'](function(e){ btn.disabled=false; var M={OWNERS_ONLY:'Only finance may link an account.',LOGIN_NEEDED:'The login is the account number at the firm: digits only.',SERVER_NEEDED:'Type the server name exactly as the firm gives it.',PASSWORD_NEEDED:'The password is needed.',EMAIL_NEEDED:'Type the member\u2019s email.',MEMBER_NOT_FOUND:'No FTM member has that email. They create their FTM account first.',NOT_FOUND:'That order is gone. Reload the page.',ENGINE_REFUSED:'The engine refused the account'+(e.code?': '+esc(e.code):'')+(e.message&&e.message!==e.code?' \u00b7 '+esc(e.message):'')+'. Check the server, login and password with the firm.'};
         flash(out,M[e.code]||('Could not link ('+esc(e.code||e.message)+').'),true); }); }
   function propStage(btn){ btn.disabled=true; S({op:'prop_stage',id:btn.dataset.propid,stage:btn.dataset.propstage}).then(function(){ PROP=null; propLoad(); })['catch'](function(e){ btn.disabled=false; PROPMSG=['Could not save ('+esc(e.code||e.message)+').','bad']; propRender(); }); }
