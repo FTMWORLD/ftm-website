@@ -1658,5 +1658,9 @@
   {
     "date": "2027-01-01",
     "text": "On the first day of a month the homepage's live line shows last month's closed result and trade count instead of disappearing for the day."
+  },
+  {
+    "date": "2027-01-01",
+    "text": "FTM now greets every member by email on the days the world celebrates: New Year, Christmas, Eid, Diwali, the Lunar New Year and your country's national day, each greeting leading back to what FTM MACHINE did for you."
   }
 ]

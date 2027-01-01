@@ -483,6 +483,24 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
 - On a phone the whole row of a menu group opens its list; the arrow only closes it. An 11 px arrow is not a target a
   finger can hit, and a row that closes what the arrow opens reads as broken. Test: .github/tests/phone-nav.js.
 
+## STANDING ORDER: FTM greets every member on every day the world celebrates (owner 1 January 2027)
+- "No one got any Happy New Year message from FTM, which is exactly against the orders I gave to you... FTM must be
+  sensitive to seasons, to times, to news, to events... always you begin with the particular event happening... and
+  then look for a way to link it to FTM... this will never repeat itself again."
+- `api/_lib/occasions.js`, daily job `/api/v1/occasion-cron` (09:07 Berlin, catch-up 12:13): it reads what today is
+  from the same world calendar as the site's music (`data/daymusic.json`, 207 countries). A world day (New Year,
+  Christmas, Epiphany, Easter, Eid, Diwali, the Lunar New Year, Workers' Day: kept by 8 countries or more) is emailed
+  to every confirmed member; a national day to the members of that country (the country they signed up from,
+  `ftm_cc`, until Know Your Customer gives `kyc_cc`). Days of remembrance are never greeted. Birthdays stay in
+  `api/_lib/birthdays.js`.
+- EVERY greeting starts with the day ("Happy New Year, Ada!") and then leads back to FTM with real figures: on New
+  Year's Day what FTM MACHINE did last year (the master account's year from the December letter, the seven-year
+  record) and what the new year holds; on other days the month so far when in profit. Never a promise, never
+  "free", no money amounts.
+- One email per person per occasion per year (`occasions/<year>.json`), in the member's language, resumable. A new
+  kind of day the owner names gets its words in `WORDS` and a line in the test, in the same commit.
+- Test: .github/tests/occasions.js.
+
 ## STANDING ORDER: every member hears from FTM at least once a week (owner 20 December 2026)
 - "Every single person, be it a sub, an end customer, auto trading, whichever person, every single email that has
   signed up or logged in FTM, we should always find a way to reach them minimum every week. Okay, something somehow

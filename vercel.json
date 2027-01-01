@@ -131,6 +131,14 @@
     {
       "path": "/api/v1/reach-cron",
       "schedule": "37 8 * * *"
+    },
+    {
+      "path": "/api/v1/occasion-cron",
+      "schedule": "7 8 * * *"
+    },
+    {
+      "path": "/api/v1/occasion-cron",
+      "schedule": "13 11 * * *"
     }
   ],
   "rewrites": [
