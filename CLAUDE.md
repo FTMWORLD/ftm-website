@@ -273,6 +273,16 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   `F.openFeedPost` finds it. Any new place that sends a member to a post passes the post, never only the page.
 - The member sees their stars in total, not only the day's. Test: `.github/tests/earn-daily.js`.
 
+## What a tap opens is on the screen (owner 1 January 2027: "I tapped Money is in ... nothing happens")
+- Measured: the prop order table is 1,603 px wide on a 300 px phone screen; the Money is in button sits 1,100 px in,
+  and the confirmation row it opened began at the table's left edge, 1,000 px out of view. Nothing was broken and
+  nothing was seen.
+- Nothing that a tap opens (a form, a confirmation, an answer) is ever rendered INSIDE a sideways-scrolling table or
+  any element the tap's target scrolled away from. It opens in a card outside the scroll, right under the list, and the
+  page scrolls to it (`propShow` in ftm-staff.js); the tapped row is tinted so the two are seen together.
+- Every test of a tap that opens something measures that what opened is on screen at the phone sizes
+  (`.github/tests/staff-area.js`, the FTM prop part).
+
 ## The staff board: red points, never a band (owner instruction, 17 December 2026)
 - Nothing needing attention is announced in a band on the board. It is a red point, like the green point that marks
   something new: on the gold FTM staff item in the menu, and at the far side of the name of the section it belongs to.

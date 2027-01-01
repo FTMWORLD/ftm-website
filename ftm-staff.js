@@ -1048,6 +1048,7 @@
     if(!PROP) p.innerHTML='<div class="app-card stf-card"><p class="stf-note">Reading every prop order…</p></div>';
     S({op:'prop_list'}).then(function(j){ PROP=j; propMark(j); propRender(); })
       ['catch'](function(e){ p.innerHTML='<div class="app-card stf-card"><p class="stf-note bad">Could not load ('+esc(e.code||e.message)+').</p></div>'; }); }
+  function propShow(p){ var f=p.querySelector('.stf-open')||(PROPMSG&&p.querySelector('#propOut')); if(f&&f.scrollIntoView){ try{ f.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ f.scrollIntoView(); } var i=f.querySelector&&f.querySelector('input:not([disabled])'); if(i&&window.innerWidth>900) try{ i.focus({preventScroll:true}); }catch(e){} } }
   function propRender(){ var p=pane('prop'); if(!p||!PROP) return;
     var SZ=propSizes(), ST={cons:'Conservative',bal:'Balanced',grow:'Growth'};
     var VIA={stripe:'Card',transfer:'Transfer',usdt:'USDT',btc:'Bitcoin',staff:'Linked by staff'};
@@ -1084,10 +1085,13 @@
         +'<td><span class="stf-pill'+(x.status==='open'||x.status==='partial'?' warn':'')+'">'+esc(CST[x.status]||x.status)+'</span><br><small>'+esc(x.label||'USDT')+' on '+esc(x.network||'')+'</small></td>'
         +'<td>'+(!can?'<small>Only finance may act</small>':(x.status==='open'||x.status==='partial'||x.status==='expired')
           ?'<button type="button" class="btn btn-sm btn-gold" data-cpaid="'+esc(x.id)+'">Money is in</button> '+(x.status!=='expired'?'<button type="button" class="btn btn-sm btn-dark" data-crefuse="'+esc(x.id)+'">Refuse</button>':''):'')+'</td>';
-      return '<tr data-crow="'+esc(x.id)+'">'+w+'</tr>'+(CPAY===x.id?'<tr class="stf-linkrow"><td colspan="5">'+cryptoForm(x)+'</td></tr>':''); };
+      return '<tr data-crow="'+esc(x.id)+'"'+(CPAY===x.id?' class="stf-rowon"':'')+'>'+w+'</tr>'; };
     var table=function(list,empty,clist){ clist=clist||[]; return '<div class="app-scroll"><table class="stf-tbl stf-wrap"><thead><tr><th>Taken</th><th>Member</th><th>Account</th><th>State</th><th>Action</th></tr></thead><tbody>'
       +(list.length||clist.length?clist.map(crow).join('')+list.map(function(x){ return '<tr data-proprow="'+esc(x.id)+'"><td>'+when(x)+'</td><td>'+who(x)+'</td><td>'+what(x)+'</td><td>'+state(x)+'</td><td>'+act(x)+'</td></tr>'
-        +(PROPLINK===x.id?'<tr class="stf-linkrow"><td colspan="5">'+propLinkForm(x)+'</td></tr>':''); }).join(''):'<tr><td colspan="5">'+empty+'</td></tr>')+'</tbody></table></div>'; };
+        ; }).join(''):'<tr><td colspan="5">'+empty+'</td></tr>')+'</tbody></table></div>'
+      +(function(){ var c=CPAY&&clist.filter(function(x){ return x.id===CPAY; })[0], l=PROPLINK&&list.filter(function(x){ return x.id===PROPLINK; })[0];
+          return (c?'<div class="stf-open" data-openfor="'+esc(c.id)+'"><p class="stf-note"><b>'+esc(c.email)+'</b> · '+esc(String(c.amount))+' '+esc(c.label||'USDT')+'</p>'+cryptoForm(c)+'</div>':'')
+            +(l?'<div class="stf-open" data-openfor="'+esc(l.id)+'"><p class="stf-note"><b>'+esc(l.email)+'</b> · '+esc(SZ[l.size]||l.size||'')+'</p>'+propLinkForm(l)+'</div>':''); })(); };
     var chain=function(){ var L=C.last||null, at=L&&L.at?new Date(L.at):null, t=at&&!isNaN(at)?at.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'never';
       var bad=(SW&&SW.error)||(C.error)||(L&&(L.log||[]).filter(function(l){ return /chain|no address/.test(l); }).join('; '))||'';
       return '<p class="stf-note'+(bad?' bad':'')+'" id="propChain">Chain check '+esc(t)+(L?' · '+n0(L.open)+' open · '+n0(L.matched)+' matched':'')+(bad?' · '+esc(bad):' · the explorer answered')
@@ -1113,7 +1117,7 @@
       +fold('Every other order',rest.length+cgone.length,table(rest,'None.',cgone),false)
       +fold('What members asked FTM to do',R.length,reqs,!!N.asks)
       +'<p class="stf-note">Where FTM takes a transfer (the euro and naira accounts) is on Finance. A member is emailed when the payment is in and again when the account is linked; both are in the record.</p>';
-    if(PROPLINK){ var f=p.querySelector('.stf-linkrow input'); if(f) f.focus(); }
+    propShow(p);
     if(!p._prOn){ p._prOn=1;
       p.addEventListener('click',function(e){
         var lk=e.target.closest&&e.target.closest('[data-proplink]'); if(lk){ PROPLINK=lk.dataset.proplink||null; propRender(); return; }

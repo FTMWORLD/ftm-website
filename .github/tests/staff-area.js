@@ -373,6 +373,8 @@ const BASE=process.argv[2]||'http://localhost:8765';
       if(staff==='support') ok(pv.links===0&&pv.money===0&&!pv.form&&pv.cpaid===0&&pv.cattach===0,'['+label+'] FTM prop: support sees everything and can change nothing');
       else { ok(pv.links===1&&pv.money===1&&pv.cpaid===1&&pv.cattach===1&&pv.form&&pv.sizes.length===3&&pv.sizes[0]==='50,000','['+label+'] FTM prop: Link the account on the paid order, Money is in on the transfer and on the crypto order, Attach on the stray coin, the form with the three sizes');
         await p.click('[data-cpaid="abc123abc123"]'); await p.waitForTimeout(250);
+        { const v=await p.evaluate(()=>{ const f=document.querySelector('form.stf-cform[data-cid="abc123abc123"]'); if(!f) return null; const r=f.getBoundingClientRect(); return {inTable:!!f.closest('.app-scroll'),onScreen:r.left>=0&&r.right<=innerWidth+1&&r.width<=innerWidth,top:r.top,bottom:r.bottom,vh:innerHeight}; });
+          ok(v&&!v.inTable&&v.onScreen&&v.bottom>0&&v.top<v.vh,'['+label+'] FTM prop: what Money is in opens is on the screen, outside the sideways-scrolling table, and the page moved to it '+JSON.stringify(v)); }
         ok(await p.evaluate(()=>!!document.querySelector('form.stf-cform[data-cid="abc123abc123"] [data-cf="tx"]')),'['+label+'] FTM prop: Money is in on a crypto order opens the confirmation under it (transaction id optional)');
         await p.fill('form.stf-cform [data-cf="tx"]','zz'); await p.click('form.stf-cform button[type="submit"]'); await p.waitForTimeout(200);
         ok(await p.evaluate(()=>/64 characters/.test((document.querySelector('form.stf-cform [data-cout]')||{}).textContent||''))&&!sent.some(x=>/^cpaid:/.test(x)),'['+label+'] FTM prop: a half transaction id is refused on the page');
@@ -380,12 +382,12 @@ const BASE=process.argv[2]||'http://localhost:8765';
         await p.waitForFunction(()=>/Payment confirmed by hand/.test((document.querySelector('#propOut')||{}).textContent||''),null,{timeout:4000}).catch(()=>{});
         ok(sent.includes('cpaid:abc123abc123:hand:seen in the wallet')&&await p.evaluate(()=>/Payment confirmed by hand/.test((document.querySelector('#propOut')||{}).textContent||'')&&document.querySelectorAll('[data-crow]').length===0),'['+label+'] FTM prop: confirmed by hand with the note, the page says the member is emailed and the row is gone');
         await p.click('[data-proplink="ord000001"]'); await p.waitForTimeout(250);
-        const f=await p.evaluate(()=>{ const r=document.querySelector('.stf-linkrow form'); return r?{id:r.dataset.linkid, member:(r.querySelector('input[disabled]')||{}).value, focus:document.activeElement&&document.activeElement.dataset.lf}:null; });
+        const f=await p.evaluate(()=>{ const r=document.querySelector('.stf-open form'); return r?{id:r.dataset.linkid, member:(r.querySelector('input[disabled]')||{}).value, focus:document.activeElement&&document.activeElement.dataset.lf}:null; });
         ok(f&&f.id==='ord000001'&&f.member==='m@example.test','['+label+'] FTM prop: Link the account opens the form under that order, member filled in '+JSON.stringify(f));
-        await p.fill('.stf-linkrow [data-lf="login"]','77x'); await p.fill('.stf-linkrow [data-lf="server"]','Firm-Server02'); await p.fill('.stf-linkrow [data-lf="password"]','secret-1');
-        await p.click('.stf-linkrow button[type="submit"]'); await p.waitForTimeout(200);
-        ok(await p.evaluate(()=>/digits only/.test((document.querySelector('.stf-linkrow [data-lout]')||{}).textContent||''))&&!sent.some(x=>/^link:/.test(x)),'['+label+'] FTM prop: a wrong login is refused on the page before anything is sent');
-        await p.fill('.stf-linkrow [data-lf="login"]','7772222'); await p.click('.stf-linkrow button[type="submit"]'); await p.waitForFunction(()=>/Linked\./.test((document.querySelector('#propOut')||{}).textContent||''),null,{timeout:4000}).catch(()=>{});
+        await p.fill('.stf-open [data-lf="login"]','77x'); await p.fill('.stf-open [data-lf="server"]','Firm-Server02'); await p.fill('.stf-open [data-lf="password"]','secret-1');
+        await p.click('.stf-open button[type="submit"]'); await p.waitForTimeout(200);
+        ok(await p.evaluate(()=>/digits only/.test((document.querySelector('.stf-open [data-lout]')||{}).textContent||''))&&!sent.some(x=>/^link:/.test(x)),'['+label+'] FTM prop: a wrong login is refused on the page before anything is sent');
+        await p.fill('.stf-open [data-lf="login"]','7772222'); await p.click('.stf-open button[type="submit"]'); await p.waitForFunction(()=>/Linked\./.test((document.querySelector('#propOut')||{}).textContent||''),null,{timeout:4000}).catch(()=>{});
         ok(sent.includes('link:7772222:prop')&&await p.evaluate(()=>/Linked\. Account 7772222/.test(document.querySelector('[data-p="prop"]').innerText)&&/prop service answered/.test(document.querySelector('[data-p="prop"]').innerText)),'['+label+'] FTM prop: the link is sent as a prop account and the page says what the engine answered '+JSON.stringify(sent.filter(x=>/^link/.test(x)))+' '+JSON.stringify(await p.evaluate(()=>((document.querySelector('[data-p="prop"] [data-lout]')||document.querySelector('#propOut')||{}).textContent||'').slice(0,160)))); }
       ok(pv.wide,'['+label+'] FTM prop: no sideways scroll'); }
     await tab('problems'); await p.waitForTimeout(300);
