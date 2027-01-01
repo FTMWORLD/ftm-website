@@ -503,6 +503,29 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   picture that moves (the New Year fireworks, `email-fireworks.gif`, drawn by FTM itself). Tests:
   .github/tests/letter-auto.js, .github/tests/occasions.js.
 
+## STANDING ORDER: the day in the world is in everything we make (owner 1 January 2027)
+- "None of them carried the New Year vibe, this must not repeat. Our posts, stories, mails, song on website, etc. must
+  always reflect what is happening in the world. We mix today's event, yesterday's history and what the future holds
+  together." Measured: the 1 January posts and stories carried no New Year at all while the site's music and the
+  greeting email did.
+- Before ANY post, story, video, email or ad is written, read what the day is: `data/daymusic.json` through
+  `api/_lib/daymusic.js` (`Day.today(date)`: the world days, the national days, the region), the news of that day
+  (two reliable sources, social/plan/news.json) and what happened on that date in history. The piece opens with that,
+  mixes today's event, yesterday's history and the future it points to, and only then leads back to FTM. A day with
+  nothing in the calendar still has its news and its history; "nothing today" is never an answer.
+- The New Year greeting of 2027 was sent but plain ("could have been better, next year do better"): every occasion
+  email is designed for that occasion (its picture, its colours, its first line), never the standard shell with a new
+  subject. Every greeting is sent on the day, by the job, never forgotten (`api/v1/occasion-cron`).
+- Log the day's hook next to the scene in social/plan/journey.json, so the record shows the world day was used.
+
+## STANDING ORDER: no paid subscriptions until FTM is profitable (owner 1 January 2027)
+- "We are not paying ElevenLabs and many other subscriptions this period, until we are profitable. We must improvise
+  and give the best we can." So: the offline Kokoro voice (am_michael) IS the voice of every video now, not a
+  fallback; Runway is not topped up (designs, photos and motion from what we have); nothing is ever held back or
+  skipped because a paid service is off, and no job asks the owner to pay an invoice. Owner items about these
+  invoices are closed on the to-do list. Make the free tools sound and look their best: loudness, clarity, pacing
+  and music as in the 3 December model.
+
 ## STANDING ORDER: FTM greets every member on every day the world celebrates (owner 1 January 2027)
 - "No one got any Happy New Year message from FTM, which is exactly against the orders I gave to you... FTM must be
   sensitive to seasons, to times, to news, to events... always you begin with the particular event happening... and

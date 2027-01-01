@@ -1,5 +1,7 @@
 # Owner’s list
 
+- ✅ **Owner 1 Jan 2027: no paid subscriptions until FTM is profitable.** ElevenLabs and Runway are not paid; the offline voice and our own designs carry every video. The invoice items below are closed by that decision.
+
 Three groups only, so finished work no longer sits in the same place as something open (owner 19 December 2026:
 "I am seeing so many things that were marked out to be changed, they are yet unchanged"). Most of what looked
 unchanged was finished work still carrying an open box, because the rule is to tick only when the owner says so.
@@ -11,7 +13,7 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
 - ⬜ **FTM MACHINE engine is offline (30 Dec 2026, last trade 13:43 Berlin).** The website reaches the server but the server does not answer (error 530), so the client area cannot show live figures. my.contabo.com → the server → three dots → VNC console. If Windows is at the login screen, log in and start the FTM engine and its tunnel (or ask FTM ENGINE how they start). If the console shows nothing, press Restart there.
 - ⬜ **Connect your Gmail to Claude** so I can watch FTM emails while you study: https://claude.ai/customize/connectors → Gmail → Connect, with the FTM mailbox.
 - ⬜ **Six image prompts for Thursday 31 December (when you are back).** Open `social/briefs/2026-12-31-0930.md`, send its six numbered prompts to ChatGPT and send me the pictures. Until then the video is built from our own photos.
-- ⬜ **NEW, URGENT: pay the ElevenLabs invoice (25 Dec 2026; checked again at 00:01 on 28 Dec, still refusing).**
+- ✅ **NEW, URGENT: pay the ElevenLabs invoice (25 Dec 2026; checked again at 00:01 on 28 Dec, still refusing).**
   Every FTM video is spoken by Jon through ElevenLabs, and the account answers every request with "Your
   subscription has a failed or incomplete payment. Complete the latest invoice to continue usage." So NO video
   with a voice can be made at all. What that has cost, exactly: the last video went out on 25 December, and
@@ -22,7 +24,7 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
   15:30 and 20:30 on Instagram and Facebook. Monday's 09:30 script and its six image prompts are written and
   waiting. Go to elevenlabs.io, Billing, and pay the open invoice; tell me when it is done and I build and
   schedule the videos within the hour.
-- ⬜ **NEW: top up the Runway credits (24 Dec 2026).** Two credits are left, so tomorrow's three videos were
+- ✅ **NEW: top up the Runway credits (24 Dec 2026).** Two credits are left, so tomorrow's three videos were
   built with our own animation over your earlier ChatGPT photos. They are good, but no new moving shot can be
   made until the developer credits are topped up: runway.com, Settings, Billing.
 - ⬜ **Six ChatGPT images for the 09:30 video (25 Dec 2026).** The brief is `social/briefs/2026-12-26-0930.md` - send its six numbered image prompts to ChatGPT and send me the pictures. Saturday, one man in a small flat, night then morning, 9:16, no text or logos. Yesterday's set never arrived, so that video was not built; these are for tomorrow.
@@ -83,9 +85,9 @@ Group 2 is that finished work. Tick an item only when the owner says it is done.
   The full recipe is in docs/sales-log.md under 13 December.
 - ⬜ **Switch TikTok to a Business account** if it is still Personal (Settings > Account > Switch to Business). Ads
   Manager will not run a campaign from a personal account, and we get no retention data on personal either.
-- ⬜ **Runway USD 10** - you said you are paying it now. Tell me when it lands and I make the 39 December pictures
+- ✅ **Runway USD 10** - you said you are paying it now. Tell me when it lands and I make the 39 December pictures
   myself (2 credits left; a picture costs 8).
-- ⬜ **ElevenLabs: no new key needed.** The key is connected and making every video. One checkbox is missing, and
+- ✅ **ElevenLabs: no new key needed.** The key is connected and making every video. One checkbox is missing, and
   only so that I can read the quota myself: elevenlabs.io > your photo > API Keys > the FTM key > Edit > tick
   **user_read** > Save. Skip it if you would rather not; it changes nothing about the videos.
 - ⬜ **Confirm the CFO's surname in the staff console.** You have given me two different spellings of it, and I
@@ -330,7 +332,7 @@ yet that you are happy with them.
   are in `social/briefs/2026-12-28-0930.md`, numbered 1 to 6, the same Lagos man in all six (a market at
   opening time). The video says the inflation headline fell to its lowest in six years while food is still up
   almost 18% - the official NBS November figures, checked against eight reports.
-- ⬜ **Pay ElevenLabs.** This is now costing posts, not just quality: the evening trust-engine video at 18:12
+- ✅ **Pay ElevenLabs.** This is now costing posts, not just quality: the evening trust-engine video at 18:12
   did not go out on 25, 26 or 27 December, because every one of our videos needs Jon's voice and the account
   answers "payment required". The stories still go out (they carry no voice). Nothing else unblocks this.
 - ✅ **Tomorrow's five stories are scheduled (27 December, evening).** 08:00, 10:30, 12:00, 15:30 and 20:30 on
@@ -345,7 +347,7 @@ yet that you are happy with them.
   during the restart fails. Pause with "close open trades" closes her positions.
 - ⬜ Hosting: decide between Hetzner (or a cloud) with a second provider as fallback, versus the friend's own server
   (4,000-8,000). Recommendation written in the reply of 29 December: no own hardware; redundancy is what prevents a repeat.
-- ⬜ ElevenLabs invoice (elevenlabs.io > Billing). Until then the offline voice (Michael) reads every video; the 29 Dec 18:12 post is the first.
+- ✅ ElevenLabs invoice (elevenlabs.io > Billing). Until then the offline voice (Michael) reads every video; the 29 Dec 18:12 post is the first.
 - ✅ TikTok switched to a Business account, no violation notice (29 Dec, the owner's wife).
 - ✅ TikTok in Metricool still posts after the switch (18:12 video published to TikTok, 29 Dec); reconnect only if a post fails: https://app.metricool.com/brands/connections?blogId=8233028
 - ✅ Phone wording standing order recorded in CLAUDE.md; trust engine drop-down live (29 Dec).
