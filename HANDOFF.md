@@ -2851,3 +2851,12 @@ post per network per slot rule and land at a minute the rules reserve - so nothi
 
 This is not a code fault and there is nothing to fix in the repository. It is one unpaid invoice. It is on the
 owner's list twice now, with the cost named: three evening posts lost so far.
+
+## 1 January 2027: hero order and the busy strip on phones
+- Owner: "Make this the photo that comes first" (the farm: nurse, doctor, farmer) "and this last" (the city: pilot). The
+  FILES were swapped, not the markup: hero-bg-1(.webp, -m.webp) is now the farm photo and hero-bg-5 the city photo
+  (`?v=2` on both), so every test that names hero-bg-1 as "the first photo" still holds. The faces/1-10.webp crops
+  noted on 18 Nov were cut before the swap (faces 1-3 came from the city photo, 9-10 from the farm photo).
+- Owner: "Remove this from mobile view" (the three bullets "Every trade on our website · Every year in profit
+  (backtest) · 24/7, nothing to install"): `.busy-strip{display:none}` at 820 px and under; laptop unchanged.
+  busy-hero.js asserts shown on a laptop, hidden on a phone.

@@ -1238,7 +1238,7 @@ body.op-lock{overflow:hidden}
 <div class="shell-tape st-l" aria-hidden="true" data-no-i18n><span><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i></span></div>
 <div class="shell-tape st-r" aria-hidden="true" data-no-i18n><span><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i><i>XAUUSD</i><i>BTCUSD</i><i>USDJPY</i><i>NDX100</i><i>HK50</i><i>BOOM1000</i></span></div>
 <section class="hero">
-  <div class="hero-bg"></div><div class="hero-photo" aria-hidden="true"><picture><source media="(max-width:600px)" srcset="/hero-bg-1-m.webp?v=1"><img src="/hero-bg-1.webp?v=1" alt="" width="1920" height="1081" fetchpriority="high" decoding="async"></picture><img class="hp-alt" alt="" data-src="/hero-bg-2.webp?v=1" decoding="async"><img class="hp-alt" alt="" data-src="/hero-bg-3.webp?v=1" decoding="async"><img class="hp-alt" alt="" data-src="/hero-bg-4.webp?v=1" decoding="async"><img class="hp-alt" alt="" data-src="/hero-bg-5.webp?v=1" decoding="async"></div><div class="hero-veil"><div class="hero-veil"><div class="hero-code" aria-hidden="true" data-no-i18n></div><script>
+  <div class="hero-bg"></div><div class="hero-photo" aria-hidden="true"><picture><source media="(max-width:600px)" srcset="/hero-bg-1-m.webp?v=2"><img src="/hero-bg-1.webp?v=2" alt="" width="1920" height="1081" fetchpriority="high" decoding="async"></picture><img class="hp-alt" alt="" data-src="/hero-bg-2.webp?v=1" decoding="async"><img class="hp-alt" alt="" data-src="/hero-bg-3.webp?v=1" decoding="async"><img class="hp-alt" alt="" data-src="/hero-bg-4.webp?v=1" decoding="async"><img class="hp-alt" alt="" data-src="/hero-bg-5.webp?v=2" decoding="async"></div><div class="hero-veil"><div class="hero-veil"><div class="hero-code" aria-hidden="true" data-no-i18n></div><script>
 (function(){
   var box=document.querySelector('.hero-code'); if(!box) return;
   var L=['<b>def</b> ftm_machine(market, profile):','    trend  = ema(close, 21) - ema(close, 55)','    vol    = atr(14)','    size   = balance * profile.risk / (vol * 1.5)','    <b>if</b> trend > 0 <b>and</b> spread < max_spread:','        open(BUY, size, sl=close - vol*1.5)','    <b>elif</b> trend < 0:','        open(SELL, size, sl=close + vol*1.5)','    trail_stop(positions, vol * 0.8)','','<b>for</b> m <b>in</b> [XAUUSD, BTCUSD, NDX100, USDJPY, HK50]:','    result = backtest(m, 2020, 2026)','    equity.compound(result)','','risk.check(drawdown_limit=0.30)','signal = model.predict(features[-120:])','copy_to(subscribers, signal)',''];
@@ -4121,7 +4121,7 @@ html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{o
     .busy-img{position:relative;aspect-ratio:1/.921}
     .busy-stage{width:166.7%;left:auto;right:0;top:0;translate:none}
     .bs-fade{display:none}
-    .busy-strip{position:relative;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 20px;font-size:15px}
+    .busy-strip{display:none}
     .busy-band::before{display:none}
     .busy-txt{padding-block:26px 34px}
     .busy-txt h2{font-size:clamp(22px,6.6vw,28px);max-width:none}

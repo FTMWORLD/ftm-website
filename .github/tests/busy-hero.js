@@ -19,6 +19,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       const loaded=[...document.querySelectorAll('.busy-stage img')].every(i=>i.complete&&i.naturalWidth>0);
       const pW=R(q('.busy-txt p')).width, tW=R(q('.busy-txt')).width;
       const strip=[...document.querySelectorAll('.busy-strip li')].map(li=>li.textContent.trim());
+      const stripShown=getComputedStyle(q('.busy-strip')).display!=='none';
       const stats=getComputedStyle(q('.stats-marquee'));
       const nums=[...document.querySelectorAll('#how .how-steps li')].map(li=>{ const c=getComputedStyle(li,'::before'); return {fs:parseFloat(c.fontSize), color:c.color}; });
       const titles=[...document.querySelectorAll('#how .how-steps li > b')].map(t=>({t:t.textContent.trim(), lines:Math.round(R(t).height/parseFloat(getComputedStyle(t).lineHeight)), fw:getComputedStyle(t).fontWeight}));
@@ -28,7 +29,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       return {go, cols, goLine:cols===1||rows.every(r=>Math.max(...r)-Math.min(...r)<=1), il, loaded, video:!!q('.busy-band video'), photoMatch:Math.abs(ph.width-st.width)<1.5&&Math.abs(ph.left-st.left)<1.5,
         ladyOnPhoto:Math.abs(la.left-(st.left+st.width*926/1600))<2&&Math.abs(la.width-st.width*674/1600)<2&&Math.abs(la.top-(st.top+st.height*17/885))<2,
         phoneShown:vis.r-vis.l>Math.min(60,img.width*0.12)&&frameT>=img.top-1&&frameB<=img.bottom+1,
-        clearOfText:innerWidth<=820||txt.every(t=>t.right<=frameL+2), tr:Math.round(Math.max(...txt.map(t=>t.right))), fl:Math.round(frameL), strip, pFull:innerWidth>820||pW>tW*0.8, wide:document.documentElement.scrollWidth>innerWidth+1,
+        clearOfText:innerWidth<=820||txt.every(t=>t.right<=frameL+2), tr:Math.round(Math.max(...txt.map(t=>t.right))), fl:Math.round(frameL), strip, stripShown, pFull:innerWidth>820||pW>tW*0.8, wide:document.documentElement.scrollWidth>innerWidth+1,
         stats:{bg:stats.backgroundColor, sh:stats.boxShadow}, nums, titles, w:innerWidth};
     });
     const L=w+'px: ';
@@ -36,7 +37,8 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
     ok(r.photoMatch && r.ladyOnPhoto, L+'the lady sits exactly on her place in the photo, in front of the phone');
     ok(r.phoneShown, L+'the FTM phone is on screen beside her');
     ok(r.clearOfText, L+'the heading, line and button stay clear of the phone (text ends '+r.tr+', phone starts '+r.fl+')');
-    ok(r.strip.length===3 && /Every trade/.test(r.strip[0]), L+'the navy strip shows its three facts ('+r.strip.join(' · ')+')');
+    ok(r.strip.length===3 && /Every trade/.test(r.strip[0]), L+'the navy strip keeps its three facts ('+r.strip.join(' · ')+')');
+    ok(r.stripShown===(w>820), L+(w>820?'the navy strip is shown on a laptop':'the navy strip is hidden on a phone (owner 1 Jan 2027)'));
     ok((r.stats.bg==='rgba(0, 0, 0, 0)'||r.stats.bg==='transparent') && r.stats.sh==='none', L+'Vision 2030 figures have no white box ('+JSON.stringify(r.stats)+')');
     ok(r.nums.length===3 && r.nums.every(n=>n.fs<=60 && /rgb\(21, 42, 122\)/.test(n.color)), L+'How it works numbers are small and blue ('+JSON.stringify(r.nums[0])+')');
     ok(r.titles.map(t=>t.t).join('|')==='Subscribe|Link trading account|FTM starts trading' && r.titles.every(t=>t.lines===1 && +t.fw>=800), L+'How it works titles are short, bold and on one line ('+JSON.stringify(r.titles.map(t=>t.lines))+')');
