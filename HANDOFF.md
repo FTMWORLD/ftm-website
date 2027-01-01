@@ -2874,3 +2874,17 @@ owner's list twice now, with the cost named: three evening posts lost so far.
 - Test: `.github/tests/phone-home.js` measures all of it: at most 36 words of prose on any section's first phone screen
   outside a drop-down, what folds and opens, what is hidden, the eyebrow above the media, the rows. The ceiling is the
   rule for every future section on the home page.
+
+## 1 January 2027, night: the owner's second look from home
+- Live line: all-time only (`j.all`), never a month figure; the line stays hidden until the day cache carries `all`
+  (the cache rebuilds within its hour TTL after a deploy). Test live-proof.js.
+- Trust points on phones and tablets (≤1023): `.td-grid{display:contents}` inside a flex column, the three cards
+  joined into one box (td-p1 top corners, td-p3 bottom corners), headings `clamp(13px,4.5vw,18px)` on one line.
+- Company figures on ≤1023: no white box, 56 px above, and a JavaScript roll (`.stats-track.st-roll`): six items
+  positioned absolutely, moving left to right, scale 0.78 to 1.28 by distance from the centre, paused off-screen and
+  under prefers-reduced-motion. Tests measure `offsetTop` when the roll is on.
+- Busy band button right-aligned on phones; the Performance head right-aligned and 28 px higher on phones.
+- The sticky Activate FTM MACHINE button is removed on a device that holds `ftm_customer`, `ftm_pk_id` or a
+  Supabase auth token in localStorage (phone-home.js).
+- Saturday 2 January posts scheduled (Metricool 498439953, 498439981, 498440021, 498440050; stories 498440083,
+  498440107, 498440139, 498440203, 498440242). Growth note: social/plan/growth-2027.md.

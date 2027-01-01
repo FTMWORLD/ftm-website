@@ -21,7 +21,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       const vis=e=>{ if(!e) return false; const r=e.getBoundingClientRect(),c=getComputedStyle(e); return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'; };
       const box=document.querySelector('.stats-marquee'), mq=box.querySelector('.marquee');
       const stats=[...box.querySelectorAll('.stats-track .stat:not([aria-hidden])')].map(e=>{ const b=e.querySelector('b'), r=b.getBoundingClientRect(); return {
-        fig:b.textContent.trim(), top:Math.round(r.top), fs:parseFloat(getComputedStyle(b).fontSize), shown:vis(b)&&vis(e.querySelector('span')),
+        fig:b.textContent.trim(), top:document.querySelector('.stats-track.st-roll')?e.offsetTop:Math.round(r.top), fs:parseFloat(getComputedStyle(b).fontSize), shown:vis(b)&&vis(e.querySelector('span')),
         inside:r.left>=-1&&r.right<=innerWidth+1&&e.getBoundingClientRect().right<=innerWidth+1, fits:e.scrollWidth<=e.clientWidth+2,
         anim:getComputedStyle(e).animationName }; });
       const v=box.querySelector('.stats-vision');

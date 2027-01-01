@@ -55,13 +55,15 @@ const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin'
   }
 
   // a month in profit: the figures show, straight from the engine
+  // owner 1 January 2027, night: "put the percentage we have all time ... Do not do last month or this month in that
+  // particular place": a month figure alone shows nothing; only the all-time figure is ever shown
   let g = await open({ mtd: 6.42 });
   ok(!g.missing, 'the live proof line is in the page');
-  ok(g.hidden === false, 'a month in profit: the line is shown (' + g.text + ')');
-  ok(FIRST ? /last month/i.test(g.text) && !/this month/i.test(g.text) : /this month/i.test(g.text), (FIRST ? 'the 1st of the month: the figure is named as last month\'s' : 'the figure is named as this month\'s') + ' (' + g.text + ')');
+  ok(g.hidden === true, 'a month figure alone: the line stays hidden, the month is never shown there (' + g.text + ')');
+  g = await open({ mtd: 6.42, all: { pct: 41.3, n: 1203 } });
   {
-  ok(g.pct === '+6.42%', 'the month figure is the engine mtd, not a calculation of ours (' + g.pct + ')');
-  ok(g.n === '47', 'the trade count is the month\'s own trades (' + g.n + ')');
+  ok(g.pct === '+41.30%', 'the figure is the engine\'s all-time %, not a calculation of ours (' + g.pct + ')');
+  ok(g.n === '1,203', 'the trade count is every trade since the start (' + g.n + ')');
   ok(/trading now/i.test(g.text), 'it says FTM MACHINE is trading now');
   ok(g.link === '/performance.html', 'it opens the public record');
   ok(g.left >= 0 && g.right <= g.w, 'phone: it stays inside the screen');
@@ -75,7 +77,7 @@ const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin'
   ok(g.n === '1,203', 'all time: the trade count is every trade since the start (' + g.n + ')');
   ok(/all time/i.test(g.text) && !/this month|last month/i.test(g.text), 'the line says All time (' + g.text + ')');
   g = await open({ mtd: 6.42, all: { pct: -3.1, n: 900 } });
-  ok(g.hidden === false && g.pct === '+6.42%' && !/all time/i.test(g.text), 'all time not in profit: the month figure stands in, never a minus (' + g.text + ')');
+  ok(g.hidden === false && g.pct === '-3.10%' && /all time/i.test(g.text), 'all time not in profit: the true all-time figure is shown, never the month (' + g.text + ')');
 
   // the engine has sent no month figure: nothing is shown rather than a guess
   g = await open({ mtd: null });
@@ -91,11 +93,11 @@ const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin'
   ok(g.errs.length === 0, 'the failure is silent, with no script error');
 
   // one request for the day, not two: the alerts reuse it
-  g = await open({ mtd: 6.42 });
+  g = await open({ mtd: 6.42, all: { pct: 41.3, n: 1203 } });
   ok(g.calls <= 2, 'the page asks for each day once (' + g.calls + ' calls)');
 
   // laptop
-  g = await open({ mtd: 6.42 }, { viewport: { width: 1280, height: 900 }, isMobile: false, hasTouch: false });
+  g = await open({ mtd: 6.42, all: { pct: 41.3, n: 1203 } }, { viewport: { width: 1280, height: 900 }, isMobile: false, hasTouch: false });
   ok(g.hidden === false && g.left >= 0 && g.right <= g.w, 'laptop: the line is shown and fits');
 
   await browser.close();

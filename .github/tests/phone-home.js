@@ -50,10 +50,22 @@ const MAX=36; // words of prose a section may show on its first phone screen out
     // 5. one row: chips and figures
     if(phone){
       const rows=await p.evaluate(()=>{ const tops=s=>[...document.querySelectorAll(s)].filter(e=>e.getBoundingClientRect().width>0).map(e=>Math.round(e.getBoundingClientRect().top)); const one=a=>a.length>0&&Math.max(...a)-Math.min(...a)<=2;
-        const chips=tops('.auto-chips li'), stats=tops('.stats-track .stat:not([aria-hidden="true"]) b'); return {chips:one(chips)&&chips.length===3,stats:one(stats)&&stats.length===3,chipsW:[...document.querySelectorAll('.auto-chips li')].every(e=>e.scrollWidth<=e.clientWidth+1)}; });
+        const chips=tops('.auto-chips li'), roll=!!document.querySelector('.stats-track.st-roll'), stats=roll?[...document.querySelectorAll('.stats-track .stat')].slice(0,3).map(e=>e.offsetTop):tops('.stats-track .stat:not([aria-hidden="true"]) b'); return {chips:one(chips)&&chips.length===3,stats:one(stats)&&stats.length===3,chipsW:[...document.querySelectorAll('.auto-chips li')].every(e=>e.scrollWidth<=e.clientWidth+1)}; });
       ok(rows.chips,L+'the three Auto Trading chips sit on one row'); ok(rows.stats,L+'the three company figures sit on one row'); ok(rows.chipsW,L+'no chip cuts its words');
     }
     ok(!errs.length,L+'no page errors '+errs.join(' | ')); await c.close();
+  }
+  // owner 1 January 2027, night: the sticky Activate button never shows on a device that already has an FTM account
+  {
+    const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}); const p=await c.newPage();
+    await p.addInitScript(()=>{ try{ localStorage.setItem('ftm_customer','1'); }catch(e){} });
+    await p.goto(BASE+'/'); await p.waitForTimeout(600); await p.evaluate(()=>scrollTo(0,innerHeight*2)); await p.waitForTimeout(500);
+    ok(await p.evaluate(()=>!document.getElementById('mCta')&&!document.getElementById('mCtaBar')),'a device with an FTM account: the sticky Activate FTM MACHINE button is not on the page');
+    await c.close();
+    const c2=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}); const p2=await c2.newPage();
+    await p2.goto(BASE+'/'); await p2.waitForTimeout(600); await p2.evaluate(()=>scrollTo(0,innerHeight*2)); await p2.waitForTimeout(600);
+    ok(await p2.evaluate(()=>{ const e=document.getElementById('mCta'); return !!e&&e.classList.contains('on'); }),'a new visitor: the sticky button is there after the first screen');
+    await c2.close();
   }
   await b.close(); console.log(fails?fails+' BROKEN':'PHONE HOME OK'); process.exit(fails?1:0);
 })().catch(e=>{ console.error(e); process.exit(1); });
