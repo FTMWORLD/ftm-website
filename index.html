@@ -5322,16 +5322,17 @@ body.op-lock{overflow:hidden}
   var W=window;
   if(!W.FTM_DAY){ var m={}; W.FTM_DAY=function(d){ if(!m[d]) m[d]=fetch('/api/v1/community?dayresult='+d).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); return m[d]; }; }
   function ymd(t){ return new Date(t).toLocaleDateString('en-CA',{timeZone:'Europe/Berlin'}); }
-  var L=W.FTM_LOCALE||undefined, now=ymd(Date.now()), back=ymd(Date.now()-864e5);
-  if(now.slice(0,7)!==back.slice(0,7)) return;
+  var L=W.FTM_LOCALE||undefined, now=ymd(Date.now()), back=ymd(Date.now()-864e5), mon=back.slice(0,7), first=now.slice(0,7)!==mon;
+  var tr=function(x){ return (W.I18NE&&I18NE.t)?I18NE.t(x):x; };
   W.FTM_DAY(back).then(function(j){
     if(!j||!j.ok||typeof j.mtd!=='number'||!(j.mtd>0)) return;
-    if(String(j.date||'').slice(0,7)!==now.slice(0,7)) return;
+    if(String(j.date||'').slice(0,7)!==mon) return;
     var cal=j.cal||[], n=0, i;
-    for(i=0;i<cal.length;i++){ if(String(cal[i].date||'').slice(0,7)===now.slice(0,7)) n+=(cal[i].n||0); }
+    for(i=0;i<cal.length;i++){ if(String(cal[i].date||'').slice(0,7)===mon) n+=(cal[i].n||0); }
     if(!n) return;
-    var a1=document.getElementById('tNowPct'), a2=document.getElementById('tNowN');
+    var a1=document.getElementById('tNowPct'), a2=document.getElementById('tNowN'), lab=el.querySelector('.tnow-fig i');
     if(!a1||!a2) return;
+    if(first&&lab) lab.textContent=tr('Last month');
     a1.textContent='+'+j.mtd.toFixed(2)+'%';
     a2.textContent=n.toLocaleString(L);
     el.hidden=false;

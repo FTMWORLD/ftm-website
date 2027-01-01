@@ -13,6 +13,20 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 1 January 2027, 10:00 - the first day of a month is when the live line was blank
+
+What: the live proof line under the hero ("FTM MACHINE is trading now · +2.28% This month · 181 trades · Open the
+record") reads yesterday's day card and showed nothing at all on the 1st of every month, because yesterday belonged
+to last month. The first day of a month is exactly when a whole closed month is the strongest true figure we have,
+and it is the day the December results video sends people to the site. Now on the 1st the line shows last month's
+closed result with the label "Last month" (already in all 49 dictionaries; German phone checked: "LETZTER MONAT"),
+and from the 2nd it is "This month" as before. Same rule as always: engine figure, in profit only, never typed.
+
+Why: a first-time visitor on 1 January found the band under the hero without its one live number.
+
+How measured: live-proof.js (phone 390 and laptop 1280, the 1st and every other day); screenshots of the line in
+German and English with a mocked 31 December card; run-ci.sh 0 failed before the push.
+
 ## 1 January 2027, 02:00 - the first red run of the year, at its root
 
 What: the Client area buttons job went red on the first run after midnight. Three tests had their fixtures pinned to

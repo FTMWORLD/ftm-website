@@ -9,16 +9,17 @@ const CAL = [
   { date: '2026-12-03', pct: 3.64, n: 10 }, { date: '2026-12-04', pct: 3.04, n: 18 },
   { date: '2026-12-19', pct: 1.2, n: 5 }
 ];
-// the strip reads yesterday's card, so the test answers with a card dated in the browser's own current month
+// the strip reads yesterday's card (Berlin), so the test answers with a card dated in yesterday's month: the current month on
+// every day but the 1st, when yesterday's month is last month and the line says so
+const YM = new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' }).slice(0, 7);
 function answer(extra) {
-  const now = new Date(), y = now.getUTCFullYear(), m = String(now.getUTCMonth() + 1).padStart(2, '0');
-  const cal = CAL.map((c, i) => ({ date: y + '-' + m + '-' + String(i + 1).padStart(2, '0'), pct: c.pct, n: c.n }));
-  const o = Object.assign({ ok: true, date: y + '-' + m + '-05', pct: 0, trades: 1, balance: 1, cal, rows: [] }, extra);
+  const cal = CAL.map((c, i) => ({ date: YM + '-' + String(i + 1).padStart(2, '0'), pct: c.pct, n: c.n }));
+  const o = Object.assign({ ok: true, date: YM + '-05', pct: 0, trades: 1, balance: 1, cal, rows: [] }, extra);
   return JSON.stringify(o);
 }
 
-// On the 1st of a month yesterday's card belongs to LAST month, and the page shows nothing rather than last month's figure as
-// this month's: on that day the line must stay hidden whatever the engine sends (it broke on 1 January 2027).
+// On the 1st of a month yesterday's card is LAST month's closed result, and the line says "Last month" instead of "This month"
+// (1 January 2027: the first day of a month is exactly when a whole month's figure is at its strongest, and the line used to vanish).
 const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' }).slice(8) === '01';
 
 (async () => {
@@ -56,9 +57,9 @@ const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin'
   // a month in profit: the figures show, straight from the engine
   let g = await open({ mtd: 6.42 });
   ok(!g.missing, 'the live proof line is in the page');
-  if (FIRST) ok(g.hidden === true, 'the 1st of the month: yesterday is last month, so the line stays hidden (' + g.text + ')');
-  else {
   ok(g.hidden === false, 'a month in profit: the line is shown (' + g.text + ')');
+  ok(FIRST ? /last month/i.test(g.text) && !/this month/i.test(g.text) : /this month/i.test(g.text), (FIRST ? 'the 1st of the month: the figure is named as last month\'s' : 'the figure is named as this month\'s') + ' (' + g.text + ')');
+  {
   ok(g.pct === '+6.42%', 'the month figure is the engine mtd, not a calculation of ours (' + g.pct + ')');
   ok(g.n === '47', 'the trade count is the month\'s own trades (' + g.n + ')');
   ok(/trading now/i.test(g.text), 'it says FTM MACHINE is trading now');
@@ -86,8 +87,7 @@ const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin'
 
   // laptop
   g = await open({ mtd: 6.42 }, { viewport: { width: 1280, height: 900 }, isMobile: false, hasTouch: false });
-  if (FIRST) ok(g.hidden === true, 'laptop, the 1st of the month: the line stays hidden');
-  else ok(g.hidden === false && g.left >= 0 && g.right <= g.w, 'laptop: the line is shown and fits');
+  ok(g.hidden === false && g.left >= 0 && g.right <= g.w, 'laptop: the line is shown and fits');
 
   await browser.close();
   console.log(bad ? 'FAILED: ' + bad : 'LIVE PROOF OK');
