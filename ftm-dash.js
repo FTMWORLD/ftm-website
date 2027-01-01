@@ -5,6 +5,10 @@
   function money(n,dp){ var c=F.data&&F.data.account&&F.data.account.currency; return F.moneyIn?F.moneyIn(n,dp==null?2:dp,c):String(n); }
   F.fmtSgn=function(n,dp){ return sgn(n,dp); };
   function sgn(n,dp){ n=+n; dp=dp||0; var r=+n.toFixed(dp); if(r===0 && n!==0 && dp<2){ dp=2; r=+n.toFixed(2); } return (r>0?'+':(r<0?'-':''))+money(Math.abs(r),dp); }
+  function sgnShort(n){ n=+n; var c=F.data&&F.data.account&&F.data.account.currency, d=F.dispCcy||c, v=n;
+    if(c&&d&&d!==c&&F.fx&&F.fx[c]&&F.fx[d]) v=n/F.fx[c]*F.fx[d];
+    var A=Math.abs(v); if(!(A>=1e6)||!F.moneyIn) return sgn(n,2);
+    var sc=A>=1e9?[1e9,'B']:[1e6,'M'], q=A/sc[0]; return (v>0?'+':(v<0?'-':''))+F.moneyIn(q,q>=100?0:1,d)+sc[1]; }
   function pnl(){
     var box=$('dxPnl'), card=$('ppCard'); if(!box||!card) return;
     var d=F.data||{}, va=F.viewedAccount&&F.viewedAccount();
@@ -80,7 +84,7 @@
     var born=(m.anchor>0.005)?-Infinity:((m.curve&&m.curve.length>1)?m.curve[1].t:Infinity);
     F._fsCells=cells; setTimeout(function(){ if(F.fitStats) F.fitStats(); },0);
     var chev='<i class="fs-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i>';
-    box.innerHTML=cells.map(function(c,i){ var g=c.g, k=g.pct>0?'up':(g.pct<0?'dn':''); if(c.gate!=null && c.gate<=born) return '<div class="fs-c fs-off"><span>'+tr(c.l)+'</span><b>—</b><small>—</small></div>'; return '<button type="button" class="fs-c" data-fs="'+i+'"><span>'+tr(c.l)+'</span><b class="'+k+'">'+(g.pct>0?'+':'')+g.pct.toFixed(2)+'%</b><small>'+(c.sub?c.sub:sgn(g.pl,2))+'</small>'+chev+'</button>'; }).join('');
+    box.innerHTML=cells.map(function(c,i){ var g=c.g, k=g.pct>0?'up':(g.pct<0?'dn':''); if(c.gate!=null && c.gate<=born) return '<div class="fs-c fs-off"><span>'+tr(c.l)+'</span><b>—</b><small>—</small></div>'; return '<button type="button" class="fs-c" data-fs="'+i+'"><span>'+tr(c.l)+'</span><b class="'+k+'">'+(g.pct>0?'+':'')+g.pct.toFixed(2)+'%</b><small>'+(c.sub?c.sub:sgnShort(g.pl))+'</small>'+chev+'</button>'; }).join('');
     card.hidden=false;
   }
   function fsPop(c){

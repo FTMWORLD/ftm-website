@@ -1,9 +1,12 @@
 // Owner 1 Dec 2026: every client-area box has a period drop-down (all time, today, this week, last week, this month, last month, this year,
-// last year). The fixture's 11 trades close 4-8 Nov 2026: last month / last year / all time show them, other periods show none.
+// last year). The fixture's 11 trades close on the 4th to the 8th of LAST MONTH (dated from the clock, so the test survives every
+// month and year turn; it broke on 1 January 2027 when it was pinned to November 2026): last month, all time and the year that holds
+// last month show them, the other periods show none.
 // Laptop, phone, small phone. Run: node .github/tests/period-boxes.js (site on :8765)
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const {chromium}=(()=>{try{return require('playwright');}catch(e){return require('/opt/node-tools/node_modules/playwright');}})();const fs=require('fs');
-const H=36e5, t0=Date.UTC(2026,10,4,11,7);
+const H=36e5, NOW=new Date(), t0=Date.UTC(NOW.getUTCFullYear(),NOW.getUTCMonth()-1,4,11,7);
+const FY=new Date(t0).getUTCFullYear()===NOW.getUTCFullYear()?'year':'lyear', OY=FY==='year'?'lyear':'year'; // the year period that holds the fixture, and the other one
 const tr=[[+2,'XAUUSD','BUY',1.0,850.20,-7,0],[+5,'XAUUSD','SELL',1.0,1210.55,-7,-3.2],[+20,'XAUUSD','BUY',1.0,-640.10,-7,0],[+30,'US500','BUY',2.0,980.30,-6,-1.1],[+38,'XAUUSD','SELL',1.0,190.00,-7,0],
  [+44,'XAUUSD','BUY',1.5,-2950.40,-10.5,-4.0],[+50,'US500','SELL',2.0,-3120.75,-6,0],[+60,'XAUUSD','BUY',1.0,-2105.00,-7,-2.5],[+75,'XAUUSD','SELL',1.0,1876.20,-7,0],[+90,'BTCUSD','BUY',0.5,2450.00,-5,0],[+100,'XAUUSD','BUY',1.0,920.40,-7,-1.8]];
 const hist=[{type:'BALANCE',entry:'IN',time:new Date(t0).toISOString(),profit:100000,net:100000}];const copies=[];let bal=100000,peak=100000,maxdd=0,pl=0;
@@ -50,11 +53,11 @@ ok(kl.y===(pl/1000>=0?'+':'-')+Math.abs(pl/1000).toFixed(2)+'%'&&kl.dd==='-'+max
 await p.selectOption('select[data-pd="kgain"]','year'); await p.selectOption('select[data-pd="kdd"]','all');
 if(process.env.SHOT_DIR) await p.locator('.kp-grid').screenshot({path:process.env.SHOT_DIR+'/kp-'+label.replace(/ /g,'_')+'.png',timeout:3000}).catch(()=>{});
 ok(await p.evaluate(()=>[...document.querySelectorAll('.kp-grid .app-tile')].every(t=>t.scrollWidth<=t.clientWidth+1)),'['+label+'] the tiles keep their shape with the drop-down');
-const ly=await pick('year'); ok(ly.cnt===String(tr.length),'['+label+'] This year holds the fixture trades');
+const ly=await pick(FY); ok(ly.cnt===String(tr.length),'['+label+'] The year of the fixture month ('+FY+') holds the fixture trades');
 await p.reload({waitUntil:'load'}); await p.waitForFunction(()=>window.FTM&&typeof FTM.loadLive==='function'&&typeof FTM.openArea==='function',null,{timeout:20000}); await p.waitForTimeout(800);
 await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()});F.session={email:'a@ftm.com',products:['auto'],name:'A'};});
 await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(3000);
-ok(await p.evaluate(()=>document.querySelector('select.pd-sel[data-pd="win"]').value==='year'),'['+label+'] the chosen period is remembered on this device');
+ok(await p.evaluate(fy=>document.querySelector('select.pd-sel[data-pd="win"]').value===fy,FY),'['+label+'] the chosen period is remembered on this device');
 const fit=await p.evaluate(()=>[...document.querySelectorAll('.rg-grid .pd-row')].every(r=>{const a=r.getBoundingClientRect(),s=r.querySelector('select').getBoundingClientRect();return s.right<=a.right+1&&s.left>=a.left-1&&r.scrollWidth<=r.clientWidth+1;}));
 ok(fit,'['+label+'] the drop-down fits inside its box'+(fit?'':' '+JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.rg-grid .pd-row')].map(r=>{const a=r.getBoundingClientRect(),s=r.querySelector('select').getBoundingClientRect();return [Math.round(a.left),Math.round(a.right),Math.round(s.left),Math.round(s.right),r.scrollWidth,r.clientWidth];})))));
 const rk0=await p.evaluate(()=>document.getElementById('rkScore').textContent);
@@ -122,11 +125,11 @@ if(process.env.SHOT_DIR) await p.locator('#mClosedRows').locator('xpath=ancestor
 ok(await p.evaluate(()=>{ const h=document.querySelector('.cl-head'); return h.scrollWidth<=h.clientWidth+1&&[...h.children].filter(x=>x.offsetParent).every(x=>x.getBoundingClientRect().right<=h.getBoundingClientRect().right+1); }),'['+label+'] Recently closed trades: title and drop-downs fit');
 ok(cm0===0&&cl0>0,'['+label+'] Recently closed trades follow the period (this month '+cm0+', last month '+cl0+')'); await setPd('rct','all');
 await p.evaluate(()=>FTM.showView('perf')); await p.waitForTimeout(900);
-for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,'lyear');
+for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,OY);
 const ly2=await p.evaluate(()=>({yp:document.querySelectorAll('#perfYears .perf-row .yr').length,yr:document.querySelectorAll('#pxYears tbody tr td b').length,hm:document.querySelectorAll('#pxHeat .y').length,dd:(document.querySelector('#pxDD tbody td')||{}).textContent}));
-for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,'year');
+for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,FY);
 const ty2=await p.evaluate(()=>({yp:document.querySelectorAll('#perfYears .perf-row .yr').length,dd:(document.querySelector('#pxDD tbody td')||{}).textContent,out:document.querySelectorAll('#pxHeat .pd-out').length}));
-ok(ly2.yp===0&&ly2.dd==='\u2014'&&ty2.yp===1,'['+label+'] Yearly performance, Month by month and Largest drawdowns follow the period (last year '+JSON.stringify(ly2)+', this year '+JSON.stringify(ty2)+')');
+ok(ly2.yp===0&&ly2.dd==='\u2014'&&ty2.yp===1,'['+label+'] Yearly performance, Month by month and Largest drawdowns follow the period ('+OY+' '+JSON.stringify(ly2)+', '+FY+' '+JSON.stringify(ty2)+')');
 for(const k of ['pyp','pyr','pmon','pldd']) await setPd(k,'all');
 const pfit2=await p.evaluate(()=>[...document.querySelectorAll('.pd-row')].filter(r=>r.offsetParent).every(r=>r.scrollWidth<=r.clientWidth+1&&r.getBoundingClientRect().right<=document.documentElement.clientWidth+1));
 ok(pfit2,'['+label+'] every visible drop-down fits');

@@ -4,6 +4,9 @@
 let pw; try{pw=require('playwright');}catch(e){pw=require('/opt/node-tools/node_modules/playwright');}
 const {chromium}=pw; const BASE=process.argv[2]||'http://localhost:8765';
 const D=864e5, now=Date.now();
+// The fixtures close 2 to 8 days ago. In the first days of a year those days belong to LAST year, and "profit this year" is then
+// honestly 0.00% (it broke on 1 January 2027): yrWant(daysAgo, figure) says what the page must show for this year.
+const yrWant=(days,fig)=>new Date(now-days*D).getFullYear()===new Date(now).getFullYear()?fig:'0.00%';
 const hist=[
  {type:'BALANCE',time:new Date(now-9*D).toISOString(),profit:500,net:500},
  {type:'BUY',entry:'IN',position_ref:'A',time:new Date(now-8*D).toISOString(),profit:0,net:-1,symbol:'XAUUSD',volume:0.01},
@@ -50,7 +53,7 @@ const fails=[]; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) 
     const yr=g('mYear'); const all=[...document.querySelectorAll('#dxPnl .pp-t')].map(x=>x.textContent);
     F.redrawAllViews&&F.redrawAllViews(); F.renderPerf&&0;
     return {yr, allTime:all[3]||'', perfTotal:(document.querySelector('#perfYears .perf-cell.ytd b')||{}).textContent||'', pxYear:(()=>{const h=[...document.querySelectorAll('#pxYears thead th')].map(x=>x.textContent.trim()).indexOf('Return');const td=document.querySelectorAll('#pxYears tbody tr:first-child td')[h];return td?td.textContent:'';})()};});
-  ok(/8\.06%/.test(same.yr), label+': profit this year matches the gain (got '+same.yr+')');
+  ok(same.yr.indexOf(yrWant(8,'8.06%'))>=0, label+': profit this year matches the gain, '+yrWant(8,'8.06%')+' (got '+same.yr+')');
   ok(/8\.06%/.test(same.allTime)&&/\+\$23|\+\$22/.test(same.allTime), label+': profit by period, all time = +22.53 and +8.06% (got '+same.allTime+')');
   for(let k=0;k<30&&!/8\.06%/.test(same.pxYear);k++){ await p.waitForTimeout(100); same.pxYear=await p.evaluate(()=>{const h=[...document.querySelectorAll('#pxYears thead th')].map(x=>x.textContent.trim()).indexOf('Return');const td=document.querySelectorAll('#pxYears tbody tr:first-child td')[h];return td?td.textContent:'';}); }
   ok(/8\.06%/.test(same.pxYear), label+': year-by-year return matches (got '+same.pxYear+')');
@@ -136,7 +139,7 @@ const fails=[]; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) 
   await p.waitForTimeout(2500);
   const after=await g(); ok(/102,528\.95/.test(after.high) && /8\.58%/.test(after.dd), 'switch: master shows its own engine figures (got '+after.high+' / '+after.dd+')');
   const yr=await p.evaluate(()=>[document.getElementById('mYear').textContent,document.getElementById('mGain').textContent]);
-  ok(/-6\.27%/.test(yr[0]) && /-6\.27%/.test(yr[1]), 'switch: master profit this year and gain = (93,733.64 - 100,000) / 100,000 = -6.27% (got '+yr.join(' / ')+')');
+  ok(yr[0].indexOf(yrWant(4,'-6.27%'))>=0 && /-6\.27%/.test(yr[1]), 'switch: master profit this year ('+yrWant(4,'-6.27%')+') and gain = (93,733.64 - 100,000) / 100,000 = -6.27% (got '+yr.join(' / ')+')');
   ok(!errs.length, 'switch: no script errors '+(errs[0]||''));
   await p.close();
  }
@@ -157,7 +160,7 @@ const fails=[]; const ok=(c,m)=>{console.log((c?'OK     ':'BROKEN ')+m); if(!c) 
   await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('tok'),signOut:()=>Promise.resolve()});F.session={email:'gap@ftm.com',products:[],name:'Gap'};});
   await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(2500);
   const v=await p.evaluate(()=>{const g=i=>(document.getElementById(i)||{}).textContent||'';return {gain:g('mGain'),year:g('mYear'),net:g('mNet')};});
-  ok(/-5\.15%/.test(v.gain)&&/-5\.15%/.test(v.year), 'balance disagrees: gain and profit this year come from the trade history = -5.15% (got '+v.gain+' / '+v.year+')');
+  ok(/-5\.15%/.test(v.gain)&&v.year.indexOf(yrWant(4,'-5.15%'))>=0, 'balance disagrees: gain and profit this year ('+yrWant(4,'-5.15%')+') come from the trade history = -5.15% (got '+v.gain+' / '+v.year+')');
   ok(/-\$5,154\.34/.test(v.net), 'balance disagrees: net P/L is the engine closed P/L -5,154.34 (got '+v.net+')');
   const iv=await p.evaluate(()=>{const g=i=>(document.getElementById(i)||{}).textContent||'';return {row:g('mInitL')+' '+g('mInit')+' · '+g('mInitD'),hero:g('dxInitL')+' '+g('dxInitV')+' · '+g('dxInitD'),shown:!document.getElementById('dxInit').hidden};});
   ok(/^Initial deposit \$100,000\.00 · /.test(iv.row)&&iv.shown&&iv.hero===iv.row, 'initial deposit: first deposit 100,000.00 with its date, in Capital flows and under the account value (got '+iv.row+' / '+iv.hero+')');

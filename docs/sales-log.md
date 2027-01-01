@@ -13,6 +13,26 @@ and "Updated just now" now sit on one line at every width, the dashboard top is 
 cut off at 1024 px), "Avg day win / loss", and Pause trading / Pause and close / Resume trading each answer on screen.
 Tests: phone-words.js, hero-row.js, pause-told.js.
 
+## 1 January 2027, 02:00 - the first red run of the year, at its root
+
+What: the Client area buttons job went red on the first run after midnight. Three tests had their fixtures pinned to
+November 2026 and read "last month" and "this year" from the clock, so they broke the moment the year turned
+(period-boxes.js, why-card.js) or mocked "a period holds entries" as "the period starts this year" (staff-area.js).
+Two more read the first day of a year or month wrongly: figures.js expected trades of 2 to 8 days ago under "profit this
+year", and live-proof.js expected the hero's month line on the 1st, when yesterday's card is last month's and the page
+rightly shows nothing. The fixtures are now dated from the clock (the 4th of last month), the year period is computed from
+the fixture, the mock answers empty only for a period that ended before today, and the two calendar edges are expected. One real defect came out with it: the staff board's
+sign-up chart counted sign-ups made after the end of a period (last week, last month, last year) because its last
+bucket ran past the period's end; the bucket is now cut at the end. Live figures on the board were right before only
+because nobody had signed up inside the overrun.
+
+The strip of periods on the dashboard (This week, This month, Last month, YTD, 1Y, All time) showed a new face at the
+year turn too: on 1 January the 1Y cell holds every trade, so a naira member's money line read "+₦2,622,498,006.11" in a
+cell 62 px wide on the smallest phone and spilled out of it at the smallest readable size. Money from a million up is now
+written short in that strip (₦2.6B), as the owner's rule says, and the tap on the cell still opens the exact figures.
+
+How measured: the six tests green on 1 January; the full run-ci.sh list before the push.
+
 ## 31 December 2026, night - the year turns in two hours: nothing on the site goes stale (measured, nothing to change)
 
 What: every typed "2026" on the public pages and scripts was read in context before midnight. All of them are

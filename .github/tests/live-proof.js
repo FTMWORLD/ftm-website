@@ -17,6 +17,10 @@ function answer(extra) {
   return JSON.stringify(o);
 }
 
+// On the 1st of a month yesterday's card belongs to LAST month, and the page shows nothing rather than last month's figure as
+// this month's: on that day the line must stay hidden whatever the engine sends (it broke on 1 January 2027).
+const FIRST = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' }).slice(8) === '01';
+
 (async () => {
   const browser = await chromium.launch();
   async function open(extra, vp) {
@@ -52,12 +56,15 @@ function answer(extra) {
   // a month in profit: the figures show, straight from the engine
   let g = await open({ mtd: 6.42 });
   ok(!g.missing, 'the live proof line is in the page');
+  if (FIRST) ok(g.hidden === true, 'the 1st of the month: yesterday is last month, so the line stays hidden (' + g.text + ')');
+  else {
   ok(g.hidden === false, 'a month in profit: the line is shown (' + g.text + ')');
   ok(g.pct === '+6.42%', 'the month figure is the engine mtd, not a calculation of ours (' + g.pct + ')');
   ok(g.n === '47', 'the trade count is the month\'s own trades (' + g.n + ')');
   ok(/trading now/i.test(g.text), 'it says FTM MACHINE is trading now');
   ok(g.link === '/performance.html', 'it opens the public record');
   ok(g.left >= 0 && g.right <= g.w, 'phone: it stays inside the screen');
+  }
   ok(g.errs.length === 0, 'no script errors (' + g.errs.join(' | ') + ')');
 
   // the engine has sent no month figure: nothing is shown rather than a guess
@@ -79,7 +86,8 @@ function answer(extra) {
 
   // laptop
   g = await open({ mtd: 6.42 }, { viewport: { width: 1280, height: 900 }, isMobile: false, hasTouch: false });
-  ok(g.hidden === false && g.left >= 0 && g.right <= g.w, 'laptop: the line is shown and fits');
+  if (FIRST) ok(g.hidden === true, 'laptop, the 1st of the month: the line stays hidden');
+  else ok(g.hidden === false && g.left >= 0 && g.right <= g.w, 'laptop: the line is shown and fits');
 
   await browser.close();
   console.log(bad ? 'FAILED: ' + bad : 'LIVE PROOF OK');

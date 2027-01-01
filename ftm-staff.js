@@ -132,7 +132,7 @@
     var span=Math.max(t1-t0,864e5), st=span<=62*864e5?'d':(span<=420*864e5?'w':'m');
     var B=[], c=new Date(t0); c.setHours(0,0,0,0);
     if(st==='w') c.setDate(c.getDate()-((c.getDay()+6)%7)); if(st==='m') c.setDate(1);
-    while(c.getTime()<t1&&B.length<400){ var a=c.getTime(); if(st==='d') c.setDate(c.getDate()+1); else if(st==='w') c.setDate(c.getDate()+7); else c.setMonth(c.getMonth()+1); B.push({a:a,z:c.getTime(),d:new Date(a).toISOString(),signups:0,st:st}); }
+    while(c.getTime()<t1&&B.length<400){ var a=c.getTime(); if(st==='d') c.setDate(c.getDate()+1); else if(st==='w') c.setDate(c.getDate()+7); else c.setMonth(c.getMonth()+1); B.push({a:a,z:Math.min(c.getTime(),t1),d:new Date(a).toISOString(),signups:0,st:st}); }
     if(!B.length) B.push({a:t0,z:t1,d:new Date(t0).toISOString(),signups:0,st:st});
     var before=0; U.forEach(function(u){ if(u[0]<B[0].a) before++; else B.forEach(function(b){ if(u[0]>=b.a&&u[0]<b.z) b.signups++; }); });
     var run=before; B.forEach(function(b){ run+=b.signups; b.total=run; });

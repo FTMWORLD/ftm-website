@@ -1,9 +1,9 @@
 // Dashboard card "What moved your result" (daily review 1 Dec 2026): the result, the market that added and the one that took away the most
 // (time-weighted), profit days / loss days and the largest closed trade, for the chosen period, checked against an independent count of the
-// fixture's trades (the same 11 trades as period-boxes.js, 4-8 Nov 2026). Laptop, phone, small phone. Run: node .github/tests/why-card.js (site on :8765)
+// fixture's trades (the same 11 trades as period-boxes.js, the 4th to the 8th of last month). Laptop, phone, small phone. Run: node .github/tests/why-card.js (site on :8765)
 let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
 const {chromium}=(()=>{try{return require('playwright');}catch(e){return require('/opt/node-tools/node_modules/playwright');}})();const fs=require('fs');
-const H=36e5, t0=Date.UTC(2026,10,4,11,7);
+const H=36e5, NOW=new Date(), t0=Date.UTC(NOW.getUTCFullYear(),NOW.getUTCMonth()-1,4,11,7); // the 4th of last month, so the test survives every month and year turn
 const tr=[[+2,'XAUUSD','BUY',1.0,850.20,-7,0],[+5,'XAUUSD','SELL',1.0,1210.55,-7,-3.2],[+20,'XAUUSD','BUY',1.0,-640.10,-7,0],[+30,'US500','BUY',2.0,980.30,-6,-1.1],[+38,'XAUUSD','SELL',1.0,190.00,-7,0],
  [+44,'XAUUSD','BUY',1.5,-2950.40,-10.5,-4.0],[+50,'US500','SELL',2.0,-3120.75,-6,0],[+60,'XAUUSD','BUY',1.0,-2105.00,-7,-2.5],[+75,'XAUUSD','SELL',1.0,1876.20,-7,0],[+90,'BTCUSD','BUY',0.5,2450.00,-5,0],[+100,'XAUUSD','BUY',1.0,920.40,-7,-1.8]];
 const hist=[{type:'BALANCE',entry:'IN',time:new Date(t0).toISOString(),profit:100000,net:100000}];const copies=[];let bal=100000,peak=100000,maxdd=0,pl=0;
@@ -32,7 +32,7 @@ await p.evaluate(()=>{const F=window.FTM;F.auth=Object.assign(F.auth||{},{ready:
 await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto')));await p.waitForTimeout(3000);
 
 const card=await p.evaluate(()=>{const c=document.getElementById('whyCard');return c&&!c.hidden?{sel:(c.querySelector('select.pd-sel')||{}).value,txt:c.innerText}:null;});
-ok(card&&card.sel==='month'&&/No closed trades in this period/.test(card.txt),'['+label+'] the card opens on This month and says there are no closed trades yet (fixture trades are in November) '+JSON.stringify(card&&card.sel));
+ok(card&&card.sel==='month'&&/No closed trades in this period/.test(card.txt),'['+label+'] the card opens on This month and says there are no closed trades yet (fixture trades are in last month) '+JSON.stringify(card&&card.sel));
 await p.selectOption('select.pd-sel[data-pd="why"]','lmonth'); await p.waitForTimeout(400);
 // independent count from the fixture: days in the browser's own time zone, markets chained on the balance before each trade
 const exp=await p.evaluate(([tr,t0,H])=>{let bal=100000;const f={},pl={},days={};let big=null;
