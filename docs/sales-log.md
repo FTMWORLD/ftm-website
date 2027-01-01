@@ -2,6 +2,23 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 1 January 2027, 14:00 - one wording for one path: Open the record
+
+What: the home page offered the trade record under three names: "View performance record" (the hero's performance
+card and the performance section), "Open performance" (the how-it-works step and the compound card) and "Open the
+record" (the live line under the hero). Deriv, studied this morning, repeats one call to action in one wording seven
+times on its homepage, and a visitor learns the path once. Now every button that opens the trust engine says "Open the
+record", on the home page and in the client area's shares card; "Create your account" was already the one wording for
+the account path. No new translation: the wording was already in all 49 dictionaries.
+
+Why: a first-time visitor should recognise the two paths (the record, the account) by their words alone, on every
+screen, without reading the sentence around the button.
+
+How measured: words.js, touch-targets.js, aligned-buttons.js, phone-lines.js, first-paint.js; the 80 inline scripts
+parse; the translation checker at 0 missing; the full run-ci.sh list before the push. Next in the same line: one
+wording for the plan path ("Activate FTM MACHINE" in three places, "Take a plan" in one), which touches six tests and
+the chat, so it gets its own run.
+
 ## 29 December 2026, evening - the trust engine on a phone: one line instead of four screens of choices
 
 Owner's words the same afternoon: "especially in the trust engine ... you have to scroll 4 times" before a figure. Measured on a 390 px
