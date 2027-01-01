@@ -1003,3 +1003,34 @@ dictionary already carried, including the session line the API itself throws.
 
 Guard: .github/tests/kyc-refusal.js - 14 broken on the old code, all passed on the new.
 
+
+## 1 January 2027 - Deriv, second round: the proof strip, and what FTM fixed instead
+
+Studied: deriv.com homepage (the only rotation site this container's network may read today; the others are
+blocked here, so they wait for a session that can reach them).
+
+What Deriv does better:
+- Social proof in one strip under the hero, before any product: a review score with its count (4.3 of 5 from 71,887
+  reviews), four figures (monthly deals, customers, monthly volume, founded 1999) and a band of awards. A stranger
+  has a reason to trust before they read a word about the product.
+- The call to action repeats after every block ("Open account" seven times on one page), and the wording never
+  changes, so the page reads as one path.
+- The markets are a grid of six cards with one line each; nothing on the homepage needs a scroll inside a card.
+
+What FTM does better:
+- Deriv shows no result of anything. FTM's hero leads with a real seven-year record and every trade is on the trust
+  engine with its date, market and result; Deriv's proof is volume, FTM's proof is the outcome.
+- FTM speaks to people, not traders; Deriv's page is written for someone who already trades ("tight spreads",
+  "400+ indicators"). That is the gap FTM was built for.
+
+Ideas for FTM (to build, never copy):
+1. A proof strip of FTM's own true figures under the hero: years on record, trades on record, the number of
+   languages, the number of countries members come from, each read live from our data, never typed. Deriv's
+   figures are about size; ours would be about openness. Do it when the real review count is worth showing.
+2. One call to action, one wording, after every block: the home page already ends each section with a button
+   (standing rule), but the words differ from block to block. Settle on two ("Create your account", "Open the
+   record") and use only those.
+
+Built today (from the owner's morning instead of the list above): the New Year greeting job with the fireworks email,
+the Money is in confirmation that opens on the screen on a phone, the short monthly letter, and the period tests
+pinned to one clock. Idea 2 is queued for the next round; idea 1 waits for real review numbers.
