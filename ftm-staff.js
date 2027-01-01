@@ -1141,7 +1141,7 @@
     var tx=g('tx').replace(/\s/g,''); if(tx&&!/^(0x)?[0-9a-f]{64}$/i.test(tx)){ out.className='stf-out bad'; out.textContent='A transaction id is 64 characters; paste the whole of it, or leave it empty to confirm by hand.'; return; }
     btn.disabled=true; out.className='stf-out'; out.textContent='Saving\u2026';
     S({op:'crypto_paid',id:form.dataset.cid,tx:tx||undefined,note:g('note')||undefined}).then(function(j){
-      CPAY=null; say('\u2713 Saved.');
+      CPAY=null; say('\u2713 Saved.'); if(PROP&&PROP.crypto&&PROP.crypto.orders&&!j.partial) PROP.crypto.orders=PROP.crypto.orders.filter(function(o){ return o.id!==form.dataset.cid; });
       PROPMSG=j.partial?['Only part of the amount is in that transaction ('+j.order.received+' '+j.order.label+' of '+j.order.amount+'). The order stays open for the rest; confirm by hand if that is all that will come.','bad']
         :['\u2713 Payment confirmed'+(tx?' on the chain':' by hand')+'. The member has been emailed that the account is on the way; now buy it and link it below.'+(j.grant&&j.grant.error?' (Writing the order said: '+j.grant.error+')':''),'ok'];
       propRender(); propLoad(); })
