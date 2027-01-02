@@ -10,6 +10,13 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os');
 const D = JSON.parse(process.argv[2]), OUT = process.argv[3];
 const FPS = 30, DUR = +(process.env.DUR || 10), W = 1080, H = 1920;
+/* owner 2 January 2027, on the 08:00 story: "look how congested and packed it is. Who will be interested to read all
+   this?" A story is a headline, at most one more line, one figure and one button. Sources, chips, a second link line
+   and a second pill are never drawn, and a story with more than 24 words on screen is refused. */
+const WORDS = t => String(t || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+const NW = WORDS(D.kicker) + WORDS(D.hook) + WORDS(D.title) + WORDS(D.bigLabel) + WORDS(D.myth) + WORDS(D.fact) + (D.opts || []).reduce((a, o) => a + WORDS(o), 0);
+if (NW > 24) { console.error('STORY TOO WORDY: ' + NW + ' words on screen (at most 24). Cut the title or the label.'); process.exit(2); }
+if (WORDS(D.title) > 12) { console.error('STORY TOO WORDY: the line under the headline has ' + WORDS(D.title) + ' words (at most 12).'); process.exit(2); }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tone = D.bigTone === 'down' ? '#ff6b74' : D.bigTone === 'up' ? '#5fe39b' : '#E3B62F';
 
@@ -66,7 +73,7 @@ body.th-paper .o,body.th-gold .o{background:#fff;color:#0b1640;border-color:#0b1
 <path d="M0 500 L120 450 L180 478 L300 380 L360 410 L480 300 L540 330 L660 220 L720 250 L860 120 L920 150 L1080 40" fill="none" stroke="#E3B62F" stroke-width="6" stroke-linejoin="round"/></g></svg>
 <div id="parts"></div>
 
-<div id="tap"${D.tap === false ? ' style="display:none"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>${esc(D.tapText || 'Tap the link in our bio')}</div>
+<div id="tap"${D.tap === true ? '' : ' style="display:none"'}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>${esc(D.tapText || 'Tap the link in our bio')}</div>
 <div id="col">
  <div id="logo"><span><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 10 11l4 4 6-8"/></svg></span>FTM</div>
  ${D.kicker ? `<div id="kick" class="e"><i></i>${esc(D.kicker)}</div>` : ''}
@@ -75,9 +82,7 @@ body.th-paper .o,body.th-gold .o{background:#fff;color:#0b1640;border-color:#0b1
  ${D.title ? `<div id="title" class="e">${D.title}</div>` : ''}
  ${D.myth ? `<div id="mf"><div class="mf m e"><i>MYTH</i><br><span>${esc(D.myth)}</span></div><div class="mf f e"><i>FACT</i><br><span>${D.fact || ''}</span></div></div>` : ''}
  ${(D.opts || []).length ? `<div id="opts">${D.opts.map((o, i) => `<div class="o e ${i ? 'dn' : 'up'}"><i>${'AB'[i] || ''}</i>${esc(o)}</div>`).join('')}</div>` : ''}
- ${D.src ? `<div id="src" class="e">${esc(D.src)}</div>` : ''}
- ${(D.chips || []).length ? `<div id="chips">${D.chips.map(c => `<div class="c e">${esc(c)}</div>`).join('')}</div>` : ''}
- <div id="cta" class="e"${D.cta === false ? ' style="display:none"' : ''}><div id="btn"><div id="ring"></div>${esc(D.cta || 'Tap the link in our bio')}</div><div id="cs">${D.ctaSub || 'Link in our bio · <b>ftmwealthnation.com</b>'}</div></div>
+ <div id="cta" class="e"${D.cta === false ? ' style="display:none"' : ''}><div id="btn"><div id="ring"></div>${esc(D.cta || 'Tap the link in our bio')}</div></div>
 </div>
 <div id="foot"><i>Invest today, secure tomorrow.</i><u>ftmwealthnation.com</u></div>
 <script>

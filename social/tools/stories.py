@@ -3,7 +3,7 @@ reposts of the feed posts (06:05 morning video, 23:00 day result built by the da
 a real figure, FOMO and a call to action. Figures come from /api/v1/community?dayresult= (never typed by hand).
 python3 social/tools/stories.py YYYY-MM-DD [out-dir]  -> <out>/story-D-0800|1030|1200|1530|2030.mp4
 python3 social/tools/stories.py YYYY-MM-DD out-dir night '<dayresult json>'  -> <out>/day-D-story.mp4 (23:00 result story)"""
-import sys, json, os, subprocess, datetime, urllib.request
+import sys, json, os, re, subprocess, datetime, urllib.request
 
 D = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'social/posts/v3'
@@ -121,10 +121,13 @@ def day_set(d):
     n = len(seen)
     pr = (od0 % max(1, n // 2)) * 2
     f1, f2 = byid[seen[pr]], byid[seen[(pr + 1) % n]]
-    s11 = {'kicker': 'Trust engine · 2020 to 2026', 'hook': 'Tested on <b>real market ticks:</b>', 'big': f1['figure'], 'bigTone': 'up',
-           'bigLabel': f1['fact'], 'title': 'Every trade is on <b>our website.</b>', 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1}
-    s17 = {'kicker': 'Trust engine · 7 years', 'hook': 'Fixed rules. <b>7 years tested.</b>', 'big': f2['figure'], 'bigTone': 'up',
-           'bigLabel': f2['fact'], 'title': 'Every trade is on <b>our website.</b>', 'chips': ['5 markets', '24/7', 'No emotions'], 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 2}
+    # owner 2 January 2027 ("congested and packed"): the label under a figure is a few words, never the whole fact sentence
+    def short(f):  # the short label lives in trust-facts.json ('short'); the sentence is for captions and the 6 p.m. post
+        return f.get('short') or ' '.join(re.split(r'[:;.]', f['fact'])[0].split()[:6])
+    s11 = {'kicker': 'Trust engine', 'hook': 'Tested on <b>real market ticks:</b>', 'big': f1['figure'], 'bigTone': 'up',
+           'bigLabel': short(f1), 'title': 'Every trade is on <b>our website.</b>', 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 1}
+    s17 = {'kicker': 'Trust engine', 'hook': 'Fixed rules. <b>7 years tested.</b>', 'big': f2['figure'], 'bigTone': 'up',
+           'bigLabel': short(f2), 'title': 'Every trade is on <b>our website.</b>', 'cta': 'Tap the link in our bio', 'seed': dt.day * 3 + 2}
     o = datetime.date.fromisoformat(d).toordinal() * 3
     br = []
     for k in range(3):
