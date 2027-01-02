@@ -5761,6 +5761,232 @@
     "#AutomatedTrading",
     "#FTMWealthNation"
    ]
+  },
+  {
+   "date": "2027-01-03-ladder",
+   "slot": "YouTube video (landscape), Sunday 3 January 2027 at YouTube's best hour",
+   "stage": "Explainer: the FTM ladder",
+   "format": "3-minute explainer: a question people ask every day, a quote, a ladder drawn rung by rung, a worked example, the three steps, the proof, the signature",
+   "audience": "people who ask what the minimum is to start with FTM, and every free account",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "offline voice am_michael (owner 1 Jan: no paid subscriptions), VO_TEMPO 1.12, music under the voice",
+   "title": "The FTM Ladder: from your first €500 to a share of the company",
+   "day": "Sunday 3 January 2027: the first Sunday of the year, the week people plan their money. Quote: Martin Luther King Jr., 'You don't have to see the whole staircase, just take the first step.'",
+   "scene": "The students in the café (26 Nov clips), the young man at his laptop and putting the card down (27 Nov), the recovered man on the balcony (27 Nov 13:00), the Lagos machine and end clips (ad-ng-1), and a gold ladder drawn rung by rung with a climber",
+   "vote": {
+    "q": "Which rung are you on?",
+    "a": "FTM Prop",
+    "b": "My own account",
+    "c": "Not started yet"
+   },
+   "open": "Jon: What is the minimum to start with FTM? People ask us this every single day.",
+   "scenes": [
+    [
+     "answer",
+     "Jon: Here is the honest answer. And a ladder that takes you from your first five hundred euros to a share of the company."
+    ],
+    [
+     "quote",
+     "Jon: Martin Luther King said it best. You don't have to see the whole staircase. Just take the first step."
+    ],
+    [
+     "ladder",
+     "Jon: This is the FTM ladder. Three rungs. One rail. One direction: up."
+    ],
+    [
+     "truth",
+     "Jon: Technically, FTM MACHINE can trade a five hundred euro account. But here is what we see at the back end."
+    ],
+    [
+     "follow",
+     "Jon: From about two thousand euros, your account follows the master account trade for trade. One hundred percent."
+    ],
+    [
+     "small",
+     "Jon: Under two thousand, it cannot copy every trade exactly. So we give you a structure, not a push."
+    ],
+    [
+     "rung1",
+     "Jon: Rung one. Under two thousand euros? Start with an FTM prop account."
+    ],
+    [
+     "prop",
+     "Jon: Five hundred euros opens a fifty thousand account. One thousand opens one hundred thousand. Two thousand opens two hundred thousand. FTM MACHINE trades it for you, day and night."
+    ],
+    [
+     "half",
+     "Jon: Half of the profit is yours. And ninety-seven percent of our challenges passed."
+    ],
+    [
+     "why",
+     "Jon: That is how you start your journey with FTM. With the capital of a firm, not your rent."
+    ],
+    [
+     "rules",
+     "Jon: This is advice, not a rule. You want a five hundred euro account of your own? You can. The ladder is for whoever wants to follow it."
+    ],
+    [
+     "rung2",
+     "Jon: Rung two. Your profits from the prop account open your own trading account. Two thousand euros or more."
+    ],
+    [
+     "own",
+     "Jon: Your money, in your own name, at your own broker. FTM MACHINE trades it. You watch every trade."
+    ],
+    [
+     "invest",
+     "Jon: On the same rung sits FTM Investment, from one thousand euros. No broker. FTM manages it, and half of the profit is yours."
+    ],
+    [
+     "rung3",
+     "Jon: Rung three. You are growing now. Become an owner. FTM shares."
+    ],
+    [
+     "shares",
+     "Jon: One percent of FTM's public shares costs five thousand euros. FTM's goal for twenty thirty: a one trillion dollar company."
+    ],
+    [
+     "affiliate",
+     "Jon: And at every rung you can be an FTM affiliate. Ten percent of every payment from the people you bring in, paid every month, while you climb."
+    ],
+    [
+     "story1",
+     "Jon: Let's make it real. Say you have six hundred euros today."
+    ],
+    [
+     "story2",
+     "Jon: Five hundred opens a fifty thousand prop account. FTM MACHINE trades it. Half of every profit is yours."
+    ],
+    [
+     "story3",
+     "Jon: Those profits reach two thousand. Now your own account follows the master exactly."
+    ],
+    [
+     "story4",
+     "Jon: It grows. You take a share of FTM. From a six hundred euro start, to an owner of the company."
+    ],
+    [
+     "steps",
+     "Jon: Your first step takes moments. One: create your account, just your email. Two: choose your prop size. Three: pay by card, transfer, USDT or Bitcoin. FTM MACHINE trades. Every trade is in your client area."
+    ],
+    [
+     "proof",
+     "Jon: Why climb at all? Seven years, twenty twenty to twenty twenty-six. Every year in profit! Plus one hundred eighty-three percent a year on average, Portfolio Growth."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "open",
+     "Jon: Every trade is on our website."
+    ],
+    [
+     "recap",
+     "Jon: Prop. Trading or Investment. Shares. And the affiliate rail, all the way up. That is the ladder."
+    ],
+    [
+     "cta",
+     "Jon: Take your first step today. Tap the link in our bio!"
+    ]
+   ],
+   "source": "Prices and terms from index.html and api/_lib/prop.js: prop 50,000 / 100,000 / 200,000 for 500 / 1,000 / 2,000 EUR (1%), half of the profit, 97% of challenges passed; FTM Investment from 1,000 EUR, half of the profit; 1% of public shares 5,000 EUR; affiliates 10% of every payment, paid monthly. The 2,000 EUR threshold and the ladder: the owner, 2 January 2027 (advice, never a rule). Figures: trust-facts f02 (7 of 7 years) and f04 (+183.4% a year). Quote: Martin Luther King Jr. Brief: social/briefs/2027-01-03-ladder.md.",
+   "tags": [
+    "#Investing",
+    "#PropFirm",
+    "#AutomatedTrading",
+    "#FTMWealthNation"
+   ]
+  },
+  {
+   "date": "2027-01-03-ladder-short",
+   "slot": "12:47 Berlin, Sunday 3 January 2027: an extra reel on Instagram, Facebook, YouTube Shorts and LinkedIn (never the 09:30 or 18:12 slot, never TikTok: one TikTok a day)",
+   "stage": "Explainer: the FTM ladder",
+   "format": "the ladder in 80 seconds: the question, the ladder, the three rungs, the rail, the proof, the signature",
+   "audience": "people who ask what the minimum is to start with FTM, and every free account",
+   "pillar": "system",
+   "sound": "drive",
+   "voice": "offline voice am_michael (owner 1 Jan: no paid subscriptions), VO_TEMPO 1.12, music under the voice",
+   "title": "The FTM ladder in 80 seconds",
+   "day": "Sunday 3 January 2027: the first Sunday of the year, the week people plan their money. Quote: Martin Luther King Jr., 'You don't have to see the whole staircase, just take the first step.'",
+   "scene": "The students in the café (26 Nov clips), the young man at his laptop and putting the card down (27 Nov), the recovered man on the balcony (27 Nov 13:00), the Lagos machine and end clips (ad-ng-1), and a gold ladder drawn rung by rung with a climber",
+   "vote": {
+    "q": "Which rung are you on?",
+    "a": "FTM Prop",
+    "b": "My own account",
+    "c": "Not started yet"
+   },
+   "open": "Jon: What is the minimum to start with FTM? People ask us this every single day.",
+   "scenes": [
+    [
+     "answer",
+     "Jon: Here is the honest answer. And a ladder that takes you from your first five hundred euros to a share of the company."
+    ],
+    [
+     "ladder",
+     "Jon: This is the FTM ladder. Three rungs. One rail. One direction: up."
+    ],
+    [
+     "follow",
+     "Jon: From about two thousand euros, your account follows the master account trade for trade. One hundred percent."
+    ],
+    [
+     "rung1",
+     "Jon: Rung one. Under two thousand euros? Start with an FTM prop account."
+    ],
+    [
+     "prop",
+     "Jon: Five hundred euros opens a fifty thousand account. One thousand opens one hundred thousand. Two thousand opens two hundred thousand. FTM MACHINE trades it for you, day and night."
+    ],
+    [
+     "half",
+     "Jon: Half of the profit is yours. And ninety-seven percent of our challenges passed."
+    ],
+    [
+     "rung2",
+     "Jon: Rung two. Your profits from the prop account open your own trading account. Two thousand euros or more."
+    ],
+    [
+     "own",
+     "Jon: Your money, in your own name, at your own broker. FTM MACHINE trades it. You watch every trade."
+    ],
+    [
+     "invest",
+     "Jon: On the same rung sits FTM Investment, from one thousand euros. No broker. FTM manages it, and half of the profit is yours."
+    ],
+    [
+     "rung3",
+     "Jon: Rung three. You are growing now. Become an owner. FTM shares."
+    ],
+    [
+     "shares",
+     "Jon: One percent of FTM's public shares costs five thousand euros. FTM's goal for twenty thirty: a one trillion dollar company."
+    ],
+    [
+     "affiliate",
+     "Jon: And at every rung you can be an FTM affiliate. Ten percent of every payment from the people you bring in, paid every month, while you climb."
+    ],
+    [
+     "proof",
+     "Jon: Why climb at all? Seven years, twenty twenty to twenty twenty-six. Every year in profit! Plus one hundred eighty-three percent a year on average, Portfolio Growth."
+    ],
+    [
+     "auto",
+     "Jon: All trades taken in our customers' accounts automatically, while they live their life."
+    ],
+    [
+     "cta",
+     "Jon: Take your first step today. Tap the link in our bio!"
+    ]
+   ],
+   "source": "Prices and terms from index.html and api/_lib/prop.js: prop 50,000 / 100,000 / 200,000 for 500 / 1,000 / 2,000 EUR (1%), half of the profit, 97% of challenges passed; FTM Investment from 1,000 EUR, half of the profit; 1% of public shares 5,000 EUR; affiliates 10% of every payment, paid monthly. The 2,000 EUR threshold and the ladder: the owner, 2 January 2027 (advice, never a rule). Figures: trust-facts f02 (7 of 7 years) and f04 (+183.4% a year). Quote: Martin Luther King Jr. Brief: social/briefs/2027-01-03-ladder.md.",
+   "tags": [
+    "#Investing",
+    "#PropFirm",
+    "#AutomatedTrading",
+    "#FTMWealthNation"
+   ]
   }
  ],
  "2026-11-24-1800": {

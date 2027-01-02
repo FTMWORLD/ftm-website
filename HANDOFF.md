@@ -2904,3 +2904,7 @@ owner's list twice now, with the cost named: three evening posts lost so far.
 - Stories: storyvid.js draws only headline, one line, figure and button (no sources, chips, second link line or second
   pill) and refuses more than 24 words on screen; the 15:30 and 20:30 stories of 2 January were rebuilt and swapped in
   Metricool (ids 499281141, 499281161).
+- The FTM ladder (owner 2 Jan 2027, evening): YouTube explainer built in landscape (buildvid.py LAND=1; the scene file
+  sets the 1920x1080 stage itself, frames.js already took LAND) from the reused November clips (frames extracted to the
+  scratchpad, see the scene file header); the same scenes build the portrait short cut. Ladder paragraph in journeyMail
+  F9, new step F14 (day 14), reach.js every fourth week, chat.js line. Brief: social/briefs/2027-01-03-ladder.md.
