@@ -22,7 +22,7 @@ const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
       const box=document.querySelector('.stats-marquee'), mq=box.querySelector('.marquee');
       const stats=[...box.querySelectorAll('.stats-track .stat:not([aria-hidden])')].map(e=>{ const b=e.querySelector('b'), r=b.getBoundingClientRect(); return {
         fig:b.textContent.trim(), top:document.querySelector('.stats-track.st-roll')?e.offsetTop:Math.round(r.top), fs:parseFloat(getComputedStyle(b).fontSize), shown:vis(b)&&vis(e.querySelector('span')),
-        inside:r.left>=-1&&r.right<=innerWidth+1&&e.getBoundingClientRect().right<=innerWidth+1, fits:e.scrollWidth<=e.clientWidth+2,
+        inside:document.querySelector('.stats-track.st-roll')?(()=>{const t=e.parentElement.getBoundingClientRect();return t.left>=-1&&t.right<=innerWidth+1})():(r.left>=-1&&r.right<=innerWidth+1&&e.getBoundingClientRect().right<=innerWidth+1), fits:e.scrollWidth<=e.clientWidth+2,
         anim:getComputedStyle(e).animationName }; });
       const v=box.querySelector('.stats-vision');
       return { aim:!!box.querySelector('.stats-aim'), tags:box.querySelectorAll('.st-tag').length, stats, vision:vis(v)?v.textContent.trim():'',

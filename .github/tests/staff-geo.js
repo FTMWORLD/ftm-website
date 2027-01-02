@@ -96,9 +96,13 @@ const BASE = process.argv[2] || 'http://localhost:8765';
   let pw; try { pw = require('playwright'); } catch (e) { pw = require('/opt/node-tools/node_modules/playwright'); }
   const geo = { countries: [{ cc: 'NG', name: 'Nigeria', people: 7, paying: 3, investors: 1, affiliates: 2 }, { cc: 'CI', name: "Côte d'Ivoire", people: 1, paying: 0, investors: 0, affiliates: 3 }],
     known: 8, total: 11, by_source: { kyc: 3, community: 2, signup: 3 }, affiliates_known: 5, affiliates_total: 5 };
-  const ev = { users: [[Date.now() - day, 0, 'ig', 'p', 'NG'], [Date.now() - 2 * day, 0, 'ig', 'p', 'NG'], [Date.now() - 2 * day, 0, 'tt', 'f', 'NG'], [Date.now() - 3 * day, 0, 'direct', 'i', 'CI'], [Date.now() - 4 * day, 0, 'tt', 'f', ''],
+  // the five recent sign-ups always fall in the current calendar month (on the 2nd of a month, "two days ago" is last
+  // month: that broke the month rows on 2 January 2027), and the two older ones share one month two months back
+  const D0 = new Date(), m0 = Date.UTC(D0.getUTCFullYear(), D0.getUTCMonth(), 1), o0 = Date.UTC(D0.getUTCFullYear(), D0.getUTCMonth() - 2, 5);
+  const rc = n => Math.max(Date.now() - n * day, m0 + n * 60e3);
+  const ev = { users: [[rc(1), 0, 'ig', 'p', 'NG'], [rc(2), 0, 'ig', 'p', 'NG'], [rc(2), 0, 'tt', 'f', 'NG'], [rc(3), 0, 'direct', 'i', 'CI'], [rc(4), 0, 'tt', 'f', ''],
       // two older sign-ups, one of whom still opens FTM: that is what the "Do they stay?" card follows
-      [Date.now() - 70 * day, Date.now() - 2 * day, 'tt', 'f', ''], [Date.now() - 71 * day, 0, 'tt', 'f', '']],
+      [o0 + day, Date.now() - 2 * day, 'tt', 'f', ''], [o0, 0, 'tt', 'f', '']],
     posts: [], affs: [[Date.now() - day, 'CI'], [Date.now() - 2 * day, 'CI'], [Date.now() - 3 * day, 'NG']] };
   const over = { ok: true, role: 'owner', at: now, crawl_ms: 900, stats: { customers: 11, paying: 3, investors: 1, free: 7, new_1d: 1, new_7d: 4, new_30d: 4, active_1d: 1, active_7d: 2, paying_with_account: 3, accounts: 3, trading: 2, open_positions: 4, real: 3, demo: 0, community: 5, online: 1, posts_7d: 0, no_account: 0, attention: 0, conversion: 27.3, sources_30d: { ig: 2, tt: 2 } },
     days: [], ev, geo, money: {}, by_status: {}, by_tier: {}, by_broker: {}, payments: null, accounts: [], problems: [], free: [] };

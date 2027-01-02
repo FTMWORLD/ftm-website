@@ -108,6 +108,15 @@ function look(sel){
     if(gs) ok(!gs.explain&&gs.open, W+'px: Create your account leads the person in, it does not promise an explanation '+JSON.stringify(gs));
     await p.evaluate(()=>{ const o=document.getElementById('gsOverlay'); if(o) o.hidden=true; });
 
+    // the sign-up panel itself (2 January 2027: at 360 px its heading read "Create your / account")
+    const su=await p.evaluate(async()=>{ if(typeof window.FTM_openSignup!=='function') return null; try{ window.FTM_openSignup(); }catch(e){ return null; } await new Promise(r=>setTimeout(r,700)); const o=document.getElementById('authOverlay'); return o&&!o.hidden; });
+    if(su){
+      const pane=await p.evaluate(look,TIGHT);
+      ok(!pane.tight.length, W+'px sign-up panel: no heading or button ends with one lone word '+(pane.tight.slice(0,3).join(' \u00b7 ')||''));
+      ok(!pane.over.length, W+'px sign-up panel: nothing runs past its box '+(pane.over.slice(0,3).join(' \u00b7 ')||''));
+      await p.evaluate(()=>{ const o=document.getElementById('authOverlay'); if(o) o.hidden=true; document.body.classList.remove('auth-open'); });
+    }
+
     await p.evaluate(()=>{ const F=window.FTM; F.auth=Object.assign(F.auth||{},{ready:()=>true,getAccessToken:()=>Promise.resolve('t'),signOut:()=>Promise.resolve()}); F.session={email:'t@ftm.com',products:['auto','invest'],name:'Tunde Adeyemi'}; });
     await p.evaluate(()=>FTM.loadLive().then(()=>FTM.openArea('auto'))).catch(()=>{});
     await p.waitForTimeout(2500);

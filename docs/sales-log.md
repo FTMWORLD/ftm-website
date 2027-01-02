@@ -2,6 +2,30 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 2 January 2027, 06:00 - the sign-up panel's own heading broke in two on a 360 px phone
+
+What: measured the way in on a 360 px phone over an emulated slow 3G link (400 kbit/s, 400 ms), as a first-time
+visitor from a video: first paint 1.0 s, the hero's Create your account button tappable at 1.5 s, the sign-up panel
+open with the email field in view 0.1 s after the tap, before the rest of the page had even arrived. No script errors.
+The one fault was in the panel itself: its heading read "Create your / account", a lone word on its own line, the
+thing the standing order of 17 December forbids. The panel's 28 px heading now scales down on phones under 420 px
+(clamp 19 to 24 px) and sits on one line at 360 and 390.
+
+Why it matters for sales: the panel is the last screen before the email is typed. A heading cut in two is the first
+thing the visitor reads there.
+
+How measured: Playwright with CDP throttling; .github/tests/phone-lines.js now opens the panel at 360 and 390 and
+fails on a lone last word or an overflow inside it. Two tests were made honest on the way: staff-geo's fixture put
+"two days ago" in last month on the 2nd of a month (its dates now stay inside the current month), and vision-goals
+measured a rolling figure at the edge of its roll (it now measures the track).
+
+Also measured, for the next speed run: the home page costs a stranger 290 KB of HTML (brotli) plus 216 KB of
+client-area scripts (ftm-app.js 148 KB, supabase 58 KB, ftm-calc 10 KB) that block the parser at line 7233, so
+DOMContentLoaded lands at 14.7 s on slow 3G while first paint is 1.0 s. The public sections and the sign-up panel are
+all above that line and work before it, which is why the funnel is fine; 45 inline scripts after it read window.FTM
+at their top level, so these scripts cannot simply be deferred. The cure is the client area in its own document, a
+run of its own.
+
 ## 2 January 2027, 02:00 - the owner's phone sweep is live and measured on the real site
 
 What: two rounds of the owner's own orders from his phone on 1 January, 14 in the afternoon (cb161210) and 6 at night

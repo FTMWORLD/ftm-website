@@ -1738,5 +1738,9 @@
  {
   "date": "2027-01-01",
   "text": "The sticky Activate FTM MACHINE button no longer shows on a device that already has an FTM account."
+ },
+ {
+  "date": "2027-01-02",
+  "text": "The Create your account panel's heading stays on one line on small phones."
  }
 ]
