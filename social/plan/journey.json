@@ -5897,14 +5897,20 @@
     "#PropFirm",
     "#AutomatedTrading",
     "#FTMWealthNation"
-   ]
+   ],
+   "scheduled": {
+    "youtube": 499520953,
+    "when": "2027-01-06T16:07 Berlin (YouTube's best weekday hour in Metricool's data)",
+    "telegram": "2027-01-06 16:07 telegram-schedule.json",
+    "community": "vid-2027-01-03-ladder 2027-01-06T15:07Z"
+   }
   },
   {
    "date": "2027-01-03-ladder-short",
    "slot": "12:47 Berlin, Sunday 3 January 2027: an extra reel on Instagram, Facebook, YouTube Shorts and LinkedIn (never the 09:30 or 18:12 slot, never TikTok: one TikTok a day)",
    "stage": "Explainer: the FTM ladder",
    "format": "the ladder in 80 seconds: the question, the ladder, the three rungs, the rail, the proof, the signature",
-   "audience": "people who ask what the minimum is to start with FTM, and every free account",
+   "audience": "people asking what the minimum is (students, first salary, small savers)",
    "pillar": "system",
    "sound": "drive",
    "voice": "offline voice am_michael (owner 1 Jan: no paid subscriptions), VO_TEMPO 1.12, music under the voice",
@@ -5985,8 +5991,19 @@
     "#Investing",
     "#PropFirm",
     "#AutomatedTrading",
+    "#WealthBuilding",
     "#FTMWealthNation"
-   ]
+   ],
+   "scheduled": {
+    "instagram": 499521030,
+    "facebook": 499521062,
+    "youtube_short": 499521118,
+    "linkedin": 499521158,
+    "when": "2027-01-03T12:47 Berlin",
+    "community": "vid-2027-01-03-ladder-short 2027-01-03T11:47Z",
+    "tiktok": "none (one TikTok a day, 18:12 only)"
+   },
+   "angle": "the honest answer is a ladder, advice not a rule"
   }
  ],
  "2026-11-24-1800": {
