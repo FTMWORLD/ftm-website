@@ -2,6 +2,28 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 2 January 2027, 16:00 - the FTM ladder: the answer to "what is the minimum?" in a video, in the emails and in Ask here
+
+What: the question people ask FTM most, "what is the minimum to start?", now has one answer everywhere, told as a
+ladder and as advice: under 2,000 euros an FTM prop account (500 / 1,000 / 2,000 EUR for 50,000 / 100,000 / 200,000),
+from about 2,000 euros your own trading account or FTM Investment from 1,000 euros, then FTM shares (5,000 EUR for
+1%), and the affiliate rail at every rung. A 2:56 landscape YouTube video (Wednesday 6 January 16:07 Berlin, the best
+YouTube hour in Metricool's data), an 80-second reel cut (Sunday 3 January 12:47 on Instagram, Facebook, Shorts,
+LinkedIn, Telegram and the Community feed), a day-14 free-account email (journeyMail F14), a paragraph in the day-9
+email, the weekly sweep every fourth week (reach.js ladderWeek) and the first TROUBLESHOOTING line of Ask here.
+
+Why it matters: a person with 500 euros who hears "the minimum is 2,000" leaves; a person who hears "start on rung
+one, here is what 500 euros opens" stays. The same person with 3,000 euros is told the straight road. Every answer
+names the next purchase.
+
+How measured: sign-ups from ?start=yt and ?start=li in the week after Wednesday (staff console sources), the
+YouTube video's retention curve, replies to the F14 email. Tests: welcome-emails, reach-weekly, words, public-words,
+community-video; full run-ci 242 of 242 before the push.
+
+Health this run: the one red run of the day (05:36, Client area buttons) was fixed at its root at 10:00 (see above);
+every run since is green. Benchmark rotation still blocked by the network allowlist (ig.com, revolut.com on the
+owner's list).
+
 ## 2 January 2027, 10:00 - CI red at its root: a confirmation sentence printed at 8.5 px on a phone
 
 What: the Client area buttons run on this morning's push was red: on the phone sizes, after an owner links a prop
