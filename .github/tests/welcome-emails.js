@@ -1,4 +1,4 @@
-// Welcome emails (replace the Brevo automations): free series F0/F2/F5/F9, paid series P0/P2/P7, through our own mail,
+// Welcome emails (replace the Brevo automations): free series F0/F2/F5/F9/F14, paid series P0/P2/P7, through our own mail,
 // in the member's language, FTM footer, never twice, one per day, old members do not get the whole series, P2 only while
 // no account is connected, owners excluded. Run: node .github/tests/welcome-emails.js
 const path=require('path'), Module=require('module'); let fails=0; const ok=(c,m)=>{ console.log((c?'OK     ':'BROKEN ')+m); if(!c) fails++; };
@@ -18,7 +18,7 @@ const J=require(path.join(__dirname,'../../api/_lib/journeyMail.js')), admin=fak
   let r=await J.run(admin,{now:NOW}); const to=x=>mails.filter(m=>m.to===x);
   ok(to('new@x.com').length===1&&/Welcome to FTM: your account is ready/.test(to('new@x.com')[0].subject),'new free member: F0 welcome '+JSON.stringify(r.log));
   ok(/Invest today, secure tomorrow\./.test(to('new@x.com')[0].html)&&/email-logo\.png/.test(to('new@x.com')[0].html)&&/Unsubscribe/.test(to('new@x.com')[0].html),'FTM footer: tagline, logo, unsubscribe');
-  ok(to('old@x.com').length===1&&/Ready when you are/.test(to('old@x.com')[0].subject),'free member from 2 months ago: only the last step (plans), not the whole series');
+  ok(to('old@x.com').length===1&&/The FTM ladder/.test(to('old@x.com')[0].subject),'free member from 2 months ago: only the last step (the FTM ladder, owner 2 Jan 2027), not the whole series');
   ok(to('payer@x.com').length===1&&/Welcome aboard/.test(to('payer@x.com')[0].subject)&&/Hello Ada,/.test(to('payer@x.com')[0].html)&&/open=accounts/.test(to('payer@x.com')[0].html),'new paying member: Welcome aboard with the connect button, by first name');
   ok(!to('connected@x.com').length,'long-time paying member with a connected account: no Welcome aboard, no reminder');
   ok(!to('ftmwebnation@gmail.com').length&&!to('unconfirmed@x.com').length,'owners and unconfirmed emails: nothing');
@@ -27,7 +27,7 @@ const J=require(path.join(__dirname,'../../api/_lib/journeyMail.js')), admin=fak
   ok(to('payer@x.com').length===2&&/waiting for your account/.test(to('payer@x.com')[1].subject),'day 2: paying member with no account gets the connect reminder');
   await J.run(admin,{now:NOW+7*D+3600e3}); ok(/client area, explained/.test((to('payer@x.com')[2]||{}).subject||'')&&/client area, explained/.test((to('connected@x.com')[0]||{}).subject||''),'day 7: paying members get Your client area');
   await J.run(admin,{now:NOW+30*D}); await J.run(admin,{now:NOW+31*D}); ok(to('new@x.com').length<=4&&to('old@x.com').length===1,'never more than the series, nothing repeated ('+to('new@x.com').map(m=>m.subject).join(' | ')+')');
-  const d=J.due({sent:{},skip:{}},false,false,NOW,NOW-20*D); ok(d.step==='F9'&&d.skip.join()==='F0,F2,F5','overdue steps skipped, last step kept');
+  const d=J.due({sent:{},skip:{}},false,false,NOW,NOW-20*D); ok(d.step==='F14'&&d.skip.join()==='F0,F2,F5,F9','overdue steps skipped, last step kept');
   { const PE=require(path.join(__dirname,'../../api/_lib/passwordEmail.js')), rem=[]; PE.sendReminderEmail=async(a,e,op)=>{ rem.push(e+':'+(op&&op.step)); return {}; };
     users.push({id:'u9',email:'late@x.com',created_at:iso(NOW-5*3600e3)});
     await J.run(admin,{now:NOW}); await J.run(admin,{now:NOW+3600e3}); ok(rem.join()==='late@x.com:r1','unconfirmed sign-up: one reminder after 3 hours (owner 21 Nov) '+rem.join());

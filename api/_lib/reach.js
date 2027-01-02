@@ -62,6 +62,10 @@ async function weekFigure(admin) {
   return null;
 }
 
+/* Owner 2 January 2027: the FTM ladder (where to start, by what a person has) goes into the free-account emails and,
+   from time to time, into what every member gets: every fourth week of the year the sweep adds one paragraph. */
+function ladderWeek(now) { const d = new Date(now || Date.now()); const w = Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 6048e5); return w % 4 === 1; }
+
 async function letterFor(admin, u, box0, fig, what) {
   const lang = Letter.langOf(u, box0);
   const name = (await Person.firstFor(admin, u).catch(() => '')) || '';
@@ -72,13 +76,15 @@ async function letterFor(admin, u, box0, fig, what) {
     week: 'The week on the FTM master account',
     l2: 'Every trade is on our website, open to anyone, with the date, the market and the result.',
     chg: 'New on FTM this week',
-    cta: 'Open my client area' };
+    cta: 'Open my client area',
+    ladder: 'Where do you start? The FTM ladder: under 2,000 euros an FTM prop account (500 euros opens a 50,000 account, half of the profit is yours); from about 2,000 euros your own trading account or FTM Investment from 1,000 euros; then FTM shares. At every rung you can be an FTM affiliate.' };
   const w = (!lang || lang === 'en' || !process.env.ANTHROPIC_API_KEY) ? W
     : await (async () => { try { const L = require('./letter'); if (!L.LANG_EN[lang]) return W; return Object.assign({}, W, await L.translate(W, lang)); } catch (e) { return W; } })();
   const figure = fig == null ? '' : (fig > 0 ? '+' : fig < 0 ? '-' : '') + Math.abs(fig).toFixed(2) + '%';
   const body = p(esc(w.hi))
     + (figure ? p(esc(w.l1)) + box(esc(w.week) + ': ' + esc(figure)) + p(esc(w.l2)) : p(esc(w.none)))
     + (what.length ? box(esc(w.chg) + ': ' + esc(what[0])) : '')
+    + (ladderWeek() ? p(esc(w.ladder)) : '')
     + BTN(site() + '/', w.cta);
   return { subject: w.subject, html: Tpl.shell(w.title, body) };
 }
@@ -116,4 +122,4 @@ async function run(admin, o) {
   return { key, more, sent: now, total: S.sent, failed: S.failed, already: reached.size, log };
 }
 
-module.exports = { run, weekKey, letterFor, changes };
+module.exports = { ladderWeek, run, weekKey, letterFor, changes };

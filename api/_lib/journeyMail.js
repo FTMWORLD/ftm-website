@@ -1,6 +1,6 @@
 /* Welcome emails (replace the old Brevo automations, owner 20 Nov 2026). Sent through api/_lib/mail.js like every FTM email,
    in the member's language (translated once per language and cached), with the FTM footer.
-   Free members (no paid plan):  F0 day 0 welcome · F2 day 2 how FTM MACHINE works · F5 day 5 every trade is on our website · F9 day 9 plans
+   Free members (no paid plan):  F0 day 0 welcome · F2 day 2 how FTM MACHINE works · F5 day 5 every trade is on our website · F9 day 9 plans · F14 day 14 the FTM ladder (owner 2 Jan 2027)
    Paying members (Auto Trading): P0 "Welcome aboard" (connect your account) · P2 day 2 reminder only while no account is
    connected · P7 day 7 your client area.
    Days count from sign-up (free) or from the day the plan was first seen (paid). At most one email per member per run (one
@@ -26,8 +26,11 @@ const STEPS = {
     p: ['Most trading offers show you their best days. FTM publishes the trades themselves.', 'The seven-year record is open on our trust engine: every year, every month and every trade, on real market ticks.', 'In your client area you can see the calendar of every day, the statistics and the full history.', 'Each Saturday evening the week\'s result comes to you by email.'],
     btn: 'Open the results', href: '/?open=community' },
   F9: { day: 9, free: true, subject: 'Ready when you are', title: 'Start FTM MACHINE on your account',
-    p: ['When you are ready, starting takes three steps and about two minutes.', 'One: choose your plan: Annual, 5 Years or Lifetime. Two: connect your MT5 trading account. Three: choose your risk profile, and FTM MACHINE starts trading.', 'Your account stays as it is until then.'],
+    p: ['When you are ready, starting takes three steps and about two minutes.', 'One: choose your plan: Annual, 5 Years or Lifetime. Two: connect your MT5 trading account. Three: choose your risk profile, and FTM MACHINE starts trading.', 'Not sure where to start? The FTM ladder: under 2,000 euros, an FTM prop account (500 euros opens a 50,000 account, and half of the profit is yours). From about 2,000 euros, your own trading account, which follows the master trade for trade, or FTM Investment from 1,000 euros. Then FTM shares. At every rung you can be an FTM affiliate.', 'Your account stays as it is until then.'],
     btn: 'Take a plan', href: '/#pricing' },
+  F14: { day: 14, free: true, subject: 'The FTM ladder: where do you start?', title: 'The FTM ladder',
+    p: ['People ask us every day what the minimum is to start with FTM. The honest answer is a ladder.', 'Rung one, under 2,000 euros: an FTM prop account. 500 euros opens a 50,000 account, 1,000 euros a 100,000 account, 2,000 euros a 200,000 account. FTM MACHINE trades it and half of the profit is yours.', 'Rung two, from about 2,000 euros: your own trading account, which follows the master trade for trade. On the same rung, FTM Investment from 1,000 euros. Rung three: FTM shares, 5,000 euros for 1% of the public shares. And at every rung you can be an FTM affiliate: 10% of every payment from the people you bring in.', 'It is advice, not a rule: the ladder is for whoever wants to follow it. The three-minute video explains every rung.'],
+    btn: 'Watch the FTM ladder', href: '/?open=community' },
   P0: { day: 0, paid: true, subject: 'Welcome aboard: let\'s start FTM MACHINE', title: 'Welcome aboard',
     p: ['Thank you for joining FTM. One step is left: connect your MT5 trading account.', 'In your client area, choose Connect account and enter your broker\'s server, your account number and your master trading password. Then choose your risk profile.', 'FTM MACHINE starts trading from the next signal. Your figures appear in your client area from the first trade.'],
     safe: true, btn: 'Connect my trading account', href: '/?open=accounts' },
@@ -38,7 +41,7 @@ const STEPS = {
     p: ['Everything FTM MACHINE does on your account is in your client area.', 'Calendar: every day\'s result. Statistics: win rate, best and worst periods, drawdown. Statements: download any period as a PDF. Trades: every single one.', 'Turn on phone notifications to hear about trades in profit and messages from the FTM Community.'],
     btn: 'Open my client area', href: '/?open=metrics' }
 };
-const ORDER_FREE = ['F0', 'F2', 'F5', 'F9'], ORDER_PAID = ['P0', 'P2', 'P7'];
+const ORDER_FREE = ['F0', 'F2', 'F5', 'F9', 'F14'], ORDER_PAID = ['P0', 'P2', 'P7'];
 const COMMON = { hello: 'Hello', hello_name: 'Hello {},', safe: 'Safety first: FTM only asks for your MT5 password inside the Connect account form. We never ask for it by email, chat or phone.' };
 
 function e(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

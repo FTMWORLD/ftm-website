@@ -694,5 +694,27 @@
    "Gold",
    "Bitcoin"
   ]
+ },
+ {
+  "id": "vid-2027-01-03-ladder-short",
+  "at": "2027-01-03T11:47:00Z",
+  "text": "What is the minimum to start with FTM? The honest answer is a ladder. Under 2,000 euros: an FTM prop account (500 euros opens a 50,000 account, half of the profit is yours). From about 2,000 euros: your own trading account, or FTM Investment from 1,000 euros. Then FTM shares. At every rung: FTM affiliate. Advice, not a rule. Seven years, every year in profit.",
+  "video": "/social/posts/v2/vid-2027-01-03-ladder-short-nc.mp4",
+  "poster": "/social/posts/v2/vid-2027-01-03-ladder-short-cover.jpg",
+  "poll": [
+   "FTM Prop is my rung",
+   "My own account"
+  ]
+ },
+ {
+  "id": "vid-2027-01-03-ladder",
+  "at": "2027-01-06T15:07:00Z",
+  "text": "The FTM ladder, in full: where you start by what you have, rung by rung, from your first 500 euros to a share of the company. Prop under 2,000 euros, your own account or FTM Investment from there, then FTM shares, and the affiliate rail all the way up. Advice, not a rule. Every trade is on our website.",
+  "video": "/social/posts/v2/vid-2027-01-03-ladder-nc.mp4",
+  "poster": "/social/posts/v2/vid-2027-01-03-ladder-cover.jpg",
+  "poll": [
+   "Prop first",
+   "Straight to my own account"
+  ]
  }
 ]

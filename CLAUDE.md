@@ -278,6 +278,17 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   email and ad it is "Portfolio". The fact sentences in social/plan/trust-facts.json say Portfolio; test
   .github/tests/public-words.js reads the public social files and fails on "All in one".
 
+## The FTM ladder: where a person starts (owner instruction, 2 January 2027)
+- "What is the minimum to trade in FTM?" is answered with a ladder, as ADVICE, never a rule ("we cannot stop the person").
+  FTM MACHINE can trade a 500 euro account, but only from about 2,000 euros does an account follow the master trade for
+  trade. So: under 2,000 euros, an FTM prop account (500 / 1,000 / 2,000 EUR for 50,000 / 100,000 / 200,000); from about
+  2,000 euros your own trading account, or FTM Investment from 1,000 euros (the same rung); then FTM shares (5,000 EUR
+  for 1%); at every rung, FTM affiliate. Never say that a small account "loses more": say it cannot copy every trade
+  exactly.
+- Told once in full in the YouTube video (social/briefs/2027-01-03-ladder.md, scn-2027-01-03-ladder.js, LAND=1 for
+  16:9), and from time to time everywhere else: free-account emails (journeyMail.js F9 and F14), the weekly sweep every
+  fourth week (reach.js ladderWeek), Ask here (chat.js), reels, shorts and stories. The word in the centre is "ladder".
+
 ## Sub-Earn: nobody waits, and a star is the whole task (owner instruction, 17 December 2026)
 - "My approval should never hold any application. Please. Please." A place in Subscribe and earn opens the moment a
   person takes it. There is no pending state anywhere in the code; an owner may pause or end a place afterwards.
