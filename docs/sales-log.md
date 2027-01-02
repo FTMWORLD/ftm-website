@@ -2,6 +2,34 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 2 January 2027, 02:00 - the owner's phone sweep is live and measured on the real site
+
+What: two rounds of the owner's own orders from his phone on 1 January, 14 in the afternoon (cb161210) and 6 at night
+(f91bc5a0), are live. Measured on the live page at 390 px just now, with no script errors: the live line under the
+hero reads "FTM MACHINE is trading now +7.20% all time, 331 trades" (the engine's own all-time figures; the month
+wording is gone for good); the three trust points sit in one box, each heading on one line with its arrow; the three
+company figures roll left to right and grow at the centre, no white box, 56 px of air above; the chips, the hero
+button, the busy-band button and the Performance heading sit where he asked; the sticky Activate FTM MACHINE button is
+on the page for a stranger and removed on a device that already has an FTM account (localStorage ftm_customer,
+ftm_pk_id or a Supabase token).
+
+Why it matters for sales: 15 of 35 visitors never came back (owner, 29 December); his reason is the phone screen,
+"too jampacked", and the money figures that meant nothing. A first screen with few words, one figure and one button,
+and detail behind an arrow, is what Deriv and Revolut do, and it is what he asked for line by line.
+
+How measured: .github/tests/phone-home.js, vision-goals.js, live-proof.js, trust-dial.js, phone-lines.js,
+fits-every-language.js (360, 390, 768, 1024, 1366); full run-ci 239 tests; the live page at 390 px by Playwright.
+
+Health at 02:00: home page 200 in 0.44 s, trust engine 200 in 0.47 s, the last eight GitHub runs green (the two
+re-runs of 1 January passed on their second attempt).
+
+Still the next speed item, NOT done tonight: the trust engine's 171 KB data script. Looked at again: the numbers are
+already compact (average 1.5 decimals, dates as offsets), so the only cure is the split. A night run is the wrong
+time for it: performance.html reads every market's table at the top level (`let PG=GS[SIZE]`, `ctx()` touches all
+seven tables, the promos read GS, BS and SHK directly), so the split needs a loader that holds the main script until
+the default table (SA, 130 KB) is in, draws, then merges the other six and redraws, with every perf test run. Plan
+for a daytime run with the full test list.
+
 ## 1 January 2027, 18:00 - measured on a slow 3G phone: the home page is fast, the trust engine waits 7 seconds for its data
 
 What: both pages were loaded on an emulated slow 3G phone (400 kbit/s, 400 ms latency, 390 px). The home page paints
