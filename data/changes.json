@@ -1746,5 +1746,9 @@
  {
   "date": "2027-01-02",
   "text": "A sentence that carries an account or transaction number is never shrunk to fit one line; only figures are."
+ },
+ {
+  "date": "2027-01-02",
+  "text": "On phones the Performance heading sits on the left of its section."
  }
 ]
