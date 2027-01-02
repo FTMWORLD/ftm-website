@@ -2,6 +2,23 @@
 
 Every 4 hours the sales improvement loop picks ONE change with the biggest effect on sign-ups and paid subscriptions, builds it, tests it, ships it and logs it here.
 
+## 2 January 2027, 10:00 - CI red at its root: a confirmation sentence printed at 8.5 px on a phone
+
+What: the Client area buttons run on this morning's push was red: on the phone sizes, after an owner links a prop
+account, the test could not read "Linked. Account 7772222" from the page. Reproduced here with the CPU throttled 8x
+(the test now takes CPU=8 to do that). The cause was not timing but a real fault a person would meet: the
+fit-to-width shrinker, built for big balances, takes any text with five digits in a row, and the confirmation sentence
+carries the account number, so the whole 170-character sentence was set nowrap at 8.5 px on a 360 px phone. The
+shrinker now leaves any text of more than eight words alone (a sentence is never a figure); the test reads the
+message's own element and fails if it is under 12 px. Under the same 8x throttle the whole staff test now passes,
+the three other timing failures included.
+
+Why it matters: "Nothing that a tap opens is ever out of sight" (owner, 1 January). A confirmation the owner cannot
+read on his phone is the same fault in another dress, and the red run would have sent him a failure email.
+
+How measured: .github/tests/staff-area.js (CPU=8 locally), figures-fit, portfolio, daily-tip, site-search; full
+run-ci before the push.
+
 ## 2 January 2027, 06:00 - the sign-up panel's own heading broke in two on a 360 px phone
 
 What: measured the way in on a 360 px phone over an emulated slow 3G link (400 kbit/s, 400 ms), as a first-time
