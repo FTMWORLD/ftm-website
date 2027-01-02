@@ -260,6 +260,24 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   (`api/_lib/site.js`), served to visitors by `/api/v1/site`. Test: .github/tests/technicals.js.
 - Anything new that the owner should be able to change himself goes on that page in the same commit.
 
+## Cashier on the phone (owner instruction, 2 January 2027)
+- "For mobile, put all these under cashier that can be found on the menu bar, remove it from the dashboard." On phones
+  and tablets (860 px and under) the client-area menu carries Cashier, its own page with Deposit, Withdraw and Pause
+  trading full width; the dashboard and its top bar carry none of them. The buttons are the same elements moved
+  (`#cashierBox`, the mover script after the bar-title script in index.html), never copies. A laptop keeps the row in
+  the top bar and has no Cashier item. With no broker account the page says "Add your trading account first."
+  Test: .github/tests/cashier.js.
+- A redraw of the client area never moves a member off the tab they chose (owner 2 January 2027: saving a feed video
+  opened the share sheet, and coming back the Community jumped to Overview): `F.renderCommunity` keeps the open tab;
+  only the menu item opens Overview. Test: .github/tests/community-stay.js.
+- Stories and every public piece are a headline, at most one more line, a figure and a button (owner 2 January 2027,
+  on the 08:00 story: "look how congested and packed it is. Who will be interested to read all this?"): storyvid.js
+  draws no source line, chips or second link line and refuses more than 24 words on screen; every trust fact carries
+  a `short` label for its figure.
+- "All in one" is a trust-engine name only (owner 2 January 2027, repeated): in every post, caption, story, video,
+  email and ad it is "Portfolio". The fact sentences in social/plan/trust-facts.json say Portfolio; test
+  .github/tests/public-words.js reads the public social files and fails on "All in one".
+
 ## Sub-Earn: nobody waits, and a star is the whole task (owner instruction, 17 December 2026)
 - "My approval should never hold any application. Please. Please." A place in Subscribe and earn opens the moment a
   person takes it. There is no pending state anywhere in the code; an owner may pause or end a place afterwards.
@@ -494,8 +512,9 @@ anyone. So every video now obeys these, and a video that fails one is rebuilt, n
   minutes, and closes on Not now, the X, the backdrop or Escape. It never opens over another sheet, while a field is
   being typed in, or when the tab is in the background. Any future invitation follows this: a pop-up with a way out,
   never a fixture. Test: .github/tests/free-first-screen.js.
-- On a phone the whole row of a menu group opens its list; the arrow only closes it. An 11 px arrow is not a target a
-  finger can hit, and a row that closes what the arrow opens reads as broken. Test: .github/tests/phone-nav.js.
+- On a phone the Dashboard row OPENS THE DASHBOARD and leaves its list shut (owner 2 January 2027: "I should only see
+  the drop down when I click the drop down arrow"); only the arrow, with a finger-sized target of at least 46 px, opens
+  the list, and the arrow, a choice or a tap elsewhere closes it. Test: .github/tests/phone-nav.js.
 
 ## Emails are short (owner 1 January 2027: "who do you expect to read that whole textbook you sent as a mail?")
 - The monthly Letter is at most 120 words outside its figure table (`MAX_WORDS` in `api/_lib/letterAuto.js`): one

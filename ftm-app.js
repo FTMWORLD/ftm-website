@@ -3357,7 +3357,8 @@
       prop:     {t:'FTM prop',           s:'FTM buys the prop account, FTM MACHINE trades it, and you keep half of the profit.'},
       staff:    {t:'FTM staff',          s:'Tools for the FTM team. Customers never see this page.'},
       earn:     {t:'Subscribe and earn', s:'When our channels start earning, that money comes back to FTM members.'},
-      port:     {t:'Portfolio',           s:'Everything you have with FTM, in one place.'}
+      port:     {t:'Portfolio',           s:'Everything you have with FTM, in one place.'},
+      cashier:  {t:'Cashier',             s:'Deposit, withdraw or pause trading.'}
     };
     function header(name){
       var m=F.metrics(), A=F.data.accounts||[], on=A.filter(function(a){return a.active;})[0];
@@ -4412,12 +4413,12 @@
       if(name==='member')renderMember();
     }
     el('cTabs').addEventListener('click',function(e){
-      var b=e.target.closest('button'); if(b)showTab(b.dataset.tab);
+      var b=e.target.closest('button'); if(b){ F._cmTab=b.dataset.tab; showTab(b.dataset.tab); }
     });
 
-    F.renderCommunity=function(){ showTab('overview'); };
+    F.renderCommunity=function(){ showTab(F._cmTab||'overview'); };
     document.querySelectorAll('.app-nav-item[data-view="community"]').forEach(function(b){
-      b.addEventListener('click',function(){ showTab('overview'); });
+      b.addEventListener('click',function(){ F._cmTab='overview'; showTab('overview'); });
     });
   })();
 

@@ -16,9 +16,9 @@
 //
 // It was still not enough (owner 20 December 2026: "the drop down on dashboard is still not functional
 // ... that's actually for the mobile. I think it's fine in the desktop"). Two more things, both here:
-//   3. A finger lands on the ROW, not on the arrow, and the row closed the list. On a phone the whole
-//      Dashboard row now OPENS it, and nothing but the arrow, a choice or a tap elsewhere closes it, so
-//      a tap that arrives twice cannot open and shut it again.
+//   3. (Replaced 2 January 2027, owner: "When I click on dashboard, it should just open dashboard for me.")
+//      A tap on the Dashboard row opens the dashboard and leaves the list shut; only the arrow, with its
+//      finger-sized target, opens the list, and the arrow, a choice or a tap elsewhere closes it.
 //   4. The list lives inside the nav, and the nav is a sticky, scrolling, stacked strip. While it is
 //      open the list is moved out to the client area itself and told where the nav ends, so no strip it
 //      came from can clip it or hold it behind the page.
@@ -96,18 +96,33 @@ const ACCT = { ok: true, account_limit: { max: 3, used: 0 }, accounts: [{ accoun
     ok(opened === 7, label + ': every tap on the arrow opens the list (' + opened + ' of 7)');
     ok(infront === opened, label + ': and the list is in front of the page every time, nothing over it (' + infront + ' of ' + opened + ')');
 
-    // A finger lands on the row, not on the 11 px arrow. The whole row must open the list.
+    // Owner 2 January 2027: "when I click on dashboard, it just automatically brings out the drop down. It shouldn't
+    // be so. I should only see the drop down when I click the drop down arrow. When I click on dashboard, it should
+    // just open dashboard for me." So a tap on the row opens the dashboard and leaves the list shut; the arrow opens it.
     const row = await p.evaluate(() => {
       const g = document.getElementById('navDash'), h = g.querySelector('.app-nav-item');
       g.classList.remove('is-open');
       const s = document.getElementById('navDashSub');
       s.classList.remove('sub-open'); if (s.parentNode !== g) g.appendChild(s);
-      const r = h.getBoundingClientRect();
-      return { x: Math.round(r.left + 30), y: Math.round(r.top + r.height / 2) };
+      document.querySelector('#appView .app-nav-item[data-view="sessions"]').click();
+      return true;
     });
-    await p.touchscreen.tap(row.x, row.y);
+    await p.waitForTimeout(400);
+    const rowAt = await p.evaluate(() => { const r = document.getElementById('navDash').querySelector('.app-nav-item').getBoundingClientRect(); return { x: Math.round(r.left + 30), y: Math.round(r.top + r.height / 2) }; });
+    await p.touchscreen.tap(rowAt.x, rowAt.y);
     await p.waitForTimeout(380);
     const byRow = await p.evaluate(() => {
+      const g = document.getElementById('navDash'), s = document.getElementById('navDashSub');
+      const v = document.querySelector('#appView .app-view[data-view="metrics"]');
+      return { open: g.classList.contains('is-open'), h: Math.round(s.getBoundingClientRect().height), dash: !!v && !v.hidden };
+    });
+    ok(!byRow.open && byRow.h < 4, label + ': a tap on the Dashboard row leaves the list shut (' + byRow.h + ' px)');
+    ok(byRow.dash, label + ': and opens the dashboard itself');
+
+    // The arrow opens it, in front of the page and where the menu ends.
+    await p.evaluate(() => document.getElementById('navDash').querySelector('.nav-ar').click());
+    await p.waitForTimeout(380);
+    const byAr = await p.evaluate(() => {
       const g = document.getElementById('navDash'), s = document.getElementById('navDashSub');
       const nav = document.querySelector('.app-nav'), b = s.getBoundingClientRect();
       const app = s.closest('.app');
@@ -116,16 +131,10 @@ const ACCT = { ok: true, account_limit: { max: 3, used: 0 }, accounts: [{ accoun
         gap: Math.round(b.top - nav.getBoundingClientRect().bottom),
         front: (() => { const e = document.elementFromPoint(Math.round(b.left + b.width / 2), Math.round(b.top + 20)); return !!e && s.contains(e); })() };
     });
-    ok(byRow.open && byRow.h > 80, label + ': a tap on the Dashboard row itself opens the list (' + byRow.h + ' px tall)');
-    ok(byRow.out && byRow.flag, label + ': and the open list is lifted out of the scrolling strip it lives in');
-    ok(Math.abs(byRow.gap) <= 2, label + ': it hangs exactly where the menu ends (' + byRow.gap + ' px)');
-    ok(byRow.front, label + ': with nothing drawn over it');
-
-    // Tapping the row again must not shut it: on a phone a tap can arrive twice.
-    await p.touchscreen.tap(row.x, row.y);
-    await p.waitForTimeout(380);
-    const again = await p.evaluate(() => document.getElementById('navDash').classList.contains('is-open'));
-    ok(again, label + ': a second tap on the row leaves it open, it never flickers shut');
+    ok(byAr.open && byAr.h > 80, label + ': the arrow opens the list (' + byAr.h + ' px tall)');
+    ok(byAr.out && byAr.flag, label + ': and the open list is lifted out of the scrolling strip it lives in');
+    ok(Math.abs(byAr.gap) <= 2, label + ': it hangs exactly where the menu ends (' + byAr.gap + ' px)');
+    ok(byAr.front, label + ': with nothing drawn over it');
 
     // The arrow is how it closes.
     await p.evaluate(() => document.getElementById('navDash').querySelector('.nav-ar').click());

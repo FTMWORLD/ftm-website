@@ -1750,5 +1750,17 @@
  {
   "date": "2027-01-02",
   "text": "On phones the Performance heading sits on the left of its section."
+ },
+ {
+  "date": "2027-01-02",
+  "text": "On the phone, Deposit, Withdraw and Pause trading live under Cashier in the client-area menu, not on the dashboard."
+ },
+ {
+  "date": "2027-01-02",
+  "text": "On the phone a tap on Dashboard opens the dashboard; the arrow opens its list."
+ },
+ {
+  "date": "2027-01-02",
+  "text": "FTM Community stays on the tab you chose when the page comes back from saving a video."
  }
 ]

@@ -115,6 +115,9 @@ jobs:
           bash .github/tests/retry-flake.sh node .github/tests/signup-code.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/signup-race.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/phone-nav.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/cashier.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/community-stay.js http://localhost:8765
+          bash .github/tests/retry-flake.sh node .github/tests/public-words.js
           bash .github/tests/retry-flake.sh node .github/tests/free-first-screen.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/letter.js http://localhost:8765
           bash .github/tests/retry-flake.sh node .github/tests/letter-auto.js

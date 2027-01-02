@@ -2888,3 +2888,19 @@ owner's list twice now, with the cost named: three evening posts lost so far.
   Supabase auth token in localStorage (phone-home.js).
 - Saturday 2 January posts scheduled (Metricool 498439953, 498439981, 498440021, 498440050; stories 498440083,
   498440107, 498440139, 498440203, 498440242). Growth note: social/plan/growth-2027.md.
+
+## 2 January 2027, midday: four orders from the phone
+- Cashier: on phones and tablets (860 px and under) the client-area menu carries Cashier, a page with Deposit, Withdraw and
+  Pause trading full width; the dashboard top bar carries none of them. The row (`.dx-cash`) is MOVED by the script after
+  the bar-title script in index.html into `#cashierBox`, and back into the bar on a laptop, so every handler and the
+  Pause state keep working; never a second copy (ids stay unique). With no broker account the page says "Add your trading
+  account first." VIEW_META.cashier in ftm-app.js. Test: .github/tests/cashier.js.
+- Phone Dashboard row: a tap opens the dashboard and leaves the list shut; only the arrow opens it (index.html navDash
+  script: `head` click → `set(!phone())`). phone-nav.js rewritten for this; CLAUDE.md rule replaced.
+- Community keeps the tab: `F.renderCommunity` opens the tab the member chose (`F._cmTab`), Overview only from the menu
+  item, so a redraw after the share sheet (saving a video) no longer jumps to Overview. Test: community-stay.js.
+- "All in one" is a trust-engine name only: trust-facts.json fact sentences now say Portfolio, every fact has a `short`
+  label (storyvid.js figure label), and .github/tests/public-words.js fails on "All in one" in the public social files.
+- Stories: storyvid.js draws only headline, one line, figure and button (no sources, chips, second link line or second
+  pill) and refuses more than 24 words on screen; the 15:30 and 20:30 stories of 2 January were rebuilt and swapped in
+  Metricool (ids 499281141, 499281161).

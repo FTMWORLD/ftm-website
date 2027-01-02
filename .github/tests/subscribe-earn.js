@@ -111,7 +111,7 @@ const GOLD = /#D4AF37|#E3B62F/;
       return { kids, all, open0, shut, again, phone: !(ar && getComputedStyle(ar).display !== 'none') };
     });
     ok(nav.kids.join(',') === 'accounts,perf,calendar,sessions,charts', name + ': Accounts, Performance, Calendar, Sessions and Charts sit under Dashboard (' + nav.kids.join(',') + ')');
-    ok(nav.all.indexOf('port') === 0 && nav.all.indexOf('metrics') === 1 && nav.all.indexOf('charts') === 6 && nav.all.indexOf('board') === 7, name + ': the menu keeps its order (' + nav.all.slice(0, 8).join(',') + ')');
+    ok(nav.all.indexOf('port') === 0 && nav.all.indexOf('cashier') === 1 && nav.all.indexOf('metrics') === 2 && nav.all.indexOf('charts') === 7 && nav.all.indexOf('board') === 8, name + ': the menu keeps its order (' + nav.all.slice(0, 9).join(',') + ')');
     ok(nav.all.length >= 12, name + ': every item is still in the menu (' + nav.all.length + ')');
     const shutH = Math.min(nav.open0, nav.shut), openH = Math.max(nav.open0, nav.shut);
     ok(nav.shut !== null && shutH <= 2 && openH > 40 && nav.again === nav.open0, name + ': the arrow closes and opens the group (' + [nav.open0, nav.shut, nav.again].join(' > ') + ')');
